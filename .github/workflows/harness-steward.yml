@@ -436,7 +436,7 @@ jobs:
 
       # The number docs/NORTH_STAR.md names, for the last whole week, written
       # into NOW.md's north-star-state line where Control Center reads it
-      # (contract/north-star-metric.md). The ladder and urgency stay Krish's.
+      # (contract/north-star-metric.md). The ladder stays Krish's; the script works out the urgency from it.
       - name: Measure the North Star
         if: ${{ !inputs.event_import_only }}
         run: node scripts/north-star.mjs --write

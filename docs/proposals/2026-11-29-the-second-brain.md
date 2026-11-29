@@ -69,7 +69,7 @@ Music stays his. music-watcher sits under "spark" because it serves his own maki
 The same read corrected the registry first (`docs/proposals/2026-11-29-registry-matches-the-repos.md`, `state/fleet.yaml`, `capabilities.md` regenerated), so the map above rests on rows that match their repositories:
 
 - humour-engine: reads text for its comic mechanism and never writes or approves copy; its North Star was set on 2026-11-24 and is not measured yet.
-- control-center: the call line names `check_voice`, `get_drive_home`, `get_ai_answers`, `find_research`, `make_send_link`, the board tools and `get_engine_brief`, the idea bank's monthly read, and which connector tools only his own account connections receive.
+- control-center: the call line names `check_voice`, `get_drive_home`, `get_ai_answers`, `find_research`, `make_send_link`, the board tools and `get_engine_brief`, the idea bank's monthly read, and that every connector tool but `record_harness_observation` (and the taste pair, where served) reaches only his own account connections (claude.ai, ChatGPT, Codex), so any other session uses the engine protocol on its bearer, `/api/divergent/<caller>` and `/api/humour/<caller>`.
 - divergence-engine: carries its own trigger instead of a circular "when".
 - content-watcher: the drop reader, `content-watch fetch` and `audio`, the UX feedback timeline and `video-compress`.
 - music-watcher: `trackcard mcp`, the production engine's briefs and a second listener's separate brain; the production engine replaces the Music Inspo watcher once its timer runs.
