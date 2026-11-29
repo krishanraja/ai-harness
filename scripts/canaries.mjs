@@ -51,7 +51,7 @@ const flag = (f) => { const i = args.indexOf(f); return i === -1 ? null : args[i
 const registry = parseYaml(readFileSync(join(HARNESS, 'state/skill-registry.yaml'), 'utf8'))
 const RELEASE = flag('--release') || registry?.latest_approved_release?.release_id || 'unreleased'
 
-// ------------------------------------------------------------------ tiers
+// tiers
 //
 // Tier 1 is not "the important skills". It is the skills where a silent failure
 // is expensive or where the trigger is narrow enough that it can break without
@@ -261,7 +261,7 @@ const tier3 = rotation(suites.filter((s) => !(s in TIER1) && !unproven.includes(
   .filter((s) => !STATIC_ADAPTER_INVARIANTS.has(s))
 const selected = [...new Set([...Object.keys(TIER1).filter((s) => suites.includes(s)), ...changed.skills, ...unproven, ...tier3])]
 
-// ------------------------------------------------------------------ the sheet
+// the sheet
 function sheetObject() {
   const cases = []
   for (const skill of selected) {
@@ -344,7 +344,7 @@ function sheet() {
   return out.join('\n') + '\n'
 }
 
-// ----------------------------------------------------------------- verifying
+// verifying
 const OUTCOMES = new Set(['fired', 'not-fired', 'wrong-skill', 'unreachable'])
 
 function verify(reportPath) {
@@ -481,7 +481,7 @@ function verify(reportPath) {
   return { report, problems, failing, notes, vacuous, unmeasuredRoutes, unmeasuredCapabilities, positivePassed: [...positivePassed], covered: [...sawSkill] }
 }
 
-// -------------------------------------------------------------------- run
+// run
 if (args.includes('--sheet-json')) {
   process.stdout.write(JSON.stringify(sheetObject(), null, 2) + '\n')
 } else if (args.includes('--sheet')) {

@@ -19,7 +19,7 @@ const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
 const OWNER = fleet.owner
 const NOW = Date.parse('2026-10-28T12:00:00Z')
 
-// ------------------------------------------------------------------ pure rules
+// pure rules
 const pr = (ref, extra = {}) => ({ number: 1, head: { ref, sha: 'h1', repo: { full_name: `${OWNER}/x` } }, base: { repo: { full_name: `${OWNER}/x` } }, user: { login: OWNER }, created_at: '2026-10-27T00:00:00Z', ...extra })
 assert.equal(kindOf(pr('harness/canon-sync'), 'x', OWNER), 'canon-sync')
 assert.equal(kindOf(pr('machine-sync/lorimer/v2026.10.27.2-20261028T010000Z'), 'ai-harness', OWNER), 'machine-evidence')
@@ -80,7 +80,7 @@ assert.equal(waitingBlocker([]), null)
 const blocker = waitingBlocker([{ repo: 'heartside', number: 65, title: 'Fix things', age_days: 3, mergeable: 'dirty', failing: [] }])
 assert.equal(blocker.title, '1 pull request waits on you'); assert.match(blocker.detail, /heartside#65 Fix things \(3 days, conflicts\)/)
 
-// ------------------------------------------------------------- against a fake
+// against a fake
 const heartside = fleet.repos.find((r) => r.name === 'heartside')
 const harness = fleet.repos.find((r) => r.name === 'ai-harness')
 assert.ok(heartside && harness)

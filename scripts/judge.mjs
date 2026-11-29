@@ -120,7 +120,7 @@ export function diffFor(base, head) {
   return result
 }
 
-// --------------------------------------------------------------- the protocol
+// the protocol
 const PREAMBLE = `You are one bench of a two bench review panel over a personal AI operating canon.
 
 You are given a unified diff of a proposed change and a bench of criteria. For
@@ -408,7 +408,7 @@ export async function runBench(name, { diff, diffFiles, clauseIds, ask }) {
   return { bench: name, findings, problems, unanimous, empty, lostBlocking }
 }
 
-// ------------------------------------------------------------------ reporting
+// reporting
 export function render(results, { base, head }) {
   const p = []
   const all = results.flatMap((r) => r.findings)
@@ -446,7 +446,7 @@ export function render(results, { base, head }) {
   return p.join('\n').split(EM_DASH).join(', ')
 }
 
-// ---------------------------------------------------------------- the model
+// the model
 export async function anthropic({ system, user, bench, attempt }, { env = process.env, request = requestMessages, fetchImpl = fetch } = {}) {
   if (boundedInference(env)) {
     const body = await request({
@@ -493,7 +493,7 @@ export async function anthropic({ system, user, bench, attempt }, { env = proces
   return text
 }
 
-// ---------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const base = flag('--base') || 'main'

@@ -53,7 +53,7 @@ const notes = []
 const F = (klass, subject, detail, action) => findings.push({ klass, subject, detail, action })
 const N = (s) => notes.push(s)
 
-// ------------------------------------------------------------ registry rows
+// registry rows
 // The registry stores skill rows as inline flow maps, which the reader keeps as
 // strings. Parse them here rather than widening the reader for one shape.
 const rowRe = /\{name:\s*([a-z0-9-]+),\s*role:\s*([a-z0-9-]+),\s*owner:\s*([^,]+),\s*reviewed:\s*(\d{4}-\d{2}-\d{2}),\s*freshness_sla_days:\s*(\d+)\}/g
@@ -64,13 +64,13 @@ const rows = [...registryText.matchAll(rowRe)].map((m) => ({
 const skillDirs = readdirSync(join(HARNESS, 'skills'))
   .filter((d) => statSync(join(HARNESS, 'skills', d)).isDirectory())
 
-// ------------------------------------------------------- registry vs the tree
+// registry vs the tree
 const named = new Set(rows.map((r) => r.name))
 for (const d of skillDirs) if (!named.has(d)) F('ungoverned', d, `skills/${d} exists in the tree with no row in state/skill-registry.yaml.`, 'Register it, or mark it external and say which surface owns it.')
 for (const r of rows) if (!skillDirs.includes(r.name)) F('orphan-row', r.name, `state/skill-registry.yaml carries a row for ${r.name} with no skills/${r.name} directory.`, 'Remove the row, or restore the skill from the release it was cut from.')
 N(`${skillDirs.length} skill directories, ${rows.length} registry rows.`)
 
-// --------------------------------------------------------------- freshness
+// freshness
 const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000)
 const expired = rows
   .map((r) => ({ ...r, due: new Date(new Date(r.reviewed).getTime() + r.sla * 86400000).toISOString().slice(0, 10) }))
@@ -78,7 +78,7 @@ const expired = rows
   .sort((a, b) => a.due.localeCompare(b.due))
 for (const r of expired) F('freshness', r.name, `Reviewed ${r.reviewed} with a ${r.sla} day SLA, so it was due ${r.due}, ${days(r.due, today)} days ago.`, 'Review it and move the date. Never move the date without reviewing it.')
 
-// --------------------------------------------------- main file limit, Gate 3
+// main file limit, Gate 3
 const skillText = {}
 for (const d of skillDirs) {
   const p = join('skills', d, 'SKILL.md')
@@ -89,7 +89,7 @@ for (const d of skillDirs) {
   if (n > 500) F('main-file-limit', d, `SKILL.md is ${n} lines, over the 500 line limit in Gate 3.`, 'Move detail into a one-level reference and route to it explicitly.')
 }
 
-// ------------------------------------------------- functional overlap, Gate 1
+// functional overlap, Gate 1
 // Shingled Jaccard on word 5-grams. Cheap, order-insensitive, and good enough
 // to say "these two look like the same skill" without pretending to be a judge.
 const shingle = (t) => {
@@ -114,7 +114,7 @@ for (let i = 0; i < namesList.length; i++) {
 for (const o of overlaps.sort((x, y) => y.pct - x.pct)) F('overlap', `${o.a} + ${o.b}`, `Roughly ${o.pct} percent shared 5-gram content, over the 20 percent Gate 1 threshold.`, 'Consolidate, or state an explicit producer, validator or context distinction in both descriptions.')
 N(`${overlaps.length} skill pairs over the 20 percent overlap threshold, measured on word 5-grams.`)
 
-// ----------------------------------------------- duplicate doctrine, Gate 3
+// duplicate doctrine, Gate 3
 const paraOwners = new Map()
 for (const [name, t] of Object.entries(skillText)) {
   for (const para of t.split(/\n\s*\n/)) {
@@ -129,7 +129,7 @@ for (const [p, owners] of dupes.slice(0, 12)) F('duplicate-doctrine', [...owners
 if (dupes.length > 12) N(`${dupes.length - 12} further duplicate paragraphs not listed.`)
 N(`${dupes.length} paragraphs of 120 characters or more appear in more than one skill.`)
 
-// ------------------------------------------------------ volatile facts, Gate 3
+// volatile facts, Gate 3
 const ABS = /[A-Z]:\\Users\\|[A-Z]:\\My Drive/
 for (const [name, t] of Object.entries(skillText)) {
   const lines = t.split('\n')
@@ -137,7 +137,7 @@ for (const [name, t] of Object.entries(skillText)) {
   if (hits.length) F('volatile-path', name, `skills/${name}/SKILL.md carries a machine-specific absolute path on ${hits.length === 1 ? `line ${hits[0]}` : `lines ${hits.slice(0, 6).join(', ')}${hits.length > 6 ? ' and more' : ''}`}.`, 'Replace it with a named root from contract/paths.yaml, resolved at render time.')
 }
 
-// ------------------------------- self-executing authority and volatile facts, Gates 3 and 5
+// self-executing authority and volatile facts, Gates 3 and 5
 //
 // Added 2026-09-08 after the SURFACE machine job caught something this audit did
 // not. It refused to install a new mindmake-os because the skill instructed
@@ -181,12 +181,12 @@ for (const [name, t] of Object.entries(skillText)) {
   })
 }
 
-// ------------------------------------------------------ routing coverage, Gate 1
+// routing coverage, Gate 1
 for (const r of rows) {
   if (!routing.includes(`\`${r.name}\``)) F('unrouted', r.name, `${r.name} is in the registry but never named in contract/skill-routing-contract.md.`, 'Give it a named route, or move it out of the production set. A skill nothing routes to is a skill nothing runs.')
 }
 
-// ------------------------------------------- reachable triggers, Gates 1 and 2
+// reachable triggers, Gates 1 and 2
 //
 // A skill's description declares when it should fire. agents/openai.yaml decides
 // whether the client may fire it at all. Those two can disagree, and when they
@@ -222,7 +222,7 @@ for (const dir of skillDirs) {
   )
 }
 
-// ------------------------------------------- description budget, Gates 1 and 2
+// description budget, Gates 1 and 2
 //
 // Every trigger contract in this harness lives in description text. Codex
 // reported on 2026-09-08: "Skill descriptions were shortened to fit the skills
@@ -257,7 +257,7 @@ for (const dir of skillDirs) {
   }
 }
 
-// -------------------------------------------------------- surface parity, Gate 9
+// surface parity, Gate 9
 const approved = registry?.latest_approved_release?.release_id
 const surfaces = registry?.surface_deployments || {}
 for (const [id, s] of Object.entries(surfaces)) {
@@ -274,7 +274,7 @@ for (const [id, s] of Object.entries(surfaces)) {
   }
 }
 
-// ---------------------------------------------------- canary coverage, Gate 2
+// canary coverage, Gate 2
 //
 // Gate 2 used to be answered by scripts/eval.mjs: 613 cases against the API,
 // precision and recall per skill. Krish retired it on 2026-09-08 after two
@@ -395,7 +395,7 @@ N(`${provenOn.size} of ${rows.length} skills have a positive canary that fired o
 if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger behaviour is measured yet, which is the honest state after retiring the eval harness rather than a regression.')
 
 
-// -------------------------------------------------------- the other clock
+// the other clock
 //
 // Independent clocks watch the paths that actually run. The observer writes a
 // heartbeat; this audit reads it and opens a finding when it has gone quiet. The three weekly
@@ -489,7 +489,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   }
 }
 
-// ------------------------------------------------------------------- stores
+// stores
 // The brain is not the only memory, and pretending otherwise is how a second
 // live rule set goes unnoticed for four months.
 //
@@ -520,7 +520,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   }
 }
 
-// ------------------------------------------------------- reads and writes
+// reads and writes
 // Every surface should both read from the brain and write back to it. A surface
 // that only reads is a place where a ruling made in conversation is lost, which
 // is the single largest hole in the loop: claude.ai chat is the biggest reader
@@ -558,7 +558,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   }
 }
 
-// ------------------------------------------------------------- bench sources
+// bench sources
 // The two judge benches are built from documents that do not live in this
 // repository: the memory doctrine is in a venture repo, the personal standard
 // is a Google Sheet. A bench pointed at a document it cannot version silently
@@ -601,7 +601,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   }
 }
 
-// ------------------------------------------------------ did the change work
+// did the change work
 // The only check here that measures trajectory rather than hygiene.
 //
 // Every other class asks whether the canon is well formed today. This one asks
@@ -653,7 +653,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   if (merged.length) N(`${merged.length} merged proposal(s) in brain/proposals.jsonl, ${checked} acted-on cluster(s) checked for recurrence.`)
 }
 
-// ------------------------------------------------------- dead zones, Gate 8
+// dead zones, Gate 8
 // Freshness answers "was this rule reviewed lately". It cannot answer "has this
 // rule ever been reached for by anything", and the two are different questions
 // with the same smell. brain/stores.yaml records what happens when only the
@@ -687,7 +687,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   }
 }
 
-// -------------------------------------------------- rules nobody has defended
+// rules nobody has defended
 // Every entry in brain/rules.yaml is `founding`, which the ledger's own README
 // calls the honest record: we know when each rule entered, and for almost all of
 // them we do not know why. It is reported as a number rather than a finding
@@ -702,7 +702,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   N(`provenance of ${all.length} rules: ${Object.entries(byKind).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(', ')}. ${founding} carry no recorded reason, only a first-seen commit.`)
 }
 
-// ------------------------------------------------------------------- em dash
+// em dash
 // "No em dashes anywhere, even in code" is a standing rule, and it is one of
 // the few voice rules a machine can check exactly. validate-surfaces.mjs makes
 // it a hard failure for the contracts, the rendered adapters and brain/, which
@@ -736,7 +736,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   } else N('no em dash in skills/ or docs/proposals/.')
 }
 
-// --------------------------------------------------------------------- report
+// report
 const out = []
 const p = (s = '') => out.push(s)
 p(`# Harness audit ${today}`)

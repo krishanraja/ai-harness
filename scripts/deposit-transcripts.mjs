@@ -90,7 +90,7 @@ export function changedSince(files, cursor) {
   return out
 }
 
-// ------------------------------------------------------------------ zip writer
+// zip writer
 // A plain deflate zip (no zip64: every archive stays under 45 MB).
 const dosTime = (d) => ((d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2)) & 0xffff
 const dosDate = (d) => (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xffff
@@ -167,7 +167,7 @@ export function nextIndex(dir) {
   return i
 }
 
-// ------------------------------------------------------------------ the run
+// the run
 function git(cwd, args) { return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }
 
 export function deposit({ home = homedir(), env = process.env, now = new Date(), dryRun = false, archiveDir, remote = ARCHIVE_REMOTE, stateDir, machine } = {}) {

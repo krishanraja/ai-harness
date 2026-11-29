@@ -234,7 +234,7 @@ for (const repo of canonSyncRepos(fleet)) {
   }
 }
 
-// ------------------------------------------------------------------- report
+// report
 const out = []
 const p = (s = '') => out.push(s)
 p(`# Canon reconciliation ${today}`)
@@ -269,7 +269,7 @@ if (errors.length) {
 }
 if (!blocked.length && !errors.length) { p('Nothing to propose and nothing failed.'); p() }
 
-// ------------------------------------------------------------- proposals
+// proposals
 //
 // A finding in a run summary is a finding nobody reads. Each blocked repository
 // gets one open issue on the canon repository, deduped by title so a nightly

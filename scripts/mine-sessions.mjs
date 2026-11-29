@@ -55,7 +55,7 @@ const SEVERITIES = new Set(['low', 'medium', 'high'])
 const CONFIDENCES = new Set(['low', 'medium', 'high'])
 const PRIVATE_SHAPE = /\b[A-Z]:\\(?:Users|Documents and Settings)\\|\/(?:Users|home)\/[^\s/]+\/|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 
-// ------------------------------------------------------------------ parsing
+// parsing
 const textOf = (content) => {
   if (typeof content === 'string') return content
   if (!Array.isArray(content)) return ''
@@ -168,7 +168,7 @@ export function parseEvents(json) {
   return arr.filter((t) => t && (t.role === 'user' || t.role === 'assistant') && typeof t.text === 'string').map((t, source_index) => ({ role: t.role, text: t.text.trim(), at: t.at || null, session: t.session || null, cwd: null, repository: repositoryIdentity(t.repository), task: t.task || null, source_index, source_event_id: t.event_id || null }))
 }
 
-// ---------------------------------------------------------------- selection
+// selection
 const MARKERS = [
   [/\b(no|nope|wrong|stop|don'?t|do not|not what i|that'?s not|i said|i told you|why did you|instead)\b/i, 3, 'correction'],
   [/\b(always|never|from now on|going forward|every time|each time|make sure)\b/i, 2, 'rule'],
@@ -208,7 +208,7 @@ export function selectExcerpts(turns, { max = 40, chars = 4000, names = [] } = {
   return picks.slice(0, max)
 }
 
-// ---------------------------------------------------------------- extraction
+// extraction
 export function buildPrompt(excerpts) {
   return [
     'You read short, redacted excerpts from AI work sessions with Krish. For each, decide whether it teaches the AI something durable about how Krish works or wants work done.',
@@ -559,7 +559,7 @@ export function dispatch(envelopes, { repo = DISPATCH_REPO, run = execFileSync }
   return { sent, failures }
 }
 
-// ---------------------------------------------------------------- reading
+// reading
 function files(dir, test, descend = () => true) {
   if (!existsSync(dir)) return []
   const out = []

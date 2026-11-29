@@ -185,7 +185,7 @@ export function deadZones({ root = HARNESS, since = null } = {}) {
   return { never, stale, counts }
 }
 
-// ---------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2)

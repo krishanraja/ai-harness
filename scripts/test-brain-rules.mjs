@@ -29,7 +29,7 @@ const assert = (cond, msg) => { if (!cond) throw new Error(msg) }
 const matches = (problems, re, msg) =>
   assert(problems.some((p) => re.test(p)), `${msg}\n      got: ${problems.join(' | ') || '(no problems reported)'}`)
 
-// ------------------------------------------------------------------ fixture
+// fixture
 const CONTRACT = `# Krish operating contract
 
 Prose that is not a rule and must never get an entry.
@@ -99,7 +99,7 @@ function ledgerFor(root, { quote = true, mutate = (rows) => rows } = {}) {
 const cleanup = []
 const fixture = (...a) => { const r = tree(...a); cleanup.push(r); return r }
 
-// -------------------------------------------------------------------- cases
+// cases
 t('backfill cannot relabel or rewrite an existing provenance index', () => {
   const dir=mkdtempSync(join(tmpdir(),'backfill-history-')),path=join(dir,'rules.yaml')
   try {
@@ -332,7 +332,7 @@ t('a repository artifact cannot be mislabeled as a ruling commit', () => {
   matches(problems, /labels repository artifact .* as a ruling/, 'ruling provenance must cite the ruling commit')
 })
 
-// ------------------------------------------------------------------ revise
+// revise
 // A change request records its provenance with revise(), never with the lossy
 // backfill. Each case runs the reviser and then the gate it has to satisfy.
 const withProposal = (root) => {
@@ -414,7 +414,7 @@ t('revise refuses an unknown source kind', () => {
   assert(threw, 'an unsupported source kind must throw')
 })
 
-// -------------------------------------------------------------------- report
+// report
 for (const d of cleanup) { try { rmSync(d, { recursive: true, force: true }) } catch {} }
 if (failures) { console.error(`\n${failures} failing case(s).`); process.exit(1) }
 console.log('\nBRAIN RULES OK')
