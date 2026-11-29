@@ -44,18 +44,25 @@ try {
   const [equal] = makeCloudCheckpoints({ [session]: { at, ids: ['later-page-event'] } }, [])
   assert.equal(cloudCheckpointState([publicText, JSON.stringify(equal)].join('\n')).cursors[cloudSessionHash(session)].ids.length, 2, 'Concurrent timestamp ties retain both event sets')
   const revision = 'a'.repeat(40), requested = []
-  const run = (command, args) => {
-    assert.equal(command, 'gh'); requested.push(args[1])
-    if (args[1].endsWith('/git/ref/heads/main')) return JSON.stringify({ object: { sha: revision } })
-    assert.ok(args[1].endsWith(`?ref=${revision}`), 'Readback uses a pinned revision')
-    if (args[1].includes('/contents/state/observations?')) return JSON.stringify([{ name: '2026-10.jsonl' }])
-    if (args[1].includes('/contents/state/observations/')) return JSON.stringify({ content: Buffer.from(JSON.stringify(row) + '\n').toString('base64') })
+  const run = (command, args, options = {}) => {
+    assert.equal(command, 'gh'); const path = args.at(-1); requested.push(path)
+    if (path.endsWith('/git/ref/heads/main')) return JSON.stringify({ object: { sha: revision } })
+    assert.ok(path.endsWith(`?ref=${revision}`), 'Readback uses a pinned revision')
+    if (path.includes('/contents/state/observations?')) return JSON.stringify([{ name: '2026-10.jsonl' }])
+    if (path.includes('/contents/state/observations/')) {
+      assert.ok(args.includes('Accept: application/vnd.github.raw'), 'Ledger months are read raw, so files over 1 MB still arrive')
+      assert.ok(options.maxBuffer >= 1 << 27, 'A ledger month near or over 1 MB fits the read buffer')
+      return JSON.stringify(row) + '\n'
+    }
     return JSON.stringify({ encoding: 'base64', content: Buffer.from(publicText + '\n').toString('base64') })
   }
   assert.equal(readCloudCheckpointState({ run }).revision, revision)
   assert.equal(verifyCloudCheckpoints([checkpoint], { run }), true)
   assert.equal(verifyCloudCheckpoints([conflict], { run }), false)
-  assert.throws(() => readCloudCheckpointState({ run: (command, args) => args[1].includes('/contents/state/observations/') ? JSON.stringify({ content: '' }) : run(command, args) }), /receipt_missing/, 'Recovery independently checks every checkpoint against the same pinned observation ledger')
+  assert.throws(() => readCloudCheckpointState({ run: (command, args, options) => args.at(-1).includes('/contents/state/observations/') ? '' : run(command, args, options) }), /receipt_missing/, 'Recovery independently checks every checkpoint against the same pinned observation ledger')
+  const padding = JSON.stringify({ id: 'padding', payload_sha256: 'b'.repeat(64), summary: 'x'.repeat(2048) }) + '\n'
+  const big = padding.repeat(Math.ceil((1 << 21) / padding.length)) + JSON.stringify(row) + '\n'
+  assert.equal(readCloudCheckpointState({ run: (command, args, options) => args.at(-1).includes('/contents/state/observations/') ? big : run(command, args, options) }).revision, revision, 'A ledger month over 2 MB is read whole and the receipt at its end is found')
   const sent = []
   dispatchCloudCheckpoints([checkpoint], { run: (command, args, options) => { assert.equal(command, 'gh'); assert.ok(Buffer.byteLength(options.input, 'utf8') <= 60000); sent.push(JSON.parse(options.input)) } })
   assert.equal(sent[0].client_payload.events.length, 0)
