@@ -1,0 +1,3 @@
+Status: the weekly cloud session miner failed at its dry run on 1, 8, 15, 22 and 29 Nov (spawnSync gh ENOBUFS) because reading the observation ledger back from GitHub overflowed Node's default 1 MB buffer once a month's file neared 1 MB. scripts/mine-sessions.mjs now reads with a 256 MB buffer and fetches ledger months raw (the contents API leaves content empty over 1 MB); a test proves a 2 MB month is read whole. Live readback against main succeeds. Nothing was mined since 25 Oct.
+Next: rerun the session miner once this merges, so five weeks of cloud sessions are mined.
+North Star check (2026-11-29): holds.
