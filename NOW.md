@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-16","week_target":18,"current":29,"current_as_of":"2026-11-26","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: taste ledger not yet read for this week"} --> **North Star number: U4.** Corrections Krish had to give twice in a week, across the fleet: 29 in the week of 2026-11-16 (29 from the taste ledger, 0 from the harness's own corrections), measured 2026-11-26.
 
+- Krish's approved recommendations are applied: the Serves line in docs/NORTH_STAR.md, the 31 registry rows (music-watcher's trigger now says when it serves, with rule 8 keeping music his own), divergence-engine and dothinkdo as canon sync surfaces, and krish-raja renamed krishraja-site in live config, with old ledger records read through a `renamed` map. (2026-11-29)
 - the weekly cloud session miner failed at its dry run on 1, 8, 15, 22 and 29 Nov (spawnSync gh ENOBUFS) because reading the observation ledger back from GitHub overflowed Node's default 1 MB buffer once a month's file neared 1 MB. scripts/mine-sessions.mjs now reads with a 256 MB buffer and fetches ledger months raw (the contents API leaves content empty over 1 MB); a test proves a 2 MB month is read whole. Live readback against main succeeds. Nothing was mined since 25 Oct. (2026-11-29)
 - the fleet is written up as one second brain (docs/proposals/2026-11-29-the-second-brain.md): two brain structures, the engines, the four consultants, every in-scope repository mapped to one of Krish's three jobs, and the registry corrections it proposes (not applied until Krish says yes); README gains a short "What it does for Krish" section pointing to it. No contract, routing rule, scope or North Star changed. (2026-11-29)
 - the registry rows for humour-engine, control-center, divergence-engine, content-watcher, music-watcher, krish-clone, taste-engine, internal-auditor and content-engine now say what each repository really does and how to call it, checked against each repository's files; capabilities.md is regenerated (docs/proposals/2026-11-29-registry-matches-the-repos.md). No scope changed. (2026-11-29)
@@ -50,6 +51,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-11-29 state/fleet.yaml, docs/steward/fleet.json, contract/repository-administration.json, scripts/repository-brain.mjs, scripts/validate-repository-brain.mjs, brain/repositories/krishraja-site.json, skills/krish-principles/references/capabilities.md.
 - 2026-11-27 every build now has a library and a floor to check against before Krish sees it; the anti-defaults he rejects on sight are caught by a command.
 - 2026-11-26 two repositories made assets, so carousels, memes, Notes, covers and captions had two routes, two looks and two sets of checks, and nobody could tell which was current; Krish: "I want everything to be one harmonious engine."
 - 2026-11-25 apple-design was staged, tested on held-out cases (trigger failed, behaviour passed), repaired and admitted in one day: the first routing run missed because krish-design's description crowded out the second voice, so the fix was to the other skill's trigger, not apple-design's.
@@ -64,7 +66,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): rerun the session miner once this merges, so five weeks of cloud sessions are mined.
+- Next (2026-11-29): let the next canon release open the block pull requests in divergence-engine and dothinkdo, and check both land.
 - Waiting on a person: none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
