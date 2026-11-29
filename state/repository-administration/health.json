@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T05:48:13.259Z",
-  "measurement_verification_at": "2026-11-29T05:48:13.166Z",
+  "generated_at": "2026-11-29T20:36:44.142Z",
+  "measurement_verification_at": "2026-11-29T20:36:44.027Z",
   "sources": {
     "github": {
       "status": "available",
@@ -32,7 +32,7 @@
       "unknown_coverage": true,
       "delivery": "awaiting-checks",
       "brain_revision": "5ca09cc3df52",
-      "source_base": "6388eb07d68526e972a0a3b4f0cd4d1a546536b7",
+      "source_base": "716bc0127951293d015279a8ae271728070e8015",
       "bootstrap_before": 28841,
       "bootstrap_after": 28841,
       "observed_use": {
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "aabfeac6c45f",
-      "source_base": "1c1e6c59615dd1384b74812d16873dc90e6c0ad2",
-      "bootstrap_before": 488948,
-      "bootstrap_after": 488948,
+      "source_base": "d3c465e5b5f90ad12a66a1933bb6d36f483d8d72",
+      "bootstrap_before": 492724,
+      "bootstrap_after": 492724,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -453,7 +453,7 @@
       }
     },
     {
-      "repository": "krish-raja",
+      "repository": "krishraja-site",
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
