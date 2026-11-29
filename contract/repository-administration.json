@@ -43,7 +43,35 @@
     "ctrl-mindmake"
   ],
   "renamed": {
-    "krish-raja": "krishraja-site"
+    "krish-raja": {
+      "to": "krishraja-site",
+      "actor": "Krish",
+      "date": "2026-11-29",
+      "extends": "plan:fleet-kit-v1",
+      "supersedes": "plan:fleet-kit-v1",
+      "reads_through": "The dated 2026-11-14 record plan:fleet-kit-v1 keeps the name krish-raja as Krish approved it and is never rewritten; it is read through this rename, so its krish-raja means krishraja-site from 2026-11-29.",
+      "why": "krish-raja was a retired name for the krishraja.com repository, whose GitHub name is krishraja-site.",
+      "asked_by": "Krish asked for it in this session on 2026-11-29, his words: \"Happy to implement your recommendations for all\"",
+      "source": "Ruling (Krish, 2026-11-29): implement Claude's recommendations for all; docs/proposals/2026-11-29-divergence-engine-and-dothinkdo-canon-sync.md"
+    }
+  },
+  "excluded_records": {
+    "divergence-engine": {
+      "actor": "Krish",
+      "date": "2026-11-29",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish asked for it in this session on 2026-11-29, his words: \"Happy to implement your recommendations for all\"",
+      "source": "Ruling (Krish, 2026-11-29): implement Claude's recommendations for all; docs/proposals/2026-11-29-divergence-engine-and-dothinkdo-canon-sync.md"
+    },
+    "dothinkdo": {
+      "actor": "Krish",
+      "date": "2026-11-29",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish asked for it in this session on 2026-11-29, his words: \"Happy to implement your recommendations for all\"",
+      "source": "Ruling (Krish, 2026-11-29): implement Claude's recommendations for all; docs/proposals/2026-11-29-divergence-engine-and-dothinkdo-canon-sync.md"
+    }
   },
   "families": [
     "repository-administration",
@@ -72,7 +100,7 @@
       "actor": "Krish",
       "date": "2026-11-14",
       "extends": "plan:brain-repository-administration-v1",
-      "repositories": ["content-watcher", "inspirationhouse", "krish-clone", "krishraja-site", "sendlinks"],
+      "repositories": ["content-watcher", "inspirationhouse", "krish-clone", "krish-raja", "sendlinks"],
       "source": "control-center docs/audits/2026-11-14-fleet-integration/KRISH-ANSWERS.md (Batch 7, D24) and integration/SYNTHESIS.md I-33",
       "records": {}
     },

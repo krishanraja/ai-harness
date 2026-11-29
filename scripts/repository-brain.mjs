@@ -22,12 +22,19 @@ export function isInertKnowledgeLine(file,line,sourceSeals) {
 }
 export const POLICY = 'contract/repository-administration.json'
 // A renamed repository keeps its old name on records written before the rename
-// (append-only ledgers are never rewritten); `renamed` maps that name to the current one.
-export const currentName = (name, policy) => (policy?.renamed && Object.hasOwn(policy.renamed, name) ? policy.renamed[name] : name)
+// (append-only ledgers and dated acceptances are never rewritten); `renamed` maps that
+// name to a dated record whose `to` is the current one.
+export const currentName = (name, policy) => {
+  const r = policy?.renamed && Object.hasOwn(policy.renamed, name) ? policy.renamed[name] : null
+  return r ? (typeof r === 'string' ? r : r.to) : name
+}
 const STATUSES = new Set(['observed', 'candidate', 'accepted', 'rejected', 'superseded'])
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const policyAt = (root = ROOT) => {
   const policy = readJson(join(root, POLICY))
+  // Dated acceptances keep the names Krish approved; each is read through `renamed`.
+  for (const [name, r] of Object.entries(policy.renamed || {})) if (r.actor !== 'Krish' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '') || !r.source || !policy.acceptances[r.supersedes]) throw new Error(`invalid_rename:${name}`)
+  for (const a of Object.values(policy.acceptances)) a.repositories = a.repositories.map((n) => currentName(n, policy))
   const path = join(root, 'brain/acceptances.jsonl')
   if (existsSync(path)) for (const line of readFileSync(path, 'utf8').split('\n').filter(Boolean)) {
     const proof = JSON.parse(line)

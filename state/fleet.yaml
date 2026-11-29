@@ -729,7 +729,8 @@ registry:
       Krish's own music: an audio file or bounce to measure, a bounce that needs its next move in the
       production engine, or a pattern for learning someone's taste only from evidence they approve. The
       Ikigai's rule 8 protects music, so music stays his own and never becomes a venture's work (read from
-      skills/krish-principles/references/ikigai-v5.md and music-watcher AGENTS.md, 2026-11-29).
+      skills/krish-principles/references/ikigai-v5.md and music-watcher AGENTS.md, 2026-11-29; what it supersedes, and why
+      the taste-learning trigger and the production engine stay, is in docs/proposals/2026-11-29-registry-matches-the-repos.md).
     first_seen: "2026-11-29"
     source: "skills/krish-principles/references/ikigai-v5.md rule 8 and music-watcher AGENTS.md, read 2026-11-29; supersedes the trigger that offered music or a sound bed chosen against measured taste"
   - name: personal-lorimer-pc-backup
