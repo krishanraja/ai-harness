@@ -8,6 +8,10 @@ Canonical source for Krish Raja's cross-client AI operating contract, personaliz
 
 Who Krish is (his locked purpose, decision rules, the one queue in which his product portfolio rolls into the Mindmake mission, and his other standing rulings) lives in `skills/krish-principles/references/who-krish-is.md`, with his ikigai verbatim beside it in `ikigai-v5.md`. It ships inside `krish-principles` to every client, and the operating contract, the client adapters and the canon block point to it. What he works on (ventures, priorities, revenue) is dynamic and is read live from `krishanraja/control-center`, never copied here.
 
+## What this frees
+
+Every correction learned once is attention handed back to Krish for taste, rooms and the passions Ikigai rule 8 protects. The neighbours table (`skills/krish-principles/references/capabilities.md`) is how the creative specialists (divergence, humour, the council, insight-desk, taste) arrive at the right moment instead of being forgotten. How the whole fleet works as one second brain, and which job each repository does, is in `docs/proposals/2026-11-29-the-second-brain.md`.
+
 ## Start here
 
 Read `CURRENT.md` first. It is generated from the registry, heartbeats, deployment records, and live canary evidence. `NOW.md` is the longer narrative maintained by the documentation steward; it is not the live operational authority.
