@@ -19,7 +19,7 @@
     "content-watcher",
     "inspirationhouse",
     "krish-clone",
-    "krish-raja",
+    "krishraja-site",
     "sendlinks"
   ],
   "pilots": [
@@ -38,8 +38,13 @@
     "internal-auditor",
     "strategist",
     "humour-engine",
+    "divergence-engine",
+    "dothinkdo",
     "ctrl-mindmake"
   ],
+  "renamed": {
+    "krish-raja": "krishraja-site"
+  },
   "families": [
     "repository-administration",
     "content",
@@ -67,7 +72,7 @@
       "actor": "Krish",
       "date": "2026-11-14",
       "extends": "plan:brain-repository-administration-v1",
-      "repositories": ["content-watcher", "inspirationhouse", "krish-clone", "krish-raja", "sendlinks"],
+      "repositories": ["content-watcher", "inspirationhouse", "krish-clone", "krishraja-site", "sendlinks"],
       "source": "control-center docs/audits/2026-11-14-fleet-integration/KRISH-ANSWERS.md (Batch 7, D24) and integration/SYNTHESIS.md I-33",
       "records": {}
     },
