@@ -1,6 +1,6 @@
 # The registry says what each repository really does, 2026-11-29
 
-Status: proposed, not ruled. A fleet read on 2026-11-29 (the one written up in `docs/proposals/2026-11-29-the-second-brain.md`) found registry rows that disagreed with their own repositories. No `Ruling (Krish, ...)` line is claimed here; each change below is a correction of a row to its repository's own current files, cited to the file and the read date, and widens nothing.
+Status: proposed, not ruled, and not applied. The registry rows below wait on Krish's yes; until then `state/fleet.yaml` and the rendered `capabilities.md` stay as they are on main (the judge panel on krishanraja/ai-harness#335 held that the always-read table may not change ahead of a ruling). A fleet read on 2026-11-29 (the one written up in `docs/proposals/2026-11-29-the-second-brain.md`) found registry rows that disagreed with their own repositories. No `Ruling (Krish, ...)` line is claimed here; each change below is a correction of a row to its repository's own current files, cited to the file and the read date, and widens nothing.
 
 ## Why
 

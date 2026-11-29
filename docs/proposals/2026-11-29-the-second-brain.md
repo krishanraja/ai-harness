@@ -66,7 +66,7 @@ Music stays his. music-watcher sits under "spark" because it serves his own maki
 
 ## Registry corrections made in the previous step
 
-The same read corrected the registry first (`docs/proposals/2026-11-29-registry-matches-the-repos.md`, `state/fleet.yaml`, `capabilities.md` regenerated), so the map above rests on rows that match their repositories:
+The same read found registry rows that disagree with their repositories; the corrections are proposed, not applied, in `docs/proposals/2026-11-29-registry-matches-the-repos.md` and wait on Krish's yes before `state/fleet.yaml` and `capabilities.md` change:
 
 - humour-engine: reads text for its comic mechanism and never writes or approves copy; its North Star was set on 2026-11-24 and is not measured yet.
 - control-center: the call line names `check_voice`, `get_drive_home`, `get_ai_answers`, `find_research`, `make_send_link`, the board tools and `get_engine_brief`, the idea bank's monthly read, and that every connector tool but `record_harness_observation` (and the taste pair, where served) reaches only his own account connections (claude.ai, ChatGPT, Codex), so any other session uses the engine protocol on its bearer, `/api/divergent/<caller>` and `/api/humour/<caller>`.

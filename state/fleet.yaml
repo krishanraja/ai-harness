@@ -89,9 +89,8 @@ repos:
     entry: AGENTS.md
     rules_files: [AGENTS.md, CLAUDE.md, docs/CAROUSEL-STANDARD.md]
     note: >-
-      Make Your Mind Up's one maker (every asset, the cuts, the research library; Ruling, Krish, 2026-11-26,
-      docs/proposals/2026-11-26-one-engine.md). Repository-scoped
-      skills under .agents/skills are deliberate and not drift: the engine is client-neutral
+      Current GitHub identity for the Mindmake Video Engine. Repository-scoped skills
+      under .agents/skills are deliberate and not drift: the engine is client-neutral
       by design.
 
   - name: contentarchives
@@ -263,9 +262,7 @@ repos:
     note: >-
       The fleet's one definition of humour, its prompts, ontology and validators. A registry
       specialist, admitted to the canon sync so the block humour-engine#1 adds stays current
-      (plan step 15). Its North Star was set by Krish on 2026-11-24 and is not measured until the
-      approved bounded live run and its human evaluation happen (read from humour-engine AGENTS.md and
-      docs/NORTH_STAR.md, 2026-11-29).
+      (plan step 15). Its North Star is drafted there and waits on Krish.
 
 adapters:
   - id: claude
@@ -435,16 +432,14 @@ registry:
     scope: in
     layer: hub
     role: Krish's one surface and the clock. The one list, the engine protocol, the North Star readers, the model routes.
-    capability: Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes. It also checks words in his name against his voice before they land (check_voice; control-center AGENTS.md, Rulings, Krish, 2026-11-07; read 2026-11-29).
-    call: The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first.
-    first_seen: "2026-11-29"
-    source: "control-center AGENTS.md (one voice check) and api/harness, read 2026-11-29; docs/proposals/2026-11-29-registry-matches-the-repos.md"
-    when: Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land.
+    capability: Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes.
+    call: The engine protocol on your engine's bearer, or the Control Center connector tools (get_venture_state, get_skill, divergent_*, report_to_taste_engine, record_harness_observation).
+    when: Anything needs Krish's yes, a live number, another venture's state, or a paid model route under a cap.
   - name: internal-auditor
     scope: in
     layer: keeper
     role: Keeper of the architecture map. Scores every repository, merges green pull requests, fixes, sweeps, and curates OS > Systems.
-    capability: Fixes code through its fix queue, merges your green pull requests, and routes work to the specialist that should do it. It also turns new screenshots in Ventures > Bugs & Issues and Control Center's red Systems items into fix-queue issues in the right repository (Rulings, Krish, 2026-11-23; read from internal-auditor AGENTS.md, 2026-11-29).
+    capability: Fixes code through its fix queue, merges your green pull requests, and routes work to the specialist that should do it.
     call: Open an issue labelled auditor-fix in your own repository; the fix queue takes it. Read docs/scorecards for where you stand.
     when: Something is broken that this session cannot fix, a red check is not yours, or your repository drifts from the map.
   - name: strategist
@@ -460,17 +455,15 @@ registry:
     role: Ideas outside the consensus, and a free score of how familiar any output is.
     capability: Scores a draft or a plan for sameness for free, and maps or challenges an angle (paid, capped).
     aliases: [divergent-thinker]
-    call: Control Center /api/divergent/<caller>, or the connector tools divergent_score and divergent_record (free) and divergent_run (paid, capped) where your session has them connected, in your own namespace.
-    when: A number is at U4 or U5 with nothing proposed, ideas keep coming back the same, an angle is about to be committed, or a draft feels familiar (the canon's Divergence rule, restated here so the row carries its own trigger). Score and record first (free); map or challenge only under the caps.
+    call: Control Center /api/divergent/<caller>, or the connector tools divergent_score and divergent_record (free) and divergent_run (paid, capped), in your own namespace.
+    when: The canon's Divergence rule says when.
   - name: humour-engine
     scope: in
     layer: specialist
     role: The fleet's one definition of humour, its prompts, ontology and validators.
-    capability: Reads any text for whether it lands as humour, by which mechanism, on which exact words and what context, and how sure anyone can be. It never writes, rewrites or approves copy; each caller keeps its own taste (read from humour-engine README and AGENTS.md rule 2, 2026-11-29). Supersedes "Makes copy funny the way Krish means it", which described something the repository never did, so no working route was retired (docs/proposals/2026-11-29-registry-matches-the-repos.md).
-    first_seen: "2026-11-29"
-    source: "humour-engine README.md (its diagram: never picks a house style or writes jokes) and AGENTS.md rule 2, read 2026-11-29"
+    capability: Makes copy funny the way Krish means it, and checks a joke against the definition.
     call: Control Center /api/humour/<caller> or the engine route /api/growth/engines/<slug>/humour, or the pinned package.
-    when: A line meant to be funny is about to go out, two versions of a joke need comparing, or public copy should be checked for how its humour reads.
+    when: Public copy should land with humour, or a line needs a humour check before it goes out.
   - name: answers-engine
     aliases: [AEO-Engine]
     scope: in
@@ -506,29 +499,25 @@ registry:
     layer: service
     venture: publication
     aliases: [video-compression]
-    role: Turns pasted links and files dropped in Krish's inspiration folders into readings, and is the fleet's one media fetcher.
-    capability: Reads a pasted post link, or a file dropped in the Inspiration folders (screenshots included), into a text reading and files it. It also fetches a post's media or audio for another repository (content-watch fetch, content-watch audio), the route music-watcher's AGENTS.md already sends sessions to (read from content-watcher AGENTS.md and docs/FALLBACKS.md, 2026-11-29; the build Krish asked for on 2026-10-24).
-    call: Control Center's inspiration queue, or content-engine api/watch, for a reading; for media or audio, run content-watch on the machine that holds the file (docs/FALLBACKS.md lists each platform's route).
-    first_seen: "2026-11-29"
-    source: "content-watcher AGENTS.md and docs/FALLBACKS.md, music-watcher AGENTS.md (Getting audio and media), read 2026-11-29"
-    when: A link or screenshot should become a reading Krish can use, or you need a post's media or audio.
+    role: Turns pasted links and screenshots into readings in Krish's inspiration folders.
+    capability: Reads a pasted post or screenshot and files the reading.
+    call: Control Center's inspiration queue, or content-engine api/watch.
+    when: A link or screenshot should become a reading Krish can use.
   - name: taste-engine
     aliases: [inspirationhouse]
     scope: in
     layer: service
     role: The taste ledger.
-    capability: Holds Krish's approved taste rules, by venture, and records each preference he states. It proposes rules from his own words, and only he approves them (read from taste-engine AGENTS.md rule 5, 2026-11-29).
+    capability: Holds Krish's approved taste rules, by venture, and records each preference he states.
     call: get_approved_taste and report_to_taste_engine through the Control Center connector.
     when: Before writing or designing for Krish, and whenever he states a preference.
   - name: krish-clone
     scope: in
     layer: service
     role: Krish's voice and likeness library.
-    capability: Holds the one registry of synthetic Krish voices and likenesses he approved (bound by sha256 and his words), and judges any generator's stills or video against his own photos (read from krish-clone docs/REGISTRY.md and AGENTS.md, 2026-11-29). Supersedes the route "content-engine's takes intake (board/_takesIn.ts)": that intake only quotes this registry's rule to a session, so the registry is the source and the intake keeps working (docs/proposals/2026-11-29-registry-matches-the-repos.md).
-    call: Read config/synthetic-approvals.json live from main (docs/REGISTRY.md), as content-engine's ve lint does; run `clone likeness --real <his photos> --clone <generated>` on his machine. Krish approves each entry on his own say-so whenever one is proposed (Ruling, Krish, 2026-11-15, in docs/REGISTRY.md); every ElevenLabs or HeyGen call needs his yes first (krish-clone AGENTS.md).
-    first_seen: "2026-11-29"
-    source: "krish-clone docs/REGISTRY.md, AGENTS.md and content-engine apps/control-plane/api/board/_takesIn.ts, read 2026-11-29"
-    when: Before any synthetic voice or face of Krish is generated, used or filed, and whenever a new generator is tried on his likeness.
+    capability: Supplies approved voice and likeness material for content.
+    call: content-engine's takes intake (board/_takesIn.ts).
+    when: A piece needs Krish's approved voice or likeness.
   - name: content-engine
     scope: in
     layer: producer
@@ -706,12 +695,8 @@ registry:
       `trackcard analyze <file.wav>` from its package, on the machine that holds the audio; its approved
       taste is read only, never written.
     when: >-
-      Only when Krish asks. The Ikigai's rule 8 protects music and football, so no session routes work to
-      music-watcher, or brings music into a venture's work, on its own initiative (read from
-      skills/krish-principles/references/ikigai-v5.md and music-watcher AGENTS.md, 2026-11-29). When he
-      asks: an audio file to measure, or a pattern for learning someone's taste only from what they approve.
-    first_seen: "2026-11-29"
-    source: "skills/krish-principles/references/ikigai-v5.md rule 8 and music-watcher AGENTS.md, read 2026-11-29; supersedes the trigger that offered music or a sound bed chosen against measured taste"
+      You need an audio file measured, music or a sound bed chosen against measured taste, or a pattern
+      for learning someone's taste only from what they approve.
   - name: personal-lorimer-pc-backup
     scope: personal
     aliases: [lorimer-pc-backup]
