@@ -21,10 +21,20 @@ export function isInertKnowledgeLine(file,line,sourceSeals) {
   }catch{return false}
 }
 export const POLICY = 'contract/repository-administration.json'
+// A renamed repository keeps its old name on records written before the rename
+// (append-only ledgers and dated acceptances are never rewritten); `renamed` maps that
+// name to a dated record whose `to` is the current one.
+export const currentName = (name, policy) => {
+  const r = policy?.renamed && Object.hasOwn(policy.renamed, name) ? policy.renamed[name] : null
+  return r ? (typeof r === 'string' ? r : r.to) : name
+}
 const STATUSES = new Set(['observed', 'candidate', 'accepted', 'rejected', 'superseded'])
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const policyAt = (root = ROOT) => {
   const policy = readJson(join(root, POLICY))
+  // Dated acceptances keep the names Krish approved; each is read through `renamed`.
+  for (const [name, r] of Object.entries(policy.renamed || {})) if (r.actor !== 'Krish' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '') || !r.source || !policy.acceptances[r.supersedes]) throw new Error(`invalid_rename:${name}`)
+  for (const a of Object.values(policy.acceptances)) a.repositories = a.repositories.map((n) => currentName(n, policy))
   const path = join(root, 'brain/acceptances.jsonl')
   if (existsSync(path)) for (const line of readFileSync(path, 'utf8').split('\n').filter(Boolean)) {
     const proof = JSON.parse(line)
@@ -51,14 +61,14 @@ export function validateKnowledge(record, policy) {
   if (!KNOWLEDGE_TYPES.has(record.type) || !STATUSES.has(record.status)) throw new Error('invalid_knowledge_state')
   if (typeof record.statement !== 'string' || record.statement.length < 12 || record.statement.length > 800 || leaks(record.statement) || /<!--|[\u0000-\u001f]/u.test(record.statement)) throw new Error('invalid_knowledge_statement')
   if (!record.scope || !['unknown', 'global', 'family', 'repository', 'workflow', 'task'].includes(record.scope.kind)) throw new Error('invalid_knowledge_scope')
-  if (['repository', 'workflow', 'task'].includes(record.scope.kind) && !policy.targets.includes(record.scope.repository)) throw new Error('unknown_knowledge_repository')
+  if (['repository', 'workflow', 'task'].includes(record.scope.kind) && !policy.targets.includes(currentName(record.scope.repository, policy))) throw new Error('unknown_knowledge_repository')
   if (record.scope.kind === 'family' && !policy.families.includes(record.scope.family)) throw new Error('unknown_knowledge_family')
   if (['workflow', 'task'].includes(record.scope.kind) && !/^[a-z0-9._:-]{1,100}$/.test(record.scope[record.scope.kind] || '')) throw new Error('invalid_knowledge_applicability')
   if (!Array.isArray(record.evidence_ids) || !record.evidence_ids.length || record.evidence_ids.some((x) => !/^[A-Za-z0-9._:#-]{1,160}$/.test(x))) throw new Error('missing_knowledge_evidence')
   if (record.status === 'accepted') {
     const approval = policy.acceptances[record.acceptance_ref]
     if (!approval || approval.actor !== 'Krish') throw new Error('knowledge_requires_owner_acceptance')
-    if (record.scope.repository && !approval.repositories.includes(record.scope.repository)) throw new Error('acceptance_outside_scope')
+    if (record.scope.repository && !approval.repositories.includes(currentName(record.scope.repository, policy))) throw new Error('acceptance_outside_scope')
     if (approval.records?.[record.id] !== seal(record)) throw new Error('acceptance_content_mismatch')
   }
   for (const k of ['conditions', 'uncertainties']) {
@@ -90,7 +100,7 @@ export function effectiveKnowledge(rows, { repository, workflow = null, task = n
     if (s.kind === 'unknown') return false
     if (s.kind === 'global') return true
     if (s.kind === 'family') return families.includes(s.family)
-    return s.repository === repository && (s.kind !== 'workflow' || s.workflow === workflow) && (s.kind !== 'task' || s.task === task)
+    return currentName(s.repository, policy) === repository && (s.kind !== 'workflow' || s.workflow === workflow) && (s.kind !== 'task' || s.task === task)
   }
   const relevant = [...latest.values()].filter(applies)
   const accepted = relevant.filter((r) => r.status === 'accepted' && policy.acceptances[r.acceptance_ref]?.repositories.includes(repository))
@@ -120,7 +130,7 @@ export function effectiveKnowledge(rows, { repository, workflow = null, task = n
 export function observationKnowledge(observation, policy) {
   if (!observation.id || !observation.quote) return null
   if (!new Set(['ruling', 'correction', 'failure', 'successful_pattern', 'preference', 'friction', 'revert', 'contradiction', 'repeated_manual_step', 'missed_trigger', 'false_trigger']).has(observation.class)) return null
-  const repository = observation.source === 'harness-inbox' && observation.schema_version !== 2 ? null : policy.targets.includes(observation.repo) ? observation.repo : null
+  const repository = observation.source === 'harness-inbox' && observation.schema_version !== 2 ? null : policy.targets.includes(currentName(observation.repo, policy)) ? observation.repo : null
   const type = observation.knowledge_type || ({ ruling: 'requirement', correction: 'requirement', preference: 'preference', successful_pattern: 'procedure' }[observation.class] || 'hypothesis')
   const statement = redact(observation.quote).replace(/\s+/g, ' ').trim().slice(0, 800)
   if (statement.length < 12) return null

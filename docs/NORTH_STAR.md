@@ -4,6 +4,8 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-11-14
 
+Serves: Ikigai rule 8 and the purpose's "see what is coming before it is obvious", through attention handed back: every correction learned once frees Krish's hours for taste, rooms and the passions rule 8 protects.
+
 > By 30 November 2026, no AI working for Krish, in any client or repository, needs the same correction twice: every ruling is learned once, shipped everywhere and proven by a canary.
 >
 > By 30 November 2026, the harness also lets a fleet of agents run Mindmake's daily operations to his standard, so his hours go only to taste, rooms and decisions.

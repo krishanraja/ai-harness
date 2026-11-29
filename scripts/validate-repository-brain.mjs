@@ -9,7 +9,7 @@ const approved=new Set(Object.values(policy.acceptances).filter(a=>a.actor==='Kr
 // I-33 (Ruling, Krish, 2026-11-14, D24): the five repositories that had no
 // administered closeout fold join the targets by name. The four growth engines
 // follow only after each passes its own fold tests.
-const FLEET_KIT=['content-watcher','inspirationhouse','krish-clone','krish-raja','sendlinks']
+const FLEET_KIT=['content-watcher','inspirationhouse','krish-clone','krishraja-site','sendlinks']
 if(policy.targets.length!==18 || FLEET_KIT.some(t=>!policy.targets.includes(t)||policy.excluded.includes(t)) || policy.targets.some(t=>!approved.has(t)) || policy.targets.includes('mindmake') || !policy.excluded.includes('mindmake')) throw new Error('admission_policy_drift')
 for(const t of policy.targets) if(!profiles().some(p=>p.repository===t)) throw new Error(`admitted_target_without_profile:${t}`)
 // The publisher's write scope is only what a dated owner approval granted: the
