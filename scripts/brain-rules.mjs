@@ -202,7 +202,7 @@ export function extract(root = HARNESS) {
   return { contractRules, skillSections }
 }
 
-// ------------------------------------------------------------------ backfill
+// backfill
 /**
  * The commit that introduced this exact text.
  *
@@ -304,7 +304,7 @@ function toYaml({ contractRules, skillSections }, prior, noGit = false) {
   return L.join('\n')
 }
 
-// --------------------------------------------------------------------- check
+// check
 /**
  * The gate. Every rule needs an entry, every entry needs a rule, and an entry
  * whose text changed needs a source that is not the one it had before the edit.
@@ -378,7 +378,7 @@ export function check(ledgerText, root = HARNESS) {
   return { problems, counts: { contract_rules: live.contractRules.length, skill_sections: live.skillSections.length } }
 }
 
-// ------------------------------------------------------------------- revise
+// revise
 /**
  * Record a reviewed change to the canon in brain/rules.yaml, in place.
  *
@@ -551,7 +551,7 @@ export function revise(ledgerText, root = HARNESS, { kind, ref, today = TODAY, s
   return { text, changed, added, superseded }
 }
 
-// ---------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   if (has('--extract')) {

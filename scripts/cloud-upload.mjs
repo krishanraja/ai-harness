@@ -166,7 +166,7 @@ export function canaryReport({ release, surface, results, evidence }) {
   }
 }
 
-// ---------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const port = Number(flag('--port') || 9222)

@@ -96,7 +96,7 @@ try {
   test('housekeeping has no immediate delivery path', !readFileSync('scripts/steward-housekeeping.mjs', 'utf8').includes('deliverPending'))
 } finally { rmSync(digestRoot, { recursive: true, force: true }) }
 
-// --------------------------------------------------------------- housekeeping
+// housekeeping
 const today = '2026-10-20'
 const green = { statuses: { 'harness/judge': 'success' }, runs: [{ name: 'validate', status: 'completed', conclusion: 'success' }, { name: 'judge', status: 'completed', conclusion: 'success' }] }
 const change = (o) => ({ number: 140, draft: true, created_at: '2026-10-18T21:40:00Z', head: { ref: 'harness/change-2026-10-18-pattern-close-on-a-move', sha: 'abc' }, ...o })

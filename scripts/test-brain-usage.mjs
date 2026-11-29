@@ -27,7 +27,7 @@ const t = (name, fn) => {
 }
 const assert = (cond, msg) => { if (!cond) throw new Error(msg) }
 
-// ------------------------------------------------------------------ fixture
+// fixture
 // Three live rules, one superseded, two chapters of one skill. The superseded
 // entry is the one that matters: a closed rule must never be counted as a dead
 // zone, or every retirement would open a finding for retiring something.
@@ -99,7 +99,7 @@ const fixture = () => {
 }
 const lines = (root) => (existsSync(join(root, LEDGER)) ? readFileSync(join(root, LEDGER), 'utf8').trim().split('\n').filter(Boolean) : [])
 
-// -------------------------------------------------------------------- cases
+// cases
 t('the fixture parses into 5 live rules and 1 closed one', () => {
   const root = fixture()
   assert(liveRules(root).length === 5, `expected 5 live, got ${liveRules(root).length}`)
@@ -207,7 +207,7 @@ t('the id depends on the ref, the producer and the rule', () => {
   assert(usageId(base) !== usageId({ ...base, rule_id: 'r2' }), 'a different rule must be a different citation')
 })
 
-// -------------------------------------------------------------------- report
+// report
 for (const d of cleanup) { try { rmSync(d, { recursive: true, force: true }) } catch {} }
 if (failures) { console.error(`\n${failures} failing case(s).`); process.exit(1) }
 console.log('\nBRAIN USAGE OK')

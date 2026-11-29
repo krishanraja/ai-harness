@@ -2,6 +2,10 @@
 
 Canonical source for Krish Raja's cross-client AI operating contract, personalized skills, routing rules, evaluations, and release artifacts.
 
+## What it does for Krish
+
+The harness is the brain structure of Krish's AI second brain: one operating contract, one routing contract and 35 skills, shipped identically to every AI that works for him, so a ruling he types once is learned everywhere and checked by hash on every copy. Of his three jobs it serves organise the mundane: its number is the corrections he had to give twice in a week, driven to zero, and every correction never repeated is attention handed back for taste, rooms and the passions Ikigai rule 8 protects. The neighbours table (`skills/krish-principles/references/capabilities.md`) brings the creative specialists in at the right moment, and `docs/proposals/2026-11-29-the-second-brain.md` maps every repository to its job.
+
 **This repository is public.** Anything committed here is readable by anyone and indexed permanently, so nothing in it is private. Krish chose to publish his ikigai, venture objectives, pricing and revenue here and in `krishanraja/control-center` (Ruling, Krish, 2026-10-05). control-center has been private since 2026-10-15; what it still publishes is `KRISH.md` and `PORTFOLIO.md`, at https://controlcenter.krishraja.com/api/canon/KRISH.md and beside it. Two limits still hold: no credentials, secret names or infrastructure identifiers, and no other person's personal details.
 
 ## Who Krish is

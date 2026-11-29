@@ -1,0 +1,3 @@
+Status: scripts/north-star.mjs now works out the state line's week_target from the ladder in docs/NORTH_STAR.md and its urgency from contract/north-star-metric.md for every measured week, so a measured reading no longer keeps an earlier "not measured" reason, U4 or the 2 November target of 18. Against today's ledger it reads 29 in the week of 16 November against a target of 3, after 21 against 8 the week before: U5, under 40% two weeks running. scripts/test-north-star.mjs holds that case.
+Next: the next steward or observation intake run on main writes the U5 state line into NOW.md, which puts the strategist's recovery plays in motion.
+North Star check (2026-11-29): holds.

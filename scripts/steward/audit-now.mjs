@@ -202,7 +202,7 @@ export function renderReport(report) {
   return out.join('\n') + '\n'
 }
 
-// ------------------------------------------------------------------ readers
+// readers
 
 function localInputs(dir) {
   const git = (...a) => { try { return execFileSync('git', a, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return '' } }
