@@ -5,6 +5,42 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-11-30
+
+- stamped: `NOW.md` audit findings fixed (`where_too_many`, `old_dated_claims`): "Where it is right now" cut from 17 bullets to 7, the 16 older ones rolled below; the pending-items line now says it is carried forward and not rechecked; head moved to 1ba8c5c.
+
+- rolled from NOW.md: the fleet is written up as one second brain (docs/proposals/2026-11-29-the-second-brain.md): two brain structures, the engines, the four consultants, every in-scope repository mapped to one of Krish's three jobs, and the registry corrections it proposes (not applied until Krish says yes); README gains a short "What it does for Krish" section pointing to it. No contract, routing rule, scope or North Star changed. (2026-11-29)
+
+- rolled from NOW.md: the registry rows for humour-engine, control-center, divergence-engine, content-watcher, music-watcher, krish-clone, taste-engine, internal-auditor and content-engine now say what each repository really does and how to call it, checked against each repository's files; capabilities.md is regenerated (docs/proposals/2026-11-29-registry-matches-the-repos.md). No scope changed. (2026-11-29)
+
+- rolled from NOW.md: documentation checked against the code. README now opens with what the harness does for Krish: the brain structure of his second brain, serving organise the mundane. evals/README.md had stale case counts (613 and 767, now 774 and 919 across 33 suites each) and wrongly said the behaviour cases were never run; it now names the held-out runner and points to the canary contract instead of repeating its retirement story. Decorative banner rules came off 118 comment lines in 26 scripts, their words kept; the closeout hook and codex_thread copies, which ship byte for byte to other repositories, were left alone. Every relative link resolves; the backticked paths that do not resolve here are in other repositories, on the worker or are history. (2026-11-29)
+
+- rolled from NOW.md: under Krish's ruling, apple-design loads beside krish-design (and, by the same principle, ux-foundations) as a contrarian second voice on Apple-platform work, and the owner decides. On the rerun the trigger suite scores precision 1.00 and recall 1.00 across 30 cases, 8 of them unseen; the behaviour suite passes 23 of 23 after the historical-label fix. The candidate stays inactive. North Star note: the ruling is recorded once in the acting commit. (2026-11-25)
+
+- rolled from NOW.md: the blind trigger suite failed the gate (precision 0.77 against the 0.95 bar, recall 1.00). All three false positives were co-loads beside the right owner: two beside krish-design, one beside ux-foundations. The behaviour suite passed 23 of 23 with no hard failures. Details are in docs/proposals/2026-11-25-apple-design.md. The candidate stays inactive. North Star note: nothing was admitted. (2026-11-25)
+
+- rolled from NOW.md: fixes for the always-load skip and framework claims are in the candidate. The krish-design routing change is staged in the proposal for the admission commit, because apple-design is not served yet. Canary round 2: the iPad design review that failed before now loads apple-design; the iPhone onboarding review loaded nothing; the web page correctly left it out. krish-design itself loaded in 0 of 3 design prompts (harness observation 364). The candidate stays inactive. North Star note: nothing admitted, and the krish-design miss is logged once. (2026-11-25)
+
+- rolled from NOW.md: `apple-design` (from dickwu/apple-design-skill at `91e1566`) is staged as an inactive candidate under `candidates/apple-design/`, with upstream bytes unchanged, a harness wrapper that narrows its trigger to Apple-guidance questions, held-out suites, a manifest at `release_eligible: false` and a staged routing paragraph (`docs/proposals/2026-11-25-apple-design.md`). It is also a project skill in krishanraja/software-qa (`6a46242`). Not served by `get_skill`. North Star note: this work does not move the corrections number and is staged so it cannot add a mis-route. (2026-11-25)
+
+- rolled from NOW.md: the baseline comparison ran. Detection on a planted-defect screen was equal (7 of 7 in both arms). Citation accuracy was not: with the skill, 14 of 14 quotes were verbatim from the cited page; without it, 0 of 10 were. Behaviour: 23 of 23 with the skill, 8 of 23 without. Canary: 2 of 3 passed. The iPad design review did not load apple-design beside krish-design, so the ruling needs a routing line before admission. The candidate stays inactive. North Star note: nothing admitted. (2026-11-25)
+
+- rolled from NOW.md: krish-design's description now leads with ordinary review and redesign words and names apple-design as the Apple second voice. Blind routing precision went from 0.90 to 0.947, with recall 1.00 both times. Canary round 3 passed 4 of 4: the iPad and iPhone design reviews loaded krish-design then apple-design, the web review loaded krish-design only, and the control loaded nothing. apple-design is admitted as production skill 35: it moved to skills/, its suites to evals/, and the registry, routing contract, both cloud routing texts, routing cases, harness suite checks and rule ledger are all updated. North Star note: one correction (the second-voice ruling) is now enforced by routing rather than by memory. (2026-11-25)
+
+- rolled from NOW.md: krish-principles, strategy-brief, krish-design, krish-content-marketer and mindmake each name krishanraja/strategist at the place they already route work, per docs/proposals/2026-11-28-skills-name-the-strategist.md. (2026-11-28)
+
+- rolled from NOW.md: The insight-desk collision rule names the strategist as the grader of each idea a sheet returns (`qualify from-sheet`), so it agrees with the strategist rule added in #331. (2026-11-28)
+
+- rolled from NOW.md: The cloud routing and the neighbours table send any strategy job, big or small, to the strategist's router (`src/cli.ts route`) and its MVP gate (`qualify check`), per docs/proposals/2026-11-28-strategist-on-demand.md. (2026-11-28)
+
+- rolled from NOW.md: with Krish's yes, krishanraja/software-qa's vendored upstream apple-design copy (131 files) is replaced by a one-file pointer that loads the live skill and its references through get_skill (dfa149d). One home now holds the skill, and the candidate record is updated. (2026-11-25)
+
+- rolled from NOW.md: software-qa's registry row, the rendered neighbours table, the cloud routing and the experience quality contract now send every build to software-qa: its UI library before writing UI from scratch, its floor scan and render before presenting. No skill text changed; krish-design keeps taste and approval (docs/proposals/2026-11-27-software-qa-build-floor.md). (2026-11-27)
+
+- rolled from NOW.md: content-engine makes every Make Your Mind Up asset (carousels, memes, Notes and captions included) and growth-makeyourmindup only grows the channel, in state/fleet.yaml, the neighbours table and content-corpus's collision rules, per Krish's ruling of 2026-11-26 (docs/proposals/2026-11-26-one-engine.md). (2026-11-26)
+
+- rolled from NOW.md: apple-design is admitted as production skill 35, a contrarian second voice beside krish-design; krish-design's trigger now leads with ordinary review and redesign words, which took blind routing precision from 0.90 to 0.947 with recall 1.00, and canary round 3 passed 4 of 4. The Perplexity account text changed, so one paste is owed there. (2026-11-25)
+
 ## 2026-11-28
 
 - stamped: `NOW.md` audit findings fixed (`where_too_many`, `unfolded_notes`, `old_dated_claims`): "Where it is right now" cut to 7 bullets, the 4 older ones rolled below; head moved to 794b774; heading lines removed from seven malformed 2026-11-25 closeout notes so the fold can place them.
