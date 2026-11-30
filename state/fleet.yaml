@@ -544,7 +544,7 @@ registry:
     scope: in
     layer: service
     role: Krish's voice and likeness library.
-    capability: Holds the one registry of synthetic Krish voices and likenesses he approved (bound by sha256 and his words), and judges any generator's stills or video against his own photos (read from krish-clone docs/REGISTRY.md and AGENTS.md, 2026-11-29). Supersedes the route "content-engine's takes intake (board/_takesIn.ts)": that intake only quotes this registry's rule to a session, so the registry is the source and the intake keeps working (docs/proposals/2026-11-29-registry-matches-the-repos.md).
+    capability: Holds the one registry of synthetic Krish voices and likenesses he approved (bound by sha256 and his words), and judges any generator's stills or video against his own photos (read from krish-clone docs/REGISTRY.md and AGENTS.md, 2026-11-29). Supersedes the route "content-engine's takes intake (board/_takesIn.ts)"; that intake only quotes this registry's rule to a session, so the registry is the source and the intake keeps working (docs/proposals/2026-11-29-registry-matches-the-repos.md).
     call: Read config/synthetic-approvals.json live from main (docs/REGISTRY.md), as content-engine's ve lint does; run `clone likeness --real <his photos> --clone <generated>` on his machine. Krish approves each entry on his own say-so whenever one is proposed (Ruling, Krish, 2026-11-15, in docs/REGISTRY.md); every ElevenLabs or HeyGen call needs his yes first (krish-clone AGENTS.md).
     first_seen: "2026-11-29"
     source: "krish-clone docs/REGISTRY.md, AGENTS.md and content-engine apps/control-plane/api/board/_takesIn.ts, read 2026-11-29"
