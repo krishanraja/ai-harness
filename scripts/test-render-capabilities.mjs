@@ -6,7 +6,7 @@
  *   node scripts/test-render-capabilities.mjs
  */
 import assert from 'node:assert/strict'
-import { registryProblems, renderCapabilities, renderVentures } from './render-capabilities.mjs'
+import { registryProblems, renderCapabilities, renderVentures, strictYamlProblems } from './render-capabilities.mjs'
 
 const row = (over = {}) => ({ name: 'demo', scope: 'in', layer: 'specialist', capability: 'Does a thing.', call: 'An issue.', when: 'You need the thing.', ...over })
 const fleet = (registry, repos = [{ name: 'demo' }]) => ({ registry, repos })
@@ -43,5 +43,12 @@ ok('the table lists in-scope rows by layer and names the rest as outside', () =>
   assert.match(t, /\| p\/ipe \| a \/ b \|/)
   assert.match(t, /Outside the OS[\s\S]*mine/)
   assert.doesNotMatch(t.split('## Outside the OS')[0], /\| mine \|/)
+})
+ok('a plain value holding ": " or " #" fails, as a strict YAML reader would', () => {
+  assert.match(strictYamlProblems('  - name: demo\n    capability: Reads (a.ts)": that intake quotes it')[0], /line 2/)
+  assert.match(strictYamlProblems('    when: always #now')[0], /line 1/)
+})
+ok('quoted, folded and colon-free values pass the strict check', () => {
+  assert.deepEqual(strictYamlProblems("  - name: demo\n    source: \"a: b\"\n    call: 'x: y'\n    when: >-\n      a: b\n    role: plain words, 12:30 is fine"), [])
 })
 console.log(`\n${n} registry checks passed`)

@@ -71,6 +71,25 @@ export function renderVentures(registry) {
   }, null, 2) + '\n'
 }
 
+/**
+ * Lines a strict YAML reader refuses but scripts/lib/yaml.mjs accepts. A plain
+ * (unquoted) value may not hold ": " or " #": the yaml package the internal
+ * auditor reads this file with stops on the first, and drops the rest of the line
+ * as a comment on the second. On 30 Nov 2026 one such colon stopped the auditor's
+ * nightly fleet scan three times while every check here passed. Pure.
+ */
+export function strictYamlProblems(text) {
+  const out = []
+  String(text).split('\n').forEach((line, i) => {
+    const m = /^\s*(?:-\s+)?[A-Za-z_][\w-]*:\s+(.*)$/.exec(line)
+    if (!m) return
+    const v = m[1].trimEnd()
+    if (!v || /^['"|>\[{&*!#]/.test(v)) return
+    if (/:\s/.test(v) || / #/.test(v)) out.push(`state/fleet.yaml line ${i + 1}: an unquoted value holds ": " or " #", which a strict YAML reader refuses; reword it or quote it`)
+  })
+  return out
+}
+
 /** Problems with the registry against the canon surfaces. Pure. Errors fail; warnings are said. */
 export function registryProblems(fleet) {
   const errors = [], warnings = []
@@ -102,8 +121,10 @@ export function registryProblems(fleet) {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
-  const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
-  const { errors, warnings } = registryProblems(fleet)
+  const fleetText = readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8')
+  const fleet = parseYaml(fleetText)
+  const { errors: rowErrors, warnings } = registryProblems(fleet)
+  const errors = [...strictYamlProblems(fleetText), ...rowErrors]
   for (const w of warnings) console.log(`warn  ${w}`)
   if (errors.length) { for (const e of errors) console.error(`FAIL  ${e}`); process.exit(1) }
   // Two checked renderings of the one registry: the neighbours table and the venture map.
