@@ -4,6 +4,20 @@
 
 Read this before you build or decide anything (Krish, 2026-11-24: "every single repo must be able to understand what other repos (capabilities) exist around it so collaboration is proactive at all times"). When your work matches a row's **When**, call that repository through its **How to call** instead of doing its job yourself. A call goes through that repository's own walls and widens nothing you may post, send or spend. The routes are as recorded in the registry on 2026-11-24 or later; a route that fails is a finding, so open an `auditor-fix` issue in your own repository naming it, and the internal auditor corrects the registry. Ventures are listed here as neighbours, not in priority order: read the order live from Control Center's PORTFOLIO.md.
 
+## Who to call, by moment
+
+Specialists come in when the job needs them, not only at the start (Krish, 2026-12-01; docs/proposals/2026-12-01-specialists-on-call.md). The lines come from each registry row's `moments` in state/fleet.yaml, rendered by `scripts/render-capabilities.mjs`, which fails a non-product row with none (`scripts/test-render-capabilities.mjs`). At each moment below, read the **When** of every repository on its line and call only the ones that fit, through their **How to call**: the line is where to look, not a list to call, and the narrowest owner still wins. strategy-brief step 7 says how the ones called are recorded. A growth engine or a divergence namespace is your own venture's only, never another venture's. A call at handoff prepares; sending, posting or spending still waits on Krish's yes. A line is not a priority order: read that live from Control Center's PORTFOLIO.md. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.
+
+| Moment | Check these |
+|---|---|
+| Before you decide what to do (plan) | ai-harness, control-center, strategist, divergence-engine, answers-engine, content-watcher, content-engine, growth-makeyourmindup, growth-mindmake, growth-heartside, growth-full-time, growth-legibility, claude-archive |
+| While you make it (make) | software-qa, content-watcher, taste-engine, krish-clone, content-engine |
+| Before anyone sees it (check) | control-center, divergence-engine, humour-engine, software-qa, krish-clone |
+| When something leaves the session (handoff) | control-center, internal-auditor, filearchives, sendlinks |
+| When you close out (close) | ai-harness, internal-auditor, taste-engine |
+
+On no moment line: music-watcher (Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music)
+
 ## Doctrine
 
 | Repository | What it can do for you | How to call it | When |

@@ -1,0 +1,3 @@
+Status: every in-scope specialist, service, producer, hub and keeper in the registry now carries the moments it is called at (plan, make, check, handoff, close); the neighbours table opens with "Who to call, by moment"; strategy-brief names the specialists that fit in the plan and verification-loop checks they had their say; software-qa joins the canon sync (excluded from the publisher until Krish accepts it by name). docs/proposals/2026-12-01-specialists-on-call.md.
+Next: once released, read one fresh session's plan for a named specialist from the roster, and land claude-archive's canon sync pull request once its vault fix is on main.
+North Star check (2026-12-01): holds.

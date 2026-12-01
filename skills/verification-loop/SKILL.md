@@ -96,6 +96,11 @@ Model self-review is supplemental. It may propose where to look; it cannot indep
 - Ask Krish only for the decisive personal taste or intent judgment that cannot be established objectively.
 - Record objective evidence and subjective judgment separately; never make Krish repeat deterministic checks or let model taste certify his taste.
 
+### Specialists who should have had their say
+
+- Check the specialists the plan named were called, and read the roster's check line in `krish-principles/references/capabilities.md` ("Who to call, by moment"; Control Center `get_skill` serves it) for one the plan missed whose **When** fits what was made. Each specialist's own rule stays in its own home; this only checks it ran.
+- A specialist's verdict is evidence for this report, never a pass on its own; one that should have been called and was not is a `not run`, never a silent pass.
+
 ## Correction loop
 
 1. Run the planned checks.
