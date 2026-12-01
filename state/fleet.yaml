@@ -579,7 +579,7 @@ registry:
     moments: [plan, make]
     venture: publication
     role: Make Your Mind Up's one maker, the video engine, the research library.
-    capability: Makes every Make Your Mind Up asset (articles, cuts, carousels, memes, Notes, captions, covers and thumbnails), and finds or files research. Since 2026-11-26, replacing hero pieces only (Ruling, Krish, 2026-11-26; docs/proposals/2026-11-26-one-engine.md).
+    capability: Makes every Make Your Mind Up asset (articles, cuts, carousels, memes, Notes, captions, covers and thumbnails), not only the hero pieces, since 2026-11-26 (Ruling, Krish, 2026-11-26; docs/proposals/2026-11-26-one-engine.md), and finds or files research. Its video engine (ve) matches each cut to a template Krish rated, his board pick first, sets captions in Outfit, cuts away to a full frame on a phrase and bleeps profanity.
     call: Control Center's ideas gate; find_research and add_piece_material for the research library.
     when: A Make Your Mind Up piece is made, or research should be found before paying for it.
   - name: growth-makeyourmindup
