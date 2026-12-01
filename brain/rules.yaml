@@ -4082,7 +4082,7 @@ skill_sections:
   - id: strategy-brief.build-the-route
     file: skills/strategy-brief/SKILL.md
     heading: "Build the route"
-    text_sha: "01fc15df4272"
+    text_sha: "f1e41800cb06"
     first_seen: "2026-09-07"
     source:
       kind: proposal
@@ -4105,6 +4105,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-12-01-specialists-on-call.md"
           sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
+      - text_sha: "01fc15df4272"
+        valid_until: "2026-12-01"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-01-specialists-on-call.md"
+          sha256: "A4470A83FB396C801173C936392F86C9C3977154E651D63BC440FF3EE63CECF2"
     status: live
   - id: strategy-brief.full-brief-format
     file: skills/strategy-brief/SKILL.md
@@ -4673,12 +4679,12 @@ skill_sections:
   - id: verification-loop.select-checks-by-artifact
     file: skills/verification-loop/SKILL.md
     heading: "Select checks by artifact"
-    text_sha: "e032868b0dd6"
+    text_sha: "6984b769eff2"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-01-specialists-on-call.md"
-      sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
+      sha256: "A4470A83FB396C801173C936392F86C9C3977154E651D63BC440FF3EE63CECF2"
     history:
       - text_sha: "3c3df845de45"
         valid_until: "2026-09-15"
@@ -4703,6 +4709,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
           sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
+      - text_sha: "e032868b0dd6"
+        valid_until: "2026-12-01"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-01-specialists-on-call.md"
+          sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
     status: live
   - id: verification-loop.correction-loop
     file: skills/verification-loop/SKILL.md
