@@ -44,68 +44,72 @@ strategist, filearchives, software-qa, content-watcher, krish-clone, claude-arch
 
 ## The exact writes the judge panel does not read
 
-The panel reads contract/, skills/ and brain/ and the files they cite. These two data files change too; their added lines are below, verbatim, so the whole change can be replayed from this file. scripts/render-capabilities.mjs and scripts/test-render-capabilities.mjs are cited from capabilities.md, so the panel reads them directly.
+The panel reads contract/, skills/ and brain/ and the files they cite. Two data files change too; their changes are below, read from the files at this change's head, so the whole change can be replayed from here. `scripts/render-capabilities.mjs` and `scripts/test-render-capabilities.mjs` are cited from capabilities.md, so the panel reads them directly.
 
-`state/fleet.yaml` (git diff origin/main, added lines):
+`state/fleet.yaml`, the `moments` (or `moments_exempt`) each registry row gains, and nothing else on those rows:
 
-```diff
-+  - name: software-qa
-+    canon_target: AGENTS.md
-+    entry: CLAUDE.md
-+    rules_files: [AGENTS.md]
-+    note: >-
-+      The UI library and the build floor every build checks against, and venture QA evidence. A
-+      registry specialist and the one specialist that did not carry the canon block, so a session
-+      started there never learned the Neighbours rule or the on-call roster. Admitted to the canon
-+      sync on the same terms as humour-engine and divergence-engine, at Krish's ask of 2026-12-01
-+      that every specialist can be brought into any session. Out of the repository administration
-+      publisher until Krish accepts it there by name.
-+    moments: [plan, close]
-+    moments: [plan, check, handoff]
-+    moments: [handoff, close]
-+    moments: [plan]
-+    moments: [plan, check]
-+    moments: [check]
-+    moments: [plan]
-+    moments: [handoff]
-+    moments: [make, check]
-+    moments: [handoff]
-+    moments: [plan, make]
-+    moments: [make, close]
-+    moments: [make, check]
-+    moments: [plan, make]
-+    moments: [plan]
-+    moments: [plan]
-+    moments: [plan]
-+    moments: [plan]
-+    moments: [plan]
-+    moments: [plan]
-+    moments_exempt: >-
-+      Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.
+| Registry row | moments |
+|---|---|
+| ai-harness | plan, close |
+| control-center | plan, check, handoff |
+| internal-auditor | handoff, close |
+| strategist | plan |
+| divergence-engine | plan, check |
+| humour-engine | check |
+| answers-engine | plan |
+| filearchives | handoff |
+| software-qa | make, check |
+| sendlinks | handoff |
+| content-watcher | plan, make |
+| taste-engine | make, close |
+| krish-clone | make, check |
+| content-engine | plan, make |
+| growth-makeyourmindup | plan |
+| growth-mindmake | plan |
+| growth-heartside | plan |
+| growth-full-time | plan |
+| growth-legibility | plan |
+| claude-archive | plan |
+| music-watcher | none (moments_exempt: Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.) |
+
+`state/fleet.yaml`, the new canon surface under `repos` (the whole entry):
+
+```yaml
+  - name: software-qa
+    canon_target: AGENTS.md
+    entry: CLAUDE.md
+    rules_files: [AGENTS.md]
+    note: >-
+      The UI library and the build floor every build checks against, and venture QA evidence. A
+      registry specialist and the one specialist that did not carry the canon block, so a session
+      started there never learned the Neighbours rule or the on-call roster. Admitted to the canon
+      sync on the same terms as humour-engine and divergence-engine, at Krish's ask of 2026-12-01
+      that every specialist can be brought into any session. Out of the repository administration
+      publisher until Krish accepts it there by name.
 ```
 
-`docs/steward/fleet.json` (added lines):
+`docs/steward/fleet.json`, the new steward entry (the whole entry):
 
-```diff
-+    },
-+    {
-+      "name": "software-qa",
-+      "product": "software-qa (the UI library, the build floor and venture QA evidence)",
-+      "docs_roots": [
-+        "docs"
-+      ],
-+      "state_doc": "NOW.md",
-+      "history_dir": "docs/history",
-+      "truth_files": [
-+        "docs/NORTH_STAR.md"
-+      ],
-+      "docs_check": null,
-+      "rules_files": [
-+        "AGENTS.md"
-+      ],
-+      "write_allowlist": [
-+        "**/*.md"
-+      ]
+```json
+{
+  "name": "software-qa",
+  "product": "software-qa (the UI library, the build floor and venture QA evidence)",
+  "docs_roots": [
+    "docs"
+  ],
+  "state_doc": "NOW.md",
+  "history_dir": "docs/history",
+  "truth_files": [
+    "docs/NORTH_STAR.md"
+  ],
+  "docs_check": null,
+  "rules_files": [
+    "AGENTS.md"
+  ],
+  "write_allowlist": [
+    "**/*.md"
+  ]
+}
 ```
 
 ## Not in this change

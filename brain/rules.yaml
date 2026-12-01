@@ -4087,7 +4087,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-01-specialists-on-call.md"
-      sha256: "51709DAB0D6457D00D42743F2668EBB683A1DD4A23B780AB4D4EEACC90BF1D71"
+      sha256: "61024F4F4E51D85E871C333744C0B5E989D8138ED16D41A55BFE0D34FC36F1C3"
     history:
       - text_sha: "e04a9cda2bda"
         valid_until: "2026-11-18"
@@ -4672,7 +4672,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-01-specialists-on-call.md"
-      sha256: "51709DAB0D6457D00D42743F2668EBB683A1DD4A23B780AB4D4EEACC90BF1D71"
+      sha256: "61024F4F4E51D85E871C333744C0B5E989D8138ED16D41A55BFE0D34FC36F1C3"
     history:
       - text_sha: "3c3df845de45"
         valid_until: "2026-09-15"
