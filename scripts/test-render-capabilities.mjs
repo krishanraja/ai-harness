@@ -65,6 +65,15 @@ ok('the roster lists each moment in session order with its repositories, before 
   assert.doesNotMatch(roster, /\(make\)|\(handoff\)|shop/)
   assert.match(roster, /add_repo/)
 })
+ok('an exempt row needs its reason, may not also carry moments, and is named on no line', () => {
+  assert.deepEqual(registryProblems(fleet([row({ moments: undefined, moments_exempt: 'Rule 8 protects it.' })])).errors, [])
+  assert.match(registryProblems(fleet([row({ moments: undefined, moments_exempt: ' ' })])).errors.join(), /must say why/)
+  assert.match(registryProblems(fleet([row({ moments_exempt: 'Rule 8.' })])).errors.join(), /never both/)
+  const t = renderCapabilities([row({ name: 'early', moments: ['make'] }), row({ name: 'music', moments: undefined, moments_exempt: 'Rule 8 protects music.' })])
+  const roster = t.split('## Who to call, by moment')[1].split('\n## ')[0]
+  assert.doesNotMatch(roster, /\| music/)
+  assert.match(roster, /On no moment line: music \(Rule 8 protects music\)/)
+})
 ok('a plain value holding ": " or " #" fails, as a strict YAML reader would', () => {
   assert.match(strictYamlProblems('  - name: demo\n    capability: Reads (a.ts)": that intake quotes it')[0], /line 2/)
   assert.match(strictYamlProblems('    when: always #now')[0], /line 1/)

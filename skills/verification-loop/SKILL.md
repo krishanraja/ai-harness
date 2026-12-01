@@ -98,7 +98,7 @@ Model self-review is supplemental. It may propose where to look; it cannot indep
 
 ### Specialists who should have had their say
 
-- Check the plan's named specialists were called, and run down the roster's check line in `krish-principles/references/capabilities.md` ("Who to call, by moment"; Control Center `get_skill` serves it) for any the plan missed: the build floor for anything a person will look at, the voice check for words in Krish's name, the humour read for a line meant to be funny, the sameness score for an angle about to be committed, the likeness registry for a synthetic Krish.
+- Check the specialists the plan named were called, and read the roster's check line in `krish-principles/references/capabilities.md` ("Who to call, by moment"; Control Center `get_skill` serves it) for one the plan missed whose **When** fits what was made. Each specialist's own rule stays in its own home; this only checks it ran.
 - A specialist's verdict is evidence for this report, never a pass on its own; one that should have been called and was not is a `not run`, never a silent pass.
 
 ## Correction loop

@@ -6,15 +6,17 @@ Read this before you build or decide anything (Krish, 2026-11-24: "every single 
 
 ## Who to call, by moment
 
-Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out; a commit of the work carries `Specialists-called: <names>` (or `none`) so the internal auditor can count it. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.
+Specialists come in when the job needs them, not only at the start (Krish, 2026-12-01; docs/proposals/2026-12-01-specialists-on-call.md). At each moment below, read the **When** of every repository on its line and call only the ones that fit, through their **How to call**: the line is where to look, not a list to call, and the narrowest owner still wins. Say in your report which you called and which you ruled out; a commit of the work carries `Specialists-called: <names>` (or `none`) so the internal auditor can count it. A growth engine or a divergence namespace is your own venture's only, never another venture's. A call at handoff prepares; sending, posting or spending still waits on Krish's yes. A line is not a priority order: read that live from Control Center's PORTFOLIO.md. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.
 
 | Moment | Check these |
 |---|---|
 | Before you decide what to do (plan) | ai-harness, control-center, strategist, divergence-engine, answers-engine, content-watcher, content-engine, growth-makeyourmindup, growth-mindmake, growth-heartside, growth-full-time, growth-legibility, claude-archive |
-| While you make it (make) | software-qa, content-watcher, taste-engine, krish-clone, content-engine, music-watcher |
+| While you make it (make) | software-qa, content-watcher, taste-engine, krish-clone, content-engine |
 | Before anyone sees it (check) | control-center, divergence-engine, humour-engine, software-qa, krish-clone |
 | When something leaves the session (handoff) | control-center, internal-auditor, filearchives, sendlinks |
 | When you close out (close) | ai-harness, internal-auditor, taste-engine |
+
+On no moment line: music-watcher (Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music)
 
 ## Doctrine
 

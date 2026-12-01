@@ -40,6 +40,7 @@ const LAYER_TITLE = {
   service: 'Services', producer: 'Producers', product: 'Products',
 }
 
+const cellText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().replace(/\.$/, '')
 const cell = (s) => String(s ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim()
 
 /** The neighbours table, from the registry rows. Pure. */
@@ -75,7 +76,7 @@ export function renderRoster(inScope) {
   const out = [
     '## Who to call, by moment',
     '',
-    'Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out; a commit of the work carries `Specialists-called: <names>` (or `none`) so the internal auditor can count it. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
+    'Specialists come in when the job needs them, not only at the start (Krish, 2026-12-01; docs/proposals/2026-12-01-specialists-on-call.md). At each moment below, read the **When** of every repository on its line and call only the ones that fit, through their **How to call**: the line is where to look, not a list to call, and the narrowest owner still wins. Say in your report which you called and which you ruled out; a commit of the work carries `Specialists-called: <names>` (or `none`) so the internal auditor can count it. A growth engine or a divergence namespace is your own venture\'s only, never another venture\'s. A call at handoff prepares; sending, posting or spending still waits on Krish\'s yes. A line is not a priority order: read that live from Control Center\'s PORTFOLIO.md. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
     '',
     '| Moment | Check these |',
     '|---|---|',
@@ -84,6 +85,8 @@ export function renderRoster(inScope) {
     const names = inScope.filter((r) => (r.moments || []).includes(m)).map((r) => r.name)
     if (names.length) out.push(`| ${MOMENT_TITLE[m]} (${m}) | ${names.join(', ')} |`)
   }
+  const exempt = inScope.filter((r) => r.moments_exempt)
+  if (exempt.length) out.push('', `On no moment line: ${exempt.map((r) => `${r.name} (${cellText(r.moments_exempt)})`).join('; ')}`)
   out.push('')
   return out
 }
@@ -142,7 +145,9 @@ export function registryProblems(fleet) {
       for (const f of ['capability', 'call', 'when']) if (!r[f]) errors.push(`${r.name}: an in-scope repository needs ${f}, so its neighbours know how to use it`)
       if (r.moments !== undefined && !Array.isArray(r.moments)) errors.push(`${r.name}: moments must be a list, from ${MOMENTS.join(', ')}`)
       for (const m of Array.isArray(r.moments) ? r.moments : []) if (!MOMENTS.includes(m)) errors.push(`${r.name}: moment "${m}" is not one of ${MOMENTS.join(', ')}`)
-      if (r.layer !== 'product' && !(Array.isArray(r.moments) && r.moments.length)) errors.push(`${r.name}: an in-scope ${r.layer || 'repository'} needs moments, so a session knows when to call it`)
+      if (r.moments_exempt !== undefined && (typeof r.moments_exempt !== 'string' || !r.moments_exempt.trim())) errors.push(`${r.name}: moments_exempt must say why, in words`)
+      if (r.moments_exempt && r.moments !== undefined) errors.push(`${r.name}: a row is either on moment lines or exempt from them, never both`)
+      if (r.layer !== 'product' && !r.moments_exempt && !(Array.isArray(r.moments) && r.moments.length)) errors.push(`${r.name}: an in-scope ${r.layer || 'repository'} needs moments, so a session knows when to call it, or moments_exempt with the reason`)
     }
   }
   for (const s of fleet.repos || []) {

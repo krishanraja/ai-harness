@@ -746,7 +746,8 @@ registry:
   - name: music-watcher
     scope: in
     layer: service
-    moments: [make]
+    moments_exempt: >-
+      Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.
     role: >-
       trackcard, the Music Brains and the production engine. In the fleet machinery by Krish's
       choice on 2026-11-24, for its engines and his move into creative work, knowing the Ikigai's
