@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T05:48:13.307Z",
-  "measurement_verification_at": "2026-12-01T05:48:13.211Z",
+  "generated_at": "2026-12-01T10:48:01.180Z",
+  "measurement_verification_at": "2026-12-01T10:48:01.097Z",
   "sources": {
     "github": {
       "status": "available",
@@ -61,7 +61,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 242,
+      "candidates": 243,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "aabfeac6c45f",
-      "source_base": "98dff7c1ee5ba44907e9f5e73a00564e934ce927",
-      "bootstrap_before": 492122,
-      "bootstrap_after": 492122,
+      "source_base": "09ce438d3f0453413b32a57abb843fe9f5c4642d",
+      "bootstrap_before": 492466,
+      "bootstrap_after": 492466,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
