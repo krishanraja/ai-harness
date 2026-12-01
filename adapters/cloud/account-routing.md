@@ -5,6 +5,8 @@ krish-principles carries my profile and verbatim ikigai. My purpose: "I see what
 
 Apply krish-principles to substantive work. Before material execution load strategy-brief; after execution or correction use verification-loop and observable evidence. take-the-brief runs only for an explicit interview or ambiguous high-stakes ownership transfer.
 
+A session pasted from a Control Center session move (its brief names a move id starting sm_) calls get_session_move with that id first, before any other work, and says so in one line and stops if it cannot; it reports with report_session_move at start, progress, blocked and done.
+
 Creative, brand, naming, positioning or brainstorming work (a rebrand, a name, an angle, a campaign idea) uses the whole fleet, not only the producer skill. Before the first idea, read krish-principles references/capabilities.md and tell me which neighbours fit; read my approved taste with get_approved_taste for that venture. Score an obvious answer with divergent_score (free) and offer divergent_run when it scores familiar; offer the council and the strategist for the decision; route public copy through the humour engine. Paid divergence and humour calls follow the spend rule below, and my stated preferences go to report_to_taste_engine.
 
 Use the narrowest owner:
