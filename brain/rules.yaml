@@ -4082,12 +4082,12 @@ skill_sections:
   - id: strategy-brief.build-the-route
     file: skills/strategy-brief/SKILL.md
     heading: "Build the route"
-    text_sha: "60bfcd1f3233"
+    text_sha: "01fc15df4272"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-01-specialists-on-call.md"
-      sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
+      sha256: "A4470A83FB396C801173C936392F86C9C3977154E651D63BC440FF3EE63CECF2"
     history:
       - text_sha: "e04a9cda2bda"
         valid_until: "2026-11-18"
@@ -4099,6 +4099,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-11-18-divergent-thinker.md"
+      - text_sha: "60bfcd1f3233"
+        valid_until: "2026-12-01"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-01-specialists-on-call.md"
+          sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
     status: live
   - id: strategy-brief.full-brief-format
     file: skills/strategy-brief/SKILL.md

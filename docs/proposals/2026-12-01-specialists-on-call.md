@@ -34,10 +34,14 @@ Every one of the twelve has a row in the registry (`state/fleet.yaml`), so every
 
 The moment assigned to each row is a reading of that row's own **When**, never a new trigger. A row's capability, call and when are unchanged.
 
+## Measuring the seven no connector reaches
+
+strategist, filearchives, software-qa, content-watcher, krish-clone, claude-archive and music-watcher were "not measurable" in the auditor's neighbours check: no connector tool reaches them. strategy-brief now asks a committed piece of work to carry `Specialists-called: <names>` (or `none`) in its commit body, and the roster says so. internal-auditor reads that trailer from the commits it already gathers (`specialistsTrailer`, `withTrailerUse` in its `src/neighbours.ts`); once one commit in the window carries it, every capability is measured. Before the first trailer nothing changes, so a convention nobody uses yet never reads as nobody using the specialists.
+
 ## Not in this change
 
 - The canon text. Its Neighbours rule already points at the table; the roster now sits at the top of that table, and the Route already passes every material session through strategy-brief and verification-loop. A canon edit would open a sync pull request in every repository for no added reach.
-- Measuring the seven neighbours no connector reaches (strategist, filearchives, software-qa, content-watcher, krish-clone, claude-archive, music-watcher). The auditor still reports them as not measurable. A follow-up for internal-auditor: count the "called and ruled out" line strategy-brief now asks for, from closeout notes and commit bodies.
+
 
 ## Which part of the North Star it moves
 

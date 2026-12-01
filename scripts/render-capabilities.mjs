@@ -75,7 +75,7 @@ export function renderRoster(inScope) {
   const out = [
     '## Who to call, by moment',
     '',
-    'Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
+    'Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out; a commit of the work carries `Specialists-called: <names>` (or `none`) so the internal auditor can count it. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
     '',
     '| Moment | Check these |',
     '|---|---|',
