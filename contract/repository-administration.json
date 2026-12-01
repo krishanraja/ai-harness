@@ -40,7 +40,8 @@
     "humour-engine",
     "divergence-engine",
     "dothinkdo",
-    "ctrl-mindmake"
+    "ctrl-mindmake",
+    "software-qa"
   ],
   "renamed": {
     "krish-raja": {
@@ -71,6 +72,14 @@
       "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish asked for it in this session on 2026-11-29, his words: \"Happy to implement your recommendations for all\"",
       "source": "Ruling (Krish, 2026-11-29): implement Claude's recommendations for all; docs/proposals/2026-11-29-divergence-engine-and-dothinkdo-canon-sync.md"
+    },
+    "software-qa": {
+      "actor": "Krish",
+      "date": "2026-12-01",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish asked for it in this session on 2026-12-01, his words: \"Can you ensure that these repositories are all able to be included in any given session proactively by that session?\"",
+      "source": "docs/proposals/2026-12-01-specialists-on-call.md"
     }
   },
   "families": [

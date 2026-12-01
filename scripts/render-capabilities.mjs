@@ -24,6 +24,17 @@ export const CAPABILITIES_PATH = 'skills/krish-principles/references/capabilitie
 export const VENTURES_PATH = 'state/ventures.json'
 export const LAYERS = ['doctrine', 'hub', 'keeper', 'specialist', 'service', 'producer', 'product']
 export const SCOPES = ['in', 'personal', 'unplaced', 'dormant', 'excluded']
+// The moments in a session when a specialist should be asked to have its say (Krish, 2026-12-01: "they need to act like
+// a fleet of on-call specialists that come in when the job requires it to have their say and improve the outcome").
+// The order is the order a session meets them; the words are what a session is doing at that moment.
+export const MOMENTS = ['plan', 'make', 'check', 'handoff', 'close']
+const MOMENT_TITLE = {
+  plan: 'Before you decide what to do',
+  make: 'While you make it',
+  check: 'Before anyone sees it',
+  handoff: 'When something leaves the session',
+  close: 'When you close out',
+}
 const LAYER_TITLE = {
   doctrine: 'Doctrine', hub: 'The hub', keeper: 'The keeper of the map', specialist: 'Specialists',
   service: 'Services', producer: 'Producers', product: 'Products',
@@ -42,6 +53,7 @@ export function renderCapabilities(registry) {
     'Read this before you build or decide anything (Krish, 2026-11-24: "every single repo must be able to understand what other repos (capabilities) exist around it so collaboration is proactive at all times"). When your work matches a row\'s **When**, call that repository through its **How to call** instead of doing its job yourself. A call goes through that repository\'s own walls and widens nothing you may post, send or spend. The routes are as recorded in the registry on 2026-11-24 or later; a route that fails is a finding, so open an \`auditor-fix\` issue in your own repository naming it, and the internal auditor corrects the registry. Ventures are listed here as neighbours, not in priority order: read the order live from Control Center\'s PORTFOLIO.md.',
     '',
   ]
+  out.push(...renderRoster(inScope))
   for (const layer of LAYERS) {
     const rows = inScope.filter((r) => r.layer === layer)
     if (!rows.length) continue
@@ -52,6 +64,28 @@ export function renderCapabilities(registry) {
   const outside = registry.filter((r) => r.scope !== 'in').map((r) => r.name)
   out.push('## Outside the OS', '', `Not part of the OS, so never called for OS work: ${outside.join(', ')}.`, '')
   return out.join('\n')
+}
+
+/**
+ * The on-call roster: for each moment of a session, the repositories that may need to have their say then. A session
+ * runs down the line for the moment it is at and calls each one whose **When** fits. Products carry no moment (their
+ * trigger is that the product changes), so they are left out. Pure.
+ */
+export function renderRoster(inScope) {
+  const out = [
+    '## Who to call, by moment',
+    '',
+    'Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
+    '',
+    '| Moment | Check these |',
+    '|---|---|',
+  ]
+  for (const m of MOMENTS) {
+    const names = inScope.filter((r) => (r.moments || []).includes(m)).map((r) => r.name)
+    if (names.length) out.push(`| ${MOMENT_TITLE[m]} (${m}) | ${names.join(', ')} |`)
+  }
+  out.push('')
+  return out
 }
 
 /**
@@ -106,6 +140,9 @@ export function registryProblems(fleet) {
     if (r.scope === 'in') {
       if (!LAYERS.includes(r.layer)) errors.push(`${r.name}: an in-scope repository needs a layer, one of ${LAYERS.join(', ')}`)
       for (const f of ['capability', 'call', 'when']) if (!r[f]) errors.push(`${r.name}: an in-scope repository needs ${f}, so its neighbours know how to use it`)
+      if (r.moments !== undefined && !Array.isArray(r.moments)) errors.push(`${r.name}: moments must be a list, from ${MOMENTS.join(', ')}`)
+      for (const m of Array.isArray(r.moments) ? r.moments : []) if (!MOMENTS.includes(m)) errors.push(`${r.name}: moment "${m}" is not one of ${MOMENTS.join(', ')}`)
+      if (r.layer !== 'product' && !(Array.isArray(r.moments) && r.moments.length)) errors.push(`${r.name}: an in-scope ${r.layer || 'repository'} needs moments, so a session knows when to call it`)
     }
   }
   for (const s of fleet.repos || []) {

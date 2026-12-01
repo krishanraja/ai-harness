@@ -4,6 +4,18 @@
 
 Read this before you build or decide anything (Krish, 2026-11-24: "every single repo must be able to understand what other repos (capabilities) exist around it so collaboration is proactive at all times"). When your work matches a row's **When**, call that repository through its **How to call** instead of doing its job yourself. A call goes through that repository's own walls and widens nothing you may post, send or spend. The routes are as recorded in the registry on 2026-11-24 or later; a route that fails is a finding, so open an `auditor-fix` issue in your own repository naming it, and the internal auditor corrects the registry. Ventures are listed here as neighbours, not in priority order: read the order live from Control Center's PORTFOLIO.md.
 
+## Who to call, by moment
+
+Specialists come in when the job needs them, not only at the start. At each moment below, read the **When** of every repository on its line; call each one that fits, through its **How to call**, and say in your report which ones you called and which you ruled out. strategy-brief names them in the plan and verification-loop checks they had their say. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.
+
+| Moment | Check these |
+|---|---|
+| Before you decide what to do (plan) | ai-harness, control-center, strategist, divergence-engine, answers-engine, content-watcher, content-engine, growth-makeyourmindup, growth-mindmake, growth-heartside, growth-full-time, growth-legibility, claude-archive |
+| While you make it (make) | software-qa, content-watcher, taste-engine, krish-clone, content-engine, music-watcher |
+| Before anyone sees it (check) | control-center, divergence-engine, humour-engine, software-qa, krish-clone |
+| When something leaves the session (handoff) | control-center, internal-auditor, filearchives, sendlinks |
+| When you close out (close) | ai-harness, internal-auditor, taste-engine |
+
 ## Doctrine
 
 | Repository | What it can do for you | How to call it | When |

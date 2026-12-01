@@ -96,6 +96,11 @@ Model self-review is supplemental. It may propose where to look; it cannot indep
 - Ask Krish only for the decisive personal taste or intent judgment that cannot be established objectively.
 - Record objective evidence and subjective judgment separately; never make Krish repeat deterministic checks or let model taste certify his taste.
 
+### Specialists who should have had their say
+
+- Check the plan's named specialists were called, and run down the roster's check line in krish-principles `references/capabilities.md` ("Who to call, by moment") for any the plan missed: the build floor for anything a person will look at, the voice check for words in Krish's name, the humour read for a line meant to be funny, the sameness score for an angle about to be committed, the likeness registry for a synthetic Krish.
+- A specialist's verdict is evidence for this report, never a pass on its own; one that should have been called and was not is a `not run`, never a silent pass.
+
 ## Correction loop
 
 1. Run the planned checks.

@@ -4082,17 +4082,23 @@ skill_sections:
   - id: strategy-brief.build-the-route
     file: skills/strategy-brief/SKILL.md
     heading: "Build the route"
-    text_sha: "ac6f78102104"
+    text_sha: "60bfcd1f3233"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-divergent-thinker.md"
+      ref: "docs/proposals/2026-12-01-specialists-on-call.md"
+      sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
     history:
       - text_sha: "e04a9cda2bda"
         valid_until: "2026-11-18"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "ac6f78102104"
+        valid_until: "2026-12-01"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-divergent-thinker.md"
     status: live
   - id: strategy-brief.full-brief-format
     file: skills/strategy-brief/SKILL.md
@@ -4661,12 +4667,12 @@ skill_sections:
   - id: verification-loop.select-checks-by-artifact
     file: skills/verification-loop/SKILL.md
     heading: "Select checks by artifact"
-    text_sha: "18361b12acb4"
+    text_sha: "e032868b0dd6"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
-      sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
+      ref: "docs/proposals/2026-12-01-specialists-on-call.md"
+      sha256: "E6026319C59FABBB5B88B9154FB6BC49EA42B02E79183832409A8B96F04D5C81"
     history:
       - text_sha: "3c3df845de45"
         valid_until: "2026-09-15"
@@ -4685,6 +4691,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-18-growth-push-batch-1.md"
           sha256: "DDD78F4D5B6A05AFC0B67D3DF6B8477B8A61E0147EAAF97888A61D9EDBB5F2F1"
+      - text_sha: "18361b12acb4"
+        valid_until: "2026-12-01"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
+          sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
     status: live
   - id: verification-loop.correction-loop
     file: skills/verification-loop/SKILL.md

@@ -1,0 +1,52 @@
+# Specialists on call, by moment, 2026-12-01
+
+Status: applied in this change, waiting on the judge panel. Krish asked for it on 2026-12-01.
+
+## The ask
+
+Krish, 2026-12-01: "Can you ensure that these repositories are all able to be included in any given session proactively by that session? When they are going to help the outcome, they need to act like a fleet of on-call specialists that come in when the job requires it to have their say and improve the outcome."
+
+He named twelve: ai-harness, control-center, strategist, filearchives, internal-auditor, divergence-engine, taste-engine, claude-archive, software-qa, content-engine, humour-engine and content-watcher.
+
+## What was already there
+
+Every one of the twelve has a row in the registry (`state/fleet.yaml`), so every one is in the neighbours table (`skills/krish-principles/references/capabilities.md`) with what it does, how to call it and when. The canon's Neighbours rule tells a session to read that table "before you build or decide". The cloud routing names each neighbour (docs/proposals/2026-11-25-name-every-neighbour.md). The internal auditor's neighbours check measures whether sessions use them.
+
+## The three gaps this closes
+
+1. **The table was read once, at the start, and never again.** A specialist that should come in at the check (the build floor, the voice check, the humour read) was only reached if a session remembered the table at that moment. The two skills every material session already passes through, `strategy-brief` (the plan) and `verification-loop` (the check), said nothing about repositories, so a plan chained skills and never a neighbour. Now:
+   - each in-scope registry row that is not a product carries `moments`: plan, make, check, handoff or close;
+   - `scripts/render-capabilities.mjs` renders "Who to call, by moment" at the top of the table, and fails the registry when an in-scope specialist, service, producer, hub, keeper or doctrine row has no moment or an unknown one (`scripts/test-render-capabilities.mjs` proves each case fails);
+   - `strategy-brief` step 7 runs down the roster and names each repository that fits, when it comes in and how it is called, and the ones ruled out;
+   - `verification-loop` checks the named specialists had their say and runs the check line for any the plan missed; a specialist that should have been called and was not is `not run`, never a silent pass.
+2. **software-qa never carried the canon block.** It was the one specialist of the twelve that is not a canon surface, so a session started there never learned the Neighbours rule. It joins the canon sync on the same terms as humour-engine, divergence-engine and dothinkdo: a row under `repos` in `state/fleet.yaml`, a steward row in `docs/steward/fleet.json`, and excluded from the repository administration publisher (`contract/repository-administration.json`, with its dated record) until Krish accepts it there by name.
+3. **claude-archive's canon block stopped at v2026.11.14.5.** Its canon sync pull request (#5) has been open since 16 Nov because the vault check fails on the push run: the sync force-pushes its branch, so the push event's `before` commit no longer exists and the append-only compare cannot run. The fix is in claude-archive, on its session branch: when `before` is gone, compare with the merge base of main instead. That lets #5 go green and the central merger land it.
+
+## The moments
+
+| Moment | What the session is doing |
+|---|---|
+| plan | deciding what to do: strategy, ideas, state, earlier sessions, a pasted post to read |
+| make | making it: UI from the library, taste read before writing, likeness, assets, research found |
+| check | before anyone sees it: build floor, voice check, humour read, sameness score, likeness check |
+| handoff | something leaves the session: Krish's yes, a file sent, a folder changed, a fault you cannot fix |
+| close | closing out: a stated preference to the taste ledger, a repeated correction to the harness |
+
+The moment assigned to each row is a reading of that row's own **When**, never a new trigger. A row's capability, call and when are unchanged.
+
+## Not in this change
+
+- The canon text. Its Neighbours rule already points at the table; the roster now sits at the top of that table, and the Route already passes every material session through strategy-brief and verification-loop. A canon edit would open a sync pull request in every repository for no added reach.
+- Measuring the seven neighbours no connector reaches (strategist, filearchives, software-qa, content-watcher, krish-clone, claude-archive, music-watcher). The auditor still reports them as not measurable. A follow-up for internal-auditor: count the "called and ruled out" line strategy-brief now asks for, from closeout notes and commit bodies.
+
+## Which part of the North Star it moves
+
+The corrections Krish gives twice in a week. "You did not know that existed" and "why did nobody check this before I saw it" are the same correction given at two moments; the roster puts the specialist in the plan and the check, where the correction used to land.
+
+## The walls
+
+Nothing widens. Every call still goes through the specialist's own route and walls; the roster names when to ask, not what may be posted, sent or spent. software-qa is private; its canon block carries no figure.
+
+## Rollback
+
+Revert this change. Rows without `moments` fail the renderer only once this change is in, so a revert is clean; software-qa keeps whatever block it has until the next release reports it stale.
