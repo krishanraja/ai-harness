@@ -1,0 +1,3 @@
+Status: Control Center's session moves are on the roster and in the routing. The control-center registry row carries the close moment and names get_session_move, the cloud account routing tells a session pasted from a move to read it live first and report its own progress with report_session_move without asking, and the Authority section exempts that write on the same terms as ack_engine_instruction (Ruling, Krish, 2026-12-02). capabilities.md stays a rendering of state/fleet.yaml, whose text wins on any re-render (Ruling, Krish, 2026-12-02). docs/proposals/2026-12-01-control-center-session-moves.md.
+Next: Watch the internal-auditor scorecard for the first commits carrying a Move: trailer.
+North Star check (2026-12-02): holds.

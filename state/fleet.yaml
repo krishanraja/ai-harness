@@ -466,13 +466,13 @@ registry:
   - name: control-center
     scope: in
     layer: hub
-    moments: [plan, check, handoff]
+    moments: [plan, check, handoff, close]
     role: Krish's one surface and the clock. The one list, the engine protocol, the North Star readers, the model routes.
     capability: Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes. It also checks words in his name against his voice before they land (check_voice; control-center AGENTS.md, Rulings, Krish, 2026-11-07; read 2026-11-29).
-    call: The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first.
+    call: The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first. A session Krish started from a session move (a brief he copied from Control Center, which offers up to 3 a day, each started only by his own paste) first checks get_session_move is connected and reads the move live with it; the brief, those tools' own descriptions and control-center ADR-046 (read 2026-12-01) are the protocol's one home. It reports its own progress on that move with report_session_move (start, progress, blocked, done) without asking; the contract's Authority section is the one home of that write's terms, and exempts it from approval (Ruling, Krish, 2026-12-02; docs/proposals/2026-12-01-control-center-session-moves.md).
     first_seen: "2026-11-29"
     source: "control-center AGENTS.md (one voice check) and api/harness, read 2026-11-29; docs/proposals/2026-11-29-registry-matches-the-repos.md"
-    when: Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land.
+    when: Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land; or the session began from a session move's brief, which it reads live first and reports back to at the close, the close being why control-center is on the close line.
   - name: internal-auditor
     scope: in
     layer: keeper

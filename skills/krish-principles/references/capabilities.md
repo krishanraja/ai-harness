@@ -14,7 +14,7 @@ Specialists come in when the job needs them, not only at the start (Krish, 2026-
 | While you make it (make) | software-qa, content-watcher, taste-engine, krish-clone, content-engine |
 | Before anyone sees it (check) | control-center, divergence-engine, humour-engine, software-qa, krish-clone |
 | When something leaves the session (handoff) | control-center, internal-auditor, filearchives, sendlinks |
-| When you close out (close) | ai-harness, internal-auditor, taste-engine |
+| When you close out (close) | ai-harness, control-center, internal-auditor, taste-engine |
 
 On no moment line: music-watcher (Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music)
 
@@ -28,7 +28,7 @@ On no moment line: music-watcher (Rule 8 protects music, so it is on no moment l
 
 | Repository | What it can do for you | How to call it | When |
 |---|---|---|---|
-| control-center | Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes. It also checks words in his name against his voice before they land (check_voice; control-center AGENTS.md, Rulings, Krish, 2026-11-07; read 2026-11-29). | The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first. | Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land. |
+| control-center | Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes. It also checks words in his name against his voice before they land (check_voice; control-center AGENTS.md, Rulings, Krish, 2026-11-07; read 2026-11-29). | The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first. A session Krish started from a session move (a brief he copied from Control Center, which offers up to 3 a day, each started only by his own paste) first checks get_session_move is connected and reads the move live with it; the brief, those tools' own descriptions and control-center ADR-046 (read 2026-12-01) are the protocol's one home. It reports its own progress on that move with report_session_move (start, progress, blocked, done) without asking; the contract's Authority section is the one home of that write's terms, and exempts it from approval (Ruling, Krish, 2026-12-02; docs/proposals/2026-12-01-control-center-session-moves.md). | Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land; or the session began from a session move's brief, which it reads live first and reports back to at the close, the close being why control-center is on the close line. |
 
 ## The keeper of the map
 
