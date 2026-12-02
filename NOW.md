@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/ai-harness
 product: The harness
-as_of: 2026-12-01
-head: 9500a8d
+as_of: 2026-12-02
+head: ba4aed5
 lifecycle: live
 production_url: none
 state_doc: state/skill-registry.yaml
@@ -21,7 +21,7 @@ The harness is Krish's canonical cross-client AI operating layer, published in a
 
 This repository is not sold and carries no product name of its own; it is the infrastructure every other Mindmake surface runs on. It is the evidence behind the sales claim the rest of the fleet makes to a buyer: that AI agents can carry consistent judgment, bounded authority and verified execution across tools and sessions, not just inside one chat window. The harness proves that claim on Krish's own agents first, including its own governance of itself (it was added to the fleet the docs steward maintains on 2026-09-08 specifically so the canon repository is not exempt from the discipline it imposes on every other repo).
 
-## Where it is right now (as of 2026-12-01)
+## Where it is right now (as of 2026-12-02)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":0,"current":20,"current_as_of":"2026-12-01","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 20 in the week of 2026-11-23 against a target of 0 that week (20 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-01; past the deadline, off target.
 
@@ -35,7 +35,7 @@ This repository is not sold and carries no product name of its own; it is the in
 - the fleet is written up as one second brain (docs/proposals/2026-11-29-the-second-brain.md): two brain structures, the engines, the four consultants, every in-scope repository mapped to one of Krish's three jobs, and the registry corrections it proposes (not applied until Krish says yes); README gains a short "What it does for Krish" section pointing to it. No contract, routing rule, scope or North Star changed. (2026-11-29)
 - **Release, surfaces and credentials.** Read the latest approved release from `state/skill-registry.yaml` and the surface table from `CURRENT.md`, not from this line; read `state/heartbeats.json` before trusting a sync. The two supervised Claude accounts need the one-time setup, Codex Cloud an environment refresh, and `claude-secondary-cloud` is unknown. The credential exposure opened 2026-09-12 is in approved remediation, not closed (`state/credential-exposure-2026-09-12.md`). (2026-11-15)
 - <!-- skill-review-state {"as_of":"2026-12-02","overdue":9,"total":35,"oldest":[{"name":"apify","days":51},{"name":"n8n-operator","days":51},{"name":"decision-ledger","days":50},{"name":"design-intelligence-search","days":50}]} --> **Skill review dates.** Written by `scripts/skill-reviews.mjs` from `state/skill-registry.yaml` on 2026-12-02: 9 of 35 skills are past their freshness SLA, led by `apify` (51 days), `n8n-operator` (51 days), `decision-ledger` (50 days), `design-intelligence-search` (50 days). A date moves only when a change to the skill carries Krish's ruling.
-- Proposed, waiting on Krish (carried forward from 2026-11-14, unverified since): the canon's engine-instruction paragraph (I-13, `docs/proposals/2026-11-14-engine-instructions.md`); the krish and jonny voices' pin on krish-raja's retired names (I-08); File routing naming only folders that exist (I-15, `docs/proposals/2026-11-14-drive-truth.md`); no cold outbound routed to Instantly (#233); the canon preamble's start-marker wording.
+- Proposed, waiting on Krish (carried forward from 2026-11-14, still unverified as of 2026-12-02): the canon's engine-instruction paragraph (I-13, `docs/proposals/2026-11-14-engine-instructions.md`); the krish and jonny voices' pin on krish-raja's retired names (I-08); File routing naming only folders that exist (I-15, `docs/proposals/2026-11-14-drive-truth.md`); no cold outbound routed to Instantly (#233); the canon preamble's start-marker wording.
 
 ## What changed recently
 
