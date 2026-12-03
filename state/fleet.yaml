@@ -297,6 +297,18 @@ repos:
       sync on the same terms as humour-engine and divergence-engine, at Krish's ask of 2026-12-01
       that every specialist can be brought into any session. Out of the repository administration
       publisher until Krish accepts it there by name.
+  - name: ghostwriter
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      The one writer of Krish's first-person long-form and spoken words (his book first, then
+      Mindmake talks, and Make Your Mind Up scripts as content-engine's callee). A private
+      repository built on 2026-12-03; its North Star, set by Krish, is docs/NORTH_STAR.md (book
+      chapters he has locked). Admitted to the canon sync on the same terms as humour-engine, so the
+      block renders into its AGENTS.md by the normal sync and nobody writes it by hand (Ruling, Krish,
+      2026-12-03; docs/proposals/2026-12-03-ghostwriter.md). Out of the repository administration
+      publisher until Krish accepts it there by name.
 
 adapters:
   - id: claude
@@ -582,6 +594,16 @@ registry:
     capability: Makes every Make Your Mind Up asset (articles, cuts, carousels, memes, Notes, captions, covers and thumbnails), not only the hero pieces, since 2026-11-26 (Ruling, Krish, 2026-11-26; docs/proposals/2026-11-26-one-engine.md), and finds or files research.
     call: Control Center's ideas gate; find_research and add_piece_material for the research library.
     when: A Make Your Mind Up piece is made, or research should be found before paying for it.
+  - name: ghostwriter
+    scope: in
+    layer: producer
+    moments: [make]
+    role: The one writer of Krish's first-person long-form and spoken words, his book first. A private repository.
+    capability: Plans, drafts, gates and revises words in Krish's own first person and humour, from his own recorded words and audited facts only. His book (chapters, the publisher-grade proposal and the interview questions that feed them), Mindmake keynotes, workshops, sales tracks and webinars, and Make Your Mind Up video scripts as content-engine's callee. A plan or text binds only to his typed approval words against the sha256 he saw. It drafts and never publishes, sends, posts or spends; krish-voice validates its final prose (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-ghostwriter.md).
+    call: Attach krishanraja/ghostwriter and follow its AGENTS.md; `npx tsx src/cli.ts` lists its commands (formats, resolve, gate, lock, status, interview). Its drafts and locks reach Krish on Control Center's one list. content-engine's make-piece Scripts step calls it for a Make Your Mind Up script only once one ghostwriter script has passed every content-engine gate and Krish has approved it; until then that step writes the scripts as it does today.
+    first_seen: "2026-12-03"
+    source: "ghostwriter AGENTS.md, NOW.md, formats/ and src/cli.ts at its first build, read 2026-12-03; docs/proposals/2026-12-03-ghostwriter.md"
+    when: Any words in Krish's own first person that are long-form or spoken (the book, a Mindmake keynote, workshop, sales track or webinar), or a Make Your Mind Up script once content-engine's switch-over has passed. Correspondence, posts, comments and captions stay with krish-voice and ad-copywriter.
   - name: growth-makeyourmindup
     scope: in
     layer: producer

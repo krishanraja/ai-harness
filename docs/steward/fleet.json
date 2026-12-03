@@ -742,6 +742,28 @@
       "write_allowlist": [
         "**/*.md"
       ]
+    },
+    {
+      "name": "ghostwriter",
+      "product": "Ghostwriter (Krish's first-person book, talks and scripts)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "docs/ARCHITECTURE.md",
+      "history_dir": "docs/history",
+      "history_log": "docs/history/LOG.md",
+      "truth_files": [
+        "docs/NORTH_STAR.md"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "NOW.md",
+        "README.md",
+        "docs/**/*.md"
+      ]
     }
   ]
 }
