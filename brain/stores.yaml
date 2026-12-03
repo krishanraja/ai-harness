@@ -371,11 +371,12 @@ stores:
     first_seen: "2026-12-03"
     holds: >
       Numeric series about AI, one row per series, date and retrieval vintage.
-      Append-only. The series calls are resolved against. Planned: live once
-      control-center's trend migration is applied; the session that applies it
-      reads the table back and edits this line.
+      Append-only. The series calls are resolved against. Live: control-center's
+      migration applied and read back on 2026-12-03, first rows from mindmake's
+      Artificial Analysis feed the same day. Supersedes this row's planned wording of
+      2026-12-03 (docs/proposals/2026-12-03-ai-observatory.md, Revisions).
     action: >
-      Reference by id; nothing may be read from it while it is planned. Never
+      Reference by id; read through Control Center, never copied. Never
       rewritten.
 
   - id: trend_calls
@@ -386,11 +387,11 @@ stores:
     first_seen: "2026-12-03"
     holds: >
       Dated, scored calls about AI and Krish's rulings on their outcomes.
-      Internal only. Planned: live once control-center's trend migration is
-      applied; the session that applies it reads the table back and edits this
-      line.
+      Internal only. Live: control-center's migration applied and read back on
+      2026-12-03; no call made yet. Supersedes this row's planned wording of 2026-12-03
+      (docs/proposals/2026-12-03-ai-observatory.md, Revisions).
     action: >
-      Reference by id; nothing may be read from it while it is planned. Rows
+      Reference by id; read through Control Center, never copied. Rows
       cannot change after insert; only Krish's tap writes a ruling. Never feeds
       the canon, and never ranked by his approvals or taste.
 
