@@ -5,6 +5,16 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-03
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`): three 2026-11-29 bullets rolled below; head moved to 0fdc932.
+
+- rolled from NOW.md: Krish's approved recommendations are applied: the Serves line in docs/NORTH_STAR.md, the 31 registry rows (music-watcher's trigger now says when it serves, with rule 8 keeping music his own), divergence-engine and dothinkdo as canon sync surfaces, and krish-raja renamed krishraja-site in live config, with old ledger records read through a `renamed` map. (2026-11-29)
+
+- rolled from NOW.md: the weekly cloud session miner failed at its dry run on 1, 8, 15, 22 and 29 Nov (spawnSync gh ENOBUFS) because reading the observation ledger back from GitHub overflowed Node's default 1 MB buffer once a month's file neared 1 MB. scripts/mine-sessions.mjs now reads with a 256 MB buffer and fetches ledger months raw (the contents API leaves content empty over 1 MB); a test proves a 2 MB month is read whole. Live readback against main succeeds. Nothing was mined since 25 Oct. (2026-11-29)
+
+- rolled from NOW.md: the fleet is written up as one second brain (docs/proposals/2026-11-29-the-second-brain.md): two brain structures, the engines, the four consultants, every in-scope repository mapped to one of Krish's three jobs, and the registry corrections it proposes (not applied until Krish says yes); README gains a short "What it does for Krish" section pointing to it. No contract, routing rule, scope or North Star changed. (2026-11-29)
+
 ## 2026-12-01
 
 - stamped: `NOW.md` audit findings fixed (`too_long`, `where_too_many`, `old_dated_claims`): "Where it is right now" cut to 7 bullets, the older ones rolled below; head moved to 9500a8d.
