@@ -3654,12 +3654,12 @@ skill_sections:
   - id: krish-voice.reference-routing
     file: skills/krish-voice/SKILL.md
     heading: "Reference routing"
-    text_sha: "20646a30beb1"
+    text_sha: "3a36411d6106"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-03-ghostwriter.md"
-      sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
+      sha256: "38B7E0C1062759AA04F1B3F7C2D2F655B814589801BDEB210F20F997E0771C35"
     history:
       - text_sha: "b615e0e6cf49"
         valid_until: "2026-11-07"
@@ -3724,6 +3724,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
           sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
+      - text_sha: "20646a30beb1"
+        valid_until: "2026-12-03"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-ghostwriter.md"
+          sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
     status: live
   - id: krish-voice.source-and-privacy-contract
     file: skills/krish-voice/SKILL.md
