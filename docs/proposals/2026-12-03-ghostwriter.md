@@ -46,6 +46,19 @@ From the build interview on 2026-12-03. Where Krish's own words were recorded th
 18. The orb's "book pathway": he picks Book on the widget, gets the next question, voice-notes his answer, taps done and gets the next one, filed through ADR-045's one filer into ghostwriter, never a second recorder.
 19. The cross-repository wiring is built as follow-on pull requests: "Yes, as follow-on PRs". Creating these pull requests is approved.
 
+## Rulings after the build (R21 to R28)
+
+Later on 2026-12-03 the session put eight recommendations to Krish, and he accepted them all: "happy with your recommendations on your questions to ensure this is as seamless and high quality and unique as possible". Each is cited by its number, so every row that rests on one names exactly which.
+
+- **R21.** "Let's dive in" is banned everywhere, spoken intros included; the kill list stays as it is. This settles the conflict below.
+- **R22.** Workshops get Selective humour, like keynotes and webinars: the words he speaks in a workshop, never its slides or exercise sheets. Why: a workshop is spoken in a sold room, like a keynote, and the row left the drafter with no rule for it.
+- **R23.** The orb gains a fifth route, the book pathway, and his spoken answers go verbatim into ghostwriter's private corpus.
+- **R24.** His Clear press on the one list signs a ghostwriter lock, bound to the sha256 he saw; typed approval words still sign.
+- **R25.** A claim may rest on anything in Mindmake's public proof files; anything only in the private 04_PROOF_RECORDS needs his yes, item by item.
+- **R26.** The book may name Mindmake lightly, with no offer or price, and its voice channel is excused from the publication canon's personal_name and product_in_editorial vetoes.
+- **R27.** Family stories are kept as pointers only, with no family detail stored, and used only with his yes per item.
+- **R28.** "Y, never X" is banned in output prose like "Not X, Y"; internal rule notes may use it.
+
 This change acts on rulings 1, 4, 10, 12 and 19. Rulings 2, 3, 5 to 9, 11 and 13 to 18 live in ghostwriter's own `AGENTS.md` and formats; rulings 6 and 18 need their own follow-on changes in makeyourmindup, content-engine and control-center, each through that repository's own walls.
 
 ## Which part of the North Star it moves
@@ -89,7 +102,7 @@ The ban is stated in prose in `voice-doctrine.md` (canon voice rules), in `SKILL
 
 ## Conflict for Krish: "Let's dive in"
 
-The ghostwriter plan defaulted to allowing "Let's dive in" in spoken intros. The live kill list bans "let's dive in" as a hard phrase (`kill-list.json`, `hard.phrases`; `voice-doctrine.md`, Words and phrases to avoid). This change leaves the kill list as it is, so the kill list wins: ghostwriter's gate reads the live kill list and fails the phrase. Krish is asked to rule: keep the ban everywhere, or allow the phrase in spoken intros only. Until he rules, nothing changes.
+The ghostwriter plan defaulted to allowing "Let's dive in" in spoken intros. The live kill list bans "let's dive in" as a hard phrase (`kill-list.json`, `hard.phrases`; `voice-doctrine.md`, Words and phrases to avoid). Settled by R21: the ban holds everywhere and the kill list is unchanged.
 
 ## The exact writes the judge panel does not read
 
