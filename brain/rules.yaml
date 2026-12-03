@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 150 rules across the two contracts and the canon block.
+# 151 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -614,6 +614,14 @@ contract_rules:
     source:
       kind: founding
       ref: "a3d2f3706a87"
+    status: live
+  - id: authority.a-ghostwriter-lock-is
+    file: contract/krish-operating-contract.md
+    text_sha: "cfb62f6779aa"
+    first_seen: "2026-12-03"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-03-ghostwriter.md"
     status: live
   - id: authority.treat-approval-as-a
     file: contract/krish-operating-contract.md
