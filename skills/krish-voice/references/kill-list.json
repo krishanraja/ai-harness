@@ -6,7 +6,8 @@
     "Ruling (Krish, 2026-11-07): British spelling everywhere, including krishraja.com.",
     "Ruling (Krish, 2026-11-07): a hard fail holds the draft for one rewrite; style is scored with fixes beside every draft.",
     "Ruling (Krish, 2026-11-07, superseded 2026-11-09 by the ruling below): the voice system covers emails from his box, Jonny's emails in his style, his personal LinkedIn and his other personal socials.",
-    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check."
+    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check.",
+    "Ruling (Krish, 2026-12-03, ghostwriter proposal R26): the book channel is excused from the publication canon's personal_name and product_in_editorial vetoes; the book may name Mindmake lightly, with no offer or price."
   ],
   "channels": {
     "email": {
@@ -137,6 +138,26 @@
         "hard"
       ],
       "about": "A product clip's spoken script and title (Growth > clips), in the product's own voice under krish-voice's rules; never the publication's canon, whose product_in_editorial veto (at the pinned hash) refuses a product name in an editorial piece."
+    },
+    "book": {
+      "voice": "publication",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "canon_exempt": [
+        "personal_name",
+        "product_in_editorial"
+      ],
+      "about": "Krish's book, written by ghostwriter under his byline in its own section of makeyourmindup.ai. It takes the publication's canon at the sha256 pinned under voices.publication (87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0) except two vetoes: personal_name, because the book is the one ruled exception to the no-name rule, and product_in_editorial, because the book may name Mindmake lightly, with no offer or price (R26, docs/proposals/2026-12-03-ghostwriter.md). The exemption names veto ids at that hash; a re-pin that renames or splits either veto must review this entry. Every other veto, preach_pattern included, still holds."
+    },
+    "talk": {
+      "voice": "krish",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "about": "The words Krish speaks in a Mindmake keynote, workshop or webinar, written by ghostwriter in his first person (ghostwriter proposal rulings 4 and 11, and R22). Slides and deck copy go through article; humour follows humour.md's Mindmake rows."
     }
   },
   "exempt": {

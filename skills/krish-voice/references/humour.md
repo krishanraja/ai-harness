@@ -14,8 +14,8 @@ Read this table first. If the work is not in an allowed row, this file does not 
 
 | Surface | Use |
 |---|---|
-| Mindmake: the advisory, its site, sales pages, sales tracks, decks and slides (a keynote's or a webinar's slides included), workshops and anything sold under the Mindmake name | **Never.** |
-| Mindmake keynotes and webinars: the words Krish speaks (their slides take the Never row above) | **Selective**: deadpan, self-deprecation and analogy only (below). Ruling (Krish, 2026-12-03). |
+| Mindmake: the advisory, its site, sales pages, sales tracks, decks and slides (a keynote's, workshop's or webinar's slides and a workshop's exercise sheets included) and anything else sold under the Mindmake name | **Never.** |
+| Mindmake keynotes, workshops and webinars: the words Krish speaks (their slides take the Never row above) | **Selective**: deadpan, self-deprecation and analogy only (below). Ruling (Krish, 2026-12-03, ghostwriter proposal ruling 4) for keynotes and webinars; R22 for workshops. |
 | Krish's book (written by ghostwriter, under his byline in its own section of makeyourmindup.ai) | **Full**: genuinely funny, under the Kind and Rigour rules (below). Ruling (Krish, 2026-12-03). |
 | Outbound email of any kind: Krish's Gmail, Jonny's emails in his style, cold outreach, follow-ups, sequences | **Never.** |
 | Make Your Mind Up, the publication (venture `publication`: its articles, scripts, captions, carousels and Substack) | **Integrated**, under its house register (below). |
@@ -26,7 +26,7 @@ Read this table first. If the work is not in an allowed row, this file does not 
 | A comment or reply on someone else's post, from Heartside, Full Time, Make Your Mind Up, or Krish's X and other personal socials apart from LinkedIn | **Comment rules** (below). |
 | Anything else (Legibility, CTRL, Pulse, Signal & Noise, original posts on his other personal socials, a venture not named here) | **Not ruled.** Do not apply it. Ask Krish before using it. |
 
-Ruling (Krish, 2026-12-03), recorded beside the table it amends: the 10 Nov table's Mindmake row said **Never** for everything sold under the Mindmake name. Mindmake keynotes and webinars become **Selective** (deadpan, self-deprecation, analogy); Mindmake sales tracks and slides stay **Never**; Krish's book is a new row, **Full** (his words: "Genuinely funny"). Workshops were not part of the ruling and stay **Never** until he rules on them. The Kind Rule and the Rigour Rule (`voice-doctrine.md`, Canon voice rules) hold on every row.
+Ruling (Krish, 2026-12-03), recorded beside the table it amends: the 10 Nov table's Mindmake row said **Never** for everything sold under the Mindmake name. Mindmake keynotes and webinars become **Selective** (deadpan, self-deprecation, analogy); Mindmake sales tracks and slides stay **Never**; Krish's book is a new row, **Full** (his words: "Genuinely funny"). ~~Workshops were not part of the ruling and stay **Never** until he rules on them.~~ Superseded 2026-12-03 by R22 (`docs/proposals/2026-12-03-ghostwriter.md`, Rulings after the build): the words he speaks in a workshop are **Selective** too, because a workshop is spoken in a sold room like a keynote; a workshop's slides and exercise sheets stay **Never**. The Kind Rule and the Rigour Rule (`voice-doctrine.md`, Canon voice rules) hold on every row.
 
 When one piece crosses surfaces, for example a publication article quoted in a Mindmake email, the stricter row wins. A message or form that sells Mindmake still follows the Mindmake row. A first message sent as a LinkedIn DM takes the first impression row, not the LinkedIn row, which covers his posts and comments.
 
@@ -60,9 +60,9 @@ Ruling (Krish, 2026-11-18): "extend the humour ruling to messages and forms too,
 - Outbound email is not covered by this row and stays **Never** (Ruling, Krish, 2026-11-10).
 - The channel is part of the draft. Take it from the route's confirmed kind (`evidence-research`, contact route), not from a research note. When the route changes, form to email or email to form, write the piece again in the other register: an email is not the form draft with its jokes cut, and a form is not the email with jokes added.
 
-## Mindmake keynotes and webinars: selective
+## Mindmake keynotes, workshops and webinars: selective
 
-Ruling (Krish, 2026-12-03): Mindmake keynotes and webinars become Selective, with deadpan, self-deprecation and analogy; sales tracks and slides stay Never. ghostwriter writes these talks and its format files carry the row; this section is the rule they read.
+Ruling (Krish, 2026-12-03): Mindmake keynotes and webinars become Selective, with deadpan, self-deprecation and analogy; sales tracks and slides stay Never. Ruling R22 the same day adds workshops: the words he speaks there are Selective, while a workshop's slides and exercise sheets stay Never. ghostwriter writes these talks and its format files carry the row; this section is the rule they read.
 
 - Only the words Krish speaks. Slides, handouts and anything on screen stay **Never**, and so does any part of the talk that sells, prices or makes an offer.
 - Three moves only: deadpan (trait 1, at its lightest), self-deprecation first (`voice-profile.md`, item 4), and an analogy that maps exactly (the doctrine's Analogy bank; a costume metaphor fails).
