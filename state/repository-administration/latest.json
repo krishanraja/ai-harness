@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T17:25:41.852Z",
+  "generated_at": "2026-12-03T05:48:17.668Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "ef2cd4b33888125d8dcd8f259ac1f0cee8b8f4ec",
+      "base": "c64987f2253f9f855c6927d13b295d68d3f987b8",
       "brain_revision": "aabfeac6c45f",
-      "before": 497787,
-      "after": 497787,
+      "before": 496638,
+      "after": 496638,
       "files": [],
       "skipped": [],
-      "source_seal": "60ff95c77679e7302e4822d170f6a1e20ef140fca55c943b32730cb54a4c3709",
+      "source_seal": "f7018fd18d534b08081a95566cc642b7f21b0f5a69c7cb1dacf23e167bb6924e",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
