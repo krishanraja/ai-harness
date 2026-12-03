@@ -347,48 +347,44 @@ stores:
       and never copies. A decision here that should change the canon travels by
       the existing Ruling (Krish, DATE) path.
 
-  # The AI observatory's record (Rulings, Krish, 2026-12-03;
-  # docs/proposals/2026-12-03-ai-observatory.md). Storage stays in Control
-  # Center's trend tables in the OS project, named here by table only; the
-  # planned ai-observatory repository reads and writes them through Control
-  # Center and keeps no copy. Counts below are not recorded here: read them live.
+  # The AI observatory's record. Its decision, rulings and rules live once, in
+  # docs/proposals/2026-12-03-ai-observatory.md; these rows only classify the
+  # stores. Owned by control-center, named by table only. Read counts live.
   - id: trend_observations
     where: supabase
     disposition: reference
     owner: control-center
+    first_seen: "2026-12-03"
+    status: live
     holds: >
-      The one home of dated observations about where AI is going. Append-only by
-      trigger. content-engine writes it directly; every other writer goes through
-      Control Center's observations ingest route on its own engine bearer.
+      Dated observations about where AI is going, append-only.
     action: >
-      Reference by id, never copied. Public runners send ids, links, dates and
-      counts, never verbatim text.
+      Reference by id, never copied.
 
   - id: trend_measurements
     where: supabase
     disposition: reference
     owner: control-center
+    first_seen: "2026-12-03"
+    status: planned
+    valid_from: the day control-center applies its migration
     holds: >
-      Numeric series about AI (prices, benchmarks, incorporations, jobs and the
-      fleet's own meters), one row per series, date and retrieval vintage.
-      Append-only. Proposed in control-center's reviewed migration path; not
-      live until that migration is applied.
+      Numeric series about AI, one row per series, date and retrieval vintage.
     action: >
-      Reference by id. The series calls are resolved against; never rewritten.
+      Reference by id. Until status is live, nothing may be read from it.
 
   - id: trend_calls
     where: supabase
     disposition: reference
     owner: control-center
     covers: [trend_calls, trend_call_rulings]
+    first_seen: "2026-12-03"
+    status: planned
+    valid_from: the day control-center applies its migration
     holds: >
-      Dated, scored calls about AI with their frozen baseline, and Krish's
-      rulings on each outcome. Internal only. Rows cannot change after insert;
-      only Krish's tap writes a ruling. Proposed in control-center's reviewed
-      migration path; not live until that migration is applied.
+      Dated, scored calls about AI and Krish's rulings on their outcomes.
     action: >
-      Reference by id. Never feeds the canon, and never ranked by his approvals
-      or taste.
+      Reference by id. Until status is live, nothing may be read from it.
 
   - id: client-native-memory
     where: each machine
