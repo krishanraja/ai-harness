@@ -74,15 +74,15 @@ deployed_release:
   status: current-on-all-declared-local-surfaces-cloud-surfaces-stale-local-canaries-zero-failures-with-declared-unmeasured-routes
 
 latest_approved_release:
-  release_id: v2026.12.03.5
-  tag: harness-v2026.12.03.5
-  source_commit: ede9ff5b39f1b728222f03a4fbec25452047ed25
+  release_id: v2026.12.03.6
+  tag: harness-v2026.12.03.6
+  source_commit: d67fcd068cd5565fff9bbf40d0c8646e15b0f77a
   published: true
   immutable: true
-  published_at: 2026-12-03T20:53:56Z
-  manifest_sha256: FE772C1E409346B642054027EF08C408C2BE56B816B339E21FC140743DAA2D19
-  release_url: https://github.com/krishanraja/ai-harness/releases/tag/harness-v2026.12.03.5
-  skills_tree_aggregate_sha256: BCFBF138C744B95A70FE1E114A860E223AA45F873E3DE8C39911FF8D0AD769E4
+  published_at: 2026-12-03T21:07:57Z
+  manifest_sha256: 3899D1CCC3BFBABA86E396BB7BF1BBD22ECA7BF707075449B46442F4A82E0E73
+  release_url: https://github.com/krishanraja/ai-harness/releases/tag/harness-v2026.12.03.6
+  skills_tree_aggregate_sha256: 5BF9D3FA696863B3CD415ECAD512CC3CF0A68B0B44CF6F6B246E19F66209472E
   artifact_hash_algorithm: sha256-path-nul-file-sha256-ordinal-v1
   changed_skills:
     - krish-principles
@@ -90,19 +90,30 @@ latest_approved_release:
   approved_by: Krish Raja
   approval_basis: >-
     Standing ruling (Krish, 2026-10-15): merging a change to main approves the release
-    built from it. Cut automatically from main at ede9ff5b39f1 after
+    built from it. Cut automatically from main at d67fcd068cd5 after
     validate-and-repeat-build passed; this record was written by
     scripts/register-release.mjs.
   supersedes_reason: >-
-    v2026.12.03.4 remains the immutable immediate rollback target.
+    v2026.12.03.5 remains the immutable immediate rollback target.
   hash_provenance: >-
-    manifest_sha256 is the SHA-256 of release-v2026.12.03.5.json downloaded from the
+    manifest_sha256 is the SHA-256 of release-v2026.12.03.6.json downloaded from the
     release. skills_tree_aggregate_sha256 was recomputed from the committed git objects
     at source_commit by scripts/register-release.mjs with the
     sha256-path-nul-file-sha256-ordinal-v1 record format.
 
 
 previous_published_release:
+  release_id: v2026.12.03.5
+  tag: harness-v2026.12.03.5
+  source_commit: ede9ff5b39f1b728222f03a4fbec25452047ed25
+  immutable: true
+  published_at: 2026-12-03T20:53:56Z
+  manifest_sha256: FE772C1E409346B642054027EF08C408C2BE56B816B339E21FC140743DAA2D19
+  skills_tree_aggregate_sha256: BCFBF138C744B95A70FE1E114A860E223AA45F873E3DE8C39911FF8D0AD769E4
+  status: immediate-immutable-rollback-baseline
+
+
+superseded_approved_release:
   release_id: v2026.12.03.4
   tag: harness-v2026.12.03.4
   source_commit: 108b79044ae0deddcf6c0a0f5753e38d76c994c1
@@ -110,19 +121,8 @@ previous_published_release:
   published_at: 2026-12-03T20:40:13Z
   manifest_sha256: E3AFC9B29543BFF3791FE156627D8CCB69BFAAA990593923FA2FE900965A649F
   skills_tree_aggregate_sha256: 14E8AF862812EF9B974E11CDE23F1C99FC8FED09DD544AB11329111D89E0415B
-  status: immediate-immutable-rollback-baseline
-
-
-superseded_approved_release:
-  release_id: v2026.12.03.3
-  tag: harness-v2026.12.03.3
-  source_commit: e6b15fc3636cc3f76b8d354fa00471f1c0782a2b
-  immutable: true
-  published_at: 2026-12-03T18:44:20Z
-  manifest_sha256: 7C6836CF67DF5A3C91DD3C62E5C4283221C890E3D0517137713456AF90B8AC3D
-  skills_tree_aggregate_sha256: 6A8B17E9BDD99EA3C6D17817DD88F150D0F749F117EAB3010B6A726F3AC7DF90
   note: >-
-    Retained as the second immutable rollback target after v2026.12.03.4.
+    Retained as the second immutable rollback target after v2026.12.03.5.
 
 
 surface_deployments:
@@ -143,7 +143,7 @@ surface_deployments:
       - state/canaries/v2026.10.06.3-codex-surface-07a67cda9f99.json
       - state/deployments/v2026.10.06.3-codex-surface-07a67cda9f99.json
       - state/machine-runs/v2026.10.06.3-surface.json
-    status: awaiting-automatic-install-of-v2026.12.03.5
+    status: awaiting-automatic-install-of-v2026.12.03.6
     previous_release: v2026.10.06.2
   cursor-primary:
     release_id: v2026.11.15.2
@@ -157,7 +157,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.cursor\skills.harness-backups\cursor-primary\v2026.10.06.3-20261006T212041Z-b93d1a7c
     evidence:
       - state/deployments/v2026.11.15.2-cursor-primary.json
-    status: awaiting-automatic-install-of-v2026.12.03.5
+    status: awaiting-automatic-install-of-v2026.12.03.6
     previous_release: v2026.11.11.1
   claude-code-user:
     release_id: v2026.11.11.1
@@ -171,7 +171,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.claude\skills.harness-backups\claude-code-user\v2026.10.06.3-20261006T210825Z-82f20902
     evidence:
       - state/heartbeats.json
-    status: awaiting-automatic-install-of-v2026.12.03.5
+    status: awaiting-automatic-install-of-v2026.12.03.6
     previous_release: v2026.11.08.1
   codex-current:
     release_id: v2026.11.11.1
@@ -185,7 +185,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.codex\skills.harness-backups\codex-current\v2026.10.06.3-20261006T212047Z-3bb3bf3b
     evidence:
       - state/heartbeats.json
-    status: awaiting-automatic-install-of-v2026.12.03.5
+    status: awaiting-automatic-install-of-v2026.12.03.6
     previous_release: v2026.11.08.1
   claude-cloud:
     release_id: v2026.10.06.3
@@ -193,7 +193,7 @@ surface_deployments:
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/claude-cloud.json
-    status: stale-manual-cloud-upload-required-for-v2026.12.03.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.03.6
   claude-secondary-cloud:
     # Krish's second claude.ai account, governed as its own surface from
     # 2026-10-27. No record says what it holds: claude-cloud above is the one
@@ -207,21 +207,21 @@ surface_deployments:
     installed_skill_count: null
     deployed_at: null
     evidence: null
-    status: stale-manual-cloud-upload-required-for-v2026.12.03.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.03.6
   perplexity-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/perplexity-cloud.json
-    status: stale-manual-cloud-upload-required-for-v2026.12.03.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.03.6
   codex-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/codex-cloud.json
-    status: awaiting-environment-refresh-for-v2026.12.03.5
+    status: awaiting-environment-refresh-for-v2026.12.03.6
 
 canonical:
   repository: krishanraja/ai-harness
