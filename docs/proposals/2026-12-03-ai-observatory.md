@@ -71,7 +71,7 @@ The harness's number is the corrections Krish has to give twice in a week (U5, r
 
 | Repository | Gives now | Takes |
 |---|---|---|
-| control-center | Migrations for `trend_measurements`, a readings side table, `trend_calls` and `trend_call_rulings`, and the specialist row; the observations and measurements ingest routes; `features.ai_trends` | Its trend record gets a reader |
+| control-center | Migrations for `trend_measurements`, a readings side table, `trend_calls` and `trend_call_rulings`, and the specialist row; the one trend ingest route (`POST /api/trends/<caller>`, on the fleet model gate); `features.ai_trends` | Its trend record gets a reader |
 | content-engine | Hub candidates and rejects into the observations store; AEO ingest re-land appends instead of deleting | Momentum and first-seen dates for plan-week, with no calls shown |
 | ctrl | Removes the 45-day delete in its own database | Long-lived pool history |
 | mindmake | The price snapshot repaired and posting through the route; daily counts of AI-pressure choices kept before the purge | Dated evidence for the pitch |
