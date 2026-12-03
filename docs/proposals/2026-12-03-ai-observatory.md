@@ -109,3 +109,4 @@ Revert this change. The registry row and store references go, the neighbours tab
 ## Revisions
 
 - Revised 2026-12-03, after krishanraja/ai-harness#349 merged: the registry row first called the trend ingest route built; it ships in control-center's own change and is live only once that change is applied. The store rows gained first_seen and say in words whether each table is live or planned, so a planned table never reads as live. (A first revision added status, status_source and valid_from keys; they were dropped in the same pull request as an unasked schema change.)
+- Revised 2026-12-03, once live: control-center's trend tables and route were applied and read back, mindmake's Artificial Analysis feed wrote its first measurements, and krishanraja/ai-observatory was created with its scoring core. The registry row and the store rows now say so; ai_trends is not served yet.
