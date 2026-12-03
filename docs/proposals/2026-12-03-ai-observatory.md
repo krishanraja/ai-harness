@@ -95,7 +95,7 @@ Needs Krish's own ruling before anything is built: taste-engine sending its futu
 ## Not in this change
 
 - **The canon sync, the steward fleet and the cloud routing.** The repository does not exist yet. When it is created, it joins `repos`, `docs/steward/fleet.json` and the repository administration exclusions in its own change, as ghostwriter did.
-- **Any migration or route.** Those are control-center's, through its own reviewed change (the trend tables and `POST /api/trends/<caller>`). Nothing here is applied to a live database. `brain/stores.yaml` marks the tables that change adds as `status: planned` until it is live.
+- **Any migration or route.** Those are control-center's, through its own reviewed change (the trend tables and `POST /api/trends/<caller>`). Nothing here is applied to a live database. `brain/stores.yaml` says in each new table's holds line that it is planned until that change is applied.
 - **The North Star.** Proposed wording only; Krish locks it in the new repository.
 
 ## The walls
@@ -108,4 +108,4 @@ Revert this change. The registry row and store references go, the neighbours tab
 
 ## Revisions
 
-- Revised 2026-12-03, after krishanraja/ai-harness#349 merged: the registry row first called the trend ingest route built; it ships in control-center's own change and is live only once that change is applied. The store rows gained first_seen, status and valid_from so a planned table never reads as live.
+- Revised 2026-12-03, after krishanraja/ai-harness#349 merged: the registry row first called the trend ingest route built; it ships in control-center's own change and is live only once that change is applied. The store rows gained first_seen and say in words whether each table is live or planned, so a planned table never reads as live. (A first revision added status, status_source and valid_from keys; they were dropped in the same pull request as an unasked schema change.)
