@@ -105,3 +105,7 @@ Nothing widens. Calls are internal only and never published. Nothing sends, post
 ## Rollback
 
 Revert this change. The registry row and store references go, the neighbours table re-renders without the observatory, and no other repository is affected.
+
+## Revisions
+
+- Revised 2026-12-03, after krishanraja/ai-harness#349 merged: the registry row first called the trend ingest route built; it ships in control-center's own change and is live only once that change is applied. The store rows gained first_seen, status and valid_from so a planned table never reads as live.

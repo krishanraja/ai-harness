@@ -347,24 +347,27 @@ stores:
       and never copies. A decision here that should change the canon travels by
       the existing Ruling (Krish, DATE) path.
 
-  # The AI observatory's record. Its decision and rulings: docs/proposals/
-  # 2026-12-03-ai-observatory.md. Owned by control-center, named by table only.
-  # A planned row turns live in the same change that applies its migration, by
-  # the session that applies it, which reads the table back first.
+  # The AI observatory's record (Rulings, Krish, 2026-12-03; docs/proposals/
+  # 2026-12-03-ai-observatory.md). Owned by control-center, named by table only.
+  # Counts are not recorded here: read them live. These three rows add three
+  # keys used only here: status (live or planned), status_source (where live was
+  # read) and valid_from (when a planned row may turn live). A planned row turns
+  # live in the change that applies its migration, by the session that applies
+  # it, after reading the table back. Who may write, and by which route, lives
+  # once in the ai-observatory row of state/fleet.yaml.
   - id: trend_observations
     where: supabase
     disposition: reference
     owner: control-center
     first_seen: "2026-12-03"
     status: live
-    status_source: read live on 2026-12-03 (rows present, append-only trigger present); written today by content-engine directly
+    status_source: read live on 2026-12-03 (rows present, append-only trigger present); content-engine writes it directly
     holds: >
       Dated observations about where AI is going. Append-only by trigger.
     action: >
-      Reference by id, never copied. content-engine writes it directly; every
-      other writer goes through Control Center's trend ingest route on its own
-      caller bearer. Public runners send ids, links, dates and counts, never
-      verbatim text.
+      Reference by id, never copied. Writers other than content-engine follow
+      the ai-observatory row in state/fleet.yaml. Public runners send ids,
+      links, dates and counts, never verbatim text.
 
   - id: trend_measurements
     where: supabase
@@ -372,13 +375,13 @@ stores:
     owner: control-center
     first_seen: "2026-12-03"
     status: planned
-    valid_from: the day control-center applies its migration; checked by the session that applies it
+    valid_from: the date control-center's trend migration is applied, recorded here by the session that applies it
     holds: >
       Numeric series about AI, one row per series, date and retrieval vintage.
-      Append-only.
+      Append-only. The series calls are resolved against.
     action: >
-      Reference by id; nothing may be read from it until status is live. Written
-      only through Control Center's trend ingest route, never rewritten.
+      Reference by id; nothing may be read from it until status is live. Never
+      rewritten.
 
   - id: trend_calls
     where: supabase
@@ -387,7 +390,7 @@ stores:
     covers: [trend_calls, trend_call_rulings]
     first_seen: "2026-12-03"
     status: planned
-    valid_from: the day control-center applies its migration; checked by the session that applies it
+    valid_from: the date control-center's trend migration is applied, recorded here by the session that applies it
     holds: >
       Dated, scored calls about AI and Krish's rulings on their outcomes.
       Internal only.
