@@ -532,12 +532,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "1abd0c07d6a0"
+    text_sha: "91c7b144c5a8"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
-      sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
+      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -591,21 +591,33 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-11-24-auditor-merges-the-fleet.md"
           sha256: "FCB94A8C9C62A7E13EA0B285F3FCBC91C083995777C3AD1D546899495256E001"
+      - text_sha: "1abd0c07d6a0"
+        valid_until: "2026-12-03"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
+          sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
-    text_sha: "a0a0e7d556a1"
+    text_sha: "670e24d9db14"
     first_seen: "2026-09-12"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
-      sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
+      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     history:
       - text_sha: "a58310b760cf"
         valid_until: "2026-12-02"
         source:
           kind: proposal
           ref: "docs/proposals/2026-09-12.md#hosted-observation-capture"
+      - text_sha: "a0a0e7d556a1"
+        valid_until: "2026-12-03"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
+          sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -647,11 +659,18 @@ contract_rules:
     status: live
   - id: cloud-tool-access-in-every-session.preparing-a-chargeable-operation
     file: contract/krish-operating-contract.md
-    text_sha: "09f30d056e16"
+    text_sha: "531a6ba1e78d"
     first_seen: "2026-10-19"
     source:
-      kind: ruling
-      ref: "d350c56e6c2ca2a18fe92bf718de6ccdd9170007"
+      kind: proposal
+      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
+    history:
+      - text_sha: "09f30d056e16"
+        valid_until: "2026-12-03"
+        source:
+          kind: ruling
+          ref: "d350c56e6c2ca2a18fe92bf718de6ccdd9170007"
     status: live
   - id: cloud-tool-access-in-every-session.attempt-an-already-connected
     file: contract/krish-operating-contract.md
