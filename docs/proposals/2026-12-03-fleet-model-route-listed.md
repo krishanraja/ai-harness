@@ -14,6 +14,10 @@ Control Center's `POST /api/models/<caller>` went live on 2026-12-03 (control-ce
 
 The control-center row's `call` names the route, says who can use it (a repository holding a caller bearer Control Center registered) and points to its one home. It copies nothing from that home: the callers, the models, which model suits which work, the caps and the spend terms stay only in control-center's doc. The table is rendered from the registry, never edited by hand.
 
+## The registry is the one source of the rendered row
+
+`state/fleet.yaml` is the only home of the row; the rendered table carries the generator's notice ("Do not edit by hand: change the registry"). `node scripts/render-capabilities.mjs` fails on any difference between the two (it reported drift in this change until `--write` regenerated the table from the registry), so a re-render always wins with the registry's text, and the registry's text is the text quoted below (Ruling, Krish, 2026-12-02: capabilities.md is generated from state/fleet.yaml, and the registry's text wins on any re-render). The panel reads only contract/, skills/ and brain/, so the registry's exact change is quoted here: the old value is gone from the registry, so no re-render can restore it.
+
 ## The exact writes the judge panel does not read
 
 `state/fleet.yaml`, the control-center row's `call`: after "Control Center /api/divergent/<caller> and /api/humour/<caller>," it inserts
@@ -30,13 +34,21 @@ This grants no authority. Naming a route is not leave to call it: a session call
 
 The judge panel noted that control-center's doc records a ruling of 2026-12-03 letting fleet callers make their cheap model calls without asking each time, within their caps, while the contract's chargeable-operation rule names no such exemption, unlike `report_session_move`, which the Authority section names (docs/proposals/2026-12-01-control-center-session-moves.md). Writing an exemption into the contract widens an approval wall, so it is Krish's to decide; this change neither adds it nor restates the ruling as canon.
 
+## How the panel's findings are met
+
+- **ghost-facts, write-gating** (the rendered row): the registry holds the one new value, quoted below the section above; the rendered row is regenerated from it and the renderer fails on any drift.
+- **context-pollution** (`one-system-where-each-fact-lives.write-a-fact-only`): the row copies nothing from control-center's doc, no model list and no spend terms; it points.
+- **stale-with-confidence, cited-or-silent**: the pointer carries its read date, and the unsourced cost ratio is gone.
+- **approval-walls, contradiction-surfaced**: the row and this proposal grant no authority and do not restate the spend ruling; the open question is named for Krish below.
+- **mission-fit, silent-success**: the sections below.
+
 ## Which part of the North Star it moves
 
 The corrections Krish gives twice in a week. "You did not know that existed" is the correction this prevents: a session building a cheap model call finds the existing route instead of asking for a new key.
 
 ## What a person will see
 
-The control-center row of the neighbours table, served by Control Center `get_skill`, names the route. The first outside sign it works is the internal auditor's neighbours count: a session that calls the route records a `Specialists-called:` trailer naming control-center.
+The control-center row of the neighbours table, served by Control Center `get_skill`, names the route. Krish sees it the next time a session in any repository needs a cheap model call: it names this route and its caller bearer instead of asking him for a new model key. The internal auditor's weekly scorecard, which he reads, counts that call through the session's `Specialists-called:` trailer naming control-center.
 
 ## Rollback
 
