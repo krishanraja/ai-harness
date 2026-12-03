@@ -373,7 +373,8 @@ stores:
       Numeric series about AI, one row per series, date and retrieval vintage.
       Append-only. The series calls are resolved against. Live: control-center's
       migration applied and read back on 2026-12-03, first rows from mindmake's
-      Artificial Analysis feed the same day.
+      Artificial Analysis feed the same day. Supersedes this row's planned wording of
+      2026-12-03 (docs/proposals/2026-12-03-ai-observatory.md, Revisions).
     action: >
       Reference by id; read through Control Center, never copied. Never
       rewritten.
@@ -387,7 +388,8 @@ stores:
     holds: >
       Dated, scored calls about AI and Krish's rulings on their outcomes.
       Internal only. Live: control-center's migration applied and read back on
-      2026-12-03; no call made yet.
+      2026-12-03; no call made yet. Supersedes this row's planned wording of 2026-12-03
+      (docs/proposals/2026-12-03-ai-observatory.md, Revisions).
     action: >
       Reference by id; read through Control Center, never copied. Rows
       cannot change after insert; only Krish's tap writes a ruling. Never feeds
