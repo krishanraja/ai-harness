@@ -6,7 +6,9 @@
     "Ruling (Krish, 2026-11-07): British spelling everywhere, including krishraja.com.",
     "Ruling (Krish, 2026-11-07): a hard fail holds the draft for one rewrite; style is scored with fixes beside every draft.",
     "Ruling (Krish, 2026-11-07, superseded 2026-11-09 by the ruling below): the voice system covers emails from his box, Jonny's emails in his style, his personal LinkedIn and his other personal socials.",
-    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check."
+    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check.",
+    "Ruling (Krish, 2026-12-03): the book channel is excused from the publication canon's personal_name and product_in_editorial vetoes; the book may name Mindmake lightly, with no offer or price.",
+    "Ruling (Krish, 2026-12-03): \"Let's dive in\" is banned everywhere, spoken intros included; this list stays as it is."
   ],
   "channels": {
     "email": {
@@ -137,6 +139,26 @@
         "hard"
       ],
       "about": "A product clip's spoken script and title (Growth > clips), in the product's own voice under krish-voice's rules; never the publication's canon, whose product_in_editorial veto (at the pinned hash) refuses a product name in an editorial piece."
+    },
+    "book": {
+      "voice": "publication",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "canon_exempt": [
+        "personal_name",
+        "product_in_editorial"
+      ],
+      "about": "Krish's book, written by ghostwriter under his byline in its own section of makeyourmindup.ai. It takes the publication's canon except two vetoes: personal_name, because the book is the one ruled exception to the no-name rule, and product_in_editorial, because the book may name Mindmake lightly, with no offer or price (Rulings, Krish, 2026-12-03). Every other veto, preach_pattern included, still holds."
+    },
+    "talk": {
+      "voice": "krish",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "about": "The words Krish speaks in a Mindmake keynote, workshop, webinar or sales talk track, written by ghostwriter in his first person. Slides and deck copy go through article; humour follows humour.md's Mindmake rows."
     }
   },
   "exempt": {
