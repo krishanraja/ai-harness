@@ -530,6 +530,16 @@ registry:
     capability: Tells a venture whether AI assistants cite it first for its buyers' questions, and which pages to win.
     call: POST /api/growth/engines/<slug>/answers with your product's buyer questions; read your standing in your directive's ai_answers.
     when: You need to know how AI assistants answer your buyers, or which cited pages are worth winning.
+  - name: ai-observatory
+    scope: in
+    layer: specialist
+    moments: [plan, close]
+    role: The one reader of where AI is going, and the one maker and scorer of dated calls about it. A private repository, planned and not yet built.
+    capability: Reads the fleet's dated AI observations and numeric series (stored in Control Center's trend tables, never its own copy) into one weekly reading across six domains, and makes dated, scored calls on fixed external series, each scored against a frozen "trend continues" baseline. Calls are internal only and seen by leaders, the strategist and Krish, never published. Private inputs arrive as counts and metadata only. It never sends, posts or spends, and only Krish's tap records a ruling on a call (Rulings, Krish, 2026-12-03; docs/proposals/2026-12-03-ai-observatory.md).
+    call: Read the ai_trends field Control Center serves in your engine context (behind features.ai_trends; full text only to private engines, counts and momentum to public ones). Post dated observations and numeric measurements through Control Center's trend ingest routes on your own engine bearer, POST /api/growth/engines/<slug>/observations and /measurements, with ids, links, dates and counts and never verbatim text from a public runner. Until the repository and those routes are built, nothing answers; say so rather than guessing a trend.
+    first_seen: "2026-12-03"
+    source: "docs/proposals/2026-12-03-ai-observatory.md, from the observatory plan Krish approved on 2026-12-03; planned, no repository yet"
+    when: A decision needs where AI is going, a dated trend, or a scored call; or, at the close, a session collected a dated AI observation or a number that belongs in the trend record.
   - name: filearchives
     scope: in
     layer: specialist
