@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":0,"current":20,"current_as_of":"2026-12-01","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 20 in the week of 2026-11-23 against a target of 0 that week (20 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-01; past the deadline, off target.
 
+- The AI observatory reads and reports: its weekly job ran live on 2026-12-03 against Control Center protocol 1.57.0, posted 689 measurements across 13 series and the first reading, which Control Center serves as ai_trends. Calls, the verdict batch and Krish's rulings are built and wait for a series with four clean weeks of collection. The registry row says so. (2026-12-03)
 - The AI observatory's store is live. control-center's trend tables and POST /api/trends/<caller> were applied and read back on 2026-12-03, mindmake's Artificial Analysis feed posted its first 1,502 measurements, and krishanraja/ai-observatory exists with its scoring core. The registry row and the store rows now say what is live. (2026-12-03)
 - the planned ai-observatory specialist is on the fleet registry and the neighbours table, and brain/stores.yaml references Control Center's trend_observations, trend_measurements and trend_calls by table name. docs/proposals/2026-12-03-ai-observatory.md records Krish's observatory rulings and the proposed North Star wording. (2026-12-03)
 - the neighbours table names Control Center's fleet model route as a pointer to its one home, and the contract's Authority section names the route's calls as an exemption (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-fleet-model-route-listed.md). (2026-12-03)
@@ -56,7 +57,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-03): build the observatory's weekly reading job and serve ai_trends, then backfill the four resolution series.
+- Next (2026-12-03): confirm the first calls are made once the first series qualify, around 2026-12-29.
 - Waiting on a person: none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
