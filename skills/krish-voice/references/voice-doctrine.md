@@ -68,6 +68,8 @@ Authority: `github.com/krishanraja/mindmake`, `project-documentation/00_NORTH_ST
 
 **Banned language.** "AI transformation", "AI literacy", "innovation", "capability building", "leverage AI", "in today's fast-moving landscape", "time will tell", "the future of work", "game-changer", "unlock". Each is an abstraction standing in for a commercial claim. Replace it with the specific mechanism, number or decision it was hiding.
 
+**Banned construction: "Not X, Y", in either order.** "Not X, Y", "Y, not X", "it's not X, it's Y" and "it isn't X, it's Y" are banned in every output, on every surface, whatever the specific framing (Ruling, Krish, 2026-12-03). Say the plain thing the contrast was reaching for. It was once a signature shape here; it is retired (below). The machine kill list (`kill-list.json`) does not pattern-match it yet; ghostwriter's gate does (its `src/gates.ts`, `NOT_X_Y`), and every other draft is checked for it by hand.
+
 **Never publish a price, a discount, a currency switcher or a diary link.** The Mindmake price is private and the only primary action is Start here.
 
 ## Lexicon
@@ -110,9 +112,9 @@ A heading should state the real thing plainly or carry voice. Avoid flat placeho
 
 Use these only when they fit. Repetition turns signatures into tells.
 
-### The specific `Not X, Y` clarifier
+### Retired: the `Not X, Y` clarifier
 
-Name a specific lazy framing, then replace it with the sharper specific frame. Empty contrast such as "not tools, mindset" fails. This move can work at sentence, paragraph, or argument scale.
+Retired on 2026-12-03 (Ruling, Krish, 2026-12-03: "Not X, Y" is banned everywhere, in either order). It is no longer a signature shape in any form, specific or empty, at any scale. Use the mechanism name or the forced binary below, or state the sharper frame on its own.
 
 ### The timing inversion
 

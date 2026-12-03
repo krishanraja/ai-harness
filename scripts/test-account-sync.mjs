@@ -85,6 +85,11 @@ test('creative work in a cloud session reads the neighbours, taste and divergenc
   assert.match(routing, /Paid divergence and humour calls follow the spend rule/)
 })
 
+test('my first-person book and talks go to ghostwriter, with krish-voice validating', () => {
+  // 2026-12-03: Krish ruled ghostwriter the writer of his first-person long-form and spoken words, krish-voice the validator.
+  for (const route of ['krishanraja/ghostwriter', 'Mindmake keynotes, workshops, sales tracks and webinars', 'krish-voice validates its final prose']) assert.ok(routing.includes(route), `routing names ${route}`)
+})
+
 test('every neighbour the auditor found named by no router is named at its moment', () => {
   // 2026-11-25: internal-auditor's neighbours check found these reachable only through the capabilities table.
   for (const repo of ['answers-engine', 'sendlinks', 'content-watcher', 'krish-clone', 'claude-archive', 'music-watcher', 'software-qa', 'find_research']) {

@@ -41,7 +41,8 @@
     "divergence-engine",
     "dothinkdo",
     "ctrl-mindmake",
-    "software-qa"
+    "software-qa",
+    "ghostwriter"
   ],
   "renamed": {
     "krish-raja": {
@@ -80,6 +81,14 @@
       "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish asked for it in this session on 2026-12-01, his words: \"Can you ensure that these repositories are all able to be included in any given session proactively by that session?\"",
       "source": "docs/proposals/2026-12-01-specialists-on-call.md"
+    },
+    "ghostwriter": {
+      "actor": "Krish",
+      "date": "2026-12-03",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish approved the cross-repository wiring for ghostwriter as follow-on pull requests in his build interview on 2026-12-03, his words: \"Yes, as follow-on PRs\"",
+      "source": "Ruling (Krish, 2026-12-03): ghostwriter joins the fleet registry and the canon sync; docs/proposals/2026-12-03-ghostwriter.md"
     }
   },
   "families": [
