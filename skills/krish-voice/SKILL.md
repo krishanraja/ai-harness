@@ -187,7 +187,7 @@ Any violation below fails the draft:
 
 - No invented fact, outcome, revenue, number, date, quote, anecdote, recipient language, or first-person experience.
 - No em dashes. Use commas, periods, or parentheses.
-- No "Not X, Y" contrast in any form or order: "not X, Y", "X, not Y", "it's not X, it's Y", "it isn't X, it's Y" (Ruling, Krish, 2026-12-03). Say the plain thing.
+- No "Not X, Y" contrast in any form or order: "not X, Y", "X, not Y", "it's not X, it's Y", "it isn't X, it's Y" (Ruling, Krish, 2026-12-03). Nor "Y, never X" in output prose (R28, `docs/proposals/2026-12-03-ghostwriter.md`); a rule note like this one may still use it. Say the plain thing.
 - No self-credentialing or company-name-dropping to manufacture authority.
 - No generic warm-up, context-setting opening, synthetic enthusiasm, listicle substitute for an argument, or consultant throat-clearing.
 - No AI-tell hook-line-gap openings, rhetorical-question pivots (one, sparingly, is allowed on LinkedIn only: voice-profile Ruling 1), drama commands, perfectly parallel filler, tricolon default, hedge sandwich, uniform paragraph grid, or forced callback.

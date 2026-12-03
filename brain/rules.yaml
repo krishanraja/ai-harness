@@ -3793,12 +3793,12 @@ skill_sections:
   - id: krish-voice.kill-list
     file: skills/krish-voice/SKILL.md
     heading: "Kill list"
-    text_sha: "dc261c8551ca"
+    text_sha: "1e18882d634c"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-03-ghostwriter.md"
-      sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
+      sha256: "660FB6E09F43A2FCAFB2DF130F9ECD7E2ED6F7A7EFDE20A8541103FFA0E515F3"
     history:
       - text_sha: "3f8e0476b869"
         valid_until: "2026-10-31"
@@ -3815,6 +3815,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-31-voice-profile.md"
+      - text_sha: "dc261c8551ca"
+        valid_until: "2026-12-03"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-ghostwriter.md"
+          sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
     status: live
   - id: krish-voice.voice-acceptance-record
     file: skills/krish-voice/SKILL.md

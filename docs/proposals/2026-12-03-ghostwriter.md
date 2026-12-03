@@ -48,7 +48,7 @@ From the build interview on 2026-12-03. Where Krish's own words were recorded th
 
 ## Rulings after the build (R21 to R28)
 
-Later on 2026-12-03 the session put eight recommendations to Krish, and he accepted them all: "happy with your recommendations on your questions to ensure this is as seamless and high quality and unique as possible". Each is cited by its number, so every row that rests on one names exactly which.
+Later on 2026-12-03 the session asked Krish eight open questions, each with its recommended answer, and he accepted every recommendation in one reply: "yes main, do the migrations, secret added, happy with your recommendations on your questions to ensure this is as seamless and high quality and unique as possible". So these are his rulings, made by accepting answers the session drafted; the asker was the session, and the decision was his. Each question was one he had left open or that the build exposed (a conflict, a gap in a row, a signing route), never a new feature proposed for its own sake: R23 carries out his own ruling 18 (the orb's book pathway) and R24 adds his one-list press as a second way to sign, beside his typed words, which still sign. Each is cited by its number, so every row that rests on one names exactly which.
 
 - **R21.** "Let's dive in" is banned everywhere, spoken intros included; the kill list stays as it is. This settles the conflict below.
 - **R22.** Workshops get Selective humour, like keynotes and webinars: the words he speaks in a workshop, never its slides or exercise sheets. Why: a workshop is spoken in a sold room, like a keynote, and the row left the drafter with no rule for it.
@@ -59,7 +59,7 @@ Later on 2026-12-03 the session put eight recommendations to Krish, and he accep
 - **R27.** Family stories are kept as pointers only, with no family detail stored, and used only with his yes per item.
 - **R28.** "Y, never X" is banned in output prose like "Not X, Y"; internal rule notes may use it.
 
-This change acts on rulings 1, 4, 10, 12 and 19. Rulings 2, 3, 5 to 9, 11 and 13 to 18 live in ghostwriter's own `AGENTS.md` and formats; rulings 6 and 18 need their own follow-on changes in makeyourmindup, content-engine and control-center, each through that repository's own walls.
+The first change (#346) acted on rulings 1, 4, 10, 12 and 19. This one (#347) acts on R21 (recorded here; the kill list already bans the phrase), R22 (humour.md and SKILL.md), R26 (the kill list's book channel) and R28 (SKILL.md and voice-doctrine.md, beside the "Not X, Y" ban). R23, R24, R25 and R27 live in ghostwriter (its `AGENTS.md`, `src/locks.ts`, `live/mindmake-proof.yaml`, `bank/`) and control-center. Rulings 2, 3, 5 to 9, 11 and 13 to 18 live in ghostwriter's own `AGENTS.md` and formats; rulings 6 and 18 need their own follow-on changes in makeyourmindup, content-engine and control-center, each through that repository's own walls.
 
 ## Which part of the North Star it moves
 
