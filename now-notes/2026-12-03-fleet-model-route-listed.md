@@ -1,3 +1,3 @@
-Status: the neighbours table now names Control Center's fleet model route on the control-center row, as a pointer to its one home (docs/proposals/2026-12-03-fleet-model-route-listed.md).
-Next: Krish decides whether the route's no-ask spend ruling belongs in the contract's Authority section; this change leaves it out.
+Status: the neighbours table names Control Center's fleet model route as a pointer to its one home, and the contract's Authority section names the route's calls as an exemption (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-fleet-model-route-listed.md).
+Next: none; the canon sync carries the Authority line to the fleet at the next release.
 North Star check (2026-12-03): holds.

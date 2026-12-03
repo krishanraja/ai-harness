@@ -28,19 +28,23 @@ The control-center row's `call` names the route, says who can use it (a reposito
 
 ## The walls
 
-This grants no authority. Naming a route is not leave to call it: a session calls it only from a repository that already holds a registered caller bearer, and only under that repository's own spend rules and this contract's. Whether the route's own terms need an exemption in the contract's Authority section is not decided here (below).
+Naming a route in the table is not leave to call it: a session calls it only from a repository that already holds a registered caller bearer. The one authority this change records is Krish's own ruling, below, in the contract's Authority section, where every exemption lives.
 
-## Not in this change: the open question for Krish
+## The Authority section names the route's calls (Ruling, Krish, 2026-12-03)
 
-The judge panel noted that control-center's doc records a ruling of 2026-12-03 letting fleet callers make their cheap model calls without asking each time, within their caps, while the contract's chargeable-operation rule names no such exemption, unlike `report_session_move`, which the Authority section names (docs/proposals/2026-12-01-control-center-session-moves.md). Writing an exemption into the contract widens an approval wall, so it is Krish's to decide; this change neither adds it nor restates the ruling as canon.
+The judge panel found that naming a paid route in the table, while the contract's chargeable-operation rule still asks for approval before every paid call, leaves both reading as current. Krish settled it the same day, choosing "Add it to the rules" when asked whether the shared rules should record his ruling: "fleet callers may call the cheap models without asking each time, within their daily cap and the $18 monthly ceiling; nothing they produce sends, posts or spends anything else."
 
-## How the panel's findings are met
+`contract/krish-operating-contract.md`, three edits:
 
-- **ghost-facts, write-gating** (the rendered row): the registry holds the one new value, quoted below the section above; the rendered row is regenerated from it and the renderer fails on any drift.
-- **context-pollution** (`one-system-where-each-fact-lives.write-a-fact-only`): the row copies nothing from control-center's doc, no model list and no spend terms; it points.
-- **stale-with-confidence, cited-or-silent**: the pointer carries its read date, and the unsourced cost ratio is gone.
-- **approval-walls, contradiction-surfaced**: the row and this proposal grant no authority and do not restate the spend ruling; the open question is named for Krish below.
-- **mission-fit, silent-success**: the sections below.
+1. The Authority item that names `ack_engine_instruction` and `report_session_move` gains, after the `report_session_move` sentence:
+
+> A cheap model call through Control Center's fleet model route (`POST /api/models/<caller>`) is not one of these either, made from a repository that holds a caller bearer Control Center registered with Krish's yes: it needs no approval for each call, within that caller's daily cap and the fleet's monthly ceiling, which the route reads from its own ledger before every call and refuses past; it charges only the fleet's own model accounts, and nothing it produces sends, posts or spends anything else; the route's callers, models, caps and terms live only in control-center `docs/app/everywhere/fleet-models.md` (Ruling, Krish, 2026-12-03: fleet callers may call the cheap models without asking each time, within their daily cap and the $18 monthly ceiling; docs/proposals/2026-12-03-fleet-model-route-listed.md).
+
+2. The chargeable-operation rule gains, after "The owner approves the exact request; the model cannot approve itself.": "A fleet model route call is the one exception, named in the Authority section."
+
+3. The `record_harness_observation` item now lists the route's calls among the exemptions that rest on their own rulings.
+
+The exemption is narrow: a new caller still needs Krish's yes to be registered, the route enforces the caps from its ledger and fails closed when the ledger cannot be read, and any other paid call keeps the prepare-and-approve rule.
 
 ## Which part of the North Star it moves
 
