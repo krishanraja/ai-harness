@@ -3224,12 +3224,12 @@ skill_sections:
   - id: krish-build.5-environment-truth
     file: skills/krish-build/SKILL.md
     heading: "5. Environment truth"
-    text_sha: "1c3a3ce6b1f9"
+    text_sha: "bd103fbef11f"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-04-powershell-only.md"
-      sha256: "25B776C69D8F17371F6C5B5F290A796DDD9EC64F6F47196E63AF8FBCDECB5251"
+      ref: "docs/proposals/2026-12-04-powershell-pointer.md"
+      sha256: "292FDB25E2063259F952285E299876C0FF26F77FC24E9D9C946A1655048B3F78"
     history:
       - text_sha: "c408607c7e72"
         valid_until: "2026-12-04"
@@ -3563,7 +3563,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-04-powershell-only.md"
-      sha256: "25B776C69D8F17371F6C5B5F290A796DDD9EC64F6F47196E63AF8FBCDECB5251"
+      sha256: "4674811154081D39FE1FC42CD314C1AED4AE0FF1ECB609362745B4103230DBC5"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"

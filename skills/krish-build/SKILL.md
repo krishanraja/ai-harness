@@ -125,7 +125,7 @@ After every located failure, correct the smallest root cause within authority, r
 
 Environment truth is retrieved, not embedded. At task time inspect the actual OS, shell, path semantics, repository instructions, worktree, available tools, connector health, target identity, deployment revision, auth posture, and supported provider mechanics. Record retrieval time and scope when a fact can change.
 
-- Never force WSL, Windows, Bash, PowerShell, a connector, a storage API, or a transport based on an older success or failure. This governs the shell you run in. Commands you hand Krish to type on his own machine are Windows PowerShell, by krish-principles "Working with Krish".
+- Never force WSL, Windows, Bash, PowerShell, a connector, a storage API, or a transport based on an older success or failure. This governs the shell you run in; commands you hand Krish to type follow krish-principles "Working with Krish".
 - When a requested mechanism is unavailable, verify bounded alternatives and report the substitution; do not silently change the product contract.
 - No em dashes anywhere, including code comments and generated copy. This is durable style doctrine, not environment state.
 - For document builds, use the current reviewed document skill and established project pattern, then validate hard constraints, render, inspect, and present the current artifact.
