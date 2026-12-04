@@ -4,7 +4,7 @@ This is an addendum to `docs/proposals/2026-12-04-powershell-only.md`, which mer
 
 ## Krish's approval
 
-**Pending.** Krish's yes on 2026-12-04 covered only the krish-principles line. This pointer reaches a second skill, so it needs his own yes. Until that is recorded here, the change waits.
+**Approved.** Krish's first yes on 2026-12-04 covered only the krish-principles line. This pointer reaches a second skill, so it went back to him for its own yes, and he gave it the same day: "add the pointer yes." (Krish, 2026-12-04).
 
 ## Change
 

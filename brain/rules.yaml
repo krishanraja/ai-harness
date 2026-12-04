@@ -3229,7 +3229,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-04-powershell-pointer.md"
-      sha256: "292FDB25E2063259F952285E299876C0FF26F77FC24E9D9C946A1655048B3F78"
+      sha256: "98A9F2CF1987DF51187C745839CDFF3DEED353ABAD67D683AFA279F0D0E07871"
     history:
       - text_sha: "c408607c7e72"
         valid_until: "2026-12-04"
