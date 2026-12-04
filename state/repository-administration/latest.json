@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T05:48:23.420Z",
+  "generated_at": "2026-12-04T11:01:59.875Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "8f5651269fad25d9a14f963c73b97704a024d720",
+      "base": "fe8005f7f615c3a498c2c313f097975cab404787",
       "brain_revision": "5ca09cc3df52",
       "before": 28906,
       "after": 28906,
@@ -32,7 +32,7 @@
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "0c720dfc22a3b20be30d40a08b7371d030f4f75d8f6c776da4bf7f4691a996bb",
+      "source_seal": "07ff14afdac0293830eb7655b3264ae150f36c473c1bdd1e37864bdcfc34655b",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -42,7 +42,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "08d812918deabbbb710b106cee5d4ad0d40c06d1",
+      "head": "1ff28884bdcde90b9fa616687c274cd4e2f8d797",
       "checks": {
         "missing": [],
         "pending": [],
