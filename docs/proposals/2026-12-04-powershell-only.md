@@ -18,7 +18,9 @@ He pasted back three PowerShell errors:
 
 His words: "why can't you ever recall from the 24732975437563485345 times you've made this error? You know i ONLY use powershell?"
 
-The session recorded it as harness observation 421 and asked whether to fix it in the harness. He said yes.
+The first error names the version: Windows PowerShell 5.1 rejects `&&` as a statement separator, while PowerShell 7 accepts it. So the line says 5.1.
+
+The session recorded it as harness observation 421 (Control Center `record_harness_observation`, inbox id 421) and asked whether to fix it in the harness. He said yes.
 
 ## Why it repeats
 
@@ -39,7 +41,7 @@ Nothing loaded in a session says what shell Krish types into.
   - `Get-ChildItem` to find a file;
   - Windows paths;
   - `vercel.cmd` or `npm.cmd`, so PowerShell does not drop a `--` argument.
-- **The limit.** The line covers only what he types. The agent's own shell stays a live check, so krish-build §5 is unchanged.
+- **The limit.** The line covers only what he types. The agent's own shell stays a live check. krish-build "Environment truth" gains one sentence pointing to this line, so a reader arriving from the build chain sees the carve-out too.
 
 krish-principles is the right home because every surface loads it before substantive work, through `get_skill` or the installed copy. That covers Claude, Codex and Cursor in every repository.
 
