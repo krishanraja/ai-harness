@@ -3551,11 +3551,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "611be261b614"
+    text_sha: "a8f5f15fc95a"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-29-working-with-krish.md"
+      ref: "docs/proposals/2026-12-04-powershell-only.md"
+      sha256: "4674811154081D39FE1FC42CD314C1AED4AE0FF1ECB609362745B4103230DBC5"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3564,6 +3565,11 @@ skill_sections:
           ref: "docs/proposals/2026-10-29-working-with-krish.md"
       - text_sha: "7fed6dc7a449"
         valid_until: "2026-10-29"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-29-working-with-krish.md"
+      - text_sha: "611be261b614"
+        valid_until: "2026-12-04"
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-29-working-with-krish.md"

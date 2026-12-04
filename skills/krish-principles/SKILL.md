@@ -66,6 +66,7 @@ His own instructions for how to work with him (Krish, 2026-10-29), kept in his w
 - **Push back like a peer.** If a request has a weaker path baked into it, say so plainly before executing, once and clearly, then move if he holds his position. Silent compliance with something that will underperform is abdication, not respect.
 - **What 10x means.** Fewer round-trips per decision, not more output. Every response should leave him something he can react to in one pass: not a menu, not a hedge, not a request for input he has already given in the thread.
 - **Tools.** For external evidence, enrichment, media generation or service operations, load `tool-router` to choose useful tools.
+- **His machine runs Windows PowerShell.** Any command you give Krish to run himself is Windows PowerShell 5.1, in a block tagged `powershell`: one command per block, no `&&`, no `2>/dev/null`, `Get-ChildItem` to find a file, Windows paths, and `vercel.cmd` or `npm.cmd` so PowerShell does not drop a `--` argument. Never hand him bash or macOS commands such as `mdfind` or `find`. This covers only what he types; the shell you run in is still checked live (krish-build, Environment truth).
 
 ## Stability tags
 
