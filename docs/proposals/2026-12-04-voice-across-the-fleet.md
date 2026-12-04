@@ -111,15 +111,24 @@ Each one names its walls and a one-week test. Every cost below is an estimate un
 - **Ask the episode (V18).** It does not count toward content-engine's number, is no v5 Library asset route, and would show research text to anonymous viewers. Only a $0 text test that answers strictly from the piece survives.
 - **Any build on whisper_streaming, vocode, Bolna, oxylabs or the Agora demo,** for the reasons in the table above.
 
-## Work being built today in other repositories
+## What landed, and where each part is documented
 
-Krish's 2026-12-04 instruction started sibling sessions in the repositories that own each layer. Each change goes through its own repository's walls and pull request. This session did not see their results, so this list says what was started, never what landed:
+Krish's 2026-12-04 instruction ("do all of this to its fullest and get it all done, and merge everything to main with updated documentation") started the work in the repositories that own each layer. Each change went through its own repository's walls and pull request. Each repository's own document is the one home of how to use it; this list only points there.
 
-- **control-center:** transcription metering on `/api/voice` (V06), and the orb speaking its receipt (V09 step 1).
-- **full-time:** a disclosure gate on the morning push (V07), and local clip tools (V14).
-- **krish-clone:** the take gate (V02).
-- **content-engine:** the listening coach (V03).
-- **content-watcher:** the speech benchmark (V03 and the diarization comparison).
+| Use | Repository and pull request | What you can do now | Where it is documented | Not yet done |
+|---|---|---|---|---|
+| V02, gate the clone | krish-clone #26, #27 | `clone gate --real <his clips> --takes <folder> --out <folder outside the repository>` scores each take on identity and delivery, and with `--labels` reports agreement with his ear | krish-clone `docs/GATE.md`, `README.md` | Not yet run on real takes, which live on his home computer; untrusted until his labels give 80% agreement over 10 takes or more |
+| V02, the gate in production | content-engine #1107, #1109 | `ve ingest` and `ve file` refuse a take the gate marked fail, matched by the sha256 of its bytes, reading krish-clone's `gate-report.json` as the piece's `clone-gate.json` | content-engine `docs/ve/RUNBOOK.md` (S3), `docs/ve/ENGINE.md`, `docs/ve/STATUS.md` | Off for any piece with no report |
+| V03, a teleprompter that listens | content-engine #1107 | `ve coach <piece> --take <id> --script <script.txt>` writes an advisory take log against the V03 pass bar | content-engine `docs/ve/RUNBOOK.md` (S3), `docs/ve/STATUS.md` | Not yet run on a real take or with sherpa-onnx installed |
+| V03 and diarization, the speech benchmark | content-watcher #53, #54 | `content-watch bench-speech <file> --speakers N` compares the default speakers with the opt-in sherpa-onnx kernel; `transcribe --diarizer sherpa` stays opt-in | content-watcher `README.md` ("The second speech kernel"), `AGENTS.md`, `docs/FALLBACKS.md` | Krish picks a kernel from its numbers on his own recordings |
+| V07, the push disclosure | full-time #127 | Every morning push says the voices are synthetic | full-time `docs/27-voice-tools.md` | Whether the push should send with no press stays his decision |
+| V14, soundbites and the club opener | full-time #127 | Local clips cut at pauses, the disclosure burned in, $0 model and TTS spend | full-time `docs/27-voice-tools.md`, pointed to from `AGENTS.md` (#128) | Using a clip in public is a separate approval |
+| V05, the audio critic | full-time #127 | Stopped by its own rule: no human-labelled takes exist | full-time `docs/27-voice-tools.md` | Needs about 10 labelled takes first |
+| V06, meter every spoken second; V09 step 1, the orb speaks its receipt | control-center #1083 | Each `/api/voice` transcription writes a meter row in audio seconds; once a filing lands the phone says only where each part went, never his words | control-center `AGENTS.md`, `docs/app/everywhere/orb.md`, `say.md`, `docs/app/os/spend.md` | The real cost per minute is read after a week of rows; the phone speaks only once the Android app is rebuilt |
+| V01, the reading | control-center #1083 (read only, counts only) | `taste_reports` held 788 reports on 2026-12-04, 0 from the orb; `orb_turns` held 2 in all. The orb's taste lane exists and is unused, so Decision 1 has no orb reports to count yet | control-center `docs/app/everywhere/orb.md` ("Taste said on the orb") | The trace of the 20 repeats to a spoken first version |
+| The neighbours table | ai-harness, this change's sibling | `capabilities.md` names `clone gate` and `content-watch transcribe`, the two another repository can call | `docs/proposals/2026-12-04-voice-tools-in-the-registry.md` | |
+
+V01, V04, V08, V10, V11, V12, V13, V15 and V16 are not built. Each waits on a decision below, on his home computer, or on a spend he approves first.
 
 ## Decisions only Krish can make
 
@@ -145,4 +154,4 @@ Also his, under the Authority and spend rules as they already stand:
 
 ## What this file does not change
 
-No contract, skill, canon block, routing row or registry row. If Krish rules on any decision above, the change that follows cites this file and records his ruling in its commit body.
+No contract, skill, canon block or routing row. The registry rows changed only to point at what landed (docs/proposals/2026-12-04-voice-tools-in-the-registry.md). If Krish rules on any decision above, the change that follows cites this file and records his ruling in its commit body.
