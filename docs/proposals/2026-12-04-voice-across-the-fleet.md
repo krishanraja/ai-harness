@@ -128,13 +128,15 @@ Krish's 2026-12-04 instruction ("do all of this to its fullest and get it all do
 | V01, the reading | control-center #1083 (read only, counts only) | `taste_reports` held 788 reports on 2026-12-04, 0 from the orb; `orb_turns` held 2 in all. The orb's taste lane exists and is unused, so Decision 1 has no orb reports to count yet | control-center `docs/app/everywhere/orb.md` ("Taste said on the orb") | The trace of the 20 repeats to a spoken first version |
 | The neighbours table | ai-harness, this change's sibling | `capabilities.md` names `clone gate` and `content-watch transcribe`, the two another repository can call | `docs/proposals/2026-12-04-voice-tools-in-the-registry.md` | |
 
+V12, the first reading (2026-12-05, read only): Control Center's `meter_daily` held no voice rows at all, no `voice-route` transcription and no ElevenLabs line, because the orb had not been used since the meter went live with #1083. ElevenLabs spend is booked through `reserve_credit_spend` and `growth_credit_spends`, never `meter_daily`, so a voice ceiling would need to read both.
+
 V01, V04, V08, V10, V11, V12, V13, V15 and V16 are not built. Each waits on a decision below, on his home computer, or on a spend he approves first.
 
 ## Decisions only Krish can make
 
 None of these is decided here. Each needs his own words before anything that depends on it runs.
 
-1. **Spoken words as his words.** Does a spoken, tap-confirmed orb excerpt count as his words? The code already files orb taste as `krish_words` (`api/_sayRun.ts`), and the second brain says taste counts only his typed words, character for character (`docs/proposals/2026-11-29-the-second-brain.md`, line 60). Code and doctrine disagree. Under "Truth and freshness" that is a reconciliation finding, and only he can settle it.
+1. **Spoken words as his words. Decided:** Krish, 2026-12-04, "Yes on all those three", in answer to "Should something you say on the orb count as your words for taste, the same as typed words?" A spoken excerpt he confirmed by tap on the orb counts as his words. The code already filed it so (control-center `api/_sayRun.ts`) and taste-engine already files such a report as his words (taste-engine `src/collect/sessionReports.ts`); the second-brain line now says so. The canon's Taste rule is unchanged: it tells a session to send his typed words, and a session holds only typed words. The question as first put: Does a spoken, tap-confirmed orb excerpt count as his words? The code already files orb taste as `krish_words` (`api/_sayRun.ts`), and the second brain says taste counts only his typed words, character for character (`docs/proposals/2026-11-29-the-second-brain.md`, line 60). Code and doctrine disagree. Under "Truth and freshness" that is a reconciliation finding, and only he can settle it.
 2. **A voice spend ceiling,** separate from the $18 fleet model ceiling, which covers chat and embed only.
 3. **An ADR-045 amendment** for any speech-out route, second recorder or live runtime, with the matching change to `check-one-door` rules 1 and 2.
 4. **Device token scope.** Widening the orb token, or a new scoped device token, to reach `GET` and `POST /api/act`. That is a permission change.
@@ -150,7 +152,7 @@ Also his, under the Authority and spend rules as they already stand:
 - Any new processor: a carrier, Deepgram, LiveKit, Pipecat Cloud, or hosted speech to text for listener audio.
 - Putting his recorded clips on the worker, sending blind-panel SendLinks to a list he names, and any third-party voice data.
 
-**Live now and needing a decision:** full-time's morning push sends to every subscriber with no press and no synthetic-voice disclosure (`src/routes/api/public/cron.daily-drop.ts`, lines 98 to 105, as read on 2026-12-04). The full-time session started today is gating it; whether the push should send at all is his.
+**Decided, Krish, 2026-12-04** ("Yes on all those three", in answer to "Should the morning push send to every subscriber with no press from you?"): the push keeps sending with no press, carrying the synthetic-voice disclosure (full-time `docs/27-voice-tools.md`). Also decided the same day: he labels clone takes so `clone gate` can be trusted (krish-clone `docs/GATE.md`, "Labelling takes"). As first written: full-time's morning push sends to every subscriber with no press and no synthetic-voice disclosure (`src/routes/api/public/cron.daily-drop.ts`, lines 98 to 105, as read on 2026-12-04). The full-time session started today is gating it; whether the push should send at all is his.
 
 ## What this file does not change
 
