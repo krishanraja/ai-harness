@@ -57,7 +57,7 @@ Music stays his. music-watcher sits under "spark" because it serves his own maki
 
 ## Why it is technically ahead
 
-1. **His words are the only source of truth about him.** control-center's filer drops any part it cannot find word for word in what he said. taste-engine counts a signal as his only when the phrase is his typed words, character for character. krish-clone approves a synthetic voice or face by the hash of the exact file.
+1. **His words are the only source of truth about him.** control-center's filer drops any part it cannot find word for word in what he said. taste-engine counts a signal as his only when the phrase is his typed words, character for character, or an excerpt he spoke on Control Center's voice orb and confirmed by tap before it was filed (Ruling, Krish, 2026-12-04: spoken orb words he confirms count as his words; docs/proposals/2026-12-04-voice-across-the-fleet.md, Decision 1). krish-clone approves a synthetic voice or face by the hash of the exact file.
 2. **Unknown is never zero.** A number nobody measured stays "not measured", a check the auditor could not run caps a score at 9, and humour-engine abstains when the setup of a joke was cut off. The brain can only look better by looking harder.
 3. **Lessons are code.** content-engine's recorded failures each name the guard that stops them, and the build fails if a guard disappears. growth-makeyourmindup's rules quote his ruling and the function that enforces it. The internal-auditor may tighten its own checks but cannot loosen one without his ruling.
 4. **One home per fact.** One registry in ai-harness renders the neighbours table every session reads, and the canon reaches every repository by splicing between two markers, so local work is never overwritten.
