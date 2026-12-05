@@ -128,6 +128,8 @@ Krish's 2026-12-04 instruction ("do all of this to its fullest and get it all do
 | V01, the reading | control-center #1083 (read only, counts only) | `taste_reports` held 788 reports on 2026-12-04, 0 from the orb; `orb_turns` held 2 in all. The orb's taste lane exists and is unused, so Decision 1 has no orb reports to count yet | control-center `docs/app/everywhere/orb.md` ("Taste said on the orb") | The trace of the 20 repeats to a spoken first version |
 | The neighbours table | ai-harness, this change's sibling | `capabilities.md` names `clone gate` and `content-watch transcribe`, the two another repository can call | `docs/proposals/2026-12-04-voice-tools-in-the-registry.md` | |
 
+V12, the first reading (2026-12-05, read only): Control Center's `meter_daily` held no voice rows at all, no `voice-route` transcription and no ElevenLabs line, because the orb had not been used since the meter went live with #1083. ElevenLabs spend is booked through `reserve_credit_spend` and `growth_credit_spends`, never `meter_daily`, so a voice ceiling would need to read both.
+
 V01, V04, V08, V10, V11, V12, V13, V15 and V16 are not built. Each waits on a decision below, on his home computer, or on a spend he approves first.
 
 ## Decisions only Krish can make
