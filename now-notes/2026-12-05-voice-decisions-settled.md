@@ -1,3 +1,0 @@
-Status: the seven open voice decisions are recorded as decided in docs/proposals/2026-12-04-voice-across-the-fleet.md, per Krish's "do the things still open per your recommendation" (2026-12-05): a $10 monthly voice ceiling with an alert at 80%, a narrow ADR-045 note for the phone reading its receipt, and No to the orb token on /api/act, spoken approvals, a transcribe filing hook, a Full Time Ask scope change and a voice-engine repository before V04.
-Next: krish-clone, Krish labels the rounds 5 to 7 takes so clone gate can be trusted (docs/GATE.md, "Labelling takes").
-North Star check (2026-12-05): holds.
