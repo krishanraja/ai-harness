@@ -5,6 +5,36 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-05
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`): thirteen dated bullets rolled below from "Where it is right now"; head moved to 6a6a7de.
+
+- rolled from NOW.md: krish-build "Environment truth" points to krish-principles' PowerShell line, approved by Krish on 2026-12-04 ("add the pointer yes."): an agent checks its own shell live, and commands handed to Krish are Windows PowerShell. The #353 proposal stays byte for byte as approved; the 5.1 evidence and observation 421 live in the addendum. (2026-12-04)
+
+- rolled from NOW.md: krish-principles "Working with Krish" now says every command an AI hands Krish to run himself is Windows PowerShell 5.1 (one command per block, no &&, no 2>/dev/null, Get-ChildItem, vercel.cmd and npm.cmd). It follows his ruling after a session gave him bash and macOS commands again. (2026-12-04)
+
+- rolled from NOW.md: The AI observatory reads and reports: its weekly job ran live on 2026-12-03 against Control Center protocol 1.57.0, posted 689 measurements across 13 series and the first reading, which Control Center serves as ai_trends. Calls, the verdict batch and Krish's rulings are built and wait for a series with four clean weeks of collection. The registry row says so. (2026-12-03)
+
+- rolled from NOW.md: The AI observatory's store is live. control-center's trend tables and POST /api/trends/<caller> were applied and read back on 2026-12-03, mindmake's Artificial Analysis feed posted its first 1,502 measurements, and krishanraja/ai-observatory exists with its scoring core. The registry row and the store rows now say what is live. (2026-12-03)
+
+- rolled from NOW.md: the planned ai-observatory specialist is on the fleet registry and the neighbours table, and brain/stores.yaml references Control Center's trend_observations, trend_measurements and trend_calls by table name. docs/proposals/2026-12-03-ai-observatory.md records Krish's observatory rulings and the proposed North Star wording. (2026-12-03)
+
+- rolled from NOW.md: the neighbours table names Control Center's fleet model route as a pointer to its one home, and the contract's Authority section names the route's calls as an exemption (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-fleet-model-route-listed.md). (2026-12-03)
+
+- rolled from NOW.md: krish-voice carries Krish's later ghostwriter rulings of 2026-12-03. Words spoken in Mindmake workshops are now Selective humour, while their slides and exercise sheets stay Never. The kill list gains a book channel, the publication canon minus personal_name and product_in_editorial, and a talk channel in Krish's voice. "Let's dive in" stays banned everywhere. (2026-12-03)
+
+- rolled from NOW.md: ghostwriter is on the fleet registry as a producer at the make moment and a canon surface, so the canon block renders into its AGENTS.md by the normal sync; it is in the docs steward fleet and excluded from the repository administration publisher until Krish accepts it by name. The routing contract makes it the one primary writer of Krish's first-person long-form and spoken words with krish-voice as the final-prose validator, the Make Your Mind Up script switch-over gated on one script passing every content-engine gate and his approval. The humour table now has Mindmake keynotes and webinars as Selective and the book as Full, and "Not X, Y" is banned in every output with the krish-voice signature retired (Rulings, Krish, 2026-12-03). docs/proposals/2026-12-03-ghostwriter.md. (2026-12-03)
+
+- rolled from NOW.md: Control Center's session moves are on the roster and in the routing. The control-center registry row carries the close moment and names get_session_move, the cloud account routing tells a session pasted from a move to read it live first and report its own progress with report_session_move without asking, and the Authority section exempts that write on the same terms as ack_engine_instruction (Ruling, Krish, 2026-12-02). capabilities.md stays a rendering of state/fleet.yaml, whose text wins on any re-render (Ruling, Krish, 2026-12-02). docs/proposals/2026-12-01-control-center-session-moves.md. (2026-12-01)
+
+- rolled from NOW.md: the fleet registry and capabilities table say content-engine makes every Make Your Mind Up asset, not only hero pieces. The video engine's craft rules stay in content-engine's own docs, not the always-loaded table. (2026-12-01)
+
+- rolled from NOW.md: two proposals written at Krish's ask: Heartside's own voice (one home in heartside docs/VOICE.md, built from his grading, ad-copywriter widened to every word in a venture's own voice) and krish-content-marketer for every venture (buyer from Control Center's product_icp, final words to the speaker's own voice). Nothing applied. (2026-12-01)
+
+- rolled from NOW.md: every in-scope specialist, service, producer, hub and keeper in the registry now carries the moments it is called at (plan, make, check, handoff, close); the neighbours table opens with "Who to call, by moment"; strategy-brief names the specialists that fit in the plan and verification-loop checks they had their say; software-qa joins the canon sync (excluded from the publisher until Krish accepts it by name). docs/proposals/2026-12-01-specialists-on-call.md. (2026-12-01)
+
+- rolled from NOW.md: the krish-clone registry row is valid YAML again for strict readers; the internal auditor's nightly fleet scan failed three times on 30 Nov because one unquoted value carried a colon followed by a space. (2026-11-30)
+
 ## 2026-12-03
 
 - stamped: `NOW.md` audit finding fixed (`where_too_many`): three 2026-11-29 bullets rolled below; head moved to 0fdc932.
