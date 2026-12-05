@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":0,"current":20,"current_as_of":"2026-12-01","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 20 in the week of 2026-11-23 against a target of 0 that week (20 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-01; past the deadline, off target.
 
+- Krish's three voice rulings of 2026-12-04 are recorded: spoken orb words he confirms by tap count as his words, the Full Time morning push sends with no press, and he labels clone takes to calibrate the gate. (2026-12-05)
 - The neighbours table names krish-clone's clone gate and content-watcher's transcribe, the two voice tools another repository can call, and the voice-fleet proposal says what landed in each repository and where each is documented. (2026-12-04)
 - added docs/harness/auditor-blind-spots.md, the one file internal-auditor's miss-theme proposals edit, with its marker once; until it existed every such proposal was dropped. (2026-12-04)
 - The voice-across-the-fleet proposal is filed as docs/proposals/2026-12-04-voice-across-the-fleet.md: no new repository yet, voice layers in control-center, krish-clone and content-watcher, a voice-engine specialist only after the Sunday interviewer test, and eight decisions only Krish can make. No contract, skill or registry row changed. (2026-12-04)
@@ -49,12 +50,12 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-04): Krish rules on Decision 1 in docs/proposals/2026-12-04-voice-across-the-fleet.md (whether a spoken, tap-confirmed orb excerpt counts as his words).
+- Next (2026-12-05): Krish labels clone rounds 5 to 7 with krish-clone's label sheet, then the gate's agreement is read.
 - Waiting on a person: none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
 - Waiting on Krish (carried forward from 2026-11-03, unverified since; reviewed for this page 2026-11-24): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (9 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
-- North Star check (2026-12-04): holds.
+- North Star check (2026-12-05): holds.
 
 ## Read next
 
