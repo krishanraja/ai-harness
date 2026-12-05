@@ -134,16 +134,16 @@ V01, V04, V08, V10, V11, V12, V13, V15 and V16 are not built. Each waits on a de
 
 ## Decisions only Krish can make
 
-None of these is decided here. Each needs his own words before anything that depends on it runs.
+All eight are decided: the first on 2026-12-04, the other seven on 2026-12-05, when Krish answered the recommendations with "do the things still open per your recommendation". Each change that follows cites this file and records his ruling in its commit body.
 
 1. **Spoken words as his words. Decided:** Krish, 2026-12-04, "Yes on all those three", in answer to "Should something you say on the orb count as your words for taste, the same as typed words?" A spoken excerpt he confirmed by tap on the orb counts as his words. The code already filed it so (control-center `api/_sayRun.ts`) and taste-engine already files such a report as his words (taste-engine `src/collect/sessionReports.ts`); the second-brain line now says so. The canon's Taste rule is unchanged: it tells a session to send his typed words, and a session holds only typed words. The question as first put: Does a spoken, tap-confirmed orb excerpt count as his words? The code already files orb taste as `krish_words` (`api/_sayRun.ts`), and the second brain says taste counts only his typed words, character for character (`docs/proposals/2026-11-29-the-second-brain.md`, line 60). Code and doctrine disagree. Under "Truth and freshness" that is a reconciliation finding, and only he can settle it.
-2. **A voice spend ceiling,** separate from the $18 fleet model ceiling, which covers chat and embed only.
-3. **An ADR-045 amendment** for any speech-out route, second recorder or live runtime, with the matching change to `check-one-door` rules 1 and 2.
-4. **Device token scope.** Widening the orb token, or a new scoped device token, to reach `GET` and `POST /api/act`. That is a permission change.
-5. **Voice approvals and the Authority wall.** Any spoken approval (V16) changes what counts as his press. Clear approves rulings today, so a voice verb would need its own Authority ruling, and would be refused on every ruling, send and engine item until then.
-6. **A filing hook on content-watcher `transcribe`.** It is local only and files nothing today (content-watcher `AGENTS.md`).
-7. **Full Time Ask scope.** Whether a single Ask sits inside his 2026-10-26 ruling, and whether "Live match conversation" is lifted from the non-goals before any phone-in.
-8. **Creating `krishanraja/voice-engine`** and its `role: specialist` registry row, and only after the V04 test.
+2. **A voice spend ceiling. Decided:** Krish, 2026-12-05, "do the things still open per your recommendation". $10 a month for all voice (transcription in `meter_daily` plus ElevenLabs in `growth_credit_spends`), separate from the $18 fleet model ceiling, which covers chat and embed only. An email at 80%, never a hard stop that silences the orb; a failed read is unknown, never zero. It lives in control-center's money alerts (`api/_moneyAlerts.ts`, through `src/lib/ownerEmail.ts`).
+3. **An ADR-045 amendment. Decided, narrowly:** Krish, 2026-12-05, "do the things still open per your recommendation". The phone's own text to speech may read the filing receipt aloud, place names only and never his words (`spokenReceipt`); that is not a second recorder or voice route, so `check-one-door` rules 1 and 2 stand. No second recorder and no live conversation runtime. Noted in control-center `docs/DECISIONS/045-two-doors-one-filer.md`.
+4. **Device token scope. Decided, No:** Krish, 2026-12-05, "do the things still open per your recommendation". The orb token is not widened to `/api/act` and no new device token is made for walk-out debriefs (V10); the widget's SALES card already marks meetings.
+5. **Voice approvals and the Authority wall. Decided, No:** Krish, 2026-12-05, "do the things still open per your recommendation". No spoken approval (V16). Clear stays his only yes, and the Authority wall is unchanged.
+6. **A filing hook on content-watcher `transcribe`. Decided, No:** Krish, 2026-12-05, "do the things still open per your recommendation". It stays local only and files nothing (content-watcher `AGENTS.md`); private recordings stay on one machine.
+7. **Full Time Ask scope. Decided, no change:** Krish, 2026-12-05, "do the things still open per your recommendation". Talking to a pundit stays after adoption, as he ruled on 2026-10-26; "Live match conversation" stays a non-goal and V15 stays a text test.
+8. **Creating `krishanraja/voice-engine`. Decided, not yet:** Krish, 2026-12-05, "do the things still open per your recommendation". No repository and no registry row until the Sunday interviewer test (V04) passes; creating it then comes back to him.
 
 Also his, under the Authority and spend rules as they already stand:
 
@@ -156,4 +156,4 @@ Also his, under the Authority and spend rules as they already stand:
 
 ## What this file does not change
 
-No contract, skill, canon block or routing row. The registry rows changed only to point at what landed (docs/proposals/2026-12-04-voice-tools-in-the-registry.md). If Krish rules on any decision above, the change that follows cites this file and records his ruling in its commit body.
+No contract, skill, canon block or routing row. The registry rows changed only to point at what landed (docs/proposals/2026-12-04-voice-tools-in-the-registry.md). The decisions above change nothing here either: each one is carried out, or held, in the repository that owns it.
