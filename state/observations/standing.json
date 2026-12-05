@@ -400,5 +400,17 @@
     "subject": "locked-revision",
     "first_seen": "2026-11-28",
     "open": true
+  },
+  "canary-stale:harness-maintainer": {
+    "klass": "canary-stale",
+    "subject": "harness-maintainer",
+    "first_seen": "2026-12-05",
+    "open": true
+  },
+  "canary-stale:build-apps-with-krish": {
+    "klass": "canary-stale",
+    "subject": "build-apps-with-krish",
+    "first_seen": "2026-12-05",
+    "open": true
   }
 }
