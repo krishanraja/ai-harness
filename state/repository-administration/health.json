@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T11:02:00.059Z",
-  "measurement_verification_at": "2026-12-04T11:01:59.955Z",
+  "generated_at": "2026-12-05T03:37:16.930Z",
+  "measurement_verification_at": "2026-12-05T03:37:16.860Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 500,
+  "unknown_repository_observations": 502,
   "repositories": [
     {
       "repository": "AEO-Engine",
@@ -32,7 +32,7 @@
       "unknown_coverage": true,
       "delivery": "awaiting-checks",
       "brain_revision": "5ca09cc3df52",
-      "source_base": "fe8005f7f615c3a498c2c313f097975cab404787",
+      "source_base": "10262d6afcf2e76b77b65fd17662deaf0aa5afd3",
       "bootstrap_before": 28906,
       "bootstrap_after": 28906,
       "observed_use": {
@@ -61,7 +61,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 269,
+      "candidates": 274,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
@@ -94,13 +94,13 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 696,
+      "candidates": 712,
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "aabfeac6c45f",
-      "source_base": "205e52766ab42506d244ae9fe83640b293687470",
-      "bootstrap_before": 501621,
-      "bootstrap_after": 501621,
+      "source_base": "03375e5888707e4841fe6a369badae1e76917752",
+      "bootstrap_before": 506071,
+      "bootstrap_after": 506071,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -127,7 +127,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 2,
+      "candidates": 3,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
@@ -193,7 +193,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 551,
+      "candidates": 562,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
@@ -523,7 +523,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 80,
+      "candidates": 82,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
