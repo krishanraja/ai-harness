@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":0,"current":20,"current_as_of":"2026-12-01","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 20 in the week of 2026-11-23 against a target of 0 that week (20 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-01; past the deadline, off target.
 
+- The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
 - C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
 - internal-auditor proposes "Close the auditor's recurring blind spot: red main with no cause read" (docs/proposals/2026-12-06-auditor-blind-spot-red-main-with-no-cause-read.md). (2026-12-06)
 - internal-auditor proposes "Close the auditor's recurring blind spot: product bugs Krish saw first" (docs/proposals/2026-12-06-auditor-blind-spot-product-bugs-krish-saw-first.md). (2026-12-06)
@@ -54,7 +55,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-06): none for this repo; KrishRepoHygiene (every 2h) keeps the clone current and registered in Codex and Claude.
+- Next (2026-12-06): none here; control-center's money asks already follow the line.
 - Waiting on a person: none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
