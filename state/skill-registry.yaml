@@ -225,7 +225,7 @@ surface_deployments:
 
 canonical:
   repository: krishanraja/ai-harness
-  proposed_path: C:\Users\krish\dev\mindmaker-os\ai-harness
+  proposed_path: C:\Users\krish\dev\ai-harness
   local_skill_surfaces:
     - {client: cursor, path: 'C:\Users\krish\.cursor\skills', policy: release-managed-canonical-set}
     - {client: claude-desktop-code, path: 'C:\Users\krish\.claude\skills', policy: release-managed-canonical-set}

@@ -875,19 +875,31 @@ contract_rules:
     status: live
   - id: file-routing.code-repository-build-ventures
     file: contract/krish-operating-contract.md
-    text_sha: "82dc07d7ca5c"
+    text_sha: "cd4e974c5c8f"
     first_seen: "2026-09-08"
     source:
-      kind: founding
-      ref: "8d6a8cb77c83"
+      kind: ruling
+      ref: "1fe3b84f040e"
+    history:
+      - text_sha: "82dc07d7ca5c"
+        valid_until: "2026-12-06"
+        source:
+          kind: founding
+          ref: "8d6a8cb77c83"
     status: live
   - id: file-routing.ai-training-corpus-ventures
     file: contract/krish-operating-contract.md
-    text_sha: "d4e92dc9f087"
+    text_sha: "61201217e3c0"
     first_seen: "2026-09-08"
     source:
-      kind: founding
-      ref: "8d6a8cb77c83"
+      kind: ruling
+      ref: "1fe3b84f040e"
+    history:
+      - text_sha: "d4e92dc9f087"
+        valid_until: "2026-12-06"
+        source:
+          kind: founding
+          ref: "8d6a8cb77c83"
     status: live
   - id: file-routing.personal-wealth-investments-family
     file: contract/krish-operating-contract.md
