@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T05:48:16.419Z",
+  "generated_at": "2026-12-06T03:11:42.233Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "03375e5888707e4841fe6a369badae1e76917752",
+      "base": "4f51ca360d33927beba90b513364cc124bd8d0ff",
       "brain_revision": "aabfeac6c45f",
-      "before": 506071,
-      "after": 506071,
+      "before": 506231,
+      "after": 506231,
       "files": [],
       "skipped": [],
-      "source_seal": "d4d57e6c9e2e7090057a7fbfa9fc2a318a7668d964b2794bb1c6a5f40f362dbf",
+      "source_seal": "5b5221202cbedb1e835a744cf39894fa4756dfffeab73bb0f0e90939f2a21f29",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -23,7 +23,7 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "10262d6afcf2e76b77b65fd17662deaf0aa5afd3",
+      "base": "90c6d64598ad60f6a7fb3cf06d4556b914162a47",
       "brain_revision": "5ca09cc3df52",
       "before": 28906,
       "after": 28906,
@@ -32,7 +32,7 @@
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "55eaddf34771c1e3593c2f1e38eb2ddbdc68f4201730a817d75289c37fae7d2c",
+      "source_seal": "bbdb398646b3abe732da26237dbd9a8700a376a3d903d870d63af4bb0f2fc91b",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -51,7 +51,8 @@
           "verify:failure"
         ],
         "statuses": []
-      }
+      },
+      "refreshed": true
     },
     {
       "repository": "ai-harness",
