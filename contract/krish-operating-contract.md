@@ -189,8 +189,8 @@ means adding a surface there; the contract does not change.
 
 First match wins:
 
-1. Code, repository, build: `ventures_root/<venture>/`
-2. AI-training corpus: `ventures_root/<venture>/_corpus/`
+1. Code, repository, build: `ventures_root/<repo>/`, one clone per GitHub repository, the folder named after the repository, worktrees only in `ventures_root/<repo>/.wt/<name>` (Ruling, Krish, 2026-12-06: dev mirrors GitHub, flat, no venture folders).
+2. AI-training corpus: `ventures_root/_workspace/<venture>/_corpus/`
 3. Personal wealth, investments, family, legal or media: under the `Family Admin` root that `system_config drive_destinations` holds.
 4. Scratch, QA, temporary files and screenshots: `scratch_root/`
 5. A venture's deliverable or knowledge: the folder that venture's repository's Drive map names (for example content-engine `docs/DRIVE.md`, growth-heartside `docs/DRIVE-MAP.md`), inside the `Ventures` root, by folder ID where the tool allows it. Never a path remembered from this contract: Drive moves, and the map follows it.

@@ -45,6 +45,10 @@ surfaces:
     what: Krish's main Windows machine. Claude Code, Cursor and Codex all read from here.
     os: windows
     harness_root: C:\Users\krish\dev\ai-harness
+    # Supersedes C:\Users\krish\dev\mindmaker-os\ai-harness, retired 2026-12-06 when dev was flattened to
+    # dev\<repo> (Ruling, Krish, 2026-12-06: dev mirrors GitHub, flat dev\<repo>, no venture folders).
+    # Checked live on this machine (Lorimer) 2026-12-06: the old folder is gone, the clone answers at the new path.
+    # windows-codex below keeps the old path until SURFACE is flattened too.
     ventures_root: C:\Users\krish\dev
     scratch_root: C:\Users\krish\.scratch
     drive_root: G:\My Drive
@@ -56,7 +60,7 @@ surfaces:
   windows-codex:
     what: SURFACE, the second Windows machine. Codex only; it has no Claude Code or Cursor skill surface at all, verified 2026-09-09.
     os: windows
-    harness_root: C:\Users\krish\dev\ai-harness
+    harness_root: C:\Users\krish\dev\mindmaker-os\ai-harness
     ventures_root: C:\Users\krish\dev
     scratch_root: C:\Users\krish\.scratch
     drive_root: G:\My Drive
