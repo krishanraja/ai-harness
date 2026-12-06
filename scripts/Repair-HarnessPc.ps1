@@ -19,7 +19,7 @@
     $ErrorActionPreference = 'Continue'
     $taskName = 'Mindmake AI Harness Sync'
     $legacyMinerTask = 'Krish Harness Session Miner'
-    $preferred = Join-Path $env:USERPROFILE 'dev/mindmaker-os/ai-harness'
+    $preferred = Join-Path $env:USERPROFILE 'dev/ai-harness'
 
     # 1. PowerShell 7, which the sync needs.
     $pwshPath = $null
