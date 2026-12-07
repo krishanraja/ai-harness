@@ -1,4 +1,0 @@
-Status: the hourly watchdog now fails only on a required route it saw fail, go stale, overrun or stop; a route it could not observe, or saw only in part, is a warning that names the route and why, exit 0, and the report still never reads healthy. It had been red since 2026-11-14 because the pilot AEO-Engine's administration pull request #63 is held on a failing verify check, so 13 repositories wait behind it, not because any secret or permission was missing.
-Changed: scripts/harness-watchdog.mjs, scripts/test-harness-watchdog.mjs and .github/workflows/harness-watchdog.yml (WATCHDOG_UNKNOWN: warn; Krish changes that one line to fail if unknown should fail); docs/proposals/2026-12-07-watchdog-fails-only-on-what-it-saw.md.
-Next: fix AEO-Engine #63's failing verify check so the administration pilots clear and the other 13 repositories receive their views.
-North Star check (2026-12-07): holds.
