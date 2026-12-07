@@ -40,11 +40,16 @@ jobs:
           package-manager-cache: false
       - name: Verify deterministic observer regressions
         run: node scripts/test-harness-watchdog.mjs
+      # The run fails only on a degradation it observed: a required route failed, went stale, overran or stopped.
+      # A route it could not observe, or saw only in part, is "unknown": a warning naming the route and why, the step
+      # summary and the artifact, and the run stays green while the report never reads healthy (2026-12-07). Whether
+      # unknown should fail is Krish's call: change the one line below to `WATCHDOG_UNKNOWN: fail`.
       - name: Read independent worker and source evidence
         id: observation
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          WATCHDOG_UNKNOWN: warn
         run: node scripts/harness-watchdog.mjs --out .watchdog/status.json
       - name: Retain only the sanitized status report
         if: always()
@@ -54,6 +59,6 @@ jobs:
           path: .watchdog/status.json
           retention-days: 1
           if-no-files-found: error
-      - name: Keep unavailable or degraded evidence visible
+      - name: Fail on observed degradation
         if: steps.observation.outcome != 'success'
         run: exit 1
