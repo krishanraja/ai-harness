@@ -356,7 +356,11 @@ export function failureReport({ base, head, bench, error }) {
 export function groundedFiles(diff) {
   // Empty added ledgers have a diff header but no +++ line or content hunk.
   const changed = [...diff.matchAll(/^\+\+\+ b\/(.+)$/gm), ...diff.matchAll(/^diff --git a\/[^\n]+ b\/([^\n]+)$/gm)].map((m) => m[1])
-  const cited = [...diff.matchAll(/^\+.*?\b(docs\/proposals\/[A-Za-z0-9._-]+\.md)\b/gm)].map((m) => m[1])
+  // Every proposal on an added line, not only the first: a contract line that
+  // cites three proposals made the panel discard a blocking finding about the
+  // second, and the run read as unmeasured (pull request 368).
+  const cited = diff.split(/\r?\n/u).filter((l) => l.startsWith('+') && !l.startsWith('+++'))
+    .flatMap((l) => [...l.matchAll(/\b(docs\/proposals\/[A-Za-z0-9._-]+\.md)\b/gu)].map((m) => m[1]))
   return [...new Set([...changed, ...cited])]
 }
 

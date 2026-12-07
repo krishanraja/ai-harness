@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 151 rules across the two contracts and the canon block.
+# 152 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -532,12 +532,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "91c7b144c5a8"
+    text_sha: "9ca65d796273"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
-      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
+      ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
+      sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -597,6 +597,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
           sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
+      - text_sha: "91c7b144c5a8"
+        valid_until: "2026-12-07"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+          sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -1482,12 +1488,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "613581d569d5"
+    text_sha: "3c7cfea39bbf"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-harness-change-requests-auto-merge.md"
-      sha256: "B7F8261673230431C9F0D79D1D51C157CD881132C3D6ADD2351D45B1B0E64C7F"
+      ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
+      sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1500,6 +1506,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-11-18-ai-harness-auto-merge.md"
           sha256: "E98D62AA634A66DBE9C56463DDE3162820F203042AC60B3EDE0A33DD48B74259"
+      - text_sha: "613581d569d5"
+        valid_until: "2026-12-07"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-harness-change-requests-auto-merge.md"
+          sha256: "B7F8261673230431C9F0D79D1D51C157CD881132C3D6ADD2351D45B1B0E64C7F"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md

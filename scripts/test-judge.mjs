@@ -44,6 +44,15 @@ T('empty added ledgers are changed files and cited approval sources reach the re
 })
 
 // what it accepts
+T('every proposal an added line cites is citable, not only the first', () => {
+  const diff = [
+    '+++ b/contract/krish-operating-contract.md',
+    '+- A rule (docs/proposals/2026-12-03-a.md). Another (docs/proposals/2026-11-24-b.md; docs/proposals/2026-12-07-c.md).',
+  ].join('\n')
+  const files = groundedFiles(diff)
+  for (const f of ['docs/proposals/2026-12-03-a.md', 'docs/proposals/2026-11-24-b.md', 'docs/proposals/2026-12-07-c.md']) assert(files.includes(f), `${f} is not citable`)
+})
+
 T('a proposal the diff cites as provenance is a citable file; one it merely mentions in prose elsewhere is not', () => {
   const diff = [
     '+++ b/brain/rules.yaml',
