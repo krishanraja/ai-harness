@@ -629,11 +629,17 @@ contract_rules:
     status: live
   - id: authority.cancelling-downgrading-or-pausing
     file: contract/krish-operating-contract.md
-    text_sha: "b3a898e0118d"
+    text_sha: "f8cf558030b0"
     first_seen: "2026-12-06"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-06-subscription-changes-are-krish.md"
+    history:
+      - text_sha: "b3a898e0118d"
+        valid_until: "2026-12-07"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-06-subscription-changes-are-krish.md"
     status: live
   - id: authority.a-ghostwriter-lock-is
     file: contract/krish-operating-contract.md
