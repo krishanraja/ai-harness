@@ -532,12 +532,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "9ca65d796273"
+    text_sha: "0b545d92e1e8"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
-      sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
+      ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
+      sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -603,6 +603,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
           sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
+      - text_sha: "9ca65d796273"
+        valid_until: "2026-12-07"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
+          sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -1488,12 +1494,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "3c7cfea39bbf"
+    text_sha: "7a4a70a92c1f"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
-      sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
+      ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
+      sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1512,6 +1518,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-11-18-harness-change-requests-auto-merge.md"
           sha256: "B7F8261673230431C9F0D79D1D51C157CD881132C3D6ADD2351D45B1B0E64C7F"
+      - text_sha: "3c7cfea39bbf"
+        valid_until: "2026-12-07"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
+          sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
