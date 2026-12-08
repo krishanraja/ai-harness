@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:01:02.428Z",
+  "generated_at": "2026-12-08T07:02:01.985Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -27,12 +27,15 @@
       "pr": 1126,
       "head": "e8c88425bfa18a05c43723f896c89d16f2ceb3cf",
       "checks": {
-        "missing": [
-          "operating-context"
+        "missing": [],
+        "pending": [
+          "control-plane-sql",
+          "verify"
         ],
-        "pending": [],
         "failed": [],
-        "statuses": []
+        "statuses": [
+          "Vercel:pending"
+        ]
       }
     },
     {
@@ -56,7 +59,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "2bd2753cea4e7d65786083c6c5356ed76821c74d",
+      "head": "0bcaf2f33b6027ce6de7c1d181c6fa36c5d5807b",
       "checks": {
         "missing": [],
         "pending": [],
@@ -65,8 +68,7 @@
           "verify:failure"
         ],
         "statuses": []
-      },
-      "refreshed": true
+      }
     },
     {
       "repository": "ai-harness",
