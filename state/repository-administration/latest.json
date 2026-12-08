@@ -1,20 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T07:02:01.985Z",
+  "generated_at": "2026-12-08T07:38:47.363Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "4165c9562cd982240d53a0bba3b3995b32268b48",
+      "base": "c01b5668aee676e8e18e06f8efc0efa6361cb6ef",
       "brain_revision": "848375e34d49",
       "before": 507285,
       "after": 507285,
-      "files": [
-        "AGENTS.md",
-        "docs/HARNESS_CONTEXT.md"
-      ],
+      "files": [],
       "skipped": [],
-      "source_seal": "3a0645e6ad424cd45be3bfcc8ff7c47fe9d6ec8e0c8434694b5835b844c0bc11",
+      "source_seal": "a815340b5c0573ad028044567130537564ea94f18ed672964b9674a680801d24",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -23,20 +20,7 @@
         "administration.evidence-and-acceptance",
         "accepted.review.0e6505a06648dc1fb392"
       ],
-      "status": "awaiting-checks",
-      "pr": 1126,
-      "head": "e8c88425bfa18a05c43723f896c89d16f2ceb3cf",
-      "checks": {
-        "missing": [],
-        "pending": [
-          "control-plane-sql",
-          "verify"
-        ],
-        "failed": [],
-        "statuses": [
-          "Vercel:pending"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "AEO-Engine",
