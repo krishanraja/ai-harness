@@ -1,38 +1,52 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T05:48:16.209Z",
+  "generated_at": "2026-12-08T07:01:02.428Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "7a6d43d8e861662c81803b796ea203787f583aba",
-      "brain_revision": "aabfeac6c45f",
-      "before": 506808,
-      "after": 506808,
-      "files": [],
+      "base": "4165c9562cd982240d53a0bba3b3995b32268b48",
+      "brain_revision": "848375e34d49",
+      "before": 507285,
+      "after": 507285,
+      "files": [
+        "AGENTS.md",
+        "docs/HARNESS_CONTEXT.md"
+      ],
       "skipped": [],
-      "source_seal": "846f80a13e83f18409c96ceaf1d939f041cf3d4348a91cbfc6d2d19a20671884",
+      "source_seal": "3a0645e6ad424cd45be3bfcc8ff7c47fe9d6ec8e0c8434694b5835b844c0bc11",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
         "administration.verify-owning-system",
         "administration.experimental-learning",
-        "administration.evidence-and-acceptance"
+        "administration.evidence-and-acceptance",
+        "accepted.review.0e6505a06648dc1fb392"
       ],
-      "status": "current"
+      "status": "awaiting-checks",
+      "pr": 1126,
+      "head": "e8c88425bfa18a05c43723f896c89d16f2ceb3cf",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "AEO-Engine",
-      "base": "4a2f10fba6f4944e9776033f0725979eb7d3b99a",
+      "base": "289cacfc11ee0d617e69bd26886c4a8849495ac3",
       "brain_revision": "5ca09cc3df52",
-      "before": 28918,
-      "after": 28918,
+      "before": 29266,
+      "after": 29266,
       "files": [
         ".github/workflows/harness-repository-context.yml",
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "a45dbd370261777e5d6a80cc018c11974364d11f9927aa172f86e149e16b4db0",
+      "source_seal": "1a091c1193b33ab731f1faf5ddf00fe2ff7998ff9b91c1645e238fe6663efa98",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -51,7 +65,8 @@
           "verify:failure"
         ],
         "statuses": []
-      }
+      },
+      "refreshed": true
     },
     {
       "repository": "ai-harness",
