@@ -5,6 +5,31 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-08
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`): eleven dated bullets rolled below from "Where it is right now"; head moved to 0cde16f.
+
+- rolled from NOW.md: the canon block's merge exception now names the 30-minute quiet wait for a pull request with no checks and that a failed docs steward run never merges, the contract's merger sentence no longer lists one venture's run kinds, and the 2026-11-23 and 2026-11-24 proposals say they were superseded in part on 2026-12-07. (2026-12-07)
+
+- rolled from NOW.md: The Authority line on subscription changes no longer names HeyGen or Higgsfield; it says "where a connected tool offers the operation". The dated tool names and how often the rule lands on Krish (only as a money ask on his list, at most 3 shown) are in the proposal's 2026-12-07 revision, and brain/rules.yaml keeps the first wording's hash under history. This answers the judge panel's venture-isolation, cited-or-silent and stall-risk findings on #364. (2026-12-07)
+
+- rolled from NOW.md: The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
+
+- rolled from NOW.md: C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: red main with no cause read" (docs/proposals/2026-12-06-auditor-blind-spot-red-main-with-no-cause-read.md). (2026-12-06)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: product bugs Krish saw first" (docs/proposals/2026-12-06-auditor-blind-spot-product-bugs-krish-saw-first.md). (2026-12-06)
+
+- rolled from NOW.md: the seven open voice decisions are recorded as decided in docs/proposals/2026-12-04-voice-across-the-fleet.md, per Krish's "do the things still open per your recommendation" (2026-12-05): a $10 monthly voice ceiling with an alert at 80%, a narrow ADR-045 note for the phone reading its receipt, and No to the orb token on /api/act, spoken approvals, a transcribe filing hook, a Full Time Ask scope change and a voice-engine repository before V04. (2026-12-05)
+
+- rolled from NOW.md: Krish's three voice rulings of 2026-12-04 are recorded: spoken orb words he confirms by tap count as his words, the Full Time morning push sends with no press, and he labels clone takes to calibrate the gate. (2026-12-05)
+
+- rolled from NOW.md: The neighbours table names krish-clone's clone gate and content-watcher's transcribe, the two voice tools another repository can call, and the voice-fleet proposal says what landed in each repository and where each is documented. (2026-12-04)
+
+- rolled from NOW.md: added docs/harness/auditor-blind-spots.md, the one file internal-auditor's miss-theme proposals edit, with its marker once; until it existed every such proposal was dropped. (2026-12-04)
+
+- rolled from NOW.md: The voice-across-the-fleet proposal is filed as docs/proposals/2026-12-04-voice-across-the-fleet.md: no new repository yet, voice layers in control-center, krish-clone and content-watcher, a voice-engine specialist only after the Sunday interviewer test, and eight decisions only Krish can make. No contract, skill or registry row changed. (2026-12-04)
 ## 2026-12-05
 
 - stamped: `NOW.md` audit finding fixed (`where_too_many`): thirteen dated bullets rolled below from "Where it is right now"; head moved to 6a6a7de.
