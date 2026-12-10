@@ -380,9 +380,8 @@
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
-    "open": false,
-    "reopened": "2026-12-02",
-    "closed_at": "2026-12-08"
+    "open": true,
+    "reopened": "2026-12-10"
   },
   "description-budget:krish-design": {
     "klass": "description-budget",
