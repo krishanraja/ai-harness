@@ -402,7 +402,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"), after growth-mindmake rewrote its cold and catch-up openings (docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
+      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"), after growth-mindmake rewrote its cold and catch-up openings. Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same patterns and channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
       "applies_to": [
         "email",
         "email_jonny",
