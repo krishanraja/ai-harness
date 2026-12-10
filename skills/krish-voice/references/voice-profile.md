@@ -84,7 +84,7 @@ Read on 10 Dec 2026 from 13 of his own sent emails: replies in live threads with
 Ruling (Krish, 2026-12-10), his words: "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written." He gave as an example an opener telling the recipient what seat they had sat in. `check_voice` holds an email whose first sentence describes the recipient (`recipient_opener` in `kill-list.json`) or opens on what he saw of theirs, "I saw your..." or "Congratulations on..." (`observation_opener`, a hard fail by his ruling of the same day: "yes, make it a hard fail and rewrite those openers").
 
 - **Opening.** "Hi mate," or "Hi [first name]," (or a group greeting), or straight in. The first line is the purpose or the news: confirming a next step, the thing he is thinking about, an apology for a late reply. Never an observation or compliment about the recipient.
-- **Warmth.** Through banter and thanks, with no flattery. British and Australian casual words sit naturally (mate, kick on, reckon, cheers); the odd smiley is fine where the thread is already warm.
+- **Warmth.** Through banter and thanks, with no flattery. British and Australian casual words sit naturally (mate, kick on, reckon, cheers); one emoji is fine in a reply on a thread that is already warm, and none in a first or cold email (Ruling, Krish, 2026-12-10).
 - **Ownership.** First person, direct about money, dates and asks inline, and he pins the next step to a time.
 - **A first partnership note.** Ideas offered as seeds to react to, then a step forward together, with no pitch.
 - **Shape.** One line when the reply is short. When a long one covers several distinct topics, a short bold mini-header may separate each; within a topic he writes prose, and a list only for items that are truly parallel, never a bolded lead-in on every bullet (`ai-tells-and-decks.md`). Spaced hyphens and loose semicolons, never an em dash. He often adds one small useful extra.
@@ -121,7 +121,7 @@ Rulings 1 to 5 settle the five places where v1 found the evidence and the doctri
 
 1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails.
 2. **Calls to action:** "Humble, sincere, curious and observational".
-3. **Formatting:** one emoji for feeling, on LinkedIn only. No emoji bullets and no Unicode bold anywhere.
+3. **Formatting:** one emoji for feeling at most, on LinkedIn and his own social accounts; in email, one in a reply on an already-warm thread and none in a first or cold email (amended by Ruling, Krish, 2026-12-10). No emoji bullets and no Unicode bold anywhere.
 4. **Energy:** dry in writing; on camera, his natural spoken energy, including when arguing.
 5. **Voice by channel:** "linkedin needs to remain first person and sincere, fun, insightful, humble, curious and observational. makeyourmindup more like a professional media channel".
 

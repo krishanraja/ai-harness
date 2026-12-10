@@ -432,7 +432,7 @@
       "message": "\"Not X, Y\" is banned in every output, in either order. Say the plain thing the contrast was reaching for (Ruling, Krish, 2026-12-03)."
     },
     "emoji_count": {
-      "about": "At most one emoji, for feeling, on LinkedIn; none in emails (voice-profile ruling 3).",
+      "about": "At most one emoji, for feeling, on LinkedIn and his own social accounts. In email, none in a first or cold email and at most one in a reply on an already-warm thread (warm_max, applied when the check is told the mode is warm; an unknown mode counts as cold). voice-profile.md, ruling 3, amended by Ruling (Krish, 2026-12-10).",
       "max": {
         "linkedin": 1,
         "x": 1,
@@ -443,7 +443,11 @@
         "email": 0,
         "email_jonny": 0
       },
-      "message": "Too many emoji: {count}. At most {max} here."
+      "message": "Too many emoji: {count}. At most {max} here.",
+      "warm_max": {
+        "email": 1,
+        "email_jonny": 1
+      }
     }
   },
   "warn": {

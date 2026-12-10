@@ -18,6 +18,10 @@ Every word that goes out in his name draws from these files. Two files that disa
 - **M9, "Not X, Y" is machine-checked.** `kill-list.json` gains `hard.not_x_y`, ghostwriter's `NOT_X_Y` patterns, on every channel, so `check_voice` fails the shape everywhere, not only in ghostwriter. Control Center applies the new key in its own pull request. `evals/voice/test-kill-list.mjs` holds the shapes caught and plain sentences clear.
 - **M10, clutter.** Rule text states the current rule and one pointer to its source. The kill list's longest notes (`self_name`, the two opener rules, `book`, `tiktok`) lose their history trails, which stay in the proposals they cite and in git. The `SKILL.md` routing bullets for humour and the voice check now say what to do in a few lines. Two history trails in the doctrine and the AI-tell taxonomy ("which supersedes the site's US spelling", "it used to be kept as a signature") are gone.
 
+## Krish's rulings on the six questions
+
+- **R1, emoji in email** (Ruling, Krish, 2026-12-10, his choice of the recommended option): at most one emoji in a reply on a thread that is already warm; none in a first or cold email. `voice-profile.md` (Email and ruling 3) and `kill-list.json` (`emoji_count.warm_max`) say so; Control Center applies `warm_max` only when the check is told the mode is warm, so an unknown mode counts as cold.
+
 ## Not changed without Krish
 
 - **M6, Threads and Instagram.** The kill list treats both as his personal accounts (voice `krish`, covered by `self_name`). Content-engine's music licence lists Instagram `makeyourmind.up` as the publication's, and `comment-evidence.md` says the same. The sources disagree, so this waits for him.
