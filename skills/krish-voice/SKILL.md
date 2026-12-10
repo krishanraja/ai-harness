@@ -28,6 +28,27 @@ If the strategy is unresolved, do not quietly solve it inside a voice rewrite. R
 
 For Krish's book, a Mindmake keynote, workshop, sales track or webinar, and a Make Your Mind Up script that content-engine's Scripts step routes to it, krishanraja/ghostwriter is the one primary writer and this skill is the validator of its final prose (Ruling, Krish, 2026-12-03; the routing contract's collision rules). Check its draft against the doctrine, the kill list and `check_voice`, and return each failure to ghostwriter with its location; never write a competing draft. Correspondence, posts, comments and short copy in his name stay yours to write.
 
+## Who reads this, and when
+
+Every place that writes or speaks in Krish's name reads this skill live (Control Center `get_skill`, or the installed copy) and keeps a pointer to it, never a copy of its rules (Ruling, Krish, 2026-12-10: his voice lives here, and every place that writes or speaks in his name points here at the right moment, krish-clone and ghostwriter above all).
+
+| Reader | Words in his name | Its pointer |
+|---|---|---|
+| `krishanraja/ghostwriter` | His book, Mindmake keynotes, workshops, sales tracks and webinars, Make Your Mind Up scripts | `live/krish-voice.yaml`, pinned per run |
+| `krishanraja/krish-clone` | Anything a synthetic voice of his says, and the voice session's reading script | `live/krish-voice.json`, pinned per run |
+| `krishanraja/content-engine` | Captions on his personal X, TikTok, LinkedIn and Substack Notes, and the publication's scripts | `scripts/post-pack/voice_gate.py` and `voice_profile.py` |
+| `krishanraja/growth-mindmake` | His emails, Jonny's emails in his style, comments, forms, messages and his personal LinkedIn | `src/stages/voice.mjs` |
+| `krishanraja/control-center` | Gmail drafts, and `check_voice` for every reader above | `api/_voiceCheck.ts`, reading `references/kill-list.json` live |
+| Any other session | Correspondence, posts, comments and short copy | The canon block's Voice clause |
+
+The moments, in order:
+
+1. Before planning or drafting: this file, the references it names for the job, and `get_approved_taste`.
+2. Before Krish sees the words: `check_voice` on the channel where they land. A hard fail is rewritten; the score goes beside the draft.
+3. When he edits or corrects them: his exact typed words go to `report_to_taste_engine` (step 2a below).
+4. Before a cloned voice of his says anything: the exact text has passed `check_voice`, bound to that pass by its sha256.
+5. Fail closed: a failed `get_skill` or `check_voice` stops the work.
+
 ## Voice task contract
 
 Before drafting, establish and retain:

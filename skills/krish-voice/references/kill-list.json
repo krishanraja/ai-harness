@@ -42,7 +42,8 @@
         "social"
       ],
       "max_chars": 280,
-      "voice": "krish"
+      "voice": "krish",
+      "about": "His own X account. X has no measured register yet, so it scores against linkedin_post, the nearest measured short-form register of his, until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md)."
     },
     "threads": {
       "register": "linkedin_post",
@@ -69,6 +70,15 @@
       ],
       "max_chars": 2200,
       "voice": "krish"
+    },
+    "tiktok": {
+      "register": "linkedin_post",
+      "applies": [
+        "hard",
+        "social"
+      ],
+      "voice": "krish",
+      "about": "His own TikTok: a caption, or the spoken words of a short video on his account. TikTok has no measured register yet, so it scores against linkedin_post, the nearest measured short-form register of his, until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). A spoken script for the publication's account still goes through script."
     },
     "message": {
       "voice": "krish",

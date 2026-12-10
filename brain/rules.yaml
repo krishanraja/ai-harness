@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 152 rules across the two contracts and the canon block.
+# 154 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -1130,6 +1130,15 @@ contract_rules:
       ref: "docs/proposals/2026-12-03-ghostwriter.md"
       sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
     status: live
+  - id: collision-rules.words-a-synthetic-krish
+    file: contract/skill-routing-contract.md
+    text_sha: "774131a0a1f3"
+    first_seen: "2026-12-10"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
+      sha256: "C129AB717094653EB044028FE994D6A050B22DA487BB83D9FE61FB9652310858"
+    status: live
   - id: collision-rules.ad-copywriter-writes-only
     file: contract/skill-routing-contract.md
     text_sha: "7c0635aa8382"
@@ -1736,6 +1745,15 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-10-30-taste-by-venture.md"
     status: live
+  - id: canon.voice
+    file: contract/templates/canon-block.md
+    text_sha: "485c7f62fe0a"
+    first_seen: "2026-12-10"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
+      sha256: "C129AB717094653EB044028FE994D6A050B22DA487BB83D9FE61FB9652310858"
+    status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
     text_sha: "ba98e2374686"
@@ -1753,7 +1771,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 272 chapters across the installed skills.
+# 273 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -3731,6 +3749,16 @@ skill_sections:
         source:
           kind: founding
           ref: "a3d2f3706a87"
+    status: live
+  - id: krish-voice.who-reads-this-and
+    file: skills/krish-voice/SKILL.md
+    heading: "Who reads this, and when"
+    text_sha: "be791cb7ec7e"
+    first_seen: "2026-12-10"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
+      sha256: "C129AB717094653EB044028FE994D6A050B22DA487BB83D9FE61FB9652310858"
     status: live
   - id: krish-voice.voice-task-contract
     file: skills/krish-voice/SKILL.md
