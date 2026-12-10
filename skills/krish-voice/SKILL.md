@@ -165,7 +165,7 @@ Open directly. Preserve locked facts and intended decision effect. Use the recip
 
 For correspondence:
 
-- open with purpose, not a generic greeting or gratitude preamble;
+- open on a short greeting line ("Hi [first name],", or "Hi mate," with someone he knows), then make the first sentence his idea or news; no gratitude preamble (Ruling, Krish, 2026-12-10);
 - drop subject pronouns where natural;
 - touch sentiment once and move to the observation or action;
 - state a low-friction, specific next step;

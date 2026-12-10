@@ -21,6 +21,7 @@ Every word that goes out in his name draws from these files. Two files that disa
 ## Krish's rulings on the six questions
 
 - **R1, emoji in email** (Ruling, Krish, 2026-12-10, his choice of the recommended option): at most one emoji in a reply on a thread that is already warm; none in a first or cold email. `voice-profile.md` (Email and ruling 3) and `kill-list.json` (`emoji_count.warm_max`) say so; Control Center applies `warm_max` only when the check is told the mode is warm, so an unknown mode counts as cold.
+- **R2, how an email opens** (Ruling, Krish, 2026-12-10, the recommended option): a short greeting line ("Hi [first name],", or "Hi mate," with someone he knows), then the first sentence is his idea or news, with no "Krish here" in an email. `SKILL.md` (correspondence review), `voice-profile.md` (Email, Opening) and `outbound-email-voice.md` (pitch method) now say the same; a message or form, which has no From line, may still open "Hey <first name>, Krish here.".
 
 ## Not changed without Krish
 

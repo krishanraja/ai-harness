@@ -35,7 +35,7 @@ For a first message, form or email to someone whose published work is the reason
 - A verbatim quote still goes through the kill list, and a quote cannot be respelled. When their line carries a US spelling or another kill list hit ("organizations", "judgment"), pick another line of theirs or put the point fully in Krish's own words. Never alter a quote to pass the check.
 - Every claim about Krish must be true on the day it is sent: how often he publishes, what he teaches, what he has shipped. Check the live record (the publication's latest post date, the last session he ran) before the claim goes in, and drop or reword it when it is no longer current.
 - One offer and one ask. Nothing else competes with them.
-- Open with "Hey <first name>, Krish here." and sign off "Krish", then "krishraja.com" on the next line.
+- An email pitch opens "Hi <first name>," and its first sentence is his idea or news (Ruling, Krish, 2026-12-10); a message or form, where no From line shows his name, may open "Hey <first name>, Krish here.". Sign off "Krish", then "krishraja.com" on the next line.
 - Confirm the route's kind from the live page before drafting (`evidence-research`, contact route). The channel decides the register, so it is fixed before the first line is written.
 - Humour depends on the channel (`humour.md`). An email pitch has none (Ruling, Krish, 2026-11-10). A message or form pitch leads with his personality, enthusiasm and fun, under that file's first impression rules (Ruling, Krish, 2026-11-18).
 - Never promise what a platform's own help pages do not say plainly, such as who gets notified. Check what the offer needs from them first (an account, a publication) before offering it.

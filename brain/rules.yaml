@@ -3889,12 +3889,12 @@ skill_sections:
   - id: krish-voice.workflow
     file: skills/krish-voice/SKILL.md
     heading: "Workflow"
-    text_sha: "16949ff28e08"
+    text_sha: "5cfd6d55b86d"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+      sha256: "4D5404F6F1805DA152262E8AC75D47A559771ABCE2ED6684778E7471C83C39A8"
     history:
       - text_sha: "e2502cf40460"
         valid_until: "2026-10-24"
@@ -3926,6 +3926,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-11-23-taste-preference-only.md"
+      - text_sha: "16949ff28e08"
+        valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+          sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
     status: live
   - id: krish-voice.kill-list
     file: skills/krish-voice/SKILL.md
