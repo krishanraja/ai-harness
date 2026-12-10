@@ -1,0 +1,61 @@
+# Voice at the right moment: every place that writes or speaks in Krish's name points to krish-voice, 2026-12-10
+
+Status: ruled. Krish ruled on 10 December 2026; this file records the change that carries it out.
+
+## The ruling
+
+Asked where his voice and a per-channel skill for LinkedIn, X and TikTok should live (option A was ai-harness `krish-voice`, one file per channel), Krish answered on 10 December 2026: "in A but make sure that everywhere that needs to access it has the right pointer to it at the right moment. As I want to get much stricter with how I sound across all sessions, Krish clone and ghostwriter in particular need to live and breathe off of my voice."
+
+Ruling (Krish, 2026-12-10): his voice lives in ai-harness krish-voice; every place that writes or speaks in his name points there at the right moment, krish-clone and ghostwriter above all.
+
+His words are filed in the taste engine (report 32a23cfc-d871-4c85-9b79-edde85989f08).
+
+## Which part of the North Star it moves
+
+The number is corrections Krish had to give twice in a week: 12 in the week of 2026-11-30 against 0, U5 (`NOW.md`). Every one of the 12 came from the taste ledger. A voice rule that one surface reads and another never reaches is a correction he gives again on the second surface. Pointing every writer at the one home, at the moment it writes, is how a voice correction is learned once and lands everywhere.
+
+## The five moments
+
+1. Before planning or drafting anything in his name or on his personal channels: read `krish-voice` with Control Center `get_skill`, any reference it names for that job, and `get_approved_taste`.
+2. Before Krish sees it: run `check_voice` on the right channel. A hard fail is rewritten; the score goes beside the draft.
+3. When he edits or corrects: his exact typed words go to `report_to_taste_engine`.
+4. Before a cloned voice of his says anything: the text has passed `check_voice`, matched by sha256.
+5. Fail closed: a failed `get_skill` or `check_voice` stops the work. Never act from memory or a copy.
+
+## The audit, read 10 December 2026
+
+Read at ai-harness c5b9744, ghostwriter 071df83, krish-clone ff1aec9, control-center 9f592bd, content-engine 317e213 and growth-mindmake f35163a. Each cell is the state before this change.
+
+| Surface | 1 read | 2 check | 3 corrections | 4 clone text | 5 fail closed |
+|---|---|---|---|---|---|
+| The canon block, in every repository | Taste clause only; no Voice clause | No | Yes (Taste clause) | No | No |
+| ghostwriter: book, talks, Make Your Mind Up scripts | Yes, through `live/krish-voice.yaml`, pinned at 3a85d5e | Yes, per format | Partly: `src/memory.ts` proposes rules; the path was not explicit | Not its job | To verify in `gw gate` |
+| krish-clone: synthetic voices, the reading script | No pointer at all | No: `clone script` was unchecked | Not its job | No rule | No |
+| content-engine: captions on his personal X, TikTok, LinkedIn and Substack Notes; the publication's scripts | Partly: reads `voice-profile.md` live | Yes, through `voice_gate.py`, but TikTok was checked as Instagram | Yes | Partly: the clone gate judges audio, not words | Yes: an unchecked step holds |
+| growth-mindmake: his emails, Jonny's in his style, comments, forms, messages; owns his personal LinkedIn, not built yet | Taste yes, through the directive | Yes for email, message, form and comment; no LinkedIn channel | Yes | Not its job | No: an unserved check holds nothing at its layer |
+| growth-makeyourmindup | Makes no copy; posts content-engine's sealed words | | | | |
+| control-center | Owns `check_voice` and the Gmail drafts | Yes | Yes | Not its job | Yes |
+| mindmake (excluded from the canon rollout, Krish, 2026-10-06; reported, not changed) | `project-documentation/krishs-mission` (the LinkedIn plan, the founder story, the surfaces copy) is written in his name and cites `check_voice` in prose only | | | | |
+| krishraja-site | His own site's copy; references `krish-voice`; not read deeper here | | | | |
+
+## What changes in ai-harness
+
+- `contract/templates/canon-block.md`: a **Voice:** clause after Taste, covering the five moments. Every fleet repository gets it at the next canon sync.
+- `skills/krish-voice/SKILL.md`: a "Who reads this, and when" section naming its readers, their pointers and the moments.
+- `contract/skill-routing-contract.md`: words a synthetic Krish voice will say are validated by `krish-voice` before generation, bound by sha256.
+- `skills/krish-voice/references/kill-list.json`: a `tiktok` channel, and a note on `x`, both scored against `linkedin_post` and saying so, until X and TikTok are measured.
+- `state/fleet.yaml` and the rendered `capabilities.md`: krish-clone and ghostwriter say they read `krish-voice`, through which pointer.
+
+Nothing copies a `krish-voice` rule into another repository. The LinkedIn, X and TikTok channel files are out of scope: they come after Krish approves the mocks.
+
+## Proposal, for Krish: measure X and TikTok
+
+The fingerprint `check_voice` scores against holds two registers, `linkedin_post` and `long_form`. X and TikTok borrow `linkedin_post` until his own words there are measured. Measuring them is a proposal; nothing is spent by this change.
+
+- X: read his own public X posts, run `evals/voice/fingerprint.mjs` over them as an `x_post` register. A scraper run is a paid call through Apify, chosen and priced by `get_apify_learnings` before the run, inside the Apify ceiling (Ruling, Krish, 2026-10-29). An export of his own archive costs nothing and is the first choice.
+- TikTok: transcribe his own TikTok videos on his machine with `content-watch transcribe` (content-watcher, local, files nothing, free), then measure them as a `spoken_short` register beside the script register in `voice-profile.md`.
+- Each needs his yes before any paid read, and his own posts only.
+
+## Verification
+
+`node evals/voice/test-kill-list.mjs`, `node evals/voice/test-fingerprint.mjs`, `node scripts/render-capabilities.mjs`, `node scripts/test-canon-sync.mjs`, `node scripts/brain-rules.mjs --check` and `node scripts/render.mjs --check` run on the change.
