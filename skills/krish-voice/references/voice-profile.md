@@ -29,7 +29,7 @@ Also in it since v1.3: 14 of his recorded takes (7 pieces, 12 to 30 Oct 2026, 45
 3. **He proves things with his own time in the trade, specifically.** "I was one of the first programmatic traders at Microsoft in 2011 and 'automated trading' was hilariously counterproductive and manual." "I had to literally run seminars at Nine assuring sellers they still had a job in 2014." (tech0nomic, 13 Mar 2025). Agrees with the doctrine's "someone who has done the work".
 4. **He puts himself down before he puts anything else down.** "As usual, I took barely any decent pictures, so I snipped some out of the podcasts, and edited myself in" (LinkedIn, 30 Apr 2026). "studying at the same time as starting in a new business was potentially not the smartest decision I ever made for balance!" (LinkedIn, 7 May 2021). Live: "At the time I was just being lazy to be frank" (Scaleup, 2021). Agrees with the doctrine's "self-deprecating when earned".
 5. **His irony is short and dry, and it follows a long sentence.** "A new wave of businesses promising fast growth during a stagnant economic moment (but secretly mining your data)? Couldn't imagine it." "If it does it'll be far worse." (tech0nomic, 27 Mar 2025).
-6. **He lets enthusiasm show, in caps and exclamation marks.** "direct sales are BACK BABY!" (tech0nomic, 13 Mar 2025). "Pumped! Just ran my biggest AI cohort yet ... and it was FUN!" (LinkedIn, 6 May 2026). 36% of his posts end on an exclamation mark. Ruling 4 places it: on camera he keeps this energy, even when arguing; in writing he stays dry, and on LinkedIn "fun" (ruling 5) is the ceiling.
+6. **His enthusiasm shows, on camera.** In his past posts it came out in caps and exclamation marks: "direct sales are BACK BABY!" (tech0nomic, 13 Mar 2025). "Pumped! Just ran my biggest AI cohort yet ... and it was FUN!" (LinkedIn, 6 May 2026). 36% of his posts end on an exclamation mark. Ruling 4 places it: on camera he keeps this energy, even when arguing; in writing he stays dry, with no exclamation mark and no caps for emphasis, except one exclamation mark in a first message to a named person (Ruling, Krish, 2026-12-10); on LinkedIn "fun" (ruling 5) is the ceiling.
 7. **He drops the subject when the feeling comes first.** "Pumped!", "Possible wrap!", "Loved this one!", "Incredibly relieved to have passed my Harvard Business Online courses!" Agrees with the doctrine's dropped subject pronouns.
 8. **His dash is a spaced hyphen, and his asides go in brackets.** "Here's to telling random people you like what they do - it leads to good things!" (LinkedIn, 26 Jun 2026). His own writing carries 5 to 8 spaced hyphens and 2 to 4 brackets per 1,000 words. Generic rewrites of the same pieces carried none. Never an em dash (house rule).
 9. **He writes the way he would say it.** He uses 22 to 33 contractions per 1,000 words, against about 4 in a polished rewrite. Live, he uses 53. He also uses casual coinages: "relatable AF" (2021), "Amirite? Or amiwrong?" (2026), "elbow grease".
@@ -50,7 +50,7 @@ Numbers are medians across his pieces, per 1,000 words unless marked. "Short" me
 ### LinkedIn post
 - Opens on the news or the feeling, never on context: "Pumped!", "And so an era ends.", "Who better to review Cannes with than the guy who roasts CEOs at Cannes for a living?"
 - Middle: one argument, often a reframe, sometimes a numbered list of takeaways.
-- Closes on thanks, an invitation or an exclamation: "Love to hear different perspectives!", "Link in the comments!", "comment or DM me! It's what I love to do."
+- Closes on thanks or an invitation ("Love to hear different perspectives", "comment or DM me"). His past posts ended these on an exclamation mark; a written post now stays dry (Ruling, Krish, 2026-12-10).
 - Since 2025 he talks to the reader more ("you" up from 9 to 14) and uses brackets for asides.
 - About one post in six used Unicode bold headers or 👉 and ✅ bullets. Ruling 3 retires them: one emoji for feeling at most.
 
@@ -122,7 +122,7 @@ Rulings 1 to 5 settle the five places where v1 found the evidence and the doctri
 1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails, except a Make Your Mind Up title, which may be an open question (Ruling, Krish, 2026-12-10: "Either or, as long as it generates views and intrigue").
 2. **Calls to action:** "Humble, sincere, curious and observational".
 3. **Formatting:** one emoji for feeling at most, on LinkedIn and his own social accounts; in email, one in a reply on an already-warm thread and none in a first or cold email (amended by Ruling, Krish, 2026-12-10). No emoji bullets and no Unicode bold anywhere.
-4. **Energy:** dry in writing; on camera, his natural spoken energy, including when arguing.
+4. **Energy:** dry in writing, with no exclamation mark and no caps for emphasis in a post or email; a first message to a named person (a DM or form) may carry one exclamation mark (Ruling, Krish, 2026-12-10). On camera, his natural spoken energy, including when arguing.
 5. **Voice by channel:** "linkedin needs to remain first person and sincere, fun, insightful, humble, curious and observational. makeyourmindup more like a professional media channel".
 
 6. **Jonny's emails:** "jonny just needs to mimic my email style".
