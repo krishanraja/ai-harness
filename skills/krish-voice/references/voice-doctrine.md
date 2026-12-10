@@ -58,7 +58,7 @@ Authority: `github.com/krishanraja/mindmake`, `project-documentation/00_NORTH_ST
 - **British English,** in every channel and on krishraja.com (Ruling, Krish, 2026-11-07). Plain enough for a twelve-year-old. Short sentences. Any business term explained the moment it appears.
 - **We, not I,** on Mindmake's website and in its practice copy (offers, proposals, case studies); everything he writes or says in his own name (LinkedIn, X, email, scripts, talks) is first person. In practice copy the practice is the subject of every claim, explanation and offer, and it never becomes one person talking about himself. Krish appears in exactly three places: the founder section at the foot of the homepage, where the bio is his own and in the first person; the framing of the proof, because a testimonial needs somebody to have worked with; and inside verbatim quotes.
 - **No em dashes anywhere.** Copy, docs, commits, chat, on-screen text and code.
-- **Never an eyebrow above a heading.** Never doom, commands, boasting, or a cryptic headline that makes the reader work for the point.
+- **Never an eyebrow above a heading.** Never doom, commands, boasting, or a cryptic headline that makes the reader work for the point. One exception: a Make Your Mind Up title may be an open question or hold back its twist, whichever draws views and intrigue (Ruling, Krish, 2026-12-10: "Either or, as long as it generates views and intrigue"); the piece under it states its point plainly.
 - **The Kind Rule.** Irony points at claims, hype, incentives and decisions. Never at a named person's competence or character.
 - **The Rigour Rule.** The register can be dry. The evidence handling is humourless. **The joke can never be the finding.** Every load-bearing number is attributed on screen to whoever produced it, and where the record runs out we say so plainly and without a punchline.
 - **Honest beats impressive.** When we do not know, we say so. When a number has one source, we say one source.
@@ -104,7 +104,7 @@ Do not over-correct into reassurance. The voice remains a sharp senior operator 
 
 ### Make headings earn attention
 
-A heading should state the real thing plainly or carry voice. Avoid flat placeholders and coy mystery that withholds the point. "Where the bodies are buried" can earn its place; "The framework to scope your build" usually cannot.
+A heading should state the real thing plainly or carry voice. Avoid flat placeholders and coy mystery that withholds the point. A Make Your Mind Up title is the exception (Canon voice rules above). "Where the bodies are buried" can earn its place; "The framework to scope your build" usually cannot.
 
 ## Signature sentence shapes
 
