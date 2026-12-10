@@ -28,6 +28,10 @@ Every word that goes out in his name draws from these files. Two files that disa
 - **R6, humour in his own original posts on X and TikTok** (Ruling, Krish, 2026-12-10). He first chose Selective, as on LinkedIn, then revised it minutes later in his own words: "actually X and TikTok should be more humourou than Linkedin but not all the way to heartside". They take a new **Lively** row in `humour.md`: humour welcome in most posts; traits 1, 3, 5 and 6 and self-deprecation; short escalation; no precise cruelty. "Not ruled" keeps his other personal socials. His words went to his taste ledger as typed (report 09728755).
 - **M6, Threads and Instagram** (Ruling, Krish, 2026-12-10): both are Make Your Mind Up's accounts. In `kill-list.json` they take voice `publication`, so the publication's canon applies (its own no-name veto included), and they leave `self_name`, which now covers his X, Substack Notes and TikTok. Content-engine's and growth-makeyourmindup's own channel maps follow in their repositories.
 
+## Follow-up after #379
+
+krishanraja/ai-harness#379 merged at 27461c1, with the mechanical fixes, R1 and R2. R3 to R6 and M6 landed on its branch after the merge and are carried by the follow-up pull request, with fixes for the judge panel's findings on #379: `emoji_bullets` no longer says "on LinkedIn only" beside `warm_max`; `recipient_opener`, `observation_opener` and `self_name` name what they supersede again; `not_x_y` names the ghostwriter commit its patterns were copied from (2efb85b); and every `brain/rules.yaml` entry that cites this file records its final sha256.
+
 ## Verification
 
 `evals/voice/test-kill-list.mjs`, `evals/voice/test-fingerprint.mjs`, `scripts/brain-rules.mjs --check`, `scripts/test-canon-sync.mjs`, `scripts/test-register-release.mjs`, `git diff --check`, and a search for em dashes in the changed files.

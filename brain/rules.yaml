@@ -3768,7 +3768,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
     history:
       - text_sha: "88feaba316ae"
         valid_until: "2026-12-10"
@@ -3784,7 +3784,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
     history:
       - text_sha: "b615e0e6cf49"
         valid_until: "2026-11-07"
@@ -3894,7 +3894,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "4D5404F6F1805DA152262E8AC75D47A559771ABCE2ED6684778E7471C83C39A8"
+      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
     history:
       - text_sha: "e2502cf40460"
         valid_until: "2026-10-24"
@@ -3931,7 +3931,7 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-          sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+          sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
     status: live
   - id: krish-voice.kill-list
     file: skills/krish-voice/SKILL.md
@@ -3973,7 +3973,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
     history:
       - text_sha: "9eff181ea961"
         valid_until: "2026-12-10"

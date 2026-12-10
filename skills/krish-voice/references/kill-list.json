@@ -375,10 +375,10 @@
     },
     "emoji_bullets": {
       "about": "A line that starts with an emoji used as a bullet. Retired by voice-profile ruling 3.",
-      "message": "No emoji bullets. One emoji for feeling, on LinkedIn only."
+      "message": "No emoji bullets. At most one emoji, for feeling, where emoji_count allows it."
     },
     "self_name": {
-      "about": "His own social accounts named in applies_to never name him; he speaks in the first person. His LinkedIn is not covered, and an email may sign or mention him. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "His own social accounts named in applies_to never name him; he speaks in the first person. His LinkedIn is not covered, and an email may sign or mention him. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Threads and Instagram left this rule on 2026-12-10, when they became the publication's accounts (docs/proposals/2026-12-10-voice-files-clean.md, M6).",
       "applies_to": [
         "x",
         "substack_note",
@@ -389,7 +389,7 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "An email or message never opens on a description of the recipient: their seat, company or work, or a hope about their day. A reply that opens on his answer is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "An email or message never opens on a description of the recipient: their seat, company or work, or a hope about their day. A reply that opens on his answer is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Supersedes this rule's first patterns (krishanraja/ai-harness#375), narrowed to leave replies alone by #378.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -402,7 +402,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message never opens on something the writer saw, read or heard of the recipient's (\"I saw your...\", \"Congratulations on...\"); a reply about their note or email is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"yes, make it a hard fail and rewrite those openers\". Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "An email or message never opens on something the writer saw, read or heard of the recipient's (\"I saw your...\", \"Congratulations on...\"); a reply about their note or email is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"yes, make it a hard fail and rewrite those openers\". Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Supersedes warn.observation_opener (krishanraja/ai-harness#375, a warning until #377) and its first patterns, narrowed by #378.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -415,7 +415,7 @@
       "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
     },
     "not_x_y": {
-      "about": "\"Not X, Y\" in either order and in any form (\"it's not X, it's Y\", \"Y, not X\", \"not X, but Y\", \"less X, more Y\", \"Y, never X\") is banned in every output on every channel. Ruling (Krish, 2026-12-03); voice-doctrine.md, Canon voice rules. The patterns are ghostwriter's NOT_X_Y (its src/gates.ts), so both checks catch the same shapes.",
+      "about": "\"Not X, Y\" in either order and in any form (\"it's not X, it's Y\", \"Y, not X\", \"not X, but Y\", \"less X, more Y\", \"Y, never X\") is banned in every output on every channel. Ruling (Krish, 2026-12-03); voice-doctrine.md, Canon voice rules. The ten patterns are ghostwriter's NOT_X_Y as it stood at krishanraja/ghostwriter@2efb85b (src/gates.ts); a change there is copied here by hand.",
       "patterns": [
         "\\b(?:it|this|that|he|she|they|we|you|ai)(?:'s|\u2019s| is| are| was| were)?\\s+(?:not|n't|n\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they|we|you)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
         "(?<!\\b(?:when|if|unless|while|because|since)\\s+(?:it|this|that|they)\\s*)\\b(?:isn't|isn\u2019t|aren't|aren\u2019t|wasn't|wasn\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
