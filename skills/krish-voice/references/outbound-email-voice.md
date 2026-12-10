@@ -57,7 +57,7 @@ When several pitches are drafted together and approved side by side, check the b
 
 ## Named-prospect mode
 
-Longer writing is allowed when context and usefulness earn it. Lead with their world. Use short, descriptive inline section anchors when several distinct topics matter. Let each section move from market/company context to what Krish is seeing to one authorised outcome.
+Longer writing is allowed when context and usefulness earn it. Open on his own idea or news (the opener rule in `voice-profile.md`, Email); their world comes after it, as the reason it matters to them. Use short, descriptive inline section anchors when several distinct topics matter. Let each section move from market/company context to what Krish is seeing to one authorised outcome.
 
 Sell a useful link by naming the time cost and what the recipient will gain. A low-pressure line can state that the asset is useful even if they never buy, but only when the asset genuinely stands alone. Layered asks are acceptable only after the note has earned them.
 
@@ -67,7 +67,7 @@ Length is not the failure; repeated ideas and throat-clearing are. Remove any pa
 
 Confirm the actual sender persona before drafting. Do not infer a colleague's voice from title alone. Jonny's Mindmake emails use this shared voice; the safeguard "Draft goes out under a sender other than Krish" in `SKILL.md` holds the rule. If any other non-Krish persona lacks authorised examples, ask for the distinguishing posture or deliver a provisional version labelled as such.
 
-For Instantly, end with the approved platform signature variable rather than writing a manual signature. For Gmail/manual drafting, omit a duplicate signature when the account auto-appends it. Verify the exact platform convention at execution time.
+For Gmail or manual drafting, omit a duplicate signature when the account auto-appends it. Verify the exact platform convention at execution time.
 
 ## Final smell test
 

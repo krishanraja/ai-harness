@@ -1,6 +1,6 @@
 # Krish voice profile
 
-Version 1.6, 8 November 2026. Status: **v1.6 merged on Krish's instruction on 8 Nov 2026 ("Merge to main"); it is the current text. One branch is open (voiceover). Any change lands only on his yes; his markup of a live draft is the expected trigger.**
+Version 1.7, 10 December 2026: the current text. Any change lands only on Krish's yes; his markup of a live draft is the expected trigger. What changed and when: Changelog, at the foot.
 
 `voice-doctrine.md` says how to write as Krish. This profile shows how he actually writes and talks, measured from his own published words with the source for every claim. Read it next to the doctrine when drafting anything in his name, and use the numbers to check a draft.
 
@@ -87,7 +87,7 @@ Ruling (Krish, 2026-12-10), his words: "I absolutely detest emails that start wi
 - **Warmth.** Through banter and thanks, with no flattery. British and Australian casual words sit naturally (mate, kick on, reckon, cheers); the odd smiley is fine where the thread is already warm.
 - **Ownership.** First person, direct about money, dates and asks inline, and he pins the next step to a time.
 - **A first partnership note.** Ideas offered as seeds to react to, then a step forward together, with no pitch.
-- **Shape.** One line when the reply is short; bold mini-headers and bullets when it is long. Spaced hyphens and loose semicolons, never an em dash. He often adds one small useful extra.
+- **Shape.** One line when the reply is short. When a long one covers several distinct topics, a short bold mini-header may separate each; within a topic he writes prose, and a list only for items that are truly parallel, never a bolded lead-in on every bullet (`ai-tells-and-decks.md`). Spaced hyphens and loose semicolons, never an em dash. He often adds one small useful extra.
 - **Close.** "Cheers, Krish", "Best, Krish", "Best, K" or "Krish".
 
 ## How it has moved
@@ -163,3 +163,4 @@ The last two rows are not doctrine. They are his approved taste for one venture,
 - 2026-12-03: Core item 2 notes the ban on "Not X, Y" in either order (Ruling, Krish, 2026-12-03); his quotes stay as evidence. docs/proposals/2026-12-03-ghostwriter.md.
 - 2026-12-10: the Email register, read from 13 of his own sent emails, with his ruling that an email never opens on a generic observation about the recipient (Ruling, Krish, 2026-12-10; `docs/proposals/2026-12-10-voice-at-the-right-moment.md`, "Follow-up: how he sounds in email"; krishanraja/ai-harness#375, krishanraja/control-center#1116). The same change closed `outbound-email-voice.md` Cold mode's "Use one observation", in force until 2026-12-10, replaced by "one idea or piece of news of his own".
 - 2026-12-10: `observation_opener` moved from warning to hard fail (Ruling, Krish, 2026-12-10: "yes, make it a hard fail and rewrite those openers"; `docs/proposals/2026-12-10-voice-at-the-right-moment.md`).
+- 2026-12-10: v1.7. The voice files made consistent: "We, not I" scoped to Mindmake's site and practice copy, one map of voices (the channel branches), one rule for a long email's shape, stale stamps and history trails removed (`docs/proposals/2026-12-10-voice-files-clean.md`).

@@ -1,6 +1,6 @@
 {
   "format": "krish-voice.kill-list/1",
-  "version": "2026-11-09",
+  "version": "2026-12-10",
   "about": "The one machine-readable home of the krish-voice kill list and the per-channel scored checks. Control Center's voice check (api/_voiceCheck.ts, the check_voice connector tool and the engines' voice-check route) reads this file live from main. Hard rules hold a draft for rewrite; scored rules only advise. Prose rules live in voice-doctrine.md, voice-profile.md and linkedin-evidence.md; this file must agree with them (evals/voice/test-kill-list.mjs checks it). Characters that other guards scan for are written as \\u escapes.",
   "rulings": [
     "Ruling (Krish, 2026-11-07): British spelling everywhere, including krishraja.com.",
@@ -78,7 +78,7 @@
         "social"
       ],
       "voice": "krish",
-      "about": "His own TikTok: a caption, or the spoken words of a short video on his account. TikTok has no measured register yet, so it scores against linkedin_post, the nearest measured short-form register of his, until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). A spoken script for the publication's account still goes through script."
+      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). A script for the publication's account goes through script."
     },
     "message": {
       "voice": "krish",
@@ -159,7 +159,7 @@
         "personal_name",
         "product_in_editorial"
       ],
-      "about": "Krish's book, written by ghostwriter under his byline in its own section of makeyourmindup.ai. It takes the publication's canon at the sha256 pinned under voices.publication (87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0) except two vetoes: personal_name, because the book is the one ruled exception to the no-name rule, and product_in_editorial, because the book may name Mindmake lightly, with no offer or price (R26, docs/proposals/2026-12-03-ghostwriter.md). The exemption names veto ids at that hash; a re-pin that renames or splits either veto must review this entry. Every other veto, preach_pattern included, still holds."
+      "about": "Krish's book, written by ghostwriter under his byline. It takes the publication's canon except personal_name (the book is the one ruled exception to the no-name rule) and product_in_editorial (it may name Mindmake lightly, with no offer or price): R26, docs/proposals/2026-12-03-ghostwriter.md. The exemption names veto ids at the hash pinned under voices.publication; a re-pin that renames or splits either must review this entry."
     },
     "talk": {
       "voice": "krish",
@@ -376,7 +376,7 @@
       "message": "No emoji bullets. One emoji for feeling, on LinkedIn only."
     },
     "self_name": {
-      "about": "The personal accounts growth-makeyourmindup drafts for (X, Threads, Substack Notes, Instagram) never name him; TikTok joins them because its words were checked as instagram, under this rule, until the tiktok channel was added on 2026-12-10, and content-engine's personal account voice (config/channel-captions.json) still says never write his name (docs/proposals/2026-12-10-voice-at-the-right-moment.md, Follow-up: TikTok keeps the checks it had) (its ACCOUNT-VOICE.md, Krish 2026-10-28: \"Remember, no content refers to Krish, ever.\"). His own LinkedIn is first person and is not covered; emails may sign or mention him.",
+      "about": "His own social accounts named in applies_to never name him; he speaks in the first person. His LinkedIn is not covered, and an email may sign or mention him. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "x",
         "threads",
@@ -389,7 +389,7 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "An email or message never opens on a generic observation about the recipient: their seat, their company, their work, or a hope about their day. Checked on the first sentence only, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" voice-profile.md, Email. Narrowed on 2026-12-10 to leave replies alone (krishanraja/ai-harness#378, superseding the patterns of #375 and #377); why, and what still matches: docs/proposals/2026-12-10-voice-at-the-right-moment.md, \"Narrowed on 2026-12-10\".",
+      "about": "An email or message never opens on a description of the recipient: their seat, company or work, or a hope about their day. A reply that opens on his answer is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -402,7 +402,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email. Narrowed on 2026-12-10 to leave replies alone (krishanraja/ai-harness#378, superseding the patterns of #375 and #377); why, and what still matches: docs/proposals/2026-12-10-voice-at-the-right-moment.md, \"Narrowed on 2026-12-10\".",
+      "about": "An email or message never opens on something the writer saw, read or heard of the recipient's (\"I saw your...\", \"Congratulations on...\"); a reply about their note or email is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"yes, make it a hard fail and rewrite those openers\". Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -413,6 +413,23 @@
       ],
       "flags": "iu",
       "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
+    },
+    "not_x_y": {
+      "about": "\"Not X, Y\" in either order and in any form (\"it's not X, it's Y\", \"Y, not X\", \"not X, but Y\", \"less X, more Y\", \"Y, never X\") is banned in every output on every channel. Ruling (Krish, 2026-12-03); voice-doctrine.md, Canon voice rules. The patterns are ghostwriter's NOT_X_Y (its src/gates.ts), so both checks catch the same shapes.",
+      "patterns": [
+        "\\b(?:it|this|that|he|she|they|we|you|ai)(?:'s|\u2019s| is| are| was| were)?\\s+(?:not|n't|n\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they|we|you)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "(?<!\\b(?:when|if|unless|while|because|since)\\s+(?:it|this|that|they)\\s*)\\b(?:isn't|isn\u2019t|aren't|aren\u2019t|wasn't|wasn\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "\\b(?:isn't|isn\u2019t|aren't|aren\u2019t|wasn't|wasn\u2019t|is not|are not|was not)\\b[^.!?\\n]{1,80}[.;]\\s+(?:it|this|that|they)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "\\bnot\\s+(?!only\\b)(?:just|merely|simply)?\\s*(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*but\\s+(?!also\\b)",
+        "\\b(?:it|this|that)(?:'s|\u2019s| is| was)\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*not\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*not\\s+(?:a|an|the)\\s+[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)not\\s+(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*(?:a|an|the)\\s+[\\w'\u2019-]+",
+        "\\bless\\s+(?:about\\s+)?[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*more\\s+(?:about\\s+)?[\\w'\u2019-]+",
+        "\\b(?:it|this|that)(?:'s|\u2019s| is| was)\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*never\\s+(?:a|an|the|about)\\s+[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*never\\s+(?:a|an|the)\\s+[\\w'\u2019-]+"
+      ],
+      "flags": "iu",
+      "message": "\"Not X, Y\" is banned in every output, in either order. Say the plain thing the contrast was reaching for (Ruling, Krish, 2026-12-03)."
     },
     "emoji_count": {
       "about": "At most one emoji, for feeling, on LinkedIn; none in emails (voice-profile ruling 3).",
