@@ -86,6 +86,10 @@ Krish asked on 10 December 2026, in the "Mindmake offer and paid path" session, 
 
 The `x` and `tiktok` notes in `kill-list.json` now add that their `linkedin_post` score compares cadence only, superseding the earlier wording above that said only that both score against `linkedin_post` (krishanraja/ai-harness#381). How much humour his own posts there carry is set by `humour.md`'s Lively row (`docs/proposals/2026-12-10-voice-files-clean.md`, R6) and judged by the humour engine, as its collision rule says; the fingerprint judges neither.
 
+## Follow-up: the kill-list notes trimmed
+
+On 2026-12-10 the coordinator's last review asked that each kill-list note say only what the rule catches and lets through. The long notes moved here. `recipient_opener` superseded its first patterns (krishanraja/ai-harness#375) when #378 narrowed it to leave replies alone; `observation_opener` superseded `warn.observation_opener` (#375, a warning until #377) and was narrowed by #378; `self_name` lost Threads and Instagram when they became the publication's accounts (`docs/proposals/2026-12-10-voice-files-clean.md`, M6), and keeps TikTok, whose words were checked as instagram until the tiktok channel was added. The superseded 2026-11-07 ruling on the voice system's scope left the kill list's `rulings`; the 2026-11-09 ruling that every word passes the one voice check replaced it.
+
 ## Verification
 
 `node evals/voice/test-kill-list.mjs`, `node evals/voice/test-fingerprint.mjs`, `node scripts/render-capabilities.mjs`, `node scripts/test-canon-sync.mjs`, `node scripts/brain-rules.mjs --check` and `node scripts/render.mjs --check` run on the change.

@@ -1,11 +1,10 @@
 {
   "format": "krish-voice.kill-list/1",
   "version": "2026-12-10",
-  "about": "The one machine-readable home of the krish-voice kill list and the per-channel scored checks. Control Center's voice check (api/_voiceCheck.ts, the check_voice connector tool and the engines' voice-check route) reads this file live from main. Hard rules hold a draft for rewrite; scored rules only advise. Prose rules live in voice-doctrine.md, voice-profile.md and linkedin-evidence.md; this file must agree with them (evals/voice/test-kill-list.mjs checks it). Characters that other guards scan for are written as \\u escapes.",
+  "about": "The one machine-readable kill list. Control Center's check_voice reads it live from main. Hard rules hold a draft for rewrite; scored rules advise. It must agree with the prose rules (evals/voice/test-kill-list.mjs). Characters other guards scan for are \\u escapes.",
   "rulings": [
     "Ruling (Krish, 2026-11-07): British spelling everywhere, including krishraja.com.",
     "Ruling (Krish, 2026-11-07): a hard fail holds the draft for one rewrite; style is scored with fixes beside every draft.",
-    "Ruling (Krish, 2026-11-07, superseded 2026-11-09 by the ruling below): the voice system covers emails from his box, Jonny's emails in his style, his personal LinkedIn and his other personal socials.",
     "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check.",
     "Ruling (Krish, 2026-12-03, ghostwriter proposal R26): the book channel is excused from the publication canon's personal_name and product_in_editorial vetoes; the book may name Mindmake lightly, with no offer or price."
   ],
@@ -161,7 +160,7 @@
         "personal_name",
         "product_in_editorial"
       ],
-      "about": "Krish's book, written by ghostwriter under his byline. It takes the publication's canon except personal_name (the book is the one ruled exception to the no-name rule) and product_in_editorial (it may name Mindmake lightly, with no offer or price): R26, docs/proposals/2026-12-03-ghostwriter.md. The exemption names veto ids at the hash pinned under voices.publication; a re-pin that renames or splits either must review this entry."
+      "about": "Krish's book, under his byline: the publication's canon except personal_name and product_in_editorial (he may name Mindmake lightly, no offer or price). R26, docs/proposals/2026-12-03-ghostwriter.md."
     },
     "talk": {
       "voice": "krish",
@@ -378,7 +377,7 @@
       "message": "No emoji bullets. At most one emoji, for feeling, where emoji_count allows it."
     },
     "self_name": {
-      "about": "His own social accounts named in applies_to never name him; he speaks in the first person. His LinkedIn is not covered, and an email may sign or mention him. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Threads and Instagram left this rule on 2026-12-10, when they became the publication's accounts (docs/proposals/2026-12-10-voice-files-clean.md, M6).",
+      "about": "Catches his name in a post on his own X, Substack Notes or TikTok. Lets through his LinkedIn and any email. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "x",
         "substack_note",
@@ -389,7 +388,7 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "An email or message never opens on a description of the recipient: their seat, company or work, or a hope about their day. A reply that opens on his answer is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Supersedes this rule's first patterns (krishanraja/ai-harness#375), narrowed to leave replies alone by #378.",
+      "about": "Catches a first sentence that describes the recipient (\"You've built...\", \"Your company...\", \"I hope this...\"). Lets through a reply that opens on his answer. Ruling (Krish, 2026-12-10). History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -402,7 +401,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message never opens on something the writer saw, read or heard of the recipient's (\"I saw your...\", \"Congratulations on...\"); a reply about their note or email is not one. Only the first sentence is read, after an optional greeting line. Ruling (Krish, 2026-12-10): \"yes, make it a hard fail and rewrite those openers\". Scope and history: docs/proposals/2026-12-10-voice-at-the-right-moment.md. Supersedes warn.observation_opener (krishanraja/ai-harness#375, a warning until #377) and its first patterns, narrowed by #378.",
+      "about": "Catches a first sentence on what the writer saw of the recipient's (\"I saw your...\", \"Congratulations on...\"). Lets through \"I saw your note/email\" in a reply. Ruling (Krish, 2026-12-10). History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",
