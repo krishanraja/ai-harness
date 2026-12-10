@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T05:48:18.752Z",
-  "measurement_verification_at": "2026-12-10T05:48:18.617Z",
+  "generated_at": "2026-12-10T10:21:02.074Z",
+  "measurement_verification_at": "2026-12-10T10:21:01.949Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 524,
+  "unknown_repository_observations": 525,
   "repositories": [
     {
       "repository": "AEO-Engine",
@@ -193,7 +193,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 572,
+      "candidates": 574,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
