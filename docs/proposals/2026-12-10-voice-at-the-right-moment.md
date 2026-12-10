@@ -75,7 +75,9 @@ Krish asked on 10 December 2026, in the "Mindmake offer and paid path" session, 
 - `voice-profile.md` gains an Email register, read by that session from 13 of his own sent emails (features only; no line, name or thread is kept), and the outreach row of its channel map points to it.
 - `outbound-email-voice.md` Cold mode now asks for one idea or piece of news of his own in place of "one observation", which read literally produced the opener he rejects.
 - `kill-list.json` gains `hard.recipient_opener` (a first sentence about the recipient: "You've...", "Your company...", "I hope this...") and `warn.observation_opener` ("I saw your...", "Congratulations on..."), both on `email`, `email_jonny` and `message`. The second is a warning: growth-mindmake's cold signal line and catch-up openings, approved before this ruling, open that way, and changing them is his call. A company-name opener ("Acme gets...") cannot be matched reliably by pattern and is left to the doctrine.
-- Control Center applies both rules in `src/lib/voiceRules.ts` (its own pull request), so `check_voice` and every Gmail draft it writes in his name or Jonny's take them.
+- Control Center applies both rules in `src/lib/voiceRules.ts` (krishanraja/control-center#1116), so `check_voice` and every Gmail draft it writes in his name or Jonny's take them.
+
+- Superseded on 2026-12-10: Cold mode's "Use one observation, one problem, one relevance/proof signal" (`outbound-email-voice.md`, before krishanraja/ai-harness#375). It conflicts with growth-mindmake's approved cold signal line and catch-up openings, which still open on an observation; until Krish rules on those, they meet the warning, never the hard fail.
 
 ## Verification
 
