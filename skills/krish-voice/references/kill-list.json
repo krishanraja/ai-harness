@@ -389,7 +389,7 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "An email or message never opens on a generic observation about the recipient: their seat, their company, their work, or a hope about their day. Checked on the first sentence only, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" voice-profile.md, Email.",
+      "about": "An email or message never opens on a generic observation about the recipient: their seat, their company, their work, or a hope about their day. Checked on the first sentence only, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" voice-profile.md, Email. Narrowed on 2026-12-10 (krishanraja/ai-harness#378), superseding the patterns of #375 and #377: those also matched a reply (\"You're right, Friday works better.\" was held by check_voice in production that day), which opens on his answer and is not an observation about the person, the scope of the ruling. The narrowing is this repository's reading of that scope, recorded in docs/proposals/2026-12-10-voice-at-the-right-moment.md; it is not a new ruling.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -402,7 +402,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same patterns and channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
+      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same patterns and channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email. Narrowed on 2026-12-10 (krishanraja/ai-harness#378), superseding the patterns of #375 and #377: those also matched a reply (\"You're right, Friday works better.\" was held by check_voice in production that day), which opens on his answer and is not an observation about the person, the scope of the ruling. The narrowing is this repository's reading of that scope, recorded in docs/proposals/2026-12-10-voice-at-the-right-moment.md; it is not a new ruling.",
       "applies_to": [
         "email",
         "email_jonny",
