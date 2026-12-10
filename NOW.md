@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":0,"current":12,"current_as_of":"2026-12-07","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 12 in the week of 2026-11-30 against a target of 0 that week (12 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-07; past the deadline, off target.
 
+- the voice-profile changelog line for the Email register cites the proposal follow-up and both pull requests, and the retired Cold mode guidance ("Use one observation") has a dated closing row in the proposal, answering the judge panel's provenance and temporal-validity findings on #375. (2026-12-10)
 - krish-voice has an Email register (voice-profile.md) read from 13 of his own sent emails, Cold mode asks for his own idea or news in place of an observation, and the kill list holds an email whose first sentence is about the recipient (recipient_opener, hard) and warns on an opener about something of theirs (observation_opener), on email, email_jonny and message. (2026-12-10)
 - the paid X scrape ran (35 posts, about $0.014); his X posts cannot be measured as a register, since the fingerprint skips pieces under 60 words and the posts carry retired habits, so x stays on linkedin_post; the result is in the 10 Dec voice proposal. (2026-12-10)
 - the kill list's self_name rule and emoji_count limit now cover the tiktok channel, as they cover x, threads, substack_note and instagram, so his TikTok words lose no check when content-engine moves them off instagram onto their own channel. (2026-12-10)
@@ -53,7 +54,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-10): Control Center applies the two new rules in voiceRules.ts and re-syncs its snapshot; Krish decides whether growth-mindmake's cold signal line and catch-up openings, which open on an observation, change.
+- Next (2026-12-10): Krish decides whether growth-mindmake's cold signal line and catch-up openings change, or observation_opener becomes a hard fail.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
