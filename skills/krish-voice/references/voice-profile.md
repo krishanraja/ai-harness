@@ -77,6 +77,19 @@ Measured on 14 takes of 7 pieces (12 to 30 Oct 2026): what he changed from the s
 
 Limits: some swaps are the transcriber mishearing him ("Krish" heard as "Chris", "Qwen" as "Quinn"); the dated script on file may be a later edit than the one he read, which inflates the counts; and contractions are not settled, since the transcriber may write out ones he said. 19 takes had no matching script and are left out; the Drive file names each with its reason. The comparison of script and take (Stage 1 of the plan) is done, and now runs on every take as it is placed, against the exact script whose hash the piece's record holds (content-engine place-takes). Content-engine's Sunday learning compiler proposes what repeats across three pieces onto Krish's list (Krish, 2026-10-31: "start the weekly voice learner too", then "build the learner proposals onto my list"). If its proposals stop arriving, read this section as a snapshot of 31 Oct 2026.
 
+### Email
+
+Read on 10 Dec 2026 from 13 of his own sent emails: replies in live threads with clients, partners and introducers, with templated pitches and automated mail left out. These are features described from the emails, with no measured numbers yet, and no line from them is kept here. Every email in his name, Jonny's emails in his style (Ruling 6) and the drafts Control Center writes into his Gmail take this register.
+
+Ruling (Krish, 2026-12-10), his words: "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written." He gave as an example an opener telling the recipient what seat they had sat in. `check_voice` holds an email whose first sentence describes the recipient (`recipient_opener` in `kill-list.json`).
+
+- **Opening.** "Hi mate," or "Hi [first name]," (or a group greeting), or straight in. The first line is the purpose or the news: confirming a next step, the thing he is thinking about, an apology for a late reply. Never an observation or compliment about the recipient.
+- **Warmth.** Through banter and thanks, with no flattery. British and Australian casual words sit naturally (mate, kick on, reckon, cheers); the odd smiley is fine where the thread is already warm.
+- **Ownership.** First person, direct about money, dates and asks inline, and he pins the next step to a time.
+- **A first partnership note.** Ideas offered as seeds to react to, then a step forward together, with no pitch.
+- **Shape.** One line when the reply is short; bold mini-headers and bullets when it is long. Spaced hyphens and loose semicolons, never an em dash. He often adds one small useful extra.
+- **Close.** "Cheers, Krish", "Best, Krish", "Best, K" or "Krish".
+
 ## How it has moved
 
 - **2020 to 2021:** warm, grateful, career-milestone posts, with lots of "I", "we" and thanks. "It's funny the perspective you miss when you're in the day to day." (20 Nov 2020).
@@ -95,7 +108,7 @@ The Core above is the baseline. Each branch keeps it and changes only what is li
 | **Make Your Mind Up articles** | "we", the publication; never his name | "more like a professional media channel". His personal habits (I, exuberance, rhetorical questions, emoji) stay out. Ends on a verdict. | Ruling 5; the publication's own house rules |
 | **On-camera scripts** (his face) | Krish, "I" in the spoken words | His natural spoken energy, exuberance included, even when arguing. Written for the mouth: contractions, short lines. No rhetorical-question pivots. | Ruling 4 |
 | **Voiceover scripts** | the publication's voice | Not ruled yet. Until then: the article register read aloud, with no on-camera exuberance. | Open |
-| **Mindmake outreach emails** (from Krish) | Krish, first person | `outbound-email-voice.md`. Ends on one low-friction next step. | Existing doctrine |
+| **Mindmake outreach emails** (from Krish) | Krish, first person | The Email register above and `outbound-email-voice.md`. Opens on his purpose or news; an opener about the recipient is out. Ends on one low-friction next step. | Existing doctrine; Ruling, Krish, 2026-12-10 |
 | **Mindmake emails from Jonny** | Jonny, for Krish, signed Jonny | Krish's email style, as Jonny: the safeguard "Draft goes out under a sender other than Krish" in `SKILL.md` says how. Never Krish's voice under Jonny's name (kept from v1.1). | Ruling 6; Control Center drafts these in Jonny's box |
 
 **Amplifiers (7 Nov 2026).** Krish asked for his own voice, amplified by the writers he admires and by what lands on LinkedIn. The moves are in `inspiration-writers.md` and the platform evidence in `linkedin-evidence.md`. They sharpen the LinkedIn, social and email branches above; they never replace the Core or a ruling. On LinkedIn a P.S. may carry a twist, a link or the offer (an Alex Lieberman move), never a keyword to comment. Spelling is British on every branch (Ruling, Krish, 2026-11-07).
@@ -148,3 +161,4 @@ The last two rows are not doctrine. They are his approved taste for one venture,
 - 2026-10-31: v1.5. Rulings 7 and 8: the script close and what a slow listener can hold (content-engine `SCRIPT_CLOSE` and `LISTENING`, krishanraja/content-engine#307).
 - 2026-11-07: v1.6. Amplifiers: the inspiration writers and the LinkedIn evidence, British spelling on every branch, and the voice check before anything lands in his name (Krish, 7 Nov 2026; merged 8 Nov 2026).
 - 2026-12-03: Core item 2 notes the ban on "Not X, Y" in either order (Ruling, Krish, 2026-12-03); his quotes stay as evidence. docs/proposals/2026-12-03-ghostwriter.md.
+- 2026-12-10: the Email register, read from 13 of his own sent emails, with his ruling that an email never opens on a generic observation about the recipient (Ruling, Krish, 2026-12-10).
