@@ -401,6 +401,19 @@
       "flags": "iu",
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
+    "observation_opener": {
+      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same patterns and channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
+      "applies_to": [
+        "email",
+        "email_jonny",
+        "message"
+      ],
+      "patterns": [
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you|your)\\b|(?:saw|noticed|spotted|read|came\\s+across)\\s+(?:that\\s+)?your\\b|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
+      ],
+      "flags": "iu",
+      "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
+    },
     "emoji_count": {
       "about": "At most one emoji, for feeling, on LinkedIn; none in emails (voice-profile ruling 3).",
       "max": {
@@ -448,19 +461,6 @@
         "circling back"
       ],
       "message": "Drop the subject pronoun or generic opener. Start at the point."
-    },
-    "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests; the ruling supersedes growth-mindmake's cold and catch-up openings, which still open this way, and this stays a warning only until growth-mindmake's rewrite of them lands on its main, then it becomes a hard fail (docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
-      "applies_to": [
-        "email",
-        "email_jonny",
-        "message"
-      ],
-      "patterns": [
-        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you|your)\\b|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
-      ],
-      "flags": "iu",
-      "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
     },
     "summary_endings": {
       "patterns": [
