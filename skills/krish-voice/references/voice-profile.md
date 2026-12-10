@@ -105,7 +105,7 @@ The Core above is the baseline. Each branch keeps it and changes only what is li
 | Branch | Speaks as | What changes from the baseline | Source |
 |---|---|---|---|
 | **LinkedIn** | Krish, first person | "first person and sincere, fun, insightful, humble, curious and observational". A rhetorical question is allowed here, sparingly, and nowhere else. One emoji for feeling is allowed, never as bullets and never Unicode bold. | Rulings 1, 3, 5 |
-| **Make Your Mind Up articles** | "we", the publication; never his name | "more like a professional media channel". His personal habits (I, exuberance, rhetorical questions, emoji) stay out. Ends on a verdict. | Ruling 5; the publication's own house rules |
+| **Make Your Mind Up articles** | "we", the publication; never his name | "more like a professional media channel". His personal habits (I, exuberance, rhetorical questions, emoji) stay out; its title may be an open question or hold back its twist, for views and intrigue. Ends on a verdict. | Ruling 5; the publication's own house rules |
 | **On-camera scripts** (his face) | Krish, "I" in the spoken words | His natural spoken energy, exuberance included, even when arguing. Written for the mouth: contractions, short lines. No rhetorical-question pivots. | Ruling 4 |
 | **Voiceover scripts** | the publication's voice | Not ruled yet. Until then: the article register read aloud, with no on-camera exuberance. | Open |
 | **Mindmake outreach emails** (from Krish) | Krish, first person | The Email register above and `outbound-email-voice.md`. Opens on his purpose or news; an opener about the recipient is out. Ends on one low-friction next step. | Existing doctrine; Ruling, Krish, 2026-12-10 |
@@ -119,7 +119,7 @@ The Core above is the baseline. Each branch keeps it and changes only what is li
 
 Rulings 1 to 5 settle the five places where v1 found the evidence and the doctrine disagreeing; ruling 6 settles Jonny's branch; rulings 7 and 8 settle how a script closes and how much it asks a listener to hold.
 
-1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails.
+1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails, except a Make Your Mind Up title, which may be an open question (Ruling, Krish, 2026-12-10: "Either or, as long as it generates views and intrigue").
 2. **Calls to action:** "Humble, sincere, curious and observational".
 3. **Formatting:** one emoji for feeling at most, on LinkedIn and his own social accounts; in email, one in a reply on an already-warm thread and none in a first or cold email (amended by Ruling, Krish, 2026-12-10). No emoji bullets and no Unicode bold anywhere.
 4. **Energy:** dry in writing; on camera, his natural spoken energy, including when arguing.
