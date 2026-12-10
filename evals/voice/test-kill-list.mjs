@@ -61,6 +61,22 @@ assert.ok(!opener('hard', 'observation_opener', 'Sorry I missed this. Friday wor
 assert.ok(opener('hard', 'observation_opener', 'Came across your comment on a public LinkedIn post about AI, which is why I thought of you.'), 'no subject is still an observation')
 assert.ok(opener('hard', 'observation_opener', 'Hi Sam,\n\nSaw your post on pricing.'))
 assert.ok(!opener('hard', 'observation_opener', "Building something for teams like yours. I came across your comment on AI."), 'only the first sentence')
+// A reply is not an opener about the recipient: these open on his answer, so neither rule touches them.
+for (const reply of [
+  "You're right, Friday works better. I'll send the deck Thursday.",
+  'You are right about the pricing.',
+  'You have a point on the timing.',
+  'Saw your note, thanks. Friday works.',
+  'I saw your email and the deck is attached.',
+  'Hi Sam,\n\nI hear you, and Friday is fine.',
+  'Read your reply. Agreed on the scope.',
+]) {
+  assert.ok(!opener('hard', 'recipient_opener', reply), `recipient_opener caught a reply: ${reply}`)
+  assert.ok(!opener('hard', 'observation_opener', reply), `observation_opener caught a reply: ${reply}`)
+}
+assert.ok(opener('hard', 'recipient_opener', "You're clearly building something big at Acme."))
+assert.ok(opener('hard', 'recipient_opener', 'You have built three sales teams from scratch.'))
+assert.ok(opener('hard', 'observation_opener', 'I saw your move to Acme.'))
 
 // Every word and phrase the doctrine bans is in the list (hard or, where the
 // doctrine bans it only as a metaphor, warn). A new doctrine word with no

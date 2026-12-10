@@ -389,27 +389,27 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "An email or message never opens on a generic observation about the recipient: their seat, their company, their work, or a hope about their day. Checked on the first sentence only, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" voice-profile.md, Email.",
+      "about": "An email or message never opens on a generic observation about the recipient: their seat, their company, their work, or a hope about their day. Checked on the first sentence only, after an optional greeting line. Ruling (Krish, 2026-12-10): \"I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written.\" voice-profile.md, Email. Narrowed on 2026-12-10 to leave replies alone (krishanraja/ai-harness#378, superseding the patterns of #375 and #377); why, and what still matches: docs/proposals/2026-12-10-voice-at-the-right-moment.md, \"Narrowed on 2026-12-10\".",
       "applies_to": [
         "email",
         "email_jonny",
         "message"
       ],
       "patterns": [
-        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:you(?:'|\\u2019)(?:ve|re)\\b|you\\s+(?:have|are|run|lead|led|built|build|sat|spent|work|worked|joined|founded|started|clearly|must|recently)\\b|your\\s+(?:team|company|work|post|posts|article|background|career|role|experience|recent|business)\\b|i\\s+hope\\s+(?:this|you|your|all|things|the|life|work|everything)\\b)"
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:you(?:'|\u2019)ve\\s+(?:sat|spent|built|been|led|run|grown|done|clearly|probably|likely|recently|always|long)\\b|you(?:'|\u2019)re\\s+(?:clearly|probably|likely|obviously|leading|running|building|known|now|one\\s+of|the\\s+(?:kind|sort|type))\\b|you\\s+(?:have|are)\\s+(?:clearly|probably|likely|obviously|built|led|run|spent|been|leading|running|building|known|one\\s+of)\\b|you\\s+(?:run|lead|led|built|sat|spent|worked|joined|founded|started|clearly|must|recently)\\b|your\\s+(?:team|company|work|post|posts|article|background|career|role|experience|recent|business)\\b|i\\s+hope\\s+(?:this|you|your|all|things|the|life|work|everything)\\b)"
       ],
       "flags": "iu",
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same patterns and channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
+      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests, and a hard fail since his second ruling that day (\"yes, make it a hard fail and rewrite those openers\"). Supersedes warn.observation_opener (2026-12-10 to 2026-12-10, krishanraja/ai-harness#375); same channels, now a hard fail (krishanraja/ai-harness#377; docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email. Narrowed on 2026-12-10 to leave replies alone (krishanraja/ai-harness#378, superseding the patterns of #375 and #377); why, and what still matches: docs/proposals/2026-12-10-voice-at-the-right-moment.md, \"Narrowed on 2026-12-10\".",
       "applies_to": [
         "email",
         "email_jonny",
         "message"
       ],
       "patterns": [
-        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you|your)\\b|(?:saw|noticed|spotted|read|came\\s+across)\\s+(?:that\\s+)?your\\b|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you(?!\\s*[,.;:!?])|your(?!\\s+(?:note|notes|email|e-mail|emails|message|messages|reply|text|invite|invitation|calendar|call|voicemail|response|answer|question|request|intro|introduction)\\b))\\b|(?:saw|noticed|spotted|read|came\\s+across)\\s+(?:that\\s+)?your\\b(?!\\s+(?:note|notes|email|e-mail|emails|message|messages|reply|text|invite|invitation|calendar|call|voicemail|response|answer|question|request|intro|introduction)\\b)|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
       ],
       "flags": "iu",
       "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
