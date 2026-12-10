@@ -43,7 +43,7 @@
       ],
       "max_chars": 280,
       "voice": "krish",
-      "about": "His own X account. Scored against linkedin_post until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only; how funny a post is comes from humour.md's Lively row (Ruling, Krish, 2026-12-10), which the fingerprint does not judge."
+      "about": "His own X account. Scored against linkedin_post until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only. How much humour a post carries is set by humour.md's Lively row (docs/proposals/2026-12-10-voice-files-clean.md, R6) and judged by the humour engine; the fingerprint judges neither."
     },
     "threads": {
       "register": "linkedin_post",
@@ -80,7 +80,7 @@
         "social"
       ],
       "voice": "krish",
-      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only; how funny a post is comes from humour.md's Lively row (Ruling, Krish, 2026-12-10), which the fingerprint does not judge. A script for the publication's account goes through script."
+      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only. How much humour a post carries is set by humour.md's Lively row (docs/proposals/2026-12-10-voice-files-clean.md, R6) and judged by the humour engine; the fingerprint judges neither. A script for the publication's account goes through script."
     },
     "message": {
       "voice": "krish",
