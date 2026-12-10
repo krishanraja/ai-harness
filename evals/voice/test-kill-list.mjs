@@ -78,6 +78,11 @@ assert.ok(opener('hard', 'recipient_opener', "You're clearly building something 
 assert.ok(opener('hard', 'recipient_opener', 'You have built three sales teams from scratch.'))
 assert.ok(opener('hard', 'observation_opener', 'I saw your move to Acme.'))
 
+// "Not X, Y" in either order is banned everywhere (Ruling, Krish, 2026-12-03); the patterns are ghostwriter's NOT_X_Y.
+const notXY = (t) => list.hard.not_x_y.patterns.some((p) => compile(p, list.hard.not_x_y.flags).test(t))
+for (const t of ["It's not a tool, it's a teammate.", 'A manual, not a book.', 'Not a book, a manual.', 'Less hype, more proof.', 'It is a mirror, never a window.', "The question isn't speed. It's trust."]) assert.ok(notXY(t), `not_x_y missed: ${t}`)
+for (const t of ['Not only fast but also cheap.', 'Friday works. I will send the deck.', 'It is not ready yet.']) assert.ok(!notXY(t), `not_x_y caught a plain sentence: ${t}`)
+
 // Every word and phrase the doctrine bans is in the list (hard or, where the
 // doctrine bans it only as a metaphor, warn). A new doctrine word with no
 // entry fails here, so the two cannot drift apart.

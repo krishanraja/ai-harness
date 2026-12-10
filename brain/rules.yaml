@@ -3763,21 +3763,28 @@ skill_sections:
   - id: krish-voice.voice-task-contract
     file: skills/krish-voice/SKILL.md
     heading: "Voice task contract"
-    text_sha: "88feaba316ae"
+    text_sha: "b0ea0dde0766"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+    history:
+      - text_sha: "88feaba316ae"
+        valid_until: "2026-12-10"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: krish-voice.reference-routing
     file: skills/krish-voice/SKILL.md
     heading: "Reference routing"
-    text_sha: "3a36411d6106"
+    text_sha: "75d876e3d273"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-03-ghostwriter.md"
-      sha256: "38B7E0C1062759AA04F1B3F7C2D2F655B814589801BDEB210F20F997E0771C35"
+      ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
     history:
       - text_sha: "b615e0e6cf49"
         valid_until: "2026-11-07"
@@ -3848,6 +3855,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-12-03-ghostwriter.md"
           sha256: "69C799D293C77130804616DB695A19FAD68353115319FEF99E82F8320409BBCF"
+      - text_sha: "3a36411d6106"
+        valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-ghostwriter.md"
+          sha256: "38B7E0C1062759AA04F1B3F7C2D2F655B814589801BDEB210F20F997E0771C35"
     status: live
   - id: krish-voice.source-and-privacy-contract
     file: skills/krish-voice/SKILL.md
@@ -3876,11 +3889,12 @@ skill_sections:
   - id: krish-voice.workflow
     file: skills/krish-voice/SKILL.md
     heading: "Workflow"
-    text_sha: "e26790fa16c1"
+    text_sha: "5cfd6d55b86d"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-23-taste-preference-only.md"
+      ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+      sha256: "4D5404F6F1805DA152262E8AC75D47A559771ABCE2ED6684778E7471C83C39A8"
     history:
       - text_sha: "e2502cf40460"
         valid_until: "2026-10-24"
@@ -3907,6 +3921,17 @@ skill_sections:
         source:
           kind: ruling
           ref: "09a38003d129"
+      - text_sha: "e26790fa16c1"
+        valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-23-taste-preference-only.md"
+      - text_sha: "16949ff28e08"
+        valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+          sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
     status: live
   - id: krish-voice.kill-list
     file: skills/krish-voice/SKILL.md
@@ -3943,11 +3968,18 @@ skill_sections:
   - id: krish-voice.voice-acceptance-record
     file: skills/krish-voice/SKILL.md
     heading: "Voice acceptance record"
-    text_sha: "9eff181ea961"
+    text_sha: "08ee10e0b2a4"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+      sha256: "412CF889306BDD29DC109994B9D83A162911EEDAEA0EF7CA0E070F8AF498A09D"
+    history:
+      - text_sha: "9eff181ea961"
+        valid_until: "2026-12-10"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: krish-voice.handoffs-and-action-authority
     file: skills/krish-voice/SKILL.md

@@ -6,7 +6,7 @@ Read only the relevant section for the artifact being produced or reviewed.
 
 The Hard Rules in the main skill ban specific offences. This section is the full catalogue of AI writing tropes, for two jobs: (1) scanning any draft before delivery, and (2) reviewing or de-AI-ing text Krish pastes in. If a pattern below appears and is not an intentional Krish signature move, rewrite it.
 
-No exception for "Not X, Y": since 2026-12-03 it is banned in every output, in either order and in any form, specific or empty (Ruling, Krish, 2026-12-03; `voice-doctrine.md`, Canon voice rules). It used to be kept as a Krish signature; that signature is retired. Rewrite every instance as the plain statement it was reaching for.
+No exception for "Not X, Y": it is banned in every output, in either order and in any form, specific or empty (`voice-doctrine.md`, Canon voice rules). Rewrite every instance as the plain statement it was reaching for.
 
 ### Sentence-level constructions
 
@@ -32,7 +32,7 @@ This extends the Words to Avoid list in the main skill.
 
 - The hedge sandwich. "While X has benefits, it also has drawbacks. Ultimately it depends." A refusal to take a position wearing the costume of balance. One counterpoint per piece is intellectual honesty; symmetrical both-sidesing is cowardice.
 - Symmetric paragraph lengths. Eerily uniform 3-4 sentence paragraphs throughout. Human writing has variance. Break the grid.
-- Header-and-bullet everything, with bolded lead-ins on every bullet, where prose would flow better.
+- Header-and-bullet everything, with bolded lead-ins on every bullet, where prose would flow better. A long email may separate distinct topics with short mini-headers and keep prose under each (`voice-profile.md`, Email); that is the one shape allowed.
 - Front-loaded definitions. Explaining a term to an audience that already knows it.
 - The forced callback ending. Circling back to the opening metaphor with a bow on it.
 - The call-to-action outro. "So next time you X, remember to Y."

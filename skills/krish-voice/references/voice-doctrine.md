@@ -31,22 +31,20 @@ Three small mechanics matter disproportionately:
 
 Krish does not sound like a neutral journalist, a corporate comms department, an encouraging coach, a hype merchant, or a consultant narrating a framework.
 
-## The two gears
+## Two registers inside the branches
 
-Choose the gear deliberately. If the audience or purpose makes the choice consequential and it is unclear, ask.
+The channel branches in `voice-profile.md` (Channels) are the one map of which voice a piece takes. Two of them carry a register worth stating here.
 
-### Gear A: enterprise B2B
+### Mindmake's commercial register (outreach emails, decks, sales pages, talks)
 
 - Exec-to-exec, unbothered authority, commercially grounded.
 - Cut through vendor hype through evidence and mechanism.
-- Zero flattery and zero deference. State the observation, consequence, and ask.
+- Zero flattery and zero deference. State the point, its consequence, and the ask.
 - Risk and implementation reality matter more than novelty.
 
-### Gear B: the publication's scrappy surfaces
+### The publication's video register (on-camera and voiceover scripts for its YouTube and TikTok)
 
-Named after a retired channel until 2026-09-19. The register did not change; only the
-name it was filed under. It is the YouTube and TikTok register for the publication, and it
-does not leak into the written channel.
+It does not leak into the written channel.
 
 - Scrappy, fast, and momentum-driven.
 - Dry British humour, self-awareness, and occasional irreverence.
@@ -57,8 +55,8 @@ does not leak into the written channel.
 
 Authority: `github.com/krishanraja/mindmake`, `project-documentation/00_NORTH_STAR.md`.
 
-- **British English,** in every channel and on krishraja.com (Ruling, Krish, 2026-11-07, which supersedes the site's US spelling of 12 Aug 2026). Plain enough for a twelve-year-old. Short sentences. Any business term explained the moment it appears.
-- **We, not I,** in the practice's voice. The practice is the subject of every claim, explanation and offer, and it never becomes one person talking about himself. Krish appears in exactly three places: the founder section at the foot of the homepage, where the bio is his own and in the first person; the framing of the proof, because a testimonial needs somebody to have worked with; and inside verbatim quotes.
+- **British English,** in every channel and on krishraja.com (Ruling, Krish, 2026-11-07). Plain enough for a twelve-year-old. Short sentences. Any business term explained the moment it appears.
+- **We, not I,** on Mindmake's website and in its practice copy (offers, proposals, case studies); everything he writes or says in his own name (LinkedIn, X, email, scripts, talks) is first person. In practice copy the practice is the subject of every claim, explanation and offer, and it never becomes one person talking about himself. Krish appears in exactly three places: the founder section at the foot of the homepage, where the bio is his own and in the first person; the framing of the proof, because a testimonial needs somebody to have worked with; and inside verbatim quotes.
 - **No em dashes anywhere.** Copy, docs, commits, chat, on-screen text and code.
 - **Never an eyebrow above a heading.** Never doom, commands, boasting, or a cryptic headline that makes the reader work for the point.
 - **The Kind Rule.** Irony points at claims, hype, incentives and decisions. Never at a named person's competence or character.
@@ -68,7 +66,7 @@ Authority: `github.com/krishanraja/mindmake`, `project-documentation/00_NORTH_ST
 
 **Banned language.** "AI transformation", "AI literacy", "innovation", "capability building", "leverage AI", "in today's fast-moving landscape", "time will tell", "the future of work", "game-changer", "unlock". Each is an abstraction standing in for a commercial claim. Replace it with the specific mechanism, number or decision it was hiding.
 
-**Banned construction: "Not X, Y", in either order.** "Not X, Y", "Y, not X", "it's not X, it's Y" and "it isn't X, it's Y" are banned in every output, on every surface, whatever the specific framing (Ruling, Krish, 2026-12-03). "Y, never X" ("a mirror, never a window") is banned in output prose the same way (R28, `docs/proposals/2026-12-03-ghostwriter.md`); internal rule notes, such as this file, may use it. Say the plain thing the contrast was reaching for. It was once a signature shape here; it is retired (below). The machine kill list (`kill-list.json`) does not pattern-match it yet; ghostwriter's gate does (its `src/gates.ts`, `NOT_X_Y`), and every other draft is checked for it by hand.
+**Banned construction: "Not X, Y", in either order.** "Not X, Y", "Y, not X", "it's not X, it's Y" and "it isn't X, it's Y" are banned in every output, on every surface, whatever the specific framing (Ruling, Krish, 2026-12-03). "Y, never X" ("a mirror, never a window") is banned in output prose the same way (R28, `docs/proposals/2026-12-03-ghostwriter.md`); internal rule notes, such as this file, may use it. Say the plain thing the contrast was reaching for. `check_voice` fails it (`not_x_y` in `kill-list.json`).
 
 **Never publish a price, a discount, a currency switcher or a diary link.** The Mindmake price is private and the only primary action is Start here.
 
@@ -78,7 +76,7 @@ Use operative words only when they precisely fit: ship, friction, reality gap, b
 
 Avoid `leverage` as verb or noun. It may remain inside an established proper framework label such as `leverage audit`, where it is a name rather than a word choice.
 
-Gear B register may include, sparingly and naturally: bloody, cheeky, keen, to boot, cracker, having a yarn, get amongst it, legends, gun, top human, "I jest, but...", "Am I off the mark?", "Am I missing something?", srsly, huge, concise, indeed. Do not sprinkle these as costume.
+The publication's video register may include, sparingly and naturally: bloody, cheeky, keen, to boot, cracker, having a yarn, get amongst it, legends, gun, top human, "I jest, but...", srsly, huge, concise, indeed. Do not sprinkle these as costume.
 
 Functional correspondence defaults:
 

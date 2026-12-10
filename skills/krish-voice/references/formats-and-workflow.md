@@ -109,7 +109,7 @@ ANGLE: [approved one-sentence claim]
 ANTAGONIST: [fair target, named or internal-only]
 SOURCE ARTIFACT: [authorised grounding, or external-commentary limitation]
 COMMERCIAL MECHANIC: [verified domain or personal-brand job]
-GEAR: [A enterprise / B builder]
+BRANCH: [the channel branch in voice-profile.md, Channels]
 WHY THIS WORKS: [why the claim matters and what familiar frame it rejects]
 DRAFT:
 [final prose]
