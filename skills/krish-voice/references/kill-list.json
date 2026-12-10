@@ -450,7 +450,7 @@
       "message": "Drop the subject pronoun or generic opener. Start at the point."
     },
     "observation_opener": {
-      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests; it is a warning because templates he approved before that ruling still open this way (growth-mindmake cold and catch-up openings), and changing them is his call. voice-profile.md, Email.",
+      "about": "An email or message that opens on something the writer saw or read of the recipient's. Under the 2026-12-10 ruling this is the observation opener Krish detests; the ruling supersedes growth-mindmake's cold and catch-up openings, which still open this way, and this stays a warning only until growth-mindmake's rewrite of them lands on its main, then it becomes a hard fail (docs/proposals/2026-12-10-voice-at-the-right-moment.md). voice-profile.md, Email.",
       "applies_to": [
         "email",
         "email_jonny",
