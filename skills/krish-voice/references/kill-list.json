@@ -160,7 +160,7 @@
         "personal_name",
         "product_in_editorial"
       ],
-      "about": "Krish's book, under his byline: the publication's canon except personal_name and product_in_editorial (he may name Mindmake lightly, no offer or price). R26, docs/proposals/2026-12-03-ghostwriter.md."
+      "about": "Krish's book, under his byline: the publication's canon except personal_name and product_in_editorial (he may name Mindmake lightly, no offer or price). A re-pin that renames either veto must review this entry. R26, docs/proposals/2026-12-03-ghostwriter.md."
     },
     "talk": {
       "voice": "krish",
@@ -377,7 +377,7 @@
       "message": "No emoji bullets. At most one emoji, for feeling, where emoji_count allows it."
     },
     "self_name": {
-      "about": "Catches his name in a post on his own X, Substack Notes or TikTok. Lets through his LinkedIn and any email. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "Catches his name in a post on his own X, Substack Notes or TikTok. Lets through his LinkedIn and any email. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" Supersedes the list that held Threads and Instagram (M6); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "x",
         "substack_note",
@@ -388,7 +388,7 @@
       "flags": "u"
     },
     "recipient_opener": {
-      "about": "Catches a first sentence that describes the recipient (\"You've built...\", \"Your company...\", \"I hope this...\"). Lets through a reply that opens on his answer. Ruling (Krish, 2026-12-10). History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "Catches a first sentence that describes the recipient (\"You've built...\", \"Your company...\"). Lets through a reply that opens on his answer. Only the first sentence is read, after an optional greeting. Ruling (Krish, 2026-12-10). Supersedes #375's patterns (narrowed by #378); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",
@@ -401,7 +401,7 @@
       "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
     },
     "observation_opener": {
-      "about": "Catches a first sentence on what the writer saw of the recipient's (\"I saw your...\", \"Congratulations on...\"). Lets through \"I saw your note/email\" in a reply. Ruling (Krish, 2026-12-10). History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "about": "Catches a first sentence on what the writer saw of the recipient's (\"I saw your...\", \"Congratulations on...\"). Lets through \"I saw your note\" in a reply. Only the first sentence is read. Ruling (Krish, 2026-12-10). Supersedes warn.observation_opener (#375 to #378); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "email",
         "email_jonny",

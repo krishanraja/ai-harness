@@ -1,6 +1,6 @@
 ---
 name: krish-voice
-description: "Final-prose voice owner for anything written or spoken in Krish's name: emails, posts, articles, scripts, talks, decks, DMs and comments. Load it to draft, edit, review or de-AI those words, after facts and argument are approved. It does not research facts, pick angles, design, send or publish. Last reviewed 2026-12-10."
+description: "Final-prose voice owner for anything written or spoken in Krish's name: emails, posts, articles, scripts, talks, decks, DMs and comments. Load it to draft, edit, review or de-AI those words, after facts and argument are approved. It does not research facts, pick angles, design, send or publish, and a draft's approval never authorises an action. Last reviewed 2026-12-10 against the North Star, the publication canon and the voice rules."
 ---
 
 # Krish Voice
