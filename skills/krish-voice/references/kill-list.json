@@ -409,7 +409,7 @@
         "message"
       ],
       "patterns": [
-        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you|your)\\b|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you|your)\\b|(?:saw|noticed|spotted|read|came\\s+across)\\s+(?:that\\s+)?your\\b|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
       ],
       "flags": "iu",
       "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."

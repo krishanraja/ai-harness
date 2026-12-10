@@ -58,6 +58,9 @@ assert.ok(!opener('hard', 'recipient_opener', 'Hi mate,\n\nConfirming we can kic
 assert.ok(!opener('hard', 'recipient_opener', 'Quick one. You run it by Friday?'))
 assert.ok(opener('hard', 'observation_opener', 'I saw your comment on a public post about AI.'))
 assert.ok(!opener('hard', 'observation_opener', 'Sorry I missed this. Friday works.'))
+assert.ok(opener('hard', 'observation_opener', 'Came across your comment on a public LinkedIn post about AI, which is why I thought of you.'), 'no subject is still an observation')
+assert.ok(opener('hard', 'observation_opener', 'Hi Sam,\n\nSaw your post on pricing.'))
+assert.ok(!opener('hard', 'observation_opener', "Building something for teams like yours. I came across your comment on AI."), 'only the first sentence')
 
 // Every word and phrase the doctrine bans is in the list (hard or, where the
 // doctrine bans it only as a metaphor, warn). A new doctrine word with no
