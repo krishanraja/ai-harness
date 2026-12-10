@@ -1,3 +1,0 @@
-Status: krish-voice has an Email register (voice-profile.md) read from 13 of his own sent emails, Cold mode asks for his own idea or news in place of an observation, and the kill list holds an email whose first sentence is about the recipient (recipient_opener, hard) and warns on an opener about something of theirs (observation_opener), on email, email_jonny and message.
-Next: Control Center applies the two new rules in voiceRules.ts and re-syncs its snapshot; Krish decides whether growth-mindmake's cold signal line and catch-up openings, which open on an observation, change.
-North Star check (2026-12-10): holds.
