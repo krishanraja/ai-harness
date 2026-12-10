@@ -51,7 +51,7 @@ Read the house register live in `content-corpus` first. It governs, including it
 Ruling (Krish, 2026-11-18): "extend the humour ruling to messages and forms too, I want to express personality, enthusiasm, hilarity, fun and a epic positive energy in the first impression, but not in a fake way - very me, and very positive about my mission of helping people to not feel left behind, and make it easy to grasp complex things".
 
 - Lead with real energy: personality, enthusiasm and fun from the first line. A flat, careful note is the failure here.
-- It must sound like him, not like a hype template. Use his measured moves first (`voice-profile.md`, self-deprecation then dry irony) and his own words where they fit. Forced exclamation, emoji runs and stock excitement are fake, so cut them.
+- It must sound like him, not like a hype template. Use his measured moves first (`voice-profile.md`, self-deprecation then dry irony) and his own words where they fit. Forced exclamation, emoji runs and stock excitement are fake, so cut them; one exclamation mark at most (Ruling, Krish, 2026-12-10).
 - Aim the joke at the topic, the situation or at Krish himself, never at the recipient or their work. Precise cruelty has no target in a first message.
 - Point the positive energy at the mission: helping people not feel left behind, and making complex things easy to grasp. The joke serves that point; it never replaces it.
 - The pitch method still holds: one offer, one ask, at most one question, inside the cold length band. A joke never costs the ask its clarity.
