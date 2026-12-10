@@ -25,11 +25,11 @@ Every word that goes out in his name draws from these files. Two files that disa
 - **R3, banter in email** (Ruling, Krish, 2026-12-10, the recommended option): email stays warm through casual words and thanks (mate, cheers, kick on, reckon) and carries no jokes. `voice-profile.md` (Email, Warmth) drops "banter" and points to `humour.md`, whose outbound email row already says Never.
 - **R4, Make Your Mind Up titles** (Ruling, Krish, 2026-12-10, his words: "Either or, as long as it generates views and intrigue"): a publication title may be an open question or hold back its twist, whichever draws views and intrigue, as the approved taste rule (claim 944e12dc) says. Titles are the one exception to the canon's "cryptic headline", the doctrine's "coy mystery" and ruling 1's ban on rhetorical questions; the body still states its point plainly. `voice-doctrine.md` and `voice-profile.md` (ruling 1 and the articles branch) say so. His words went to his taste ledger as typed (report e7db9a20).
 - **R5, exclamation marks and energy in writing** (Ruling, Krish, 2026-12-10, the recommended option): written posts and emails stay dry, with no exclamation mark and no caps for emphasis; a first message to a named person (a DM or form, under `humour.md`'s first impression rules) may carry one exclamation mark; on camera keeps his full energy. `voice-profile.md` (Core 6, the LinkedIn register's close, ruling 4) and `humour.md` (first impression) say so.
+- **R6, humour in his own original posts on X and TikTok** (Ruling, Krish, 2026-12-10, the recommended option): **Selective**, rarely and lightly, as on his LinkedIn. `humour.md`'s table gains the row; "Not ruled" keeps his other personal socials.
 
 ## Not changed without Krish
 
 - **M6, Threads and Instagram.** The kill list treats both as his personal accounts (voice `krish`, covered by `self_name`). Content-engine's music licence lists Instagram `makeyourmind.up` as the publication's, and `comment-evidence.md` says the same. The sources disagree, so this waits for him.
-- **R1 to R6**, the six questions where two files disagree and only Krish can say which way: emoji in email, how an email opens, banter in email, Make Your Mind Up titles, exclamation marks in writing, and humour in original posts on his own X and TikTok. Each goes to him one at a time, with a recommendation.
 
 ## Verification
 

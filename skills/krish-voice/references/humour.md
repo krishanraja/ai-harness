@@ -23,8 +23,9 @@ Read this table first. If the work is not in an allowed row, this file does not 
 | Full Time (venture `full_time`) | **Full**, every trait below. |
 | A first message or form from Krish to a named person: a DM, a contact or pitch form, a co-host or guest invite (not email) | **First impression** (below). Ruling (Krish, 2026-11-18). |
 | Krish's personal LinkedIn | **Selective**, rarely and lightly (below). This includes his comments on LinkedIn. |
+| Krish's own original posts on X and TikTok | **Selective**, rarely and lightly, as on LinkedIn (below). Ruling (Krish, 2026-12-10). |
 | A comment or reply on someone else's post, from Heartside, Full Time, Make Your Mind Up, or Krish's X and other personal socials apart from LinkedIn | **Comment rules** (below). |
-| Anything else (Legibility, CTRL, Pulse, Signal & Noise, original posts on his other personal socials, a venture not named here) | **Not ruled.** Do not apply it. Ask Krish before using it. |
+| Anything else (Legibility, CTRL, Pulse, Signal & Noise, original posts on his personal socials other than LinkedIn, X and TikTok, a venture not named here) | **Not ruled.** Do not apply it. Ask Krish before using it. |
 
 The Kind Rule and the Rigour Rule (`voice-doctrine.md`, Canon voice rules) hold on every row. How the Mindmake rows came to read as they do (the 10 Nov table, ruling 4 of 2026-12-03 and R22) is in `docs/proposals/2026-12-03-ghostwriter.md`.
 
