@@ -52,7 +52,8 @@
         "social"
       ],
       "max_chars": 500,
-      "voice": "krish"
+      "voice": "publication",
+      "about": "Make Your Mind Up's Threads: the publication's voice and canon, never his name. Ruling (Krish, 2026-12-10); docs/proposals/2026-12-10-voice-files-clean.md."
     },
     "substack_note": {
       "register": "linkedin_post",
@@ -69,7 +70,8 @@
         "social"
       ],
       "max_chars": 2200,
-      "voice": "krish"
+      "voice": "publication",
+      "about": "Make Your Mind Up's Instagram, @makeyourmind.up: the publication's voice and canon, never his name. Ruling (Krish, 2026-12-10); docs/proposals/2026-12-10-voice-files-clean.md."
     },
     "tiktok": {
       "register": "linkedin_post",
@@ -379,9 +381,7 @@
       "about": "His own social accounts named in applies_to never name him; he speaks in the first person. His LinkedIn is not covered, and an email may sign or mention him. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" History: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "x",
-        "threads",
         "substack_note",
-        "instagram",
         "tiktok"
       ],
       "pattern": "\\bKrish(\\s+Raja)?\\b",
