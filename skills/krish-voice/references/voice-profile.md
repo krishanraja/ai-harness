@@ -126,8 +126,8 @@ Rulings 1 to 5 settle the five places where v1 found the evidence and the doctri
 5. **Voice by channel:** "linkedin needs to remain first person and sincere, fun, insightful, humble, curious and observational. makeyourmindup more like a professional media channel".
 
 6. **Jonny's emails:** "jonny just needs to mimic my email style".
-7. **The script close:** "the last paragraph of all my scripts still sounds a bit bossy and preachy", then "Yes, replace it". What the close is lives only in content-engine's `SCRIPT_CLOSE` rule (krishanraja/content-engine#307); read it there. The retired line is on the kill list in `SKILL.md`. It applies Ruling 2 to a video script's close and does not replace it.
-8. **A slow listener follows every script, heard once:** "I still feel like all my video scripts are a little bit hard to follow", then "Yes, a hard rule". The rule and its limits live only in content-engine's `LISTENING` rule (krishanraja/content-engine#307); read them there.
+7. **The script close:** "the last paragraph of all my scripts still sounds a bit bossy and preachy", then "Yes, replace it". What the close is lives only in content-engine's `SCRIPT_CLOSE` rule; read it there. The retired line is on the kill list in `SKILL.md`. It applies Ruling 2 to a video script's close and does not replace it.
+8. **A slow listener follows every script, heard once:** "I still feel like all my video scripts are a little bit hard to follow", then "Yes, a hard rule". The rule and its limits live only in content-engine's `LISTENING` rule; read them there.
 
 Still open: the voiceover register. It needs examples from Krish, or his words, before it is written down.
 

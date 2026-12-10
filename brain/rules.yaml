@@ -3768,7 +3768,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
+      sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
     history:
       - text_sha: "88feaba316ae"
         valid_until: "2026-12-10"
@@ -3784,7 +3784,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
+      sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
     history:
       - text_sha: "b615e0e6cf49"
         valid_until: "2026-11-07"
@@ -3874,17 +3874,23 @@ skill_sections:
   - id: krish-voice.mandatory-scenario-safeguards
     file: skills/krish-voice/SKILL.md
     heading: "Mandatory scenario safeguards"
-    text_sha: "81656c8426be"
+    text_sha: "367355a16247"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-31-voice-profile.md"
+      ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
+      sha256: "9E62A69C8E5C30EDA133EF876A04D53F9EF90C7050394DEA62764FDC7B6113B2"
     history:
       - text_sha: "c1e26fbd4e72"
         valid_until: "2026-10-31"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "81656c8426be"
+        valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-31-voice-profile.md"
     status: live
   - id: krish-voice.workflow
     file: skills/krish-voice/SKILL.md
@@ -3894,7 +3900,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
+      sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
     history:
       - text_sha: "e2502cf40460"
         valid_until: "2026-10-24"
@@ -3931,7 +3937,7 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-          sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
+          sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
     status: live
   - id: krish-voice.kill-list
     file: skills/krish-voice/SKILL.md
@@ -3973,7 +3979,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "BE7135AADC43AC266847426E11F50F394E9878F7BE04FE38B2C10FE7ECFBA15C"
+      sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
     history:
       - text_sha: "9eff181ea961"
         valid_until: "2026-12-10"

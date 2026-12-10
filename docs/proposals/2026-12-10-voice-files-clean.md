@@ -30,7 +30,7 @@ Every word that goes out in his name draws from these files. Two files that disa
 
 ## Follow-up after #379
 
-krishanraja/ai-harness#379 merged at 27461c1, with the mechanical fixes, R1 and R2. R3 to R6 and M6 landed on its branch after the merge and are carried by the follow-up pull request, with fixes for the judge panel's findings on #379: `emoji_bullets` no longer says "on LinkedIn only" beside `warm_max`; `recipient_opener`, `observation_opener` and `self_name` name what they supersede again; `not_x_y` names the ghostwriter commit its patterns were copied from (2efb85b); and every `brain/rules.yaml` entry that cites this file records its final sha256.
+krishanraja/ai-harness#379 merged at 27461c1, with the mechanical fixes, R1 and R2. R3 to R6 and M6 landed on its branch after the merge and are carried by the follow-up pull request, with fixes for the judge panel's findings on #379: `emoji_bullets` no longer says "on LinkedIn only" beside `warm_max`; `recipient_opener`, `observation_opener` and `self_name` name what they supersede again (since shortened to one clause each, with the rest in `docs/proposals/2026-12-10-voice-at-the-right-moment.md`, "Follow-up: the kill-list notes trimmed"); `not_x_y` names the ghostwriter commit its patterns were copied from (2efb85b); and every `brain/rules.yaml` entry that cites this file records its final sha256.
 
 ## Verification
 
