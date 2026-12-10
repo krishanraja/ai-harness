@@ -43,7 +43,7 @@
       ],
       "max_chars": 280,
       "voice": "krish",
-      "about": "His own X account. X has no measured register yet, so it scores against linkedin_post, the nearest measured short-form register of his, until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md)."
+      "about": "His own X account. Scored against linkedin_post until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only; how funny a post is comes from humour.md's Lively row (Ruling, Krish, 2026-12-10), which the fingerprint does not judge."
     },
     "threads": {
       "register": "linkedin_post",
@@ -80,7 +80,7 @@
         "social"
       ],
       "voice": "krish",
-      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). A script for the publication's account goes through script."
+      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only; how funny a post is comes from humour.md's Lively row (Ruling, Krish, 2026-12-10), which the fingerprint does not judge. A script for the publication's account goes through script."
     },
     "message": {
       "voice": "krish",
