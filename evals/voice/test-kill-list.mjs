@@ -47,7 +47,7 @@ assert.ok(!bait('Happy to comment on the AI plan if useful.'))
 // An email never opens on the recipient (Ruling, Krish, 2026-12-10): the first sentence only, after a greeting.
 const opener = (sec, rule, t) => list[sec][rule].patterns.some((p) => compile(p, list[sec][rule].flags).test(t))
 for (const r of ['recipient_opener', 'observation_opener']) {
-  const sec = r === 'recipient_opener' ? 'hard' : 'warn'
+  const sec = 'hard'
   for (const p of list[sec][r].patterns) compile(p, list[sec][r].flags)
   for (const ch of list[sec][r].applies_to) assert.ok(list.channels[ch], `${r}: no channel ${ch}`)
 }
@@ -56,8 +56,8 @@ assert.ok(opener('hard', 'recipient_opener', 'Your company gets a lot right.'))
 assert.ok(opener('hard', 'recipient_opener', 'Hi Sam,\n\nI hope this week is treating you well.'))
 assert.ok(!opener('hard', 'recipient_opener', 'Hi mate,\n\nConfirming we can kick on with the pilot.'))
 assert.ok(!opener('hard', 'recipient_opener', 'Quick one. You run it by Friday?'))
-assert.ok(opener('warn', 'observation_opener', 'I saw your comment on a public post about AI.'))
-assert.ok(!opener('warn', 'observation_opener', 'Sorry I missed this. Friday works.'))
+assert.ok(opener('hard', 'observation_opener', 'I saw your comment on a public post about AI.'))
+assert.ok(!opener('hard', 'observation_opener', 'Sorry I missed this. Friday works.'))
 
 // Every word and phrase the doctrine bans is in the list (hard or, where the
 // doctrine bans it only as a metaphor, warn). A new doctrine word with no
