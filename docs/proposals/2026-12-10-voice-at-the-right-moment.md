@@ -60,6 +60,14 @@ The fingerprint `check_voice` scores against holds two registers, `linkedin_post
 
 Found on readback after this change merged (ai-harness #372, 10 December 2026). Before it, content-engine checked his own TikTok captions on the `instagram` channel (`scripts/post-pack/voice_gate.py`, `MANIFEST_CHANNEL`), so two hard rules applied to them: `self_name` (a personal post never names him; Krish, 2026-10-28, quoted in the rule) and `emoji_count` (at most one emoji). The new `tiktok` channel listed neither, so moving TikTok onto its own channel (content-engine #1131) would have dropped both. The follow-up adds `tiktok` to `self_name.applies_to` and to `emoji_count.max` at 1, the instagram value it had. It adds no platform and no drafting surface: content-engine already writes his TikTok captions, under a personal voice that says never write his name (`config/channel-captions.json`, voices.personal). It only keeps the checks those words already passed.
 
+## Result: X measured on 10 December 2026
+
+Krish said go ahead with the paid scrape for X on 10 December 2026. One trial run of apidojo/tweet-scraper (author TheRealKrisho, posts before 24 October 2026, when content-engine's captions began posting there through Buffer; capped at 300 posts and $0.20) returned 35 of the account's 84 posts for about $0.014. Leaving out a retweet, a bare link and three Make Your Mind Up promotion posts from October 2026 leaves about 30 of his own posts, nearly all from January to May 2025. No post text is kept here or anywhere in the repository.
+
+The fingerprint cannot measure them. `evals/voice/fingerprint.mjs` skips any piece under 60 words (`MIN_WORDS`), and a post of at most 280 characters runs to about 45 to 55 words, so none qualifies. The posts also carry habits his later rulings retired: hashtags on most posts, one post in Unicode bold, a US spelling, and link-promotion endings. Measuring them would teach the check his old habits.
+
+So `x` stays on `linkedin_post`, the nearest measured register. A real X register needs both a short-post measure in the fingerprint (a change to `fingerprint.mjs` and its tests) and enough recent posts written in his current voice; neither exists today. TikTok still waits on transcripts of his own videos, made on his machine with `content-watch transcribe` at no cost.
+
 ## Verification
 
 `node evals/voice/test-kill-list.mjs`, `node evals/voice/test-fingerprint.mjs`, `node scripts/render-capabilities.mjs`, `node scripts/test-canon-sync.mjs`, `node scripts/brain-rules.mjs --check` and `node scripts/render.mjs --check` run on the change.
