@@ -376,12 +376,13 @@
       "message": "No emoji bullets. One emoji for feeling, on LinkedIn only."
     },
     "self_name": {
-      "about": "The personal accounts growth-makeyourmindup drafts for (X, Threads, Substack Notes, Instagram) never name him (its ACCOUNT-VOICE.md, Krish 2026-10-28: \"Remember, no content refers to Krish, ever.\"). His own LinkedIn is first person and is not covered; emails may sign or mention him.",
+      "about": "The personal accounts growth-makeyourmindup drafts for (X, Threads, Substack Notes, Instagram) never name him; TikTok joins them because its words were checked as instagram, under this rule, until the tiktok channel was added on 2026-12-10, and content-engine's personal account voice (config/channel-captions.json) still says never write his name (docs/proposals/2026-12-10-voice-at-the-right-moment.md, Follow-up: TikTok keeps the checks it had) (its ACCOUNT-VOICE.md, Krish 2026-10-28: \"Remember, no content refers to Krish, ever.\"). His own LinkedIn is first person and is not covered; emails may sign or mention him.",
       "applies_to": [
         "x",
         "threads",
         "substack_note",
-        "instagram"
+        "instagram",
+        "tiktok"
       ],
       "pattern": "\\bKrish(\\s+Raja)?\\b",
       "message": "A personal post never names Krish.",
@@ -395,6 +396,7 @@
         "threads": 1,
         "substack_note": 1,
         "instagram": 1,
+        "tiktok": 1,
         "email": 0,
         "email_jonny": 0
       },

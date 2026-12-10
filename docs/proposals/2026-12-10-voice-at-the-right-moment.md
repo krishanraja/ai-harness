@@ -56,6 +56,10 @@ The fingerprint `check_voice` scores against holds two registers, `linkedin_post
 - TikTok: transcribe his own TikTok videos on his machine with `content-watch transcribe` (content-watcher, local, files nothing, free), then measure them as a `spoken_short` register beside the script register in `voice-profile.md`.
 - Each needs his yes before any paid read, and his own posts only.
 
+## Follow-up: TikTok keeps the checks it had
+
+Found on readback after this change merged (ai-harness #372, 10 December 2026). Before it, content-engine checked his own TikTok captions on the `instagram` channel (`scripts/post-pack/voice_gate.py`, `MANIFEST_CHANNEL`), so two hard rules applied to them: `self_name` (a personal post never names him; Krish, 2026-10-28, quoted in the rule) and `emoji_count` (at most one emoji). The new `tiktok` channel listed neither, so moving TikTok onto its own channel (content-engine #1131) would have dropped both. The follow-up adds `tiktok` to `self_name.applies_to` and to `emoji_count.max` at 1, the instagram value it had. It adds no platform and no drafting surface: content-engine already writes his TikTok captions, under a personal voice that says never write his name (`config/channel-captions.json`, voices.personal). It only keeps the checks those words already passed.
+
 ## Verification
 
 `node evals/voice/test-kill-list.mjs`, `node evals/voice/test-fingerprint.mjs`, `node scripts/render-capabilities.mjs`, `node scripts/test-canon-sync.mjs`, `node scripts/brain-rules.mjs --check` and `node scripts/render.mjs --check` run on the change.
