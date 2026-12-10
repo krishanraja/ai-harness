@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":0,"current":12,"current_as_of":"2026-12-07","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 12 in the week of 2026-11-30 against a target of 0 that week (12 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-07; past the deadline, off target.
 
+- the canon block has a Voice clause covering the five moments (read krish-voice and taste before drafting, check_voice before Krish sees it, his corrections to the taste engine, cloned speech only on checked text bound by sha256, fail closed); krish-voice names its readers and their pointers; the routing contract says words a synthetic Krish voice will say are validated by krish-voice before generation; the kill list has a tiktok channel and a note on x, both scored against linkedin_post until measured; krish-clone and ghostwriter's registry rows say they read krish-voice. (2026-12-10)
 - the hourly watchdog now fails only on a required route it saw fail, go stale, overrun or stop; a route it could not observe, or saw only in part, is a warning that names the route and why, exit 0, and the report still never reads healthy. It had been red since 2026-11-14 because the pilot AEO-Engine's administration pull request #63 is held on a failing verify check, so 13 repositories wait behind it, not because any secret or permission was missing. (2026-12-07)
 - the canon block's merge exception and the operating contract now say every pull request Krish or his bots open, in every repository, merges itself once nothing on it failed or is still running and it has no conflict, with a 30-minute quiet wait when it has no checks and never a failed docs steward run; internal-auditor's merger also takes one with no checks and closes older Sunday ideas runs (Ruling, Krish, 2026-12-07; docs/proposals/2026-12-07-every-pull-request-merges-itself.md). (2026-12-07)
 - The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
@@ -34,6 +35,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-10 contract/templates/canon-block.md, contract/skill-routing-contract.md, skills/krish-voice/SKILL.md, skills/krish-voice/references/kill-list.json, state/fleet.yaml, skills/krish-principles/references/capabilities.md, brain/rules.yaml, docs/proposals/2026-12-10-voice-at-the-right-moment.md.
 - 2026-12-08 the canon block was synced to v2026.12.07.2 (#370) and operating knowledge was reviewed for content-engine (#366); the digest of 2026-12-07 to 2026-12-09 shows no change to the registry's skills.
 - 2026-12-07 scripts/harness-watchdog.mjs, scripts/test-harness-watchdog.mjs and .github/workflows/harness-watchdog.yml (WATCHDOG_UNKNOWN: warn; Krish changes that one line to fail if unknown should fail); docs/proposals/2026-12-07-watchdog-fails-only-on-what-it-saw.md.
 - 2026-12-07 contract/templates/canon-block.md, contract/krish-operating-contract.md, brain/rules.yaml, docs/proposals/2026-11-23-auditor-fixes-auto-merge.md, docs/proposals/2026-11-24-auditor-merges-the-fleet.md, docs/proposals/2026-12-07-merge-rule-tidy-ups.md.
@@ -48,12 +50,12 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-07): fix AEO-Engine #63's failing verify check so the administration pilots clear and the other 13 repositories receive their views.
+- Next (2026-12-10): after this merges, control-center adds tiktok to its voice channels and re-syncs its kill-list snapshot, and the next canon sync carries the Voice clause into every fleet AGENTS.md.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
 - Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (9 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
-- North Star check (2026-12-07): holds.
+- North Star check (2026-12-10): holds.
 
 ## Read next
 
