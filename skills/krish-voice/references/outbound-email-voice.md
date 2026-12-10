@@ -20,7 +20,7 @@ Do not invent familiarity, recipient research, proof, urgency, customer outcomes
 
 ## Cold mode
 
-Keep the first step compressed and conversational. A subject should feel like a human note, not a campaign slogan. Use one observation, one problem, one relevance/proof signal, and one low-friction question or offer. Avoid product lists, two questions, compliment openings, apology, and “checking in.”
+Keep the first step compressed and conversational. A subject should feel like a human note, not a campaign slogan. Use one idea or piece of news of his own, one problem, one relevance/proof signal, and one low-friction question or offer. The first sentence carries his idea or news; an opener that tells the recipient their seat, their company or their work is out (Ruling, Krish, 2026-12-10: "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written."; `voice-profile.md`, Email). Avoid product lists, two questions, compliment openings, apology, and “checking in.”
 
 Length and shape, from the evidence in `linkedin-evidence.md` (rule 14): a cold body of about 50 to 100 words (the voice check flags over 120), a subject of one to four words, one ask, and at most one question. An interest-based ask ("Worth a look?") suits a first touch; a specific time suits a live conversation.
 

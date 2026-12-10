@@ -68,6 +68,15 @@ The fingerprint cannot measure them. `evals/voice/fingerprint.mjs` skips any pie
 
 So `x` stays on `linkedin_post`, the nearest measured register. A real X register needs both a short-post measure in the fingerprint (a change to `fingerprint.mjs` and its tests) and enough recent posts written in his current voice; neither exists today. TikTok still waits on transcripts of his own videos, made on his machine with `content-watch transcribe` at no cost.
 
+## Follow-up: how he sounds in email
+
+Krish asked on 10 December 2026, in the "Mindmake offer and paid path" session, that wherever his voice is wired up there be a specific place for how he emails people. His ruling the same day, filed in the taste engine (report e0c5e2d3): "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written."
+
+- `voice-profile.md` gains an Email register, read by that session from 13 of his own sent emails (features only; no line, name or thread is kept), and the outreach row of its channel map points to it.
+- `outbound-email-voice.md` Cold mode now asks for one idea or piece of news of his own in place of "one observation", which read literally produced the opener he rejects.
+- `kill-list.json` gains `hard.recipient_opener` (a first sentence about the recipient: "You've...", "Your company...", "I hope this...") and `warn.observation_opener` ("I saw your...", "Congratulations on..."), both on `email`, `email_jonny` and `message`. The second is a warning: growth-mindmake's cold signal line and catch-up openings, approved before this ruling, open that way, and changing them is his call. A company-name opener ("Acme gets...") cannot be matched reliably by pattern and is left to the doctrine.
+- Control Center applies both rules in `src/lib/voiceRules.ts` (its own pull request), so `check_voice` and every Gmail draft it writes in his name or Jonny's take them.
+
 ## Verification
 
 `node evals/voice/test-kill-list.mjs`, `node evals/voice/test-fingerprint.mjs`, `node scripts/render-capabilities.mjs`, `node scripts/test-canon-sync.mjs`, `node scripts/brain-rules.mjs --check` and `node scripts/render.mjs --check` run on the change.
