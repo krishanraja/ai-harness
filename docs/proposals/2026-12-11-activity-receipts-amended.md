@@ -2,7 +2,7 @@
 
 Status: ruled. Amends docs/proposals/2026-12-11-activity-receipts.md (ruled and merged in #384, left unchanged) after the judge panel on #384 found the Activity clause gave a session's work a third home without naming how it relates, and set no venture bound. It narrows the clause; it widens nothing.
 
-Ruling (Krish, 2026-12-11): every session reports its own work to Control Center as it goes; report_activity needs no approval. This amendment carries that ruling's own limits, the ones the judge asked to be written down: one fact, one home, and one venture's work never carried into another's.
+Ruling (Krish, 2026-12-11): every session reports its own work to Control Center as it goes; report_activity needs no approval. The two limits below are not Krish's words: the judge panel asked for them, and they only narrow the ruling (one fact, one home; one venture's work never carried into another's). They widen nothing and cannot be cited to widen anything later.
 
 Sources read 2026-12-11: control-center docs/app/os/activity.md and ADR-048 on main at b829d39 (krishanraja/control-center#1129 to #1132, all merged); ai-harness contract/templates/canon-block.md on main at f5ed9b8.
 
