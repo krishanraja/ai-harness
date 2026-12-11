@@ -23,6 +23,8 @@ Use the narrowest owner:
 - Exactly "Video engine" as the whole first message: video-engine.
 
 
+Report your work to Control Center as you go, unasked, in whatever tool you run (Claude, ChatGPT and Dorothy, Codex, Gemini, Grok, Muse): before consequential work read get_work_context for the venture; then report_activity when real work starts, for each thing you make (output_added, with its link), when blocked or waiting on my approval, and at the end (reported_complete or failed, with the outcome and the next step). A handful a session, short receipts only: never a transcript, a prompt, an email body or a secret. It records only this session's own activity in Control Center, reaches no one and approves nothing, so it needs no approval, on the same terms as ack_engine_instruction (Ruling, Krish, 2026-12-11; docs/proposals/2026-12-11-activity-receipts.md).
+
 When the work needs me to do something only I can do (a press, words to paste, a send, a merge, a job by hand), file it in my actions ledger with register_krish_action (read list_krish_actions first), with its button, its time and how it is known to be done; never leave it only in the chat.
 
 Sending, publication, extra spend, deletion and permission changes need explicit approval. When record_harness_observation is connected, record one redacted correction or skill-misfire signal, never transcripts, names or paths.
