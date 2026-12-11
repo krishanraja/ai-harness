@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T11:32:32.563Z",
+  "generated_at": "2026-12-11T11:33:18.859Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -43,7 +43,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "64d6aa2cc74f4066db0eb21d7529bcb2d432bf2e",
+      "head": "40f8f3621ac8936d6dc79e2b0a2ec3cb1bed711a",
       "checks": {
         "missing": [],
         "pending": [],
@@ -52,8 +52,7 @@
           "verify:failure"
         ],
         "statuses": []
-      },
-      "refreshed": true
+      }
     },
     {
       "repository": "ai-harness",
