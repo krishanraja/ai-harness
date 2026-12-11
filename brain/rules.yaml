@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 154 rules across the two contracts and the canon block.
+# 155 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -1753,6 +1753,15 @@ contract_rules:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
       sha256: "C129AB717094653EB044028FE994D6A050B22DA487BB83D9FE61FB9652310858"
+    status: live
+  - id: canon.asks-for-krish
+    file: contract/templates/canon-block.md
+    text_sha: "865f0fcb1bfe"
+    first_seen: "2026-12-11"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+      sha256: "5FBAF6F6505077A6975AA0F4F0CA74C779099409AEA216E17DDBC8062A9E7655"
     status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
