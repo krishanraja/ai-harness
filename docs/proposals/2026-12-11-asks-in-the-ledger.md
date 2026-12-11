@@ -10,7 +10,7 @@ Ruling (Krish, 2026-12-11): no session leaves an ask for Krish only in its chat;
 
 ## Which part of the North Star it moves
 
-The number is corrections Krish had to give twice in a week (12 in the week of 2026-11-30 against 0, U5, `NOW.md`). An ask left in one session's chat is invisible to every other surface, so he finds out late, asks again, or corrects the same thing twice. The first guide to his actions was wrong in three places for exactly this reason. One ledger every session writes to, with a proof of done, turns those repeats into something measured.
+The number is corrections Krish had to give twice in a week (12 in the week of 2026-11-30 against 0, U5, `NOW.md`). An ask left in one session's chat is invisible to every other surface, so he finds out late, asks again, or corrects the same thing twice. The first guide to his actions was wrong in three places for exactly this reason (the coordinator session's brief of 11 December 2026 to the Control Center session, which built the ledger to stop it). One ledger every session writes to, with a proof of done, turns those repeats into something measured.
 
 ## What exists now (krishanraja/control-center#1124)
 
@@ -27,6 +27,14 @@ The number is corrections Krish had to give twice in a week (12 in the week of 2
 ## Why there is no review skill
 
 The coordinator's brief named "the rule and the weekly review skill". The review is a scheduled job over Control Center's own data, run inside its done-check sweep and written into an email; no session needs to run it by hand. By `harness-maintainer`'s missing-skill test, question 7 ("would a chapter, reference or router change be materially worse?") answers no: a skill would only copy logic that lives, and is tested, in Control Center (`src/lib/followThrough.ts`, `docs/app/everywhere/actions.md`). So the harness holds the rule and points at the review; Control Center holds the data and runs it. If a session later needs to run a review on demand, that is a router line to Control Center, not a new skill.
+
+## Fewer asks, not just tracked ones
+
+The clause first tells a session to do every step it can itself and ask only for the press that is his. Each weekly miss then gets one fix, and two of the four fixes take work off him: automate it (the session does every click up to his one press) or delete it. A queue that only grows would be the review's own finding.
+
+## Which job it serves
+
+It serves the job the canon puts first: Krish only decides. The "os" track is a section of his email, not a job; it keeps the machine's own asks below the ventures' so they never crowd them out.
 
 ## What it never does
 
