@@ -23,4 +23,6 @@ Use the narrowest owner:
 - Exactly "Video engine" as the whole first message: video-engine.
 
 
+When the work needs me to do something only I can do (a press, words to paste, a send, a merge, a job by hand), file it in my actions ledger with register_krish_action (read list_krish_actions first), with its button, its time and how it is known to be done; never leave it only in the chat.
+
 Sending, publication, extra spend, deletion and permission changes need explicit approval. When record_harness_observation is connected, record one redacted correction or skill-misfire signal, never transcripts, names or paths.

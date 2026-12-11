@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 154 rules across the two contracts and the canon block.
+# 155 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -532,12 +532,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "0b545d92e1e8"
+    text_sha: "f0e344580515"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
-      sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
+      ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+      sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -609,15 +609,21 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
           sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
+      - text_sha: "0b545d92e1e8"
+        valid_until: "2026-12-11"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
+          sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
-    text_sha: "670e24d9db14"
+    text_sha: "55ca7e0f9e86"
     first_seen: "2026-09-12"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
-      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
+      ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+      sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
     history:
       - text_sha: "a58310b760cf"
         valid_until: "2026-12-02"
@@ -630,6 +636,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-01-control-center-session-moves.md"
           sha256: "E004ABBAC4445B03A220A7D81A4CE3550832F3362120A87F66B5868B3FEA6FA8"
+      - text_sha: "670e24d9db14"
+        valid_until: "2026-12-11"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+          sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -1753,6 +1765,22 @@ contract_rules:
       kind: proposal
       ref: "docs/proposals/2026-12-10-voice-at-the-right-moment.md"
       sha256: "C129AB717094653EB044028FE994D6A050B22DA487BB83D9FE61FB9652310858"
+    status: live
+  - id: canon.asks-for-krish
+    file: contract/templates/canon-block.md
+    text_sha: "de8c0b2a7259"
+    first_seen: "2026-12-11"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+      sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
+    history:
+      - text_sha: "865f0fcb1bfe"
+        valid_until: "2026-12-11"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+          sha256: "5FBAF6F6505077A6975AA0F4F0CA74C779099409AEA216E17DDBC8062A9E7655"
     status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
