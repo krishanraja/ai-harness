@@ -1,6 +1,6 @@
 # Activity receipts, amended: one record each, one venture each, 2026-12-11
 
-Status: ruled. Amends docs/proposals/2026-12-11-activity-receipts.md (ruled and merged in #384, left unchanged) after the judge panel on #384 found the Activity clause gave a session's work a third home without naming how it relates, and set no venture bound. It narrows the clause; it widens nothing.
+Status: ruled. Amends docs/proposals/2026-12-11-activity-receipts.md (ruled and merged in #384; its text stands, with one line added marking it superseded in part by this amendment) after the judge panel on #384 found the Activity clause gave a session's work a third home without naming how it relates, and set no venture bound. It narrows the clause; it widens nothing.
 
 Ruling (Krish, 2026-12-11): every session reports its own work to Control Center as it goes; report_activity needs no approval. The two limits below are not Krish's words: the judge panel asked for them, and they only narrow the ruling (one fact, one home; one venture's work never carried into another's). They widen nothing and cannot be cited to widen anything later.
 
@@ -14,3 +14,6 @@ One fact, one home. `report_activity` holds only what no other record holds: a r
 
 `get_work_context` is read for the work's own venture only, as the Divergence clause binds its namespace. Another venture's work is never carried into this venture's output.
 
+## Which part of the North Star it moves
+
+The first goal and its number: "no AI working for Krish ... needs the same correction twice", counted as corrections he had to give twice in a week. A session that does not know what another tool already did repeats it, and he corrects it again. One receipt per session, kept apart from the move report and the closeout note and read for the work's own venture, lets the next session start from what is true without a second copy that could drift. The number is still unmeasured (U4); this keeps the path clean, not the count.
