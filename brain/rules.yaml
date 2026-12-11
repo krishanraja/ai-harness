@@ -627,12 +627,6 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts.md"
           sha256: "7667907102EC347E8B10B0DDC7F464278A37B64E6B4CA642DDCA2E7AA433BEFA"
-      - text_sha: "66e57977269d"
-        valid_until: "2026-12-11"
-        source:
-          kind: proposal
-          ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
-          sha256: "C6EDC6C80DFC94BA4D88209FA02120CE77C47A445E24018E6F67069E3340F7CF"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -1821,12 +1815,6 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts.md"
           sha256: "7667907102EC347E8B10B0DDC7F464278A37B64E6B4CA642DDCA2E7AA433BEFA"
-      - text_sha: "bf19e476adae"
-        valid_until: "2026-12-11"
-        source:
-          kind: proposal
-          ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
-          sha256: "C6EDC6C80DFC94BA4D88209FA02120CE77C47A445E24018E6F67069E3340F7CF"
     status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
