@@ -6,9 +6,9 @@
  *   node scripts/test-render-capabilities.mjs
  */
 import assert from 'node:assert/strict'
-import { registryProblems, renderCapabilities, renderVentures } from './render-capabilities.mjs'
+import { registryProblems, renderCapabilities, renderVentures, strictYamlProblems } from './render-capabilities.mjs'
 
-const row = (over = {}) => ({ name: 'demo', scope: 'in', layer: 'specialist', capability: 'Does a thing.', call: 'An issue.', when: 'You need the thing.', ...over })
+const row = (over = {}) => ({ name: 'demo', scope: 'in', layer: 'specialist', capability: 'Does a thing.', call: 'An issue.', when: 'You need the thing.', moments: ['check'], ...over })
 const fleet = (registry, repos = [{ name: 'demo' }]) => ({ registry, repos })
 let n = 0
 const ok = (name, fn) => { fn(); n++; console.log(`ok    ${name}`) }
@@ -43,5 +43,42 @@ ok('the table lists in-scope rows by layer and names the rest as outside', () =>
   assert.match(t, /\| p\/ipe \| a \/ b \|/)
   assert.match(t, /Outside the OS[\s\S]*mine/)
   assert.doesNotMatch(t.split('## Outside the OS')[0], /\| mine \|/)
+})
+ok('an in-scope specialist with no moments fails, so it can never be missed at the moment it is needed', () => {
+  assert.match(registryProblems(fleet([row({ moments: undefined })])).errors.join(), /needs moments/)
+  assert.match(registryProblems(fleet([row({ moments: [] })])).errors.join(), /needs moments/)
+})
+ok('an unknown moment, or moments that are not a list, fail', () => {
+  assert.match(registryProblems(fleet([row({ moments: ['someday'] })])).errors.join(), /moment "someday"/)
+  assert.match(registryProblems(fleet([row({ moments: 'check' })])).errors.join(), /must be a list/)
+})
+ok('a product needs no moment, and an out-of-scope row is never checked for one', () => {
+  assert.deepEqual(registryProblems(fleet([row({ layer: 'product', moments: undefined })])).errors, [])
+  assert.deepEqual(registryProblems(fleet([row(), row({ name: 'mine', scope: 'personal', moments: undefined })])).errors, [])
+})
+ok('the roster lists each moment in session order with its repositories, before the layers, and leaves out empty moments and products', () => {
+  const t = renderCapabilities([row({ name: 'late', moments: ['close'] }), row({ name: 'early', moments: ['plan', 'check'] }), row({ name: 'shop', layer: 'product', moments: undefined })])
+  const roster = t.split('## Who to call, by moment')[1].split('\n## ')[0]
+  assert.ok(t.indexOf('## Who to call, by moment') < t.indexOf('## Specialists'))
+  assert.ok(roster.indexOf('(plan) | early |') < roster.indexOf('(check) | early |'))
+  assert.ok(roster.indexOf('(check)') < roster.indexOf('(close) | late |'))
+  assert.doesNotMatch(roster, /\(make\)|\(handoff\)|shop/)
+  assert.match(roster, /add_repo/)
+})
+ok('an exempt row needs its reason, may not also carry moments, and is named on no line', () => {
+  assert.deepEqual(registryProblems(fleet([row({ moments: undefined, moments_exempt: 'Rule 8 protects it.' })])).errors, [])
+  assert.match(registryProblems(fleet([row({ moments: undefined, moments_exempt: ' ' })])).errors.join(), /must say why/)
+  assert.match(registryProblems(fleet([row({ moments_exempt: 'Rule 8.' })])).errors.join(), /never both/)
+  const t = renderCapabilities([row({ name: 'early', moments: ['make'] }), row({ name: 'music', moments: undefined, moments_exempt: 'Rule 8 protects music.' })])
+  const roster = t.split('## Who to call, by moment')[1].split('\n## ')[0]
+  assert.doesNotMatch(roster, /\| music/)
+  assert.match(roster, /On no moment line: music \(Rule 8 protects music\)/)
+})
+ok('a plain value holding ": " or " #" fails, as a strict YAML reader would', () => {
+  assert.match(strictYamlProblems('  - name: demo\n    capability: Reads (a.ts)": that intake quotes it')[0], /line 2/)
+  assert.match(strictYamlProblems('    when: always #now')[0], /line 1/)
+})
+ok('quoted, folded and colon-free values pass the strict check', () => {
+  assert.deepEqual(strictYamlProblems("  - name: demo\n    source: \"a: b\"\n    call: 'x: y'\n    when: >-\n      a: b\n    role: plain words, 12:30 is fine"), [])
 })
 console.log(`\n${n} registry checks passed`)

@@ -1,11 +1,11 @@
 {
   "harness-sync-lorimer": {
-    "last_run": "2026-11-24T07:50:36.788Z",
+    "last_run": "2026-12-11T07:31:28.048Z",
     "status": "blocked",
-    "release": "v2026.11.23.2",
+    "release": "v2026.12.10.9",
     "reason": "unclassified-skill-directory",
     "failing_since": "2026-11-14T08:36:48.728Z",
-    "failing_runs": 9,
+    "failing_runs": 22,
     "reasons": [
       {
         "reason": "canary-failed",
@@ -57,9 +57,9 @@
     "source": "repository_dispatch"
   },
   "observer": {
-    "last_run": "2026-11-24T04:58:13.846Z",
+    "last_run": "2026-12-11T10:37:23.713Z",
     "observations_added": 54,
-    "repos_read": 28
+    "repos_read": 34
   },
   "openclaw-vps": {
     "last_run": "2026-09-19T09:05:09.158Z",
@@ -72,15 +72,15 @@
     "why": "Ruling (Krish, 2026-09-20), delegated: this clock stops being a liveness beat. R4 retires the VPS as orchestrator and R7 declared openclaw-vps a permanent surface, and the two never agreed. A host that is on purpose winding down cannot also be a thing that must beat hourly, and a clock that can never beat again turns the dashboard red forever, which is how a person learns to ignore a red dashboard. Its token has been rejected since 2026-09-19T09:05Z and rotating it was declined on 2026-09-20, so it will not beat again. The surface stays declared, and what is watched inverts: not \"did it beat\" but \"is it still writing anything a surface reads\". The retirement map is the ledger of that, and this marker is removed only when the host is off."
   },
   "session-miner-lorimer": {
-    "last_run": "2026-11-24T07:49:38.867Z",
+    "last_run": "2026-12-07T07:54:08.045Z",
     "status": "blocked",
     "failing_since": "2026-10-18T07:30:45.684Z",
-    "failing_runs": 7,
+    "failing_runs": 9,
     "reasons": [],
     "source": "repository_dispatch"
   },
   "vault-deposit-lorimer": {
-    "last_run": "2026-11-24T07:49:29.382Z",
+    "last_run": "2026-12-07T07:54:19.420Z",
     "status": "ok",
     "source": "repository_dispatch"
   }

@@ -49,7 +49,7 @@ function withCheck(surface, record) {
   return root
 }
 
-// ------------------------------------------------------------- the upload gate
+// the upload gate
 await t('an upload is refused when no check has ever passed', () => {
   const g = uploadAllowed('claude-cloud', { root: withCheck('claude-cloud', null) })
   assert(!g.allowed, 'an unverified selector map must not be allowed to click anything')
@@ -75,7 +75,7 @@ await t('an upload is allowed after a recent passing check', () => {
   assert(uploadAllowed('claude-cloud', { root }).allowed, 'a fresh passing check is the whole point of the gate')
 })
 
-// ------------------------------------------------------------- the refusal shape
+// the refusal shape
 await t('a refusal names the page and the selector, and no image', () => {
   const r = unmeasurable('claude-cloud', 'https://example.invalid/skills', 'catalogue_item')
   assert(r.status === 'unmeasurable', 'a refusal is never a pass')
@@ -84,7 +84,7 @@ await t('a refusal names the page and the selector, and no image', () => {
     'no image path may appear in a refusal: a capture of a signed-in page carries the session')
 })
 
-// -------------------------------------------------------------- the canary shape
+// the canary shape
 await t('a canary report holds to the same four outcomes', () => {
   const good = canaryReport({
     release: 'v2026.09.08.2', surface: 'claude-cloud',
@@ -107,7 +107,7 @@ await t('every surface declares its selectors and starts unverified', () => {
   }
 })
 
-// ------------------------------------------------------- against a real browser
+// against a real browser
 let target = null
 try { target = (await listTargets(port)).find((x) => x.type === 'page') } catch { /* no browser */ }
 

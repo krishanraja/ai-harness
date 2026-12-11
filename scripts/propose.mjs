@@ -83,7 +83,7 @@ export function normaliseRulings(windowRows, priorRows) {
   return out
 }
 
-// -------------------------------------------------------------- clustering
+// clustering
 // Deterministic and deliberately crude: content-word overlap inside a type.
 const STOP = new Set('the a an and or of to in for on with is are was were be been it its this that as at by from not no than then so if when what which who how any all every some one two do does did can could should would may might must will shall his her their our your my me he she they we you i'.split(' '))
 export const words = (s) => new Set(String(s).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)))
@@ -156,7 +156,7 @@ export function classifyScope(c, policy, ctx) {
   return 'local'
 }
 
-// ------------------------------------------------------------- standing
+// standing
 /**
  * Standing findings: from state/observations/standing.json once the observer has
  * written it, otherwise derived from legacy audit rows by subject.
@@ -199,7 +199,7 @@ export function standingCandidates(standing, { cutoff, today, policy, rows }) {
   return out
 }
 
-// --------------------------------------------------------- consolidation
+// consolidation
 const sentences = (text) => String(text).replace(/^---[\s\S]*?---/, '').split(/(?<=[.!?])\s+|\n{2,}/).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean)
 
 /**
@@ -267,7 +267,7 @@ export function consolidationCandidates(root, policy, { standing = {}, today }) 
   return out
 }
 
-// ---------------------------------------------------------- candidates
+// candidates
 const TYPE_OF = {
   ruling: 'ruling-cluster', revert: 'ruling-cluster', 'inbound-edit': 'inbound-edit',
   correction: 'correction-cluster', contradiction: 'correction-cluster',
@@ -277,7 +277,7 @@ const TYPE_OF = {
 }
 export const PRIORITY = { 'ineffective-change': 1, 'inbound-edit': 2, 'ruling-cluster': 2, 'correction-cluster': 2, friction: 3, pattern: 3, 'standing-condition': 4, 'canary-failure': 5, consolidation: 6 }
 
-// The taste ledger's weekly reading marker (inspirationhouse src/publish/repeats.ts): one row a week that says the
+// The taste ledger's weekly reading marker (taste-engine src/publish/repeats.ts): one row a week that says the
 // ledger was read, sent also when it found no repeat. It is a receipt for scripts/north-star.mjs, not a lesson, so it
 // never becomes a proposal.
 // One partition per taste-ledger slug and owning skill (venture dropped: the same correction in two ventures is one
@@ -352,7 +352,7 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
   return { windowRows, chosen, restCounts, local, below, carried, standing, repositoryCandidates }
 }
 
-// ------------------------------------------------------------------ brief
+// brief
 export function renderBrief({ chosen, restCounts, local, below, carried = 0, windowRows }, { today, cutoff, all, intent = [] }) {
   const out = []
   const p = (s = '') => out.push(s)
@@ -401,7 +401,7 @@ export function renderBrief({ chosen, restCounts, local, below, carried = 0, win
   return out.join('\n') + '\n'
 }
 
-// ------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2)

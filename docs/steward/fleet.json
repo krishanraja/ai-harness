@@ -63,7 +63,10 @@
       "bootstrap_head": "edd9045"
     },
     {
-      "name": "ctrl-mindmake",
+      "name": "ctrl",
+      "aliases": [
+        "ctrl-mindmake"
+      ],
       "product": "CTRL by Mindmake",
       "docs_roots": [
         "docs",
@@ -248,7 +251,10 @@
       "bootstrap_head": "a3d2f37"
     },
     {
-      "name": "AEO-Engine",
+      "name": "answers-engine",
+      "aliases": [
+        "AEO-Engine"
+      ],
       "product": "AEO research machine (weekly answer-engine research for the ventures, the buyers and the benchmarks)",
       "docs_roots": [
         "docs"
@@ -399,7 +405,10 @@
       "bootstrap_head": "5d2877d"
     },
     {
-      "name": "growth-fulltime",
+      "name": "growth-full-time",
+      "aliases": [
+        "growth-fulltime"
+      ],
       "product": "Full Time growth engine",
       "docs_roots": [
         "docs"
@@ -505,7 +514,10 @@
       "bootstrap_head": "b5cb039"
     },
     {
-      "name": "inspirationhouse",
+      "name": "taste-engine",
+      "aliases": [
+        "inspirationhouse"
+      ],
       "product": "The taste ledger",
       "docs_roots": [
         "docs"
@@ -548,7 +560,10 @@
       "bootstrap_head": "507670c"
     },
     {
-      "name": "krish-raja",
+      "name": "krishraja-site",
+      "aliases": [
+        "krish-raja"
+      ],
       "product": "krishraja.com",
       "docs_roots": [
         "docs"
@@ -668,6 +683,86 @@
       ],
       "write_allowlist": [
         "**/*.md"
+      ]
+    },
+    {
+      "name": "divergence-engine",
+      "product": "divergence-engine (ideas outside the consensus, and a sameness score)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "NOW.md",
+      "history_dir": "docs/history",
+      "truth_files": [
+        "docs/NORTH_STAR.md"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "**/*.md"
+      ]
+    },
+    {
+      "name": "dothinkdo",
+      "product": "dothinkdo (a real organisation brain run the Mindmake way)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "NOW.md",
+      "history_dir": "docs/history",
+      "truth_files": [
+        "brain/org/NORTH-STAR.md"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "write_allowlist": [
+        "**/*.md"
+      ]
+    },
+    {
+      "name": "software-qa",
+      "product": "software-qa (the UI library, the build floor and venture QA evidence)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "NOW.md",
+      "history_dir": "docs/history",
+      "truth_files": [
+        "docs/NORTH_STAR.md"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "**/*.md"
+      ]
+    },
+    {
+      "name": "ghostwriter",
+      "product": "Ghostwriter (Krish's first-person book, talks and scripts)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "docs/ARCHITECTURE.md",
+      "history_dir": "docs/history",
+      "history_log": "docs/history/LOG.md",
+      "truth_files": [
+        "docs/NORTH_STAR.md"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "NOW.md",
+        "README.md",
+        "docs/**/*.md"
       ]
     }
   ]

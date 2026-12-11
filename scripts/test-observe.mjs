@@ -26,7 +26,7 @@ const test = (name, condition) => {
   console.log(`${condition ? 'ok  ' : 'FAIL'}  ${name}`)
 }
 
-// ------------------------------------------------------------------ ids
+// ids
 // The separator used to be a literal NUL byte in the source, which made git
 // treat the observer as binary. Writing it as an escape must not move any id.
 const ledgerDir = join(HARNESS, 'state/observations')
@@ -42,7 +42,7 @@ const sample = [live.find((r) => r.source === 'commit'), live.find((r) => r.sour
 test('three live ledger rows still hash to their stored ids', sample.length === 3 && sample.every((r) => observationId(r) === r.id))
 test('the observer source no longer carries a NUL byte', !readFileSync(join(HARNESS, 'scripts/observe.mjs')).includes(0))
 
-// --------------------------------------------------------------- rulings
+// rulings
 const twoRulings = [
   'feat: carry the rulings',
   '',
@@ -72,7 +72,7 @@ const keys = seenRulingKeys([legacy])
 test('a legacy joined quote yields keys for both halves',
   keys.has(rulingKey('Hunter is active.', '2026-10-06')) && keys.has(rulingKey('the mindmake repository stays out of the canon rollout.', '2026-10-06')))
 
-// ----------------------------------------------------------------- audit
+// audit
 const scratch = mkdtempSync(join(tmpdir(), 'harness-observe-test-'))
 const auditOut = join(scratch, 'audit.md')
 execFileSync(process.execPath, [join(HARNESS, 'scripts/audit-harness.mjs'), '--out', auditOut], { cwd: HARNESS, stdio: 'ignore' })
@@ -83,7 +83,7 @@ test('no standing key carries a date', findings.every((f) => !/\d{4}-\d{2}-\d{2}
 test('a finding whose subject is a count keeps one key as the count moves', standingKey('dead-zone', '102 live rules') === standingKey('dead-zone', '110 live rules'))
 test('the same subject under two classes keeps two keys', standingKey('freshness', 'krish-build') !== standingKey('description-budget', 'krish-build'))
 
-// --------------------------------------------------------------- standing
+// standing
 const day1 = updateStanding({}, [{ klass: 'freshness', subject: 'video-engine', detail: 'due 16 days ago' }], '2026-10-14')
 const day2 = updateStanding(day1.standing, [{ klass: 'freshness', subject: 'video-engine', detail: 'due 17 days ago' }], '2026-10-15')
 const day3 = updateStanding(day2.standing, [], '2026-10-16')
@@ -102,7 +102,7 @@ const migrated = updateStanding(seeded, [{ klass: 'freshness', subject: 'harness
 test('a legacy finding still reported migrates without a new row', migrated.opened.length === 0 && migrated.standing['freshness:harness-maintainer']?.first_seen === '2026-09-20')
 test('legacy seeds are gone after the first run', !Object.keys(migrated.standing).some((k) => k.startsWith('*:')))
 
-// -------------------------------------------------------------- reconcile
+// reconcile
 const reconcileReport = [
   '# Canon reconciliation 2026-10-14',
   '',
@@ -129,7 +129,7 @@ const reconcileSource = readFileSync(join(HARNESS, 'scripts/reconcile.mjs'), 'ut
 test('reconcile.mjs still writes the format this parser reads',
   reconcileSource.includes('p(`### ${f.name} (\\`${f.state}\\`)`)') && reconcileSource.includes("p(`- Stamp in the repository: \\`${f.stamp}\\``)"))
 
-// ---------------------------------------------------------- proposal rows
+// proposal rows
 const pulls = [
   { number: 99, head: { ref: 'harness/proposals-2026-09-28' }, created_at: '2026-09-28T00:00:00Z', merged_at: null, closed_at: null },
   { number: 130, head: { ref: 'harness/change-2026-10-19-compress-voice' }, created_at: '2026-10-19T00:00:00Z', merged_at: '2026-10-20T06:00:00Z', closed_at: '2026-10-20T06:00:00Z' },

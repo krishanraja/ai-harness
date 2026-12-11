@@ -8,7 +8,7 @@
  * week, across the fleet. It is read for the last whole ISO week, Monday to
  * Sunday UTC, never a week still running, and it adds two counts:
  *
- *   - the taste ledger's repeats. krishanraja/inspirationhouse counts, per
+ *   - the taste ledger's repeats. krishanraja/taste-engine counts, per
  *     venture, each correction slug from its fixed vocabulary that Krish gave
  *     in two or more pieces of evidence about machine work in one week, and
  *     sends each as one explicit_correction envelope (event id
@@ -20,17 +20,21 @@
  *
  * A week with no taste-ledger row at all is not a 0: the ledger may simply not
  * have been read yet (it runs at 05:47 UTC, after the nightly steward), or its
- * clock may have failed. inspirationhouse therefore sends one reading marker a
+ * clock may have failed. taste-engine therefore sends one reading marker a
  * week (event id taste-ledger:<week>:reading, evidence_ref ending in the
  * week's total), also when the total is 0. Without the marker and without any
  * repeat row, or with fewer repeat rows than the marker's total, the reading is
  * "not measured" with its reason, never 0. The observation intake re-measures
  * after every successful intake, so the number moves when the evidence lands.
  *
- * It sets only the measured fields (week_of, current, current_as_of,
- * current_source) and the sentence after the comment. The ladder, week_target
- * and urgency are Krish's and Control Center's (contract §1): until he sets a
- * ladder the urgency stays U4, "ladder pending baseline".
+ * It sets the measured fields (week_of, current, current_as_of,
+ * current_source), and works out week_target and urgency from them: the target
+ * is the rung of the ladder in docs/NORTH_STAR.md for the week measured, and
+ * the urgency is the contract's table (contract/north-star-metric.md,
+ * Urgency), against the readings of the two weeks before for its rules over
+ * time. The ladder is Krish's and this script only reads it: until he sets
+ * one the urgency stays U4, "ladder pending baseline". A measured week never
+ * keeps an earlier "not measured" reason, target or urgency.
  *
  *   node scripts/north-star.mjs            print the reading
  *   node scripts/north-star.mjs --write    and write it into NOW.md
@@ -72,44 +76,131 @@ export function measure(rows, { today, jaccard = 0.5 }) {
   return { week, current: taste.length + repeatedClusters, taste: taste.length, harness: repeatedClusters, reason: null }
 }
 
+/**
+ * The number block of a North Star file (the `yaml north-star-metric` fence):
+ * direction, target, deadline, ladder shape, status and ladder rows, or
+ * ladder null while it is pending its baseline. Read only, never written. Pure.
+ */
+export function readNumber(text) {
+  const block = /```yaml north-star-metric\n([\s\S]*?)```/.exec(String(text || ''))?.[1]
+  if (!block) return { ladder: null }
+  const field = (k) => new RegExp(`^${k}:\\s*"?([^"#\\n]*?)"?\\s*(?:#.*)?$`, 'm').exec(block)?.[1]?.trim() ?? null
+  const num = (v) => (v != null && v !== '' && Number.isFinite(Number(v)) ? Number(v) : v)
+  const rows = [...block.matchAll(/^\s*-\s*\[\s*(\d{4}-\d{2}-\d{2})\s*,\s*(-?[\d.]+)\s*\]/gm)].map((m) => [m[1], Number(m[2])])
+  return {
+    direction: field('direction'),
+    target: num(field('target')),
+    deadline: field('deadline'),
+    ladder_shape: field('ladder_shape'),
+    status: field('status'),
+    ladder: rows.length ? rows.sort((a, b) => a[0].localeCompare(b[0])) : null,
+  }
+}
+
+/** The rung for a week: the newest ladder row on or before it, or week one before the ladder starts. Pure. */
+export function rungFor(ladder, week) {
+  if (!ladder?.length) return null
+  let at = ladder[0]
+  for (const row of ladder) if (row[0] <= week) at = row
+  return at[1]
+}
+
+/** How far a reading is toward a target, by direction: 1 means on target. A countdown is on target only at or below it. */
+export function shareOf(direction, current, target) {
+  if (direction === 'down') return current <= target ? 1 : target > 0 ? target / current : 0
+  if (target <= 0) return 1
+  return current / target
+}
+
+export const URGENCY_LABEL = { 1: 'on pace', 2: 'behind', 3: 'well behind', 4: 'far behind', 5: 'stalled' }
+
+/**
+ * The contract's urgency for a whole week's reading (contract/north-star-metric.md,
+ * Urgency): U1 at or above the week's target, U2 75% or more, U3 40% to 75%,
+ * U4 under 40% or not measured, U5 under 40% two weeks running, or no movement
+ * for 14 days, or past the deadline off target; a number never measured stays
+ * U4. `history` holds the readings of earlier weeks ({ week, current }). Pure.
+ */
+export function urgencyOf(number, reading, { today, history = [] }) {
+  const week_target = rungFor(number?.ladder, reading.week)
+  if (number?.status === 'paused') return { week_target, urgency: null, reason: 'paused by Krish' }
+  if (reading.current == null) return { week_target, urgency: 4, reason: `not measured: ${reading.reason}` }
+  if (week_target == null) return { week_target, urgency: 4, reason: 'ladder pending baseline' }
+  const direction = number.direction === 'down' ? 'down' : 'up'
+  const pct = shareOf(direction, reading.current, week_target)
+  const finalTarget = typeof number.target === 'number' ? number.target : null
+  const pastDeadline = number.deadline != null && today > number.deadline
+  if (pastDeadline && (finalTarget == null || shareOf(direction, reading.current, finalTarget) < 1)) {
+    return { week_target, urgency: 5, reason: 'past the deadline, off target' }
+  }
+  const share = `${Math.round(pct * 100)}%`
+  const urgency = pct >= 1 ? 1 : pct >= 0.75 ? 2 : pct >= 0.4 ? 3 : 4
+  if (urgency === 4) {
+    const prevWeek = addDays(reading.week, -7)
+    const prev = history.find((h) => h.week === prevWeek && h.current != null)
+    const prevTarget = rungFor(number.ladder, prevWeek)
+    if (prev && prevTarget != null && shareOf(direction, prev.current, prevTarget) < 0.4) {
+      return { week_target, urgency: 5, reason: `under 40% of the week's target two weeks running (${share} now)` }
+    }
+  }
+  if (urgency > 1) {
+    const back = (n) => history.find((h) => h.week === addDays(reading.week, -7 * n))
+    if ([back(1), back(2)].every((h) => h && h.current === reading.current)) {
+      return { week_target, urgency: 5, reason: `no movement in 14 days (at ${share} of the week's target)` }
+    }
+  }
+  return { week_target, urgency, reason: `at ${share} of the week's target` }
+}
+
 const STATE = /<!-- north-star-state (\{.*?\}) -->[^\n]*/
 
-/** Rewrite only the state line; everything else in NOW.md stays byte for byte. Pure. */
-export function writeState(now, reading, { asOf }) {
+/**
+ * Rewrite only the state line; everything else in NOW.md stays byte for byte.
+ * `number` is the North Star file's block (readNumber), `history` the earlier
+ * weeks' readings for the urgency rules over time. Pure.
+ */
+export function writeState(now, reading, { asOf, number = { ladder: null }, history = [] }) {
   const m = STATE.exec(now)
   if (!m) throw new Error('NOW.md has no north-star-state line')
   const prior = JSON.parse(m[1])
   const unmeasured = reading.current == null
-  const reasonText = unmeasured ? `not measured: ${reading.reason}` : null
-  // The same reading is not re-dated every night: NOW.md changes only when the number (or why it is missing) does.
-  if (prior.week_of === reading.week && prior.current === reading.current && prior.current_source === SOURCE && (!unmeasured || prior.urgency_reason === reasonText)) return now
+  const u = urgencyOf(number, reading, { today: asOf, history })
   const state = {
     ...prior,
     week_of: reading.week,
+    week_target: u.week_target,
     current: reading.current,
     current_as_of: asOf,
     current_source: SOURCE,
-    // An unmeasured number is U4 whatever the ladder says (contract/north-star-metric.md, urgency table).
-    ...(unmeasured ? { urgency: 4, urgency_reason: reasonText } : prior.week_target == null ? { urgency: 4, urgency_reason: 'ladder pending baseline' } : {}),
+    urgency: u.urgency,
+    urgency_reason: u.reason,
   }
-  const u = state.urgency
+  // The same reading is not re-dated every night: NOW.md changes only when the number, its target, its urgency or why it is missing does.
+  const same = ['week_of', 'week_target', 'current', 'current_source', 'urgency', 'urgency_reason'].every((k) => prior[k] === state[k])
+  if (same) return now
+  const level = u.urgency == null ? 'paused' : `U${u.urgency}`
+  const against = u.week_target == null ? '' : ` against a target of ${u.week_target} that week`
   const sentence = unmeasured
     ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}; ${reading.harness} from the harness's own corrections), checked ${asOf}. Measuring it is the first job.`
-    : `**North Star number: U${u}${prior.week_target == null ? ', ladder pending Krish' : ''}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}.`
+    : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.`
   return now.replace(STATE, `<!-- north-star-state ${JSON.stringify(state)} --> ${sentence}`)
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const today = new Date().toISOString().slice(0, 10)
-  const reading = measure(loadLedger(HARNESS), { today })
+  const rows = loadLedger(HARNESS)
+  const reading = measure(rows, { today })
+  const number = readNumber(readFileSync(join(HARNESS, 'docs/NORTH_STAR.md'), 'utf8'))
+  const history = [7, 14].map((n) => measure(rows, { today: addDays(today, -n) }))
+  const u = urgencyOf(number, reading, { today, history })
   console.log(reading.current == null
     ? `North Star: not measured for the week of ${reading.week} (${reading.reason}).`
-    : `North Star: ${reading.current} corrections given twice in the week of ${reading.week} (${reading.taste} taste ledger, ${reading.harness} harness).`)
+    : `North Star: ${reading.current} corrections given twice in the week of ${reading.week} (${reading.taste} taste ledger, ${reading.harness} harness), against ${u.week_target ?? 'no target yet'}: U${u.urgency ?? '-'}, ${u.reason}.`)
   if (process.argv.includes('--write')) {
     const path = join(HARNESS, 'NOW.md')
     const before = readFileSync(path, 'utf8')
-    const after = writeState(before, reading, { asOf: today })
+    const after = writeState(before, reading, { asOf: today, number, history })
     if (after !== before) writeFileSync(path, after)
     console.log(after === before ? 'NOW.md already carries this reading.' : 'NOW.md state line written.')
   }

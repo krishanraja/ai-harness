@@ -159,7 +159,7 @@ export function inspect(text) {
   return { present: true, release: rel, sha, rendered, body, intact: sha256(body).slice(0, 12) === sha }
 }
 
-// ------------------------------------------------------------------ adapters
+// adapters
 // Everything below runs only when this file is the entrypoint, so the validator
 // and the reconciler can import the render functions without writing anything.
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
@@ -171,7 +171,7 @@ for (const a of fleet.adapters) {
   outputs.push({ path: a.output, text, id: a.id })
 }
 
-// --------------------------------------------------------------------- modes
+// modes
 if (flag('--repo')) {
   const repoPath = flag('--repo')
   const name = flag('--name')

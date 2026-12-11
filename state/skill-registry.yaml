@@ -50,7 +50,7 @@ candidate_scroll_build_acceptance:
 provisional_overlays: []
 
 candidate_reconciliation:
-  expected_skill_count: 34
+  expected_skill_count: 35
   base_release: v2026.08.29.1
   base_source_commit: bf9861c9c2823866835b002b3fe8826a3694113f
   inbound_codex_surface: codex-surface-07a67cda9f99
@@ -59,7 +59,7 @@ candidate_reconciliation:
   candidate_artifact_set_sha256: DDD4AD8EAC617B34C6FEBA17D38E5210DCAF87CEB06076D0EA10EFBF32FAE018
   artifact_hash_algorithm: sha256-path-nul-file-sha256-ordinal-v1
   status: approved-released-and-deployed
-  evidence: state/release-v2026.08.29.3-deployment-2026-08-29.md
+  evidence: state/history/release-v2026.08.29.3-deployment-2026-08-29.md
   admitted: source-backed Mindmake rename, commercial canon, publication routing, voice doctrine, current design-contract routing, and compatible mechanical references
   suppressed: unproven design-intelligence-search vendor-byte drift and broad ui-ux-pro-max collision
 
@@ -74,55 +74,54 @@ deployed_release:
   status: current-on-all-declared-local-surfaces-cloud-surfaces-stale-local-canaries-zero-failures-with-declared-unmeasured-routes
 
 latest_approved_release:
-  release_id: v2026.11.24.5
-  tag: harness-v2026.11.24.5
-  source_commit: 684b87295dfd040c717362a4addab6b855957a3b
+  release_id: v2026.12.11.1
+  tag: harness-v2026.12.11.1
+  source_commit: 6554579ba68d723b55d74c25b74b4bb5b3b8016b
   published: true
   immutable: true
-  published_at: 2026-11-24T17:46:49Z
-  manifest_sha256: 6FFA9A1E6465AE7663E0F69DAFCC742749B0F173927D4ED610FB7938CC5079F3
-  release_url: https://github.com/krishanraja/ai-harness/releases/tag/harness-v2026.11.24.5
-  skills_tree_aggregate_sha256: BB31160E1092BC72B716E6CA2E148AD8EAC6D3EBA249ECA8F2AB30F08E859C8F
+  published_at: 2026-12-11T13:14:23Z
+  manifest_sha256: 174331D30837AC16CFFE2895CEAA874846508FCB8DA2DC8891EED8C5890A0393
+  release_url: https://github.com/krishanraja/ai-harness/releases/tag/harness-v2026.12.11.1
+  skills_tree_aggregate_sha256: 9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C
   artifact_hash_algorithm: sha256-path-nul-file-sha256-ordinal-v1
-  changed_skills:
-    - krish-principles
-  approved_at: 2026-11-24
+  changed_skills: []
+  approved_at: 2026-12-11
   approved_by: Krish Raja
   approval_basis: >-
     Standing ruling (Krish, 2026-10-15): merging a change to main approves the release
-    built from it. Cut automatically from main at 684b87295dfd after
+    built from it. Cut automatically from main at 6554579ba68d after
     validate-and-repeat-build passed; this record was written by
     scripts/register-release.mjs.
   supersedes_reason: >-
-    v2026.11.24.4 remains the immutable immediate rollback target.
+    v2026.12.10.9 remains the immutable immediate rollback target.
   hash_provenance: >-
-    manifest_sha256 is the SHA-256 of release-v2026.11.24.5.json downloaded from the
+    manifest_sha256 is the SHA-256 of release-v2026.12.11.1.json downloaded from the
     release. skills_tree_aggregate_sha256 was recomputed from the committed git objects
     at source_commit by scripts/register-release.mjs with the
     sha256-path-nul-file-sha256-ordinal-v1 record format.
 
 
 previous_published_release:
-  release_id: v2026.11.24.4
-  tag: harness-v2026.11.24.4
-  source_commit: 1612e5edd308b21c17e1e7d0ef434409aa37c6f8
+  release_id: v2026.12.10.9
+  tag: harness-v2026.12.10.9
+  source_commit: 2b67d6cd1a6f62416e07dc54a6bcf71c04305a4f
   immutable: true
-  published_at: 2026-11-24T17:40:50Z
-  manifest_sha256: EC4FE368BD6948A69435AE18D09AA88041224DCDDC1D7D1441BC34D156A32EDA
-  skills_tree_aggregate_sha256: AEAFDE05CEB68D2DD49C36975053A790FCF98595D8F9BE496C3EAB1B7D396FD8
+  published_at: 2026-12-10T14:03:34Z
+  manifest_sha256: 401C894D42A8B38F901EE93B820BFDF97BD7CDA49D36A3D16F21E0A1957B19C8
+  skills_tree_aggregate_sha256: 9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C
   status: immediate-immutable-rollback-baseline
 
 
 superseded_approved_release:
-  release_id: v2026.11.24.3
-  tag: harness-v2026.11.24.3
-  source_commit: b455e564bc8bcd2f266c8a648d262feb6ba07caf
+  release_id: v2026.12.10.8
+  tag: harness-v2026.12.10.8
+  source_commit: 8ed3975ddbae83c232bcedfb17859d7dfc9e336d
   immutable: true
-  published_at: 2026-11-24T17:16:16Z
-  manifest_sha256: 3CF6A5DA06C096B849FDEED92A19F50FC25055097A28A5B9B840CCC0B7FD4E8C
-  skills_tree_aggregate_sha256: 13A0363711D51E8AFE27F65CCDDB9620CF8CCDC58D663B26C05059AAD6E93019
+  published_at: 2026-12-10T13:53:25Z
+  manifest_sha256: 6D95B4BACB2DF5BA35A086FFCA8286C2AECC9FB310927B804E045F8B42EAD61F
+  skills_tree_aggregate_sha256: D22A6045F2FD9ACB9CECB37A73D013517DE9513D21170A82CD1A38F28B464BA5
   note: >-
-    Retained as the second immutable rollback target after v2026.11.24.4.
+    Retained as the second immutable rollback target after v2026.12.10.9.
 
 
 surface_deployments:
@@ -143,7 +142,7 @@ surface_deployments:
       - state/canaries/v2026.10.06.3-codex-surface-07a67cda9f99.json
       - state/deployments/v2026.10.06.3-codex-surface-07a67cda9f99.json
       - state/machine-runs/v2026.10.06.3-surface.json
-    status: awaiting-automatic-install-of-v2026.11.24.5
+    status: awaiting-automatic-install-of-v2026.12.11.1
     previous_release: v2026.10.06.2
   cursor-primary:
     release_id: v2026.11.15.2
@@ -157,7 +156,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.cursor\skills.harness-backups\cursor-primary\v2026.10.06.3-20261006T212041Z-b93d1a7c
     evidence:
       - state/deployments/v2026.11.15.2-cursor-primary.json
-    status: awaiting-automatic-install-of-v2026.11.24.5
+    status: awaiting-automatic-install-of-v2026.12.11.1
     previous_release: v2026.11.11.1
   claude-code-user:
     release_id: v2026.11.11.1
@@ -171,7 +170,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.claude\skills.harness-backups\claude-code-user\v2026.10.06.3-20261006T210825Z-82f20902
     evidence:
       - state/heartbeats.json
-    status: awaiting-automatic-install-of-v2026.11.24.5
+    status: awaiting-automatic-install-of-v2026.12.11.1
     previous_release: v2026.11.08.1
   codex-current:
     release_id: v2026.11.11.1
@@ -185,7 +184,7 @@ surface_deployments:
     rollback_directory: C:\Users\krish\.codex\skills.harness-backups\codex-current\v2026.10.06.3-20261006T212047Z-3bb3bf3b
     evidence:
       - state/heartbeats.json
-    status: awaiting-automatic-install-of-v2026.11.24.5
+    status: awaiting-automatic-install-of-v2026.12.11.1
     previous_release: v2026.11.08.1
   claude-cloud:
     release_id: v2026.10.06.3
@@ -193,7 +192,7 @@ surface_deployments:
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/claude-cloud.json
-    status: stale-manual-cloud-upload-required-for-v2026.11.24.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.11.1
   claude-secondary-cloud:
     # Krish's second claude.ai account, governed as its own surface from
     # 2026-10-27. No record says what it holds: claude-cloud above is the one
@@ -207,25 +206,25 @@ surface_deployments:
     installed_skill_count: null
     deployed_at: null
     evidence: null
-    status: stale-manual-cloud-upload-required-for-v2026.11.24.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.11.1
   perplexity-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/perplexity-cloud.json
-    status: stale-manual-cloud-upload-required-for-v2026.11.24.5
+    status: stale-manual-cloud-upload-required-for-v2026.12.11.1
   codex-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342
     installed_skill_count: 29
     deployed_at: 2026-10-07
     evidence: state/cloud-checks/codex-cloud.json
-    status: awaiting-environment-refresh-for-v2026.11.24.5
+    status: awaiting-environment-refresh-for-v2026.12.11.1
 
 canonical:
   repository: krishanraja/ai-harness
-  proposed_path: C:\Users\krish\dev\mindmaker-os\ai-harness
+  proposed_path: C:\Users\krish\dev\ai-harness
   local_skill_surfaces:
     - {client: cursor, path: 'C:\Users\krish\.cursor\skills', policy: release-managed-canonical-set}
     - {client: claude-desktop-code, path: 'C:\Users\krish\.claude\skills', policy: release-managed-canonical-set}
@@ -255,6 +254,7 @@ release_policy:
 production_active:
   - ad-copywriter
   - apify
+  - apple-design
   - build-apps-with-krish
   - content-corpus
   - council
@@ -290,21 +290,21 @@ production_active:
 
 production:
   - {name: mindmake-os, role: domain-router, owner: Krish Raja, reviewed: 2026-11-14, freshness_sla_days: 30}
-  - {name: mindmake, role: commercial-context, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 45}
-  - {name: krish-principles, role: base-doctrine, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 90}
+  - {name: mindmake, role: commercial-context, owner: Krish Raja, reviewed: 2026-11-28, freshness_sla_days: 45}
+  - {name: krish-principles, role: base-doctrine, owner: Krish Raja, reviewed: 2026-12-10, freshness_sla_days: 90}
   - {name: take-the-brief, role: conditional-intent-briefing-gateway, owner: Krish Raja, reviewed: 2026-08-05, freshness_sla_days: 90}
-  - {name: strategy-brief, role: always-on-pre-execution-strategy, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 90}
+  - {name: strategy-brief, role: always-on-pre-execution-strategy, owner: Krish Raja, reviewed: 2026-11-28, freshness_sla_days: 90}
   - {name: verification-loop, role: always-on-post-execution-verification, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 90}
   - {name: harness-maintainer, role: harness-governance-and-release, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 30}
   - {name: evidence-research, role: decision-grade-research-and-due-diligence, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 30}
   - {name: decision-ledger, role: consequential-decision-memory-and-lifecycle, owner: Krish Raja, reviewed: 2026-09-13, freshness_sla_days: 30}
-  - {name: krish-build, role: technical-producer-doctrine, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 60}
-  - {name: krish-design, role: design-producer-doctrine, owner: Krish Raja, reviewed: 2026-11-23, freshness_sla_days: 60}
-  - {name: build-apps-with-krish, role: founder-in-loop-app-delivery-orchestrator, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 90}
-  - {name: krish-voice, role: outbound-voice, owner: Krish Raja, reviewed: 2026-11-23, freshness_sla_days: 60}
+  - {name: krish-build, role: technical-producer-doctrine, owner: Krish Raja, reviewed: 2026-12-04, freshness_sla_days: 60}
+  - {name: krish-design, role: design-producer-doctrine, owner: Krish Raja, reviewed: 2026-11-28, freshness_sla_days: 60}
+  - {name: build-apps-with-krish, role: founder-in-loop-app-delivery-orchestrator, owner: Krish Raja, reviewed: 2026-11-24, freshness_sla_days: 90}
+  - {name: krish-voice, role: outbound-voice, owner: Krish Raja, reviewed: 2026-12-10, freshness_sla_days: 60}
   - {name: locked-revision, role: immutable-baseline-surgical-revision-controller, owner: Krish Raja, reviewed: 2026-08-29, freshness_sla_days: 90}
-  - {name: content-corpus, role: channel-context, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 45}
-  - {name: krish-content-marketer, role: conversion-strategy, owner: Krish Raja, reviewed: 2026-11-15, freshness_sla_days: 60}
+  - {name: content-corpus, role: channel-context, owner: Krish Raja, reviewed: 2026-11-26, freshness_sla_days: 45}
+  - {name: krish-content-marketer, role: conversion-strategy, owner: Krish Raja, reviewed: 2026-11-28, freshness_sla_days: 60}
   - {name: ux-foundations, role: generic-ux-reference, owner: Krish Raja, reviewed: 2026-08-05, freshness_sla_days: 180}
   - {name: ux-testing-agent, role: evidence-first-ux-validator, owner: Krish Raja, reviewed: 2026-09-24, freshness_sla_days: 90}
   - {name: video-engine, role: exact-phrase-mindmake-video-engine-launcher, owner: Krish Raja, reviewed: 2026-11-14, freshness_sla_days: 30}
@@ -318,11 +318,12 @@ production:
   - {name: ctrl-build, role: standards-stage-4, owner: Krish Raja, reviewed: 2026-08-05, freshness_sla_days: 90}
   - {name: ctrl-check, role: standards-stage-5-7, owner: Krish Raja, reviewed: 2026-08-05, freshness_sla_days: 90}
   - {name: ctrl-capture, role: standards-stage-9, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 90}
-  - {name: tool-router, role: conditional-capability-selection, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 30}
+  - {name: tool-router, role: conditional-capability-selection, owner: Krish Raja, reviewed: 2026-11-24, freshness_sla_days: 30}
   - {name: council, role: council-read-validator, owner: Krish Raja, reviewed: 2026-11-23, freshness_sla_days: 90}
   - {name: ad-copywriter, role: venture-copy-producer, owner: Krish Raja, reviewed: 2026-11-15, freshness_sla_days: 60}
   - {name: ugc-avatar, role: generated-person-gate, owner: Krish Raja, reviewed: 2026-11-15, freshness_sla_days: 30}
   - {name: insight-desk, role: idea-producer, owner: Krish Raja, reviewed: 2026-11-24, freshness_sla_days: 60}
+  - {name: apple-design, role: apple-hig-second-voice-validator, owner: Krish Raja, reviewed: 2026-11-25, freshness_sla_days: 60}
 
 external_managed:
   - {name: skill-creator, provider: Anthropic, policy: Prefer current provider-managed release; do not fork without an evaluated Krish-specific need.}
@@ -376,11 +377,11 @@ temporary_cloud_extraction:
 
 evaluation_evidence:
   routing_description_comparison_2026_09_12:
-    record: state/routing-description-eval-2026-09-12.md
+    record: state/history/routing-description-eval-2026-09-12.md
     skills: [build-apps-with-krish, ctrl-intake, krish-design, krish-voice]
     result: no-classification-regression-in-one-blind-baseline-candidate-comparison
   provider_review_2026_09_12:
-    record: state/provider-review-2026-09-12.md
+    record: state/history/provider-review-2026-09-12.md
     skills: [apify, n8n-operator, instantly-operator, design-intelligence-search]
     result: current-primary-sources-checked-and-bounded-tests-passed
   n8n-operator:

@@ -6,7 +6,7 @@
  * NOW.md changes. No network, no ledger: every row is synthetic.
  */
 
-import { measure, writeState, mondayOf, TASTE_PREFIX, SOURCE } from './north-star.mjs'
+import { measure, writeState, mondayOf, readNumber, urgencyOf, TASTE_PREFIX, SOURCE } from './north-star.mjs'
 import { isTasteReading } from './propose.mjs'
 
 let passed = 0
@@ -65,15 +65,44 @@ test('the sentence states the number in plain words', line.includes('U4, ladder 
 test('nothing else in NOW.md changes', out.split('\n').filter((l) => !l.startsWith('<!-- north-star-state')).join('\n') === now.split('\n').filter((l) => !l.startsWith('<!-- north-star-state')).join('\n'))
 test('the same reading the next night leaves NOW.md untouched', writeState(out, r, { asOf: '2026-11-14' }) === out)
 
+const block = (ladder, deadline = '2026-11-30') => readNumber([
+  '## The number', '', '```yaml north-star-metric', 'metric: "Corrections Krish had to give twice in a week, across the fleet"',
+  'unit: count', 'direction: down', 'target: 0', `deadline: ${deadline}`, 'ladder_shape: countdown', 'status: active', 'ladder:',
+  ...ladder.map(([w, v]) => `  - [${w}, ${v}]`), '```',
+].join('\n'))
+const ladder = [['2026-11-02', 18], ['2026-11-09', 8], ['2026-11-16', 3], ['2026-11-23', 0], ['2026-11-30', 0]]
+const number = block(ladder)
+test('the number block is read: direction, target, deadline and every rung',
+  number.direction === 'down' && number.target === 0 && number.deadline === '2026-11-30' && number.ladder.length === 5 && number.ladder[2][1] === 3)
+test('a ladder pending its baseline reads as no ladder', readNumber('```yaml north-star-metric\ndirection: down\nladder: pending-baseline\n```').ladder === null)
+
 const laddered = now.replace('"week_target": null', '"week_target": 2').replace('"urgency": 4', '"urgency": 2')
-const s2 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(laddered, r, { asOf: today }))[1])
-test('once Krish sets a ladder, the target and urgency are left to it', s2.week_target === 2 && s2.urgency === 2)
+const s2 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(laddered, r, { asOf: today, number }))[1])
+test('once Krish sets a ladder, the target is the rung for the week measured and the urgency is worked out from it',
+  s2.week_target === 18 && s2.urgency === 1 && s2.urgency_reason === "at 100% of the week's target")
+
+// The real case of 29 November 2026: the state line kept "not measured", U4 and the 2 November target of 18 while it
+// carried a measured 29 for the week of 16 November, whose rung is 3; the week of 9 November had read 21 against 8.
+const stale = now.replace(/<!-- north-star-state \{.*?\} -->[^\n]*/, '<!-- north-star-state {"week_of":"2026-11-16","week_target":18,"current":29,"current_as_of":"2026-11-26","current_source":"' + SOURCE + '","urgency":4,"urgency_reason":"not measured: taste ledger not yet read for this week"} --> **North Star number: U4.** stale')
+const real = { week: '2026-11-16', current: 29, taste: 29, harness: 0, reason: null }
+const history = [{ week: '2026-11-09', current: 21 }, { week: '2026-11-02', current: 18 }]
+const fixed = writeState(stale, real, { asOf: '2026-11-29', number, history })
+const s4 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(fixed)[1])
+test('a measured week replaces a stale target, urgency and "not measured" reason: 29 against 3 after 21 against 8 is U5',
+  s4.week_target === 3 && s4.urgency === 5 && !/not measured/.test(s4.urgency_reason) && /two weeks running/.test(s4.urgency_reason))
+test('the sentence says U5 and the week\'s target', fixed.includes('**North Star number: U5, stalled.**') && fixed.includes('29 in the week of 2026-11-16 against a target of 3 that week'))
+test('the corrected line is left alone the next night', writeState(fixed, real, { asOf: '2026-11-30', number, history }) === fixed)
+test('29 against 3 with no earlier week on file is U4, under 40%',
+  urgencyOf(number, real, { today: '2026-11-29' }).urgency === 4)
+test('past the deadline and off target is U5', urgencyOf(number, { ...real, week: '2026-11-30', current: 2 }, { today: '2026-12-08' }).reason === 'past the deadline, off target')
+test('a countdown at or below its rung is U1', urgencyOf(number, { ...real, current: 3 }, { today: '2026-11-22' }).urgency === 1)
+test('no movement for 14 days is U5', urgencyOf(number, { ...real, week: '2026-11-09', current: 10 }, { today: '2026-11-16', history: [{ week: '2026-11-02', current: 10 }, { week: '2026-10-26', current: 10 }] }).urgency === 5)
 
 const unmeasured = writeState(out, empty, { asOf: '2026-11-16' })
 const s3 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(unmeasured)[1])
 test('an unmeasured week writes current null, U4 and the reason, never 0',
   s3.current === null && s3.urgency === 4 && s3.urgency_reason === 'not measured: taste ledger not yet read for this week' && unmeasured.includes('**North Star number: not measured, U4.**'))
-test('even with a ladder, an unmeasured number is U4', JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(laddered, empty, { asOf: today }))[1]).urgency === 4)
+test('even with a ladder, an unmeasured number is U4', JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(laddered, empty, { asOf: today, number }))[1]).urgency === 4)
 test('the same unmeasured reading the next night leaves NOW.md untouched', writeState(unmeasured, empty, { asOf: '2026-11-17' }) === unmeasured)
 test('once the marker lands, the true reading replaces "not measured"', JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(unmeasured, zero, { asOf: '2026-11-16' }))[1]).current === 0)
 

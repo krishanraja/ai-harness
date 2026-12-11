@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { collectWatchdogSnapshot, evaluateWatchdog, validateJobManifest, watchdogSummary } from './harness-watchdog.mjs'
+import { collectWatchdogSnapshot, evaluateWatchdog, validateJobManifest, watchdogAnnotations, watchdogSummary, watchdogVerdict } from './harness-watchdog.mjs'
 import { measurementSeal } from './lib/repository-measurements.mjs'
 
 const full = JSON.parse(readFileSync(fileURLToPath(new URL('../config/harness-jobs.json', import.meta.url)), 'utf8'))
@@ -279,7 +279,64 @@ assert.equal(row(report(offline), 'central-checks').status, 'inaccessible')
 const exposed = JSON.stringify([report(denied), watchdogSummary(report(denied)), report({ ...snapshot(), budget: { status: 'unknown', secret: 'PRIVATE_SENTINEL' } })])
 assert.ok(!exposed.includes('PRIVATE_SENTINEL') && !exposed.includes('fixture-token'), 'Reports never serialize error bodies, credentials or arbitrary evidence')
 
+// The run fails only on a degradation it observed; what it could not observe is a warning that names the route and
+// why, exit 0 by default, and the report still never reads healthy (2026-12-07). Production shape: the pilot's
+// administration pull request held on failing checks while the rest of the fleet waits on it.
+config = manifest(); config.jobs.push(structuredClone(full.jobs.find((job) => job.id === 'central-repository-administration')))
+const held = () => {
+  const value = snapshot()
+  value.workflows['repository-administration.yml:schedule'] = structuredClone(value.workflows['harness-steward.yml:schedule'])
+  value.workflows['repository-administration.yml:schedule'].runs[0].jobs[0].name = 'administer'
+  value.evidence.administration = { status: 'available', value: { generated_at: at, results: [{ repository: 'content-engine', status: 'current' }, { repository: 'AEO-Engine', status: 'awaiting-checks', pr: 63, checks: { failed: ['verify:failure'] } }, { repository: 'ai-harness', status: 'awaiting-pilots' }] } }
+  return value
+}
+const unknownReport = report(held(), config)
+assert.equal(unknownReport.status, 'unknown', 'Partial evidence is never healthy')
+assert.deepEqual(row(unknownReport, 'central-repository-administration').undelivered, [{ repository: 'AEO-Engine', status: 'awaiting-checks', pr: 63 }, { repository: 'ai-harness', status: 'awaiting-pilots' }], 'The report names what is not delivered, never a check body')
+let verdict = watchdogVerdict(unknownReport)
+assert.equal(verdict.level, 'unknown')
+assert.equal(verdict.exit_code, 0, 'Not observed in full is a warning, not a red run')
+assert.deepEqual(verdict.degraded, [])
+assert.equal(verdict.unobserved[0], 'central-repository-administration is partial (repository-delivery-incomplete); not delivered: awaiting-checks: AEO-Engine #63; awaiting-pilots: ai-harness')
+assert.match(watchdogAnnotations(verdict)[0], /^::warning title=Harness watchdog: unknown, not healthy::central-repository-administration is partial \(repository-delivery-incomplete\)/)
+assert.match(watchdogSummary(unknownReport, verdict), /\*\*Unknown, not healthy\.\*\*.*central-repository-administration.*WATCHDOG_UNKNOWN: warn/)
+assert.doesNotMatch(watchdogSummary(unknownReport, verdict), /\*\*Healthy\./)
+verdict = watchdogVerdict(unknownReport, { unknown: 'fail' })
+assert.equal(verdict.exit_code, 1, "Krish's one-line switch makes unknown fail")
+assert.match(watchdogAnnotations(verdict)[0], /^::error /)
+assert.throws(() => watchdogVerdict(unknownReport, { unknown: 'maybe' }), /invalid-unknown-policy/)
+// Evidence the watchdog could not read at all names the route and the sanitized reason.
+const deniedVerdict = watchdogVerdict(report(denied))
+assert.equal(deniedVerdict.level, 'unknown')
+assert.equal(deniedVerdict.exit_code, 0)
+assert.ok(deniedVerdict.unobserved.includes('central-checks is inaccessible (github-api-http-403)'), 'The warning says which route was not observed and why')
+assert.ok(deniedVerdict.unobserved.some((line) => line === 'claude-cloud-account-1 is inaccessible (source-ledger-unavailable)'))
+const offlineVerdict = watchdogVerdict(report(offline))
+assert.ok(offlineVerdict.unobserved.includes('central-checks is inaccessible (github-api-auth-unavailable)'), 'A missing token is named as the reason')
+assert.equal(offlineVerdict.exit_code, 0)
+assert.ok(!JSON.stringify([deniedVerdict, watchdogAnnotations(deniedVerdict)]).includes('PRIVATE_SENTINEL'))
+// A degradation it saw fails the run, even beside unknown routes, and an error annotation names it.
+data = held(); run(data).jobs[0].conclusion = 'failure'
+verdict = watchdogVerdict(report(data, config))
+assert.equal(verdict.level, 'degraded')
+assert.equal(verdict.exit_code, 1, 'An observed failure always fails the run')
+assert.equal(verdict.degraded[0], 'central-checks is failed (named-job-failed)')
+assert.match(watchdogAnnotations(verdict)[0], /^::error title=Harness watchdog: degraded::central-checks is failed/)
+for (const [mutate, status] of [[(value) => { run(value).created_at = old; run(value).run_started_at = old }, 'stale'], [(value) => { value.workflows['harness-steward.yml:schedule'].runs = [] }, 'never-started']]) {
+  data = snapshot(); mutate(data)
+  assert.equal(watchdogVerdict(report(data)).exit_code, 1, `${status} is an observed degradation`)
+}
+// Healthy stays healthy; with no required source at all the summary says none is required, not "not observed".
+assert.deepEqual(watchdogVerdict(healthy), { level: 'healthy', unknown_policy: 'warn', exit_code: 0, degraded: [], unobserved: [] })
+assert.equal(readersOff.required_sources.status, 'none-required')
+assert.equal(watchdogVerdict(readersOff).level, 'healthy', 'An optional unread slot is not an unknown')
+assert.match(watchdogSummary(readersOff), /Required sources: none required \(readers not required, Krish, 2026-11-13\)/)
+// An annotation cannot be split or forged by a newline in a reason.
+assert.ok(!watchdogAnnotations({ level: 'unknown', unknown_policy: 'warn', degraded: [], unobserved: ['a\n::error::forged'] })[0].includes('\n'))
+
 const workflow = readFileSync(fileURLToPath(new URL('../.github/workflows/harness-watchdog.yml', import.meta.url)), 'utf8')
+assert.match(workflow, /^          WATCHDOG_UNKNOWN: warn$/m, 'Unknown warns by default; Krish changes this one line to fail')
+assert.match(workflow, /if: steps\.observation\.outcome != 'success'\n        run: exit 1/, 'The run still fails when the observer exits non-zero')
 assert.match(workflow, /workflow_dispatch:/)
 assert.match(workflow, /^run-name: Harness watchdog \(\$\{\{ inputs\.trigger \|\| github\.event_name \}\}\)$/m, 'Each run names the knock that started it, so Control Center can tell its own clock from a manual run')
 assert.match(workflow, /options: \[manual, control-center-clock\]/, 'The trigger is a closed choice, never free text in a run name')
@@ -291,4 +348,4 @@ assert.doesNotMatch(workflow, /needs:|ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN|
 assert.match(workflow, /actions: read/)
 assert.match(workflow, /persist-credentials: false/)
 assert.match(workflow, /retention-days: 1/)
-console.log('HARNESS WATCHDOG OK: weekly jobs between daily failures, named step proof, rare branch families, missing and stale workers, source accounts, verified zero work, partial/inaccessible evidence, optional PC isolation, budget pauses and sanitized GET-only reporting')
+console.log('HARNESS WATCHDOG OK: weekly jobs between daily failures, named step proof, rare branch families, missing and stale workers, source accounts, verified zero work, partial/inaccessible evidence, optional PC isolation, budget pauses and sanitized GET-only reporting; fails only on observed degradation, warns on unknown')

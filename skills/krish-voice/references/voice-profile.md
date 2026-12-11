@@ -1,6 +1,6 @@
 # Krish voice profile
 
-Version 1.6, 8 November 2026. Status: **v1.6 merged on Krish's instruction on 8 Nov 2026 ("Merge to main"); it is the current text. One branch is open (voiceover). Any change lands only on his yes; his markup of a live draft is the expected trigger.**
+Version 1.7, 10 December 2026: the current text. Any change lands only on Krish's yes; his markup of a live draft is the expected trigger. What changed and when: Changelog, at the foot.
 
 `voice-doctrine.md` says how to write as Krish. This profile shows how he actually writes and talks, measured from his own published words with the source for every claim. Read it next to the doctrine when drafting anything in his name, and use the numbers to check a draft.
 
@@ -25,11 +25,11 @@ Also in it since v1.3: 14 of his recorded takes (7 pieces, 12 to 30 Oct 2026, 45
 ## Core: what holds everywhere
 
 1. **He leads with the point, often as a verdict.** "Contrarian take: AI Slop is actually human slop." (LinkedIn, 28 May 2026). "Another day, another "my AI is better than yours" bro flex." (LinkedIn, 29 Jan 2025). Agrees with the doctrine's "no warm-up paragraph".
-2. **Then he reframes the question.** "So the question isn't whether agentic browsers happen. They will happen. The question is whether you enter it by design or by default." (LinkedIn, 24 Oct 2025). In 2021, live: "it's not about building something specific for Australia, it's about turning what you have into a local story" (Scaleup).
+2. **Then he reframes the question.** "So the question isn't whether agentic browsers happen. They will happen. The question is whether you enter it by design or by default." (LinkedIn, 24 Oct 2025). In 2021, live: "it's not about building something specific for Australia, it's about turning what you have into a local story" (Scaleup). These quotes stay verbatim as evidence of how he reframes. New words never copy their shape: "Not X, Y" and "it's not X, it's Y" are banned in every output, in either order (Ruling, Krish, 2026-12-03). Reframe by stating the real question plainly.
 3. **He proves things with his own time in the trade, specifically.** "I was one of the first programmatic traders at Microsoft in 2011 and 'automated trading' was hilariously counterproductive and manual." "I had to literally run seminars at Nine assuring sellers they still had a job in 2014." (tech0nomic, 13 Mar 2025). Agrees with the doctrine's "someone who has done the work".
 4. **He puts himself down before he puts anything else down.** "As usual, I took barely any decent pictures, so I snipped some out of the podcasts, and edited myself in" (LinkedIn, 30 Apr 2026). "studying at the same time as starting in a new business was potentially not the smartest decision I ever made for balance!" (LinkedIn, 7 May 2021). Live: "At the time I was just being lazy to be frank" (Scaleup, 2021). Agrees with the doctrine's "self-deprecating when earned".
 5. **His irony is short and dry, and it follows a long sentence.** "A new wave of businesses promising fast growth during a stagnant economic moment (but secretly mining your data)? Couldn't imagine it." "If it does it'll be far worse." (tech0nomic, 27 Mar 2025).
-6. **He lets enthusiasm show, in caps and exclamation marks.** "direct sales are BACK BABY!" (tech0nomic, 13 Mar 2025). "Pumped! Just ran my biggest AI cohort yet ... and it was FUN!" (LinkedIn, 6 May 2026). 36% of his posts end on an exclamation mark. Ruling 4 places it: on camera he keeps this energy, even when arguing; in writing he stays dry, and on LinkedIn "fun" (ruling 5) is the ceiling.
+6. **His enthusiasm shows, on camera.** In his past posts it came out in caps and exclamation marks: "direct sales are BACK BABY!" (tech0nomic, 13 Mar 2025). "Pumped! Just ran my biggest AI cohort yet ... and it was FUN!" (LinkedIn, 6 May 2026). 36% of his posts end on an exclamation mark. Ruling 4 places it: on camera he keeps this energy, even when arguing; in writing he stays dry, with no exclamation mark and no caps for emphasis, except one exclamation mark in a first message to a named person (Ruling, Krish, 2026-12-10); on LinkedIn "fun" (ruling 5) is the ceiling.
 7. **He drops the subject when the feeling comes first.** "Pumped!", "Possible wrap!", "Loved this one!", "Incredibly relieved to have passed my Harvard Business Online courses!" Agrees with the doctrine's dropped subject pronouns.
 8. **His dash is a spaced hyphen, and his asides go in brackets.** "Here's to telling random people you like what they do - it leads to good things!" (LinkedIn, 26 Jun 2026). His own writing carries 5 to 8 spaced hyphens and 2 to 4 brackets per 1,000 words. Generic rewrites of the same pieces carried none. Never an em dash (house rule).
 9. **He writes the way he would say it.** He uses 22 to 33 contractions per 1,000 words, against about 4 in a polished rewrite. Live, he uses 53. He also uses casual coinages: "relatable AF" (2021), "Amirite? Or amiwrong?" (2026), "elbow grease".
@@ -50,7 +50,7 @@ Numbers are medians across his pieces, per 1,000 words unless marked. "Short" me
 ### LinkedIn post
 - Opens on the news or the feeling, never on context: "Pumped!", "And so an era ends.", "Who better to review Cannes with than the guy who roasts CEOs at Cannes for a living?"
 - Middle: one argument, often a reframe, sometimes a numbered list of takeaways.
-- Closes on thanks, an invitation or an exclamation: "Love to hear different perspectives!", "Link in the comments!", "comment or DM me! It's what I love to do."
+- Closes on thanks or an invitation ("Love to hear different perspectives", "comment or DM me"). His past posts ended these on an exclamation mark; a written post now stays dry (Ruling, Krish, 2026-12-10).
 - Since 2025 he talks to the reader more ("you" up from 9 to 14) and uses brackets for asides.
 - About one post in six used Unicode bold headers or 👉 and ✅ bullets. Ruling 3 retires them: one emoji for feeling at most.
 
@@ -77,6 +77,19 @@ Measured on 14 takes of 7 pieces (12 to 30 Oct 2026): what he changed from the s
 
 Limits: some swaps are the transcriber mishearing him ("Krish" heard as "Chris", "Qwen" as "Quinn"); the dated script on file may be a later edit than the one he read, which inflates the counts; and contractions are not settled, since the transcriber may write out ones he said. 19 takes had no matching script and are left out; the Drive file names each with its reason. The comparison of script and take (Stage 1 of the plan) is done, and now runs on every take as it is placed, against the exact script whose hash the piece's record holds (content-engine place-takes). Content-engine's Sunday learning compiler proposes what repeats across three pieces onto Krish's list (Krish, 2026-10-31: "start the weekly voice learner too", then "build the learner proposals onto my list"). If its proposals stop arriving, read this section as a snapshot of 31 Oct 2026.
 
+### Email
+
+Read on 10 Dec 2026 from 13 of his own sent emails: replies in live threads with clients, partners and introducers, with templated pitches and automated mail left out. These are features described from the emails, with no measured numbers yet, and no line from them is kept here. Every email in his name, Jonny's emails in his style (Ruling 6) and the drafts Control Center writes into his Gmail take this register.
+
+Ruling (Krish, 2026-12-10), his words: "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written." He gave as an example an opener telling the recipient what seat they had sat in. `check_voice` holds an email whose first sentence describes the recipient (`recipient_opener` in `kill-list.json`) or opens on what he saw of theirs, "I saw your..." or "Congratulations on..." (`observation_opener`, a hard fail by his ruling of the same day: "yes, make it a hard fail and rewrite those openers").
+
+- **Opening.** A short greeting line, "Hi [first name]," or "Hi mate," with someone he knows (or a group greeting); no "Krish here", since the From line already names him (Ruling, Krish, 2026-12-10). The first sentence is the purpose or the news: confirming a next step, the thing he is thinking about, an apology for a late reply. Never an observation or compliment about the recipient.
+- **Warmth.** Through casual words and thanks, with no flattery and no jokes (`humour.md`: outbound email takes none; Ruling, Krish, 2026-12-10). British and Australian casual words sit naturally (mate, kick on, reckon, cheers); one emoji is fine in a reply on a thread that is already warm, and none in a first or cold email (Ruling, Krish, 2026-12-10).
+- **Ownership.** First person, direct about money, dates and asks inline, and he pins the next step to a time.
+- **A first partnership note.** Ideas offered as seeds to react to, then a step forward together, with no pitch.
+- **Shape.** One line when the reply is short. When a long one covers several distinct topics, a short bold mini-header may separate each; within a topic he writes prose, and a list only for items that are truly parallel, never a bolded lead-in on every bullet (`ai-tells-and-decks.md`). Spaced hyphens and loose semicolons, never an em dash. He often adds one small useful extra.
+- **Close.** "Cheers, Krish", "Best, Krish", "Best, K" or "Krish".
+
 ## How it has moved
 
 - **2020 to 2021:** warm, grateful, career-milestone posts, with lots of "I", "we" and thanks. "It's funny the perspective you miss when you're in the day to day." (20 Nov 2020).
@@ -92,10 +105,10 @@ The Core above is the baseline. Each branch keeps it and changes only what is li
 | Branch | Speaks as | What changes from the baseline | Source |
 |---|---|---|---|
 | **LinkedIn** | Krish, first person | "first person and sincere, fun, insightful, humble, curious and observational". A rhetorical question is allowed here, sparingly, and nowhere else. One emoji for feeling is allowed, never as bullets and never Unicode bold. | Rulings 1, 3, 5 |
-| **Make Your Mind Up articles** | "we", the publication; never his name | "more like a professional media channel". His personal habits (I, exuberance, rhetorical questions, emoji) stay out. Ends on a verdict. | Ruling 5; the publication's own house rules |
+| **Make Your Mind Up articles** | "we", the publication; never his name | "more like a professional media channel". His personal habits (I, exuberance, rhetorical questions, emoji) stay out; its title may be an open question or hold back its twist, for views and intrigue. Ends on a verdict. | Ruling 5; the publication's own house rules |
 | **On-camera scripts** (his face) | Krish, "I" in the spoken words | His natural spoken energy, exuberance included, even when arguing. Written for the mouth: contractions, short lines. No rhetorical-question pivots. | Ruling 4 |
 | **Voiceover scripts** | the publication's voice | Not ruled yet. Until then: the article register read aloud, with no on-camera exuberance. | Open |
-| **Mindmake outreach emails** (from Krish) | Krish, first person | `outbound-email-voice.md`. Ends on one low-friction next step. | Existing doctrine |
+| **Mindmake outreach emails** (from Krish) | Krish, first person | The Email register above and `outbound-email-voice.md`. Opens on his purpose or news; an opener about the recipient is out. Ends on one low-friction next step. | Existing doctrine; Ruling, Krish, 2026-12-10 |
 | **Mindmake emails from Jonny** | Jonny, for Krish, signed Jonny | Krish's email style, as Jonny: the safeguard "Draft goes out under a sender other than Krish" in `SKILL.md` says how. Never Krish's voice under Jonny's name (kept from v1.1). | Ruling 6; Control Center drafts these in Jonny's box |
 
 **Amplifiers (7 Nov 2026).** Krish asked for his own voice, amplified by the writers he admires and by what lands on LinkedIn. The moves are in `inspiration-writers.md` and the platform evidence in `linkedin-evidence.md`. They sharpen the LinkedIn, social and email branches above; they never replace the Core or a ruling. On LinkedIn a P.S. may carry a twist, a link or the offer (an Alex Lieberman move), never a keyword to comment. Spelling is British on every branch (Ruling, Krish, 2026-11-07).
@@ -106,15 +119,15 @@ The Core above is the baseline. Each branch keeps it and changes only what is li
 
 Rulings 1 to 5 settle the five places where v1 found the evidence and the doctrine disagreeing; ruling 6 settles Jonny's branch; rulings 7 and 8 settle how a script closes and how much it asks a listener to hold.
 
-1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails.
+1. **Rhetorical questions:** allowed on LinkedIn only, sparingly. Banned in articles, scripts and emails, except a Make Your Mind Up title, which may be an open question (Ruling, Krish, 2026-12-10: "Either or, as long as it generates views and intrigue").
 2. **Calls to action:** "Humble, sincere, curious and observational".
-3. **Formatting:** one emoji for feeling, on LinkedIn only. No emoji bullets and no Unicode bold anywhere.
-4. **Energy:** dry in writing; on camera, his natural spoken energy, including when arguing.
+3. **Formatting:** one emoji for feeling at most, on LinkedIn and his own social accounts; in email, one in a reply on an already-warm thread and none in a first or cold email (amended by Ruling, Krish, 2026-12-10). No emoji bullets and no Unicode bold anywhere.
+4. **Energy:** dry in writing, with no exclamation mark and no caps for emphasis in a post or email; a first message to a named person (a DM or form) may carry one exclamation mark (Ruling, Krish, 2026-12-10). On camera, his natural spoken energy, including when arguing.
 5. **Voice by channel:** "linkedin needs to remain first person and sincere, fun, insightful, humble, curious and observational. makeyourmindup more like a professional media channel".
 
 6. **Jonny's emails:** "jonny just needs to mimic my email style".
-7. **The script close:** "the last paragraph of all my scripts still sounds a bit bossy and preachy", then "Yes, replace it". What the close is lives only in content-engine's `SCRIPT_CLOSE` rule (krishanraja/content-engine#307); read it there. The retired line is on the kill list in `SKILL.md`. It applies Ruling 2 to a video script's close and does not replace it.
-8. **A slow listener follows every script, heard once:** "I still feel like all my video scripts are a little bit hard to follow", then "Yes, a hard rule". The rule and its limits live only in content-engine's `LISTENING` rule (krishanraja/content-engine#307); read them there.
+7. **The script close:** "the last paragraph of all my scripts still sounds a bit bossy and preachy", then "Yes, replace it". What the close is lives only in content-engine's `SCRIPT_CLOSE` rule; read it there. The retired line is on the kill list in `SKILL.md`. It applies Ruling 2 to a video script's close and does not replace it.
+8. **A slow listener follows every script, heard once:** "I still feel like all my video scripts are a little bit hard to follow", then "Yes, a hard rule". The rule and its limits live only in content-engine's `LISTENING` rule; read them there.
 
 Still open: the voiceover register. It needs examples from Krish, or his words, before it is written down.
 
@@ -147,3 +160,7 @@ The last two rows are not doctrine. They are his approved taste for one venture,
 - 2026-10-31: v1.4. Where the voice rules live and how each kind gets better. Supersedes v1.3's "weekly voice learner (Saturdays)" that proposed changes to this section: the Saturday job is retired in its own home (content-engine: `.github/workflows/voice-learner.yml` and `scripts/voice/learner.py` deleted by krishanraja/content-engine#303), the spoken comparison runs on every take against the exact script, and content-engine's Sunday learning compiler proposes onto Krish's list instead of into this file.
 - 2026-10-31: v1.5. Rulings 7 and 8: the script close and what a slow listener can hold (content-engine `SCRIPT_CLOSE` and `LISTENING`, krishanraja/content-engine#307).
 - 2026-11-07: v1.6. Amplifiers: the inspiration writers and the LinkedIn evidence, British spelling on every branch, and the voice check before anything lands in his name (Krish, 7 Nov 2026; merged 8 Nov 2026).
+- 2026-12-03: Core item 2 notes the ban on "Not X, Y" in either order (Ruling, Krish, 2026-12-03); his quotes stay as evidence. docs/proposals/2026-12-03-ghostwriter.md.
+- 2026-12-10: the Email register, read from 13 of his own sent emails, with his ruling that an email never opens on a generic observation about the recipient (Ruling, Krish, 2026-12-10; `docs/proposals/2026-12-10-voice-at-the-right-moment.md`, "Follow-up: how he sounds in email"; krishanraja/ai-harness#375, krishanraja/control-center#1116). The same change closed `outbound-email-voice.md` Cold mode's "Use one observation", in force until 2026-12-10, replaced by "one idea or piece of news of his own".
+- 2026-12-10: `observation_opener` moved from warning to hard fail (Ruling, Krish, 2026-12-10: "yes, make it a hard fail and rewrite those openers"; `docs/proposals/2026-12-10-voice-at-the-right-moment.md`).
+- 2026-12-10: v1.7. The voice files made consistent: "We, not I" scoped to Mindmake's site and practice copy, one map of voices (the channel branches), one rule for a long email's shape, stale stamps and history trails removed (`docs/proposals/2026-12-10-voice-files-clean.md`).

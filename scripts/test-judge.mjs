@@ -43,7 +43,16 @@ T('empty added ledgers are changed files and cited approval sources reach the re
   assert(cited.length===1&&cited[0].endsWith('brain-repository-administration.md'),'Changed approval provenance was not selected')
 })
 
-// ------------------------------------------------------------ what it accepts
+// what it accepts
+T('every proposal an added line cites is citable, not only the first', () => {
+  const diff = [
+    '+++ b/contract/krish-operating-contract.md',
+    '+- A rule (docs/proposals/2026-12-03-a.md). Another (docs/proposals/2026-11-24-b.md; docs/proposals/2026-12-07-c.md).',
+  ].join('\n')
+  const files = groundedFiles(diff)
+  for (const f of ['docs/proposals/2026-12-03-a.md', 'docs/proposals/2026-11-24-b.md', 'docs/proposals/2026-12-07-c.md']) assert(files.includes(f), `${f} is not citable`)
+})
+
 T('a proposal the diff cites as provenance is a citable file; one it merely mentions in prose elsewhere is not', () => {
   const diff = [
     '+++ b/brain/rules.yaml',
@@ -94,7 +103,7 @@ T('a finding citing a file in the diff is grounded', () => {
   assert(findings.length === 1, 'a file path from the diff is a valid clause')
 })
 
-// ------------------------------------------------------------ what it refuses
+// what it refuses
 T('a finding with no clause is discarded', () => {
   const bench = loadBench('technical')
   const { findings, problems } = parseFindings(
@@ -138,7 +147,7 @@ T('an em dash in a reason is stripped before it can be posted', () => {
   assert(!findings[0].because.includes('—'), `the em dash survived: ${findings[0].because}`)
 })
 
-// -------------------------------------------------------------- the protocol
+// the protocol
 T('a unanimous review is rejected and re-run once', async () => {
   let attempts = 0
   const ask = async ({ attempt }) => {
@@ -176,7 +185,7 @@ T('a bench that already dissents is not re-run', async () => {
   assert(calls === 1, `a review that already dissents must not be asked twice, got ${calls} calls`)
 })
 
-// --------------------------------------------------------------- the blocking
+// the blocking
 T('a regression on a blocking criterion blocks', () => {
   const bench = loadBench('personal')
   const { findings } = parseFindings(
@@ -202,7 +211,7 @@ T('only a complete recorded Krish ruling matches the override contract', () => {
   assert(recordedRulings('Ruling (Krish, 2026-09-15):').length === 0, 'an empty ruling must not match')
 })
 
-// ----------------------------------------------------------------- the benches
+// the benches
 T('both benches load, and every criterion carries a quote and a test', () => {
   for (const name of BENCHES) {
     const b = loadBench(name)
@@ -232,7 +241,7 @@ T('the report never carries an em dash', () => {
 })
 
 
-// --------------------------------------- what the first live run got wrong
+// what the first live run got wrong
 /**
  * On the first real run the technical bench returned no findings at all and the
  * personal bench lost four, three of them on blocking criteria, every one
@@ -283,7 +292,7 @@ T('the prompt shows what a clause is not', () => {
 })
 
 
-// --------------------------------------------- output that was cut off
+// output that was cut off
 /**
  * Two live reviews came back cut mid-array. Both were discarded whole with
  * "the bench returned unparseable JSON", which reads like a bench that found
@@ -368,7 +377,7 @@ T('an unmeasured run writes a report that says so and masks the key', () => {
   assert(!report.includes('\u2014'), 'no em dash')
 })
 
-// -------------------------------------------------------------------- report
+// report
 const run = async () => {
   for (const [n, f] of tests) await t(n, f)
   if (failures) { console.error(`\n${failures} failing case(s).`); process.exit(1) }

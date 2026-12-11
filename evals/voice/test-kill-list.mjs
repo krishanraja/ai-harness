@@ -44,6 +44,45 @@ assert.ok(bait('Tag someone who needs this.'))
 assert.ok(!bait('I commented on the draft yesterday.'))
 assert.ok(!bait('Happy to comment on the AI plan if useful.'))
 
+// An email never opens on the recipient (Ruling, Krish, 2026-12-10): the first sentence only, after a greeting.
+const opener = (sec, rule, t) => list[sec][rule].patterns.some((p) => compile(p, list[sec][rule].flags).test(t))
+for (const r of ['recipient_opener', 'observation_opener']) {
+  const sec = 'hard'
+  for (const p of list[sec][r].patterns) compile(p, list[sec][r].flags)
+  for (const ch of list[sec][r].applies_to) assert.ok(list.channels[ch], `${r}: no channel ${ch}`)
+}
+assert.ok(opener('hard', 'recipient_opener', 'Hi mate,\n\nYou\u2019ve sat in the CRO seat at three firms.'))
+assert.ok(opener('hard', 'recipient_opener', 'Your company gets a lot right.'))
+assert.ok(opener('hard', 'recipient_opener', 'Hi Sam,\n\nI hope this week is treating you well.'))
+assert.ok(!opener('hard', 'recipient_opener', 'Hi mate,\n\nConfirming we can kick on with the pilot.'))
+assert.ok(!opener('hard', 'recipient_opener', 'Quick one. You run it by Friday?'))
+assert.ok(opener('hard', 'observation_opener', 'I saw your comment on a public post about AI.'))
+assert.ok(!opener('hard', 'observation_opener', 'Sorry I missed this. Friday works.'))
+assert.ok(opener('hard', 'observation_opener', 'Came across your comment on a public LinkedIn post about AI, which is why I thought of you.'), 'no subject is still an observation')
+assert.ok(opener('hard', 'observation_opener', 'Hi Sam,\n\nSaw your post on pricing.'))
+assert.ok(!opener('hard', 'observation_opener', "Building something for teams like yours. I came across your comment on AI."), 'only the first sentence')
+// A reply is not an opener about the recipient: these open on his answer, so neither rule touches them.
+for (const reply of [
+  "You're right, Friday works better. I'll send the deck Thursday.",
+  'You are right about the pricing.',
+  'You have a point on the timing.',
+  'Saw your note, thanks. Friday works.',
+  'I saw your email and the deck is attached.',
+  'Hi Sam,\n\nI hear you, and Friday is fine.',
+  'Read your reply. Agreed on the scope.',
+]) {
+  assert.ok(!opener('hard', 'recipient_opener', reply), `recipient_opener caught a reply: ${reply}`)
+  assert.ok(!opener('hard', 'observation_opener', reply), `observation_opener caught a reply: ${reply}`)
+}
+assert.ok(opener('hard', 'recipient_opener', "You're clearly building something big at Acme."))
+assert.ok(opener('hard', 'recipient_opener', 'You have built three sales teams from scratch.'))
+assert.ok(opener('hard', 'observation_opener', 'I saw your move to Acme.'))
+
+// "Not X, Y" in either order is banned everywhere (Ruling, Krish, 2026-12-03); the patterns are ghostwriter's NOT_X_Y.
+const notXY = (t) => list.hard.not_x_y.patterns.some((p) => compile(p, list.hard.not_x_y.flags).test(t))
+for (const t of ["It's not a tool, it's a teammate.", 'A manual, not a book.', 'Not a book, a manual.', 'Less hype, more proof.', 'It is a mirror, never a window.', "The question isn't speed. It's trust."]) assert.ok(notXY(t), `not_x_y missed: ${t}`)
+for (const t of ['Not only fast but also cheap.', 'Friday works. I will send the deck.', 'It is not ready yet.']) assert.ok(!notXY(t), `not_x_y caught a plain sentence: ${t}`)
+
 // Every word and phrase the doctrine bans is in the list (hard or, where the
 // doctrine bans it only as a metaphor, warn). A new doctrine word with no
 // entry fails here, so the two cannot drift apart.

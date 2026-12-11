@@ -6,7 +6,7 @@ Read only the relevant section for the artifact being produced or reviewed.
 
 The Hard Rules in the main skill ban specific offences. This section is the full catalogue of AI writing tropes, for two jobs: (1) scanning any draft before delivery, and (2) reviewing or de-AI-ing text Krish pastes in. If a pattern below appears and is not an intentional Krish signature move, rewrite it.
 
-Important exception: the "Not X, Y" clarifier is a genuine Krish signature (see Signature Sentence Shapes in the main skill). It stays. The difference between his version and the AI version: his discards a specific lazy framing and replaces it with a sharper specific one. The AI version is empty contrast ("It's not about tools, it's about mindset"). Keep the former, kill the latter.
+No exception for "Not X, Y": it is banned in every output, in either order and in any form, specific or empty (`voice-doctrine.md`, Canon voice rules). Rewrite every instance as the plain statement it was reaching for.
 
 ### Sentence-level constructions
 
@@ -32,7 +32,7 @@ This extends the Words to Avoid list in the main skill.
 
 - The hedge sandwich. "While X has benefits, it also has drawbacks. Ultimately it depends." A refusal to take a position wearing the costume of balance. One counterpoint per piece is intellectual honesty; symmetrical both-sidesing is cowardice.
 - Symmetric paragraph lengths. Eerily uniform 3-4 sentence paragraphs throughout. Human writing has variance. Break the grid.
-- Header-and-bullet everything, with bolded lead-ins on every bullet, where prose would flow better.
+- Header-and-bullet everything, with bolded lead-ins on every bullet, where prose would flow better. A long email may separate distinct topics with short mini-headers and keep prose under each (`voice-profile.md`, Email); that is the one shape allowed.
 - Front-loaded definitions. Explaining a term to an audience that already knows it.
 - The forced callback ending. Circling back to the opening metaphor with a bow on it.
 - The call-to-action outro. "So next time you X, remember to Y."
@@ -80,7 +80,7 @@ These rules sit on top of the taxonomy and Hard Rules.
 - **No deck self-narration.** No slide describes the deck's own structure, promises, or highlights. No "the spine of this hour", no "the slide you came for", no "why this slide is in the deck", no callbacks by slide number. Kicker labels are topic labels, never review blurbs.
 - **No audience mind-reading.** Never predict what the room thinks, feels, or will do. Confidence about the material, zero omniscience about the reader.
 - **Aphorism budget: six per deck.** Coined verdict lines land at act breaks and the final close only. Every other slide ends on a plain factual line. A deck that mic-drops on every slide is the uniform-rhythm meta-tell at deck scale; when everything is a verdict, nothing is.
-- **"Not X, Y" budget: four per deck**, and only versions that discard a specific wrong framing for a specific sharper one. Empty contrasts die.
+- **No "Not X, Y" on any slide or in any talk**, in either order (Ruling, Krish, 2026-12-03). The four-per-deck budget is retired with the signature.
 - **Analogies map exactly or don't appear.** No costume metaphors ("wearing X's clothing", "questions in a trench coat"). A good replacement explains the mechanism in ordinary words ("the bill moves with usage, like electricity, even though it arrives looking like rent").
 
 ### Structure rules
@@ -92,4 +92,4 @@ These rules sit on top of the taxonomy and Hard Rules.
 
 ### Rewrite pass
 
-Go slide by slide. For each: state the one question the slide answers in plain words, then rewrite to answer it under these rules. Deliver with a veto list: the aphorisms kept, the "Not X, Y" constructions kept, and any slide where two ideas competed and one was cut.
+Go slide by slide. For each: state the one question the slide answers in plain words, then rewrite to answer it under these rules. Deliver with a veto list: the aphorisms kept, any "Not X, Y" found and rewritten, and any slide where two ideas competed and one was cut.

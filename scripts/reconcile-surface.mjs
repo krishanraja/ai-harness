@@ -96,7 +96,7 @@ function aggregate(records) {
   return createHash('sha256').update(Buffer.from(lines.join('\n'), 'utf8')).digest('hex').toUpperCase()
 }
 
-// --------------------------------------------------------------- canonical
+// canonical
 const skillsRoot = join(HARNESS, 'skills')
 const canonical = new Map()
 for (const rec of walk(skillsRoot)) {
@@ -104,7 +104,7 @@ for (const rec of walk(skillsRoot)) {
   canonical.set(rec.path, sha256File(rec.abs))
 }
 
-// ------------------------------------------------------------------ surface
+// surface
 const surface = new Map()
 const excluded = []
 if (snapshotDir) {
@@ -126,7 +126,7 @@ if (snapshotDir) {
   }
 }
 
-// --------------------------------------------------------------- classify
+// classify
 const exact = [], drifted = [], novel = [], missing = []
 for (const [p, d] of surface) {
   const c = canonical.get(p)
@@ -144,7 +144,7 @@ const skillNames = (p) => p.split('/')[0]
 const novelSkills = [...new Set(novel.map(skillNames))]
 const driftedSkills = [...new Set(drifted.map(skillNames))]
 
-// ---------------------------------------------------------------- report
+// report
 const out = []
 const p = (s = '') => out.push(s)
 p(`# Surface reconciliation: ${surfaceId}, ${today}`)

@@ -52,7 +52,7 @@ function aggregate(root) {
   return createHash('sha256').update(Buffer.from(lines.join('\n'), 'utf8')).digest('hex').toUpperCase()
 }
 
-// -------------------------------------------------- the axes actually matter
+// the axes actually matter
 //
 // A differential test on a small tree, one variant per way the first
 // implementation was wrong. Each variant must produce a DIFFERENT digest from
@@ -112,7 +112,7 @@ function aggregate(root) {
   }
 }
 
-// ---------------------------------------------------- the live cross-check
+// the live cross-check
 //
 // The real vector: the v2026.09.08.1 skills tree, and the value four
 // independent surfaces reported for it. LORIMER computed it from the release
@@ -143,7 +143,7 @@ if (here === KNOWN.aggregate) {
   console.log('These differ, which is expected once the skills tree moves past that release. The vector below is what actually holds the algorithm still.')
 }
 
-// ------------------------------------------ the algorithm, held by construction
+// the algorithm, held by construction
 //
 // Four negative assertions, each naming one of the ways the first implementation
 // was wrong. A future edit that reintroduces any of them fails here rather than

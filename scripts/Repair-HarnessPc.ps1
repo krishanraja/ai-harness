@@ -19,7 +19,7 @@
     $ErrorActionPreference = 'Continue'
     $taskName = 'Mindmake AI Harness Sync'
     $legacyMinerTask = 'Krish Harness Session Miner'
-    $preferred = Join-Path $env:USERPROFILE 'dev/mindmaker-os/ai-harness'
+    $preferred = Join-Path $env:USERPROFILE 'dev/ai-harness'
 
     # 1. PowerShell 7, which the sync needs.
     $pwshPath = $null
@@ -44,7 +44,7 @@
         if ($action.Arguments -match '-File\s+"([^"]+)"') { $candidates.Add((Split-Path -Parent (Split-Path -Parent $Matches[1]))) }
         if ($action.WorkingDirectory) { $candidates.Add([string]$action.WorkingDirectory) }
     }
-    foreach ($path in @($preferred, (Join-Path $env:USERPROFILE 'dev/ai-harness'), (Join-Path $env:USERPROFILE 'ai-harness'))) { $candidates.Add($path) }
+    foreach ($path in @($preferred, (Join-Path $env:USERPROFILE 'dev/mindmaker-os/ai-harness'), (Join-Path $env:USERPROFILE 'ai-harness'))) { $candidates.Add($path) }
     $repo = $null
     foreach ($candidate in $candidates) {
         if (-not $candidate) { continue }

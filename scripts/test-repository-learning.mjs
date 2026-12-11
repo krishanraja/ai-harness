@@ -16,9 +16,9 @@ try {
  const knowledge=observationKnowledge(r,policyAt())
  assert.equal(knowledge.status,'candidate');assert.equal(knowledge.scope.repository,'content-engine');assert.equal(knowledge.acceptance_ref,undefined)
  const run=()=>JSON.stringify([{name:'2026-10.jsonl'}])
- const ledgerRun=(command,args)=>args[1].includes('2026-10.jsonl')?JSON.stringify({content:Buffer.from(JSON.stringify(r)+'\n').toString('base64')}):run()
+ const ledgerRun=(command,args)=>args.at(-1).includes('2026-10.jsonl')?JSON.stringify(r)+'\n':run()
  assert.equal(verifyReceipts([e],{run:ledgerRun}),true)
- const notStored=(command,args)=>args[1].includes('2026-10.jsonl')?JSON.stringify({content:''}):run()
+ const notStored=(command,args)=>args.at(-1).includes('2026-10.jsonl')?'':run()
  assert.equal(verifyReceipts([e],{run:notStored}),false,'An accepted dispatch without durable storage cannot move a cursor')
  const cursorPath=join(dir,'cursor.json'),pendingPath=join(dir,'pending.json'),pending={envelopes:[e],next_cursor:{source:2}}
  writeFileSync(cursorPath,JSON.stringify({source:1}));writeFileSync(pendingPath,JSON.stringify(pending))

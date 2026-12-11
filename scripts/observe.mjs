@@ -94,7 +94,7 @@ function record(o) {
   return true
 }
 
-// --------------------------------------------------------------- the patterns
+// the patterns
 //
 // Rulings (`Ruling (Krish, DATE): ...` and `Krish, DATE: ...`) are parsed in
 // scripts/lib/observe-parse.mjs, where they are tested. Each ruling is unwrapped
@@ -110,7 +110,7 @@ for (const repo of fleet.repos) {
   try {
     const { branch } = await gh.defaultBranch(name)
 
-    // ------------------------------------------------------------- the window
+    // the window
     // Start at the last commit this observer recorded for this repository. Only
     // when there is no cursor at all does it fall back to a bounded lookback,
     // and that fallback is stated in the run rather than assumed.
@@ -172,7 +172,7 @@ for (const repo of fleet.repos) {
     if (list.length) cursor[name] = list[0].sha.slice(0, 12)
     else if (!cursor[name]) cursor[name] = (commits[0]?.sha || '').slice(0, 12) || null
 
-    // ------------------------------------------------- what is waiting on Krish
+    // what is waiting on Krish
     // A bullet that has sat on this list for weeks is evidence about the system,
     // not just about the repository. The proposer decides what that means.
     const now = await gh.getFile(name, 'NOW.md', branch)
@@ -202,7 +202,7 @@ for (const repo of fleet.repos) {
   }
 }
 
-// ------------------------------------------------- findings from this repository
+// findings from this repository
 // The audit and the reconciler already write findings. Folding them into the same
 // ledger means the weekly proposer reads one stream, not four.
 //
@@ -241,7 +241,7 @@ if (existsSync(auditPath) || existsSync(reconcilePath)) {
   stats.standingClosed = next.closed.length
 }
 
-// ------------------------------------------------------------------ canaries
+// canaries
 // The audit reads canary reports; the observer did not. So a canary failure
 // could never become a proposal, and the one instrument that finds real defects
 // on real clients fed nothing back into the canon.
@@ -278,7 +278,7 @@ for (const f of existsSync(canaryDir) ? readdirSync(canaryDir).sort() : []) {
   }
 }
 
-// ---------------------------------------------------------- proposal outcomes
+// proposal outcomes
 // Accepting a proposal and applying it were never the same event, and nothing
 // was watching the gap. Pull request 8 proposed three routing-contract rows,
 // merged with one file changed, and all three are still unrouted findings.
@@ -317,7 +317,7 @@ if (!only || only === 'ai-harness') {
   }
 }
 
-// ---------------------------------------------------------------- write
+// write
 if (fresh.length && !dryRun) appendFileSync(LEDGER, fresh.map((r) => JSON.stringify(r)).join('\n') + '\n')
 // The cursor moves whenever a repository moved, not only on nights that found
 // something; otherwise a quiet night re-reads the same window forever.

@@ -55,7 +55,7 @@ const SEVERITIES = new Set(['low', 'medium', 'high'])
 const CONFIDENCES = new Set(['low', 'medium', 'high'])
 const PRIVATE_SHAPE = /\b[A-Z]:\\(?:Users|Documents and Settings)\\|\/(?:Users|home)\/[^\s/]+\/|\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 
-// ------------------------------------------------------------------ parsing
+// parsing
 const textOf = (content) => {
   if (typeof content === 'string') return content
   if (!Array.isArray(content)) return ''
@@ -168,7 +168,7 @@ export function parseEvents(json) {
   return arr.filter((t) => t && (t.role === 'user' || t.role === 'assistant') && typeof t.text === 'string').map((t, source_index) => ({ role: t.role, text: t.text.trim(), at: t.at || null, session: t.session || null, cwd: null, repository: repositoryIdentity(t.repository), task: t.task || null, source_index, source_event_id: t.event_id || null }))
 }
 
-// ---------------------------------------------------------------- selection
+// selection
 const MARKERS = [
   [/\b(no|nope|wrong|stop|don'?t|do not|not what i|that'?s not|i said|i told you|why did you|instead)\b/i, 3, 'correction'],
   [/\b(always|never|from now on|going forward|every time|each time|make sure)\b/i, 2, 'rule'],
@@ -208,7 +208,7 @@ export function selectExcerpts(turns, { max = 40, chars = 4000, names = [] } = {
   return picks.slice(0, max)
 }
 
-// ---------------------------------------------------------------- extraction
+// extraction
 export function buildPrompt(excerpts) {
   return [
     'You read short, redacted excerpts from AI work sessions with Krish. For each, decide whether it teaches the AI something durable about how Krish works or wants work done.',
@@ -251,7 +251,7 @@ export function loadExtractionPolicy() {
 /** Production facts come from authenticated metadata and the actual checkout, never dispatch claims. */
 export function readExtractionContext(policy, { sourceAccount = null, run = execFileSync, env = process.env } = {}) {
   if (env.GITHUB_ACTIONS !== 'true' || env.GITHUB_REPOSITORY !== policy.execution_repository || env.GITHUB_REF !== 'refs/heads/main' || !['workflow_dispatch', 'repository_dispatch', 'schedule'].includes(env.GITHUB_EVENT_NAME)) throw new Error('session_extraction_private_execution_required')
-  const api = (path, paginate = false) => JSON.parse(run('gh', ['api', ...(paginate ? ['--paginate', '--slurp'] : []), path], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 30000 }))
+  const api = (path, paginate = false) => JSON.parse(run('gh', ['api', ...(paginate ? ['--paginate', '--slurp'] : []), path], GH_READ))
   try {
     const repository = api(`repos/${policy.execution_repository}`)
     const collaborators = api(`repos/${policy.execution_repository}/collaborators?affiliation=all&per_page=100`, true).flat().map((member) => ({ id: member.id, role: member.role_name, permissions: member.permissions })).sort((a, b) => a.id - b.id)
@@ -445,11 +445,14 @@ export function readPlan(path, nextCursor) {
   return { envelopes: plan.envelopes, next_cursor: plan.next_cursor }
 }
 
+// Ledger months approach 1 MB; Node's default 1 MB buffer killed the readback with ENOBUFS (Nov 2026).
+const GH_READ = { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 30000, maxBuffer: 1 << 28 }
+
 /** Dispatch acknowledgement is not durable storage. Match identity AND payload in a pinned ledger. */
 export function verifyPayloadReceipts(receipts, { repo = 'krishanraja/ai-harness', run = execFileSync, ref = 'main' } = {}) {
   if (!receipts.length) return true
   if (ref !== 'main' && !/^[a-f0-9]{40}$/.test(ref)) throw new Error('invalid_receipt_revision')
-  const api = (path) => JSON.parse(run('gh', ['api', path], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 30000 }))
+  const api = (path) => JSON.parse(run('gh', ['api', path], GH_READ))
   const entries = api(`repos/${repo}/contents/state/observations?ref=${ref}`)
   const wanted = new Map()
   for (const receipt of receipts) {
@@ -457,8 +460,9 @@ export function verifyPayloadReceipts(receipts, { repo = 'krishanraja/ai-harness
     wanted.set(receipt.id, receipt.payload_sha256)
   }
   for (const file of entries.filter((file) => /^\d{4}-\d{2}\.jsonl$/.test(file.name)).sort((a, b) => b.name.localeCompare(a.name))) {
-    const content = api(`repos/${repo}/contents/state/observations/${file.name}?ref=${ref}`)
-    for (const line of Buffer.from(content.content, 'base64').toString('utf8').split('\n').filter(Boolean)) {
+    // Raw media type: the contents API leaves `content` empty for files over 1 MB.
+    const text = run('gh', ['api', '-H', 'Accept: application/vnd.github.raw', `repos/${repo}/contents/state/observations/${file.name}?ref=${ref}`], GH_READ)
+    for (const line of String(text).split('\n').filter(Boolean)) {
       const row = JSON.parse(line)
       if (!wanted.has(row.id)) continue
       if (wanted.get(row.id) !== row.payload_sha256) throw new Error('durable_receipt_payload_conflict')
@@ -484,7 +488,7 @@ export function acknowledgePending(pending,{cursorPath,pendingPath,verify=verify
 
 /** Authenticated read pinned to one main revision. Missing state is an uninitialised adapter, not coverage. */
 export function readCloudCheckpointState({ repo = DISPATCH_REPO, run = execFileSync } = {}) {
-  const api = (path) => JSON.parse(run('gh', ['api', path], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], timeout: 30000 }))
+  const api = (path) => JSON.parse(run('gh', ['api', path], GH_READ))
   const revision = api(`repos/${repo}/git/ref/heads/main`).object?.sha
   if (!/^[a-f0-9]{40}$/.test(revision || '')) throw new Error('invalid_checkpoint_source_revision')
   let file
@@ -559,7 +563,7 @@ export function dispatch(envelopes, { repo = DISPATCH_REPO, run = execFileSync }
   return { sent, failures }
 }
 
-// ---------------------------------------------------------------- reading
+// reading
 function files(dir, test, descend = () => true) {
   if (!existsSync(dir)) return []
   const out = []

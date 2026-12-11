@@ -121,7 +121,8 @@
     "klass": "description-budget",
     "subject": "krish-voice",
     "first_seen": "2026-09-08",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-11"
   },
   "uncanaried:coverage": {
     "klass": "uncanaried",
@@ -266,7 +267,8 @@
     "klass": "em-dash",
     "subject": "# lines in 1 files",
     "first_seen": "2026-10-18",
-    "open": true
+    "open": false,
+    "closed_at": "2026-11-26"
   },
   "freshness:krish-voice": {
     "klass": "freshness",
@@ -371,13 +373,63 @@
     "klass": "heartbeat",
     "subject": "observer",
     "first_seen": "2026-11-13",
-    "open": true,
-    "reopened": "2026-11-24"
+    "open": false,
+    "reopened": "2026-11-24",
+    "closed_at": "2026-11-25"
   },
   "heartbeat:vault-deposit-lorimer": {
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
+    "open": true,
+    "reopened": "2026-12-10"
+  },
+  "description-budget:krish-design": {
+    "klass": "description-budget",
+    "subject": "krish-design",
+    "first_seen": "2026-11-26",
+    "open": true
+  },
+  "em-dash:# lines in 97 files": {
+    "klass": "em-dash",
+    "subject": "# lines in 97 files",
+    "first_seen": "2026-11-26",
+    "open": true
+  },
+  "freshness:locked-revision": {
+    "klass": "freshness",
+    "subject": "locked-revision",
+    "first_seen": "2026-11-28",
+    "open": true
+  },
+  "canary-stale:harness-maintainer": {
+    "klass": "canary-stale",
+    "subject": "harness-maintainer",
+    "first_seen": "2026-12-05",
+    "open": true
+  },
+  "canary-stale:build-apps-with-krish": {
+    "klass": "canary-stale",
+    "subject": "build-apps-with-krish",
+    "first_seen": "2026-12-05",
+    "open": true
+  },
+  "canary-stale:ctrl-intake": {
+    "klass": "canary-stale",
+    "subject": "ctrl-intake",
+    "first_seen": "2026-12-06",
+    "open": true
+  },
+  "canary-stale:krish-principles": {
+    "klass": "canary-stale",
+    "subject": "krish-principles",
+    "first_seen": "2026-12-06",
+    "open": true
+  },
+  "canary-stale:ux-testing-agent": {
+    "klass": "canary-stale",
+    "subject": "ux-testing-agent",
+    "first_seen": "2026-12-06",
     "open": true
   }
 }

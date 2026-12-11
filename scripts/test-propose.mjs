@@ -89,7 +89,7 @@ test('two ordinary observations are not', !eligibility({ rows: [{ class: 'failur
 const localCluster = cluster([{ class: 'ruling', repo: 'content-engine', dated: '2026-10-13', quote: 'the cover image for every Monday piece uses the brand palette and a single bold headline.' }], 0.35)[0]
 test('classifyScope keeps a product rule local', classifyScope(localCluster, policy, { skills: [], rules: [], carried: [] }) === 'local')
 
-// ------------------------------------------------------------- scoreboard
+// scoreboard
 const corrections = [
   { class: 'correction', dated: '2026-10-01', seen_at: '2026-10-01', quote: 'never report a green check as an outcome without reading the actual body of the response' },
   { class: 'correction', dated: '2026-10-09', seen_at: '2026-10-09', quote: 'never report a green check as an outcome without reading the actual response body' },

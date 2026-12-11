@@ -13,6 +13,9 @@ const ID = /^[a-z][a-z0-9-]{1,79}$/, FILE = /^[a-z][a-z0-9-]*\.ya?ml$/
 const PATH = /^(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+$/
 const CLASSES = new Set(['free', 'review', 'proposals', 'docs', 'extraction', 'replay', 'context'])
 const GOOD = new Set(['healthy', 'healthy-no-work', 'running', 'not-applicable'])
+// What the watchdog saw go wrong. Anything else short of GOOD means it could not see enough to say (2026-12-07).
+const DEGRADED = new Set(['failed', 'stale', 'overlong', 'missing', 'never-started'])
+const NAME = /^[A-Za-z0-9_.-]{1,100}$/, STATE = /^[a-z][a-z-]{0,39}$/
 const timestamp = (value) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value) && Number.isFinite(Date.parse(value)) ? value : null
 const integer = (value) => Number.isSafeInteger(value) && value >= 0
 const safePath = (value) => typeof value === 'string' && PATH.test(value) && !value.split('/').includes('..')
@@ -55,7 +58,8 @@ const result = (job, status, reason, detail = {}) => ({ ...baseResult(job), stat
 
 function workflowState(job, snapshot, now) {
   const stream = snapshot.workflows?.[keyFor(job)]
-  if (!stream || stream.status !== 'available') return result(job, 'inaccessible', stream?.reason || 'workflow-evidence-unavailable')
+  // A main revision that could not be read leaves every stream unread; its sanitized code says why.
+  if (!stream || stream.status !== 'available') return result(job, 'inaccessible', stream?.reason || (snapshot.api_error ? `github-api-${snapshot.api_error}` : 'workflow-evidence-unavailable'))
   if (stream.state !== 'active') return result(job, 'inaccessible', 'workflow-not-active')
   const runs = [...stream.runs].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
   // A job skipped in a failed run was blocked by that failure only if it was due then. The newest such run is held
@@ -111,7 +115,9 @@ function workflowState(job, snapshot, now) {
       if (Date.parse(report.value.generated_at) < Date.parse(runAt) - 600000) return result(job, 'missing', 'administration-output-not-bound-to-current-run', detail)
       const repositories = report.value.results.map((row) => row.repository)
       if (!snapshot.targets?.length || new Set(repositories).size !== repositories.length || snapshot.targets.some((target) => !repositories.includes(target)) || repositories.some((target) => !snapshot.targets.includes(target))) return result(job, 'partial', 'administration-repository-inventory-incomplete', detail)
-      if (report.value.results.some((row) => !['current', 'verified', 'excluded'].includes(row.status))) return result(job, 'partial', 'repository-delivery-incomplete', detail)
+      // Which repositories are not delivered, and why, so the warning names them (public fleet names, never a body).
+      const undelivered = report.value.results.filter((row) => !['current', 'verified', 'excluded'].includes(row.status)).map((row) => ({ repository: NAME.test(row.repository || '') ? row.repository : 'unnamed', status: STATE.test(row.status || '') ? row.status : 'unknown', ...(integer(row.pr) && row.pr > 0 ? { pr: row.pr } : {}) }))
+      if (undelivered.length) return result(job, 'partial', 'repository-delivery-incomplete', { ...detail, undelivered: undelivered.slice(0, 30) })
       detail.output_verification = 'durable-administration-report-observed'
       if (report.value.results.every((row) => ['current', 'excluded'].includes(row.status))) return result(job, 'healthy-no-work', 'accepted-views-already-current', detail)
     }
@@ -155,7 +161,7 @@ function heartbeatState(job, snapshot, now) {
   return result(job, beat.status === 'ok' ? 'healthy' : 'failed', beat.status === 'ok' ? 'optional-local-heartbeat-observed' : 'optional-local-adapter-blocked', { last_run_at: at })
 }
 
-const groupStatus = (rows) => !rows.length ? 'not-observed' : rows.every((row) => GOOD.has(row.status)) ? 'healthy' : rows.some((row) => ['failed', 'stale', 'overlong', 'missing', 'never-started'].includes(row.status)) ? 'degraded' : rows.some((row) => row.status === 'budget-paused') ? 'budget-paused' : 'unknown'
+const groupStatus = (rows) => !rows.length ? 'not-observed' : rows.every((row) => GOOD.has(row.status)) ? 'healthy' : rows.some((row) => DEGRADED.has(row.status)) ? 'degraded' : rows.some((row) => row.status === 'budget-paused') ? 'budget-paused' : 'unknown'
 export function evaluateWatchdog(manifest, snapshot, { now = new Date().toISOString(), execution = {} } = {}) {
   validateJobManifest(manifest)
   if (!timestamp(now)) throw failure('invalid-clock')
@@ -165,7 +171,7 @@ export function evaluateWatchdog(manifest, snapshot, { now = new Date().toISOStr
   if (['active-policy-mismatch', 'accounting-unavailable', 'invalid-accounting'].includes(snapshot.budget?.reason)) budget.reason = snapshot.budget.reason
   for (const key of ['limit_microusd', 'liability_microusd', 'routine_liability_microusd', 'review_reserve_microusd', 'available_microusd', 'routine_available_microusd']) if (integer(snapshot.budget?.[key])) budget[key] = snapshot.budget[key]
   if (/^\d{4}-\d\d$/.test(snapshot.budget?.period || '')) budget.period = snapshot.budget.period
-  return { schema_version: 1, repository: manifest.repository, generated_at: now, manifest_sha256: createHash('sha256').update(JSON.stringify(manifest)).digest('hex'), source_revision: SHA.test(snapshot.revision || '') ? snapshot.revision : null, execution_revision: SHA.test(execution.revision || '') ? execution.revision : null, run_id: integer(execution.run_id) && execution.run_id > 0 ? execution.run_id : null, run_attempt: integer(execution.run_attempt) && execution.run_attempt > 0 ? execution.run_attempt : null, event: ['workflow_dispatch', 'schedule'].includes(execution.event) ? execution.event : null, activation: manifest.watchdog.activation, notification_delivery: 'not-enabled', status: groupStatus([...central, ...sources]), central: { status: groupStatus(central) }, required_sources: { status: groupStatus(sources), expected_accounts: sources.length, healthy_accounts: sources.filter((row) => ['healthy', 'healthy-no-work'].includes(row.status)).length }, optional_local: { status: groupStatus(local), affects_central: false }, budget, jobs, limits: ['GitHub platform outages require the separately owned outside observer.', 'Successful workflow execution does not prove application, editorial judgment or improved outcomes.', 'Opaque checkpoints prove acknowledged progress, not account enumeration, run time or complete history.', 'Required source identity and per-account receipt gaps remain visible.'] }
+  return { schema_version: 1, repository: manifest.repository, generated_at: now, manifest_sha256: createHash('sha256').update(JSON.stringify(manifest)).digest('hex'), source_revision: SHA.test(snapshot.revision || '') ? snapshot.revision : null, execution_revision: SHA.test(execution.revision || '') ? execution.revision : null, run_id: integer(execution.run_id) && execution.run_id > 0 ? execution.run_id : null, run_attempt: integer(execution.run_attempt) && execution.run_attempt > 0 ? execution.run_attempt : null, event: ['workflow_dispatch', 'schedule'].includes(execution.event) ? execution.event : null, activation: manifest.watchdog.activation, notification_delivery: 'not-enabled', status: groupStatus([...central, ...sources]), central: { status: groupStatus(central) }, required_sources: { status: sources.length ? groupStatus(sources) : 'none-required', expected_accounts: sources.length, healthy_accounts: sources.filter((row) => ['healthy', 'healthy-no-work'].includes(row.status)).length }, optional_local: { status: groupStatus(local), affects_central: false }, budget, jobs, limits: ['GitHub platform outages require the separately owned outside observer.', 'Successful workflow execution does not prove application, editorial judgment or improved outcomes.', 'Opaque checkpoints prove acknowledged progress, not account enumeration, run time or complete history.', 'Required source identity and per-account receipt gaps remain visible.'] }
 }
 
 /** GET-only GitHub access. Bodies and error strings are never copied into reports. */
@@ -277,20 +283,52 @@ export async function collectWatchdogSnapshot(manifest, { token = process.env.GI
   return snapshot
 }
 
-export function watchdogSummary(report) {
-  return [`# Harness watchdog`, '', `Observed: ${report.generated_at}. Central: ${report.central.status}. Required sources: ${report.required_sources.status} (${report.required_sources.healthy_accounts}/${report.required_sources.expected_accounts} healthy). Optional local adapters: ${report.optional_local.status}; they do not gate central work.`, '', '| Job | Required | Status | Reason |', '| --- | --- | --- | --- |', ...report.jobs.map((row) => `| ${row.id} | ${row.required ? 'yes' : 'no'} | ${row.status} | ${row.reason} |`), '', 'Scheduled hourly at :17 (Krish, 2026-10-23). Notification delivery remains disabled. No source text, model output or provider error body is included.', ''].join('\n')
+const describe = (row) => {
+  const undelivered = Array.isArray(row.undelivered) && row.undelivered.length ? Object.entries(row.undelivered.reduce((by, value) => ({ ...by, [value.status]: [...(by[value.status] || []), value.pr ? `${value.repository} #${value.pr}` : value.repository] }), {})).map(([status, names]) => `${status}: ${names.length > 3 ? `${names.length} repositories` : names.join(', ')}`).join('; ') : ''
+  return `${row.id} is ${row.status} (${row.reason})${undelivered ? `; not delivered: ${undelivered}` : ''}`
+}
+
+/**
+ * Fail only on what was seen to go wrong. A required route the watchdog could not observe, or observed only in part,
+ * is unknown: a warning that names the route and why, and exit 0 unless Krish sets the policy to fail (2026-12-07).
+ * The report itself never reads healthy while anything is unknown.
+ */
+export function watchdogVerdict(report, { unknown = 'warn' } = {}) {
+  if (!['warn', 'fail'].includes(unknown)) throw failure('invalid-unknown-policy')
+  const required = report.jobs.filter((row) => row.required && !GOOD.has(row.status))
+  const degraded = required.filter((row) => DEGRADED.has(row.status)).map(describe)
+  const unobserved = required.filter((row) => !DEGRADED.has(row.status)).map(describe)
+  if (!report.jobs.some((row) => row.required)) unobserved.push('no required route is configured, so nothing was observed')
+  const level = degraded.length ? 'degraded' : unobserved.length ? 'unknown' : 'healthy'
+  return { level, unknown_policy: unknown, exit_code: level === 'degraded' || level === 'unknown' && unknown === 'fail' ? 1 : 0, degraded, unobserved }
+}
+
+const escape = (text) => String(text).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+export function watchdogAnnotations(verdict) {
+  const kind = verdict.level === 'degraded' || verdict.unknown_policy === 'fail' ? 'error' : 'warning'
+  return [...verdict.degraded.map((line) => `::error title=Harness watchdog: degraded::${escape(line)}`), ...verdict.unobserved.map((line) => `::${kind} title=Harness watchdog: unknown, not healthy::${escape(line)}`)].slice(0, 20)
+}
+
+export function watchdogSummary(report, verdict = watchdogVerdict(report)) {
+  const sources = report.required_sources.status === 'none-required' ? 'none required (readers not required, Krish, 2026-11-13)' : `${report.required_sources.status} (${report.required_sources.healthy_accounts}/${report.required_sources.expected_accounts} healthy)`
+  const verdictLine = verdict.level === 'degraded' ? `**Degraded.** The watchdog saw a required route fail, go stale or stop: ${verdict.degraded.join('. ')}.` : verdict.level === 'unknown' ? `**Unknown, not healthy.** The watchdog could not observe everything it needs: ${verdict.unobserved.join('. ')}. ${verdict.unknown_policy === 'fail' ? 'Policy: unknown fails the run.' : 'Policy: unknown warns and does not fail the run (WATCHDOG_UNKNOWN: warn).'}` : '**Healthy.** Every required route has current evidence.'
+  return [`# Harness watchdog`, '', verdictLine, '', `Observed: ${report.generated_at}. Overall: ${report.status}. Central: ${report.central.status}. Required sources: ${sources}. Optional local adapters: ${report.optional_local.status}; they do not gate central work.`, '', '| Job | Required | Status | Reason |', '| --- | --- | --- | --- |', ...report.jobs.map((row) => `| ${row.id} | ${row.required ? 'yes' : 'no'} | ${row.status} | ${row.reason} |`), '', 'Scheduled hourly at :17 (Krish, 2026-10-23). Notification delivery remains disabled. No source text, model output or provider error body is included.', ''].join('\n')
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), flag = (name) => args[args.indexOf(name) + 1]
   try {
     const manifest = JSON.parse(readFileSync(resolve(ROOT, args.includes('--manifest') ? flag('--manifest') : 'config/harness-jobs.json'), 'utf8'))
+    const unknown = process.env.WATCHDOG_UNKNOWN || 'warn'
     const report = evaluateWatchdog(manifest, await collectWatchdogSnapshot(manifest), { execution: { revision: process.env.GITHUB_SHA, run_id: Number(process.env.GITHUB_RUN_ID), run_attempt: Number(process.env.GITHUB_RUN_ATTEMPT), event: process.env.GITHUB_EVENT_NAME } })
+    const verdict = watchdogVerdict(report, { unknown })
+    report.verdict = verdict
     const out = resolve(args.includes('--out') ? flag('--out') : '.watchdog/status.json')
     mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, JSON.stringify(report, null, 2) + '\n')
-    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, watchdogSummary(report))
-    console.log(JSON.stringify({ status: report.status, central: report.central.status, sources: report.required_sources.status, optional_local: report.optional_local.status, jobs: report.jobs.length, notification_delivery: 'not-enabled' }))
-    if (report.status !== 'healthy') process.exitCode = 1
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, watchdogSummary(report, verdict))
+    for (const line of watchdogAnnotations(verdict)) console.log(line)
+    console.log(JSON.stringify({ status: report.status, verdict: verdict.level, unknown_policy: unknown, central: report.central.status, sources: report.required_sources.status, optional_local: report.optional_local.status, jobs: report.jobs.length, notification_delivery: 'not-enabled' }))
+    process.exitCode = verdict.exit_code
   } catch {
     console.error('Harness watchdog could not validate its inputs. No source or error text was emitted.')
     process.exitCode = 1

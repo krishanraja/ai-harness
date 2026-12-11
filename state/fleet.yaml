@@ -36,8 +36,10 @@ repos:
     note: >-
       Stays in this list for parity with the docs steward's fleet.json and so observations that name it stay readable.
 
-  - name: ctrl-mindmake
-    # The live CTRL repository (GitHub id 1418954003). Its canon block stopped at v2026.10.30.1 because canon sync
+  - name: ctrl
+    # The live CTRL repository (GitHub id 1418954003), renamed from ctrl-mindmake by Krish's pick of 2026-11-24.
+    aliases: [ctrl-mindmake]
+    # Its canon block stopped at v2026.10.30.1 because canon sync
     # wrote to mm-ctrl, a former name of OLD-ctrl-mindmake, which Krish excluded (2026-11-24).
     canon_target: AGENTS.md
     entry: CLAUDE.md
@@ -87,8 +89,9 @@ repos:
     entry: AGENTS.md
     rules_files: [AGENTS.md, CLAUDE.md, docs/CAROUSEL-STANDARD.md]
     note: >-
-      Current GitHub identity for the Mindmake Video Engine. Repository-scoped skills
-      under .agents/skills are deliberate and not drift: the engine is client-neutral
+      Make Your Mind Up's one maker (every asset, the cuts, the research library; Ruling, Krish, 2026-11-26,
+      docs/proposals/2026-11-26-one-engine.md). Repository-scoped
+      skills under .agents/skills are deliberate and not drift: the engine is client-neutral
       by design.
 
   - name: contentarchives
@@ -101,12 +104,13 @@ repos:
     note: >-
       Stays in this list for parity with the docs steward's fleet.json and so observations that name it stay readable.
 
-  - name: AEO-Engine
+  - name: answers-engine
+    # Renamed from AEO-Engine by Krish's pick of 2026-11-24; the former name redirects here.
+    aliases: [AEO-Engine]
     checkout: aeo-engine
     canon_target: AGENTS.md
     entry: AGENTS.md
     rules_files: [AGENTS.md, docs/PACKET.md, docs/STATE.md]
-    note: The docs steward fleet spells it AEO-Engine; the repository itself is aeo-engine. Parity is compared case-insensitively rather than one manifest quietly renaming the other.
 
   - name: makeyourmindup
     canon_target: AGENTS.md
@@ -151,7 +155,9 @@ repos:
     rules_files: [AGENTS.md, docs/OWNERS.md]
     note: Mindmake's growth engine. Admitted 2026-10-29 on the same terms as growth-makeyourmindup.
 
-  - name: growth-fulltime
+  - name: growth-full-time
+    # Renamed from growth-fulltime by Krish's pick of 2026-11-24; the former name redirects here.
+    aliases: [growth-fulltime]
     canon_target: AGENTS.md
     entry: AGENTS.md
     rules_files: [AGENTS.md, PLAYBOOK.md]
@@ -186,7 +192,9 @@ repos:
     rules_files: [AGENTS.md, RESUME.md]
     note: The Drive folder record and consent guard. Admitted on the same terms as claude-archive.
 
-  - name: inspirationhouse
+  - name: taste-engine
+    # Renamed from inspirationhouse by Krish's pick of 2026-11-24; the former name redirects here.
+    aliases: [inspirationhouse]
     canon_target: AGENTS.md
     entry: AGENTS.md
     rules_files: [AGENTS.md]
@@ -201,7 +209,9 @@ repos:
     rules_files: [AGENTS.md, docs/STRATEGY.md]
     note: Voice and likeness training library; its North Star is not set yet. Admitted on the same terms as claude-archive.
 
-  - name: krish-raja
+  - name: krishraja-site
+    # Renamed from krish-raja by Krish's pick of 2026-11-24; the former name redirects here.
+    aliases: [krish-raja]
     canon_target: AGENTS.md
     entry: CLAUDE.md
     rules_files: [CLAUDE.md, AGENTS.md]
@@ -253,7 +263,52 @@ repos:
     note: >-
       The fleet's one definition of humour, its prompts, ontology and validators. A registry
       specialist, admitted to the canon sync so the block humour-engine#1 adds stays current
-      (plan step 15). Its North Star is drafted there and waits on Krish.
+      (plan step 15). Its North Star was set by Krish on 2026-11-24 and is not measured until the
+      approved bounded live run and its human evaluation happen (read from humour-engine AGENTS.md and
+      docs/NORTH_STAR.md, 2026-11-29).
+  - name: divergence-engine
+    aliases: [divergent-thinker]
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      Ideas outside the consensus and a free score of sameness, reached through Control Center's
+      engine route. A registry specialist, admitted to the canon sync on the same terms as
+      humour-engine (Ruling, Krish, 2026-11-29). The repository is public, so nothing here or there
+      carries a private figure. Out of the repository administration publisher until Krish accepts
+      it there by name.
+  - name: dothinkdo
+    canon_target: AGENTS.md
+    entry: CLAUDE.md
+    rules_files: [AGENTS.md, CLAUDE.md]
+    note: >-
+      A real organisation brain run the Mindmake way; its North Star lives at
+      brain/org/NORTH-STAR.md. Admitted to the canon sync on the same terms as humour-engine
+      (Ruling, Krish, 2026-11-29). Out of the repository administration publisher until Krish
+      accepts it there by name.
+  - name: software-qa
+    canon_target: AGENTS.md
+    entry: CLAUDE.md
+    rules_files: [AGENTS.md]
+    note: >-
+      The UI library and the build floor every build checks against, and venture QA evidence. A
+      registry specialist and the one specialist that did not carry the canon block, so a session
+      started there never learned the Neighbours rule or the on-call roster. Admitted to the canon
+      sync on the same terms as humour-engine and divergence-engine, at Krish's ask of 2026-12-01
+      that every specialist can be brought into any session. Out of the repository administration
+      publisher until Krish accepts it there by name.
+  - name: ghostwriter
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      The one writer of Krish's first-person long-form and spoken words (his book first, then
+      Mindmake talks, and Make Your Mind Up scripts as content-engine's callee). A private
+      repository built on 2026-12-03; its North Star, set by Krish, is docs/NORTH_STAR.md (book
+      chapters he has locked). Admitted to the canon sync on the same terms as humour-engine, so the
+      block renders into its AGENTS.md by the normal sync and nobody writes it by hand (Ruling, Krish,
+      2026-12-03; docs/proposals/2026-12-03-ghostwriter.md). Out of the repository administration
+      publisher until Krish accepts it there by name.
 
 adapters:
   - id: claude
@@ -292,7 +347,7 @@ machines:
       was idle. 31 root cron entries, 33 gateway jobs, 196 days uptime. It already
       reads the brain and writes to it every 15 minutes and was in no manifest,
       which is why five render logs could die at the 2026-08-29 rebrand and go
-      unnoticed for eleven days. Evidence: state/vps-liveness-audit-2026-09-09.md.
+      unnoticed for eleven days. Evidence: state/history/vps-liveness-audit-2026-09-09.md.
       MOVED 2026-11-14 20:08 UTC: the whole OpenClaw fleet (gateway, 15 jobs, 27
       cron lines, family bots, clock, Heartside) now runs on the worker server
       (Hetzner CPX32, Helsinki); the old box was DELETED the same night on
@@ -409,62 +464,86 @@ surface_contracts:
 #   layer    doctrine | hub | keeper | specialist | service | producer | product
 #   confirm  true where Krish has still to confirm the scope
 #   rename   an approved new name, applied by its own pull request (Krish, 2026-11-24)
+#   figures  private where the repository's money never appears outside its owner: the one home of
+#            that list, read by the strategist (src/scope.ts) and the revenue desk's validate_sheet.py
 registry:
   - name: ai-harness
     scope: in
     layer: doctrine
-    role: The canon. The Ikigai and who Krish is, the contracts, the 34 skills, the council, the insight desk, the brain, this registry.
+    moments: [plan, close]
+    role: The canon. The Ikigai and who Krish is, the contracts, the 35 skills, the council, the insight desk, the brain, this registry.
     capability: Rules, skills, the council and the insight desk for every repository; renders the canon block and the neighbours table.
     call: A pull request here, merged through the judge panel; read any skill with Control Center get_skill.
     when: A rule, skill or contract should change, a correction keeps repeating, a decision needs the council, or a growth engine needs its week's ideas (insight-desk, through get_skill).
   - name: control-center
     scope: in
     layer: hub
+    moments: [plan, check, handoff, close]
     role: Krish's one surface and the clock. The one list, the engine protocol, the North Star readers, the model routes.
-    capability: Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes.
-    call: The engine protocol on your engine's bearer, or the Control Center connector tools (get_venture_state, get_skill, divergent_*, report_to_taste_engine, record_harness_observation).
-    when: Anything needs Krish's yes, a live number, another venture's state, or a paid model route under a cap.
+    capability: Gets a decision in front of Krish, reads any venture's state and number, and runs the humour, divergent and research routes. It also checks words in his name against his voice before they land (check_voice; control-center AGENTS.md, Rulings, Krish, 2026-11-07; read 2026-11-29).
+    call: The engine protocol on your engine's bearer, Control Center /api/divergent/<caller> and /api/humour/<caller>, the fleet model route POST /api/models/<caller> for a repository holding a caller bearer Control Center registered (its callers, models, caps and terms live only in control-center docs/app/everywhere/fleet-models.md, read 2026-12-03; docs/proposals/2026-12-03-fleet-model-route-listed.md), or the Control Center connector tools your session has connected (get_venture_state, get_skill, check_voice, find_research, report_to_taste_engine, record_harness_observation among them). The contract's cloud tool access rules decide which route to try first. A session Krish started from a session move (a brief he copied from Control Center, which offers up to 3 a day, each started only by his own paste) first checks get_session_move is connected and reads the move live with it; the brief, those tools' own descriptions and control-center ADR-046 (read 2026-12-01) are the protocol's one home. It reports its own progress on that move with report_session_move (start, progress, blocked, done) without asking; the contract's Authority section is the one home of that write's terms, and exempts it from approval (Ruling, Krish, 2026-12-02; docs/proposals/2026-12-01-control-center-session-moves.md).
+    first_seen: "2026-11-29"
+    source: "control-center AGENTS.md (one voice check) and api/harness, read 2026-11-29; docs/proposals/2026-11-29-registry-matches-the-repos.md"
+    when: Anything needs Krish's yes, a live number, another venture's state, a paid model route under a cap, or words in his name are about to land; or the session began from a session move's brief, which it reads live first and reports back to at the close, the close being why control-center is on the close line.
   - name: internal-auditor
     scope: in
     layer: keeper
+    moments: [handoff, close]
     role: Keeper of the architecture map. Scores every repository, merges green pull requests, fixes, sweeps, and curates OS > Systems.
-    capability: Fixes code through its fix queue, merges your green pull requests, and routes work to the specialist that should do it.
+    capability: Fixes code through its fix queue, merges your green pull requests, and routes work to the specialist that should do it. It also turns new screenshots in Ventures > Bugs & Issues and Control Center's red Systems items into fix-queue issues in the right repository (Rulings, Krish, 2026-11-23; read from internal-auditor AGENTS.md, 2026-11-29).
     call: Open an issue labelled auditor-fix in your own repository; the fix queue takes it. Read docs/scorecards for where you stand.
     when: Something is broken that this session cannot fix, a red check is not yours, or your repository drifts from the map.
   - name: strategist
     scope: in
     layer: specialist
+    moments: [plan]
     role: The one strategy brain, anchored on the Ikigai. Weekly board through the council, three recovery plays for any U5.
-    capability: Turns a stalled number or an idea into plays and one-week tests, tested against the Ikigai's decision rules.
-    call: It reads every North Star weekly and any U5 within 24 hours; put a decision for the board to Control Center as an engine proposal behind the strategy wall.
-    when: A number is at U4 or U5, growth and product disagree, or an idea needs a test rather than a plan.
+    capability: Turns a stalled number or an idea into plays and one-week tests, tested against the Ikigai's decision rules; and, since 2026-11-28, builds the strategy argument for a venture (positioning, the value proposition's argument, an offer or price to test) and qualifies every MVP before it gets a week of build. It ends in a test Krish approves and a verdict read from the venture's own number, never in a document. It writes no final words or designs and replaces neither strategy-brief nor the producers (widened from stalled numbers and ideas only, Ruling, Krish, 2026-11-28; docs/proposals/2026-11-28-strategist-on-demand.md; route and gate at krishanraja/strategist b163cd7, read 2026-11-28).
+    call: Attach krishanraja/strategist and follow its AGENTS.md, "Using the strategist from any session"; an MVP card is proposed in a pull request there and reaches Krish as an engine proposal behind the strategy wall, and a passing gate is never his yes. It also reads every North Star weekly and any U5 within 24 hours.
+    when: A number is at U4 or U5; an idea or MVP needs a test rather than a plan; or a venture's positioning, value proposition, offer or price needs its argument and test before the producers write or design it.
   - name: divergence-engine
     scope: in
     layer: specialist
+    moments: [plan, check]
     role: Ideas outside the consensus, and a free score of how familiar any output is.
     capability: Scores a draft or a plan for sameness for free, and maps or challenges an angle (paid, capped).
-    call: Control Center /api/divergent/<caller>, or the connector tools divergent_score and divergent_record (free) and divergent_run (paid, capped), in your own namespace. Its package and the canon's Divergence rule still call it divergent-thinker; it is the same repository until the rename lands.
-    when: The canon's Divergence rule says when.
-    rename: The package and the canon call it divergent-thinker; both become divergence-engine.
+    aliases: [divergent-thinker]
+    call: Control Center /api/divergent/<caller>, or the connector tools divergent_score and divergent_record (free) and divergent_run (paid, capped) where your session has them connected, in your own namespace.
+    when: A number is at U4 or U5 with nothing proposed, ideas keep coming back the same, an angle is about to be committed, or a draft feels familiar (the canon's Divergence rule, restated here so the row carries its own trigger). Score and record first (free); map or challenge only under the caps.
   - name: humour-engine
     scope: in
     layer: specialist
+    moments: [check]
     role: The fleet's one definition of humour, its prompts, ontology and validators.
-    capability: Makes copy funny the way Krish means it, and checks a joke against the definition.
+    capability: Reads any text for whether it lands as humour, by which mechanism, on which exact words and what context, and how sure anyone can be. It never writes, rewrites or approves copy; each caller keeps its own taste (read from humour-engine README and AGENTS.md rule 2, 2026-11-29). Supersedes "Makes copy funny the way Krish means it", which described something the repository never did, so no working route was retired (docs/proposals/2026-11-29-registry-matches-the-repos.md).
+    first_seen: "2026-11-29"
+    source: "humour-engine README.md (its diagram: never picks a house style or writes jokes) and AGENTS.md rule 2, read 2026-11-29"
     call: Control Center /api/humour/<caller> or the engine route /api/growth/engines/<slug>/humour, or the pinned package.
-    when: Public copy should land with humour, or a line needs a humour check before it goes out.
-  - name: AEO-Engine
+    when: A line meant to be funny is about to go out, two versions of a joke need comparing, or public copy should be checked for how its humour reads.
+  - name: answers-engine
+    aliases: [AEO-Engine]
     scope: in
     layer: specialist
+    moments: [plan]
     venture: mindmake
     role: The one AI-answers specialist for every venture.
     capability: Tells a venture whether AI assistants cite it first for its buyers' questions, and which pages to win.
     call: POST /api/growth/engines/<slug>/answers with your product's buyer questions; read your standing in your directive's ai_answers.
     when: You need to know how AI assistants answer your buyers, or which cited pages are worth winning.
-    rename: answers-engine
+  - name: ai-observatory
+    scope: in
+    layer: specialist
+    moments: [plan, close]
+    role: The one reader of where AI is going, and the one maker and scorer of dated calls about it. A private repository, krishanraja/ai-observatory, created 2026-12-03; its weekly job has run live since 2026-12-03 (a reading every Monday, served as ai_trends); its calls start once a series has four clean weeks of collection.
+    capability: Reads the fleet's dated AI observations and numeric series (stored in Control Center's trend tables, never its own copy) into one weekly reading across six domains, and makes dated, scored calls on fixed external series, each scored against a frozen "trend continues" baseline. Calls are internal only and seen by leaders, the strategist and Krish, never published. Private inputs arrive as counts and metadata only. It never sends, posts or spends, and only Krish's tap records a ruling on a call (Rulings, Krish, 2026-12-03; docs/proposals/2026-12-03-ai-observatory.md).
+    call: Read the ai_trends field Control Center serves in your engine context (behind features.ai_trends; full text only to private engines, counts and momentum to public ones). Post dated observations and numeric measurements through Control Center's one trend ingest route on your own caller bearer (the fleet model route's gate), POST /api/trends/<caller> with observations and measurements, with ids, links, dates and counts and never verbatim text from a public runner. The route and the trend tables went live on 2026-12-03 (control-center#1076, applied and read back); the first reading was served as ai_trends the same day, by the access rule above (control-center#1079 and control-center#1080, ai-observatory#1 and ai-observatory#2). Before a series has 26 backfilled points and 4 clean weeks there are no calls (the proposal's call rules). Supersedes the wording merged in krishanraja/ai-harness#351.
+    first_seen: "2026-12-03"
+    source: "docs/proposals/2026-12-03-ai-observatory.md, from the observatory plan Krish approved on 2026-12-03; repository created 2026-12-03"
+    when: A decision needs where AI is going, a dated trend, or a scored call; or, at the close, a session collected a dated AI observation or a number that belongs in the trend record.
   - name: filearchives
     scope: in
     layer: specialist
+    moments: [handoff]
     role: Krish's folder record and consent guard, and custodian of the files that matter most.
     capability: Follows every Drive and dev folder by id, and protects the Ikigai and its doctrine from being moved, renamed or changed without his ruling.
     call: Report a folder change with its tools/report_folder_change.ps1; its protected files are in policy/protected-files.json.
@@ -472,14 +551,15 @@ registry:
   - name: software-qa
     scope: in
     layer: specialist
-    confirm: true
-    role: Code and UI quality checks (to be confirmed against its own README).
-    capability: A QA pass on code and UI (its route is not yet read from its own README).
-    call: Not recorded yet. Until it is, open an auditor-fix issue in your own repository and the internal auditor routes the QA work.
-    when: A fix touches code or UI that needs a QA pass beyond the repository's own checks.
+    moments: [make, check]
+    role: The standards engine for building, and evidence for a venture's journeys and North Star counter (source, its AGENTS.md, README, docs/BUILD-FLOOR.md and ui-library at the change that adds them, read 2026-11-27).
+    capability: Holds the UI library every build may use (vividsites components, Krish's own saves and 21st.dev's Popular and Featured components, each with what it is for and its floor result), runs the build floor on any codebase (a static scan that names each anti-default and accessibility lead with the doctrine it comes from) and renders a venture's surfaces at seven phone and desktop sizes into a contact sheet. It is the executable layer of the experience quality contract and owns no taste, approval or gate of its own. For ventures with an adapter it also checks journeys and the North Star counter and hands the evidence to the owners who already decide (ctrl-check for CTRL review, ux-testing-agent for app QA). Replaces the 2026-11-25 row (docs/proposals/2026-11-27-software-qa-build-floor.md).
+    call: Attach the repository to the build session, or clone it beside the project, and follow its AGENTS.md; choose components from ui-library/INVENTORY.md, then run npm run floor:scan -- <your src> --gate and render the surfaces before presenting. This reads and runs locally and writes nothing outside the session. Its CI qa-manual workflow is still dispatched only by the internal auditor's specialist routing; a session opens an auditor-fix issue in its own repository instead.
+    when: Any session about to build or change something a person will look at or touch, before writing UI from scratch and again before presenting it; and a venture with a software-qa adapter changes its journeys or North Star counter and its owners need evidence beyond the repository's own checks.
   - name: sendlinks
     scope: in
     layer: service
+    moments: [handoff]
     role: Tracked file links.
     capability: Sends one of Krish's files as a link that says when it was opened.
     call: The Control Center connector make_send_link and read_send_link.
@@ -487,46 +567,66 @@ registry:
   - name: content-watcher
     scope: in
     layer: service
+    moments: [plan, make]
     venture: publication
     aliases: [video-compression]
-    role: Turns pasted links and screenshots into readings in Krish's inspiration folders.
-    capability: Reads a pasted post or screenshot and files the reading.
-    call: Control Center's inspiration queue, or content-engine api/watch.
-    when: A link or screenshot should become a reading Krish can use.
-  - name: inspirationhouse
+    role: Turns pasted links and files dropped in Krish's inspiration folders into readings, and is the fleet's one media fetcher.
+    capability: Reads a pasted post link, or a file dropped in the Inspiration folders (screenshots included), into a text reading and files it. It also fetches a post's media or audio for another repository (content-watch fetch, content-watch audio), the route music-watcher's AGENTS.md already sends sessions to (read from content-watcher AGENTS.md and docs/FALLBACKS.md, 2026-11-29; the build Krish asked for on 2026-10-24). It transcribes a recording of people talking into a named-speaker transcript on the machine that holds it, local only and filing nothing (`content-watch transcribe`; README "Transcribing a conversation", read 2026-12-04); docs/proposals/2026-12-04-voice-tools-in-the-registry.md).
+    call: Control Center's inspiration queue, or content-engine api/watch, for a reading; for media or audio, run content-watch on the machine that holds the file (docs/FALLBACKS.md lists each platform's route); for a transcript, `content-watch transcribe <file> --speakers N` there too (content-watcher AGENTS.md says where and how on each machine).
+    first_seen: "2026-11-29"
+    source: "content-watcher AGENTS.md and docs/FALLBACKS.md, music-watcher AGENTS.md (Getting audio and media), read 2026-11-29"
+    when: A link or screenshot should become a reading Krish can use, you need a post's media or audio, or a private recording of people talking needs a transcript.
+  - name: taste-engine
+    aliases: [inspirationhouse]
     scope: in
     layer: service
+    moments: [make, close]
     role: The taste ledger.
-    capability: Holds Krish's approved taste rules, by venture, and records each preference he states.
+    capability: Holds Krish's approved taste rules, by venture, and records each preference he states. It proposes rules from his own words, and only he approves them (read from taste-engine AGENTS.md rule 5, 2026-11-29).
     call: get_approved_taste and report_to_taste_engine through the Control Center connector.
     when: Before writing or designing for Krish, and whenever he states a preference.
-    rename: taste-engine
   - name: krish-clone
     scope: in
     layer: service
+    moments: [make, check]
     role: Krish's voice and likeness library.
-    capability: Supplies approved voice and likeness material for content.
-    call: content-engine's takes intake (board/_takesIn.ts).
-    when: A piece needs Krish's approved voice or likeness.
+    capability: Holds the one registry of synthetic Krish voices and likenesses he approved (bound by sha256 and his words), and judges any generator's stills or video against his own photos (read from krish-clone docs/REGISTRY.md and AGENTS.md, 2026-11-29). It also gates every generated voice take against his real clips before he hears it (`clone gate`, identity and delivery checks, each take report carrying its file and sha256; krish-clone docs/GATE.md, read 2026-12-04; docs/proposals/2026-12-04-voice-tools-in-the-registry.md). It reads krish-voice before any words a synthetic voice of his will say, through its pinned pointer `live/krish-voice.json`, checks the voice session's reading script against the kill list, and lets a registered synthetic voice speak only text whose `check_voice` pass is bound to it by sha256 (Ruling, Krish, 2026-12-10; docs/proposals/2026-12-10-voice-at-the-right-moment.md). Supersedes the route "content-engine's takes intake (board/_takesIn.ts)"; that intake only quotes this registry's rule to a session, so the registry is the source and the intake keeps working (docs/proposals/2026-11-29-registry-matches-the-repos.md).
+    call: Read config/synthetic-approvals.json live from main (docs/REGISTRY.md), as content-engine's ve lint does; run `clone likeness --real <his photos> --clone <generated>` on his machine; for voice takes, `clone gate --real <his clips> --takes <folder> --out <a folder outside the repository>` on his machine before a clone take is ingested, whose `gate-report.json` content-engine's `ve ingest` and `ve file` read as the piece's `clone-gate.json` and use to refuse a failed take, whatever the report's `trusted` field says about calibration against his labels (docs/GATE.md). Krish approves each entry on his own say-so whenever one is proposed (Ruling, Krish, 2026-11-15, in docs/REGISTRY.md); every ElevenLabs or HeyGen call needs his yes first (krish-clone AGENTS.md).
+    first_seen: "2026-11-29"
+    source: "krish-clone docs/REGISTRY.md, AGENTS.md and content-engine apps/control-plane/api/board/_takesIn.ts, read 2026-11-29"
+    when: Before any synthetic voice or face of Krish is generated, used or filed, and whenever a new generator is tried on his likeness.
   - name: content-engine
     scope: in
     layer: producer
+    moments: [plan, make]
     venture: publication
-    role: Make Your Mind Up's hero assets, the video engine, the research library.
-    capability: Makes finished articles, cuts, thumbnails and covers, and finds or files research.
+    role: Make Your Mind Up's one maker, the video engine, the research library.
+    capability: Makes every Make Your Mind Up asset (articles, cuts, carousels, memes, Notes, captions, covers and thumbnails), not only the hero pieces, since 2026-11-26 (Ruling, Krish, 2026-11-26; docs/proposals/2026-11-26-one-engine.md), and finds or files research.
     call: Control Center's ideas gate; find_research and add_piece_material for the research library.
     when: A Make Your Mind Up piece is made, or research should be found before paying for it.
+  - name: ghostwriter
+    scope: in
+    layer: producer
+    moments: [make]
+    role: The one writer of Krish's first-person long-form and spoken words, his book first. A private repository.
+    capability: Plans, drafts, gates and revises words in Krish's own first person and humour, from his own recorded words and audited facts only. His book (chapters, the publisher-grade proposal and the interview questions that feed them), Mindmake keynotes, workshops, sales tracks and webinars, and Make Your Mind Up video scripts as content-engine's callee. A plan or text binds only to his typed approval words against the sha256 he saw. It drafts and never publishes, sends, posts or spends; krish-voice validates its final prose (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-ghostwriter.md). It reads krish-voice before planning and before its gates, through its pinned pointer `live/krish-voice.yaml`, runs `check_voice` on each format's channel and stops when the check cannot run (Ruling, Krish, 2026-12-10; docs/proposals/2026-12-10-voice-at-the-right-moment.md).
+    call: Attach krishanraja/ghostwriter and follow its AGENTS.md; `npx tsx src/cli.ts` lists its commands (formats, resolve, gate, lock, status, interview). Its drafts and locks reach Krish on Control Center's one list. content-engine's make-piece Scripts step calls it for a Make Your Mind Up script only once one ghostwriter script has passed every content-engine gate and Krish has approved it; until then that step writes the scripts as it does today.
+    first_seen: "2026-12-03"
+    source: "ghostwriter AGENTS.md, NOW.md, formats/ and src/cli.ts at its first build, read 2026-12-03; docs/proposals/2026-12-03-ghostwriter.md"
+    when: Any words in Krish's own first person that are long-form or spoken (the book, a Mindmake keynote, workshop, sales track or webinar), or a Make Your Mind Up script once content-engine's switch-over has passed. Correspondence, posts, comments and captions stay with krish-voice and ad-copywriter.
   - name: growth-makeyourmindup
     scope: in
     layer: producer
+    moments: [plan]
     venture: publication
     role: Make Your Mind Up growth.
-    capability: Posting, carousels, memes, Notes and subscriber growth for Make Your Mind Up.
+    capability: Posting, scheduling, distribution, measurement and subscriber growth for Make Your Mind Up; makes no assets. Since 2026-11-26, replacing its carousels, memes and Notes (Ruling, Krish, 2026-11-26; docs/proposals/2026-11-26-one-engine.md).
     call: Control Center dispatch on its own bearer; Krish instructs it with his Instruct press.
     when: Make Your Mind Up needs reach or subscribers.
   - name: growth-mindmake
     scope: in
     layer: producer
+    moments: [plan]
     venture: mindmake
     role: Mindmake growth.
     capability: Outreach rows, pitches, visibility, guests and events for Mindmake.
@@ -535,23 +635,26 @@ registry:
   - name: growth-heartside
     scope: in
     layer: producer
+    moments: [plan]
     venture: heartside
     role: Heartside growth.
     capability: Organic sales growth for Heartside.
     call: Control Center dispatch on its own bearer.
     when: Heartside needs organic sales.
-  - name: growth-fulltime
+  - name: growth-full-time
+    aliases: [growth-fulltime]
     scope: in
     layer: producer
+    moments: [plan]
     venture: full_time
     role: Full Time growth.
     capability: Growth for Full Time.
     call: Control Center dispatch on its own bearer.
     when: Full Time needs growth.
-    rename: growth-full-time
   - name: growth-legibility
     scope: in
     layer: producer
+    moments: [plan]
     venture: legibility
     role: Legibility growth.
     capability: Weekly builders and outreach for Legibility.
@@ -559,13 +662,15 @@ registry:
     when: Legibility needs builders.
   - name: mindmake
     scope: in
+    figures: private
     layer: product
     venture: mindmake
     role: mind/make, the company site.
     capability: The company's public site.
     call: Its own repository's issues; the fix queue takes auditor-fix.
     when: The company site changes.
-  - name: ctrl-mindmake
+  - name: ctrl
+    aliases: [ctrl-mindmake]
     scope: in
     layer: product
     venture: mm_ctrl
@@ -573,7 +678,6 @@ registry:
     capability: CTRL, the product.
     call: Its own repository's issues; the fix queue takes auditor-fix.
     when: CTRL changes.
-    rename: ctrl
   - name: heartside
     scope: in
     layer: product
@@ -622,15 +726,16 @@ registry:
     capability: The Pulse product.
     call: Its own repository's issues; the fix queue takes auditor-fix.
     when: Pulse changes.
-  - name: krish-raja
+  - name: krishraja-site
+    aliases: [krish-raja]
     scope: in
+    figures: private
     layer: product
     venture: mindmake
     role: krishraja.com, Krish's own site.
     capability: Krish's public site and its enquiries.
     call: Its own repository's issues; the fix queue takes auditor-fix.
     when: Krish's site changes.
-    rename: krishraja-site
   - name: fractionl-circle
     scope: dormant
     venture: fractionl_circle
@@ -638,15 +743,18 @@ registry:
   - name: claude-archive
     scope: in
     layer: service
+    moments: [plan]
     role: Where Claude session histories go, mainly to power learnings (Krish, 2026-11-24).
     capability: The history of past Claude sessions, the raw material for what the fleet has learned.
     call: Read only. The internal auditor reads it to keep the learnings fresh; read it the same way, never write to it.
     when: You need what earlier sessions tried, decided or learned.
-  - name: hunter
+  - name: personal-hunter
     scope: personal
+    aliases: [hunter]
     role: Krish's job search.
   - name: dothinkdo
     scope: in
+    figures: private
     layer: product
     venture: mindmake
     role: A real-life organisation brain in action (Krish, 2026-11-24).
@@ -655,18 +763,23 @@ registry:
     when: You need evidence of how the approach works inside a real organisation.
   - name: dothinkdo-skills
     scope: in
+    figures: private
     layer: product
     venture: mindmake
     role: The skills that organisation brain runs on (Krish, 2026-11-24).
     capability: The skills a real organisation runs on, built the Mindmake way.
     call: Its own repository's issues; the fix queue takes auditor-fix.
     when: You need a skill pattern already proven in a live organisation.
-  - name: compound-finances
+  - name: personal-compound-finances
     scope: personal
+    aliases: [compound-finances]
+    figures: private
     role: Private finances.
   - name: music-watcher
     scope: in
     layer: service
+    moments_exempt: >-
+      Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.
     role: >-
       trackcard, the Music Brains and the production engine. In the fleet machinery by Krish's
       choice on 2026-11-24, for its engines and his move into creative work, knowing the Ikigai's
@@ -678,10 +791,16 @@ registry:
       `trackcard analyze <file.wav>` from its package, on the machine that holds the audio; its approved
       taste is read only, never written.
     when: >-
-      You need an audio file measured, music or a sound bed chosen against measured taste, or a pattern
-      for learning someone's taste only from what they approve.
-  - name: lorimer-pc-backup
+      Krish's own music: an audio file or bounce to measure, a bounce that needs its next move in the
+      production engine, or a pattern for learning someone's taste only from evidence they approve. The
+      Ikigai's rule 8 protects music, so music stays his own and never becomes a venture's work (read from
+      skills/krish-principles/references/ikigai-v5.md and music-watcher AGENTS.md, 2026-11-29; what it supersedes, and why
+      the taste-learning trigger and the production engine stay, is in docs/proposals/2026-11-29-registry-matches-the-repos.md).
+    first_seen: "2026-11-29"
+    source: "skills/krish-principles/references/ikigai-v5.md rule 8 and music-watcher AGENTS.md, read 2026-11-29; supersedes the trigger that offered music or a sound bed chosen against measured taste"
+  - name: personal-lorimer-pc-backup
     scope: personal
+    aliases: [lorimer-pc-backup]
     role: A backup of the Lorimer PC.
   - name: higgsfield-generator
     scope: unplaced

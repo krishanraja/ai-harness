@@ -28,7 +28,7 @@ const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
 const names = (rows) => rows.map((r) => r.name)
 
-// ------------------------------------------------ the live fleet configuration
+// the live fleet configuration
 const mindmake = fleet.repos.find((r) => r.name === 'mindmake')
 assert(mindmake, 'mindmake must stay in state/fleet.yaml for parity with the docs steward fleet')
 assert.equal(mindmake.canon_sync, false, 'mindmake must carry canon_sync: false')
@@ -41,7 +41,7 @@ for (const r of canonExcludedRepos(fleet)) assert.match(String(r.canon_sync_reas
 assert(names(canonSyncRepos(fleet)).includes('ai-harness'), 'the canon repository is never exempt from its own treatment')
 assert.deepEqual(canonSyncProblems(fleet), [], 'the live flags are well formed')
 
-// ------------------------------------------------------ the flag fails closed
+// the flag fails closed
 assert.equal(isCanonSynced({ name: 'a' }), true, 'no flag means synced')
 assert.equal(isCanonSynced({ name: 'a', canon_sync: true }), true)
 assert.equal(isCanonSynced({ name: 'a', canon_sync: 'no' }), true, 'only the boolean false excludes')
@@ -50,7 +50,7 @@ assert.equal(canonSyncProblems({ repos: [{ name: 'a', canon_sync: 'no' }] }).len
 assert.equal(canonSyncProblems({ repos: [{ name: 'a', canon_sync: false }] }).length, 1, 'an exclusion with no reason is a validator failure')
 assert.deepEqual(canonSyncProblems({ repos: [{ name: 'a', canon_sync: false, canon_sync_reason: 'Ruling' }] }), [])
 
-// --------------------------------------------- the real reconciler, no network
+// the real reconciler, no network
 const NO_NETWORK = 'data:text/javascript,globalThis.fetch=async()=>{throw new Error("network blocked by test-canon-sync")}'
 const run = (...args) => spawnSync(process.execPath, ['--import', NO_NETWORK, join(HARNESS, 'scripts/reconcile.mjs'), ...args], {
   cwd: HARNESS,

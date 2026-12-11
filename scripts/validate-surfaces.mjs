@@ -45,7 +45,7 @@ const read = (rel) => readFileSync(join(HARNESS, rel), 'utf8')
 const fleet = parseYaml(read('state/fleet.yaml'))
 const paths = parseYaml(read('contract/paths.yaml'))
 
-// -------------------------------------------------------------- block length
+// block length
 for (const repo of fleet.repos) {
   const block = renderBlock(repo)
   const lines = block.split('\n').length
@@ -58,7 +58,7 @@ for (const repo of fleet.repos) {
 }
 O(`canon block renders and self-verifies for ${fleet.repos.length} repos, longest under ${MAX_BLOCK_LINES} lines`)
 
-// ------------------------------------------------------- canon sync exclusions
+// canon sync exclusions
 // A repository can stay in the fleet (for steward parity and the observer)
 // while being out of the canon rollout. The flag must be a real boolean and an
 // exclusion must say why, or a typo could quietly drop a repository from the
@@ -72,7 +72,7 @@ O(`canon block renders and self-verifies for ${fleet.repos.length} repos, longes
   }
 }
 
-// ------------------------------------------------------------------ adapters
+// adapters
 const REQUIRED = ['krish-operating-contract.md', 'skill-routing-contract.md', 'krish-principles', 'strategy-brief', 'verification-loop']
 for (const a of fleet.adapters) {
   const abs = join(HARNESS, a.output)
@@ -83,7 +83,7 @@ for (const a of fleet.adapters) {
 }
 O(`${fleet.adapters.length} adapters present, each carrying all ${REQUIRED.length} required references`)
 
-// ------------------------------------------------ paths.yaml covers everything
+// paths.yaml covers everything
 const named = Object.keys(paths.roots)
 for (const [id, s] of Object.entries(paths.surfaces)) {
   for (const n of named) if (!(n in s)) F(`surface ${id} does not define the named root ${n}`)
@@ -105,7 +105,7 @@ for (const [id, s] of Object.entries(paths.surfaces)) {
 }
 O(`${Object.keys(paths.surfaces).length} surfaces define all ${named.length} named roots`)
 
-// --------------------------------------------- no absolute paths in the canon
+// no absolute paths in the canon
 const canonFiles = []
 const walk = (dir) => {
   for (const e of readdirSync(join(HARNESS, dir))) {
@@ -123,7 +123,7 @@ for (const f of canonFiles) {
 }
 O(`${canonFiles.length} canon files carry no machine-specific absolute path`)
 
-// ----------------------------------------------------------------- no em dash
+// no em dash
 // Written as an escape rather than the character itself so this file obeys the
 // rule it enforces. brain/ holds authored instructions and inert source evidence.
 // Only exact observation-ledger reconstructions qualify as source data; accepted
@@ -148,7 +148,7 @@ for (const f of [...canonFiles, ...brainFiles, ...fleet.adapters.map((a) => a.ou
 }
 O(`em dash policy valid for authored canon, templates, adapters and accepted knowledge; inert source observations are data`)
 
-// --------------------------------------------------- provenance on every rule
+// provenance on every rule
 // Every rule in both contracts, and every chapter of every skill, must have an
 // entry in brain/rules.yaml carrying its hash and where it came from. Without
 // this, "who decided this and when" is unanswerable for almost the whole canon,
@@ -162,7 +162,7 @@ if (!existsSync(join(HARNESS, 'brain/rules.yaml'))) {
   if (!problems.length) O(`${counts.contract_rules} contract rules and ${counts.skill_sections} skill chapters each carry a hash and a source`)
 }
 
-// ------------------------------------------------ two live rules, one meaning
+// two live rules, one meaning
 // The memory doctrine puts conflict detection at write time first on its list
 // of underused techniques, and brain/stores.yaml already records the concrete
 // instance: the em dash rule is live in the canon AND live in the abandoned
@@ -202,7 +202,7 @@ if (!existsSync(join(HARNESS, 'brain/rules.yaml'))) {
   if (!pairs.length) O(`no live rule in one contract restates a live rule in the other above the 70 percent overlap bar (${rules.length} rules compared)`)
 }
 
-// ------------------------------------------------------- the registry and its table
+// the registry and its table
 // Every canon surface has a registry row, every in-scope row says what it can do,
 // how to call it and when, and the neighbours table is the registry's rendering
 // (Krish, 2026-11-24). scripts/render-capabilities.mjs holds the rules.
@@ -217,7 +217,7 @@ if (!existsSync(join(HARNESS, 'brain/rules.yaml'))) {
   else O(`registry: ${(fleet.registry || []).length} repositories, ${(fleet.registry || []).filter((r) => r.scope === 'in').length} in the OS, neighbours table current`)
 }
 
-// ------------------------------------------------- fleet parity with the docs steward
+// fleet parity with the docs steward
 const fleetJsonPath = flag('--fleet-json')
   || [join(HARNESS, 'docs/steward/fleet.json')].find((p) => existsSync(p))
 if (!fleetJsonPath || !existsSync(fleetJsonPath)) {
@@ -233,7 +233,7 @@ if (!fleetJsonPath || !existsSync(fleetJsonPath)) {
   O(`repo parity with docs/steward/fleet.json: ${docsNames.size} steward repos, ${hereNames.size} harness surfaces`)
 }
 
-// ------------------------------------------------------------- one fleet list
+// one fleet list
 //
 // state/fleet.yaml is the only list of repositories (Ruling, Krish, 2026-10-22:
 // one system, one writer per fact). Every other list that names the fleet is
@@ -262,7 +262,7 @@ if (!fleetJsonPath || !existsSync(fleetJsonPath)) {
   O(`one fleet list: ${fleet.repos.length} repos in state/fleet.yaml agree with the steward, the central steward, the publisher (${policy.targets.length} targets, ${policy.excluded.length} excluded) and its profiles`)
 }
 
-// ------------------------------------------------ blocks in the checkouts, if present
+// blocks in the checkouts, if present
 const reposRoot = flag('--repos-root') || join(HARNESS, '..')
 let checked = 0
 for (const repo of fleet.repos) {
@@ -278,7 +278,7 @@ for (const repo of fleet.repos) {
 }
 if (checked) O(`${checked} checked-out repos carry a parseable canon block`)
 
-// --------------------------------------------------------------------- report
+// report
 for (const m of ok) console.log(`ok    ${m}`)
 for (const m of warn) console.log(`warn  ${m}`)
 for (const m of fail) console.error(`FAIL  ${m}`)

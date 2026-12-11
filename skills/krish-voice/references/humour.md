@@ -14,15 +14,20 @@ Read this table first. If the work is not in an allowed row, this file does not 
 
 | Surface | Use |
 |---|---|
-| Mindmake: the advisory, its site, sales pages, decks, workshops and anything sold under the Mindmake name | **Never.** |
+| Mindmake: the advisory, its site, sales pages, sales tracks, decks and slides (a keynote's, workshop's or webinar's slides and a workshop's exercise sheets included) and anything else sold under the Mindmake name | **Never.** |
+| Mindmake keynotes, workshops and webinars: the words Krish speaks (their slides take the Never row above) | **Selective**: deadpan, self-deprecation and analogy only (below). Ruling (Krish, 2026-12-03, ghostwriter proposal ruling 4) for keynotes and webinars; R22 for workshops. |
+| Krish's book (written by ghostwriter, under his byline in its own section of makeyourmindup.ai) | **Full**: genuinely funny, under the Kind and Rigour rules (below). Ruling (Krish, 2026-12-03). |
 | Outbound email of any kind: Krish's Gmail, Jonny's emails in his style, cold outreach, follow-ups, sequences | **Never.** |
 | Make Your Mind Up, the publication (venture `publication`: its articles, scripts, captions, carousels and Substack) | **Integrated**, under its house register (below). |
 | Heartside (venture `heartside`) | **Full**, every trait below. |
 | Full Time (venture `full_time`) | **Full**, every trait below. |
 | A first message or form from Krish to a named person: a DM, a contact or pitch form, a co-host or guest invite (not email) | **First impression** (below). Ruling (Krish, 2026-11-18). |
 | Krish's personal LinkedIn | **Selective**, rarely and lightly (below). This includes his comments on LinkedIn. |
+| Krish's own original posts on X and TikTok | **Lively**: more than his LinkedIn, less than Heartside (below). Ruling (Krish, 2026-12-10). |
 | A comment or reply on someone else's post, from Heartside, Full Time, Make Your Mind Up, or Krish's X and other personal socials apart from LinkedIn | **Comment rules** (below). |
-| Anything else (Legibility, CTRL, Pulse, Signal & Noise, original posts on his other personal socials, a venture not named here) | **Not ruled.** Do not apply it. Ask Krish before using it. |
+| Anything else (Legibility, CTRL, Pulse, Signal & Noise, original posts on his personal socials other than LinkedIn, X and TikTok, a venture not named here) | **Not ruled.** Do not apply it. Ask Krish before using it. |
+
+The Kind Rule and the Rigour Rule (`voice-doctrine.md`, Canon voice rules) hold on every row. How the Mindmake rows came to read as they do (the 10 Nov table, ruling 4 of 2026-12-03 and R22) is in `docs/proposals/2026-12-03-ghostwriter.md`.
 
 When one piece crosses surfaces, for example a publication article quoted in a Mindmake email, the stricter row wins. A message or form that sells Mindmake still follows the Mindmake row. A first message sent as a LinkedIn DM takes the first impression row, not the LinkedIn row, which covers his posts and comments.
 
@@ -47,7 +52,7 @@ Read the house register live in `content-corpus` first. It governs, including it
 Ruling (Krish, 2026-11-18): "extend the humour ruling to messages and forms too, I want to express personality, enthusiasm, hilarity, fun and a epic positive energy in the first impression, but not in a fake way - very me, and very positive about my mission of helping people to not feel left behind, and make it easy to grasp complex things".
 
 - Lead with real energy: personality, enthusiasm and fun from the first line. A flat, careful note is the failure here.
-- It must sound like him, not like a hype template. Use his measured moves first (`voice-profile.md`, self-deprecation then dry irony) and his own words where they fit. Forced exclamation, emoji runs and stock excitement are fake, so cut them.
+- It must sound like him, not like a hype template. Use his measured moves first (`voice-profile.md`, self-deprecation then dry irony) and his own words where they fit. Forced exclamation, emoji runs and stock excitement are fake, so cut them; one exclamation mark at most (Ruling, Krish, 2026-12-10).
 - Aim the joke at the topic, the situation or at Krish himself, never at the recipient or their work. Precise cruelty has no target in a first message.
 - Point the positive energy at the mission: helping people not feel left behind, and making complex things easy to grasp. The joke serves that point; it never replaces it.
 - The pitch method still holds: one offer, one ask, at most one question, inside the cold length band. A joke never costs the ask its clarity.
@@ -56,6 +61,26 @@ Ruling (Krish, 2026-11-18): "extend the humour ruling to messages and forms too,
 - Outbound email is not covered by this row and stays **Never** (Ruling, Krish, 2026-11-10).
 - The channel is part of the draft. Take it from the route's confirmed kind (`evidence-research`, contact route), not from a research note. When the route changes, form to email or email to form, write the piece again in the other register: an email is not the form draft with its jokes cut, and a form is not the email with jokes added.
 
+## Mindmake keynotes, workshops and webinars: selective
+
+Ruling (Krish, 2026-12-03): Mindmake keynotes and webinars become Selective, with deadpan, self-deprecation and analogy; sales tracks and slides stay Never. Ruling R22 the same day adds workshops: the words he speaks there are Selective, while a workshop's slides and exercise sheets stay Never. ghostwriter writes these talks and its format files carry the row; this section is the rule they read.
+
+- Only the words Krish speaks. Slides, handouts and anything on screen stay **Never**, and so does any part of the talk that sells, prices or makes an offer.
+- Three moves only: deadpan (trait 1, at its lightest), self-deprecation first (`voice-profile.md`, item 4), and an analogy that maps exactly (the doctrine's Analogy bank; a costume metaphor fails).
+- Rare and light. Most sections need none; when it's in doubt, leave it out.
+- No precise cruelty (trait 2), no escalation (trait 4) and no extended intellectual stupidity (trait 3).
+- Never at the room, a client or a named person (the Kind Rule), and the joke is never the finding (the Rigour Rule).
+
+## Krish's book: full
+
+Ruling (Krish, 2026-12-03): the book is "Genuinely funny". ghostwriter writes it; its own format files say how dense the humour is in each part.
+
+- Traits 1, 3, 4, 5 and 6 apply in full. His measured moves come first (`voice-profile.md`, items 4 and 5: self-deprecation, then short dry irony).
+- Trait 2 aims only at claims, hype, incentives and decisions, never at a person (the Kind Rule).
+- The joke is never the finding, and every load-bearing number is attributed to whoever produced it (the Rigour Rule).
+- It may conclude, "but more in an observational humourous way" (Krish, 2026-12-03): no sermon and no closing moral.
+- The call to action sits at the back of the book and carries no offer or price. A passage that sells Mindmake follows the Mindmake row, by the crossing rule above.
+
 ## Krish's LinkedIn: selective
 
 Ruling (Krish, 2026-11-10): "Linkedin can use it very selectively, not intensely". LinkedIn stays first person and sincere, fun, insightful, humble, curious and observational (`voice-profile.md`, Ruling 5), and that register governs. Within it:
@@ -63,6 +88,16 @@ Ruling (Krish, 2026-11-10): "Linkedin can use it very selectively, not intensely
 - At most one humorous line in a post, and most posts need none. When it's in doubt, leave it out.
 - Self-deprecation and short dry irony after a long sentence (`voice-profile.md`, items 4 and 5) come first. Traits 1, 5 and 6 may sharpen that line.
 - No escalation (trait 4), no cruelty (trait 2) and no extended bit of intellectual stupidity (trait 3).
+- A post that sells, announces or links to Mindmake follows the Mindmake row: no humour from this file.
+
+## Krish's X and TikTok: lively
+
+Ruling (Krish, 2026-12-10): "actually X and TikTok should be more humourou than Linkedin but not all the way to heartside". His own original posts there stay first person and his own.
+
+- Humour is welcome in most posts, and a post may carry more than one funny line; a post that needs none still has none.
+- Traits 1, 3, 5 and 6 (deadpan absurdism, intellectual stupidity, puncturing pretension, surprise) and his self-deprecation all apply.
+- Escalation (trait 4) stays short: one step past the first joke, never a long bit.
+- No precise cruelty (trait 2); irony points at claims, hype and incentives, never at a person (the Kind Rule).
 - A post that sells, announces or links to Mindmake follows the Mindmake row: no humour from this file.
 
 ## Heartside and Full Time: full

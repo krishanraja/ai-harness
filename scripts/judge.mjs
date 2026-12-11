@@ -120,7 +120,7 @@ export function diffFor(base, head) {
   return result
 }
 
-// --------------------------------------------------------------- the protocol
+// the protocol
 const PREAMBLE = `You are one bench of a two bench review panel over a personal AI operating canon.
 
 You are given a unified diff of a proposed change and a bench of criteria. For
@@ -356,7 +356,11 @@ export function failureReport({ base, head, bench, error }) {
 export function groundedFiles(diff) {
   // Empty added ledgers have a diff header but no +++ line or content hunk.
   const changed = [...diff.matchAll(/^\+\+\+ b\/(.+)$/gm), ...diff.matchAll(/^diff --git a\/[^\n]+ b\/([^\n]+)$/gm)].map((m) => m[1])
-  const cited = [...diff.matchAll(/^\+.*?\b(docs\/proposals\/[A-Za-z0-9._-]+\.md)\b/gm)].map((m) => m[1])
+  // Every proposal on an added line, not only the first: a contract line that
+  // cites three proposals made the panel discard a blocking finding about the
+  // second, and the run read as unmeasured (pull request 368).
+  const cited = diff.split(/\r?\n/u).filter((l) => l.startsWith('+') && !l.startsWith('+++'))
+    .flatMap((l) => [...l.matchAll(/\b(docs\/proposals\/[A-Za-z0-9._-]+\.md)\b/gu)].map((m) => m[1]))
   return [...new Set([...changed, ...cited])]
 }
 
@@ -408,7 +412,7 @@ export async function runBench(name, { diff, diffFiles, clauseIds, ask }) {
   return { bench: name, findings, problems, unanimous, empty, lostBlocking }
 }
 
-// ------------------------------------------------------------------ reporting
+// reporting
 export function render(results, { base, head }) {
   const p = []
   const all = results.flatMap((r) => r.findings)
@@ -446,7 +450,7 @@ export function render(results, { base, head }) {
   return p.join('\n').split(EM_DASH).join(', ')
 }
 
-// ---------------------------------------------------------------- the model
+// the model
 export async function anthropic({ system, user, bench, attempt }, { env = process.env, request = requestMessages, fetchImpl = fetch } = {}) {
   if (boundedInference(env)) {
     const body = await request({
@@ -493,7 +497,7 @@ export async function anthropic({ system, user, bench, attempt }, { env = proces
   return text
 }
 
-// ---------------------------------------------------------------------- main
+// main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const base = flag('--base') || 'main'

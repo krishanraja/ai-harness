@@ -24,11 +24,23 @@ export const CAPABILITIES_PATH = 'skills/krish-principles/references/capabilitie
 export const VENTURES_PATH = 'state/ventures.json'
 export const LAYERS = ['doctrine', 'hub', 'keeper', 'specialist', 'service', 'producer', 'product']
 export const SCOPES = ['in', 'personal', 'unplaced', 'dormant', 'excluded']
+// The moments in a session when a specialist should be asked to have its say (Krish, 2026-12-01: "they need to act like
+// a fleet of on-call specialists that come in when the job requires it to have their say and improve the outcome").
+// The order is the order a session meets them; the words are what a session is doing at that moment.
+export const MOMENTS = ['plan', 'make', 'check', 'handoff', 'close']
+const MOMENT_TITLE = {
+  plan: 'Before you decide what to do',
+  make: 'While you make it',
+  check: 'Before anyone sees it',
+  handoff: 'When something leaves the session',
+  close: 'When you close out',
+}
 const LAYER_TITLE = {
   doctrine: 'Doctrine', hub: 'The hub', keeper: 'The keeper of the map', specialist: 'Specialists',
   service: 'Services', producer: 'Producers', product: 'Products',
 }
 
+const cellText = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().replace(/\.$/, '')
 const cell = (s) => String(s ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim()
 
 /** The neighbours table, from the registry rows. Pure. */
@@ -42,6 +54,7 @@ export function renderCapabilities(registry) {
     'Read this before you build or decide anything (Krish, 2026-11-24: "every single repo must be able to understand what other repos (capabilities) exist around it so collaboration is proactive at all times"). When your work matches a row\'s **When**, call that repository through its **How to call** instead of doing its job yourself. A call goes through that repository\'s own walls and widens nothing you may post, send or spend. The routes are as recorded in the registry on 2026-11-24 or later; a route that fails is a finding, so open an \`auditor-fix\` issue in your own repository naming it, and the internal auditor corrects the registry. Ventures are listed here as neighbours, not in priority order: read the order live from Control Center\'s PORTFOLIO.md.',
     '',
   ]
+  out.push(...renderRoster(inScope))
   for (const layer of LAYERS) {
     const rows = inScope.filter((r) => r.layer === layer)
     if (!rows.length) continue
@@ -52,6 +65,30 @@ export function renderCapabilities(registry) {
   const outside = registry.filter((r) => r.scope !== 'in').map((r) => r.name)
   out.push('## Outside the OS', '', `Not part of the OS, so never called for OS work: ${outside.join(', ')}.`, '')
   return out.join('\n')
+}
+
+/**
+ * The on-call roster: for each moment of a session, the repositories that may need to have their say then. A session
+ * runs down the line for the moment it is at and calls each one whose **When** fits. Products carry no moment (their
+ * trigger is that the product changes), so they are left out. Pure.
+ */
+export function renderRoster(inScope) {
+  const out = [
+    '## Who to call, by moment',
+    '',
+    'Specialists come in when the job needs them, not only at the start (Krish, 2026-12-01; docs/proposals/2026-12-01-specialists-on-call.md). The lines come from each registry row\'s `moments` in state/fleet.yaml, rendered by `scripts/render-capabilities.mjs`, which fails a non-product row with none (`scripts/test-render-capabilities.mjs`). At each moment below, read the **When** of every repository on its line and call only the ones that fit, through their **How to call**: the line is where to look, not a list to call, and the narrowest owner still wins. strategy-brief step 7 says how the ones called are recorded. A growth engine or a divergence namespace is your own venture\'s only, never another venture\'s. A call at handoff prepares; sending, posting or spending still waits on Krish\'s yes. A line is not a priority order: read that live from Control Center\'s PORTFOLIO.md. In a cloud session, a repository you need and do not have is attached with `add_repo`; never conclude a neighbour is out of reach without trying its route.',
+    '',
+    '| Moment | Check these |',
+    '|---|---|',
+  ]
+  for (const m of MOMENTS) {
+    const names = inScope.filter((r) => (r.moments || []).includes(m)).map((r) => r.name)
+    if (names.length) out.push(`| ${MOMENT_TITLE[m]} (${m}) | ${names.join(', ')} |`)
+  }
+  const exempt = inScope.filter((r) => r.moments_exempt)
+  if (exempt.length) out.push('', `On no moment line: ${exempt.map((r) => `${r.name} (${cellText(r.moments_exempt)})`).join('; ')}`)
+  out.push('')
+  return out
 }
 
 /**
@@ -71,6 +108,25 @@ export function renderVentures(registry) {
   }, null, 2) + '\n'
 }
 
+/**
+ * Lines a strict YAML reader refuses but scripts/lib/yaml.mjs accepts. A plain
+ * (unquoted) value may not hold ": " or " #": the yaml package the internal
+ * auditor reads this file with stops on the first, and drops the rest of the line
+ * as a comment on the second. On 30 Nov 2026 one such colon stopped the auditor's
+ * nightly fleet scan three times while every check here passed. Pure.
+ */
+export function strictYamlProblems(text) {
+  const out = []
+  String(text).split('\n').forEach((line, i) => {
+    const m = /^\s*(?:-\s+)?[A-Za-z_][\w-]*:\s+(.*)$/.exec(line)
+    if (!m) return
+    const v = m[1].trimEnd()
+    if (!v || /^['"|>\[{&*!#]/.test(v)) return
+    if (/:\s/.test(v) || / #/.test(v)) out.push(`state/fleet.yaml line ${i + 1}: an unquoted value holds ": " or " #", which a strict YAML reader refuses; reword it or quote it`)
+  })
+  return out
+}
+
 /** Problems with the registry against the canon surfaces. Pure. Errors fail; warnings are said. */
 export function registryProblems(fleet) {
   const errors = [], warnings = []
@@ -87,6 +143,11 @@ export function registryProblems(fleet) {
     if (r.scope === 'in') {
       if (!LAYERS.includes(r.layer)) errors.push(`${r.name}: an in-scope repository needs a layer, one of ${LAYERS.join(', ')}`)
       for (const f of ['capability', 'call', 'when']) if (!r[f]) errors.push(`${r.name}: an in-scope repository needs ${f}, so its neighbours know how to use it`)
+      if (r.moments !== undefined && !Array.isArray(r.moments)) errors.push(`${r.name}: moments must be a list, from ${MOMENTS.join(', ')}`)
+      for (const m of Array.isArray(r.moments) ? r.moments : []) if (!MOMENTS.includes(m)) errors.push(`${r.name}: moment "${m}" is not one of ${MOMENTS.join(', ')}`)
+      if (r.moments_exempt !== undefined && (typeof r.moments_exempt !== 'string' || !r.moments_exempt.trim())) errors.push(`${r.name}: moments_exempt must say why, in words`)
+      if (r.moments_exempt && r.moments !== undefined) errors.push(`${r.name}: a row is either on moment lines or exempt from them, never both`)
+      if (r.layer !== 'product' && !r.moments_exempt && !(Array.isArray(r.moments) && r.moments.length)) errors.push(`${r.name}: an in-scope ${r.layer || 'repository'} needs moments, so a session knows when to call it, or moments_exempt with the reason`)
     }
   }
   for (const s of fleet.repos || []) {
@@ -102,8 +163,10 @@ export function registryProblems(fleet) {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
-  const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
-  const { errors, warnings } = registryProblems(fleet)
+  const fleetText = readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8')
+  const fleet = parseYaml(fleetText)
+  const { errors: rowErrors, warnings } = registryProblems(fleet)
+  const errors = [...strictYamlProblems(fleetText), ...rowErrors]
   for (const w of warnings) console.log(`warn  ${w}`)
   if (errors.length) { for (const e of errors) console.error(`FAIL  ${e}`); process.exit(1) }
   // Two checked renderings of the one registry: the neighbours table and the venture map.

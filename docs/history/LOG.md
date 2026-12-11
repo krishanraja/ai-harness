@@ -5,6 +5,194 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-09
+
+- stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 413cb9e.
+
+- rolled from NOW.md: The Authority line on subscription changes no longer names HeyGen or Higgsfield; it says "where a connected tool offers the operation". The dated tool names and how often the rule lands on Krish (only as a money ask on his list, at most 3 shown) are in the proposal's 2026-12-07 revision, and brain/rules.yaml keeps the first wording's hash under history. This answers the judge panel's venture-isolation, cited-or-silent and stall-risk findings on #364. (2026-12-07)
+
+- rolled from NOW.md: C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: red main with no cause read" (docs/proposals/2026-12-06-auditor-blind-spot-red-main-with-no-cause-read.md). (2026-12-06)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: product bugs Krish saw first" (docs/proposals/2026-12-06-auditor-blind-spot-product-bugs-krish-saw-first.md). (2026-12-06)
+
+- rolled from NOW.md: the seven open voice decisions are recorded as decided in docs/proposals/2026-12-04-voice-across-the-fleet.md, per Krish's "do the things still open per your recommendation" (2026-12-05): a $10 monthly voice ceiling with an alert at 80%, a narrow ADR-045 note for the phone reading its receipt, and No to the orb token on /api/act, spoken approvals, a transcribe filing hook, a Full Time Ask scope change and a voice-engine repository before V04. (2026-12-05)
+
+- rolled from NOW.md: Krish's three voice rulings of 2026-12-04 are recorded: spoken orb words he confirms by tap count as his words, the Full Time morning push sends with no press, and he labels clone takes to calibrate the gate. (2026-12-05)
+
+- rolled from NOW.md: The neighbours table names krish-clone's clone gate and content-watcher's transcribe, the two voice tools another repository can call, and the voice-fleet proposal says what landed in each repository and where each is documented. (2026-12-04)
+
+- rolled from NOW.md: added docs/harness/auditor-blind-spots.md, the one file internal-auditor's miss-theme proposals edit, with its marker once; until it existed every such proposal was dropped. (2026-12-04)
+
+- rolled from NOW.md: The voice-across-the-fleet proposal is filed as docs/proposals/2026-12-04-voice-across-the-fleet.md: no new repository yet, voice layers in control-center, krish-clone and content-watcher, a voice-engine specialist only after the Sunday interviewer test, and eight decisions only Krish can make. No contract, skill or registry row changed. (2026-12-04)
+
+- rolled from NOW.md: 2026-11-24 music-watcher is in scope as a service (trackcard, the Music Brains and the production engine), by Krish's choice, knowing the Ikigai's rule 8 protects music.
+
+- rolled from NOW.md: 2026-11-24 Ruling (Krish, 2026-11-24): every repository knows what the others can do, so collaboration is proactive at all times.
+
+- rolled from NOW.md: 2026-11-24 Ruling (Krish, 2026-11-24): all repos should also be auto merge; the auditor merges centrally.
+
+- rolled from NOW.md: 2026-11-24 Krish ruled that everything should happen automatically.
+
+- rolled from NOW.md: 2026-11-24 Krish asked that every repository report folder changes to filearchives.
+
+## 2026-12-05
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`): thirteen dated bullets rolled below from "Where it is right now"; head moved to 6a6a7de.
+
+- rolled from NOW.md: krish-build "Environment truth" points to krish-principles' PowerShell line, approved by Krish on 2026-12-04 ("add the pointer yes."): an agent checks its own shell live, and commands handed to Krish are Windows PowerShell. The #353 proposal stays byte for byte as approved; the 5.1 evidence and observation 421 live in the addendum. (2026-12-04)
+
+- rolled from NOW.md: krish-principles "Working with Krish" now says every command an AI hands Krish to run himself is Windows PowerShell 5.1 (one command per block, no &&, no 2>/dev/null, Get-ChildItem, vercel.cmd and npm.cmd). It follows his ruling after a session gave him bash and macOS commands again. (2026-12-04)
+
+- rolled from NOW.md: The AI observatory reads and reports: its weekly job ran live on 2026-12-03 against Control Center protocol 1.57.0, posted 689 measurements across 13 series and the first reading, which Control Center serves as ai_trends. Calls, the verdict batch and Krish's rulings are built and wait for a series with four clean weeks of collection. The registry row says so. (2026-12-03)
+
+- rolled from NOW.md: The AI observatory's store is live. control-center's trend tables and POST /api/trends/<caller> were applied and read back on 2026-12-03, mindmake's Artificial Analysis feed posted its first 1,502 measurements, and krishanraja/ai-observatory exists with its scoring core. The registry row and the store rows now say what is live. (2026-12-03)
+
+- rolled from NOW.md: the planned ai-observatory specialist is on the fleet registry and the neighbours table, and brain/stores.yaml references Control Center's trend_observations, trend_measurements and trend_calls by table name. docs/proposals/2026-12-03-ai-observatory.md records Krish's observatory rulings and the proposed North Star wording. (2026-12-03)
+
+- rolled from NOW.md: the neighbours table names Control Center's fleet model route as a pointer to its one home, and the contract's Authority section names the route's calls as an exemption (Ruling, Krish, 2026-12-03; docs/proposals/2026-12-03-fleet-model-route-listed.md). (2026-12-03)
+
+- rolled from NOW.md: krish-voice carries Krish's later ghostwriter rulings of 2026-12-03. Words spoken in Mindmake workshops are now Selective humour, while their slides and exercise sheets stay Never. The kill list gains a book channel, the publication canon minus personal_name and product_in_editorial, and a talk channel in Krish's voice. "Let's dive in" stays banned everywhere. (2026-12-03)
+
+- rolled from NOW.md: ghostwriter is on the fleet registry as a producer at the make moment and a canon surface, so the canon block renders into its AGENTS.md by the normal sync; it is in the docs steward fleet and excluded from the repository administration publisher until Krish accepts it by name. The routing contract makes it the one primary writer of Krish's first-person long-form and spoken words with krish-voice as the final-prose validator, the Make Your Mind Up script switch-over gated on one script passing every content-engine gate and his approval. The humour table now has Mindmake keynotes and webinars as Selective and the book as Full, and "Not X, Y" is banned in every output with the krish-voice signature retired (Rulings, Krish, 2026-12-03). docs/proposals/2026-12-03-ghostwriter.md. (2026-12-03)
+
+- rolled from NOW.md: Control Center's session moves are on the roster and in the routing. The control-center registry row carries the close moment and names get_session_move, the cloud account routing tells a session pasted from a move to read it live first and report its own progress with report_session_move without asking, and the Authority section exempts that write on the same terms as ack_engine_instruction (Ruling, Krish, 2026-12-02). capabilities.md stays a rendering of state/fleet.yaml, whose text wins on any re-render (Ruling, Krish, 2026-12-02). docs/proposals/2026-12-01-control-center-session-moves.md. (2026-12-01)
+
+- rolled from NOW.md: the fleet registry and capabilities table say content-engine makes every Make Your Mind Up asset, not only hero pieces. The video engine's craft rules stay in content-engine's own docs, not the always-loaded table. (2026-12-01)
+
+- rolled from NOW.md: two proposals written at Krish's ask: Heartside's own voice (one home in heartside docs/VOICE.md, built from his grading, ad-copywriter widened to every word in a venture's own voice) and krish-content-marketer for every venture (buyer from Control Center's product_icp, final words to the speaker's own voice). Nothing applied. (2026-12-01)
+
+- rolled from NOW.md: every in-scope specialist, service, producer, hub and keeper in the registry now carries the moments it is called at (plan, make, check, handoff, close); the neighbours table opens with "Who to call, by moment"; strategy-brief names the specialists that fit in the plan and verification-loop checks they had their say; software-qa joins the canon sync (excluded from the publisher until Krish accepts it by name). docs/proposals/2026-12-01-specialists-on-call.md. (2026-12-01)
+
+- rolled from NOW.md: the krish-clone registry row is valid YAML again for strict readers; the internal auditor's nightly fleet scan failed three times on 30 Nov because one unquoted value carried a colon followed by a space. (2026-11-30)
+
+## 2026-12-03
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`): three 2026-11-29 bullets rolled below; head moved to 0fdc932.
+
+- rolled from NOW.md: Krish's approved recommendations are applied: the Serves line in docs/NORTH_STAR.md, the 31 registry rows (music-watcher's trigger now says when it serves, with rule 8 keeping music his own), divergence-engine and dothinkdo as canon sync surfaces, and krish-raja renamed krishraja-site in live config, with old ledger records read through a `renamed` map. (2026-11-29)
+
+- rolled from NOW.md: the weekly cloud session miner failed at its dry run on 1, 8, 15, 22 and 29 Nov (spawnSync gh ENOBUFS) because reading the observation ledger back from GitHub overflowed Node's default 1 MB buffer once a month's file neared 1 MB. scripts/mine-sessions.mjs now reads with a 256 MB buffer and fetches ledger months raw (the contents API leaves content empty over 1 MB); a test proves a 2 MB month is read whole. Live readback against main succeeds. Nothing was mined since 25 Oct. (2026-11-29)
+
+- rolled from NOW.md: the fleet is written up as one second brain (docs/proposals/2026-11-29-the-second-brain.md): two brain structures, the engines, the four consultants, every in-scope repository mapped to one of Krish's three jobs, and the registry corrections it proposes (not applied until Krish says yes); README gains a short "What it does for Krish" section pointing to it. No contract, routing rule, scope or North Star changed. (2026-11-29)
+
+## 2026-12-01
+
+- stamped: `NOW.md` audit findings fixed (`too_long`, `where_too_many`, `old_dated_claims`): "Where it is right now" cut to 7 bullets, the older ones rolled below; head moved to 9500a8d.
+
+- rolled from NOW.md: the registry rows for humour-engine, control-center, divergence-engine, content-watcher, music-watcher, krish-clone, taste-engine, internal-auditor and content-engine now say what each repository really does and how to call it, checked against each repository's files; capabilities.md is regenerated (docs/proposals/2026-11-29-registry-matches-the-repos.md). No scope changed. (2026-11-29)
+
+- rolled from NOW.md: scripts/north-star.mjs now works out the state line's week_target from the ladder in docs/NORTH_STAR.md and its urgency from contract/north-star-metric.md for every measured week, so a measured reading no longer keeps an earlier "not measured" reason, U4 or the 2 November target of 18. Against today's ledger it reads 29 in the week of 16 November against a target of 3, after 21 against 8 the week before: U5, under 40% two weeks running. scripts/test-north-star.mjs holds that case. (2026-11-29)
+
+- rolled from NOW.md: documentation checked against the code. README now opens with what the harness does for Krish: the brain structure of his second brain, serving organise the mundane. evals/README.md had stale case counts (613 and 767, now 774 and 919 across 33 suites each) and wrongly said the behaviour cases were never run; it now names the held-out runner and points to the canary contract instead of repeating its retirement story. Decorative banner rules came off 118 comment lines in 26 scripts, their words kept; the closeout hook and codex_thread copies, which ship byte for byte to other repositories, were left alone. Every relative link resolves; the backticked paths that do not resolve here are in other repositories, on the worker or are history. (2026-11-29)
+
+- rolled from NOW.md: under Krish's ruling, apple-design loads beside krish-design (and, by the same principle, ux-foundations) as a contrarian second voice on Apple-platform work, and the owner decides. On the rerun the trigger suite scores precision 1.00 and recall 1.00 across 30 cases, 8 of them unseen; the behaviour suite passes 23 of 23 after the historical-label fix. The candidate stays inactive. North Star note: the ruling is recorded once in the acting commit. (2026-11-25)
+
+- rolled from NOW.md: the blind trigger suite failed the gate (precision 0.77 against the 0.95 bar, recall 1.00). All three false positives were co-loads beside the right owner: two beside krish-design, one beside ux-foundations. The behaviour suite passed 23 of 23 with no hard failures. Details are in docs/proposals/2026-11-25-apple-design.md. The candidate stays inactive. North Star note: nothing was admitted. (2026-11-25)
+
+- rolled from NOW.md: fixes for the always-load skip and framework claims are in the candidate. The krish-design routing change is staged in the proposal for the admission commit, because apple-design is not served yet. Canary round 2: the iPad design review that failed before now loads apple-design; the iPhone onboarding review loaded nothing; the web page correctly left it out. krish-design itself loaded in 0 of 3 design prompts (harness observation 364). The candidate stays inactive. North Star note: nothing admitted, and the krish-design miss is logged once. (2026-11-25)
+
+- rolled from NOW.md: `apple-design` (from dickwu/apple-design-skill at `91e1566`) is staged as an inactive candidate under `candidates/apple-design/`, with upstream bytes unchanged, a harness wrapper that narrows its trigger to Apple-guidance questions, held-out suites, a manifest at `release_eligible: false` and a staged routing paragraph (`docs/proposals/2026-11-25-apple-design.md`). It is also a project skill in krishanraja/software-qa (`6a46242`). Not served by `get_skill`. North Star note: this work does not move the corrections number and is staged so it cannot add a mis-route. (2026-11-25)
+
+- rolled from NOW.md: the baseline comparison ran. Detection on a planted-defect screen was equal (7 of 7 in both arms). Citation accuracy was not: with the skill, 14 of 14 quotes were verbatim from the cited page; without it, 0 of 10 were. Behaviour: 23 of 23 with the skill, 8 of 23 without. Canary: 2 of 3 passed. The iPad design review did not load apple-design beside krish-design, so the ruling needs a routing line before admission. The candidate stays inactive. North Star note: nothing admitted. (2026-11-25)
+
+- rolled from NOW.md: krish-design's description now leads with ordinary review and redesign words and names apple-design as the Apple second voice. Blind routing precision went from 0.90 to 0.947, with recall 1.00 both times. Canary round 3 passed 4 of 4: the iPad and iPhone design reviews loaded krish-design then apple-design, the web review loaded krish-design only, and the control loaded nothing. apple-design is admitted as production skill 35: it moved to skills/, its suites to evals/, and the registry, routing contract, both cloud routing texts, routing cases, harness suite checks and rule ledger are all updated. North Star note: one correction (the second-voice ruling) is now enforced by routing rather than by memory. (2026-11-25)
+
+- rolled from NOW.md: krish-principles, strategy-brief, krish-design, krish-content-marketer and mindmake each name krishanraja/strategist at the place they already route work, per docs/proposals/2026-11-28-skills-name-the-strategist.md. (2026-11-28)
+
+- rolled from NOW.md: The insight-desk collision rule names the strategist as the grader of each idea a sheet returns (`qualify from-sheet`), so it agrees with the strategist rule added in #331. (2026-11-28)
+
+- rolled from NOW.md: The cloud routing and the neighbours table send any strategy job, big or small, to the strategist's router (`src/cli.ts route`) and its MVP gate (`qualify check`), per docs/proposals/2026-11-28-strategist-on-demand.md. (2026-11-28)
+
+- rolled from NOW.md: with Krish's yes, krishanraja/software-qa's vendored upstream apple-design copy (131 files) is replaced by a one-file pointer that loads the live skill and its references through get_skill (dfa149d). One home now holds the skill, and the candidate record is updated. (2026-11-25)
+
+- rolled from NOW.md: software-qa's registry row, the rendered neighbours table, the cloud routing and the experience quality contract now send every build to software-qa: its UI library before writing UI from scratch, its floor scan and render before presenting. No skill text changed; krish-design keeps taste and approval (docs/proposals/2026-11-27-software-qa-build-floor.md). (2026-11-27)
+
+- rolled from NOW.md: content-engine makes every Make Your Mind Up asset (carousels, memes, Notes and captions included) and growth-makeyourmindup only grows the channel, in state/fleet.yaml, the neighbours table and content-corpus's collision rules, per Krish's ruling of 2026-11-26 (docs/proposals/2026-11-26-one-engine.md). (2026-11-26)
+
+- rolled from NOW.md: apple-design is admitted as production skill 35, a contrarian second voice beside krish-design; krish-design's trigger now leads with ordinary review and redesign words, which took blind routing precision from 0.90 to 0.947 with recall 1.00, and canary round 3 passed 4 of 4. The Perplexity account text changed, so one paste is owed there. (2026-11-25)
+
+- rolled from NOW.md: internal-auditor merges every fleet repository's green pull request by Krish or his bots and its own green fixes, and may close and delete branches idle 7 days or more with each head sha recorded first; the council protocol carries seven discipline rules; insight-desk is production skill 34 and revenue-desk is a staged candidate. (2026-11-23 to 2026-11-24)
+
+## 2026-11-28
+
+- stamped: `NOW.md` audit findings fixed (`where_too_many`, `unfolded_notes`, `old_dated_claims`): "Where it is right now" cut to 7 bullets, the 4 older ones rolled below; head moved to 794b774; heading lines removed from seven malformed 2026-11-25 closeout notes so the fold can place them.
+
+- rolled from NOW.md: The mm-ctrl entry reads docs/NORTH_STAR.md, with dated change rows recording that it supersedes the retired AGENT_BRIEFING.md pointer. (2026-11-26)
+
+- rolled from NOW.md: the root of state/ holds only the truth files and the open credential exposure record; 50 dated one-off reports from August and September 2026 live in state/history/, every citing path is rewritten, and state/README.md maps truth files, evidence folders and history. (2026-11-26)
+
+- rolled from NOW.md: the cloud account routing names every neighbour in the capabilities table at the moment it should be called, and sends creative, brand and brainstorming work to approved taste, divergence, the council, the strategist and the humour engine before the first idea; software-qa's route is in the registry. (2026-11-25)
+
+- rolled from NOW.md: state/fleet.yaml carries a registry of every repository Krish owns (scope, layer, role, venture, what each can do and when), rendered as krish-principles references/capabilities.md and state/ventures.json; the registry, steward manifest and canon carry Krish's approved names, each old name kept as an alias. (2026-11-24)
+
+## 2026-11-26
+
+- stamped: `NOW.md` audit findings fixed (`too_long`, `where_too_many`) by condensing "Where it is right now" to 7 bullets and rolling the older ones below; head moved to a2ed707; skill count corrected to 35 (apple-design admitted).
+
+- rolled from NOW.md: software-qa's route is recorded in the registry from its own README (its qa-manual workflow, adapters ctrl and legibility), so the neighbours table and the cloud routing name a real route for it. (2026-11-25)
+
+- rolled from NOW.md: the cloud account routing now names every neighbour the internal auditor found reachable only through the capabilities table, each at the moment it should be called. (2026-11-25)
+
+- rolled from NOW.md: the cloud account routing now sends creative, brand and brainstorming work to the neighbours table, approved taste, divergence, the council, the strategist and the humour engine before the first idea. (2026-11-25)
+
+- rolled from NOW.md: the registry, steward manifest, dispatch lists, pins and the canon's Divergence rule carry Krish's approved names (growth-full-time, answers-engine, taste-engine, ctrl, krishraja-site, personal-hunter, personal-compound-finances, personal-lorimer-pc-backup, divergence-engine), each old name kept as an alias; held as a draft until the GitHub renames land. (2026-11-24)
+
+- rolled from NOW.md: humour-engine is admitted to the canon sync: state/fleet.yaml repos, the docs steward fleet, and excluded from the repository administration publisher like the other specialists, so the canon block humour-engine#1 adds stays current. (2026-11-24)
+
+- rolled from NOW.md: the council protocol now carries seven discipline rules (steel-man first, the evidence rule, earned severity, the ledger of settled decisions, anonymous drafts, a two-round cap, a grounded winning claim), wired into both answer shapes, with seven new held-out behavior cases. (2026-11-24)
+
+- rolled from NOW.md: The list of repositories whose money never appears outside their owner lives once, as `figures: private` on their rows in state/fleet.yaml's registry (mindmake, krish-raja, dothinkdo, dothinkdo-skills, compound-finances); the revenue desk's validate_sheet.py and the strategist both read it there, and neither keeps a copy. (2026-11-24)
+
+- rolled from NOW.md: Krish settled the personal list: hunter, compound-finances and lorimer-pc-backup stay personal; dothinkdo and dothinkdo-skills, a real-life organisation brain in action, and claude-archive, the session-history source for learnings, are in scope. ctrl-mindmake, the live CTRL repository, is a canon surface, so canon sync brings its block current from v2026.10.30.1; the publisher excludes it until it has an administration profile. (2026-11-24)
+
+- rolled from NOW.md: the harness carries version 5 of Krish's Master Ikigai (12 September 2026, 144 answers) in skills/krish-principles/references/ikigai-v5.md, every cell verbatim; who-krish-is quotes its changed form, binding, Rule 4 and love circle, and version 4 stays as history. (2026-11-24)
+
+- rolled from NOW.md: `revenue-desk` is staged as an inactive candidate (`candidates/revenue-desk/`): one method that turns each growth engine's own counts into a revenue sheet (blind readings named, the stage check, the constraint, the reach check with its assumption block, at most one 7-day test, the ask caps, the day-14 score), with the `revenue-sheet/1` schema, a standard-library sheet validator (exit 0 pass, 1 held, 2 unavailable), fifteen checkable rules, held-out suites, an outside-name gate and one staged paragraph in the routing contract (`docs/proposals/2026-11-24-revenue-desk.md`). The code is strategist `src/revenue.ts`; the adapters are `config/revenue-desk.json` in each growth engine. Not served by `get_skill` until admitted. (2026-11-24)
+
+- rolled from NOW.md: `insight-desk` is admitted as production skill 34 (Ruling, Krish, 2026-11-24: insight-desk is admitted; Ruling, Krish, 2026-11-24: insight-desk names no outside source). It moved from `candidates/insight-desk/` to `skills/insight-desk/`, its two suites moved to `evals/`, `state/candidates/insight-desk.yaml` is closed (`valid_until: 2026-11-24`) and kept, the registry lists it in `production` and `production_active` with `expected_skill_count` 34, the routing contract carries its route row and collision rule in place of the staged paragraph, both cloud routing texts name it, the neighbours table's ai-harness row names it, `brain/rules.yaml` records its chapters and the rule, and `scripts/Test-Harness.ps1` keeps running its tests and validator. The open provenance finding is replaced by the one-line ruling. The Perplexity account text changed (1,500 characters), so one paste is owed there. (2026-11-24)
+
+- rolled from NOW.md: the registry's venture map is also rendered as state/ventures.json, a checked rendering beside the neighbours table, so readers with no YAML parser (control-center) can pin it as a generated file instead of keeping a copy. (2026-11-24)
+
+- rolled from NOW.md: the insight-desk routing paragraph now carries the U4 measurement-idea rule, and the proposal records which statements were withdrawn in #309. (2026-11-24)
+
+- rolled from NOW.md: the insight-desk proposal answers the judge panel on #308: readings cited with source and date, overlap labelled a judgement, route stated once, sheets scoped per venture, the candidate record kept with valid_until at admission. (2026-11-24)
+
+- rolled from NOW.md: the registry's venture for each repository now reproduces Control Center's live FLEET_VENTURE, so the four copied repo-to-venture maps can read the registry with no change in behaviour: AEO-Engine, krish-raja, dothinkdo and dothinkdo-skills serve mindmake and content-watcher publication, as the live rule says; control-center and strategist serve every venture, so they carry none; ctrl-mindmake, the live CTRL repository, is mm_ctrl, where the live rule only named OLD-ctrl-mindmake's old names. (2026-11-24)
+
+- rolled from NOW.md: `insight-desk` is staged as an inactive candidate (`candidates/insight-desk/`): one method that turns a growth engine's North Star goal into an insight sheet of up to three screened ideas, with the `insight-sheet/1` schema, a standard-library sheet validator, held-out suites and one staged line in the routing contract (`docs/proposals/2026-11-24-insight-desk.md`). Not served by `get_skill` until admitted. The validator now refuses scores written in words, a reader named as the writer, methods from fewer than three categories, an analogue not read that day and close paraphrases of the obvious ideas. No outside source is named in committed files while provenance waits on Krish. (2026-11-24)
+
+- rolled from NOW.md: canon sync, the seeder, the publisher and the central docs steward no longer write to OLD-ctrl-mindmake (the mm-ctrl entry), contentarchives or the dormant fractionl-circle: each carries canon_sync false with Krish's ruling, and stays listed for parity and readable history. (2026-11-24)
+
+- rolled from NOW.md: brain-rules.mjs --revise no longer drops source digests: every sha256 already in the ledger is kept on its row, history rows included, and a new proposal source is pinned to its document as it stands (uppercase SHA-256, the ledger's form since 2026-11-18). Three judge findings on ai-harness#305 came from this. (2026-11-24)
+
+- rolled from NOW.md: state/fleet.yaml carries a registry of every repository Krish owns (scope, layer, role, venture, and what each in-scope one can do, how to call it and when); its rendering, krish-principles references/capabilities.md, is the neighbours table every canon block now tells sessions to read before building or deciding. (2026-11-24)
+
+- rolled from NOW.md: the contract lets internal-auditor merge every fleet repository's green pull request by Krish or his bots, close superseded bot pull requests and file a fix issue for a red one. (2026-11-24)
+
+- rolled from NOW.md: A merged change to the canon block now releases itself, as skill changes already did; the folder-report rule (sessions report folder changes in Krish's Drive or dev folders to filearchives, with his words) was released by hand as v2026.11.24.1. (2026-11-24)
+
+- rolled from NOW.md: The operating contract says internal-auditor's own fix pull requests merge themselves once every check is green at the head the fix queue checked, with a red, conflicted or unchecked fix labelled needs-krish; the canon sends his preferences to the taste engine and defects to record_harness_observation. ai-harness keeps its own judged merge bot. (2026-11-23)
+
+- rolled from NOW.md: krishanraja/internal-auditor and krishanraja/strategist joined the fleet (state/fleet.yaml, docs/steward/fleet.json), excluded from the repository administration publisher until Krish accepts them there. The contracts carry the auditor's standing exception (close pull requests and delete branches idle 7 days or more, recording each head sha first, never the default, a protected or a kept branch) and the strategist convening the council as the weekly board. Proposal: docs/proposals/2026-11-23-auditor-and-strategist.md. (2026-11-23)
+
+- rolled from NOW.md: Every ai-harness pull request, change requests on harness/ branches included, merges itself once closeout, the validation build and the judge panel are green (`scripts/merge-bot-prs.mjs`); capture never merges its own change. The Claude and Codex division is in force: Claude owns strategy, verification and the only writes to ai-harness and Google Drive, and starts Codex only through `scripts/codex_thread.mjs`. (2026-11-18)
+
+- rolled from NOW.md: Branch rule in the canon block: one worktree and one branch per pull request; the weekly sweep (`.github/workflows/branch-sweep.yml`, Sunday 03:17 UTC) deletes branches whose work is already on main and lists the rest. Skills 31 to 33 (`council`, `ad-copywriter`, `ugc-avatar`) are production skills; the registry says 33. (2026-11-15)
+
+- rolled from NOW.md: 2026-11-23 Ruling (Krish, 2026-11-23): all auditor fixes auto merge. Ruling (Krish, 2026-11-23): merge and deploy.
+
+- rolled from NOW.md: 2026-11-23 Krish ruled that the taste system holds only preference and inspiration.
+
+- rolled from NOW.md: 2026-11-23 Ruling (Krish, 2026-11-16): whenever Claude starts or spawns a session Krish can open, it tells him that session's exact name in the same message. A session Krish cannot find is work he cannot steer, so this removes a repeat correction.
+
+- rolled from NOW.md: 2026-11-23 Ruling (Krish, 2026-11-23): internal-auditor may close pull requests and delete branches idle 7 days or more, recording each head sha in its restore ledger first.
+
+## 2026-11-25
+
+- stamped: `NOW.md` re-stamped to head ad373fd after 46 non-steward commits; skill count corrected from 33 to 34 (insight-desk admitted), the council bullet rewritten as a why, and the Next line no longer calls merged #319 an open pull request.
+
 ## 2026-11-24
 
 - stamped: `NOW.md` audit findings fixed (`too_long`, `recent_too_many`, `where_too_many`, `old_dated_claims`) by condensing "Where it is right now" to 8 bullets and rolling the older bullets below; head moved to 770cc3d.
@@ -625,12 +813,12 @@ moved. Nothing here is ever rewritten.
 - Design-intelligence search evaluated and deliberately narrowed to a
   manual-only, read-only subordinate of `krish-design`, with the upstream
   installer, auto-trigger language and generic stack authority suppressed
-  (`state/design-intelligence-search-evaluation-2026-08-07.md`,
-  `state/import-review-ui-ux-pro-max-2026-08-07.md`).
+  (`state/history/design-intelligence-search-evaluation-2026-08-07.md`,
+  `state/history/import-review-ui-ux-pro-max-2026-08-07.md`).
 
 ## 2026-08-05
 
 - The curated set was established: independent per-skill evaluations across 18
   skills, a quality readiness matrix, and the first release proof
-  (`state/quality-readiness-matrix-2026-08-05.md`,
-  `state/release-proof-2026-08-05.md`).
+  (`state/history/quality-readiness-matrix-2026-08-05.md`,
+  `state/history/release-proof-2026-08-05.md`).

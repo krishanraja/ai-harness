@@ -1,6 +1,6 @@
 # humour-engine joins the canon sync, 2026-11-24
 
-Status: proposed. Asked by Krish: step 15 of the fleet architecture plan he approved on 2026-11-24 ("humour-engine fully in the fleet": a canon block, auto-merge and closeout notes), then in his own words the same day, "set the humour-engine North Star as drafted, clean up its branches as main is now the default" and "sort out the remainder". No ruling is claimed here.
+Status: ruled by Krish on 2026-11-24 (his words: "Ruling (Krish, 2026-11-24): humour-engine joins the canon sync. sort out the rest"). He asked for it first as step 15 of the fleet architecture plan ("humour-engine fully in the fleet"), then "set the humour-engine North Star as drafted" and "sort out the remainder" the same day.
 
 ## Finding and correct layer
 
@@ -19,6 +19,11 @@ ai-harness's number is the corrections Krish has to give twice in a week. A repo
 | `state/fleet.yaml` | humour-engine under `repos`, canon target `AGENTS.md`. |
 | `docs/steward/fleet.json` | Its steward row, as for strategist. |
 | `contract/repository-administration.json` | humour-engine in `excluded`: the publisher does not administer it. |
+| `contract/skill-routing-contract.md` | The collision rule above. |
+
+## Which skill owns what
+
+humour-engine judges whether a line lands as humour and why; it never writes, rewrites or approves copy. `krish-voice` owns final prose and its kill-list in Krish's name, and `ad-copywriter` a venture's own voice. A humour-engine verdict is evidence for them, never an override. `contract/skill-routing-contract.md` carries this as a collision rule.
 
 ## The walls
 

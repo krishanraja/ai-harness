@@ -20,7 +20,7 @@ Do not invent familiarity, recipient research, proof, urgency, customer outcomes
 
 ## Cold mode
 
-Keep the first step compressed and conversational. A subject should feel like a human note, not a campaign slogan. Use one observation, one problem, one relevance/proof signal, and one low-friction question or offer. Avoid product lists, two questions, compliment openings, apology, and “checking in.”
+Keep the first step compressed and conversational. A subject should feel like a human note, not a campaign slogan. Use one idea or piece of news of his own, one problem, one relevance/proof signal, and one low-friction question or offer. The first sentence carries his idea or news; an opener that tells the recipient their seat, their company or their work is out (Ruling, Krish, 2026-12-10: "I absolutely detest emails that start with a basic, generic observation about the person. It's so obviously AI-written."; `voice-profile.md`, Email). Avoid product lists, two questions, compliment openings, apology, and “checking in.”
 
 Length and shape, from the evidence in `linkedin-evidence.md` (rule 14): a cold body of about 50 to 100 words (the voice check flags over 120), a subject of one to four words, one ask, and at most one question. An interest-based ask ("Worth a look?") suits a first touch; a specific time suits a live conversation.
 
@@ -35,7 +35,7 @@ For a first message, form or email to someone whose published work is the reason
 - A verbatim quote still goes through the kill list, and a quote cannot be respelled. When their line carries a US spelling or another kill list hit ("organizations", "judgment"), pick another line of theirs or put the point fully in Krish's own words. Never alter a quote to pass the check.
 - Every claim about Krish must be true on the day it is sent: how often he publishes, what he teaches, what he has shipped. Check the live record (the publication's latest post date, the last session he ran) before the claim goes in, and drop or reword it when it is no longer current.
 - One offer and one ask. Nothing else competes with them.
-- Open with "Hey <first name>, Krish here." and sign off "Krish", then "krishraja.com" on the next line.
+- An email pitch opens "Hi <first name>," and its first sentence is his idea or news (Ruling, Krish, 2026-12-10); a message or form, where no From line shows his name, may open "Hey <first name>, Krish here.". Sign off "Krish", then "krishraja.com" on the next line.
 - Confirm the route's kind from the live page before drafting (`evidence-research`, contact route). The channel decides the register, so it is fixed before the first line is written.
 - Humour depends on the channel (`humour.md`). An email pitch has none (Ruling, Krish, 2026-11-10). A message or form pitch leads with his personality, enthusiasm and fun, under that file's first impression rules (Ruling, Krish, 2026-11-18).
 - Never promise what a platform's own help pages do not say plainly, such as who gets notified. Check what the offer needs from them first (an account, a publication) before offering it.
@@ -57,7 +57,7 @@ When several pitches are drafted together and approved side by side, check the b
 
 ## Named-prospect mode
 
-Longer writing is allowed when context and usefulness earn it. Lead with their world. Use short, descriptive inline section anchors when several distinct topics matter. Let each section move from market/company context to what Krish is seeing to one authorised outcome.
+Longer writing is allowed when context and usefulness earn it. Open on his own idea or news (the opener rule in `voice-profile.md`, Email); their world comes after it, as the reason it matters to them. Use short, descriptive inline section anchors when several distinct topics matter. Let each section move from market/company context to what Krish is seeing to one authorised outcome.
 
 Sell a useful link by naming the time cost and what the recipient will gain. A low-pressure line can state that the asset is useful even if they never buy, but only when the asset genuinely stands alone. Layered asks are acceptable only after the note has earned them.
 
@@ -67,7 +67,7 @@ Length is not the failure; repeated ideas and throat-clearing are. Remove any pa
 
 Confirm the actual sender persona before drafting. Do not infer a colleague's voice from title alone. Jonny's Mindmake emails use this shared voice; the safeguard "Draft goes out under a sender other than Krish" in `SKILL.md` holds the rule. If any other non-Krish persona lacks authorised examples, ask for the distinguishing posture or deliver a provisional version labelled as such.
 
-For Instantly, end with the approved platform signature variable rather than writing a manual signature. For Gmail/manual drafting, omit a duplicate signature when the account auto-appends it. Verify the exact platform convention at execution time.
+For Gmail or manual drafting, omit a duplicate signature when the account auto-appends it. Verify the exact platform convention at execution time.
 
 ## Final smell test
 

@@ -1,12 +1,12 @@
 {
   "format": "krish-voice.kill-list/1",
-  "version": "2026-11-09",
-  "about": "The one machine-readable home of the krish-voice kill list and the per-channel scored checks. Control Center's voice check (api/_voiceCheck.ts, the check_voice connector tool and the engines' voice-check route) reads this file live from main. Hard rules hold a draft for rewrite; scored rules only advise. Prose rules live in voice-doctrine.md, voice-profile.md and linkedin-evidence.md; this file must agree with them (evals/voice/test-kill-list.mjs checks it). Characters that other guards scan for are written as \\u escapes.",
+  "version": "2026-12-10",
+  "about": "The one machine-readable kill list. Control Center's check_voice reads it live from main. Hard rules hold a draft for rewrite; scored rules advise. It must agree with the prose rules (evals/voice/test-kill-list.mjs). Characters other guards scan for are \\u escapes.",
   "rulings": [
     "Ruling (Krish, 2026-11-07): British spelling everywhere, including krishraja.com.",
     "Ruling (Krish, 2026-11-07): a hard fail holds the draft for one rewrite; style is scored with fixes beside every draft.",
-    "Ruling (Krish, 2026-11-07, superseded 2026-11-09 by the ruling below): the voice system covers emails from his box, Jonny's emails in his style, his personal LinkedIn and his other personal socials.",
-    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check."
+    "Ruling (Krish, 2026-11-09): every word written for Krish, Jonny or the publication passes the one voice check.",
+    "Ruling (Krish, 2026-12-03, ghostwriter proposal R26): the book channel is excused from the publication canon's personal_name and product_in_editorial vetoes; the book may name Mindmake lightly, with no offer or price."
   ],
   "channels": {
     "email": {
@@ -41,7 +41,8 @@
         "social"
       ],
       "max_chars": 280,
-      "voice": "krish"
+      "voice": "krish",
+      "about": "His own X account. Scored against linkedin_post until his own X posts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only. How much humour a post carries is set by humour.md's Lively row (docs/proposals/2026-12-10-voice-files-clean.md, R6) and judged by the humour engine; the fingerprint judges neither."
     },
     "threads": {
       "register": "linkedin_post",
@@ -50,7 +51,8 @@
         "social"
       ],
       "max_chars": 500,
-      "voice": "krish"
+      "voice": "publication",
+      "about": "Make Your Mind Up's Threads: the publication's voice and canon, never his name. Ruling (Krish, 2026-12-10); docs/proposals/2026-12-10-voice-files-clean.md."
     },
     "substack_note": {
       "register": "linkedin_post",
@@ -67,7 +69,17 @@
         "social"
       ],
       "max_chars": 2200,
-      "voice": "krish"
+      "voice": "publication",
+      "about": "Make Your Mind Up's Instagram, @makeyourmind.up: the publication's voice and canon, never his name. Ruling (Krish, 2026-12-10); docs/proposals/2026-12-10-voice-files-clean.md."
+    },
+    "tiktok": {
+      "register": "linkedin_post",
+      "applies": [
+        "hard",
+        "social"
+      ],
+      "voice": "krish",
+      "about": "His own TikTok: a caption, or the spoken words of a video on his account. Scored against linkedin_post until his own TikTok transcripts are measured (docs/proposals/2026-12-10-voice-at-the-right-moment.md). That score compares cadence only. How much humour a post carries is set by humour.md's Lively row (docs/proposals/2026-12-10-voice-files-clean.md, R6) and judged by the humour engine; the fingerprint judges neither. A script for the publication's account goes through script."
     },
     "message": {
       "voice": "krish",
@@ -137,6 +149,26 @@
         "hard"
       ],
       "about": "A product clip's spoken script and title (Growth > clips), in the product's own voice under krish-voice's rules; never the publication's canon, whose product_in_editorial veto (at the pinned hash) refuses a product name in an editorial piece."
+    },
+    "book": {
+      "voice": "publication",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "canon_exempt": [
+        "personal_name",
+        "product_in_editorial"
+      ],
+      "about": "Krish's book, under his byline: the publication's canon except personal_name and product_in_editorial (he may name Mindmake lightly, no offer or price). A re-pin that renames either veto must review this entry. R26, docs/proposals/2026-12-03-ghostwriter.md."
+    },
+    "talk": {
+      "voice": "krish",
+      "register": "long_form",
+      "applies": [
+        "hard"
+      ],
+      "about": "The words Krish speaks in a Mindmake keynote, workshop or webinar, written by ghostwriter in his first person (ghostwriter proposal rulings 4 and 11, and R22). Slides and deck copy go through article; humour follows humour.md's Mindmake rows."
     }
   },
   "exempt": {
@@ -342,32 +374,79 @@
     },
     "emoji_bullets": {
       "about": "A line that starts with an emoji used as a bullet. Retired by voice-profile ruling 3.",
-      "message": "No emoji bullets. One emoji for feeling, on LinkedIn only."
+      "message": "No emoji bullets. At most one emoji, for feeling, where emoji_count allows it."
     },
     "self_name": {
-      "about": "The personal accounts growth-makeyourmindup drafts for (X, Threads, Substack Notes, Instagram) never name him (its ACCOUNT-VOICE.md, Krish 2026-10-28: \"Remember, no content refers to Krish, ever.\"). His own LinkedIn is first person and is not covered; emails may sign or mention him.",
+      "about": "Catches his name in a post on his own X, Substack Notes or TikTok. Lets through his LinkedIn and any email. Krish, 2026-10-28: \"Remember, no content refers to Krish, ever.\" Supersedes the list that held Threads and Instagram (M6); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
       "applies_to": [
         "x",
-        "threads",
         "substack_note",
-        "instagram"
+        "tiktok"
       ],
       "pattern": "\\bKrish(\\s+Raja)?\\b",
       "message": "A personal post never names Krish.",
       "flags": "u"
     },
+    "recipient_opener": {
+      "about": "Catches a first sentence that describes the recipient (\"You've built...\", \"Your company...\"). Lets through a reply that opens on his answer. Only the first sentence is read, after an optional greeting. Ruling (Krish, 2026-12-10). Supersedes #375's patterns (narrowed by #378); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "applies_to": [
+        "email",
+        "email_jonny",
+        "message"
+      ],
+      "patterns": [
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:you(?:'|\u2019)ve\\s+(?:sat|spent|built|been|led|run|grown|done|clearly|probably|likely|recently|always|long)\\b|you(?:'|\u2019)re\\s+(?:clearly|probably|likely|obviously|leading|running|building|known|now|one\\s+of|the\\s+(?:kind|sort|type))\\b|you\\s+(?:have|are)\\s+(?:clearly|probably|likely|obviously|built|led|run|spent|been|leading|running|building|known|one\\s+of)\\b|you\\s+(?:run|lead|led|built|sat|spent|worked|joined|founded|started|clearly|must|recently)\\b|your\\s+(?:team|company|work|post|posts|article|background|career|role|experience|recent|business)\\b|i\\s+hope\\s+(?:this|you|your|all|things|the|life|work|everything)\\b)"
+      ],
+      "flags": "iu",
+      "message": "Open on your own idea or news. An opener about their seat, company or work reads as AI-written (Ruling, Krish, 2026-12-10)."
+    },
+    "observation_opener": {
+      "about": "Catches a first sentence on what the writer saw of the recipient's (\"I saw your...\", \"Congratulations on...\"). Lets through \"I saw your note\" in a reply. Only the first sentence is read. Ruling (Krish, 2026-12-10). Supersedes warn.observation_opener (#375 to #378); history: docs/proposals/2026-12-10-voice-at-the-right-moment.md.",
+      "applies_to": [
+        "email",
+        "email_jonny",
+        "message"
+      ],
+      "patterns": [
+        "^\\s*(?:(?:hi|hey|hello|dear|morning|afternoon|evening)\\b[^\\n]{0,40}\\n+\\s*)?(?:i\\s+(?:saw|noticed|see|read|hear|heard|came\\s+across)\\s+(?:that\\s+)?(?:you(?!\\s*[,.;:!?])|your(?!\\s+(?:note|notes|email|e-mail|emails|message|messages|reply|text|invite|invitation|calendar|call|voicemail|response|answer|question|request|intro|introduction)\\b))\\b|(?:saw|noticed|spotted|read|came\\s+across)\\s+(?:that\\s+)?your\\b(?!\\s+(?:note|notes|email|e-mail|emails|message|messages|reply|text|invite|invitation|calendar|call|voicemail|response|answer|question|request|intro|introduction)\\b)|congrat(?:s|ulations)\\s+on\\b|(?:loved|enjoyed)\\s+your\\b)"
+      ],
+      "flags": "iu",
+      "message": "This opens on an observation about the recipient. Lead with your own idea or news instead (Ruling, Krish, 2026-12-10)."
+    },
+    "not_x_y": {
+      "about": "\"Not X, Y\" in either order and in any form (\"it's not X, it's Y\", \"Y, not X\", \"not X, but Y\", \"less X, more Y\", \"Y, never X\") is banned in every output on every channel. Ruling (Krish, 2026-12-03); voice-doctrine.md, Canon voice rules. The ten patterns are ghostwriter's NOT_X_Y as it stood at krishanraja/ghostwriter@2efb85b (src/gates.ts); a change there is copied here by hand.",
+      "patterns": [
+        "\\b(?:it|this|that|he|she|they|we|you|ai)(?:'s|\u2019s| is| are| was| were)?\\s+(?:not|n't|n\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they|we|you)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "(?<!\\b(?:when|if|unless|while|because|since)\\s+(?:it|this|that|they)\\s*)\\b(?:isn't|isn\u2019t|aren't|aren\u2019t|wasn't|wasn\u2019t)\\b[^.!?\\n]{1,60}?[,;:]\\s*(?:it|this|that|they)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "\\b(?:isn't|isn\u2019t|aren't|aren\u2019t|wasn't|wasn\u2019t|is not|are not|was not)\\b[^.!?\\n]{1,80}[.;]\\s+(?:it|this|that|they)(?:'s|\u2019s|'re|\u2019re| is| are| was| were)\\b",
+        "\\bnot\\s+(?!only\\b)(?:just|merely|simply)?\\s*(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*but\\s+(?!also\\b)",
+        "\\b(?:it|this|that)(?:'s|\u2019s| is| was)\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*not\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*not\\s+(?:a|an|the)\\s+[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)not\\s+(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*(?:a|an|the)\\s+[\\w'\u2019-]+",
+        "\\bless\\s+(?:about\\s+)?[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*more\\s+(?:about\\s+)?[\\w'\u2019-]+",
+        "\\b(?:it|this|that)(?:'s|\u2019s| is| was)\\s+(?:a|an|the|about)?\\s*[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,4}\\s*,\\s*never\\s+(?:a|an|the|about)\\s+[\\w'\u2019-]+",
+        "(?:^|[.!?]\\s+|\\n)(?:a|an|the)\\s+[\\w'\u2019-]+(?:\\s+[\\w'\u2019-]+){0,3}\\s*,\\s*never\\s+(?:a|an|the)\\s+[\\w'\u2019-]+"
+      ],
+      "flags": "iu",
+      "message": "\"Not X, Y\" is banned in every output, in either order. Say the plain thing the contrast was reaching for (Ruling, Krish, 2026-12-03)."
+    },
     "emoji_count": {
-      "about": "At most one emoji, for feeling, on LinkedIn; none in emails (voice-profile ruling 3).",
+      "about": "At most one emoji, for feeling, on LinkedIn and his own social accounts. In email, none in a first or cold email and at most one in a reply on an already-warm thread (warm_max, applied when the check is told the mode is warm; an unknown mode counts as cold). voice-profile.md, ruling 3, amended by Ruling (Krish, 2026-12-10).",
       "max": {
         "linkedin": 1,
         "x": 1,
         "threads": 1,
         "substack_note": 1,
         "instagram": 1,
+        "tiktok": 1,
         "email": 0,
         "email_jonny": 0
       },
-      "message": "Too many emoji: {count}. At most {max} here."
+      "message": "Too many emoji: {count}. At most {max} here.",
+      "warm_max": {
+        "email": 1,
+        "email_jonny": 1
+      }
     }
   },
   "warn": {
@@ -504,7 +583,7 @@
     "krish": {
       "speaks_as": "Krish, first person",
       "extends": {
-        "repo": "krishanraja/krish-raja",
+        "repo": "krishanraja/krishraja-site",
         "path": "project-documentation/retired-names.json",
         "sha256": "dab1ea9fc806efdd628b0632a057b53ab7ab4eb8503e5424aba06522d14d6780",
         "applies": "each entry in names is a hard fail (retired_name, whole phrase, any case) on every channel spoken in Krish's name",

@@ -41,7 +41,7 @@ if (fleetPath) {
   if (entry) entry = { ...fleet.defaults, ...entry }
 }
 
-// ------------------------------------------------------------- since
+// since
 let since = flag('--since')
 let sinceSource = 'argument'
 if (!since && exists('NOW.md')) {
@@ -67,7 +67,7 @@ p(`- Generated: ${today}`)
 p(`- HEAD: \`${head}\``)
 p(`- Since: \`${git('rev-parse', '--short', since)}\` (${sinceSource}, ${git('log', '-1', '--format=%cs', since)})`)
 
-// ------------------------------------------------------------ commits
+// commits
 const commits = git('log', '--format=%h\t%cs\t%an\t%s', range).split('\n').filter(Boolean).map((l) => {
   const [sha, date, author, ...rest] = l.split('\t'); return { sha, date, author, subject: rest.join('\t') }
 })
@@ -84,7 +84,7 @@ for (const c of real.slice(0, 120)) p(`- ${c.date} \`${c.sha}\` ${c.subject}`)
 if (real.length > 120) p(`- ... ${real.length - 120} more`)
 p()
 
-// ------------------------------------------------------- files changed
+// files changed
 const changed = git('diff', '--name-status', '-M', since, 'HEAD').split('\n').filter(Boolean).map((l) => {
   const [code, a, b] = l.split('\t'); return { code: code[0], path: b || a, from: b ? a : null }
 })
@@ -113,7 +113,7 @@ if (!docsChanged.length) p('None. Every doc is as it was at the last reconciliat
 for (const c of docsChanged) p(`- ${c.code} ${c.path}${c.from ? ` (from ${c.from})` : ''}`)
 p()
 
-// ---------------------------------------------------------- inventory
+// inventory
 const historyDir = entry ? dirname(entry.history_log) : 'docs/history'
 const tracked = git('ls-files', '*.md', '**/*.md').split('\n').filter(Boolean)
   .filter((f) => !f.includes('node_modules/') && !f.startsWith(historyDir + '/') && !/\/_archive\//.test(f) && f !== 'NOW.md')
@@ -161,7 +161,7 @@ if (!claimsUntouched.length) p('None.')
 else for (const r of claimsUntouched) p(`- ${r.f} (last commit ${r.lastCommit})`)
 p()
 
-// ------------------------------------------------------- duplicates
+// duplicates
 p('## Duplicate and unlabelled candidates')
 p()
 const byBase = {}
@@ -175,7 +175,7 @@ for (const r of suspicious) p(`- suspicious name: ${r.f}`)
 for (const r of noHeader) p(`- no H1 in the first 400 characters: ${r.f}`)
 p()
 
-// ------------------------------------------------------- NOW.md age
+// NOW.md age
 if (exists('NOW.md')) {
   const now = read('NOW.md')
   const asOf = (now.match(/^as_of:\s*(\S+)/m) || [])[1]

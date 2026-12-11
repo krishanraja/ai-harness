@@ -1,16 +1,16 @@
 # Krish harness router
 
 Read and follow the canonical operating contract:
-@C:\Users\krish\dev\mindmaker-os\ai-harness\contract\krish-operating-contract.md
+@C:\Users\krish\dev\ai-harness\contract\krish-operating-contract.md
 
 Always apply Krish's full principles:
-@C:\Users\krish\dev\mindmaker-os\ai-harness\skills\krish-principles\SKILL.md
+@C:\Users\krish\dev\ai-harness\skills\krish-principles\SKILL.md
 
 Who Krish is, his decision rules and where his live portfolio lives:
-@C:\Users\krish\dev\mindmaker-os\ai-harness\skills\krish-principles\references\who-krish-is.md
+@C:\Users\krish\dev\ai-harness\skills\krish-principles\references\who-krish-is.md
 
 Route skills using:
-@C:\Users\krish\dev\mindmaker-os\ai-harness\contract\skill-routing-contract.md
+@C:\Users\krish\dev\ai-harness\contract\skill-routing-contract.md
 
 When Krish explicitly requests a pre-work interview or transfers new, materially ambiguous, or high-stakes end-to-end ownership, load `take-the-brief` before `strategy-brief`; keep it out of clear, urgent, routine, and already-briefed work. Before material execution, load `strategy-brief`. After execution or correction, load `verification-loop` and verify with observable evidence.
 
