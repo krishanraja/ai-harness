@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":0,"current":12,"current_as_of":"2026-12-07","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 12 in the week of 2026-11-30 against a target of 0 that week (12 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-07; past the deadline, off target.
 
+- every session that loads the routing or the canon now reports its own work to Control Center with report_activity and reads get_work_context before consequential work; the Authority section exempts report_activity from approval (Ruling, Krish, 2026-12-11). (2026-12-11)
 - the canon carries an **Asks for Krish:** clause: no session leaves an ask for Krish only in its chat; it files it in his actions ledger with Control Center's register_krish_action (krishanraja/control-center#1124), which feeds his one list, Home, his 06:37 London email and Monday's follow-through review. The claude.ai routing says the same; the review stays in Control Center, so no new skill. (2026-12-11)
 - the x and tiktok kill-list notes say their linkedin_post score compares cadence only, and how funny a post is comes from humour.md's Lively row. (2026-12-10)
 - krish-voice carries Krish's rulings of 10 Dec on email banter (none), publication titles (a question or a held-back twist), exclamation marks (dry in writing, one in a first DM), humour on his own X and TikTok (Lively), and Threads and Instagram (the publication's), with the judge panel's #379 findings fixed. (2026-12-10)
@@ -61,7 +62,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-11): after the next canon sync reaches the fleet, count Monday's review: how many asks were filed from sessions other than Control Center's own.
+- Next (2026-12-11): after the next canon sync and cloud upload, confirm in Control Center's Fleet > Activity that a claude.ai, ChatGPT, Codex and Gemini session each reported once.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
