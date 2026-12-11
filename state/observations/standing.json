@@ -121,7 +121,8 @@
     "klass": "description-budget",
     "subject": "krish-voice",
     "first_seen": "2026-09-08",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-11"
   },
   "uncanaried:coverage": {
     "klass": "uncanaried",
