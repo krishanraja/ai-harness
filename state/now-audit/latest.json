@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "limits": {
     "as_of_max_age_days": 7,
     "north_star_check_max_age_days": 7,
@@ -31,12 +31,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-14, 27 days old (limit 7)."
+          "detail": "as_of is 2026-11-14, 28 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-10-23, 49 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-10-23, 50 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "recent_too_old",
@@ -68,25 +68,31 @@
         {
           "rule": "too_long",
           "severity": "fail",
-          "detail": "62502 characters (limit 16000); line 95 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
+          "detail": "63252 characters (limit 16000); line 105 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
         },
         {
           "rule": "recent_too_many",
           "severity": "fail",
-          "detail": "28 \"What changed recently\" bullets older than a day (limit 12)."
+          "detail": "30 \"What changed recently\" bullets older than a day (limit 12)."
         },
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "52 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "54 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
     {
       "repo": "mindmake",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-12",
+      "findings": [
+        {
+          "rule": "unfolded_notes",
+          "severity": "fail",
+          "detail": "3 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-10); run the fold."
+        }
+      ]
     },
     {
       "repo": "fractionl-circle",
@@ -96,21 +102,15 @@
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-10-23, 49 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-10-23, 50 days ago (limit 7); the next session re-dates it."
         }
       ]
     },
     {
       "repo": "fractionl-pulse",
-      "status": "fail",
-      "failing_since": "2026-12-11",
-      "findings": [
-        {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "17008 characters (limit 16000); line 36 is 1638 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "full-time",
@@ -132,12 +132,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-12-01, 10 days old (limit 7)."
+          "detail": "as_of is 2026-12-01, 11 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-29, 12 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-29, 13 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "unreconciled",
@@ -148,15 +148,32 @@
     },
     {
       "repo": "ai-harness",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-12",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "16 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        },
+        {
+          "rule": "old_dated_claims",
+          "severity": "warn",
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 68)."
+        }
+      ]
     },
     {
       "repo": "answers-engine",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-12",
+      "findings": [
+        {
+          "rule": "recent_too_old",
+          "severity": "fail",
+          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-11); roll them into docs/history/LOG.md."
+        }
+      ]
     },
     {
       "repo": "makeyourmindup",
@@ -177,18 +194,13 @@
     },
     {
       "repo": "heartside",
-      "status": "fail",
-      "failing_since": "2026-12-11",
+      "status": "pass",
+      "failing_since": null,
       "findings": [
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-17, 24 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "4 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-10); roll them into docs/history/LOG.md."
+          "detail": "The North Star check is dated 2026-11-17, 25 days ago (limit 7); the next session re-dates it."
         }
       ]
     },
@@ -200,12 +212,17 @@
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-15, 26 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-20, 22 days ago (limit 7); the next session re-dates it."
         },
         {
-          "rule": "unfolded_notes",
+          "rule": "where_too_many",
           "severity": "fail",
-          "detail": "1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-20); run the fold."
+          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        },
+        {
+          "rule": "old_dated_claims",
+          "severity": "warn",
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 69)."
         }
       ]
     },
@@ -217,7 +234,7 @@
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-24, 17 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-24, 18 days ago (limit 7); the next session re-dates it."
         }
       ]
     },
@@ -253,7 +270,7 @@
         {
           "rule": "recent_too_old",
           "severity": "fail",
-          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-10); roll them into docs/history/LOG.md."
+          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-10); roll them into docs/history/LOG.md."
         },
         {
           "rule": "old_dated_claims",
@@ -270,12 +287,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-24, 17 days old (limit 7)."
+          "detail": "as_of is 2026-11-24, 18 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-24, 17 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-24, 18 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "too_long",
@@ -285,7 +302,7 @@
         {
           "rule": "recent_too_old",
           "severity": "fail",
-          "detail": "10 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-27); roll them into docs/history/LOG.md."
+          "detail": "11 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-27); roll them into docs/history/LOG.md."
         },
         {
           "rule": "recent_too_many",
@@ -322,12 +339,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-14, 27 days old (limit 7)."
+          "detail": "as_of is 2026-11-14, 28 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-14, 27 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-14, 28 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "recent_too_old",
@@ -394,7 +411,7 @@
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "28 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "29 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         },
         {
           "rule": "old_dated_claims",
@@ -411,12 +428,12 @@
         {
           "rule": "recent_too_old",
           "severity": "fail",
-          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-09); roll them into docs/history/LOG.md."
+          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-09); roll them into docs/history/LOG.md."
         },
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "16 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "17 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         },
         {
           "rule": "old_dated_claims",
@@ -450,12 +467,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-15, 26 days old (limit 7)."
+          "detail": "as_of is 2026-11-15, 27 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-15, 26 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-15, 27 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "where_too_many",
@@ -495,12 +512,12 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-29, 12 days old (limit 7)."
+          "detail": "as_of is 2026-11-29, 13 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-29, 12 days ago (limit 7); the next session re-dates it."
+          "detail": "The North Star check is dated 2026-11-29, 13 days ago (limit 7); the next session re-dates it."
         },
         {
           "rule": "unreconciled",
@@ -517,7 +534,7 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-18, 23 days old (limit 7)."
+          "detail": "as_of is 2026-11-18, 24 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
@@ -564,7 +581,7 @@
         {
           "rule": "recent_too_many",
           "severity": "fail",
-          "detail": "18 \"What changed recently\" bullets older than a day (limit 12)."
+          "detail": "20 \"What changed recently\" bullets older than a day (limit 12)."
         },
         {
           "rule": "where_too_many",
@@ -586,7 +603,7 @@
         {
           "rule": "as_of_stale",
           "severity": "fail",
-          "detail": "as_of is 2026-11-27, 14 days old (limit 7)."
+          "detail": "as_of is 2026-11-27, 15 days old (limit 7)."
         },
         {
           "rule": "north_star_check",
