@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-11-30","week_target":0,"current":12,"current_as_of":"2026-12-07","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":5,"urgency_reason":"past the deadline, off target"} --> **North Star number: U5, stalled.** Corrections Krish had to give twice in a week, across the fleet: 12 in the week of 2026-11-30 against a target of 0 that week (12 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-07; past the deadline, off target.
 
+- the operating contract's report_activity exemption now covers work or a personal lane only; a private session reports nothing. (2026-12-12)
 - the routing and the canon tell every session to decide first whether it is work, a personal project on Control Center's lane list, or private, and to report private sessions not at all. (2026-12-12)
 - the Activity clause, the routing and the Authority sentence now say report_activity is the cross-tool receipt only, beside a move's report_session_move and a repository's closeout note and replacing neither, and get_work_context is read for the work's own venture only (the judge panel's findings on #384). (2026-12-11)
 - every session that loads the routing or the canon now reports its own work to Control Center with report_activity and reads get_work_context before consequential work; the Authority section exempts report_activity from approval (Ruling, Krish, 2026-12-11). (2026-12-11)
@@ -64,7 +65,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-12): once control-center #1143 is live, confirm a music-watcher session reads its lane with read_personal_lane.
+- Next (2026-12-12): none here; the Control Center side waits on control-center #1143.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, reviewed for this page 2026-11-27; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, reviewed for this page 2026-11-28; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
