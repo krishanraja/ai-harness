@@ -1,11 +1,11 @@
 {
   "harness-sync-lorimer": {
-    "last_run": "2026-12-11T07:31:28.048Z",
+    "last_run": "2026-12-12T07:31:26.387Z",
     "status": "blocked",
-    "release": "v2026.12.10.9",
+    "release": "v2026.12.11.3",
     "reason": "unclassified-skill-directory",
     "failing_since": "2026-11-14T08:36:48.728Z",
-    "failing_runs": 22,
+    "failing_runs": 23,
     "reasons": [
       {
         "reason": "canary-failed",
