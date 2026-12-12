@@ -12,13 +12,21 @@ Every session decides what it is before it reports anything, because only the as
 
 Control Center also refuses a report that reads as his health or body, whatever it names, so an assistant that ignores the rule still keeps nothing private there.
 
+## What it does not change
+
+A session that changed a repository still writes that repository's closeout note as its rules say: these kinds decide only what Control Center's activity log receives. A build for a venture is work, never a personal lane; a lane holds only what its line on the list says.
+
+## How we will know it worked
+
+A personal lane is added as one entry on the list when Krish names a project. It worked when a music-watcher session reads tonight's gig through `read_personal_lane` with nothing of it in any work view, and when a private chat in any connected tool leaves no row in the activity log.
+
 ## Rejected
 
 Classifying on Control Center's side after the report arrives: it would mean keeping the private words first.
 
 ## Sources read (2026-12-12)
 
-- krishanraja/control-center pull request #1143 (the lanes, the sealing and the health guard), branch head as pushed that day.
+- krishanraja/control-center pull request #1143 (the lanes, the sealing and the health guard) at commit 6ee3cd21209ef6c68ee30aa24eabf712ea45da8c: `PERSONAL_LANES` and `looksPrivate` in `src/lib/activity.ts`, `sealLaneWords` in `api/_lifeVault.ts`, migration `supabase/migrations/20261231280000_activity_lanes.sql`.
 - ai-harness `adapters/cloud/account-routing.md` and `contract/templates/canon-block.md` at main that day.
 
 ## Which part of the North Star it moves

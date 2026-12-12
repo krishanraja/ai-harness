@@ -1802,12 +1802,12 @@ contract_rules:
     status: live
   - id: canon.activity
     file: contract/templates/canon-block.md
-    text_sha: "18986e3eac54"
+    text_sha: "4800ae22ed60"
     first_seen: "2026-12-11"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-12-activity-kinds.md"
-      sha256: "3515138067B8FE6293CA68DED278127E105C7DF6FC41A992AA6523ACEFBF4810"
+      sha256: "B2E1FE85D4C58838C8A31001FA8C00652EBD2AD8112322CCDB65A31D55E1819A"
     history:
       - text_sha: "871555866fdf"
         valid_until: "2026-12-11"
