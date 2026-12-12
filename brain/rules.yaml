@@ -532,12 +532,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "5a1e48e5fbb2"
+    text_sha: "e47495aab79b"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-12-activity-kinds.md"
-      sha256: "DEEF7B10CFB38171E11BC19FBBAB7BF828756B8737F391B9A60B5B24F5A343FE"
+      ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
+      sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -1808,12 +1808,12 @@ contract_rules:
     status: live
   - id: canon.activity
     file: contract/templates/canon-block.md
-    text_sha: "a508b63c9ff0"
+    text_sha: "07993869f108"
     first_seen: "2026-12-11"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-12-activity-kinds.md"
-      sha256: "DEEF7B10CFB38171E11BC19FBBAB7BF828756B8737F391B9A60B5B24F5A343FE"
+      ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
+      sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
     history:
       - text_sha: "871555866fdf"
         valid_until: "2026-12-11"

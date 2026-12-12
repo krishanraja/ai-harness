@@ -2,7 +2,7 @@
 
 Status: ruled. Amends docs/proposals/2026-12-11-activity-receipts.md (ruled and merged in #384; its text stands, with one line added marking it superseded in part by this amendment) after the judge panel on #384 found the Activity clause gave a session's work a third home without naming how it relates, and set no venture bound. It narrows the clause; it widens nothing.
 
-Narrowed in part on 2026-12-12 by docs/proposals/2026-12-12-activity-kinds.md: a session first decides whether it is work, a personal project on Control Center's list of lanes, or private, and a private session reports nothing. What this amendment says of work still stands.
+Narrowed in part on 2026-12-12 by docs/proposals/2026-12-12-activity-kinds.md and docs/proposals/2026-12-12-activity-kinds-contract.md: a session first decides whether it is work, a personal project on Control Center's list of lanes, or private, and a private session reports nothing. What this amendment says of work still stands.
 
 Ruling (Krish, 2026-12-11): every session reports its own work to Control Center as it goes; report_activity needs no approval. The two limits below are not Krish's words: the judge panel asked for them, and they only narrow the ruling (one fact, one home; one venture's work never carried into another's). They widen nothing and cannot be cited to widen anything later.
 

@@ -12,10 +12,6 @@ Every session decides what it is before it reports anything, because only the as
 
 Control Center also refuses a report that reads as his health or body, whatever it names, so an assistant that ignores the rule still keeps nothing private there.
 
-## What it narrows
-
-Three texts said every session reports, and each now says the kinds first: the routing paragraph in `adapters/cloud/account-routing.md`, the canon's Activity clause in `contract/templates/canon-block.md`, and the `report_activity` exemption in the operating contract's Authority section. `docs/proposals/2026-12-11-activity-receipts.md` and its amendment each carry a line saying they are narrowed in part by this one.
-
 ## What it does not change
 
 A session that changed a repository still writes that repository's closeout note as its rules say: these kinds decide only what Control Center's activity log receives. A build for a venture is work, never a personal lane; a lane holds only what its line on the list says.
