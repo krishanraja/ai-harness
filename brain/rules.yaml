@@ -1802,12 +1802,12 @@ contract_rules:
     status: live
   - id: canon.activity
     file: contract/templates/canon-block.md
-    text_sha: "84e7c32e4a0f"
+    text_sha: "18986e3eac54"
     first_seen: "2026-12-11"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
-      sha256: "B17D93EA20C1859C8ACFA081BD92354603810622E8046E3764496A10F144E002"
+      ref: "docs/proposals/2026-12-12-activity-kinds.md"
+      sha256: "3515138067B8FE6293CA68DED278127E105C7DF6FC41A992AA6523ACEFBF4810"
     history:
       - text_sha: "871555866fdf"
         valid_until: "2026-12-11"
@@ -1815,6 +1815,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts.md"
           sha256: "7667907102EC347E8B10B0DDC7F464278A37B64E6B4CA642DDCA2E7AA433BEFA"
+      - text_sha: "84e7c32e4a0f"
+        valid_until: "2026-12-12"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
+          sha256: "B17D93EA20C1859C8ACFA081BD92354603810622E8046E3764496A10F144E002"
     status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
