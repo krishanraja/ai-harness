@@ -23,6 +23,7 @@ The number is corrections Krish had to give twice in a week (`NOW.md`). Work don
 - `adapters/cloud/account-routing.md`: one paragraph, so a claude.ai, ChatGPT, Codex or Gemini session that loads the routing reports by default.
 - `contract/templates/canon-block.md`: an **Activity:** clause after Asks for Krish. Every fleet repository's Claude Code and Codex sessions get it at the next canon sync.
   (Superseded in part on 2026-12-11: the clause, the routing paragraph and the Authority sentence now also say report_activity is the cross-tool receipt only, beside a move's report_session_move and a repository's closeout note and replacing neither, and read get_work_context for the work's own venture only, within the bounds in docs/proposals/2026-12-11-activity-receipts-amended.md. The canon block and the operating contract's Authority section are current.)
+  (Narrowed in part on 2026-12-12 by docs/proposals/2026-12-12-activity-kinds.md: a session first decides whether it is work, a personal project on Control Center's list of lanes, or private, and a private session reports nothing.)
 - `contract/krish-operating-contract.md`: the Authority section names `report_activity` beside `ack_engine_instruction`, `report_session_move` and `register_krish_action` as a record that needs no approval.
 
 ## Why no new skill
