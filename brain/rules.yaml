@@ -1827,6 +1827,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
           sha256: "B17D93EA20C1859C8ACFA081BD92354603810622E8046E3764496A10F144E002"
+      - text_sha: "4800ae22ed60"
+        valid_until: "2026-12-12"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-12-activity-kinds.md"
+          sha256: "B2E1FE85D4C58838C8A31001FA8C00652EBD2AD8112322CCDB65A31D55E1819A"
     status: live
   - id: canon.where-the-rest-lives
     file: contract/templates/canon-block.md
