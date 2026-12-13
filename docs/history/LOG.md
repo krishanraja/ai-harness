@@ -5,6 +5,56 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-13
+
+- stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 4d9d60a.
+
+- rolled from NOW.md: 2026-11-26 two repositories made assets, so carousels, memes, Notes, covers and captions had two routes, two looks and two sets of checks, and nobody could tell which was current; Krish: "I want everything to be one harmonious engine."
+
+- rolled from NOW.md: 2026-11-25 apple-design was staged, tested on held-out cases (trigger failed, behaviour passed), repaired and admitted in one day: the first routing run missed because krish-design's description crowded out the second voice, so the fix was to the other skill's trigger, not apple-design's.
+
+- rolled from NOW.md: 2026-11-26 state/ split into truth files, evidence folders and history, so a stranger can tell what the harness reads from what it keeps as evidence; the README design list now names brain/, config/, docs/ and now-notes/. This moves the public-reference part of the North Star, not the corrections number.
+
+- rolled from NOW.md: 2026-11-24 the council protocol gained seven discipline rules (steel-man first, evidence rule, earned severity, ledger of settled decisions, anonymous drafts, two-round cap, grounded winning claim), each backed by a held-out behavior case (`docs/proposals/2026-11-24-council-discipline.md`).
+
+- rolled from NOW.md: 2026-11-24 two copies of a privacy rule had to be changed in the same week by hand; now a registry row is the only place to change it.
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the operating contract's report_activity exemption now covers work or a personal lane only; a private session reports nothing. (2026-12-12)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the routing and the canon tell every session to decide first whether it is work, a personal project on Control Center's lane list, or private, and to report private sessions not at all. (2026-12-12)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the Activity clause, the routing and the Authority sentence now say report_activity is the cross-tool receipt only, beside a move's report_session_move and a repository's closeout note and replacing neither, and get_work_context is read for the work's own venture only (the judge panel's findings on #384). (2026-12-11)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): every session that loads the routing or the canon now reports its own work to Control Center with report_activity and reads get_work_context before consequential work; the Authority section exempts report_activity from approval (Ruling, Krish, 2026-12-11). (2026-12-11)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the canon carries an **Asks for Krish:** clause: no session leaves an ask for Krish only in its chat; it files it in his actions ledger with Control Center's register_krish_action (krishanraja/control-center#1124), which feeds his one list, Home, his 06:37 London email and Monday's follow-through review. The claude.ai routing says the same; the review stays in Control Center, so no new skill. (2026-12-11)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the x and tiktok kill-list notes say their linkedin_post score compares cadence only, and how funny a post is comes from humour.md's Lively row. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): krish-voice carries Krish's rulings of 10 Dec on email banter (none), publication titles (a question or a held-back twist), exclamation marks (dry in writing, one in a first DM), humour on his own X and TikTok (Lively), and Threads and Instagram (the publication's), with the judge panel's #379 findings fixed. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the krish-voice files hold one current rule each: "We, not I" scoped to Mindmake's site and practice copy, the channel branches as the one map of voices, one rule for a long email's shape, the named-prospect opener aligned to the 10 Dec ruling, Instantly and stale stamps gone, and "Not X, Y" machine-checked as hard.not_x_y. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): recipient_opener and observation_opener leave a reply alone ("You're right", "You have a point", "Saw your note", "I saw your email", "I hear you,"); production held "You're right, Friday works better." until this, and seven replies are now held clear in the kill-list test. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): observation_opener ("I saw your...", "Congratulations on...") is a hard fail on email, email_jonny and message by Krish's ruling of 2026-12-10, after growth-mindmake rewrote its cold and catch-up openings; voice-profile.md and the proposal record it. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the voice-profile changelog line for the Email register cites the proposal follow-up and both pull requests, and the retired Cold mode guidance ("Use one observation") has a dated closing row in the proposal, answering the judge panel's provenance and temporal-validity findings on #375. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): krish-voice has an Email register (voice-profile.md) read from 13 of his own sent emails, Cold mode asks for his own idea or news in place of an observation, and the kill list holds an email whose first sentence is about the recipient (recipient_opener, hard) and warns on an opener about something of theirs (observation_opener), on email, email_jonny and message. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the paid X scrape ran (35 posts, about $0.014); his X posts cannot be measured as a register, since the fingerprint skips pieces under 60 words and the posts carry retired habits, so x stays on linkedin_post; the result is in the 10 Dec voice proposal. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the kill list's self_name rule and emoji_count limit now cover the tiktok channel, as they cover x, threads, substack_note and instagram, so his TikTok words lose no check when content-engine moves them off instagram onto their own channel. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the canon block has a Voice clause covering the five moments (read krish-voice and taste before drafting, check_voice before Krish sees it, his corrections to the taste engine, cloned speech only on checked text bound by sha256, fail closed); krish-voice names its readers and their pointers; the routing contract says words a synthetic Krish voice will say are validated by krish-voice before generation; the kill list has a tiktok channel and a note on x, both scored against linkedin_post until measured; krish-clone and ghostwriter's registry rows say they read krish-voice. (2026-12-10)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the hourly watchdog now fails only on a required route it saw fail, go stale, overrun or stop; a route it could not observe, or saw only in part, is a warning that names the route and why, exit 0, and the report still never reads healthy. It had been red since 2026-11-14 because the pilot AEO-Engine's administration pull request #63 is held on a failing verify check, so 13 repositories wait behind it, not because any secret or permission was missing. (2026-12-07)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): the canon block's merge exception and the operating contract now say every pull request Krish or his bots open, in every repository, merges itself once nothing on it failed or is still running and it has no conflict, with a 30-minute quiet wait when it has no checks and never a failed docs steward run; internal-auditor's merger also takes one with no checks and closes older Sunday ideas runs (Ruling, Krish, 2026-12-07; docs/proposals/2026-12-07-every-pull-request-merges-itself.md). (2026-12-07)
+
+- rolled from NOW.md (where it is right now, replaced by a summary bullet): The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
+
 ## 2026-12-09
 
 - stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 413cb9e.
