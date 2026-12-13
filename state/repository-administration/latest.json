@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T05:48:28.556Z",
+  "generated_at": "2026-12-13T09:38:01.775Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -24,16 +24,16 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "8c0927cce128846cba5765611e1836a13b5b89d7",
+      "base": "cb2dc0ada0b04607d4bd97e46fb2561f24560210",
       "brain_revision": "5ca09cc3df52",
-      "before": 33795,
-      "after": 33795,
+      "before": 32534,
+      "after": 32534,
       "files": [
         ".github/workflows/harness-repository-context.yml",
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "528424f621a598a30094e6639dc27e52ecf24230e5cc8e1dc0bfe0ba810cc48f",
+      "source_seal": "456b28641cafa4952d9572425f00d16c054de3d83804a57ef42d9040b9cc689f",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -43,7 +43,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "6088973b2c975fe1098c40216a9475f79e5ca552",
+      "head": "0194f1815829818806a176a693788c4fa069f494",
       "checks": {
         "missing": [],
         "pending": [],
