@@ -1,35 +1,35 @@
-# NOW.md audit 2026-12-12
+# NOW.md audit 2026-12-13
 
 Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. The docs steward fixes its repository's findings on its next run.
 
 | Repository | Verdict | Failing since | Rules |
 |---|---|---|---|
-| control-center | pass |  | none |
+| control-center | fail | 2026-12-13 | where_too_many |
 | mm-ctrl | fail | 2026-10-28 | as_of_stale, north_star_check, recent_too_old, unfolded_notes, unreconciled, old_dated_claims |
 | ctrl | fail | 2026-12-05 | too_long, recent_too_many, where_too_many |
-| mindmake | fail | 2026-12-12 | unfolded_notes |
+| mindmake | fail | 2026-12-12 | unfolded_notes, unreconciled |
 | fractionl-circle | pass |  | north_star_check |
 | fractionl-pulse | pass |  | none |
-| full-time | pass |  | none |
+| full-time | pass |  | north_star_check |
 | content-engine | pass |  | none |
 | contentarchives | fail | 2026-12-09 | as_of_stale, north_star_check, unreconciled |
-| ai-harness | fail | 2026-12-12 | where_too_many, old_dated_claims |
+| ai-harness | fail | 2026-12-12 | recent_too_many, where_too_many, old_dated_claims |
 | answers-engine | fail | 2026-12-12 | recent_too_old |
-| makeyourmindup | fail | 2026-12-09 | too_long, old_dated_claims |
+| makeyourmindup | pass |  | old_dated_claims |
 | heartside | pass |  | north_star_check |
-| legibility | fail | 2026-11-24 | north_star_check, where_too_many, old_dated_claims |
+| legibility | pass |  | north_star_check |
 | growth-heartside | pass |  | north_star_check |
 | growth-makeyourmindup | pass |  | old_dated_claims |
 | growth-mindmake | pass |  | old_dated_claims |
 | growth-full-time | fail | 2026-12-11 | recent_too_old, old_dated_claims |
 | growth-legibility | fail | 2026-11-14 | as_of_stale, north_star_check, too_long, recent_too_old, recent_too_many, where_too_many, unfolded_notes, unreconciled, old_dated_claims |
-| claude-archive | fail | 2026-11-14 | as_of_stale, north_star_check, recent_too_old, next_step, unfolded_notes, unreconciled |
+| claude-archive | fail | 2026-11-14 | as_of_stale, north_star_check, recent_too_old, next_step, unfolded_notes |
 | content-watcher | fail | 2026-12-06 | where_too_many |
 | filearchives | pass |  | none |
 | taste-engine | fail | 2026-12-01 | where_too_many |
 | krish-clone | fail | 2026-11-17 | recent_too_old, where_too_many, old_dated_claims |
 | krishraja-site | fail | 2026-11-25 | recent_too_old, where_too_many, old_dated_claims |
-| music-watcher | fail | 2026-12-01 | where_too_many, old_dated_claims |
+| music-watcher | fail | 2026-12-01 | where_too_many, unfolded_notes, old_dated_claims |
 | sendlinks | fail | 2026-11-17 | as_of_stale, north_star_check, where_too_many, old_dated_claims |
 | internal-auditor | pass |  | none |
 | strategist | fail | 2026-12-09 | where_too_many |
@@ -39,10 +39,14 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | software-qa | fail | 2026-12-02 | as_of_stale, north_star_check, next_step, unfolded_notes |
 | ghostwriter | pass |  | none |
 
+## control-center
+
+- fail `where_too_many`: 11 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
+
 ## mm-ctrl
 
-- fail `as_of_stale`: as_of is 2026-11-14, 28 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-10-23, 50 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-11-14, 29 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-10-23, 51 days ago (limit 7); the next session re-dates it.
 - fail `recent_too_old`: 2 "What changed recently" bullet(s) older than 30 days (oldest 2026-10-15); roll them into docs/history/LOG.md.
 - fail `unfolded_notes`: 1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-14); run the fold.
 - fail `unreconciled`: A product commit from 2026-11-15 landed after the last NOW.md update and NOW.md still does not reflect it.
@@ -50,51 +54,54 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## ctrl
 
-- fail `too_long`: 63252 characters (limit 16000); line 105 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current.
-- fail `recent_too_many`: 30 "What changed recently" bullets older than a day (limit 12).
-- fail `where_too_many`: 54 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
+- fail `too_long`: 64926 characters (limit 16000); line 105 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current.
+- fail `recent_too_many`: 33 "What changed recently" bullets older than a day (limit 12).
+- fail `where_too_many`: 59 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 
 ## mindmake
 
-- fail `unfolded_notes`: 3 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-10); run the fold.
+- fail `unfolded_notes`: 4 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-10); run the fold.
+- fail `unreconciled`: A product commit from 2026-12-10 landed after the last NOW.md update and NOW.md still does not reflect it.
 
 ## fractionl-circle
 
-- warning `north_star_check`: The North Star check is dated 2026-10-23, 50 days ago (limit 7); the next session re-dates it.
+- warning `north_star_check`: The North Star check is dated 2026-10-23, 51 days ago (limit 7); the next session re-dates it.
+
+## full-time
+
+- warning `north_star_check`: The North Star check is dated 2026-12-05, 8 days ago (limit 7); the next session re-dates it.
 
 ## contentarchives
 
-- fail `as_of_stale`: as_of is 2026-12-01, 11 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-11-29, 13 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-12-01, 12 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-11-29, 14 days ago (limit 7); the next session re-dates it.
 - fail `unreconciled`: A product commit from 2026-12-07 landed after the last NOW.md update and NOW.md still does not reflect it.
 
 ## ai-harness
 
-- fail `where_too_many`: 16 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 68).
+- fail `recent_too_many`: 13 "What changed recently" bullets older than a day (limit 12).
+- fail `where_too_many`: 19 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
+- warning `old_dated_claims`: 2 line(s) speak of something open or pending with no date newer than 14 days (lines 70, 71).
 
 ## answers-engine
 
-- fail `recent_too_old`: 1 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-11); roll them into docs/history/LOG.md.
+- fail `recent_too_old`: 3 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-11); roll them into docs/history/LOG.md.
 
 ## makeyourmindup
 
-- fail `too_long`: 16278 characters (limit 16000); line 116 is 1553 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current.
 - warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 59).
 
 ## heartside
 
-- warning `north_star_check`: The North Star check is dated 2026-11-17, 25 days ago (limit 7); the next session re-dates it.
+- warning `north_star_check`: The North Star check is dated 2026-11-17, 26 days ago (limit 7); the next session re-dates it.
 
 ## legibility
 
-- warning `north_star_check`: The North Star check is dated 2026-11-20, 22 days ago (limit 7); the next session re-dates it.
-- fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 69).
+- warning `north_star_check`: The North Star check is dated 2026-11-20, 23 days ago (limit 7); the next session re-dates it.
 
 ## growth-heartside
 
-- warning `north_star_check`: The North Star check is dated 2026-11-24, 18 days ago (limit 7); the next session re-dates it.
+- warning `north_star_check`: The North Star check is dated 2026-11-24, 19 days ago (limit 7); the next session re-dates it.
 
 ## growth-makeyourmindup
 
@@ -106,15 +113,15 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## growth-full-time
 
-- fail `recent_too_old`: 2 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-10); roll them into docs/history/LOG.md.
+- fail `recent_too_old`: 4 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-10); roll them into docs/history/LOG.md.
 - warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 27, 34, 55).
 
 ## growth-legibility
 
-- fail `as_of_stale`: as_of is 2026-11-24, 18 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-11-24, 18 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-11-24, 19 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-11-24, 19 days ago (limit 7); the next session re-dates it.
 - fail `too_long`: 19320 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current.
-- fail `recent_too_old`: 11 "What changed recently" bullet(s) older than 30 days (oldest 2026-10-27); roll them into docs/history/LOG.md.
+- fail `recent_too_old`: 13 "What changed recently" bullet(s) older than 30 days (oldest 2026-10-27); roll them into docs/history/LOG.md.
 - fail `recent_too_many`: 14 "What changed recently" bullets older than a day (limit 12).
 - fail `where_too_many`: 18 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 - fail `unfolded_notes`: 2 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-24); run the fold.
@@ -123,12 +130,11 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## claude-archive
 
-- fail `as_of_stale`: as_of is 2026-11-14, 28 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-11-14, 28 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-11-14, 29 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-11-14, 29 days ago (limit 7); the next session re-dates it.
 - fail `recent_too_old`: 1 "What changed recently" bullet(s) older than 30 days (oldest 2026-10-23); roll them into docs/history/LOG.md.
 - fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
 - fail `unfolded_notes`: 4 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-15); run the fold.
-- fail `unreconciled`: A product commit from 2026-12-07 landed after the last NOW.md update and NOW.md still does not reflect it.
 
 ## content-watcher
 
@@ -153,12 +159,13 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 ## music-watcher
 
 - fail `where_too_many`: 12 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
+- fail `unfolded_notes`: 1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-11); run the fold.
 - warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 30, 32, 33).
 
 ## sendlinks
 
-- fail `as_of_stale`: as_of is 2026-11-15, 27 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-11-15, 27 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-11-15, 28 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-11-15, 28 days ago (limit 7); the next session re-dates it.
 - fail `where_too_many`: 14 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 - warning `old_dated_claims`: 7 line(s) speak of something open or pending with no date newer than 14 days (lines 30, 32, 33, 34, 37).
 
@@ -168,13 +175,13 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## humour-engine
 
-- fail `as_of_stale`: as_of is 2026-11-29, 13 days old (limit 7).
-- warning `north_star_check`: The North Star check is dated 2026-11-29, 13 days ago (limit 7); the next session re-dates it.
+- fail `as_of_stale`: as_of is 2026-11-29, 14 days old (limit 7).
+- warning `north_star_check`: The North Star check is dated 2026-11-29, 14 days ago (limit 7); the next session re-dates it.
 - fail `unreconciled`: A product commit from 2026-11-29 landed after the last NOW.md update and NOW.md still does not reflect it.
 
 ## divergence-engine
 
-- fail `as_of_stale`: as_of is 2026-11-18, 24 days old (limit 7).
+- fail `as_of_stale`: as_of is 2026-11-18, 25 days old (limit 7).
 - fail `north_star_check`: No North Star check line under "What is next and what is waiting on Krish".
 - fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
 - fail `unfolded_notes`: 10 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-18); run the fold.
@@ -185,13 +192,13 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 - fail `as_of_stale`: as_of is missing.
 - fail `north_star_check`: No North Star check line under "What is next and what is waiting on Krish".
 - fail `recent_too_old`: 3 "What changed recently" bullet(s) older than 30 days (oldest 2026-10-19); roll them into docs/history/LOG.md.
-- fail `recent_too_many`: 20 "What changed recently" bullets older than a day (limit 12).
+- fail `recent_too_many`: 21 "What changed recently" bullets older than a day (limit 12).
 - fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 - fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
 
 ## software-qa
 
-- fail `as_of_stale`: as_of is 2026-11-27, 15 days old (limit 7).
+- fail `as_of_stale`: as_of is 2026-11-27, 16 days old (limit 7).
 - fail `north_star_check`: No North Star check line under "What is next and what is waiting on Krish".
 - fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
 - fail `unfolded_notes`: 9 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-18); run the fold.
