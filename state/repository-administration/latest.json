@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T09:58:14.364Z",
+  "generated_at": "2026-12-14T10:39:44.841Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "a0873feb4930dc2bddbbe39677db163c9337e5ea",
+      "base": "7f588e31a4f682ed0110430fbf5ce292f9adc42b",
       "brain_revision": "848375e34d49",
       "before": 514207,
       "after": 514207,
       "files": [],
       "skipped": [],
-      "source_seal": "d2c2843f2fbea76e1ed1c0c887bf6f268271ab66be0ad29dc424ca4d9f0fa2c7",
+      "source_seal": "254d162475fd37c36130b9b1c9c5689bfd68c0c844f6954bab91832244bdfaad",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -43,7 +43,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "d4586a42ee93faa5d3ae5347a7167d1afbb1b445",
+      "head": "02be18528ab3e9f67e1d909221122a29e6d5173a",
       "checks": {
         "missing": [],
         "pending": [],
@@ -52,8 +52,7 @@
           "verify:failure"
         ],
         "statuses": []
-      },
-      "refreshed": true
+      }
     },
     {
       "repository": "ai-harness",
