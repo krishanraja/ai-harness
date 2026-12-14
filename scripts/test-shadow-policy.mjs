@@ -17,7 +17,13 @@ const cases=[
   ['forecast','ai-observatory',{},{evidence:'old'},'evidence_gap'],
   ['position','brand strategist'],
   ['position','ai-observatory brand imaginarium strategist',{shift:true,ai:true}],
-  ['ideas','brand insight-desk divergence-engine strategist',{familiar:true}],
+  // A growth request goes directly to Insight Desk and Strategist (Architecture s4 activation row, s9 step 4).
+  ['ideas','insight-desk divergence-engine strategist',{familiar:true}],
+  ['ideas','insight-desk strategist'],
+  ['proposition','brand divergence-engine strategist'],
+  ['qualify','strategist'],
+  ['stalled','strategist'],
+  ['note','content-engine',{},{writer:'content-engine'}],
   ['future','ai-observatory',{ai:true},{evidence:'contradicted'},'evidence_gap'],
   ['future','',{ai:true},{reachable:[]},'required_unavailable'],
   ['future','',{venture_id:'other'},{},'scope_blocked'],
@@ -44,9 +50,23 @@ for(const [text,want] of [
   ['Compare the offers. Do not forecast.','compare'],['Should we reprice?','position'],
   ['Use our approved pricing on a page','copy'],['Make this funnier','copy'],
   ['Compare the plans and draft a summary','compare copy'],['Evaluate the joke','humour'],
-  ['New activation ideas','ideas'],['Does this undermine our workshop?','future']
+  ['New activation ideas','ideas'],['Does this undermine our workshop?','future'],
+  ['Rework our positioning','proposition'],['Write a note to the team about the release','note'],
+  ['Change the checkout button label','repair'],['Are AI assistants recommending us?','citations'],
+  ['When should we start the annual plan before it is too late?','future'],['Is the pilot worth qualifying?','qualify']
 ]) assert.equal(intents(text).join(' '),want)
 assert.equal(run('future',{}, {shadow:false}).status,'required_unavailable')
+// Untrusted text naming another venture never widens or moves the scope (01 Trusted scope, 07 step 1).
+const say=(text,s={})=>plan(release,{...scope,...s},{...ids,intents:intents(text),effect:'read'})
+assert.equal(say('Reprice the Heartside membership').status,'scope_blocked')
+assert.equal(say('Fix the bug on the Mindmake contact form').status,'scope_blocked')
+assert.equal(say('Fix the CTRL page where the header wrongly says Heartside').steps.map(x=>x.owner).join(' '),'ctrl software-qa')
+assert.deepEqual(intents('Signups have been flat for six weeks. Is the offer the problem?'),['position'])
+assert.equal(say('Fix the CTRL export button').steps.map(x=>x.owner).join(' '),'ctrl software-qa')
+assert.equal(say('Draft the Make Your Mind Up newsletter',{writer:'content-engine'}).steps.map(x=>x.owner).join(' '),'brand taste-engine content-engine')
+assert.equal(say('Draft the Make Your Mind Up newsletter').status,'scope_blocked')
+assert.equal(say('Reprice the Make Your Mind Up membership',{writer:'content-engine'}).status,'scope_blocked')
+assert.equal(plan(release,{...scope,venture_id:'heartside',product:'heartside'},{...ids,venture_id:'heartside',intents:intents('Reprice the Heartside membership'),effect:'read'}).steps.map(x=>x.owner).join(' '),'brand strategist')
 assert.deepEqual(run('future',{}, {reachable:capabilities.filter(id=>id!=='imaginarium')}).steps.map(x=>x.owner),['brand','strategist'])
 assert.throws(()=>run('ideas',{shift:'yes'}))
 assert.throws(()=>run('position',{}, {reachable:'strategist'}))
