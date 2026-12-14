@@ -18,6 +18,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { compile } from './lib/shadow-policy.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const CAPABILITIES_PATH = 'skills/krish-principles/references/capabilities.md'
@@ -167,10 +168,11 @@ if (isMain) {
   const fleet = parseYaml(fleetText)
   const { errors: rowErrors, warnings } = registryProblems(fleet)
   const errors = [...strictYamlProblems(fleetText), ...rowErrors]
-  for (const w of warnings) console.log(`warn  ${w}`)
+  for (const w of warnings) console.warn(`warn  ${w}`)
   if (errors.length) { for (const e of errors) console.error(`FAIL  ${e}`); process.exit(1) }
   // Two checked renderings of the one registry: the neighbours table and the venture map.
-  const outputs = [[CAPABILITIES_PATH, renderCapabilities(fleet.registry) + '\n'], [VENTURES_PATH, renderVentures(fleet.registry)]]
+  const shadow = process.argv.includes('--shadow-json')
+  const outputs = shadow ? [] : [[CAPABILITIES_PATH, renderCapabilities(fleet.registry) + '\n'], [VENTURES_PATH, renderVentures(fleet.registry)]]
   const write = process.argv.includes('--write')
   let drift = false
   for (const [path, text] of outputs) {
@@ -182,4 +184,5 @@ if (isMain) {
     console.log(`wrote ${path}`)
   }
   if (drift) process.exit(1)
+  if (shadow) process.stdout.write(JSON.stringify(compile(fleet)) + '\n')
 }
