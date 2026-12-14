@@ -81,6 +81,7 @@ test('the real audit report yields findings', findings.length > 0)
 test('every finding carries its class', findings.every((f) => f.klass && !/measured/i.test(f.klass)))
 test('no standing key carries a date', findings.every((f) => !/\d{4}-\d{2}-\d{2}/.test(standingKey(f.klass, f.subject))))
 test('a finding whose subject is a count keeps one key as the count moves', standingKey('dead-zone', '102 live rules') === standingKey('dead-zone', '110 live rules'))
+test('a moving cutoff date keeps one key', standingKey('dead-zone', '7 rules cited only before 2026-09-15') === standingKey('dead-zone', '9 rules cited only before 2026-09-16'))
 test('the same subject under two classes keeps two keys', standingKey('freshness', 'krish-build') !== standingKey('description-budget', 'krish-build'))
 
 // standing

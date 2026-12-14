@@ -115,8 +115,9 @@ export function parseAuditReport(text) {
   return findings
 }
 
-/** A standing finding's identity: its class and subject, with any leading count dropped. */
-export const normaliseSubject = (subject) => String(subject).trim().replace(/^\d+\s+/, '# ')
+/** A standing finding's identity: its class and subject, with any leading count and any date dropped.
+ * A date in a subject is a moving cutoff ("cited only before <date>"), so keeping it would open a new finding every night. */
+export const normaliseSubject = (subject) => String(subject).trim().replace(/^\d+\s+/, '# ').replace(/\b\d{4}-\d{2}-\d{2}\b/g, '<date>')
 export const standingKey = (klass, subject) => `${klass}:${normaliseSubject(subject)}`
 const legacyKey = (subject) => `*:${normaliseSubject(subject)}`
 
