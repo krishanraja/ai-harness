@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T09:38:01.775Z",
+  "generated_at": "2026-12-14T05:48:18.504Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "53e48711622fe939dbc13802ce0972a4b766b653",
+      "base": "0f3877d6ba665d11c0b3a3aefc5d0e549f892dd8",
       "brain_revision": "848375e34d49",
       "before": 514207,
       "after": 514207,
@@ -43,7 +43,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "0194f1815829818806a176a693788c4fa069f494",
+      "head": "d4586a42ee93faa5d3ae5347a7167d1afbb1b445",
       "checks": {
         "missing": [],
         "pending": [],
@@ -52,8 +52,7 @@
           "verify:failure"
         ],
         "statuses": []
-      },
-      "refreshed": true
+      }
     },
     {
       "repository": "ai-harness",
