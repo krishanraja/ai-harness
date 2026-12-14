@@ -49,7 +49,7 @@ export function compile(fleet) {
     citations:['answers-engine'], preference:['taste-engine'], humour:['humour-engine']
   }
   for(const name of Object.values(rules).flat())ensure(name.startsWith('$')||owners.has(name)||entries.some(x=>x.capability_id===name))
-  const body={schema:'routing.v1',interpreter:'shadow.1',capabilities,rules}
+  const body={schema:'routing.v1',interpreter:'shadow.1',procedure:'2026-12-14.4',capabilities,rules}
   return {...body,digest:fingerprint(body)}
 }
 function visible(release,s){
@@ -69,31 +69,56 @@ export function directory(release,s){
 // Import text as evidence only, never concatenate source content with the user's task.
 export function intents(text, {ventureContext=false}={}){
   ensure(typeof text==='string'&&text.length<=4000)
-  const t=text.toLowerCase().replace(/\b(?:do not|don't|never|avoid)\b[^,.;!?]*/g,'')
+  const t=text.toLowerCase().replaceAll('’',"'")
+    .replace(/"[^"]*"|“[^”]*”|\x60[^\x60]*\x60/g,' ')
+    .replace(/\b(?:never|don't|do not) cit(?:e|ing)\b/g,'missing citations')
+    .replace(/\b(?:do not|don't|never|avoid|ignore|skip|without|no need to|not asking (?:for|you to)|no(?! longer))\b[^,.;!?]*/g,'')
+    .replace(/^\s*(?:and |then )+/,'').trim()
   // Unresolved private interests need a trusted venture resolution before routing.
   if(!ventureContext && /\b(music(ian)?|dj(s|ing)?|albums?|remix(es)?|ableton|splice|football|five-a-side)\b/.test(t))return []
   if(!ventureContext && /\b(tracks?|production|producing|songs?|gigs?)\b/.test(t) && /\b(bpm|techno|house music|mixtapes?)\b/.test(t))return []
   // A label on an edited control is not a second objective. Separate clauses
   // can still request a genuine comparison or new decision.
-  const clauses=t.split(/(?:[;.!?]|\band (?:then )?(?=compare|ask|forecast|reprice|draft|write|fix|repair))/).filter(c=>c.trim())
+  if(/\b(translate|pronounce|define|spell|count (?:the )?(?:syllables|vowels|letters|consonants|words|characters)|meaning of the word)\b/.test(t))return []
+  if(/\b(ai answers?|answer engines?|chatgpt|gemini|perplexity|llms?)\b/.test(t)&&/\b(citations?|cite[ds]?|visibility|mentions?|source attribution)\b/.test(t))return ['citations']
+  const clauses=t.split(/(?:[;.!?]|\bbut\b|(?:, *|\band | then )(?:and |then )*(?=compare|ask|forecast|reprice|draft|write|rewrite|fix|repair|evaluate|check|assess|review|predict))/).filter(c=>c.trim())
   if(clauses.length>1)return [...new Set(clauses.flatMap(c=>intents(c,{ventureContext})))]
   const matches=[]
-  if(/\b(typo|bug|repair|fix|broken link|crashes?|misspell\w*)\b/.test(t))return ['repair']
+  if(/\b(garden|insect|beetle|ladybird|weather|arithmetic|count (the )?(letters|words|characters)|spell (the )?word)\b/.test(t))return []
+  if(/\b(throws? (an? )?(unhandled )?exception|stack trace|won't submit|can'?t save|page (is )?blank|timeout error)\b/.test(t))return ['repair']
+  if(/\b(typos?|bugs?|repair|fix|broken|crash(?:es|ing|ed)?|misspell\w*|malfunction\w*|unresponsive|freezes?|throws? (?:an? )?error|404|500 error|fails? to (?:load|save|open|render)|(?:won't|doesn't|not) (?:load|loading|save|saving|work|working|render|respond))\b/.test(t))return ['repair']
+  if(/\b(citations?|cited|citing|cites?|ai visibility|answer engines?|generative search)\b/.test(t)&&
+     /\b(ai|answers?|llms?|chatgpt|perplexity|gemini|claude|visibility|engines?|generative)\b/.test(t))return ['citations']
+  if(/\b(i (?:prefer|like|hate|dislike)|my preferences?|my taste|remember (?:my|that)|save (?:this|my) preference|remember this style)\b/.test(t))return ['preference']
+  if(/\b(taste|preferences?|style rules?)\b/.test(t)&&/\b(approved|explicit|show|retrieve|recall|apply)\b/.test(t)&&!/\b(write|draft|rewrite)\b/.test(t))return ['preference']
+  const writing=/\b(write|rewrite|draft|redraft|rework|compose|make .{0,60}funnier|use our approved pric(?:e|ing)|punch up|(?:web|sales|website|landing page|homepage|email) copy)\b/.test(t)
+  if(!writing && /\b(jokes?|humou?r|punchline|funny|funnier|gag)\b/.test(t)&&
+     /\b(review|rate|assess|judge|evaluate|check|score|does|is|will|lands?|works?)\b/.test(t))return ['humour']
+  if(/\b(growth|activation|conversion|retention|signups?|sales|pipeline|onboarding|churn|metric|revenue|trials?|subscriptions?|renewals?)\b/.test(t)&&
+     /\b(stall\w*|stagn\w*|stuck|flat\w*|ideas?|plateau\w*|not moving|boost|unstick)\b/.test(t))return ['ideas']
   const hypothetical=/\b(what if|undermine|invalidates?|premise breaks|obsolete|redundant|includes? .{0,60}for free|still have an offer)\b/.test(t)
   const exposure=/\b(if|when|unless|suppose)\b/.test(t)&&/\b(pay|buy|business|charge|survive|viable|offer|worth|need)\b/.test(t)
   const substitution=/\b(bundles?|bundled)\b/.test(t)&&!/\b(compare|comparison|by price|how much)\b/.test(t)
-  if(hypothetical||exposure||substitution)matches.push('future')
-  if(/\b(forecast|predict)\b/.test(t))matches.push('forecast')
-  if(/\b(reprice|rethink pricing|positioning|should we change (our )?price)\b/.test(t))matches.push('position')
-  if(/\b(compare|comparison|how much|cheaper|price difference)\b/.test(t)&&!matches.includes('future'))matches.push('compare')
-  if(/\b(activation ideas|new ideas|stalled growth)\b/.test(t))matches.push('ideas')
-  if(/\b(write|rewrite|draft|make this funnier|use our approved pricing)\b/.test(t)&&!matches.includes('repair'))matches.push('copy')
-  if(/\b(review|assess|evaluate)\b.*\b(joke|humour)\b/.test(t))matches.push('humour')
+  const threatened=/\b(still pay|stop paying|replace us|wipes? out|kill\w* our|why (?:pay|buy)|at risk|threatens?|cannibali[sz]\w*|no longer need|free alternative|free now|now free)\b/.test(t)
+  const viability=/\b(defensible|business model|break our|destroy our|displace|disrupt|hard to justify|remain viable|protect our|still a business|still (?:be )?worth (?:buying|paying|selling|offering))\b/.test(t)||
+    /\b(suppose|imagine|if|when)\b.*\b(for free|at no cost|commoditi[sz]\w*|obsolete)\b/.test(t)
+  if(hypothetical||exposure||substitution||threatened||viability)matches.push('future')
+  if(/\b(forecast|predict|prediction|projected)\b/.test(t))matches.push('forecast')
+  if(/\b(repric\w*|rethink pricing|positioning|reposition\w*|(?:revis\w*|chang\w*|rais\w*|cut|lower|increas\w*|adjust\w*|rethink)\s+(?:(?:our|the|my|this)\s+)?(?:pric\w*|fees?|rates?)|should we charge)\b/.test(t)&&!writing&&!matches.includes('future'))matches.push('position')
+  const commercial=/\b(models?|plans?|prices?|pricing|costs?|fees?|subscription|tokens?|offers?|vendors?|seats?|rates?|tiers?|benchmarks?|pay|spend|paying)\b/.test(t)
+  if(!writing&&!matches.length&&(/\b(compare|comparison|cheaper|price difference|least expensive|cheapest)\b/.test(t)||
+    commercial&&/\b(how much|what|which|vs|versus|difference|monthly|per|costs? of)\b/.test(t)))matches.push('compare')
+  if(/\bnew ideas\b/.test(t))matches.push('ideas')
+  if(writing)matches.push('copy')
   return matches
 }
 
 export function plan(release,s,f){
   const result=(status,steps=[],missing=false)=>({schema:'route_receipt.v1',policy:release.digest,
+    procedure:release.procedure,work_id:status==='scope_blocked'?null:s.work_id,
+    attempt:Number.isSafeInteger(s.attempt)&&s.attempt>0?s.attempt:1,
+    required:steps.filter(step=>step.required).map(step=>step.owner),
+    result_ref:null,permission_at_execution:null,cost_class:'offline',
     moment:s.moment,status,steps,missing,mode:'shadow',executed:false,consumed:false,effects:[]})
   if(!s.authenticated||!s.venture_id||!s.work_id||!s.actor||!s.audience||
     s.venture_id!==f.venture_id||s.work_id!==f.work_id||s.audience!==f.audience)return result('scope_blocked')
@@ -102,6 +127,7 @@ export function plan(release,s,f){
   ensure(s.prohibited===undefined||distinct(s.prohibited))
   for (const flag of ['shift','ai','familiar','humorous']) ensure(f[flag]===undefined||typeof f[flag]==='boolean')
   ensure(moments.includes(s.moment))
+  ensure(s.protected===undefined||typeof s.protected==='boolean')
   if(s.protected===true)return result('protected')
   if(!Array.isArray(f.intents)||!f.intents.length||f.intents.length>6||!distinct(f.intents)||
     !f.intents.every(k=>Object.hasOwn(release.rules,k)))return result('clarify')
@@ -142,7 +168,8 @@ export function plan(release,s,f){
     }
   }
   const input_digest=fingerprint([s.actor,s.work_id,s.venture_id,s.opportunity_id??null,s.audience,s.purpose,s.channel,s.locale,
-    s.moment,release.digest,s.revisions??{},f.intents,f.effect??null,s.request_digest??null,steps,partial])
+    s.moment,release.digest,s.revisions??{},f.intents,f.effect??null,s.request_digest??null,steps,partial,
+    s.capabilities.slice().sort(),s.reachable.slice().sort(),(s.prohibited??[]).slice().sort(),s.shadow===true])
   const reusable=typeof s.request_digest==='string' && s.request_digest.trim() && f.effect==='read' && !partial
   if(reusable&&s.previous===input_digest)return {...result('reuse',steps),input_digest}
   return {...result(f.effect==='read'?'plan_only':'approval_required',steps,partial),input_digest}
