@@ -89,6 +89,8 @@ jobs:
 
       - name: The registry checker can still fail
         run: node scripts/test-render-capabilities.mjs
+      - name: Check the offline preview policy and adapter
+        run: node scripts/test-shadow-policy.mjs
 
       - name: The neighbours table is the registry's rendering
         run: node scripts/render-capabilities.mjs
