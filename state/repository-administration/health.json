@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T05:48:18.223Z",
-  "measurement_verification_at": "2026-12-15T05:48:18.097Z",
+  "generated_at": "2026-12-15T16:00:01.393Z",
+  "measurement_verification_at": "2026-12-15T16:00:01.264Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 532,
+  "unknown_repository_observations": 538,
   "repositories": [
     {
       "repository": "AEO-Engine",
@@ -32,9 +32,9 @@
       "unknown_coverage": true,
       "delivery": "awaiting-checks",
       "brain_revision": "5ca09cc3df52",
-      "source_base": "47bda0fac3f6e5dc1f86bb94319e08d17d20c3e9",
-      "bootstrap_before": 32356,
-      "bootstrap_after": 32356,
+      "source_base": "21327a0a8b0fce5940c3cd4520c8defcc7e47d80",
+      "bootstrap_before": 32895,
+      "bootstrap_after": 32895,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -61,7 +61,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 298,
+      "candidates": 300,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "848375e34d49",
-      "source_base": "7f588e31a4f682ed0110430fbf5ce292f9adc42b",
-      "bootstrap_before": 514207,
-      "bootstrap_after": 514207,
+      "source_base": "01b008cfae543674e92e699c6fcc6386ae7e6fde",
+      "bootstrap_before": 514746,
+      "bootstrap_after": 514746,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -193,7 +193,7 @@
       "delivered_episodes": 0,
       "last_delivered": null,
       "accepted": 4,
-      "candidates": 596,
+      "candidates": 599,
       "unknown_coverage": true,
       "delivery": "awaiting-pilots",
       "brain_revision": null,
