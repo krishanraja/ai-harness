@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/ai-harness
 product: The harness
-as_of: 2026-12-14
-head: 4d9d60a
+as_of: 2026-12-15
+head: 7bfd9c6
 lifecycle: live
 production_url: none
 state_doc: state/skill-registry.yaml
@@ -21,7 +21,7 @@ The harness is Krish's canonical cross-client AI operating layer, published in a
 
 This repository is not sold and carries no product name of its own; it is the infrastructure every other Mindmake surface runs on. It is the evidence behind the sales claim the rest of the fleet makes to a buyer: that AI agents can carry consistent judgment, bounded authority and verified execution across tools and sessions, not just inside one chat window. The harness proves that claim on Krish's own agents first, including its own governance of itself (it was added to the fleet the docs steward maintains on 2026-09-08 specifically so the canon repository is not exempt from the discipline it imposes on every other repo).
 
-## Where it is right now (as of 2026-12-14)
+## Where it is right now (as of 2026-12-15)
 
 <!-- north-star-state {"week_of":"2026-12-07","week_target":0,"current":0,"current_as_of":"2026-12-14","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":1,"urgency_reason":"at 100% of the week's target"} --> **North Star number: U1, on pace.** Corrections Krish had to give twice in a week, across the fleet: 0 in the week of 2026-12-07 against a target of 0 that week (0 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-14; at 100% of the week's target.
 
@@ -37,6 +37,8 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-15 the canon block was synced to v2026.12.12.2 (#393); only the text between the krish-canon markers in AGENTS.md changed.
+- 2026-12-14 the offline shadow routing policy was built and blind-tested (#391): 12 of 20 unseen requests routed correctly against 10 for the previous candidate, so it still fails admission and nothing was installed.
 - 2026-12-12 activity reports now cover work or a personal project only; a private session reports nothing (#387, #388), narrowing the contract's exemption.
 - 2026-12-12 the canon block was synced to v2026.12.11.3 (#386) and the activity-kinds proposal and its contract revision were filed (#387, #388).
 - 2026-12-11 asks for Krish now live in one ledger with a proof of done, so the same ask is not given twice from different chats.
@@ -54,7 +56,7 @@ This repository is not sold and carries no product name of its own; it is the in
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, still open on 2026-12-13 with no change in the steward digest; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, still open on 2026-12-13, the steward digest shows no change to that file; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
-- Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (9 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
+- Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (13 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
 - North Star check (2026-12-14): holds.
 
 ## Read next

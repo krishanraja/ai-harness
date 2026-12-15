@@ -5,6 +5,10 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-15
+
+- stamped: head moved to 7bfd9c6; NOW.md audit passed; skill-review count in the waiting line corrected to 13 of 35.
+
 ## 2026-12-13
 
 - stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 4d9d60a.
