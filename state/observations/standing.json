@@ -11,8 +11,8 @@
     "klass": "freshness",
     "subject": "video-engine",
     "first_seen": "2026-09-29",
-    "open": false,
-    "closed_at": "2026-11-15"
+    "open": true,
+    "reopened": "2026-12-15"
   },
   "freshness:krish-design": {
     "klass": "freshness",
@@ -39,8 +39,8 @@
     "klass": "freshness",
     "subject": "tools-access",
     "first_seen": "2026-09-08",
-    "open": false,
-    "closed_at": "2026-11-15"
+    "open": true,
+    "reopened": "2026-12-15"
   },
   "freshness:apify": {
     "klass": "freshness",
@@ -58,15 +58,15 @@
     "klass": "freshness",
     "subject": "instantly-operator",
     "first_seen": "2026-09-08",
-    "open": false,
-    "closed_at": "2026-11-15"
+    "open": true,
+    "reopened": "2026-12-15"
   },
   "freshness:mindmake-os": {
     "klass": "freshness",
     "subject": "mindmake-os",
     "first_seen": "2026-10-14",
-    "open": false,
-    "closed_at": "2026-11-15"
+    "open": true,
+    "reopened": "2026-12-15"
   },
   "freshness:mindmake": {
     "klass": "freshness",
@@ -373,9 +373,8 @@
     "klass": "heartbeat",
     "subject": "observer",
     "first_seen": "2026-11-13",
-    "open": false,
-    "reopened": "2026-11-24",
-    "closed_at": "2026-11-25"
+    "open": true,
+    "reopened": "2026-12-15"
   },
   "heartbeat:vault-deposit-lorimer": {
     "klass": "heartbeat",
@@ -430,6 +429,12 @@
     "klass": "canary-stale",
     "subject": "ux-testing-agent",
     "first_seen": "2026-12-06",
+    "open": true
+  },
+  "dead-zone:# rules cited only before <date>": {
+    "klass": "dead-zone",
+    "subject": "# rules cited only before <date>",
+    "first_seen": "2026-12-15",
     "open": true
   }
 }
