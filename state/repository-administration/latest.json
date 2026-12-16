@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T05:48:19.552Z",
+  "generated_at": "2026-12-16T09:48:46.145Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "805f3ed52318ea9c70523903cb33d6f6897df5a2",
+      "base": "8b805e66488851b102882d7248de6342f5b330a2",
       "brain_revision": "848375e34d49",
       "before": 515500,
       "after": 515500,
       "files": [],
       "skipped": [],
-      "source_seal": "96ccab23efd982698b188c438cdc1aecb3ea0cd1b0ba30679970ffa4217ce5ac",
+      "source_seal": "f0d4ef2669bc483dd122a29c04d8472bbb0f39e8d57182f821aa87ea43f623f6",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -24,16 +24,16 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "eb15532c5ba112f3d4f33af5d42f5bf1a93620ec",
+      "base": "029ab8090afe88044324d482e87c5031b20e5ab8",
       "brain_revision": "5ca09cc3df52",
-      "before": 34340,
-      "after": 34340,
+      "before": 33438,
+      "after": 33438,
       "files": [
         ".github/workflows/harness-repository-context.yml",
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "22a96cd52e12988307a66304ca19a7f3d88549a8aa01d5ec2619ca04ddf0ea88",
+      "source_seal": "aa2682a8d2211560f7629ddaf6fc16c6230fa54e5b0fac8aec99614d28864701",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -43,7 +43,7 @@
       ],
       "status": "awaiting-checks",
       "pr": 63,
-      "head": "91b0e6a12e7e75169fe6257e937d46e1eff78e79",
+      "head": "12946c4f8170c678b090a9930147abd12ab7e326",
       "checks": {
         "missing": [],
         "pending": [],
