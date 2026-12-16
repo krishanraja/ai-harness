@@ -5,6 +5,14 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-16
+
+- stamped: `NOW.md` audit finding fixed (`where_too_many`: two shadow bullets merged); head moved to 8de4dad.
+
+- rolled from NOW.md: 2026-11-29 krish-raja was renamed krishraja-site in the registry, the steward manifest, the repository administration contract and the brain records, with the old name kept as an alias and old ledger records read through a `renamed` map, so a renamed repository does not split its history.
+
+- rolled from NOW.md: 2026-11-27 every build now has a library and a floor to check against before Krish sees it; the anti-defaults he rejects on sight are caught by a command.
+
 ## 2026-12-13
 
 - stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 4d9d60a.
