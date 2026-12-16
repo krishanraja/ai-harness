@@ -373,15 +373,17 @@
     "klass": "heartbeat",
     "subject": "observer",
     "first_seen": "2026-11-13",
-    "open": true,
-    "reopened": "2026-12-15"
+    "open": false,
+    "reopened": "2026-12-15",
+    "closed_at": "2026-12-16"
   },
   "heartbeat:vault-deposit-lorimer": {
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
-    "open": true,
-    "reopened": "2026-12-10"
+    "open": false,
+    "reopened": "2026-12-10",
+    "closed_at": "2026-12-16"
   },
   "description-budget:krish-design": {
     "klass": "description-budget",
@@ -435,6 +437,12 @@
     "klass": "dead-zone",
     "subject": "# rules cited only before <date>",
     "first_seen": "2026-12-15",
+    "open": true
+  },
+  "freshness:ugc-avatar": {
+    "klass": "freshness",
+    "subject": "ugc-avatar",
+    "first_seen": "2026-12-16",
     "open": true
   }
 }
