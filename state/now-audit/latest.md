@@ -7,18 +7,18 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | control-center | pass |  | none |
 | mm-ctrl | fail | 2026-10-28 | as_of_stale, north_star_check, recent_too_old, unfolded_notes, unreconciled, old_dated_claims |
 | ctrl | fail | 2026-12-05 | too_long, recent_too_many, where_too_many, old_dated_claims |
-| mindmake | fail | 2026-12-17 | unfolded_notes |
-| fractionl-circle | fail | 2026-12-17 | north_star_check, recent_too_old |
-| fractionl-pulse | pass |  | old_dated_claims |
+| mindmake | fail | 2026-12-17 | too_long, unfolded_notes |
+| fractionl-circle | pass |  | north_star_check |
+| fractionl-pulse | pass |  | none |
 | full-time | fail | 2026-12-17 | where_too_many, old_dated_claims |
-| content-engine | fail | 2026-12-17 | where_too_many |
+| content-engine | pass |  | none |
 | contentarchives | fail | 2026-12-09 | where_too_many, unfolded_notes, old_dated_claims |
-| ai-harness | fail | 2026-12-16 | where_too_many, old_dated_claims |
-| answers-engine | fail | 2026-12-16 | where_too_many, old_dated_claims |
+| ai-harness | pass |  | none |
+| answers-engine | pass |  | old_dated_claims |
 | makeyourmindup | pass |  | old_dated_claims |
-| heartside | fail | 2026-12-16 | recent_too_old |
+| heartside | pass |  | none |
 | legibility | fail | 2026-12-17 | where_too_many |
-| growth-heartside | fail | 2026-12-17 | too_long, where_too_many |
+| growth-heartside | pass |  | none |
 | growth-makeyourmindup | pass |  | old_dated_claims |
 | growth-mindmake | pass |  | old_dated_claims |
 | growth-full-time | fail | 2026-12-11 | as_of_stale, north_star_check, recent_too_old, old_dated_claims |
@@ -50,65 +50,42 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## ctrl
 
-- fail `too_long`: 66965 characters (limit 16000); line 120 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current.
+- fail `too_long`: 66988 characters (limit 16000); line 126 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current.
 - fail `recent_too_many`: 33 "What changed recently" bullets older than a day (limit 12).
 - fail `where_too_many`: 64 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-- warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 89, 90, 95).
+- warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 93, 94, 99).
 
 ## mindmake
 
-- fail `unfolded_notes`: 1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-15); run the fold.
+- fail `too_long`: 209 lines (limit 200). Roll history into docs/history/LOG.md and keep what is current.
+- fail `unfolded_notes`: 2 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-09); run the fold.
 
 ## fractionl-circle
 
 - warning `north_star_check`: The North Star check is dated 2026-10-23, 55 days ago (limit 7); the next session re-dates it.
-- fail `recent_too_old`: 1 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-16); roll them into docs/history/LOG.md.
-
-## fractionl-pulse
-
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 43).
 
 ## full-time
 
 - fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 - warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 49).
 
-## content-engine
-
-- fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-
 ## contentarchives
 
 - fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 - fail `unfolded_notes`: 1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-14); run the fold.
-- warning `old_dated_claims`: 5 line(s) speak of something open or pending with no date newer than 14 days (lines 59, 60, 61, 62, 63).
-
-## ai-harness
-
-- fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 36).
+- warning `old_dated_claims`: 5 line(s) speak of something open or pending with no date newer than 14 days (lines 62, 63, 64, 65, 66).
 
 ## answers-engine
 
-- fail `where_too_many`: 10 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 35).
+- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 33).
 
 ## makeyourmindup
 
 - warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 59).
 
-## heartside
-
-- fail `recent_too_old`: 2 "What changed recently" bullet(s) older than 30 days (oldest 2026-11-16); roll them into docs/history/LOG.md.
-
 ## legibility
 
 - fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-
-## growth-heartside
-
-- fail `too_long`: 17725 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current.
-- fail `where_too_many`: 10 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 
 ## growth-makeyourmindup
 
