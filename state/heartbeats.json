@@ -65,8 +65,8 @@
     "source": "repository_dispatch"
   },
   "observer": {
-    "last_run": "2026-12-17T01:36:42.582Z",
-    "observations_added": 14,
+    "last_run": "2026-12-17T23:52:29.778Z",
+    "observations_added": 59,
     "repos_read": 34
   },
   "openclaw-vps": {
