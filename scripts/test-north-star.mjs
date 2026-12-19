@@ -6,7 +6,7 @@
  * NOW.md changes. No network, no ledger: every row is synthetic.
  */
 
-import { measure, writeState, mondayOf, readNumber, urgencyOf, TASTE_PREFIX, SOURCE } from './north-star.mjs'
+import { measure, writeState, mondayOf, readNumber, urgencyOf, aiHistoryAt, TASTE_PREFIX, MINER_PREFIX, SOURCE } from './north-star.mjs'
 import { isTasteReading } from './propose.mjs'
 
 let passed = 0
@@ -107,6 +107,22 @@ test('the same unmeasured reading the next night leaves NOW.md untouched', write
 test('once the marker lands, the true reading replaces "not measured"', JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(unmeasured, zero, { asOf: '2026-11-16' }))[1]).current === 0)
 
 test('the proposer recognises the marker as a receipt, not a lesson', isTasteReading(marker('2026-11-02', 0)) && !isTasteReading(taste('2026-11-02', 'graphics.clarity')))
+
+// The real case of 19 December 2026: NOW.md read a clean 0 for the week of 7 December while the session miner, the only
+// reader of the corrections Krish types into AI conversations, had processed nothing since 23 October.
+const mined = (dated) => ({ class: 'correction', source: 'harness-inbox', evidence: `${MINER_PREFIX}e-${dated}`, dated, seen_at: dated, quote: 'mined' })
+test('the AI-conversation source is the later of its newest mined row and its newest checkpoint',
+  aiHistoryAt([mined('2026-10-23'), correction('2026-12-01', 'not mined')], '2026-10-20T10:00:00Z') === '2026-10-23' && aiHistoryAt([mined('2026-10-23')], '2026-11-04T10:00:00Z') === '2026-11-04' && aiHistoryAt([], null) === null)
+const silent = measure([marker('2026-11-02', 0)], { today, aiHistory: '2026-10-23' })
+test('a silent AI-conversation source makes a clean 0 "not measured", with the date it went silent',
+  silent.current === null && silent.taste === 0 && silent.harness === 0 && silent.reason === 'AI-conversation corrections unread: the session miner last processed 2026-10-23')
+test('a source that never delivered says so', measure([marker('2026-11-02', 0)], { today, aiHistory: null }).reason === 'AI-conversation corrections unread: the session miner never delivered')
+test('a source that reached the week measured lets the true 0 stand', measure([marker('2026-11-02', 0)], { today, aiHistory: '2026-11-03' }).current === 0)
+test('both gaps are named together', measure([], { today, aiHistory: '2026-10-23' }).reason === 'taste ledger not yet read for this week; AI-conversation corrections unread: the session miner last processed 2026-10-23')
+const gapLine = writeState(out, silent, { asOf: '2026-11-16', number })
+const s5 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(gapLine)[1])
+test('the coverage gap reaches NOW.md as not measured, U4, never 0',
+  s5.current === null && s5.urgency === 4 && /session miner last processed 2026-10-23/.test(s5.urgency_reason) && gapLine.includes('**North Star number: not measured, U4.**') && gapLine.includes('0 from the taste ledger, 0 from the harness'))
 
 let threw = false
 try { writeState('# no state line', r, { asOf: today }) } catch { threw = true }
