@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/ai-harness
 product: The harness
-as_of: 2026-12-18
+as_of: 2026-12-19
 head: b097340
 lifecycle: live
 production_url: none
@@ -21,10 +21,11 @@ The harness is Krish's canonical cross-client AI operating layer, published in a
 
 This repository is not sold and carries no product name of its own; it is the infrastructure every other Mindmake surface runs on. It is the evidence behind the sales claim the rest of the fleet makes to a buyer: that AI agents can carry consistent judgment, bounded authority and verified execution across tools and sessions, not just inside one chat window. The harness proves that claim on Krish's own agents first, including its own governance of itself (it was added to the fleet the docs steward maintains on 2026-09-08 specifically so the canon repository is not exempt from the discipline it imposes on every other repo).
 
-## Where it is right now (as of 2026-12-18)
+## Where it is right now (as of 2026-12-19)
 
 <!-- north-star-state {"week_of":"2026-12-07","week_target":0,"current":0,"current_as_of":"2026-12-14","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":1,"urgency_reason":"at 100% of the week's target"} --> **North Star number: U1, on pace.** Corrections Krish had to give twice in a week, across the fleet: 0 in the week of 2026-12-07 against a target of 0 that week (0 from the taste ledger, 0 from the harness's own corrections), measured 2026-12-14; at 100% of the week's target.
 
+- False-green sweep of the scheduled jobs. The North Star line no longer reads a clean 0 while the session miner, the only reader of corrections typed into AI conversations, is silent (last processed 2026-10-23): it reads "not measured, U4" with that date until the miner reaches the week measured. The scoreboard now writes the week a late Sunday run missed on Monday and warns when a week is lost; 2026-W50 stays unscored. The watchdog's red since 2026-12-11 is a true signal: central-docs failed until 2026-12-13, then central-proposals is failed because the 2026-12-13 and 2026-12-14 steward runs died in surfaces (a dated audit key, fixed on main in 8de4dad on 2026-12-14), so the weekly propose job was skipped; it clears on the next Sunday propose run. central-repository-administration stays partial: AEO-Engine #63 has a failing verify check and 13 repositories wait on that pilot. session-miner-lorimer has been blocked since 2026-10-18 with no reason recorded. (2026-12-19)
 - Local shadow policy and offline adapter checked against the existing registry. No client installation or change to the active account route. Krish allowed isolated local Codex changes for this programme only. The offline client now resolves the current context before and after a read. Reordered replies, stale inputs and mismatched policy pins fail closed. Receipt fields keep a plan distinct from execution. The cue extractor remains experimental. (2026-12-14)
 - The shadow routing policy now follows the documented owners on a fresh, independently adjudicated test, and refuses another venture named in untrusted text. It still fails blind admission: 12 of 20 unseen requests routed correctly, against 10 for the previous candidate. Nothing was installed, enabled or pushed; the active account route is unchanged. (2026-12-14)
 - Activity receipts: every session decides first whether it is work, a personal project on Control Center's lane list, or private, and reports `report_activity` for the first two only; it is the cross-tool receipt beside a move's `report_session_move` and a repository's closeout note, replacing neither, and `get_work_context` is read for the work's own venture only. The Authority section exempts it from approval (Ruling, Krish, 2026-12-11; amended 2026-12-12).
@@ -47,12 +48,12 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-14): Compare the pinned preview with one authorised fresh client under the current admission gates before considering activation.
+- Next (2026-12-19): Restart the session miner on LORIMER so state/session-miner/checkpoints.jsonl or inbox:session-miner rows move past 2026-12-14; the North Star reading turns measured on its own once they do.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, still open on 2026-12-13 with no change in the steward digest; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, still open on 2026-12-13, the steward digest shows no change to that file; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
 - Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (14 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
-- North Star check (2026-12-14): holds.
+- North Star check (2026-12-19): holds.
 
 ## Read next
 
