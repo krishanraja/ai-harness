@@ -27,6 +27,16 @@
  * "not measured" with its reason, never 0. The observation intake re-measures
  * after every successful intake, so the number moves when the evidence lands.
  *
+ * The harness's own count reads corrections from commits, NOW.md, the inbox
+ * and audits; the corrections Krish types into AI conversations reach it only
+ * through the session miner (inbox:session-miner rows, and the cloud miner's
+ * checkpoints in state/session-miner/checkpoints.jsonl). When that source
+ * processed nothing from the measured week on (its last event is before the
+ * week's Monday, or there is none), a 0 would only say nobody looked, so the
+ * reading is "not measured" with the date the source went silent, never a
+ * clean 0. This checks that the source reached the week, not that it read all
+ * of it: a miner that stopped mid-week still passes.
+ *
  * It sets the measured fields (week_of, current, current_as_of,
  * current_source), and works out week_target and urgency from them: the target
  * is the rung of the ladder in docs/NORTH_STAR.md for the week measured, and
@@ -44,9 +54,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadLedger, normaliseRulings, cluster, isTasteReading } from './propose.mjs'
+import { loadCloudCheckpointState, CLOUD_CHECKPOINT_PATH } from './lib/miner-checkpoint.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const TASTE_PREFIX = 'inbox:taste-ledger:'
+export const MINER_PREFIX = 'inbox:session-miner:'
 export const SOURCE = 'state/observations: taste ledger repeats + harness correction clusters'
 
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
@@ -57,8 +69,24 @@ export function mondayOf(iso) {
   return addDays(iso, -((d.getUTCDay() + 6) % 7))
 }
 
-/** The reading for the last whole week before the week that holds `today`. Pure. */
-export function measure(rows, { today, jaccard = 0.5 }) {
+/**
+ * The newest day the AI-conversation source processed: the later of the newest
+ * inbox:session-miner row and the cloud miner's newest checkpoint cursor
+ * (`checkpointAt`, an ISO time or null). Null when it never delivered. Pure.
+ */
+export function aiHistoryAt(rows, checkpointAt = null) {
+  const days = rows.filter((r) => String(r.evidence || '').startsWith(MINER_PREFIX)).map((r) => r.dated || r.seen_at || '').filter(Boolean)
+  if (checkpointAt) days.push(String(checkpointAt).slice(0, 10))
+  return days.sort().at(-1) || null
+}
+
+/**
+ * The reading for the last whole week before the week that holds `today`.
+ * `aiHistory` is the newest day the AI-conversation source processed
+ * (aiHistoryAt), or null when it never did; leave it undefined only to skip
+ * that coverage check, as the CLI never does. Pure.
+ */
+export function measure(rows, { today, jaccard = 0.5, aiHistory }) {
   const week = addDays(mondayOf(today), -7)
   const end = addDays(week, 7)
   const day = (r) => r.dated || r.seen_at || ''
@@ -72,8 +100,11 @@ export function measure(rows, { today, jaccard = 0.5 }) {
   let reason = null
   if (!marker && taste.length === 0) reason = 'taste ledger not yet read for this week'
   else if (Number.isInteger(expected) && taste.length < expected) reason = `taste ledger partly received (${taste.length} of ${expected} repeats)`
-  if (reason) return { week, current: null, taste: null, harness: repeatedClusters, reason }
-  return { week, current: taste.length + repeatedClusters, taste: taste.length, harness: repeatedClusters, reason: null }
+  // A silent AI-conversation source is a coverage gap, not a 0: say when it went quiet.
+  const aiGap = aiHistory === undefined || (aiHistory && aiHistory >= week) ? null
+    : aiHistory ? `AI-conversation corrections unread: the session miner last processed ${aiHistory}` : 'AI-conversation corrections unread: the session miner never delivered'
+  if (reason || aiGap) return { week, current: null, taste: reason ? null : taste.length, harness: repeatedClusters, reason: [reason, aiGap].filter(Boolean).join('; '), ai_history: aiHistory ?? null }
+  return { week, current: taste.length + repeatedClusters, taste: taste.length, harness: repeatedClusters, reason: null, ...(aiHistory === undefined ? {} : { ai_history: aiHistory }) }
 }
 
 /**
@@ -181,7 +212,7 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
   const level = u.urgency == null ? 'paused' : `U${u.urgency}`
   const against = u.week_target == null ? '' : ` against a target of ${u.week_target} that week`
   const sentence = unmeasured
-    ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}; ${reading.harness} from the harness's own corrections), checked ${asOf}. Measuring it is the first job.`
+    ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}; ${reading.taste == null ? '' : `${reading.taste} from the taste ledger, `}${reading.harness} from the harness's own corrections seen so far), checked ${asOf}. Measuring it is the first job.`
     : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.`
   return now.replace(STATE, `<!-- north-star-state ${JSON.stringify(state)} --> ${sentence}`)
 }
@@ -190,9 +221,12 @@ const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(imp
 if (isMain) {
   const today = new Date().toISOString().slice(0, 10)
   const rows = loadLedger(HARNESS)
-  const reading = measure(rows, { today })
+  // Always checked here: a missing or unreadable checkpoint file means the cloud miner delivered nothing.
+  const cursors = Object.values(loadCloudCheckpointState(join(HARNESS, CLOUD_CHECKPOINT_PATH)).cursors).map((c) => c.at).sort()
+  const aiHistory = aiHistoryAt(rows, cursors.at(-1) || null)
+  const reading = measure(rows, { today, aiHistory })
   const number = readNumber(readFileSync(join(HARNESS, 'docs/NORTH_STAR.md'), 'utf8'))
-  const history = [7, 14].map((n) => measure(rows, { today: addDays(today, -n) }))
+  const history = [7, 14].map((n) => measure(rows, { today: addDays(today, -n), aiHistory }))
   const u = urgencyOf(number, reading, { today, history })
   console.log(reading.current == null
     ? `North Star: not measured for the week of ${reading.week} (${reading.reason}).`
