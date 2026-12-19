@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildCandidates, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
-import { repeatedCorrectionRate, changeOutcomes, isoWeek } from './scoreboard.mjs'
+import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan } from './scoreboard.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 let passed = 0
@@ -106,6 +106,13 @@ const outcomes = changeOutcomes([
 test('change acceptance counts merged over decided, ignoring proposal documents', outcomes.acceptance === 0.5 && outcomes.open === 1 && outcomes.opened === 3)
 test('median hours to decision', outcomes.median_hours_to_decision === 173)
 test('ISO weeks roll over on Monday', isoWeek('2026-10-18') === '2026-W42' && isoWeek('2026-10-19') === '2026-W43')
+// The real case of 13 and 14 December 2026: the Sunday run started on Monday at 09:08 UTC, said "not Sunday, nothing
+// appended", and the scoreboard never got 2026-W50.
+test('Sunday writes its own week', appendPlan(['2026-W49'], '2026-12-13').as_of === '2026-12-13')
+test('a late Sunday run on Monday writes the week just closed, measured as of that Sunday', appendPlan(['2026-W49'], '2026-12-14').as_of === '2026-12-13')
+test('Monday with the week already recorded writes nothing', appendPlan(['2026-W49', '2026-W50'], '2026-12-14').action === 'skip')
+test('later in the week a missing row is a warning annotation, never a quiet skip', /^::warning .*no row for 2026-W50/.test(appendPlan(['2026-W49'], '2026-12-19').message))
+test('a recorded Sunday is never written twice', appendPlan(['2026-W50'], '2026-12-13').action === 'skip')
 test('words() ignores stop words and short tokens', !words('the and of it').size)
 const tasteRow = (venture, slug, skill) => ({ class: 'correction', evidence: `inbox:taste-ledger:2026-11-02:${venture}:${slug}`, dated: '2026-11-02', quote: `[github-actions] Krish gave the same correction (${slug}) in 3 pieces of evidence in the week of 2026-11-02 (venture ${venture}), counted by the taste ledger. Related: ${skill}.` })
 test('a taste repeat is keyed by slug and owning skill, not venture; the reading marker has no key',

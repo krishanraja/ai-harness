@@ -21,7 +21,11 @@
  *
  * --append writes this week's row once, and only on a Sunday (UTC) unless
  * --force: the Sunday observer run closes the week, and the weekly proposer
- * runs an hour later on the same day.
+ * runs an hour later on the same day. GitHub starts the Sunday run late, often
+ * into Monday (2026-12-14: the 20:40 Sunday run started 09:08 Monday), so a
+ * Monday run with no row for the week just closed writes it, measured as of
+ * that Sunday. Any later day with that row still missing says so as a warning
+ * annotation, never a quiet "nothing appended".
  */
 
 import { existsSync, readFileSync, readdirSync, appendFileSync } from 'node:fs'
@@ -133,17 +137,36 @@ export function computeScoreboard({ root = HARNESS, today = new Date().toISOStri
   return row
 }
 
+/**
+ * Whether --append writes a row today, and measured as of which day. Sunday
+ * writes this week's row; Monday writes the week just closed when the Sunday
+ * run was late or failed; any other day only reports, and loudly when the week
+ * before has no row. `weeks` are the recorded rows' weeks. Pure.
+ */
+export function appendPlan(weeks, today, { force = false } = {}) {
+  const day = new Date(`${today}T00:00:00Z`).getUTCDay()
+  const has = (w) => weeks.includes(w)
+  const sunday = day === 0 ? today : daysBefore(today, day)
+  if (has(isoWeek(today)) && (day === 0 || force)) return { action: 'skip', message: `scoreboard: ${isoWeek(today)} already recorded.` }
+  if (day === 0 || force) return { action: 'append', as_of: today }
+  if (!has(isoWeek(sunday))) {
+    if (day === 1) return { action: 'append', as_of: sunday }
+    return { action: 'skip', message: `::warning title=Scoreboard week missing::scoreboard: no row for ${isoWeek(sunday)}; its Sunday and Monday runs did not write one, so that week stays unscored.` }
+  }
+  return { action: 'skip', message: `scoreboard: not Sunday (UTC), ${isoWeek(sunday)} recorded, nothing appended.` }
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2)
-  const row = computeScoreboard()
+  let row = computeScoreboard()
   if (args.includes('--append')) {
     const path = join(HARNESS, 'state/scoreboard.jsonl')
-    const exists = jsonl(path).some((h) => h.week === row.week)
-    const sunday = new Date().getUTCDay() === 0
-    if (exists) console.log(`scoreboard: ${row.week} already recorded.`)
-    else if (!sunday && !args.includes('--force')) console.log('scoreboard: not Sunday (UTC), nothing appended.')
-    else { appendFileSync(path, JSON.stringify(row) + '\n'); console.log(`scoreboard: appended ${row.week}.`) }
+    const plan = appendPlan(jsonl(path).map((h) => h.week), new Date().toISOString().slice(0, 10), { force: args.includes('--force') })
+    if (plan.action === 'append') {
+      if (plan.as_of !== row.computed) row = computeScoreboard({ today: plan.as_of })
+      appendFileSync(path, JSON.stringify(row) + '\n'); console.log(`scoreboard: appended ${row.week}${plan.as_of === new Date().toISOString().slice(0, 10) ? '' : ` (late Sunday run, measured as of ${plan.as_of})`}.`)
+    } else console.log(plan.message)
   }
   if (args.includes('--json') || !args.includes('--append')) console.log(JSON.stringify(row, null, args.includes('--json') ? 0 : 2))
 }
