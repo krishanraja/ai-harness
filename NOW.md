@@ -2,7 +2,7 @@
 repo: krishanraja/ai-harness
 product: The harness
 as_of: 2026-12-19
-head: b097340
+head: ced2386
 lifecycle: live
 production_url: none
 state_doc: state/skill-registry.yaml
