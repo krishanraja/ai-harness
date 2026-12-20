@@ -98,18 +98,41 @@ catch {
     $depositStatus = 'blocked'
 }
 
+# A delayed receipt for one source must never skip the other or mask a failure.
+# Only fixed words enter the public heartbeat. Never forward raw process output.
 $status = 'ok'
+$reason = ''
 foreach ($source in @('claude-code', 'codex')) {
-    & $Node $Miner --source $source @common
-    if ($LASTEXITCODE -eq 3) { $status = 'degraded'; break }
-    if ($LASTEXITCODE -ne 0) { $status = 'blocked' }
+    $output = & $Node $Miner --source $source @common 2>&1
+    $code = $LASTEXITCODE
+    if ($DryRun) { $output | ForEach-Object { Write-Output "$_" } }
+    if ($code -eq 0) { continue }
+    $message = $output -join " "
+    if ($code -eq 3) {
+        if ($status -eq 'ok') {
+            $status = 'degraded'
+            $reason = if ($message -match 'no submission route') { 'miner-route' } else { 'miner-pending' }
+        }
+        continue
+    }
+    $failure = switch -Regex ($message) {
+        '::error::Some episode interpretations failed validation' { 'miner-validation'; break }
+        '::error::(The selected extractor|API extraction privacy)' { 'miner-extractor'; break }
+        '::error::(Durable acknowledgement|Submission or durable)' { 'miner-receipts'; break }
+        default { 'miner-other' }
+    }
+    Write-Warning "$source stopped ($failure). Check the local miner before retrying."
+    if ($status -ne 'blocked') { $reason = $failure }
+    $status = 'blocked'
 }
 
 if (-not $DryRun -and -not $NoHeartbeat) {
+    $detail = @()
+    if ($reason) { $detail = @('-f', "client_payload[reason]=$reason") }
     & gh api --method POST -H 'Accept: application/vnd.github+json' "repos/$Repository/dispatches" `
         -f 'event_type=harness-machine-heartbeat' `
         -f "client_payload[clock]=$Clock" `
-        -f "client_payload[status]=$status" | Out-Null
+        -f "client_payload[status]=$status" @detail | Out-Null
     if ($LASTEXITCODE -ne 0) { Write-Warning 'The heartbeat dispatch failed; the audit will report the clock as silent.' }
     & gh api --method POST -H 'Accept: application/vnd.github+json' "repos/$Repository/dispatches" `
         -f 'event_type=harness-machine-heartbeat' `
@@ -119,3 +142,5 @@ if (-not $DryRun -and -not $NoHeartbeat) {
 }
 
 if ($status -eq 'blocked') { exit 1 }
+if ($status -eq 'degraded') { exit 3 }
+exit 0

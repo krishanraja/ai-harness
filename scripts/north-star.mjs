@@ -35,7 +35,8 @@
  * week's Monday, or there is none), a 0 would only say nobody looked, so the
  * reading is "not measured" with the date the source went silent, never a
  * clean 0. This checks that the source reached the week, not that it read all
- * of it: a miner that stopped mid-week still passes.
+ * of it. Also require a healthy local heartbeat for the current reading:
+ * the cloud checkpoint cannot stand in for a blocked local run.
  *
  * It sets the measured fields (week_of, current, current_as_of,
  * current_source), and works out week_target and urgency from them: the target
@@ -86,7 +87,7 @@ export function aiHistoryAt(rows, checkpointAt = null) {
  * (aiHistoryAt), or null when it never did; leave it undefined only to skip
  * that coverage check, as the CLI never does. Pure.
  */
-export function measure(rows, { today, jaccard = 0.5, aiHistory }) {
+export function measure(rows, { today, jaccard = 0.5, aiHistory, localMiner }) {
   const week = addDays(mondayOf(today), -7)
   const end = addDays(week, 7)
   const day = (r) => r.dated || r.seen_at || ''
@@ -103,7 +104,15 @@ export function measure(rows, { today, jaccard = 0.5, aiHistory }) {
   // A silent AI-conversation source is a coverage gap, not a 0: say when it went quiet.
   const aiGap = aiHistory === undefined || (aiHistory && aiHistory >= week) ? null
     : aiHistory ? `AI-conversation corrections unread: the session miner last processed ${aiHistory}` : 'AI-conversation corrections unread: the session miner never delivered'
-  if (reason || aiGap) return { week, current: null, taste: reason ? null : taste.length, harness: repeatedClusters, reason: [reason, aiGap].filter(Boolean).join('; '), ai_history: aiHistory ?? null }
+  let localGap = null
+  if (localMiner !== undefined) {
+    const date = localMiner?.last_run
+    const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(date) && Number.isFinite(Date.parse(date))
+      ? new Date(date).toISOString().slice(0, 10) : null
+    if (!day || day > today || day < week) localGap = 'local session miner heartbeat missing or stale'
+    else if (localMiner.status !== 'ok') localGap = 'local session miner did not confirm both sources'
+  }
+  if (reason || aiGap || localGap) return { week, current: null, taste: reason ? null : taste.length, harness: repeatedClusters, reason: [reason, aiGap, localGap].filter(Boolean).join('; '), ai_history: aiHistory ?? null }
   return { week, current: taste.length + repeatedClusters, taste: taste.length, harness: repeatedClusters, reason: null, ...(aiHistory === undefined ? {} : { ai_history: aiHistory }) }
 }
 
@@ -224,7 +233,11 @@ if (isMain) {
   // Always checked here: a missing or unreadable checkpoint file means the cloud miner delivered nothing.
   const cursors = Object.values(loadCloudCheckpointState(join(HARNESS, CLOUD_CHECKPOINT_PATH)).cursors).map((c) => c.at).sort()
   const aiHistory = aiHistoryAt(rows, cursors.at(-1) || null)
-  const reading = measure(rows, { today, aiHistory })
+  let localMiner = null
+  try {
+    localMiner = JSON.parse(readFileSync(join(HARNESS, 'state/heartbeats.json'), 'utf8'))['session-miner-lorimer'] ?? null
+  } catch { /* An unreadable local clock is missing coverage. */ }
+  const reading = measure(rows, { today, aiHistory, localMiner })
   const number = readNumber(readFileSync(join(HARNESS, 'docs/NORTH_STAR.md'), 'utf8'))
   const history = [7, 14].map((n) => measure(rows, { today: addDays(today, -n), aiHistory }))
   const u = urgencyOf(number, reading, { today, history })

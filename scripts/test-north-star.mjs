@@ -118,6 +118,13 @@ test('a silent AI-conversation source makes a clean 0 "not measured", with the d
   silent.current === null && silent.taste === 0 && silent.harness === 0 && silent.reason === 'AI-conversation corrections unread: the session miner last processed 2026-10-23')
 test('a source that never delivered says so', measure([marker('2026-11-02', 0)], { today, aiHistory: null }).reason === 'AI-conversation corrections unread: the session miner never delivered')
 test('a source that reached the week measured lets the true 0 stand', measure([marker('2026-11-02', 0)], { today, aiHistory: '2026-11-03' }).current === 0)
+const currentCloud = localMiner => measure([marker('2026-11-02', 0)], { today, aiHistory: '2026-11-11', localMiner })
+const beat = { status: 'ok', last_run: '2026-11-11T00:00:00Z' }
+test('a cloud checkpoint cannot hide a failed or missing local source',
+  [null, { ...beat, status: 'blocked' }, { ...beat, status: 'degraded' }, { ...beat, last_run: 'unknown' },
+    { ...beat, last_run: '2026-10-31T00:00:00Z' }, { ...beat, last_run: '2026-11-15T00:00:00Z' }]
+    .every(clock => currentCloud(clock).current === null))
+test('a fresh local clock and recent lessons preserve the measured zero', currentCloud(beat).current === 0)
 test('both gaps are named together', measure([], { today, aiHistory: '2026-10-23' }).reason === 'taste ledger not yet read for this week; AI-conversation corrections unread: the session miner last processed 2026-10-23')
 const gapLine = writeState(out, silent, { asOf: '2026-11-16', number })
 const s5 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(gapLine)[1])

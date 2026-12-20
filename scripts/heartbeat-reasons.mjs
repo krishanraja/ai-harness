@@ -28,6 +28,12 @@ export const REASONS = Object.freeze({
   'canary-failed': 'a skill did not load as expected in the check after installing',
   'canary-error': 'the check after installing could not run',
   'evidence-pull-request': 'it installed but could not send its evidence to GitHub',
+  'miner-route': 'no route is selected for submitting lessons',
+  'miner-pending': 'the lesson ledger has yet to confirm receipt, so the local cursor is held',
+  'miner-validation': 'the miner rejected an interpretation before submission and retained its cursor',
+  'miner-extractor': 'the selected extractor could not run or interpret the excerpts',
+  'miner-receipts': 'the miner could not submit or confirm the saved batch against the ledger',
+  'miner-other': 'a local session miner stopped outside the known failure stages',
   other: 'it stopped for a reason it could not name',
   unrecognised: 'it sent a reason this version of the harness does not know',
 })

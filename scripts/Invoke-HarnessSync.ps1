@@ -133,7 +133,7 @@ function Invoke-WeeklySessionMiner {
     try {
         $miner = Join-Path $RepositoryRoot 'scripts\Invoke-SessionMiner.ps1'
         if (-not (Test-Path -LiteralPath $miner -PathType Leaf)) { return 'not-present' }
-        $version = (Get-FileHash -LiteralPath (Join-Path $RepositoryRoot 'scripts\mine-sessions.mjs') -Algorithm SHA256).Hash
+        $version = (Get-FileHash -LiteralPath (Join-Path $RepositoryRoot 'scripts\mine-sessions.mjs') -Algorithm SHA256).Hash + '-' + (Get-FileHash -LiteralPath $miner -Algorithm SHA256).Hash
         $stampDir = Join-Path $env:LOCALAPPDATA 'krish-harness\session-miner'
         $stamp = Join-Path $stampDir 'last-run.txt'
         if (Test-Path -LiteralPath $stamp -PathType Leaf) {
@@ -147,6 +147,7 @@ function Invoke-WeeklySessionMiner {
         $result = Invoke-ProcessCapture -FilePath (Get-Process -Id $PID).Path -Arguments @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $miner) -WorkingDirectory $RepositoryRoot -TimeoutSeconds 3600
         if ($result.TimedOut) { return 'timed-out' }
         if ($result.ExitCode -eq 0) { return 'ok' }
+        if ($result.ExitCode -eq 3) { return 'degraded' }
         return "blocked-exit-$($result.ExitCode)"
     }
     catch {
