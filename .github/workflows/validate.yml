@@ -43,6 +43,14 @@ jobs:
           node scripts/check-public-leaks.mjs
           if ($LASTEXITCODE -ne 0) { throw 'A key, JWT or database address is in a tracked file.' }
 
+      - name: Check engineering routing and both local miner sources
+        shell: pwsh
+        run: |
+          foreach ($suite in 'engineering-missions', 'session-wrapper', 'machine-heartbeat', 'north-star') {
+            node "scripts/test-$suite.mjs"
+            if ($LASTEXITCODE -ne 0) { throw "Failed suite $suite" }
+          }
+
       - name: Validate and prove deterministic packages
         shell: pwsh
         run: |
