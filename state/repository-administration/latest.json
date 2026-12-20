@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T00:52:32.060Z",
+  "generated_at": "2026-12-20T00:54:54.001Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -41,27 +41,83 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 63,
-      "head": "4bc38e09ab53a1cc63bc55d5b5ed7b17aff5d4b4",
-      "checks": {
-        "missing": [],
-        "pending": [],
-        "failed": [
-          "verify:failure",
-          "verify:failure"
-        ],
-        "statuses": []
-      },
-      "refreshed": true
+      "head": "eb2589f43f473e41bffabc2e6a53a15a4050dacc",
+      "merge": "44b141656781ed0ff3a3081fe49b5346825b3325",
+      "rollback": {
+        "base": "4d20342c46b1bd102621ea3765deee5299331d26",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "682bbc3c51c8a962790a788629b0a51974213c4fc67501714e547a2315955f29",
+          ".claude/hooks/harness-closeout.mjs": "9d6d1ac460c0d45df9bbc7a10b6cd40badcee45d6fad9ee95d84139726cf8790"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
+      }
     },
     {
       "repository": "ai-harness",
-      "status": "awaiting-pilots"
+      "base": "93edf4e08278b9970d44ca47d62250b48af339b1",
+      "brain_revision": "155b79828fb7",
+      "before": 34562,
+      "after": 34562,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "d75efec21647dff8bf37a34e217b2b184ec3ee4842e0f713079fcfc13f50992c",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 397,
+      "head": "c962a78f9a13af3b80d82fb84fcaa18331bb8fbc",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "control-center",
-      "status": "awaiting-pilots"
+      "base": "2a081d69de3c245c9dc8cffff2389cfb9c8786f7",
+      "brain_revision": "ba41f521a760",
+      "before": 160343,
+      "after": 160343,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "a8e6afb6f6efc029c9ad6ebdaad9c7441b19bcbfd99831419e2853fcfe7f82d5",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 1188,
+      "head": "1a21a10ce4169eaa7476e716db28def665990eb7",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "mm-ctrl",
@@ -73,11 +129,65 @@
     },
     {
       "repository": "fractionl-pulse",
-      "status": "awaiting-pilots"
+      "base": "87bd49a9c207fafefb70e5aa3eb6f014c6e53643",
+      "brain_revision": "c3389b60c708",
+      "before": 33141,
+      "after": 33141,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "1f1eedc185ddcfde92714a91b6d62eb2096cf5f9f8154bf5a69d3fcdf0a246db",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 119,
+      "head": "ad0de5a7d1fb838a0251523b873aecfcdc0f4152",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "full-time",
-      "status": "awaiting-pilots"
+      "base": "46740276d40e1c09d396de817be4951965eb4a27",
+      "brain_revision": "cd43facd0779",
+      "before": 42293,
+      "after": 42293,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "5315413777cfb9871edb875eebde5133d892d0e78089446c253b195ef6448d03",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 146,
+      "head": "42671cdfefae37913bc9ee5fab838cb19224fd8c",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "contentarchives",
@@ -85,39 +195,204 @@
     },
     {
       "repository": "makeyourmindup",
-      "status": "awaiting-pilots"
+      "base": "62cb96ae968e620d378e334f6f27216d08cf878c",
+      "brain_revision": "0a88ee6c1f4a",
+      "before": 38988,
+      "after": 38988,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "f3217f1d6abe93a6ba56ebea89436fb08c08271ebc27a6235e71bc1cf5160fd0",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 122,
+      "head": "e18b643af58bc20049821177a8c7b283d0f78dea",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "heartside",
-      "status": "awaiting-pilots"
+      "base": "cba68541cc83bacf73d703abcbdfdd19f22b43d4",
+      "brain_revision": "d84cfdfa1507",
+      "before": 33570,
+      "after": 33570,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "bd1c6604ffcb3a21e233f3b5d51c74000829a85e3b3d9a1acaa9cb6d1c7d00d9",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 185,
+      "head": "631337f9a884735fc9126e129cef247b7265c369",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "legibility",
-      "status": "awaiting-pilots"
+      "base": "91dd280376e22fca22b734827302bfa0203b1911",
+      "brain_revision": "b059141972f8",
+      "before": 32974,
+      "after": 32974,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "584dd1c7c3164a7dae5ed5a8802901c8484f365e5b265148b513a222270790d2",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 107,
+      "head": "2e7aa62ab1add1b8d358da1ad41fed485b9ba896",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "growth-heartside",
-      "status": "awaiting-pilots"
+      "base": "e4f4329a45591da10d4eed9df0a691ae3c71be08",
+      "brain_revision": "4ca70efce153",
+      "before": 165505,
+      "after": 165505,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "9f3017c642175d597245a138df5305a0ad510ad249211eed76fac11c56426a56",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 175,
+      "head": "cc8c6af5e12a3c70941a6254d31edb2ecbc58e13",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "content-watcher",
-      "status": "awaiting-pilots"
+      "status": "blocked",
+      "reason": "bootstrap_context_growth:509"
     },
     {
       "repository": "inspirationhouse",
-      "status": "awaiting-pilots"
+      "base": "1cbd097dec951856e5d6b0c9f0f96f5c66b24be6",
+      "brain_revision": "72f9a61493dc",
+      "before": 83979,
+      "after": 83979,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "e2e852c48563e2965174fe5a96f2a82dfabcacd38d7678b92d2c996fdd0cf9cc",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 84,
+      "head": "90b3590cf802b116263159bde3e0fbdfd83e58fb",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "krish-clone",
-      "status": "awaiting-pilots"
+      "base": "aa3ab613982f3909e3d49ddc4260668d1464ac58",
+      "brain_revision": "c5bc0e51e137",
+      "before": 19385,
+      "after": 19385,
+      "files": [
+        ".github/workflows/harness-repository-context.yml",
+        ".claude/hooks/harness-closeout.mjs"
+      ],
+      "skipped": [],
+      "source_seal": "113974616f3f9dcf4bd4f212ba13abd3d47d7c1f84d0896da3497d08499cebd0",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "awaiting-checks",
+      "pr": 39,
+      "head": "7066d7575ea65bc1435719bbf50eff79cf5329e5",
+      "checks": {
+        "missing": [
+          "operating-context"
+        ],
+        "pending": [],
+        "failed": [],
+        "statuses": []
+      }
     },
     {
       "repository": "krishraja-site",
-      "status": "awaiting-pilots"
+      "status": "blocked",
+      "reason": "instruction_import_cycle"
     },
     {
       "repository": "sendlinks",
-      "status": "awaiting-pilots"
+      "status": "blocked",
+      "reason": "bootstrap_context_growth:509"
     }
   ]
 }
