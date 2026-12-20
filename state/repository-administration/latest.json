@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T05:48:28.032Z",
+  "generated_at": "2026-12-20T00:52:32.060Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "50a15a8f87f03f139aca03f6713ce4d91471fb2d",
+      "base": "f232b1ed0cf30a727e9dfb4a482db5b122317902",
       "brain_revision": "848375e34d49",
-      "before": 517150,
-      "after": 517150,
+      "before": 517835,
+      "after": 517835,
       "files": [],
       "skipped": [],
-      "source_seal": "2c23845860977910a5a1cd4db7750ecd1bc4675f3c5bf770b6be02a4d84b98e9",
+      "source_seal": "df2eaf49340ef333ca1a2fd500bf2a6490fdd52cc96915daccc334472296fe64",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -24,16 +24,16 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "db06bd2714882b1cda4ff154c062ebe60fc26d91",
+      "base": "4d20342c46b1bd102621ea3765deee5299331d26",
       "brain_revision": "5ca09cc3df52",
-      "before": 33372,
-      "after": 33372,
+      "before": 34325,
+      "after": 34325,
       "files": [
         ".github/workflows/harness-repository-context.yml",
         ".claude/hooks/harness-closeout.mjs"
       ],
       "skipped": [],
-      "source_seal": "824b0c9d05f790251ba6632af65e33c0a09a7c66e01cbb0323bfb4991ebb40fa",
+      "source_seal": "b7617f4313bce71dbc4eb4309adfa3f6e92f06abdfe4a775641341c37240eff2",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,7 +52,8 @@
           "verify:failure"
         ],
         "statuses": []
-      }
+      },
+      "refreshed": true
     },
     {
       "repository": "ai-harness",
