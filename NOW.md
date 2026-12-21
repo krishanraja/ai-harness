@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":0,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. Measuring it is the first job.
 
+- LORIMER's Claude sync recognises nine external directory names from the local diagnostic. The guard refuses unknown names and manifest collisions. Linux PowerShell passed the sync self-test and a private fixture for all nine names. No PC result yet. (2026-12-21)
 - The owner pause covers both Heartside repository administration routes. The publisher skips them before GitHub access and reports the reason. Existing branches remain intact. (2026-12-21)
 - The scoped publisher verified Content Watcher, SendLinks and Krish Raja Site on main. All three administration plans returned zero remaining files. The Windows heartbeat still reports an unclassified directory on LORIMER. (2026-12-20)
 - The engineering adapter routes Control Center records through existing skills and stages evidence-backed learning for review. The local miner now attempts both sources, reports a fixed failure reason and keeps a blocked local clock from reading as a clean zero. Local fixtures passed. The live correction count remains unknown. (2026-12-20)
@@ -52,7 +53,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): Check the automatic administration report and the next clock-triggered watchdog.
+- Next (2026-12-21): Verify a fresh LORIMER heartbeat after the scheduled sync picks up main.
 - Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
 - Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, still open on 2026-12-13 with no change in the steward digest; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
 - Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, still open on 2026-12-13, the steward digest shows no change to that file; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
