@@ -122,7 +122,8 @@
       "extends": "plan:brain-repository-administration-v1",
       "change": "Joins the canon sync and the docs steward list, and is excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish asked on 2026-12-21 for the engine to be \"100% up to date Self-improving, self-updating\". Adding these rows is Claude's way of doing that; Krish did not name this publisher, so it stays out.",
-      "source": "ai-observatory NOW.md, the held item on harness rows, 2026-12-21; docs/proposals/2026-12-03-ai-observatory.md"
+      "source": "krishanraja/ai-observatory@02b7e01 NOW.md, \"Held, harness rows\"; docs/proposals/2026-12-03-ai-observatory.md. Its line \"The repository does not exist yet\" is superseded by its own later revision: the repository was created on 2026-12-03.",
+      "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01 (AGENTS.md, NOW.md, docs/NORTH_STAR.md and docs/history/LOG.md present); state/fleet.yaml repos and docs/steward/fleet.json read at 5f8e852, neither naming it"
     }
   },
   "families": [
