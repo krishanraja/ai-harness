@@ -94,7 +94,7 @@ Needs Krish's own ruling before anything is built: taste-engine sending its futu
 
 ## Not in this change
 
-- **The canon sync, the steward fleet and the cloud routing.** (Superseded 2026-12-21 for the first two; see Revisions.) On 2026-12-03, when this was written, the repository did not exist yet. When it is created, it joins `repos`, `docs/steward/fleet.json` and the repository administration exclusions in its own change, as ghostwriter did.
+- **The canon sync, the steward fleet and the cloud routing.** (Done 2026-12-21 in krishanraja/ai-harness#416, except the cloud routing; see Revisions.) On 2026-12-03, when this was written, the repository did not exist yet, and the plan was that when it was created it would join `repos`, `docs/steward/fleet.json` and the repository administration exclusions in its own change, as ghostwriter did.
 - **Any migration or route.** Those are control-center's, through its own reviewed change (the trend tables and `POST /api/trends/<caller>`). Nothing here is applied to a live database. `brain/stores.yaml` says in each new table's holds line that it is planned until that change is applied.
 - **The North Star.** Proposed wording only; Krish locks it in the new repository.
 
