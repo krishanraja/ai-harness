@@ -61,15 +61,15 @@ Milestones: U2 with more than 8 weeks left, U3 with 4 to 8, U4 with 1 to 4, U5 i
 
 ## Every document pushes
 
-Every repository's documents are written to get its outcome, engine or not (Ruling, Krish, 2026-12-21). A session that writes or updates a `README.md`, an entry file (`AGENTS.md`, `CLAUDE.md`) or `NOW.md` holds it to this:
+A `README.md`, an entry file (`AGENTS.md`, `CLAUDE.md`) and `NOW.md` are written to get the repository's outcome, engine or not (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). This sets how those files read when a session is already writing them. When a closeout is due, and when documentation-only or no-change work needs none, stays with the operating contract's Session closeout section, which this neither changes nor adds to.
 
 1. **Outcome first.** The README and the entry file say near the top what result the repository exists to get, name its North Star number and link to it. The reading itself lives only in `NOW.md`.
 2. **Show the gap.** The state line says how far the last dated reading is from this week's target. An old reading keeps its own date, and an unmeasured number says what would measure it.
-3. **One next step that can be checked.** `Next` names one action, who does it, and the proof that it is done, and it is the open step that moves the number most. "Continue", "monitor", "consider" and "look into" are not next steps.
-4. **Every hold names its way out.** Anything blocked or waiting says what clears it and whose move that is. An ask only Krish can answer is on his actions ledger, once, or is named as not yet filed.
-5. **A missed date stays visible.** A deadline that passed is written as missed, beside the recovery step or the ruling it needs. No session moves the date or softens the target.
+3. **One next step that can be checked.** `Next` names one action, who can do it, and the proof that it is done, and it is the open step that moves the number most. "Continue", "monitor", "consider" and "look into" are not next steps.
+4. **Every hold names its way out.** Anything blocked or waiting says what clears it and whose move that is. Most are a session's own move; only what the Authority section leaves to Krish goes to Krish, filed once by the canon's Asks for Krish clause.
+5. **A missed date stays visible.** A deadline that passed is written as missed, beside the recovery step a session can take now.
 
-This is about direction, never volume or invention: no reading, date, owner or result is made up to sound urgent. A repository Krish paused, holds or retired says so first and pushes nothing until he reopens it. A private number stays private.
+No reading, date, owner or result is made up to sound urgent. A paused, held or retired repository says so first.
 
 ## What urgency never changes
 

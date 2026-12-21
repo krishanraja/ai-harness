@@ -10,6 +10,22 @@ One section, "Every document pushes", in `contract/north-star-metric.md`, before
 
 Each repository's `north-star` block already links to this file and tells a session to push at the intensity it sets, so one change reaches every repository without a new canon clause, a new skill or fifty copies. The Engines section already holds growth engines to this standard in their runs; the documents of the other repositories had no equivalent.
 
+## What prompted it
+
+Read on 2026-12-21 through Control Center's fleet read of every repository's own North Star and `NOW.md`:
+
+- Most readings were over 7 days old, several over 30, while their state lines still showed the urgency of the week they were written.
+- Several deadlines had passed (this repository's among them) with no missed line beside them.
+- This repository's own `Next` still asked for a LORIMER verification run that #410 had already recorded.
+
+## How often it reaches Krish
+
+It adds no new ask. Point 4 sends Krish only what the Authority section already leaves to Krish, filed once in the actions ledger under the existing clause, and it asks a session to name its own way out for everything else.
+
+## How it sits with the closeout rule
+
+The section says how these files read when a session is already writing them. Whether a closeout is due stays with Session closeout, including `Closeout: not needed, <reason>`; the section says so in its first paragraph. The first judge run on #411 found that boundary missing.
+
 ## What it does not change
 
 - Authority. "What urgency never changes" still follows it: no send, post, spend, deletion or permission change is allowed by it.
