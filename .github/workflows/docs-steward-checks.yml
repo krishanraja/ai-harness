@@ -1,10 +1,10 @@
 name: Docs steward invariants
 on:
   pull_request:
-    paths: [".github/workflows/docs-steward.yml", ".github/workflows/docs-steward-checks.yml", "scripts/test-docs-steward-workflow.mjs", "scripts/steward/**", "scripts/closeout/**"]
+    paths: [".github/workflows/docs-steward.yml", ".github/workflows/docs-steward-checks.yml", "scripts/test-docs-steward-workflow.mjs", "scripts/steward/**", "scripts/closeout/**", "scripts/guard/**", ".claude/hooks/harness-command-guard.mjs"]
   push:
     branches: [main]
-    paths: [".github/workflows/docs-steward.yml", ".github/workflows/docs-steward-checks.yml", "scripts/test-docs-steward-workflow.mjs", "scripts/steward/**", "scripts/closeout/**"]
+    paths: [".github/workflows/docs-steward.yml", ".github/workflows/docs-steward-checks.yml", "scripts/test-docs-steward-workflow.mjs", "scripts/steward/**", "scripts/closeout/**", "scripts/guard/**", ".claude/hooks/harness-command-guard.mjs"]
 permissions:
   contents: read
 jobs:
@@ -22,3 +22,4 @@ jobs:
       - run: node scripts/test-docs-steward-workflow.mjs
       - run: node scripts/steward/test-validate-closeout.mjs
       - run: node scripts/closeout/test-check.mjs
+      - run: node scripts/guard/test-command-guard.mjs
