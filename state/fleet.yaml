@@ -813,16 +813,22 @@ registry:
     aliases: [mm-ctrl, mindmake-ctrl]
     role: The old CTRL repository (GitHub id 1090040458). The canon surface named mm-ctrl above resolves here.
   - name: contentarchives
+    # Renamed personal-contentarchives on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-contentarchives]
     role: Krish's personal photos and videos (Krish, 2026-11-24).
   - name: conclusiv
     scope: excluded
   - name: merciless
     scope: excluded
   - name: kimon
+    # Renamed personal-kimon on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-kimon]
   - name: dipti-health
+    # Renamed personal-dipti-health on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-dipti-health]
   - name: lozatron
     scope: excluded
   - name: legacy-ascend

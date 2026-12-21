@@ -5,6 +5,44 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-21
+
+- corrected: four items `NOW.md` still listed as waiting on Krish were already settled: the engine-instruction paragraph (approved 2026-11-14), File routing (approved 2026-11-14), cold outbound not routed to Instantly (#233, merged 2026-11-14) and `tool-router` (Ruling, Krish, 2026-10-29).
+
+- rolled from NOW.md: Foreground recovery launcher for #408. Pinned to the tested sync script. The scheduled task stays unchanged. A disposable checkout proved the unrelated-file refusal and recovery of both tracked and untracked evidence from the local stash. (2026-12-21)
+
+- rolled from NOW.md: Added explicit LORIMER verification recovery when all deployment records are current and an interrupted run saved the Claude submission. The original manifest must match. Recheck parity, rescore the saved cases and run Codex live. Keep Cursor manual. No install on this path. (2026-12-21)
+
+- rolled from NOW.md: Both LORIMER ctrl-intake fingerprints match dcc6e643 in #248. The merged version adds two lines and removes none. Release and package checksums verified. Tested both records against disposable copies with Linux path separators. Further drift refused and backups matched. (2026-12-21)
+
+- rolled from NOW.md: LORIMER's Claude sync recognises nine external directory names from the local diagnostic. The guard refuses unknown names and manifest collisions. Linux PowerShell passed the sync self-test and a private fixture for all nine names. No PC result yet. (2026-12-21)
+
+- rolled from NOW.md: The scoped publisher verified Content Watcher, SendLinks and Krish Raja Site on main. All three administration plans returned zero remaining files. The Windows heartbeat still reports an unclassified directory on LORIMER. (2026-12-20)
+
+- rolled from NOW.md: False-green sweep of the scheduled jobs. The North Star line no longer reads a clean 0 while the session miner, the only reader of corrections typed into AI conversations, is silent (last processed 2026-10-23): it reads "not measured, U4" with that date until the miner reaches the week measured. The scoreboard now writes the week a late Sunday run missed on Monday and warns when a week is lost; 2026-W50 stays unscored. The watchdog's red since 2026-12-11 is a true signal: central-docs failed until 2026-12-13, then central-proposals is failed because the 2026-12-13 and 2026-12-14 steward runs died in surfaces (a dated audit key, fixed on main in 8de4dad on 2026-12-14), so the weekly propose job was skipped; it clears on the next Sunday propose run. central-repository-administration stays partial: AEO-Engine #63 has a failing verify check and 13 repositories wait on that pilot. session-miner-lorimer has been blocked since 2026-10-18 with no reason recorded. (2026-12-19)
+
+- rolled from NOW.md: Local shadow policy and offline adapter checked against the existing registry. No client installation or change to the active account route. Krish allowed isolated local Codex changes for this programme only. The offline client now resolves the current context before and after a read. Reordered replies, stale inputs and mismatched policy pins fail closed. Receipt fields keep a plan distinct from execution. The cue extractor remains experimental. (2026-12-14)
+
+- rolled from NOW.md: The shadow routing policy now follows the documented owners on a fresh, independently adjudicated test, and refuses another venture named in untrusted text. It still fails blind admission: 12 of 20 unseen requests routed correctly, against 10 for the previous candidate. Nothing was installed, enabled or pushed; the active account route is unchanged. (2026-12-14)
+
+- rolled from NOW.md: Activity receipts: every session decides first whether it is work, a personal project on Control Center's lane list, or private, and reports `report_activity` for the first two only; it is the cross-tool receipt beside a move's `report_session_move` and a repository's closeout note, replacing neither, and `get_work_context` is read for the work's own venture only. The Authority section exempts it from approval (Ruling, Krish, 2026-12-11; amended 2026-12-12).
+
+- rolled from NOW.md: Voice: krish-voice carries Krish's 2026-12-10 rulings (an Email register, observation and recipient openers hard-failed except in a reply, "Not X, Y" machine-checked as `hard.not_x_y`, humour per channel), one current rule per file, and a tiktok kill-list channel; the canon block's Voice clause covers the five moments from reading before drafting to cloned speech bound by sha256. (2026-12-10; detail in `docs/proposals/2026-12-10-voice-at-the-right-moment.md`)
+
+- rolled from NOW.md: The engineering adapter routes Control Center records through existing skills and stages evidence-backed learning for review. The local miner now attempts both sources, reports a fixed failure reason and keeps a blocked local clock from reading as a clean zero. Local fixtures passed. The live correction count remains unknown. (2026-12-20)
+
+- rolled from NOW.md: Proposed, waiting on Krish (carried forward from 2026-11-14, unverified; the 2026-12-17 steward digest shows no change to those proposals): the canon's engine-instruction paragraph (I-13, `docs/proposals/2026-11-14-engine-instructions.md`); the krish and jonny voices' pin on krish-raja's retired names (I-08); File routing naming only folders that exist (I-15, `docs/proposals/2026-11-14-drive-truth.md`); no cold outbound routed to Instantly (#233); the canon preamble's start-marker wording.
+
+- rolled from NOW.md: Contract state: every pull request Krish or his bots open merges itself once nothing on it failed or is running (Ruling, Krish, 2026-12-07); subscription, card and plan changes are Krish's actions only (Ruling, Krish, 2026-12-06); the hourly watchdog fails only on a required route it saw fail, go stale, overrun or stop, and warns on a route it could not observe. (2026-12-07)
+
+- rolled from NOW.md: Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
+
+- rolled from NOW.md: Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, still open on 2026-12-13, the steward digest shows no change to that file; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
+
+- rolled from NOW.md: Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (14 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
+
+- rolled from NOW.md: Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, still open on 2026-12-13 with no change in the steward digest; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
+
 ## 2026-12-17
 
 - stamped: `NOW.md` audit findings fixed (`where_too_many`, `old_dated_claims`); head moved to 0918c06.
