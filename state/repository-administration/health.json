@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T01:12:48.964Z",
-  "measurement_verification_at": "2026-12-21T01:12:48.834Z",
+  "generated_at": "2026-12-21T01:14:24.913Z",
+  "measurement_verification_at": "2026-12-21T01:14:24.786Z",
   "sources": {
     "github": {
       "status": "available",
@@ -65,7 +65,7 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "155b79828fb7",
-      "source_base": "7ee855f1689616d3889a09ff6fcbd7682ff395fc",
+      "source_base": "8a865500df3a4709777a2318e1997516a961dc67",
       "bootstrap_before": 35352,
       "bootstrap_after": 35352,
       "observed_use": {
