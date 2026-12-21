@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T05:51:04.884Z",
+  "generated_at": "2026-12-21T10:26:56.381Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "c17c1504ca15140056580d4c698077c98a637e35",
+      "base": "6e5975cc3fd5cf682f6b2542749e92bd44303900",
       "brain_revision": "848375e34d49",
       "before": 518056,
       "after": 518056,
@@ -41,14 +41,24 @@
       "status": "current"
     },
     {
+      "repository": "heartside",
+      "status": "excluded",
+      "reason": "owner-paused"
+    },
+    {
+      "repository": "growth-heartside",
+      "status": "excluded",
+      "reason": "owner-paused"
+    },
+    {
       "repository": "ai-harness",
-      "base": "024a2b0deba6792dd42ab69553480c3d68dabd00",
+      "base": "43fbbef60bb08315e65cbe994e095947100b4ab4",
       "brain_revision": "155b79828fb7",
-      "before": 35295,
-      "after": 35295,
+      "before": 35482,
+      "after": 35482,
       "files": [],
       "skipped": [],
-      "source_seal": "dc71b82143c364e71ca8568bf39b3656830e2d1a3bec60fd998b5d64a285d75c",
+      "source_seal": "6028aedef824b541809c0fab6bee7488f65c1e19796aee3b8dfbe88e9ca723c2",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -60,7 +70,7 @@
     },
     {
       "repository": "control-center",
-      "base": "2adc149bf8513e6ec124c34bdf1c3788d9a0cdbc",
+      "base": "047a2aa54eb6b9030fdeed6f3ac90c6c950631c0",
       "brain_revision": "ba41f521a760",
       "before": 160784,
       "after": 160784,
@@ -143,24 +153,6 @@
       "status": "current"
     },
     {
-      "repository": "heartside",
-      "base": "168abe7114309aa9eaf8184be546579198fd125d",
-      "brain_revision": "d84cfdfa1507",
-      "before": 33570,
-      "after": 33570,
-      "files": [],
-      "skipped": [],
-      "source_seal": "23da6addd7da9fa79966b39d6971e37bbd7e6197a4f815f30beed5ca79b7460f",
-      "source_check": "current-source-paths-hashes-and-named-commands",
-      "accepted_ids": [
-        "administration.preserve-intent",
-        "administration.verify-owning-system",
-        "administration.experimental-learning",
-        "administration.evidence-and-acceptance"
-      ],
-      "status": "current"
-    },
-    {
       "repository": "legibility",
       "base": "c5f6869100b0f1ad276bb51eb454342090958e74",
       "brain_revision": "b059141972f8",
@@ -177,38 +169,6 @@
         "administration.evidence-and-acceptance"
       ],
       "status": "current"
-    },
-    {
-      "repository": "growth-heartside",
-      "base": "810ddbe9352eb55324c3ac9c3eab4c083d634f7c",
-      "brain_revision": "4ca70efce153",
-      "before": 164695,
-      "after": 164695,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
-      "skipped": [],
-      "source_seal": "e3187e145cc8ac3730719f9f1a6964208c182dedbe1ab4c20418af065b7950e0",
-      "source_check": "current-source-paths-hashes-and-named-commands",
-      "accepted_ids": [
-        "administration.preserve-intent",
-        "administration.verify-owning-system",
-        "administration.experimental-learning",
-        "administration.evidence-and-acceptance"
-      ],
-      "status": "awaiting-checks",
-      "pr": 175,
-      "head": "fc3b982048815714c1cde6aeba398407e855c8e5",
-      "checks": {
-        "missing": [],
-        "pending": [],
-        "failed": [
-          "self-test:failure",
-          "self-test:failure"
-        ],
-        "statuses": []
-      }
     },
     {
       "repository": "content-watcher",
