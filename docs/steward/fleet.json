@@ -38,7 +38,8 @@
     {
       "name": "mm-ctrl",
       "aliases": [
-        "mindmake-ctrl"
+        "mindmake-ctrl",
+        "OLD-ctrl-mindmake"
       ],
       "product": "CTRL by Mindmake",
       "docs_roots": [
@@ -207,6 +208,9 @@
     },
     {
       "name": "contentarchives",
+      "aliases": [
+        "personal-contentarchives"
+      ],
       "product": "contentarchives (personal media consolidation)",
       "docs_roots": [
         "docs",
