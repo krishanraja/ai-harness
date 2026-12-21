@@ -2,7 +2,7 @@
   "schema_version": 1,
   "owner": "krishanraja",
   "approval": "brain-repository-administration-v1",
-  "targets_scope": "Admission history only. Never use this list alone for delivery. Check target_hold_refs and delivery_holds before access. Remove both references together when a hold is lifted.",
+  "targets_scope": "Existing delivery permissions and exclusions remain unchanged for every other target. Only the two entries named in target_hold_refs have their delivery permission suspended by heartside-delivery-2026-12-20. Check the references before access. Remove both references together when the owner lifts the hold.",
   "target_hold_refs": {
     "heartside": "heartside-delivery-2026-12-20",
     "growth-heartside": "heartside-delivery-2026-12-20"
