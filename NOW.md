@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":0,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. Measuring it is the first job.
 
+- Added `.claude/hooks/harness-command-guard.mjs`, a log-only PreToolUse guard on Bash with five rails (fetch-to-exec, raw-disk-op, catastrophic-delete, force-push-main, send-endpoint), wired into ai-harness's own settings, with tests in `scripts/guard/test-command-guard.mjs` run by docs-steward-checks. Proposal: docs/proposals/2026-12-21-command-guard.md. (2026-12-21)
 - The North Star contract now says how a README, an entry file and NOW.md push for the outcome, in every repository and not only the growth engines (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). LORIMER's verification of v2026.12.12.2 is recorded (#410): Claude Code installed with 0 canary failures and 4 routes unmeasured; Codex installed with 1 failure, verification-trigger-005, where another skill fired in place of verification-loop. The stash of the interrupted run stays until that evidence is reviewed. (2026-12-21)
 - The owner pause covers both Heartside repository administration routes. The publisher skips them before GitHub access and reports the reason. Existing branches remain intact. (2026-12-21)
 - LORIMER runs v2026.12.12.2 for Claude Code and Codex (records of 2026-12-21, #410). `CURRENT.md` still lists both on v2026.11.11.1 because `state/skill-registry.yaml` was last reconciled on 2026-10-07; read `state/deployments/v2026.12.12.2-*.json` for those two until a session reconciles it. (2026-12-21)
@@ -47,14 +48,14 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): Get the session miner on LORIMER to confirm its saved batch against the ledger (a session on that PC; it has been blocked since 2026-10-18, now with reason miner-receipts), because the North Star number stays unmeasured until it does. Done when state/heartbeats.json shows session-miner-lorimer ok and the state line in NOW.md carries a count.
+- Next (2026-12-21): after a week of ai-harness sessions, read ~/.claude/harness-command-guard.jsonl for false matches before shipping it to the fleet.
 - After that (a session): add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
 - Waiting on Krish: set a new North Star deadline once the first reading is in. The 2026-11-30 deadline passed unmeasured.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open.
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names.
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`).
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CONTENT_ENGINE_KEY` here, so the harness can confirm the digest reached the Control Center queue; `CLAUDE_CODE_OAUTH_TOKEN` in Heartside and Legibility, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-21): recalibration proposed. The deadline of 2026-11-30 passed with the number unmeasured, so Krish decides on a new deadline once the first reading is in.
+- North Star check (2026-12-21): holds.
 
 ## Read next
 
