@@ -47,6 +47,8 @@ export async function rollbackRepository({ receipt, gh, profile, write = false }
 }
 
 export async function reconcileRepository({ profile, gh, policy = policyAt(), history = knowledgeHistory(), migration = null, write = false, merge = false }) {
+  // An owner pause retains admission and existing PRs but stops all delivery work.
+  if (policy.paused?.includes(profile.repository)) return { repository: profile.repository, status: 'excluded', reason: 'owner-paused' }
   // Check admission before any request, including reads.
   if (!policy.targets.includes(profile.repository) || policy.excluded.includes(profile.repository) || profile.enabled !== true) return { repository: profile.repository, status: 'excluded' }
   const repo = profile.repository, { branch } = await gh.defaultBranch(repo)
@@ -127,6 +129,7 @@ export async function reconcileFleet({ gh, root = ROOT, write = false, merge = f
   let pilotsReady = !only || policy.pilots.some((p) => p.toLowerCase() === only.toLowerCase()) || policy.pilots.every((name) => previous?.results?.some((r) => r.repository === name && ['current', 'verified'].includes(r.status) && r.brain_revision === renderAdministration(targets.find((p) => p.repository === name), history, policy).revision))
   for (const name of [...policy.pilots, ...policy.targets.filter((n) => !policy.pilots.includes(n))]) {
     if (only && name.toLowerCase() !== only.toLowerCase()) continue
+    if (policy.paused?.includes(name)) { results.push({ repository: name, status: 'excluded', reason: 'owner-paused' }); continue }
     const profile = targets.find((p) => p.repository === name)
     if (!profile || fleet.repos.find((r) => r.name === name)?.canon_sync === false || policy.excluded.includes(name)) { results.push({ repository: name, status: 'excluded' }); continue }
     if (!policy.pilots.includes(name) && !pilotsReady) { results.push({ repository: name, status: 'awaiting-pilots' }); continue }
