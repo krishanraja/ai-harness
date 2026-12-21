@@ -47,7 +47,7 @@ export async function rollbackRepository({ receipt, gh, profile, write = false }
 }
 
 function deliveryHeld(policy, repo) {
-  return policy.delivery_holds?.some(hold => hold.repositories.includes(repo))
+  return Boolean(policy.target_hold_refs?.[repo]) || policy.delivery_holds?.some(hold => hold.repositories.includes(repo))
 }
 
 export async function reconcileRepository({ profile, gh, policy = policyAt(), history = knowledgeHistory(), migration = null, write = false, merge = false }) {

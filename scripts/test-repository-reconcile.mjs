@@ -107,6 +107,9 @@ console.log('REPOSITORY RECONCILE OK: exclusion before reads, planning, atomic w
 
 // No GitHub access, even if both write and merge were requested.
 const deliveryPolicy = (await import('./repository-brain.mjs')).policyAt()
+assert.deepEqual(deliveryPolicy.target_hold_refs, Object.fromEntries(
+  deliveryPolicy.delivery_holds.flatMap(h => h.repositories.map(r => [r, h.id]))
+))
 for (const hold of deliveryPolicy.delivery_holds ?? []) {
   assert.ok(hold.source.ref && hold.owner && hold.supersedes && hold.resume)
   assert.ok(hold.first_seen <= hold.as_of && hold.as_of < hold.review_on)

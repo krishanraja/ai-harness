@@ -2,7 +2,14 @@
   "schema_version": 1,
   "owner": "krishanraja",
   "approval": "brain-repository-administration-v1",
+  "targets_scope": "Admission history only. Never use this list alone for delivery. Check target_hold_refs and delivery_holds before access. Remove both references together when a hold is lifted.",
+  "target_hold_refs": {
+    "heartside": "heartside-delivery-2026-12-20",
+    "growth-heartside": "heartside-delivery-2026-12-20"
+  },
   "targets": [
+    "heartside",
+    "growth-heartside",
     "ai-harness",
     "control-center",
     "mm-ctrl",
@@ -13,9 +20,7 @@
     "contentarchives",
     "AEO-Engine",
     "makeyourmindup",
-    "heartside",
     "legibility",
-    "growth-heartside",
     "content-watcher",
     "inspirationhouse",
     "krish-clone",
