@@ -202,7 +202,21 @@ function Resolve-HostDefinition {
             Heartbeat = 'harness-sync-lorimer'
             Evidence = 'COMPUTERNAME is LORIMER and all three declared harness roots exist.'
             Surfaces = @(
-                [pscustomobject]@{ Id = 'claude-code-user'; Client = 'claude'; SkillsRoot = $ClaudeRoot },
+                [pscustomobject]@{ Id = 'claude-code-user'; Client = 'claude'; SkillsRoot = $ClaudeRoot; ExternalNameHashes = @(
+                    # Owner's 2026-12-21 local diagnostic. SHA256 of UTF-8 leaf names,
+                    # no newline. This public list classifies names only, never content.
+                    # Review on vendor inventory changes. Remove the corresponding pin
+                    # before admitting a name into a governed release.
+                    '4EB2CDBE67D27033FBBE1ABD1DA9AC262958CE928AAC3148A9ED4EC62FBF671B'
+                    'EC248E3FEC27CF44D18C4592EBB4BCF57C1AA69BA533C526FD46217189C116F0'
+                    '83652738E8583C31F372BD042E5F022ACF219E1C08C9A7D829AC81BF16F1CB93'
+                    '6549C0E8BF0F137D3C88DE26FF69FE1E4D08FB2F990BB9C0B90D95B3E09C7234'
+                    'BF5EB9DEA48B23AFE57636162814F7021B67DDDC509D1333E1D4270289527911'
+                    '1907E6D3C28A29D31CEA1A17ECA07ACF88C08F16FDA9AFD6450613A4D187C7D6'
+                    'DAE2396375F9D110D02A3DB3DCAAD4FBD32FBD3385C1B2F5C36724A07C78A20C'
+                    'D0E745E2A4DD0099554F466EBD61C1AC8E4539D5457F55953FC8499B0AD99B14'
+                    '11F9EDF54D09738858107DC6C098CD3A3B48C88CD5D048A94D0C1789924694B4'
+                ) },
                 [pscustomobject]@{ Id = 'cursor-primary'; Client = 'cursor'; SkillsRoot = $CursorRoot },
                 [pscustomobject]@{ Id = 'codex-current'; Client = 'codex'; SkillsRoot = $CodexRoot }
             )
@@ -412,7 +426,7 @@ function Get-DirectoryArtifactSha256 {
     param([Parameter(Mandatory = $true)][IO.DirectoryInfo]$Directory)
     $records = New-Object System.Collections.Generic.List[string]
     foreach ($file in @(Get-OrdinalSortedFiles -DirectoryPath $Directory.FullName)) {
-        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\') -replace '\\', '/'
+        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
         $fileHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
         $records.Add("$relative`0$fileHash")
     }
@@ -485,6 +499,10 @@ function Get-RegisteredCandidateNames {
     return $registered.ToArray()
 }
 
+function Get-ExternalNameHash([string]$Name) {
+    return Get-RecordAggregate -Records @($Name)
+}
+
 function Assert-NoUnknownSurfaceEntries {
     param(
         [Parameter(Mandatory = $true)]$Surface,
@@ -512,8 +530,24 @@ function Assert-NoUnknownSurfaceEntries {
         default { @() }
     }
     $registeredCandidates = @(Get-RegisteredCandidateNames -SurfaceId $Surface.Id -HarnessRoot $HarnessRoot)
+    # External directories remain outside the installer and parity. Refuse
+    # a future manifest collision even when the local directory is absent.
+    $external = @()
+    if ($Surface.Id -ceq 'claude-code-user' -and $Surface.Client -ceq 'claude' -and
+        $Surface.PSObject.Properties['ExternalNameHashes']) {
+        $external = @($Surface.ExternalNameHashes)
+        foreach ($name in $names) {
+            if ((Get-ExternalNameHash $name) -cin $external) {
+                throw "Unclassified directories on $($Surface.Id): manifest collides with a reserved external name"
+            }
+        }
+    }
     $surfaceDirectories = @(Get-ChildItem -LiteralPath $Surface.SkillsRoot -Directory -Force |
         Where-Object { $_.Name -notin $names -and $_.Name -notin $allowedProviderDirectories } |
+        Where-Object {
+            # Only inspect the leaf name. Never follow an external link.
+            -not $external.Count -or (Get-ExternalNameHash $_.Name) -cnotin $external
+        } |
         ForEach-Object Name)
     $candidateDirectories = @($surfaceDirectories | Where-Object { $_ -cin $registeredCandidates })
     $extraDirectories = @($surfaceDirectories | Where-Object { $_ -cnotin $registeredCandidates })
@@ -574,7 +608,7 @@ function Get-SurfaceParity {
         $comparisons.Add([pscustomobject]@{ name = $skill.name; match = $hashMatches; expected = $skill.source_skill_sha256; actual = $actual })
 
         foreach ($file in @(Get-OrdinalSortedFiles -DirectoryPath $skillDirectory.FullName)) {
-            $relative = $file.FullName.Substring($skillDirectory.FullName.Length).TrimStart('\') -replace '\\', '/'
+            $relative = $file.FullName.Substring($skillDirectory.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
             $fileHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
             $installedRecords.Add("$($skill.name)/$relative`0$fileHash")
             $fileCount++
@@ -1353,6 +1387,23 @@ if ($SelfTest) {
         if ($claudeParity.file_count -ne 1 -or -not $claudeParity.aggregate_matches_release -or @($claudeParity.registered_candidate_directories).Count -ne 0) {
             throw 'Surface-guard self-test: Claude synced and .trash must pass without entering parity.'
         }
+        $sample = & $newGuardSurface 'claude-code-user' 'claude' @('vendor-sample')
+        $pc = Resolve-HostDefinition 'LORIMER' $true $true $true $sample.SkillsRoot 'cursor' 'codex'
+        $local = $pc.Surfaces[0]
+        if (@($local.ExternalNameHashes | Sort-Object -Unique).Count -ne 9) { throw 'Unexpected external name inventory' }
+        $local.ExternalNameHashes = @(Get-ExternalNameHash 'vendor-sample')
+        $parity = Get-SurfaceParity $local $guardManifest $guardArtifacts $fixtureHarness
+        if (-not $parity.aggregate_matches_release -or $parity.file_count -ne 1) { throw 'External content entered parity' }
+        & $expectRefusal $sample 'vendor-sample' 'other hosts have no pins'
+        $local.Client = 'codex'
+        & $expectRefusal $local 'vendor-sample' 'pins are client specific'
+        $local.Client = 'claude'
+        $collision = $false
+        try { Assert-NoUnknownSurfaceEntries $local @{skills=@(@{name='vendor-sample'})} $fixtureHarness | Out-Null }
+        catch { $collision = $_.Exception.Message -like '*manifest collides*' }
+        if (-not $collision) { throw 'External name collision was not refused' }
+        New-Item -ItemType Directory -Path (Join-Path $local.SkillsRoot 'vendor-sample-extra') | Out-Null
+        & $expectRefusal $local 'vendor-sample-extra' 'similar names are not registered'
         $codexSurface = & $newGuardSurface 'codex-current' 'codex' @('.system', 'tool-router', 'block-listed')
         $codexParity = Get-SurfaceParity -Surface $codexSurface -Manifest $guardManifest -ArtifactsDirectory $guardArtifacts -HarnessRoot $fixtureHarness
         if (($codexParity.registered_candidate_directories -join ',') -cne 'block-listed,tool-router') {
@@ -1383,7 +1434,7 @@ if ($SelfTest) {
         [ordered]@{ commits = @([ordered]@{ subject = $evidenceMessage.subject; body = $evidenceMessage.body; files = $evidenceFiles }); nowExists = $true; today = '2026-10-27' },
         [ordered]@{ commits = @([ordered]@{ subject = $evidenceMessage.subject; body = ''; files = $evidenceFiles }); nowExists = $true; today = '2026-10-27' }
     )
-    $checkModule = ([Uri](Join-Path $RepositoryRoot 'scripts\closeout\check.mjs')).AbsoluteUri
+    $checkModule = ([Uri]::new((Join-Path $RepositoryRoot 'scripts\closeout\check.mjs'), [UriKind]::Absolute)).AbsoluteUri
     $closeoutProbe = "import { evaluate } from '$checkModule'; let raw = ''; for await (const chunk of process.stdin) raw += chunk; process.stdout.write(JSON.stringify(JSON.parse(raw).map((c) => evaluate(c).ok)))"
     $closeoutVerdict = (ConvertTo-Json -InputObject $closeoutCases -Depth 6 -Compress) | & node --input-type=module -e $closeoutProbe
     if ($LASTEXITCODE -ne 0 -or ($closeoutVerdict -join '') -ne '[true,false]') {
