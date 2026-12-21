@@ -3,6 +3,8 @@ param(
     [string]$Repository = 'krishanraja/ai-harness',
     [string]$RepositoryRoot = (Split-Path -Parent $PSScriptRoot),
     [int]$CanaryTimeoutSeconds = 180,
+    [ValidatePattern('^[0-9]{8}T[0-9]{6}Z$')]
+    [string]$ResumeVerificationFrom,
     [switch]$RegisterScheduledTask,
     [switch]$CanaryOnly,
     [switch]$SkipCanaries,
@@ -1114,19 +1116,19 @@ function Invoke-ClaudeCanary {
     return [pscustomobject]@{ id = $Case.id; outcome = 'not-fired'; note = 'Claude Code completed without a Skill tool call.' }
 }
 
-function Invoke-SurfaceCanaries {
-    param(
-        [Parameter(Mandatory = $true)]$Surface,
-        [Parameter(Mandatory = $true)][string]$ReleaseId,
-        [Parameter(Mandatory = $true)][string]$RunDirectory,
-        [Parameter(Mandatory = $true)]$Manifest,
-        [Parameter(Mandatory = $true)][string]$Asker
-    )
-
-    if ($Surface.Client -eq 'cursor') {
-        return [pscustomobject]@{ surface = $Surface.Id; client = 'cursor'; status = 'manual-required'; reason = 'Cursor has no supported headless client with observable skill invocation output.' }
+# Reuse only a completed Claude submission from the specified interrupted
+# run. The normal recorder still evaluates all cases, including failures.
+function Read-InterruptedClaudeReport($Path, $ReleaseId, $Asker) {
+    $report = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
+    if ($report.release -cne $ReleaseId -or $report.surface -cne 'claude-code-user' -or
+        $report.client -cne 'claude' -or $report.ran_by -cne 'Invoke-HarnessSync.ps1' -or
+        $report.asked_by -cne $Asker -or @($report.results).Count -eq 0) {
+        throw 'Saved Claude submission does not match this verification.'
     }
+    return $report
+}
 
+function New-LiveCanaryReport($Surface, $ReleaseId, $RunDirectory, $Manifest, $Asker) {
     $sheetResult = Invoke-NativeCapture -FilePath 'node' -Arguments @(
         (Join-Path $RepositoryRoot 'scripts\canaries.mjs'), '--sheet-json', '--release', $ReleaseId
     )
@@ -1158,7 +1160,7 @@ function Invoke-SurfaceCanaries {
         Write-Host "CANARY_RESULT surface=$($Surface.Id) id=$($case.id) outcome=$($result.outcome)"
     }
 
-    $report = [ordered]@{
+    return [ordered]@{
         schema_version = 1
         release = $ReleaseId
         surface = $Surface.Id
@@ -1171,6 +1173,28 @@ function Invoke-SurfaceCanaries {
             explicit_manual_invocation = $false
         }
         results = $results.ToArray()
+    }
+}
+
+function Invoke-SurfaceCanaries {
+    param(
+        [Parameter(Mandatory = $true)]$Surface,
+        [Parameter(Mandatory = $true)][string]$ReleaseId,
+        [Parameter(Mandatory = $true)][string]$RunDirectory,
+        [Parameter(Mandatory = $true)]$Manifest,
+        [Parameter(Mandatory = $true)][string]$Asker
+    )
+
+    if ($Surface.Client -eq 'cursor') {
+        return [pscustomobject]@{ surface = $Surface.Id; client = 'cursor'; status = 'manual-required'; reason = 'Cursor has no supported headless client with observable skill invocation output.' }
+    }
+
+    if ($ResumeVerificationFrom -and $Surface.Id -ceq 'claude-code-user') {
+        $report = Read-InterruptedClaudeReport $savedSubmission $ReleaseId $Asker
+        Write-Host "Revalidating saved Claude submission from $ResumeVerificationFrom"
+    }
+    else {
+        $report = New-LiveCanaryReport $Surface $ReleaseId $RunDirectory $Manifest $Asker
     }
     $submittedPath = Join-Path $RunDirectory "canary-submission-$($Surface.Id).json"
     Write-JsonFile -Path $submittedPath -Value $report
@@ -1194,7 +1218,7 @@ function Invoke-SurfaceCanaries {
         client = $Surface.Client
         status = [string]$recordedReport.verdict
         report = $recordedPath
-        results = $results.ToArray()
+        results = $report.results
     }
 }
 
@@ -1304,6 +1328,24 @@ if ($SelfTest) {
     if (@($fixtureReadback.attempts | Where-Object { $_.PSObject.Properties['attempts'] }).Count -ne 0) {
         throw 'Repeated-canary evidence self-test found recursive attempts.'
     }
+    $saved = [IO.Path]::GetTempFileName()
+    try {
+        $fixture = @{release='v1'; client='claude'; surface='claude-code-user'; ran_by='Invoke-HarnessSync.ps1'; asked_by='fixture'; results=@(@{outcome='wrong-skill'})}
+        Write-JsonFile $saved $fixture
+        if ((Read-InterruptedClaudeReport $saved 'v1' 'fixture').results[0].outcome -ne 'wrong-skill') {
+            throw 'Recovery lost a failed case.'
+        }
+        foreach ($field in @('release','client','surface','ran_by','asked_by','results')) {
+            $bad = $fixture.Clone()
+            $bad[$field] = if ($field -eq 'results') { ,@() } else { 'other' }
+            Write-JsonFile $saved $bad
+            $refused = $false
+            try { $null = Read-InterruptedClaudeReport $saved 'v1' 'fixture' }
+            catch { $refused = $_.Exception.Message -like 'Saved Claude submission*' }
+            if (-not $refused) { throw "Accepted mismatched saved $field" }
+        }
+    }
+    finally { Remove-Item -LiteralPath $saved -Force }
     $reasonFixtures = [ordered]@{
         'Repository working tree is dirty: 2 tracked file(s) edited. Nothing was installed.' = 'checkout-edited'
         'Repository working tree is dirty: 3 untracked file(s). Nothing was installed.' = 'checkout-untracked'
@@ -1445,6 +1487,9 @@ if ($SelfTest) {
 }
 
 $hostDefinition = Get-HostDefinition
+if ($ResumeVerificationFrom -and ($hostDefinition.HostName -ne 'LORIMER' -or $CanaryOnly -or $SkipCanaries)) {
+    throw 'Verification recovery requires LORIMER and full client checks.'
+}
 $runId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')
 $profileRoot = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile)
 $runDirectory = Join-Path $profileRoot ".scratch\ai-harness\machine-sync\$runId-$($hostDefinition.HostSlug)"
@@ -1464,7 +1509,14 @@ $runRecord = [ordered]@{
 }
 
 try {
-    if (-not $CanaryOnly) {
+    if ($ResumeVerificationFrom) {
+        $runRecord.mode = 'resume-verification'
+        $runRecord.resumed_from = $ResumeVerificationFrom
+        $source = Join-Path $profileRoot ".scratch\ai-harness\machine-sync\$ResumeVerificationFrom-lorimer"
+        if (Test-Path -LiteralPath (Join-Path $source 'run.json')) { throw 'Source run already has a final report.' }
+        $savedSubmission = Join-Path $source 'canary-submission-claude-code-user.json'
+    }
+    elseif (-not $CanaryOnly) {
         $runRecord.checkout = Update-HarnessCheckout
         if ($runRecord.checkout -eq 'updated-sync-script' -and -not $SelfUpdated) {
             # Restart on the copy main now holds, with the same switches, and
@@ -1524,7 +1576,15 @@ try {
     # repository is never touched; this is a read and a comparison. If parity has
     # drifted the run is blocked and says which surface and which skills, which
     # is a finding no other clock in the system can produce.
-    if ($allCurrent -and -not $CanaryOnly) {
+    if ($ResumeVerificationFrom) {
+        if (-not $allCurrent) { throw 'Recovery cannot install or upgrade skills.' }
+        $priorManifest = Join-Path $source "harness-$releaseId\release-$releaseId.json"
+        if ((Get-FileHash -LiteralPath $priorManifest -Algorithm SHA256).Hash -cne $runRecord.manifest_sha256) {
+            throw 'Interrupted verification used a different release manifest.'
+        }
+        $null = Read-InterruptedClaudeReport $savedSubmission $releaseId $runAsker
+    }
+    elseif ($allCurrent -and -not $CanaryOnly) {
         $noopSurfaces = New-Object System.Collections.Generic.List[object]
         $noopDrift = $false
         foreach ($surface in @($hostDefinition.Surfaces)) {
@@ -1613,6 +1673,7 @@ try {
         $surfaceRecord = [ordered]@{ surface = $surface.Id; client = $surface.Client }
         $recordFile = $previous[$surface.Id]
         $installedRelease = [string](Read-DeploymentRecord -Record $recordFile).release_id
+        if ($ResumeVerificationFrom -and $installedRelease -ne $releaseId) { throw 'Deployment changed during recovery.' }
         if (-not $CanaryOnly -and $installedRelease -ne $releaseId) {
             Assert-NoUnknownSurfaceEntries -Surface $surface -Manifest $manifest
             $plan = Get-PlanResult -Surface $surface -Manifest $manifest -ManifestPath $manifestPath -ArtifactsDirectory $artifactsDirectory -ExpectedRecord $recordFile
@@ -1643,6 +1704,9 @@ try {
             $surfaceRecord.canaries = $canaryResult
         }
         $surfaceResults.Add([pscustomobject]$surfaceRecord)
+        if ($ResumeVerificationFrom) {
+            Write-Host "Verified $($surface.Id) files=$($parity.file_count) tests=$($surfaceRecord.canaries.status)"
+        }
     }
 
     $runRecord.surfaces = $surfaceResults.ToArray()
