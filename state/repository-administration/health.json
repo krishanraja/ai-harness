@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T01:59:26.194Z",
-  "measurement_verification_at": "2026-12-21T01:59:26.067Z",
+  "generated_at": "2026-12-21T05:49:37.078Z",
+  "measurement_verification_at": "2026-12-21T05:49:36.954Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 557,
+  "unknown_repository_observations": 558,
   "repositories": [
     {
       "repository": "AEO-Engine",
@@ -32,9 +32,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "5ca09cc3df52",
-      "source_base": "fc9d842a6ac203538cc2df60d1ccaf6489689fa2",
-      "bootstrap_before": 34325,
-      "bootstrap_after": 34325,
+      "source_base": "21d12473e0f88ad0ec7dc7739ad439222910b1b1",
+      "bootstrap_before": 34329,
+      "bootstrap_after": 34329,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -65,9 +65,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "155b79828fb7",
-      "source_base": "e45e301b26c0a96be33830fd55e194bc90373537",
-      "bootstrap_before": 35352,
-      "bootstrap_after": 35352,
+      "source_base": "df98eef92ff01759a6b565277a12465484d13137",
+      "bootstrap_before": 35295,
+      "bootstrap_after": 35295,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,

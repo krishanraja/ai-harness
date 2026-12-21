@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T01:59:25.968Z",
+  "generated_at": "2026-12-21T05:49:36.854Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -24,13 +24,13 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "fc9d842a6ac203538cc2df60d1ccaf6489689fa2",
+      "base": "21d12473e0f88ad0ec7dc7739ad439222910b1b1",
       "brain_revision": "5ca09cc3df52",
-      "before": 34325,
-      "after": 34325,
+      "before": 34329,
+      "after": 34329,
       "files": [],
       "skipped": [],
-      "source_seal": "c69a30c7f51ad6708dfe1c12ce9ee9d898402d0aafdfe4cbeef843196a74aea8",
+      "source_seal": "757060ea071d20d6bbc5fe22617fbcbae2352a6220071f17cdccf926f973c28c",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -42,13 +42,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "e45e301b26c0a96be33830fd55e194bc90373537",
+      "base": "df98eef92ff01759a6b565277a12465484d13137",
       "brain_revision": "155b79828fb7",
-      "before": 35352,
-      "after": 35352,
+      "before": 35295,
+      "after": 35295,
       "files": [],
       "skipped": [],
-      "source_seal": "63d006b78704ca0e730183e071eea0f295e04d8e58b32571ffc430077b9da457",
+      "source_seal": "dc71b82143c364e71ca8568bf39b3656830e2d1a3bec60fd998b5d64a285d75c",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
