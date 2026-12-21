@@ -120,10 +120,10 @@
       "actor": "Claude",
       "date": "2026-12-21",
       "extends": "plan:brain-repository-administration-v1",
-      "change": "Excluded from this publisher until Krish accepts it by name. The same pull request (krishanraja/ai-harness#416) adds it to repos in state/fleet.yaml and to docs/steward/fleet.json.",
+      "change": "Excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish approved the plan in docs/proposals/2026-12-03-ai-observatory.md, which says that once the repository is created it joins repos, docs/steward/fleet.json and these exclusions in its own change. The ruling recorded on 2026-12-03 in krishanraja/ai-harness#351: \"open the PRs merge to main, and create the 'ai-observatory' repo; do everything else end to end\".",
       "source": "krishanraja/ai-observatory@02b7e01 NOW.md, \"Held, harness rows\"; docs/proposals/2026-12-03-ai-observatory.md, as revised 2026-12-21",
-      "retrieved": "2026-12-21, before this change: krishanraja/ai-observatory main read at 02b7e01; state/fleet.yaml and docs/steward/fleet.json read at 5f8e852, where neither yet named it"
+      "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01"
     }
   },
   "families": [
