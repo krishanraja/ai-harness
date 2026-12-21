@@ -768,6 +768,31 @@
         "README.md",
         "docs/**/*.md"
       ]
+    },
+    {
+      "name": "ai-observatory",
+      "product": "AI observatory (the weekly reading of where AI is going, its scored calls and the big tech radar)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "NOW.md",
+      "history_dir": "docs/history",
+      "history_log": "docs/history/LOG.md",
+      "truth_files": [
+        "docs/NORTH_STAR.md",
+        "src/baseline.ts"
+      ],
+      "docs_check": null,
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "NOW.md",
+        "README.md",
+        "docs/RUNBOOK.md",
+        "docs/OBSERVATORY.md",
+        "docs/history/**/*.md"
+      ]
     }
   ]
 }

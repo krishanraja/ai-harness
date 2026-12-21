@@ -67,7 +67,8 @@
     "dothinkdo",
     "ctrl-mindmake",
     "software-qa",
-    "ghostwriter"
+    "ghostwriter",
+    "ai-observatory"
   ],
   "renamed": {
     "krish-raja": {
@@ -114,6 +115,15 @@
       "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish approved the cross-repository wiring for ghostwriter as follow-on pull requests in his build interview on 2026-12-03, his words: \"Yes, as follow-on PRs\"",
       "source": "Ruling (Krish, 2026-12-03): ghostwriter joins the fleet registry and the canon sync; docs/proposals/2026-12-03-ghostwriter.md"
+    },
+    "ai-observatory": {
+      "actor": "Claude",
+      "date": "2026-12-21",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish approved the plan in docs/proposals/2026-12-03-ai-observatory.md, which says that once the repository is created it joins repos, docs/steward/fleet.json and these exclusions in its own change. The ruling recorded on 2026-12-03 in krishanraja/ai-harness#351: \"open the PRs merge to main, and create the 'ai-observatory' repo; do everything else end to end\".",
+      "source": "krishanraja/ai-observatory@02b7e01 NOW.md, \"Held, harness rows\"; docs/proposals/2026-12-03-ai-observatory.md, as revised 2026-12-21",
+      "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01"
     }
   },
   "families": [
