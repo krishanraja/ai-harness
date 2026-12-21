@@ -106,7 +106,13 @@ await assert.rejects(() => reconcileRepository({ profile, gh: leftover('e'.repea
 console.log('REPOSITORY RECONCILE OK: exclusion before reads, planning, atomic writes, measured checks, safe rollback and spent squash branches')
 
 // No GitHub access, even if both write and merge were requested.
-for (const repository of (await import('./repository-brain.mjs')).policyAt().paused ?? []) {
+const deliveryPolicy = (await import('./repository-brain.mjs')).policyAt()
+for (const hold of deliveryPolicy.delivery_holds ?? []) {
+  assert.ok(hold.source.ref && hold.owner && hold.supersedes && hold.resume)
+  assert.ok(hold.first_seen <= hold.as_of && hold.as_of < hold.review_on)
+  assert.ok(hold.repositories.every(r => deliveryPolicy.targets.includes(r)))
+}
+for (const repository of (deliveryPolicy.delivery_holds ?? []).flatMap(h => h.repositories)) {
   const noAccess = new Proxy({}, { get() { assert.fail('paused repository accessed') } })
   const expected = { repository, status: 'excluded', reason: 'owner-paused' }
   const options = { gh: noAccess, write: true, merge: true }
