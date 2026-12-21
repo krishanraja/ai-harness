@@ -2,7 +2,14 @@
   "schema_version": 1,
   "owner": "krishanraja",
   "approval": "brain-repository-administration-v1",
+  "targets_scope": "Existing delivery permissions and exclusions remain unchanged for every other target. Only the two entries named in target_hold_refs have their delivery permission suspended by heartside-delivery-2026-12-20. Check the references before access. Remove both references together when the owner lifts the hold.",
+  "target_hold_refs": {
+    "heartside": "heartside-delivery-2026-12-20",
+    "growth-heartside": "heartside-delivery-2026-12-20"
+  },
   "targets": [
+    "heartside",
+    "growth-heartside",
     "ai-harness",
     "control-center",
     "mm-ctrl",
@@ -13,14 +20,32 @@
     "contentarchives",
     "AEO-Engine",
     "makeyourmindup",
-    "heartside",
     "legibility",
-    "growth-heartside",
     "content-watcher",
     "inspirationhouse",
     "krish-clone",
     "krishraja-site",
     "sendlinks"
+  ],
+  "delivery_holds": [
+    {
+      "id": "heartside-delivery-2026-12-20",
+      "repositories": ["heartside", "growth-heartside"],
+      "owner": "Krish Raja",
+      "source": {
+        "kind": "owner_instruction",
+        "ref": "Krish Raja, release conversation on 2026-12-20, before the draft hold on krishanraja/heartside#187",
+        "quote": "Heartside site is paused till further notice",
+        "corroboration": "https://github.com/krishanraja/heartside/pull/187"
+      },
+      "first_seen": "2026-12-20",
+      "as_of": "2026-12-21",
+      "review_on": "2027-01-20",
+      "scope": "Repository administration delivery only. The site and its growth automation share one owner instruction. This sets no venture status, priority or revenue target. Live operating state remains authoritative for those facts.",
+      "supersedes": "The automatic delivery permission from targets for these two repositories only. This hold wins before any read, write or merge. Admission and historical receipts remain intact.",
+      "reason": "Automatic maintenance could merge pending work during the site pause. Keep both routes idle and continue verifying active products. No revenue impact is claimed.",
+      "resume": "Review at the monthly maintenance review or on new owner evidence, whichever comes first. Only an explicit instruction from Krish to resume permits removing this hold by reviewed change. A date or a green check never resumes delivery. Recheck pending changes on current main before delivery."
+    }
   ],
   "pilots": [
     "content-engine",
