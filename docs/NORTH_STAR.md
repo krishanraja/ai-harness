@@ -2,13 +2,13 @@
 
 Status: Current
 Owner: Krish Raja
-Last verified: 2026-11-14
+Last verified: 2026-12-21
 
 Serves: Ikigai rule 8 and the purpose's "see what is coming before it is obvious", through attention handed back: every correction learned once frees Krish's hours for taste, rooms and the passions rule 8 protects.
 
-> By 30 November 2026, no AI working for Krish, in any client or repository, needs the same correction twice: every ruling is learned once, shipped everywhere and proven by a canary.
+> By 15 February 2027, no AI working for Krish, in any client or repository, needs the same correction twice: every ruling is learned once, shipped everywhere and proven by a canary.
 >
-> By 30 November 2026, the harness also lets a fleet of agents run Mindmake's daily operations to his standard, so his hours go only to taste, rooms and decisions.
+> By 15 February 2027, the harness also lets a fleet of agents run Mindmake's daily operations to his standard, so his hours go only to taste, rooms and decisions.
 >
 > By January 2027, it is the public reference for how one operator runs a company on AI agents: copied, cited, and the clearest proof of Mindmake's method.
 
@@ -16,23 +16,27 @@ Set by Krish on 18 October 2026. It is not reached yet. It is what every session
 
 ## The number
 
-**Corrections Krish had to give twice in a week, across the fleet**: 0 by 30 November 2026, on a countdown weekly ladder. The first honest reading, 18 in the week of 2 November, is week one; the ladder cuts by more than half each week, reaches 0 on 23 November and holds it through the deadline week. Set by Krish on 14 November 2026.
+**Corrections Krish had to give twice in a week, across the fleet**: 0 by 15 February 2027, on a countdown weekly ladder. The first honest reading was 18, in the week of 2 November; the old ladder ended on 30 November unmet.
+
+Ruling (Krish, 2026-12-21): "Sort out absolutely everything per your recommendation." Under it, the session that asked for a new date set this one: 15 February 2027, replacing 30 November 2026, which was missed. It restarts from 12, the last measured reading (week of 30 November), after a fortnight to get the session miner reading again. The target is unchanged.
 
 ```yaml north-star-metric
 metric: "Corrections Krish had to give twice in a week, across the fleet"
 unit: count
 direction: down
 target: 0
-deadline: 2026-11-30
+deadline: 2027-02-15
 ladder_shape: countdown
 source: "Ruling lines in commit bodies and harness observations, grouped by meaning"
 status: active
 ladder:
-  - [2026-11-02, 18]
-  - [2026-11-09, 8]
-  - [2026-11-16, 3]
-  - [2026-11-23, 0]
-  - [2026-11-30, 0]
+  - [2027-01-04, 12]
+  - [2027-01-11, 8]
+  - [2027-01-18, 5]
+  - [2027-01-25, 3]
+  - [2027-02-01, 1]
+  - [2027-02-08, 0]
+  - [2027-02-15, 0]
 ```
 
 Urgency (U1 to U5) is worked out every week from where the number stands against that week's target, by [the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md). Set by Krish on 23 October 2026.
