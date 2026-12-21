@@ -1,0 +1,3 @@
+Status: The North Star contract now sets five checks that make every README, entry file and NOW.md push for its outcome, for every repository and not only the growth engines (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md).
+Next: Run the guarded verification launcher from #409 once on LORIMER with the original UTC run ID (it needs that PC), and review the new evidence before dropping the stash; it is done when state/heartbeats.json shows a current LORIMER sync. The session miner on the same PC is what the North Star number is waiting on: nothing has been read since 2026-10-23.
+North Star check (2026-12-21): holds.
