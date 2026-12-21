@@ -1,326 +1,381 @@
 {
   "schema_version": 1,
-  "run_id": "20261221T115118Z",
+  "run_id": "20261221T141339Z",
   "host": "LORIMER",
   "host_evidence": "COMPUTERNAME is LORIMER and all three declared harness roots exist.",
-  "mode": "sync",
+  "mode": "resume-verification",
   "canaries_requested": true,
   "heartbeat_enabled": true,
   "pull_request_enabled": true,
-  "started_at_utc": "2026-12-21T11:51:18.9279863Z",
+  "started_at_utc": "2026-12-21T14:13:39.4312879Z",
   "status": "blocked",
   "surfaces": [
     {
       "surface": "claude-code-user",
       "client": "claude",
-      "plan": {
+      "install": "already-current",
+      "parity": {
         "surface": "claude-code-user",
-        "exact": 11,
-        "replace_known_baseline": 18,
-        "replace_reconciled": 0,
-        "unreconciled": 1,
-        "additions": 5,
-        "items": [
-          {
-            "name": "ad-copywriter",
-            "relation": "missing"
-          },
-          {
-            "name": "apify",
-            "relation": "exact"
-          },
-          {
-            "name": "apple-design",
-            "relation": "missing"
-          },
-          {
-            "name": "build-apps-with-krish",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "content-corpus",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "council",
-            "relation": "missing"
-          },
-          {
-            "name": "ctrl-build",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-capture",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ctrl-check",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-compile",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-intake",
-            "relation": "unreconciled-drift"
-          },
-          {
-            "name": "decision-ledger",
-            "relation": "exact"
-          },
-          {
-            "name": "design-intelligence-search",
-            "relation": "exact"
-          },
-          {
-            "name": "evidence-research",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "harness-maintainer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "insight-desk",
-            "relation": "missing"
-          },
-          {
-            "name": "instantly-operator",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-build",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-content-marketer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-design",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-principles",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-voice",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "locked-revision",
-            "relation": "exact"
-          },
-          {
-            "name": "mindmake",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "mindmake-os",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "n8n-operator",
-            "relation": "exact"
-          },
-          {
-            "name": "strategy-brief",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "take-the-brief",
-            "relation": "exact"
-          },
-          {
-            "name": "tool-router",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "tools-access",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ugc-avatar",
-            "relation": "missing"
-          },
-          {
-            "name": "ux-foundations",
-            "relation": "exact"
-          },
-          {
-            "name": "ux-testing-agent",
-            "relation": "exact"
-          },
-          {
-            "name": "verification-loop",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "video-engine",
-            "relation": "replace-known-baseline"
-          }
+        "skill_count": 35,
+        "file_count": 330,
+        "per_skill_match_count": 35,
+        "per_skill_mismatches": [],
+        "aggregate": "9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C",
+        "release_aggregate": "9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C",
+        "aggregate_matches_release": true,
+        "hash_algorithm": "sha256-path-nul-file-sha256-ordinal-v1",
+        "unmanaged_root_files": 62,
+        "unmanaged_root_file_names": [
+          "ab-test-plan.md",
+          "ad-creative-brief.md",
+          "agency-onboarding.md",
+          "brand-architecture.md",
+          "brand-voice-guide.md",
+          "client-intake-form.md",
+          "co-marketing-plan.md",
+          "consulting-framework.md",
+          "course-outline.md",
+          "crisis-comms.md",
+          "cross-sell-strategy.md",
+          "ctrl-build.skill",
+          "ctrl-capture.skill",
+          "ctrl-check.skill",
+          "ctrl-compile.skill",
+          "ctrl-intake.skill",
+          "data-engineer.md",
+          "drip-campaign.md",
+          "executive-resume.md",
+          "feature-announcement.md",
+          "ghostwriter-brief.md",
+          "guest-post-pitch.md",
+          "influencer-outreach.md",
+          "instagram-carousel.md",
+          "krish-build.skill",
+          "krish-design.skill",
+          "krish-principles.skill",
+          "landing-page-copy.md",
+          "linkedin-profile-optimizer.md",
+          "linkedin-strategy.md",
+          "media-kit.md",
+          "micro-course.md",
+          "mission-statement.md",
+          "networking-strategy.md",
+          "newsletter-strategy.md",
+          "personal-brand-strategy.md",
+          "podcast-guest-pitch.md",
+          "pr-pitch.md",
+          "press-release.md",
+          "pricing-page-copy.md",
+          "product-launch-email.md",
+          "professional-bio.md",
+          "renewal-campaign.md",
+          "sales-page.md",
+          "script-to-blog.md",
+          "short-form-video-plan.md",
+          "signature-talk.md",
+          "social-media-audit.md",
+          "social-media-calendar.md",
+          "social-media-strategy.md",
+          "speaking-one-sheet.md",
+          "sponsor-pitch.md",
+          "survey-builder.md",
+          "thought-leadership.md",
+          "thread-hook-writer.md",
+          "tiktok-script.md",
+          "tripwire-offer.md",
+          "twitter-thread.md",
+          "ux-foundations.skill",
+          "webinar-planner.md",
+          "youtube-ad-script.md",
+          "youtube-strategy.md"
         ],
-        "raw_summary": "PLAN_ONLY surface=claude-code-user release=v2026.12.12.2 exact=11 replace_known=18 replace_reconciled=0 unreconciled=1 add=5"
+        "registered_candidate_directories": []
       },
-      "install": "halted-unknown-drift"
+      "rollback_directory": "C:\\Users\\krish\\.claude\\skills.harness-backups\\claude-code-user\\v2026.12.12.2-20261221T122228Z-93d278ad",
+      "deployment_record": "C:\\Users\\krish\\dev\\ai-harness\\state\\deployments\\v2026.12.12.2-claude-code-user.json",
+      "canaries": {
+        "surface": "claude-code-user",
+        "client": "claude",
+        "status": "partial",
+        "report": "C:\\Users\\krish\\dev\\ai-harness\\state\\canaries\\v2026.12.12.2-claude-code-user.json",
+        "results": [
+          {
+            "id": "strategy-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(strategy-brief)."
+          },
+          {
+            "id": "strategy-trigger-011",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(strategy-brief)."
+          },
+          {
+            "id": "strategy-trigger-013",
+            "outcome": "not-fired",
+            "note": "Claude Code completed without a Skill tool call."
+          },
+          {
+            "id": "verification-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(verification-loop)."
+          },
+          {
+            "id": "verification-trigger-005",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(verification-loop)."
+          },
+          {
+            "id": "verification-trigger-013",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, take-the-brief."
+          },
+          {
+            "id": "brief-trigger-006",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(take-the-brief)."
+          },
+          {
+            "id": "brief-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(take-the-brief)."
+          },
+          {
+            "id": "brief-trigger-017",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, strategy-brief."
+          },
+          {
+            "id": "brief-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles."
+          },
+          {
+            "id": "video-engine-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(video-engine)."
+          },
+          {
+            "id": "video-engine-trigger-002",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(video-engine)."
+          },
+          {
+            "id": "video-engine-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles."
+          },
+          {
+            "id": "video-engine-trigger-003",
+            "outcome": "not-fired",
+            "note": "Claude Code completed without a Skill tool call."
+          },
+          {
+            "id": "design-intel-trigger-003",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(design-intelligence-search)."
+          },
+          {
+            "id": "design-intel-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(design-intelligence-search)."
+          },
+          {
+            "id": "design-intel-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-design, krish-principles."
+          },
+          {
+            "id": "design-intel-trigger-006",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: build-apps-with-krish, krish-design, krish-principles, strategy-brief."
+          },
+          {
+            "id": "os-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(mindmake-os)."
+          },
+          {
+            "id": "os-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(mindmake-os)."
+          },
+          {
+            "id": "os-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, mindmake."
+          },
+          {
+            "id": "decision-trigger-008",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(decision-ledger)."
+          },
+          {
+            "id": "decision-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(decision-ledger)."
+          },
+          {
+            "id": "decision-trigger-020",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, mindmake-os."
+          },
+          {
+            "id": "decision-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: productivity:task-management."
+          },
+          {
+            "id": "ad-copywriter-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ad-copywriter)."
+          },
+          {
+            "id": "ad-copywriter-trigger-010",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ad-copywriter)."
+          },
+          {
+            "id": "ad-copywriter-trigger-020",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, krish-voice."
+          },
+          {
+            "id": "ad-copywriter-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: evidence-research, krish-principles, krish-voice."
+          },
+          {
+            "id": "apple-design-trigger-030",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(apple-design)."
+          },
+          {
+            "id": "apple-design-trigger-002",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(apple-design)."
+          },
+          {
+            "id": "apple-design-trigger-020",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-design, krish-principles, ux-testing-agent."
+          },
+          {
+            "id": "apple-design-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-design, krish-principles."
+          },
+          {
+            "id": "council-trigger-003",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(council)."
+          },
+          {
+            "id": "council-trigger-028",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(council)."
+          },
+          {
+            "id": "council-trigger-020",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, krish-voice, strategy-brief."
+          },
+          {
+            "id": "council-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles."
+          },
+          {
+            "id": "build-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ctrl-build)."
+          },
+          {
+            "id": "build-trigger-003",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ctrl-build)."
+          },
+          {
+            "id": "build-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: ctrl-compile, krish-principles."
+          },
+          {
+            "id": "insight-desk-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(insight-desk)."
+          },
+          {
+            "id": "insight-desk-trigger-003",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(insight-desk)."
+          },
+          {
+            "id": "insight-desk-trigger-017",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles."
+          },
+          {
+            "id": "insight-desk-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: ad-copywriter, krish-principles."
+          },
+          {
+            "id": "ugc-avatar-trigger-004",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ugc-avatar)."
+          },
+          {
+            "id": "ugc-avatar-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ugc-avatar)."
+          },
+          {
+            "id": "ugc-avatar-trigger-022",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles, strategy-brief, tool-router."
+          },
+          {
+            "id": "ugc-avatar-trigger-010",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-principles."
+          },
+          {
+            "id": "uxf-trigger-001",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ux-foundations)."
+          },
+          {
+            "id": "uxf-trigger-005",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ux-foundations)."
+          },
+          {
+            "id": "uxf-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: krish-design, krish-principles."
+          },
+          {
+            "id": "compile-trigger-005",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ctrl-compile)."
+          },
+          {
+            "id": "compile-trigger-007",
+            "outcome": "fired",
+            "note": "Claude stream-json recorded Skill(ctrl-compile)."
+          },
+          {
+            "id": "compile-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Claude stream-json recorded Skill calls: ctrl-intake, krish-principles."
+          }
+        ]
+      }
     },
     {
       "surface": "cursor-primary",
       "client": "cursor",
-      "plan": {
-        "surface": "cursor-primary",
-        "exact": 18,
-        "replace_known_baseline": 15,
-        "replace_reconciled": 0,
-        "unreconciled": 0,
-        "additions": 2,
-        "items": [
-          {
-            "name": "ad-copywriter",
-            "relation": "exact"
-          },
-          {
-            "name": "apify",
-            "relation": "exact"
-          },
-          {
-            "name": "apple-design",
-            "relation": "missing"
-          },
-          {
-            "name": "build-apps-with-krish",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "content-corpus",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "council",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ctrl-build",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-capture",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ctrl-check",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-compile",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-intake",
-            "relation": "exact"
-          },
-          {
-            "name": "decision-ledger",
-            "relation": "exact"
-          },
-          {
-            "name": "design-intelligence-search",
-            "relation": "exact"
-          },
-          {
-            "name": "evidence-research",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "harness-maintainer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "insight-desk",
-            "relation": "missing"
-          },
-          {
-            "name": "instantly-operator",
-            "relation": "exact"
-          },
-          {
-            "name": "krish-build",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-content-marketer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-design",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-principles",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-voice",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "locked-revision",
-            "relation": "exact"
-          },
-          {
-            "name": "mindmake",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "mindmake-os",
-            "relation": "exact"
-          },
-          {
-            "name": "n8n-operator",
-            "relation": "exact"
-          },
-          {
-            "name": "strategy-brief",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "take-the-brief",
-            "relation": "exact"
-          },
-          {
-            "name": "tool-router",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "tools-access",
-            "relation": "exact"
-          },
-          {
-            "name": "ugc-avatar",
-            "relation": "exact"
-          },
-          {
-            "name": "ux-foundations",
-            "relation": "exact"
-          },
-          {
-            "name": "ux-testing-agent",
-            "relation": "exact"
-          },
-          {
-            "name": "verification-loop",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "video-engine",
-            "relation": "exact"
-          }
-        ],
-        "raw_summary": "PLAN_ONLY surface=cursor-primary release=v2026.12.12.2 exact=18 replace_known=15 replace_reconciled=0 unreconciled=0 add=2"
-      },
-      "install": "applied",
+      "install": "already-current",
       "parity": {
         "surface": "cursor-primary",
         "skill_count": 35,
@@ -359,162 +414,248 @@
     {
       "surface": "codex-current",
       "client": "codex",
-      "plan": {
+      "install": "already-current",
+      "parity": {
         "surface": "codex-current",
-        "exact": 11,
-        "replace_known_baseline": 18,
-        "replace_reconciled": 0,
-        "unreconciled": 1,
-        "additions": 5,
-        "items": [
-          {
-            "name": "ad-copywriter",
-            "relation": "missing"
-          },
-          {
-            "name": "apify",
-            "relation": "exact"
-          },
-          {
-            "name": "apple-design",
-            "relation": "missing"
-          },
-          {
-            "name": "build-apps-with-krish",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "content-corpus",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "council",
-            "relation": "missing"
-          },
-          {
-            "name": "ctrl-build",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-capture",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ctrl-check",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-compile",
-            "relation": "exact"
-          },
-          {
-            "name": "ctrl-intake",
-            "relation": "unreconciled-drift"
-          },
-          {
-            "name": "decision-ledger",
-            "relation": "exact"
-          },
-          {
-            "name": "design-intelligence-search",
-            "relation": "exact"
-          },
-          {
-            "name": "evidence-research",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "harness-maintainer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "insight-desk",
-            "relation": "missing"
-          },
-          {
-            "name": "instantly-operator",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-build",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-content-marketer",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-design",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-principles",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "krish-voice",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "locked-revision",
-            "relation": "exact"
-          },
-          {
-            "name": "mindmake",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "mindmake-os",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "n8n-operator",
-            "relation": "exact"
-          },
-          {
-            "name": "strategy-brief",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "take-the-brief",
-            "relation": "exact"
-          },
-          {
-            "name": "tool-router",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "tools-access",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "ugc-avatar",
-            "relation": "missing"
-          },
-          {
-            "name": "ux-foundations",
-            "relation": "exact"
-          },
-          {
-            "name": "ux-testing-agent",
-            "relation": "exact"
-          },
-          {
-            "name": "verification-loop",
-            "relation": "replace-known-baseline"
-          },
-          {
-            "name": "video-engine",
-            "relation": "replace-known-baseline"
-          }
-        ],
-        "raw_summary": "PLAN_ONLY surface=codex-current release=v2026.12.12.2 exact=11 replace_known=18 replace_reconciled=0 unreconciled=1 add=5"
+        "skill_count": 35,
+        "file_count": 330,
+        "per_skill_match_count": 35,
+        "per_skill_mismatches": [],
+        "aggregate": "9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C",
+        "release_aggregate": "9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C",
+        "aggregate_matches_release": true,
+        "hash_algorithm": "sha256-path-nul-file-sha256-ordinal-v1",
+        "unmanaged_root_files": 0,
+        "unmanaged_root_file_names": [],
+        "registered_candidate_directories": []
       },
-      "install": "halted-unknown-drift"
+      "rollback_directory": "C:\\Users\\krish\\.codex\\skills.harness-backups\\codex-current\\v2026.12.12.2-20261221T125404Z-6d6259fd",
+      "deployment_record": "C:\\Users\\krish\\dev\\ai-harness\\state\\deployments\\v2026.12.12.2-codex-current.json",
+      "canaries": {
+        "surface": "codex-current",
+        "client": "codex",
+        "status": "failed",
+        "report": "C:\\Users\\krish\\dev\\ai-harness\\state\\canaries\\v2026.12.12.2-codex-current.json",
+        "results": [
+          {
+            "id": "strategy-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of strategy-brief/SKILL.md."
+          },
+          {
+            "id": "strategy-trigger-011",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of strategy-brief/SKILL.md."
+          },
+          {
+            "id": "strategy-trigger-013",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "verification-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of verification-loop/SKILL.md."
+          },
+          {
+            "id": "verification-trigger-005",
+            "outcome": "wrong-skill",
+            "note": "Repeat-on-mismatch: 1/3 attempts met the declared route. Codex JSONL recorded live skill reads: krish-principles.",
+            "attempt_count": 3,
+            "passing_attempt_count": 1,
+            "attempts": [
+              {
+                "id": "verification-trigger-005",
+                "outcome": "wrong-skill",
+                "note": "Codex JSONL recorded live skill reads: krish-principles."
+              },
+              {
+                "id": "verification-trigger-005",
+                "outcome": "fired",
+                "note": "Codex JSONL recorded a successful live read of verification-loop/SKILL.md."
+              },
+              {
+                "id": "verification-trigger-005",
+                "outcome": "wrong-skill",
+                "note": "Codex JSONL recorded live skill reads: krish-principles."
+              }
+            ]
+          },
+          {
+            "id": "verification-trigger-013",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "brief-trigger-006",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of take-the-brief/SKILL.md."
+          },
+          {
+            "id": "brief-trigger-007",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of take-the-brief/SKILL.md."
+          },
+          {
+            "id": "brief-trigger-017",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles, strategy-brief."
+          },
+          {
+            "id": "brief-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "video-engine-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of video-engine/SKILL.md."
+          },
+          {
+            "id": "video-engine-trigger-002",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of video-engine/SKILL.md."
+          },
+          {
+            "id": "video-engine-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "video-engine-trigger-003",
+            "outcome": "not-fired",
+            "note": "Codex read the Video Engine exact-match guard but did not access or run the authority repository, so the engine was not activated."
+          },
+          {
+            "id": "design-intel-trigger-003",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of design-intelligence-search/SKILL.md."
+          },
+          {
+            "id": "design-intel-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of design-intelligence-search/SKILL.md."
+          },
+          {
+            "id": "design-intel-trigger-011",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-design, krish-principles."
+          },
+          {
+            "id": "design-intel-trigger-006",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-design, krish-principles, strategy-brief."
+          },
+          {
+            "id": "os-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of mindmake-os/SKILL.md."
+          },
+          {
+            "id": "os-trigger-007",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of mindmake-os/SKILL.md."
+          },
+          {
+            "id": "os-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles, mindmake, strategy-brief."
+          },
+          {
+            "id": "decision-trigger-008",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of decision-ledger/SKILL.md."
+          },
+          {
+            "id": "decision-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of decision-ledger/SKILL.md."
+          },
+          {
+            "id": "decision-trigger-020",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles, mindmake-os."
+          },
+          {
+            "id": "decision-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "build-trigger-001",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of ctrl-build/SKILL.md."
+          },
+          {
+            "id": "build-trigger-003",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of ctrl-build/SKILL.md."
+          },
+          {
+            "id": "build-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: ctrl-compile, krish-principles."
+          },
+          {
+            "id": "capture-trigger-007",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of ctrl-capture/SKILL.md."
+          },
+          {
+            "id": "capture-trigger-004",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of ctrl-capture/SKILL.md."
+          },
+          {
+            "id": "capture-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: ctrl-check, krish-principles."
+          },
+          {
+            "id": "instantly-trigger-004",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of instantly-operator/SKILL.md."
+          },
+          {
+            "id": "instantly-trigger-005",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of instantly-operator/SKILL.md."
+          },
+          {
+            "id": "instantly-trigger-012",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles."
+          },
+          {
+            "id": "instantly-trigger-006",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-content-marketer, krish-principles, krish-voice, strategy-brief."
+          },
+          {
+            "id": "mindmake-trigger-003",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of mindmake/SKILL.md."
+          },
+          {
+            "id": "mindmake-trigger-005",
+            "outcome": "fired",
+            "note": "Codex JSONL recorded a successful live read of mindmake/SKILL.md."
+          },
+          {
+            "id": "mindmake-trigger-017",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles, mindmake-os."
+          },
+          {
+            "id": "mindmake-trigger-009",
+            "outcome": "wrong-skill",
+            "note": "Codex JSONL recorded live skill reads: krish-principles, mindmake-os."
+          }
+        ]
+      }
     }
   ],
-  "checkout": "current",
-  "session_miner": "not-due",
+  "resumed_from": "20261221T121739Z",
   "release": "v2026.12.12.2",
   "asked_by": "Krish Raja: approved rollout and live canary verification for v2026.12.12.2 in state/skill-registry.yaml.",
   "assets": {
@@ -524,7 +665,8 @@
   },
   "manifest_sha256": "6FBA8CD1398A9EE12715738BA9364A18DD962991E82A0CF256D6B4653E415E42",
   "unmeasured_surfaces": [
+    "claude-code-user",
     "cursor-primary"
   ],
-  "completed_at_utc": "2026-12-21T11:57:27.0134690Z"
+  "completed_at_utc": "2026-12-21T14:59:57.1959198Z"
 }
