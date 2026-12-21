@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T01:14:24.681Z",
+  "generated_at": "2026-12-21T01:59:25.968Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "8a865500df3a4709777a2318e1997516a961dc67",
+      "base": "e45e301b26c0a96be33830fd55e194bc90373537",
       "brain_revision": "155b79828fb7",
       "before": 35352,
       "after": 35352,
@@ -202,11 +202,11 @@
       "head": "fc3b982048815714c1cde6aeba398407e855c8e5",
       "checks": {
         "missing": [],
-        "pending": [
-          "self-test",
-          "self-test"
+        "pending": [],
+        "failed": [
+          "self-test:failure",
+          "self-test:failure"
         ],
-        "failed": [],
         "statuses": []
       }
     },
