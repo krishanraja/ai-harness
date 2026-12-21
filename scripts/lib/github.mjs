@@ -140,6 +140,11 @@ export class Gh {
     return this.req('POST', `/repos/${this.owner}/${repo}/issues/${number}/comments`, { body })
   }
 
+  async closeIssue(repo, number, reason = 'completed') {
+    if (this.dryRun) return { dryRun: true }
+    return this.req('PATCH', `/repos/${this.owner}/${repo}/issues/${number}`, { state: 'closed', state_reason: reason })
+  }
+
   async openPull(repo, { title, head, base, body, draft = false }) {
     if (this.dryRun) return { dryRun: true, html_url: '(dry run)' }
     return this.req('POST', `/repos/${this.owner}/${repo}/pulls`, { title, head, base, body, ...(draft ? { draft: true } : {}) })

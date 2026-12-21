@@ -69,7 +69,7 @@ export function buildSourcePack(options) {
   }
   if (!Array.isArray(sourcePaths) || !Array.isArray(writePaths) || !sourcePaths.length || !writePaths.length || sourcePaths.length > LIMITS.files || writePaths.length > LIMITS.files || [...sourcePaths, ...writePaths].some((path) => !pathOK(path)) || new Set(sourcePaths).size !== sourcePaths.length || new Set(writePaths).size !== writePaths.length) fail('docs_path_contract_invalid')
   const fleet = JSON.parse(readFileSync(FLEET, 'utf8'))
-  const entry = { ...fleet.defaults, ...fleet.repos.find((item) => item.name === (name === 'mindmake-ctrl' ? 'mm-ctrl' : name)) }
+  const entry = { ...fleet.defaults, ...fleet.repos.find((item) => item.name === name) }
   const allow = entry.write_allowlist.map(glob)
   if (writePaths.some((path) => !path.endsWith('.md') || !allow.some((rule) => rule.test(path)) || PROTECTED.test(path) || (entry.rules_files || []).includes(path) || !sourcePaths.includes(path))) fail('docs_write_scope_invalid')
   const root = realpathSync(repoDir)
@@ -139,7 +139,7 @@ export function validateDraft({ repoDir, pack, draft, now = Date.now() }) {
   if (git(repoDir, ['rev-parse', 'HEAD']).trim() !== pack.head || git(repoDir, ['status', '--porcelain', '--untracked-files=all']).trim()) fail('docs_source_checkout_not_pinned_clean')
   const fleet = JSON.parse(readFileSync(FLEET, 'utf8'))
   const name = pack.repository.split('/')[1]
-  const entry = { ...fleet.defaults, ...fleet.repos.find((item) => item.name === (name === 'mindmake-ctrl' ? 'mm-ctrl' : name)) }
+  const entry = { ...fleet.defaults, ...fleet.repos.find((item) => item.name === name) }
   const scratch = mkdtempSync(join(process.env.RUNNER_TEMP || '/tmp', 'harness-docs-'))
   chmodSync(scratch, 0o700)
   const checkout = join(scratch, 'target')

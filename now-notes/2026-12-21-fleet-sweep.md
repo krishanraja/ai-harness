@@ -1,0 +1,4 @@
+Status: The process review's own tests no longer fail on the proposal they wrote. A settled canon proposal issue closes itself. The merge bot and the observer fail by name when a repository cannot be read, after everything readable was done. One action asked three weeks running leads the weekly digest with the weeks waited.
+Changed: Four guards were green or red for the wrong reason: #339, #365 and #402 all arrived with a failing test caused by the change they proposed, #282 stayed open after its repository was exact, and an expired fleet credential would have read as a quiet night.
+Next: After the next nightly run, check that #282 is closed, that ai-observatory's `AGENTS.md` carries the canon block, and that `CURRENT.md` shows v2026.12.12.2 for Claude Code and Codex; if any did not happen, read that run's log.
+North Star check (2026-12-21): holds.

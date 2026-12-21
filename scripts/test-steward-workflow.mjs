@@ -42,6 +42,7 @@ const surfaces = job(yml, 'surfaces')
 
 test('the observer commits brain/proposals.jsonl', /git add [^\n]*brain\/proposals\.jsonl/.test(observe))
 test('the observer detects untracked files before deciding there is nothing to commit', /git status --porcelain -- [^\n]*brain\/proposals\.jsonl/.test(observe))
+test('a repository the observer could not read turns the run red, after the ledger is committed', /unread: \$\{\{ steps\.observe\.outputs\.unread \}\}/.test(observe) && /id: observe/.test(observe) && /needs\.observe\.outputs\.unread != ''/.test(job(yml, 'observed')) && /exit 1/.test(job(yml, 'observed')))
 test('the judge fails on an unmeasured run as well as a blocking one', /verdict == '2'/.test(judge) && /verdict == '1'/.test(judge))
 test('the judge records a harness/judge status', /context="harness\/judge"/.test(judge) && /statuses: write/.test(judge))
 test('a judge status reads measured only on exit 0', /0\) state=success; desc="measured/.test(judge) && !/\*\) state=success/.test(judge))

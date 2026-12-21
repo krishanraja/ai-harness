@@ -7,7 +7,7 @@
  * every night, and a reconcile report nobody parsed.
  */
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -142,6 +142,20 @@ test('proposal rows cover proposals and change requests only', rows.length === 3
 test('a merged change records hours to decision', rows.find((r) => r.pr === 130)?.hours_to_decision === 30)
 test('an unmerged change closed as superseded reads as expired', rows.find((r) => r.pr === 131)?.event === 'expired')
 test('proposal rows are idempotent', proposalRows(pulls, new Set(rows.map((r) => r.id))).length === 0)
+
+// an unread repository
+// The real observer against a GitHub that answers 401: it says which repository
+// it did not read, counts none as read, and fails.
+const refuse = 'data:text/javascript,globalThis.fetch=async()=>new Response(JSON.stringify({message:"Bad credentials"}),{status:401})'
+const observeRun = (env) => spawnSync(process.execPath, ['--import', refuse, join(HARNESS, 'scripts/observe.mjs'), '--dry-run', '--repo', 'control-center'], {
+  cwd: HARNESS, encoding: 'utf8', env: { ...process.env, FLEET_TOKEN: 'test-placeholder-not-a-credential', GITHUB_OUTPUT: '', ...env },
+})
+const dead = observeRun({})
+test('a dead credential fails the observer and names what it did not read', dead.status === 1 && /1 repository was not read: control-center\./.test(dead.stdout))
+test('a repository that was not read is never counted as read', /^0 repos, 0 commits read\./m.test(dead.stdout))
+const outFile = join(mkdtempSync(join(tmpdir(), 'observe-out-')), 'out')
+const inJob = observeRun({ GITHUB_OUTPUT: outFile })
+test('in the steward the later steps still run and the unread names are an output', inJob.status === 0 && readFileSync(outFile, 'utf8') === 'unread=control-center\n')
 
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

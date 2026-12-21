@@ -102,10 +102,10 @@ function record(o) {
 const WAITING_HEAD = /^##\s+What is next and what is waiting on Krish\s*$/m
 
 const stats = { repos: 0, commits: 0, rulings: 0, rulingsRepeated: 0, reverts: 0, waiting: 0, canaries: 0, proposals: 0, proposalRows: 0, standingOpened: 0, standingClosed: 0 }
+const unread = []
 
 for (const repo of fleet.repos) {
   if (only && repo.name !== only) continue
-  stats.repos++
   const name = repo.name
   try {
     const { branch } = await gh.defaultBranch(name)
@@ -196,8 +196,11 @@ for (const repo of fleet.repos) {
       }
     }
 
+    // Counted once it was read to the end, so the heartbeat never claims a repository it did not see.
+    stats.repos++
     console.log(`${name.padEnd(24)} ${String(list.length).padStart(3)} commits (${windowNote})`)
   } catch (e) {
+    unread.push(name)
     console.log(`::warning::${name}: ${e.message}`)
   }
 }
@@ -331,7 +334,7 @@ if (!dryRun && standingAfter !== standingBefore && (existsSync(auditPath) || exi
 const HEARTBEATS = join(HARNESS, 'state/heartbeats.json')
 if (!dryRun) {
   const hb = existsSync(HEARTBEATS) ? JSON.parse(readFileSync(HEARTBEATS, 'utf8')) : {}
-  hb.observer = { last_run: new Date().toISOString(), observations_added: fresh.length, repos_read: stats.repos }
+  hb.observer = { last_run: new Date().toISOString(), observations_added: fresh.length, repos_read: stats.repos, ...(unread.length ? { repos_unread: unread } : {}) }
   writeFileSync(HEARTBEATS, JSON.stringify(hb, null, 2) + '\n')
 }
 
@@ -341,3 +344,12 @@ if (stats.proposalRows) console.log(`brain/proposals.jsonl: ${stats.proposalRows
 console.log(`Ledger: state/observations/${month}.jsonl${dryRun ? ' (dry run, nothing written)' : ''}`)
 for (const r of fresh.slice(0, 20)) console.log(`  ${r.class.padEnd(10)} ${r.repo.padEnd(22)} ${r.quote.slice(0, 90)}`)
 if (fresh.length > 20) console.log(`  ... ${fresh.length - 20} more`)
+
+// What was read is kept either way. In the steward's observe job the ledger is
+// committed first and a later step fails the run on this output; anywhere else
+// this process fails itself.
+if (unread.length) {
+  console.log(`\n${unread.length} repositor${unread.length === 1 ? 'y was' : 'ies were'} not read: ${unread.join(', ')}.`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `unread=${unread.join(', ')}\n`)
+  else process.exitCode = 1
+}

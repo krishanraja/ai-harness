@@ -380,6 +380,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      unread: ${{ steps.observe.outputs.unread }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
         with:
@@ -427,6 +429,7 @@ jobs:
           node scripts/import-harness-events.mjs
 
       - name: Observe
+        id: observe
         if: ${{ !inputs.event_import_only }}
         env:
           FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
@@ -482,6 +485,22 @@ jobs:
             sleep $((attempt * 7))
           done
           echo "::error::The ledger could not be pushed after four attempts."
+          exit 1
+
+  # A repository the observer could not read turns the run red by name. Its own
+  # job, so the ledger is committed first and the weekly brief still runs on
+  # what was read; an expired credential no longer reads as a quiet night.
+  observed:
+    if: needs.observe.outputs.unread != ''
+    needs: observe
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every repository was read
+        env:
+          UNREAD: ${{ needs.observe.outputs.unread }}
+        run: |
+          echo "::error::The observer could not read: ${UNREAD}. Check FLEET_TOKEN and that each repository still exists."
           exit 1
 
   # Sundays: what the evidence has earned, as merge-ready change requests.

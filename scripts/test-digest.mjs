@@ -5,7 +5,7 @@
  * when it was measured. No network: the board call is stubbed.
  */
 
-import { buildDigest, boardItem, confirmBoard, writeDigest, pendingDigest, lastSent, deliverPending, verifyPublishedPending } from './digest.mjs'
+import { buildDigest, weeksAsked, boardItem, confirmBoard, writeDigest, pendingDigest, lastSent, deliverPending, verifyPublishedPending } from './digest.mjs'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -95,6 +95,23 @@ try {
   test('workflow commits pending state before the only delivery step', workflow.indexOf('name: Commit the digest') < workflow.indexOf('node scripts/digest.mjs --deliver-pending'))
   test('housekeeping has no immediate delivery path', !readFileSync('scripts/steward-housekeeping.mjs', 'utf8').includes('deliverPending'))
 } finally { rmSync(digestRoot, { recursive: true, force: true }) }
+
+// an ask nobody answers
+const pcAsk = { kind: 'machine', title: 'Your PC cannot install the latest release', detail: 'Paste this line.' }
+const keyAsk = { kind: 'credential', title: 'Replace the judge panel key', detail: 'Replace it.' }
+const pullsAsk = { kind: 'waiting', title: '4 pull requests wait on you', detail: 'x#1' }
+const week = (...asks) => ['# Harness digest', '', ...asks.map((a, i) => `${i + 1}. **${a.title}.** ${a.detail}`)].join('\n')
+test('weeks asked counts this digest and stops at the first one without the ask', weeksAsked(pcAsk.title, [week(pcAsk), week(keyAsk, pcAsk), week(keyAsk), week(pcAsk)]) === 3 && weeksAsked(pcAsk.title, []) === 1)
+const third = buildDigest({ blockers: [pullsAsk, keyAsk, pcAsk], today: '2026-10-19', policy, past: [week(pcAsk), week(pcAsk)] })
+test('one action asked three weeks running leads the digest, with the weeks and the command', third.decisions[0].title === pcAsk.title && /^1\. \*\*Your PC cannot install the latest release\.\*\* Do this one first: it has been asked 3 weeks running\. Paste this line\.$/m.test(third.md))
+test('the board title says how long it has waited', third.title === 'Harness: your pc cannot install the latest release, asked 3 weeks running')
+test('everything else keeps its order', third.decisions.slice(1).map((d) => d.title).join('|') === `${pullsAsk.title}|${keyAsk.title}`)
+const second = buildDigest({ blockers: [pullsAsk, pcAsk], today: '2026-10-19', policy, past: [week(pcAsk)] })
+test('two weeks is not yet a lead', second.decisions[0].title === pullsAsk.title && !second.md.includes('weeks running'))
+const list = buildDigest({ blockers: [pullsAsk], today: '2026-10-19', policy, past: [week(pullsAsk), week(pullsAsk), week(pullsAsk)] })
+test('a list of different things is never called one repeated ask', !list.md.includes('weeks running'))
+test('the longest wait leads when two have waited', buildDigest({ blockers: [keyAsk, pcAsk], today: '2026-10-19', policy, past: [week(keyAsk, pcAsk), week(keyAsk, pcAsk), week(pcAsk)] }).decisions[0].title === pcAsk.title)
+test('housekeeping hands the digest its own history', readFileSync('scripts/steward-housekeeping.mjs', 'utf8').includes('past: pastDigests()'))
 
 // housekeeping
 const today = '2026-10-20'

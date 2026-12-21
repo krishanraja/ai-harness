@@ -85,6 +85,35 @@ assert.match(canon, /where the Control Center connector offers them/, 'the canon
 assert.match(canon, /`report_to_taste_engine` with where and when he typed them/, 'the canon tells sessions to report his exact typed words with where and when')
 assert.match(canon, /only as an observation\..*Never answer a card or approve a rule for him\./, 'the canon keeps everything else an observation and never acts for him')
 
+// A settled proposal closes itself. The real reconciler against a small fake
+// GitHub: `block` is what the repository holds, `issues` what is open.
+const settle = (block, { broken = false } = {}) => {
+  const fake = `
+    const b64 = (s) => Buffer.from(s, 'utf8').toString('base64')
+    const issues = [{ number: 6, title: 'Canon proposal: heartside-worker (both-moved)', html_url: 'u6' }, { number: 7, title: 'Canon proposal: heartside (both-moved)', html_url: 'u7' }]
+    globalThis.fetch = async (url, init = {}) => {
+      const path = String(url).replace('https://api.github.com', ''), method = init.method || 'GET'
+      if (method !== 'GET') { console.log('WRITE ' + method + ' ' + path + ' ' + (init.body || '')); return new Response('{}', { status: 200 }) }
+      if (path.includes('/contents/')) return ${broken} ? new Response('{"message":"bad gateway"}', { status: 502 }) : new Response(JSON.stringify({ type: 'file', sha: 's', content: b64(${JSON.stringify(block)}) }))
+      if (path.includes('/ai-harness/issues')) return new Response(JSON.stringify(issues))
+      return new Response(JSON.stringify({ default_branch: 'main', full_name: 'krishanraja/heartside' }))
+    }`
+  return spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(fake)}`, join(HARNESS, 'scripts/reconcile.mjs'), '--repo', 'heartside'], {
+    cwd: HARNESS, encoding: 'utf8', env: { ...process.env, FLEET_TOKEN: 'test-placeholder-not-a-credential', GITHUB_TOKEN: '', GITHUB_RUN_ID: '42' },
+  })
+}
+const exactBlock = `# AGENTS.md\n\n${renderBlock(fleet.repos.find((r) => r.name === 'heartside'))}\n`
+const settled = settle(exactBlock)
+assert.equal(settled.status, 0, settled.stderr)
+assert.match(settled.stdout, /WRITE PATCH \/repos\/krishanraja\/ai-harness\/issues\/7 .*"state":"closed"/, 'an exact block closes its own proposal')
+assert.match(settled.stdout, /WRITE POST \/repos\/krishanraja\/ai-harness\/issues\/7\/comments .*run 42/, 'the closing line names the run')
+assert.doesNotMatch(settled.stdout, /issues\/6/, 'another repository whose name starts the same keeps its own')
+const edited = settle(exactBlock.replace('Nothing inside these', 'Nothing in these'))
+assert.doesNotMatch(edited.stdout, /WRITE PATCH/, 'a block still edited in place keeps its proposal open')
+const unread = settle(exactBlock, { broken: true })
+assert.doesNotMatch(unread.stdout, /WRITE/, 'a repository that could not be read closes nothing')
+assert.equal(unread.status, 1)
+
 // A release that leaves the canon's wording alone opens no pull request anywhere.
 // The body never names the release, and an unchanged body keeps its whole stamp:
 // on 2026-10-28 every release had been rewriting the block in a dozen

@@ -267,6 +267,17 @@ allowlist. The steward must leave it alone: it is rendered from
 detected as inbound drift and turned into a proposal against the canon. Editing
 it here would open a proposal against a change nobody made.
 
+## The central API path is off
+
+`docs-steward-central.yml` is a second way to run this steward, prepared and never
+switched on: `config/docs-steward-rollout.json` has `enabled: false`, and
+`config/harness-jobs.json` lists the job as not enabled. The only live steward is the
+nightly `docs-steward.yml` below. The central file has no schedule, and its three runs of
+2026-10-18 are failures GitHub recorded on a push, with no job started. Its list of
+repositories mirrors the administration publisher's and is not a list of what it can
+draft: `scripts/steward/run-central.mjs` accepts only its own `TARGETS`. Do not start it
+by hand; turning it on is Krish's approval, recorded in that rollout file.
+
 ## When it runs, and what runs when
 
 The steward has two modes, because `anthropics/claude-code-action@v1` accepts

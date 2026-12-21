@@ -274,10 +274,26 @@ if (!blocked.length && !errors.length) { p('Nothing to propose and nothing faile
 // A finding in a run summary is a finding nobody reads. Each blocked repository
 // gets one open issue on the canon repository, deduped by title so a nightly
 // run does not file the same proposal thirty times. A week with nothing earned
-// opens nothing, so an open proposal always means something real.
+// opens nothing, and a repository read back as exact closes its own, so an open
+// proposal always means something real.
 if (!dryRun) {
+  // Only a block read this run as exact closes anything: a repository that could
+  // not be read, or that is still being synced, keeps its proposal open.
+  for (const r of rows.filter((x) => x.state === 'exact')) {
+    try {
+      const settled = await gh.findIssue('ai-harness', `Canon proposal: ${r.name} (`)
+      if (!settled) continue
+      const run = process.env.GITHUB_RUN_ID ? ` (run ${process.env.GITHUB_RUN_ID})` : ''
+      await gh.comment('ai-harness', settled.number, `The canon block in \`${r.name}\` matches the canon again, read on ${today}${run}. Closing.`)
+      await gh.closeIssue('ai-harness', settled.number)
+      console.log(`proposal settled and closed: ${settled.html_url}`)
+    } catch (e) {
+      console.log(`::warning::could not close the settled proposal for ${r.name}: ${e.message}`)
+    }
+  }
+
   for (const f of blocked) {
-    const prefix = `Canon proposal: ${f.name}`
+    const prefix = `Canon proposal: ${f.name} (`
     const fingerprint = createHash('sha256').update(f.diff.join('\n'), 'utf8').digest('hex').slice(0, 12)
     const body = [
       f.detail,
@@ -307,7 +323,7 @@ if (!dryRun) {
     try {
       const existing = await gh.findIssue('ai-harness', prefix)
       if (!existing) {
-        const issue = await gh.openIssue('ai-harness', { title: `${prefix} (${f.state})`, body })
+        const issue = await gh.openIssue('ai-harness', { title: `${prefix}${f.state})`, body })
         console.log(`proposal opened: ${issue.html_url}`)
       } else if (!existing.body || !existing.body.includes(fingerprint)) {
         await gh.comment('ai-harness', existing.number, `The edit in \`${f.name}\` changed again.\n\n${body}`)
