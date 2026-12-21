@@ -24,7 +24,7 @@ It adds no new ask. Point 4 sends Krish only what the Authority section already 
 
 ## How it sits with the closeout rule
 
-The section says how these files read when a session is already writing them. Whether a closeout is due stays with Session closeout, including `Closeout: not needed, <reason>`; the section says so in its first paragraph. The first judge run on #411 found that boundary missing.
+The section says how these files read when a session is already writing them. Whether a closeout is due stays with Session closeout, including `Closeout: not needed, <reason>`; the section says so in its first paragraph. The first judge run on #411 found that boundary missing. The second found that naming the number in three files would copy it, so the README now links and copies nothing.
 
 ## What it does not change
 
@@ -37,6 +37,10 @@ The section says how these files read when a session is already writing them. Wh
 
 Documents get louder without getting more useful, or a session invents a date to fill a gap. The section forbids the second in words. Rollback is reverting this one section.
 
+## What it is not evidence of
+
+A repository whose documents meet this has sent nothing and sold nothing. Its North Star number is the only measure of that. The section exists so the next session starts on the step that moves the number.
+
 ## Which part of the North Star it moves
 
-It is one written standard for a correction Krish would otherwise repeat in each repository.
+It serves organise the mundane: it is one written standard for a correction Krish would otherwise repeat in each repository.

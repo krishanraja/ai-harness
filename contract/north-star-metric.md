@@ -63,13 +63,13 @@ Milestones: U2 with more than 8 weeks left, U3 with 4 to 8, U4 with 1 to 4, U5 i
 
 A `README.md`, an entry file (`AGENTS.md`, `CLAUDE.md`) and `NOW.md` are written to get the repository's outcome, engine or not (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). This sets how those files read when a session is already writing them. When a closeout is due, and when documentation-only or no-change work needs none, stays with the operating contract's Session closeout section, which this neither changes nor adds to.
 
-1. **Outcome first.** The README and the entry file say near the top what result the repository exists to get, name its North Star number and link to it. The reading itself lives only in `NOW.md`.
+1. **Outcome first.** The README says near the top what result the repository exists to get and links to its North Star; the entry file's `north-star` block already does this. Neither copies the target, the deadline or the reading: those stay in their one home (operating contract, One system), the first two in the North Star file and the reading in `NOW.md`.
 2. **Show the gap.** The state line says how far the last dated reading is from this week's target. An old reading keeps its own date, and an unmeasured number says what would measure it.
 3. **One next step that can be checked.** `Next` names one action, who can do it, and the proof that it is done, and it is the open step that moves the number most. "Continue", "monitor", "consider" and "look into" are not next steps.
 4. **Every hold names its way out.** Anything blocked or waiting says what clears it and whose move that is. Most are a session's own move; only what the Authority section leaves to Krish goes to Krish, filed once by the canon's Asks for Krish clause.
 5. **A missed date stays visible.** A deadline that passed is written as missed, beside the recovery step a session can take now.
 
-No reading, date, owner or result is made up to sound urgent. A paused, held or retired repository says so first.
+No reading, date, owner or result is made up to sound urgent. A paused, held or retired repository says so first. A personal or family repository keeps its own form and takes from this only accuracy and one next step.
 
 ## What urgency never changes
 
