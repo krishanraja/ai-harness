@@ -76,8 +76,10 @@ lists a stale stamp, an unlabelled duplicate, or two files claiming current.
 If none is true, append a "no change" line to the job summary and stop.
 
 If the only change is new commits with no documentation consequence (a
-refactor, a test, a dependency bump), update `head` and `as_of` in NOW.md
-and commit that alone. That commit is the proof an agent relies on that the
+refactor, a test, a dependency bump), update `head`, `as_of` and the date in
+the "Where it is right now (as of YYYY-MM-DD)" heading in NOW.md, and commit
+that alone. The heading and `as_of` always carry the same date; the validator
+fails a run that moves only one of them. That commit is the proof an agent relies on that the
 file is current at that sha.
 
 ### Step 3: reconcile the repo's own documents
@@ -142,7 +144,8 @@ three days reaches Krish's digest.
 
 Per `SCHEMA.md`. Roll every "What changed recently" bullet older than 30 days
 into the LOG under its date with `rolled from NOW.md:`. Set `head` to the
-last non-steward commit and `as_of` to today. Write the Mindmake section for
+last non-steward commit, and set both `as_of` and the date in the "Where it is
+right now" heading to today. Write the Mindmake section for
 the buyer, not for the engineer: what this proves, what story it carries,
 which objection it answers.
 
@@ -184,6 +187,9 @@ your diff must pass them. A single failure sends the run to the fallback.
 4. No secret pattern in any changed file (the validator checks).
 5. Read the diff of NOW.md and the LOG once more for em dashes, invented
    numbers, and claims with no pointer.
+
+If `main` moved during the run, the publish job first replays your commits onto
+it and validates the result there.
 
 Fallback (the publish job does it): the commits go to a branch
 `steward/YYYY-MM-DD` with a commit whose body names the failing guard, and a

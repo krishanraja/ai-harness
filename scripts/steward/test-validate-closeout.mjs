@@ -10,6 +10,7 @@ import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const VALIDATE = resolve(dirname(fileURLToPath(import.meta.url)), 'validate.mjs')
+const DIGEST = resolve(dirname(fileURLToPath(import.meta.url)), 'digest.mjs')
 const dir = mkdtempSync(join(tmpdir(), 'steward-closeout-'))
 // Commit dates are pinned so the fixed as_of below never goes stale with the calendar.
 const g = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: '2026-10-22T10:00:00Z', GIT_COMMITTER_DATE: '2026-10-22T10:00:00Z' } }).trim()
@@ -74,6 +75,13 @@ try {
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): holds.\n- North Star check (2026-10-21): holds.')); g('commit', '-qam', 'Two lines')
   assert.match(run().stderr, /more than one "North Star check" line/)
   put('NOW.md', now(head, '2026-10-22')); g('commit', '-qam', 'Fix')
+
+  // A run that moves as_of and leaves the heading's date fails, so the digest it reads names both
+  // (internal-auditor's nightly run went to the fallback on this, 2026-12-22).
+  put('NOW.md', now(head, '2026-10-22').replace('as_of: 2026-10-22', 'as_of: 2026-10-23'))
+  assert.match(run().stderr, /heading must carry as_of 2026-10-23/)
+  assert.match(execFileSync(process.execPath, [DIGEST, dir], { encoding: 'utf8' }), /as_of: 2026-10-23\n- "Where it is right now" heading date: 2026-10-22\. .*change both together/)
+  put('NOW.md', now(head, '2026-10-22'))
 
   // The fold: a closeout note folded into NOW.md is the one file the steward may delete (2026-11-12: every run that
   // folded notes was reported failed after its commit landed). A note deleted with NOW.md untouched, or any other
