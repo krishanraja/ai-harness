@@ -55,7 +55,8 @@
  * this repository, on any branch but the canon sync, machine evidence and
  * steward fallbacks, so change requests on harness/ branches too) merges at
  * the head it checked when it is not a draft, has no conflict, no review
- * asks for changes on that head, and every check finished green with
+ * asks for changes on that head, no hold label (keep, do-not-merge or wip,
+ * which stop every kind above too), and every check finished green with
  * closeout, the validation build and the judge panel among them. GitHub
  * writes the squash body from the commits, so each Ruling line survives.
  *
@@ -88,6 +89,11 @@ const GREEN = new Set(['success', 'skipped', 'neutral'])
 export const SELF_CHECK = 'bot-pr-merge'
 // What a session pull request in ai-harness must have passed, by name, before it merges.
 export const SESSION_CHECKS = ['closeout', 'validate-and-repeat-build', 'judge']
+
+// A label a person puts on to hold a pull request. The operating contract says a held one never merges itself, and
+// internal-auditor's central merger reads the same three.
+export const HOLD_LABELS = ['keep', 'do-not-merge', 'wip']
+export const heldBy = (pr) => (pr.labels || []).map((l) => String(l.name || '').toLowerCase()).find((l) => HOLD_LABELS.includes(l)) || null
 
 /** Which lifecycle a pull request belongs to. Pure. */
 export function kindOf(pr, repo, owner) {
@@ -332,9 +338,14 @@ export class BotPrs {
     }, { repo })
   }
 
-  /** Merge when green; leave it for the wait loop while checks run; report red. */
+  /** Merge when green; leave it for the wait loop while checks run; report red. A hold label stops every kind. */
   async tryMerge(repo, pr, kind, required, readBack, retry) {
+    const label = heldBy(pr)
     const state = checksGreen(await this.gh.checksFor(repo, pr.head.sha), required)
+    if (label) {
+      this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind, age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: !!state.pending.length, held: `label ${label}` })
+      return this.record(repo, pr, kind, { action: 'hold', reason: `labelled ${label}` })
+    }
     if (state.failing.length) {
       this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind, age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: false, held: 'checks-failing' })
       return this.record(repo, pr, kind, { action: 'hold', reason: `checks failing: ${state.failing.join(', ')}` })
