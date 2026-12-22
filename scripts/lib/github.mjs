@@ -58,7 +58,7 @@ export class Gh {
 
   async defaultBranch(repo) {
     const r = await this.req('GET', `/repos/${this.owner}/${repo}`)
-    return { branch: r.default_branch, fullName: r.full_name }
+    return { branch: r.default_branch, fullName: r.full_name, isPrivate: r.private !== false }
   }
 
   async headSha(repo, branch) {

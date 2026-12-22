@@ -14,7 +14,7 @@
  *                  already in use, machine-detectable, and it needs no new habit.
  *   reverts        a revert is a correction with the reason usually attached.
  *   inbound-edit   a canon block edited in place, from the reconciler.
- *   waiting        the "waiting on Krish" bullets in every NOW.md, because a
+ *   waiting        the "waiting on Krish" bullets in every public NOW.md, because a
  *                  thing that stays on that list for weeks is itself evidence.
  *   audit          findings from scripts/audit-harness.mjs.
  *
@@ -39,7 +39,7 @@ import { parseYaml } from './lib/yaml.mjs'
 import { Gh } from './lib/github.mjs'
 import {
   observationId, extractRulings, rulingKey, seenRulingKeys, parseAuditReport, parseReconcileReport,
-  bootstrapStanding, updateStanding, proposalRows,
+  bootstrapStanding, updateStanding, proposalRows, waitingQuotes,
 } from './lib/observe-parse.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -99,7 +99,6 @@ function record(o) {
 // Rulings (`Ruling (Krish, DATE): ...` and `Krish, DATE: ...`) are parsed in
 // scripts/lib/observe-parse.mjs, where they are tested. Each ruling is unwrapped
 // on its own and deduped by its text across commits.
-const WAITING_HEAD = /^##\s+What is next and what is waiting on Krish\s*$/m
 
 const stats = { repos: 0, commits: 0, rulings: 0, rulingsRepeated: 0, reverts: 0, waiting: 0, canaries: 0, proposals: 0, proposalRows: 0, standingOpened: 0, standingClosed: 0 }
 const unread = []
@@ -108,7 +107,7 @@ for (const repo of fleet.repos) {
   if (only && repo.name !== only) continue
   const name = repo.name
   try {
-    const { branch } = await gh.defaultBranch(name)
+    const { branch, isPrivate } = await gh.defaultBranch(name)
 
     // the window
     // Start at the last commit this observer recorded for this repository. Only
@@ -177,22 +176,12 @@ for (const repo of fleet.repos) {
     // not just about the repository. The proposer decides what that means.
     const now = await gh.getFile(name, 'NOW.md', branch)
     if (now) {
-      const at = now.text.search(WAITING_HEAD)
-      if (at !== -1) {
-        const rest = now.text.slice(at).split('\n').slice(1)
-        for (const line of rest) {
-          if (/^##\s/.test(line)) break
-          const m = line.match(/^-\s+(?:\*\*)?Waiting on Krish(?:\*\*)?[^:]*:\s*(.+)$/i) || line.match(/^-\s+(.+)$/)
-          if (!m) continue
-          const quote = m[1].replace(/\s+/g, ' ').trim()
-          if (quote.length < 12) continue
-          if (/^Next:/i.test(quote)) continue
-          if (record({
-            source: 'now', repo: name, evidence: `${branch}:NOW.md`, class: 'waiting',
-            dated: today, quote: quote.slice(0, 400), author: null,
-            url: `https://github.com/${fleet.owner}/${name}/blob/${branch}/NOW.md`,
-          })) stats.waiting++
-        }
+      for (const quote of waitingQuotes(now.text, { isPrivate })) {
+        if (record({
+          source: 'now', repo: name, evidence: `${branch}:NOW.md`, class: 'waiting',
+          dated: today, quote, author: null,
+          url: `https://github.com/${fleet.owner}/${name}/blob/${branch}/NOW.md`,
+        })) stats.waiting++
       }
     }
 
