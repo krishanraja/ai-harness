@@ -366,7 +366,8 @@
     "klass": "canary-stale",
     "subject": "ux-foundations",
     "first_seen": "2026-11-13",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-22"
   },
   "heartbeat:observer": {
     "klass": "heartbeat",
@@ -380,8 +381,9 @@
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
-    "open": true,
-    "reopened": "2026-12-18"
+    "open": false,
+    "reopened": "2026-12-18",
+    "closed_at": "2026-12-22"
   },
   "description-budget:krish-design": {
     "klass": "description-budget",
@@ -435,7 +437,8 @@
     "klass": "dead-zone",
     "subject": "# rules cited only before <date>",
     "first_seen": "2026-12-15",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-22"
   },
   "freshness:ugc-avatar": {
     "klass": "freshness",
