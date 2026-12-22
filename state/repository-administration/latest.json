@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T02:26:28.741Z",
+  "generated_at": "2026-12-22T02:27:49.647Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -24,13 +24,13 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "5255168d747ad94816fad51a510449d9c744816b",
+      "base": "c1710404d70264212fe80c983df273b65ec3c114",
       "brain_revision": "5ca09cc3df52",
       "before": 33865,
       "after": 33865,
       "files": [],
       "skipped": [],
-      "source_seal": "c15ebff36969f5a8bf0d8d15ebbb0e42694e4504599cceee2cea98205059d275",
+      "source_seal": "6c4252346d9a1ed17f5dfb885ba4812e9ab6c91dfee33c829e38376f64f60067",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,7 +52,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "96cfe8bc312609dfb83489db720158716e5f52c5",
+      "base": "ce999365dd9c9ec6d48afceda161c7ecc622e2c0",
       "brain_revision": "155b79828fb7",
       "before": 34692,
       "after": 34692,
@@ -248,10 +248,10 @@
       "pr": 83,
       "head": "44f0385206826ac5ac567ed9cb89514ac82797a7",
       "checks": {
-        "missing": [
-          "operating-context"
+        "missing": [],
+        "pending": [
+          "check"
         ],
-        "pending": [],
         "failed": [],
         "statuses": []
       }
