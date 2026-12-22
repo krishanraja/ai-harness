@@ -838,11 +838,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERDICT: ${{ steps.run.outputs.verdict }}
+          MEASURED: ${{ steps.run.outputs.measured }}
         run: |
           set -euo pipefail
+          # Exit 1 is a measured block only when the judge said both benches were read.
+          if [ "$VERDICT" = "1" ] && [ "$MEASURED" != "true" ]; then VERDICT=unread; fi
           case "$VERDICT" in
             0) state=success; desc="measured: no unruled blocking regression" ;;
             1) state=failure; desc="measured: blocking regression" ;;
+            unread) state=error; desc="unmeasured: part of the panel could not be read" ;;
             unarmed) state=error; desc="unmeasured: panel not armed" ;;
             *) state=error; desc="unmeasured: the panel could not run" ;;
           esac
@@ -886,13 +890,24 @@ jobs:
       # Exit 2 is a run that could not measure: a refused key, an exception. It
       # used to pass, which is how a rejected key kept every canon change green
       # and unreviewed from at least 2026-10-06.
-      - name: Fail on a blocking or unmeasured verdict
-        if: steps.scope.outputs.touched == 'true' && (steps.run.outputs.verdict == '1' || steps.run.outputs.verdict == '2')
+      #
+      # Two steps, because the two failures are different news. A measured block
+      # means the panel did its job and the pull request waits for an answer. An
+      # unmeasured one means the panel itself is broken. The jobs API reports
+      # which step failed, and that is how the watchdog tells them apart: it
+      # reads the first one by the name in config/harness-jobs.json. Everything
+      # that is not a pass or a measured block lands in the second.
+      - name: Fail on an unmeasured verdict
+        if: >-
+          steps.scope.outputs.touched == 'true' && steps.run.outputs.verdict != '0' && steps.run.outputs.verdict != 'unarmed' &&
+          (steps.run.outputs.verdict != '1' || steps.run.outputs.measured != 'true')
         run: |
-          if [ "${{ steps.run.outputs.verdict }}" = "2" ]; then
-            echo "::error::Unmeasured: the judge panel could not run, so this canon change is unreviewed. Read the comment on this pull request."
-            exit 1
-          fi
+          echo "::error::Unmeasured: the judge panel could not run or could not be read in full, so this canon change is unreviewed. Read the review or comment on this pull request."
+          exit 1
+
+      - name: Fail on a measured blocking regression
+        if: steps.scope.outputs.touched == 'true' && steps.run.outputs.verdict == '1' && steps.run.outputs.measured == 'true'
+        run: |
           echo "::error::The judge panel found a blocking regression. Read the review on this pull request."
           echo "Overrule it with a 'Ruling (Krish, YYYY-MM-DD):' line in the body of a commit, not a merge, that changes the file the finding cites."
           exit 1

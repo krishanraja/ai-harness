@@ -117,6 +117,37 @@ assert.equal(row(report(replayData('failure'), config), 'central-native-title-re
 config = manifest(); config.jobs.push({ ...structuredClone(full.jobs.find((job) => job.id === 'central-native-title-replay')), step_name: undefined })
 assert.throws(() => validateJobManifest(JSON.parse(JSON.stringify(config))), /invalid-workflow-manifest/, 'A step proof names its step')
 
+// The judge fails its job in order to say no. That holds one pull request and is not a broken worker (2026-12-22: one
+// held pull request kept the watchdog red every hour). A panel that could not measure fails on another step.
+const judgeJob = full.jobs.find((job) => job.id === 'central-judge')
+config = manifest(); config.jobs.push(structuredClone(judgeJob))
+const step = (name, conclusion = 'success', status = 'completed') => ({ name, status, conclusion })
+const judged = (steps, conclusion = 'failure', extra = []) => { const value = snapshot(); value.workflows['harness-steward.yml:pull_request'] = { status: 'available', state: 'active', history_complete: true, runs: [{ id: 50, event: 'pull_request', head_branch: 'claude/held', status: 'completed', conclusion: 'failure', created_at: at, run_started_at: at, head_sha: sha, jobs_complete: true, jobs: [{ name: 'judge', status: 'completed', conclusion, steps }, ...extra] }] }; return value }
+const ran = [step('Run both benches'), step('Post the review'), step('Record whether the panel measured this change')]
+let block = report(judged([...ran, step('Fail on an unmeasured verdict', 'skipped'), step(judgeJob.verdict_step_name, 'failure'), step('Post Run actions/checkout')]), config)
+assert.equal(row(block, 'central-judge').status, 'healthy', 'A measured block is the judge working')
+assert.equal(row(block, 'central-judge').reason, 'measured-block-holds-its-pull-request', 'And the report still says it blocked')
+assert.equal(row(block, 'central-judge').output_verification, 'named-verdict-step-observed')
+assert.equal(watchdogVerdict(block).exit_code, 0)
+for (const [why, steps, conclusion] of [
+  ['an unmeasured verdict', [...ran, step('Fail on an unmeasured verdict', 'failure'), step(judgeJob.verdict_step_name, 'skipped')]],
+  ['a broken panel', [step('The panel can still refuse a bad review', 'failure'), step(judgeJob.verdict_step_name, 'skipped')]],
+  ['a second failed step', [step('Post the review', 'failure'), step(judgeJob.verdict_step_name, 'failure')]],
+  ['a step that never finished', [step('Run both benches', null, 'in_progress'), step(judgeJob.verdict_step_name, 'failure')]],
+  ['a timed out job', [...ran, step(judgeJob.verdict_step_name, 'failure')], 'timed_out'],
+  ['the gate as it was named before', [...ran, step('Fail on a blocking or unmeasured verdict', 'failure')]],
+  ['no steps reported', undefined],
+]) {
+  block = report(judged(steps, conclusion), config)
+  assert.equal(row(block, 'central-judge').status, 'failed', `${why} stays failed`)
+  assert.equal(watchdogVerdict(block).exit_code, 1, `${why} still turns the watchdog red`)
+}
+block = report(judged([step(judgeJob.verdict_step_name, 'failure')], 'failure', [{ name: 'judge', status: 'completed', conclusion: 'failure', steps: [step('Run both benches', 'failure')] }]), config)
+assert.equal(row(block, 'central-judge').status, 'failed', 'One measured block never covers another job that broke')
+assert.equal(row(report(judged([step('surfaces', 'success')], 'success'), config), 'central-judge').status, 'healthy')
+config = manifest(); config.jobs.push({ ...structuredClone(judgeJob), verdict_step_name: '' })
+assert.throws(() => validateJobManifest(config), /invalid-workflow-manifest/, 'A verdict step is named')
+
 config = manifest(); config.jobs.push({ ...config.jobs[0], id: 'another-free-check' }); config.jobs[0].enabled = false
 assert.equal(row(report(snapshot(), config), 'central-checks').status, 'prepared')
 assert.notEqual(report(snapshot(), config).central.status, 'healthy', 'Preparing a required replacement is not proof it is active')
@@ -348,4 +379,4 @@ assert.doesNotMatch(workflow, /needs:|ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN|
 assert.match(workflow, /actions: read/)
 assert.match(workflow, /persist-credentials: false/)
 assert.match(workflow, /retention-days: 1/)
-console.log('HARNESS WATCHDOG OK: weekly jobs between daily failures, named step proof, rare branch families, missing and stale workers, source accounts, verified zero work, partial/inaccessible evidence, optional PC isolation, budget pauses and sanitized GET-only reporting; fails only on observed degradation, warns on unknown')
+console.log('HARNESS WATCHDOG OK: weekly jobs between daily failures, a judge that blocked against a judge that broke, named step proof, rare branch families, missing and stale workers, source accounts, verified zero work, partial/inaccessible evidence, optional PC isolation, budget pauses and sanitized GET-only reporting; fails only on observed degradation, warns on unknown')

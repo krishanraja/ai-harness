@@ -32,6 +32,8 @@ export function validateJobManifest(manifest) {
     if (job.kind === 'workflow' && (!FILE.test(job.workflow_id || '') || !/^[a-z][a-z0-9_-]*$/.test(job.job_name || job.job_name_prefix || '') || !['schedule', 'pull_request', 'repository_dispatch', 'push', 'workflow_run', 'workflow_dispatch'].includes(job.event))) throw failure('invalid-workflow-manifest')
     // A conditional step inside a job is proved by its own conclusion, which names the step it means.
     if ((job.completion_proof === 'successful-named-step') !== (job.step_name !== undefined) || job.step_name !== undefined && (job.kind !== 'workflow' || !/^[A-Za-z0-9][A-Za-z0-9 ,.()'_-]{0,199}$/.test(job.step_name))) throw failure('invalid-workflow-manifest')
+    // A review job that fails to say no names the one step that says it, so its answer is not read as its breakdown.
+    if (job.verdict_step_name !== undefined && (job.kind !== 'workflow' || !/^[A-Za-z0-9][A-Za-z0-9 ,.()'_-]{0,199}$/.test(job.verdict_step_name))) throw failure('invalid-workflow-manifest')
     // A pull request job that runs only on one family of branches names it, so another branch's run is not its evidence.
     if (job.head_branch_prefix !== undefined && (job.kind !== 'workflow' || job.event !== 'pull_request' || !/^[a-z0-9][a-z0-9/_.-]*$/.test(job.head_branch_prefix))) throw failure('invalid-workflow-manifest')
     if (job.kind === 'source') {
@@ -53,6 +55,13 @@ export function validateJobManifest(manifest) {
 const keyFor = (job) => `${job.workflow_id}:${job.event}`
 const matches = (job, value) => job.job_name ? value.name === job.job_name : typeof value.name === 'string' && (value.name === job.job_name_prefix || value.name.startsWith(job.job_name_prefix + ' ' ) || value.name.startsWith(job.job_name_prefix + ' ('))
 const baseResult = (job) => ({ id: job.id, kind: job.kind, required: job.required, budget_class: job.budget_class })
+// The job failed on its named verdict step and on nothing else: it ran, measured, and answered no (2026-12-22). A run
+// that could not measure fails on another step, and a cancelled or timed out job is never an answer.
+const answeredNo = (job, value) => {
+  const steps = Array.isArray(value.steps) ? value.steps : []
+  const failed = steps.filter((step) => step.status !== 'completed' || !['success', 'skipped', 'neutral'].includes(step.conclusion))
+  return job.verdict_step_name !== undefined && value.conclusion === 'failure' && failed.length === 1 && failed[0].conclusion === 'failure' && failed[0].name === job.verdict_step_name
+}
 const paused = (job, budget) => job.budget_class !== 'free' && (budget?.status === 'budget-paused' || budget?.status === 'available' && job.budget_class !== 'review' && budget.routine_available_microusd === 0)
 const result = (job, status, reason, detail = {}) => ({ ...baseResult(job), status, reason, ...detail })
 
@@ -87,7 +96,9 @@ function workflowState(job, snapshot, now) {
     if (blockedAt && due(runAt)) return result(job, 'failed', 'upstream-run-failed', { last_run_at: blockedAt })
     const detail = { last_run_at: runAt, run_id: integer(run.id) ? run.id : null, execution_revision: SHA.test(run.head_sha || '') ? run.head_sha : null, schedule_evidence: job.event === 'schedule' ? 'scheduled-run-observed' : 'event-driven-run', output_verification: 'not-claimed' }
     if (jobs.some((value) => value.status !== 'completed')) return result(job, age(runAt, now) > job.max_run_seconds ? 'overlong' : 'running', 'named-job-running', detail)
-    if (jobs.some((value) => !['success', 'skipped', 'neutral'].includes(value.conclusion))) return result(job, 'failed', 'named-job-failed', { ...detail, paid_work_availability: paused(job, snapshot.budget) ? 'budget-paused' : 'not-claimed' })
+    const notGood = jobs.filter((value) => !['success', 'skipped', 'neutral'].includes(value.conclusion))
+    if (notGood.length && notGood.every((value) => answeredNo(job, value))) return result(job, paused(job, snapshot.budget) ? 'budget-paused' : 'healthy', paused(job, snapshot.budget) ? 'next-paid-work-blocked-by-budget' : 'measured-block-holds-its-pull-request', { ...detail, output_verification: 'named-verdict-step-observed' })
+    if (notGood.length) return result(job, 'failed', 'named-job-failed', { ...detail, paid_work_availability: paused(job, snapshot.budget) ? 'budget-paused' : 'not-claimed' })
     if (job.expected_jobs && jobs.length !== job.expected_jobs) return result(job, 'partial', 'expected-job-matrix-incomplete', detail)
     if (!jobs.some((value) => value.conclusion === 'success')) return result(job, 'unverified', 'no-successful-named-job', detail)
     if (job.cadence_seconds !== null && age(runAt, now) > job.cadence_seconds + job.grace_seconds) return result(job, 'stale', 'scheduled-run-overdue', detail)
