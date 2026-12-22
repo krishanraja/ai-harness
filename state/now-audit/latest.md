@@ -8,7 +8,7 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | mm-ctrl | pass |  | none |
 | ctrl | pass |  | none |
 | mindmake | pass |  | none |
-| fractionl-circle | pass |  | old_dated_claims |
+| fractionl-circle | fail | 2026-12-22 | next_step |
 | fractionl-pulse | pass |  | none |
 | full-time | pass |  | none |
 | content-engine | pass |  | none |
@@ -17,8 +17,8 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | answers-engine | pass |  | none |
 | makeyourmindup | pass |  | old_dated_claims |
 | heartside | pass |  | none |
-| legibility | fail | 2026-12-22 | where_too_many |
-| growth-heartside | pass |  | old_dated_claims |
+| legibility | pass |  | none |
+| growth-heartside | pass |  | none |
 | growth-makeyourmindup | pass |  | old_dated_claims |
 | growth-mindmake | pass |  | none |
 | growth-full-time | pass |  | none |
@@ -42,27 +42,19 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 
 ## fractionl-circle
 
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 57).
+- fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
 
 ## ai-harness
 
-- warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 56, 57, 58).
+- warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 60, 61, 62).
 
 ## makeyourmindup
 
 - warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 59).
 
-## legibility
-
-- fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
-
-## growth-heartside
-
-- warning `old_dated_claims`: 1 line(s) speak of something open or pending with no date newer than 14 days (lines 71).
-
 ## growth-makeyourmindup
 
-- warning `old_dated_claims`: 2 line(s) speak of something open or pending with no date newer than 14 days (lines 61, 67).
+- warning `old_dated_claims`: 2 line(s) speak of something open or pending with no date newer than 14 days (lines 59, 65).
 
 ## software-qa
 

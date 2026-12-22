@@ -43,13 +43,13 @@
     },
     {
       "repo": "fractionl-circle",
-      "status": "pass",
-      "failing_since": null,
+      "status": "fail",
+      "failing_since": "2026-12-22",
       "findings": [
         {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 57)."
+          "rule": "next_step",
+          "severity": "fail",
+          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
         }
       ]
     },
@@ -85,7 +85,7 @@
         {
           "rule": "old_dated_claims",
           "severity": "warn",
-          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 56, 57, 58)."
+          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 60, 61, 62)."
         }
       ]
     },
@@ -115,27 +115,15 @@
     },
     {
       "repo": "legibility",
-      "status": "fail",
-      "failing_since": "2026-12-22",
-      "findings": [
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "growth-heartside",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 71)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "growth-makeyourmindup",
@@ -145,7 +133,7 @@
         {
           "rule": "old_dated_claims",
           "severity": "warn",
-          "detail": "2 line(s) speak of something open or pending with no date newer than 14 days (lines 61, 67)."
+          "detail": "2 line(s) speak of something open or pending with no date newer than 14 days (lines 59, 65)."
         }
       ]
     },
