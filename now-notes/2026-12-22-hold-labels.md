@@ -1,3 +1,0 @@
-Status: The harness's merge bot leaves a pull request labelled `keep`, `do-not-merge` or `wip` open, as the operating contract says and as internal-auditor's merger already did.
-Next: After the nightly steward run of 2026-12-22 (20:40 UTC), check that ai-observatory's `AGENTS.md` carries the canon block and that `CURRENT.md` shows v2026.12.12.2 for Claude Code and Codex; if either did not happen, read that run's log. Issue 282 is no proof of the new proposal reconciler: GitHub closed it when #417 merged, because the description used a closing word. That proof is the log line `proposal settled and closed` on the next canon proposal issue.
-North Star check (2026-12-22): holds.
