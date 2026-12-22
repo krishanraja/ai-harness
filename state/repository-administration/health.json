@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T03:18:33.661Z",
-  "measurement_verification_at": "2026-12-22T03:18:33.522Z",
+  "generated_at": "2026-12-22T05:48:59.405Z",
+  "measurement_verification_at": "2026-12-22T05:48:59.264Z",
   "sources": {
     "github": {
       "status": "available",
@@ -65,9 +65,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "155b79828fb7",
-      "source_base": "8233e5e6198f7b50a4634d1134ff369c696bc441",
-      "bootstrap_before": 34692,
-      "bootstrap_after": 34692,
+      "source_base": "ab25de3c49339b52a8bd701d62d54ffbf61bab4a",
+      "bootstrap_before": 34408,
+      "bootstrap_after": 34408,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "848375e34d49",
-      "source_base": "0e6bcad52d77681f0e9e22be19209af6be31a150",
-      "bootstrap_before": 518516,
-      "bootstrap_after": 518516,
+      "source_base": "8dd4f998b5a1c8bbe4be0037c2a7d3a63f35545e",
+      "bootstrap_before": 518555,
+      "bootstrap_after": 518555,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -131,9 +131,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "2463561c00cb",
-      "source_base": "96ed23327fb53ef4011a3a8edd53e1cb0c70f382",
-      "bootstrap_before": 32390,
-      "bootstrap_after": 32390,
+      "source_base": "76a93003da37b284ea17918dea7498b98f4635dc",
+      "bootstrap_before": 32709,
+      "bootstrap_after": 32709,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -263,9 +263,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "c3389b60c708",
-      "source_base": "241d732617b8dd3d8dd83f1e2bcaff7fd29f5550",
-      "bootstrap_before": 34422,
-      "bootstrap_after": 34422,
+      "source_base": "67c2a9edf225c25635681c65f1dd984e0ace5cbb",
+      "bootstrap_before": 34958,
+      "bootstrap_after": 34958,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
