@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "limits": {
     "as_of_max_age_days": 7,
     "north_star_check_max_age_days": 7,
@@ -21,104 +21,35 @@
       "repo": "control-center",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 78)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "mm-ctrl",
-      "status": "fail",
-      "failing_since": "2026-10-28",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-11-14, 36 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "warn",
-          "detail": "The North Star check is dated 2026-10-23, 58 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-15); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-14); run the fold."
-        },
-        {
-          "rule": "unreconciled",
-          "severity": "fail",
-          "detail": "A product commit from 2026-11-15 landed after the last NOW.md update and NOW.md still does not reflect it."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 46)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "ctrl",
-      "status": "fail",
-      "failing_since": "2026-12-05",
-      "findings": [
-        {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "72262 characters (limit 16000); line 130 is 3958 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
-        },
-        {
-          "rule": "recent_too_many",
-          "severity": "fail",
-          "detail": "35 \"What changed recently\" bullets older than a day (limit 12)."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "74 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "5 line(s) speak of something open or pending with no date newer than 14 days (lines 89, 96, 97, 98, 103)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "mindmake",
-      "status": "fail",
-      "failing_since": "2026-12-17",
-      "findings": [
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "3 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-09); run the fold."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "fractionl-circle",
-      "status": "fail",
-      "failing_since": "2026-12-19",
+      "status": "pass",
+      "failing_since": null,
       "findings": [
         {
-          "rule": "north_star_check",
+          "rule": "old_dated_claims",
           "severity": "warn",
-          "detail": "The North Star check is dated 2026-10-23, 58 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-19); roll them into docs/history/LOG.md."
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 57)."
         }
       ]
     },
@@ -138,41 +69,25 @@
       "repo": "content-engine",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 48)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "contentarchives",
-      "status": "fail",
-      "failing_since": "2026-12-09",
-      "findings": [
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "13 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-14); run the fold."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "5 line(s) speak of something open or pending with no date newer than 14 days (lines 62, 63, 64, 65, 66)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "ai-harness",
       "status": "pass",
       "failing_since": null,
-      "findings": []
+      "findings": [
+        {
+          "rule": "old_dated_claims",
+          "severity": "warn",
+          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 56, 57, 58)."
+        }
+      ]
     },
     {
       "repo": "answers-engine",
@@ -200,19 +115,25 @@
     },
     {
       "repo": "legibility",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-22",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "growth-heartside",
-      "status": "fail",
-      "failing_since": "2026-12-19",
+      "status": "pass",
+      "failing_since": null,
       "findings": [
         {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "3 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-19); roll them into docs/history/LOG.md."
+          "rule": "old_dated_claims",
+          "severity": "warn",
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 71)."
         }
       ]
     },
@@ -232,101 +153,31 @@
       "repo": "growth-mindmake",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 46)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "growth-full-time",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 27, 35, 50)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "growth-legibility",
-      "status": "fail",
-      "failing_since": "2026-11-14",
-      "findings": [
-        {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "20957 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "13 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-27); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "recent_too_many",
-          "severity": "fail",
-          "detail": "14 \"What changed recently\" bullets older than a day (limit 12)."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "20 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "4 line(s) speak of something open or pending with no date newer than 14 days (lines 38, 40, 50, 51)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "claude-archive",
-      "status": "fail",
-      "failing_since": "2026-11-14",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-11-14, 36 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "warn",
-          "detail": "The North Star check is dated 2026-11-14, 36 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-23); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "next_step",
-          "severity": "fail",
-          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "4 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-15); run the fold."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "content-watcher",
-      "status": "fail",
-      "failing_since": "2026-12-06",
-      "findings": [
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "10 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "filearchives",
@@ -336,148 +187,33 @@
     },
     {
       "repo": "taste-engine",
-      "status": "fail",
-      "failing_since": "2026-12-01",
-      "findings": [
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-14); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "15 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "6 line(s) speak of something open or pending with no date newer than 14 days (lines 27, 34, 35, 36, 38)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "krish-clone",
-      "status": "fail",
-      "failing_since": "2026-11-17",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-12-10, 10 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "warn",
-          "detail": "The North Star check is dated 2026-12-10, 10 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "5 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-29); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "29 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "5 line(s) speak of something open or pending with no date newer than 14 days (lines 23, 31, 42, 45, 49)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "krishraja-site",
-      "status": "fail",
-      "failing_since": "2026-11-25",
-      "findings": [
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "8 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-09); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "recent_too_many",
-          "severity": "fail",
-          "detail": "13 \"What changed recently\" bullets older than a day (limit 12)."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "19 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 37, 49, 50)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "music-watcher",
-      "status": "fail",
-      "failing_since": "2026-12-01",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-12-07, 13 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "warn",
-          "detail": "The North Star check is dated 2026-12-07, 13 days ago (limit 7); the next session re-dates it."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-14); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "12 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-11); run the fold."
-        },
-        {
-          "rule": "unreconciled",
-          "severity": "fail",
-          "detail": "A product commit from 2026-12-11 landed after the last NOW.md update and NOW.md still does not reflect it."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "5 line(s) speak of something open or pending with no date newer than 14 days (lines 23, 26, 30, 32, 33)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "sendlinks",
-      "status": "fail",
-      "failing_since": "2026-11-17",
-      "findings": [
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "2 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-14); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "14 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "7 line(s) speak of something open or pending with no date newer than 14 days (lines 32, 34, 35, 36, 39)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "internal-auditor",
@@ -493,99 +229,21 @@
     },
     {
       "repo": "humour-engine",
-      "status": "fail",
-      "failing_since": "2026-12-02",
-      "findings": [
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-17); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 15)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "divergence-engine",
-      "status": "fail",
-      "failing_since": "2026-11-30",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-11-18, 32 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "fail",
-          "detail": "No North Star check line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "next_step",
-          "severity": "fail",
-          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "10 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-18); run the fold."
-        },
-        {
-          "rule": "unreconciled",
-          "severity": "fail",
-          "detail": "A product commit from 2026-12-03 landed after the last NOW.md update and NOW.md still does not reflect it."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "dothinkdo",
-      "status": "fail",
-      "failing_since": "2026-11-30",
-      "findings": [
-        {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is missing."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "fail",
-          "detail": "No North Star check line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "recent_too_old",
-          "severity": "fail",
-          "detail": "4 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-10-19); roll them into docs/history/LOG.md."
-        },
-        {
-          "rule": "recent_too_many",
-          "severity": "fail",
-          "detail": "22 \"What changed recently\" bullets older than a day (limit 12)."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        },
-        {
-          "rule": "next_step",
-          "severity": "fail",
-          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "unreconciled",
-          "severity": "fail",
-          "detail": "A product commit from 2026-12-11 landed after the last NOW.md update and NOW.md still does not reflect it."
-        },
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 9)."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "software-qa",
@@ -593,29 +251,20 @@
       "failing_since": "2026-12-02",
       "findings": [
         {
-          "rule": "as_of_stale",
-          "severity": "fail",
-          "detail": "as_of is 2026-11-27, 23 days old (limit 7)."
-        },
-        {
-          "rule": "north_star_check",
-          "severity": "fail",
-          "detail": "No North Star check line under \"What is next and what is waiting on Krish\"."
-        },
-        {
           "rule": "next_step",
           "severity": "fail",
-          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
-        },
-        {
-          "rule": "unfolded_notes",
-          "severity": "fail",
-          "detail": "9 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-11-18); run the fold."
+          "detail": "2 \"Next\" lines under \"What is next and what is waiting on Krish\"; keep the single next action."
         }
       ]
     },
     {
       "repo": "ghostwriter",
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
+    },
+    {
+      "repo": "ai-observatory",
       "status": "pass",
       "failing_since": null,
       "findings": []
