@@ -381,12 +381,38 @@ jobs:
           git config user.email "noreply@anthropic.com"
           git am --committer-date-is-author-date .steward/in/*.patch
 
+      - name: Replay onto main if it moved during the run
+        # The harness's nightly jobs commit to main while the steward writes, so
+        # the push was refused and good work went to the fallback on 14, 15, 16
+        # and 22 December 2026. Only git runs here, and nothing is pushed. A
+        # change to the same lines leaves the commits where they were: the push
+        # is refused and the run falls back, as before.
+        id: replay
+        env:
+          BEFORE: ${{ needs.steward.outputs.before }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BASE="$BEFORE"
+          git fetch --quiet "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+          TIP="$(git rev-parse FETCH_HEAD)"
+          if [ "$TIP" != "$BEFORE" ]; then
+            if git rebase --quiet "$TIP"; then
+              BASE="$TIP"
+              echo "main moved during the run; replayed the steward's commits onto it." >> "$GITHUB_STEP_SUMMARY"
+            else
+              git rebase --abort
+              echo "main moved during the run and changed the same lines." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+
       - name: Validate before publishing
         # Re-run here, from ai-harness's validator only: the write job's verdict
         # can send a run to the fallback, never vouch for it on its own.
         id: verdict
         env:
-          BEFORE: ${{ needs.steward.outputs.before }}
+          BEFORE: ${{ steps.replay.outputs.base }}
           REPO_NAME: ${{ needs.steward.outputs.name }}
           UPSTREAM: ${{ needs.steward.outputs.verdict }}
         run: |

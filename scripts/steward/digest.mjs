@@ -183,6 +183,9 @@ if (exists('NOW.md')) {
   p('## NOW.md')
   p()
   p(`- as_of: ${asOf || 'missing'}`)
+  // A run that moved as_of and left this date failed the validator (internal-auditor, 2026-12-22).
+  const whereDate = (now.match(/^## Where it is right now \(as of (\d{4}-\d{2}-\d{2})/m) || [])[1]
+  p(`- "Where it is right now" heading date: ${whereDate || 'missing'}. The validator needs it equal to as_of, so change both together.`)
   p(`- "What changed recently" bullets older than 30 days: ${old.length ? old.join(', ') : 'none'}`)
 } else {
   p('## NOW.md')

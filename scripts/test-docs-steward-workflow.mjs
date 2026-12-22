@@ -57,6 +57,44 @@ assert.equal(evaluate(validationStep['continue-on-error']||'false',{event:'push'
 assert.equal(evaluate(validationStep['continue-on-error']||'false',{event:'workflow_dispatch',dryRun:true}),true,'Dry runs retain informational strict freshness reporting')
 const diagnosticSteps=Object.values(workflow.jobs).flatMap(j=>j.steps).filter(s=>s.run&&/scripts\/steward\/(?:digest|validate)\.mjs/.test(s.run))
 assert.ok(diagnosticSteps.length>=4)
+// main moved during the run (14, 15, 16 and 22 December 2026): the publisher replays the
+// steward's commits onto it. The workflow's own steps run here against real git and a local remote.
+{
+ const box=mkdtempSync(join(tmpdir(),'docs-steward-replay-'))
+ try{
+  const steps=workflow.jobs.publish.steps,at=name=>steps.findIndex(s=>s.name?.startsWith(name))
+  const replay=steps[at('Replay onto main')],publishStep=steps[at('Publish to main')],validateStep=steps[at('Validate before publishing')]
+  assert.ok(at('Apply the steward')<at('Replay onto main')&&at('Replay onto main')<at('Validate before publishing')&&at('Validate before publishing')<at('Publish to main'),'What is published is validated after the replay')
+  assert.equal(validateStep.env.BEFORE,'${{ steps.replay.outputs.base }}','The validator reads only the steward\'s own diff')
+  assert.doesNotMatch(replay.run,/git push|node /,'The replay step holds a token, so it runs only git and publishes nothing')
+  mkdirSync(join(box,'bin'));writeFileSync(join(box,'bin/gh'),'#!/bin/sh\nexit 0\n');chmodSync(join(box,'bin/gh'),0o755)
+  for(const [kind,theirs,want] of [['still',null,'main'],['elsewhere','state.json','main'],['same lines','NOW.md','fallback']]){
+   const home=join(box,kind.replace(' ','-')),remote=join(home,'fixture/repo.git'),work=join(home,'work'),other=join(home,'other')
+   mkdirSync(home)
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'ok',GITHUB_STEP_SUMMARY:join(home,'summary'),GITHUB_OUTPUT:join(home,'output'),
+    GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
+   const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
+   git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)
+   writeFileSync(join(work,'NOW.md'),'before\n');writeFileSync(join(work,'state.json'),'1\n');git(work,'add','-A');git(work,'commit','-qm','Start');git(work,'push','-q',remote,'main')
+   const before=git(work,'rev-parse','HEAD')
+   if(theirs){git(home,'clone','-q',remote,other);writeFileSync(join(other,theirs),'theirs\n');git(other,'commit','-qam','chore(brain): consolidate');git(other,'push','-q',remote,'main')}
+   const tip=git(remote,'rev-parse','main')
+   writeFileSync(join(work,'NOW.md'),'steward\n');git(work,'commit','-qam','docs(steward): reconcile')
+   const step=s=>{const r=spawnSync('bash',['-c',s.run],{cwd:work,env:{...env,BEFORE:before},encoding:'utf8'});assert.equal(r.status,0,`${kind}: ${s.name}: ${r.stderr}`)}
+   step(replay)
+   assert.equal(readFileSync(env.GITHUB_OUTPUT,'utf8').trim(),`base=${want==='main'?tip:before}`,`${kind}: the base the validator reads from`)
+   step(publishStep)
+   const refs=git(remote,'for-each-ref','--format=%(refname:short)').split('\n')
+   if(want==='main'){
+    assert.deepEqual(refs,['main'],`${kind}: no fallback branch`)
+    assert.equal(git(remote,'show','main:NOW.md'),'steward');if(theirs)assert.equal(git(remote,'show','main:state.json'),'theirs',`${kind}: main's own change stays`)
+   }else{
+    assert.equal(git(remote,'rev-parse','main'),tip,`${kind}: main is untouched`)
+    assert.equal(refs.length,2);assert.match(git(remote,'log','-1','--format=%b',refs.find(r=>r!=='main')),/main moved during the run/,'The fallback says why')
+   }
+  }
+ }finally{rmSync(box,{recursive:true,force:true})}
+}
 const root=mkdtempSync(join(tmpdir(),'docs-steward-workflow-'))
 try{
  mkdirSync(join(root,'.steward'));mkdirSync(join(root,'bin'))
