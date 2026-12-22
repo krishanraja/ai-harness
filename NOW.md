@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- The process review's own tests no longer fail on the proposal they wrote. A settled canon proposal issue closes itself. The merge bot and the observer fail by name when a repository cannot be read, after everything readable was done. One action asked three weeks running leads the weekly digest with the weeks waited. (2026-12-21)
 - ai-observatory is in the canon sync and the docs steward list, on the same terms as ghostwriter, and stays out of the repository administration publisher until Krish accepts it there by name. (2026-12-21)
 - Added `.claude/hooks/harness-command-guard.mjs`, a log-only PreToolUse guard on Bash with five rails (fetch-to-exec, raw-disk-op, catastrophic-delete, force-push-main, send-endpoint), wired into ai-harness's own settings, with tests in `scripts/guard/test-command-guard.mjs` run by docs-steward-checks. Proposal: docs/proposals/2026-12-21-command-guard.md. (2026-12-21)
 - The North Star contract now says how a README, an entry file and NOW.md push for the outcome, in every repository and not only the growth engines (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). LORIMER's verification of v2026.12.12.2 is recorded (#410): Claude Code installed with 0 canary failures and 4 routes unmeasured; Codex installed with 1 failure, verification-trigger-005, where another skill fired in place of verification-loop. The stash of the interrupted run stays until that evidence is reviewed. (2026-12-21)
@@ -38,6 +39,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-21 Four guards were green or red for the wrong reason: #339, #365 and #402 all arrived with a failing test caused by the change they proposed, #282 stayed open after its repository was exact, and an expired fleet credential would have read as a quiet night.
 - 2026-12-12 activity reports now cover work or a personal project only; a private session reports nothing (#387, #388), narrowing the contract's exemption.
 - 2026-12-12 the canon block was synced to v2026.12.11.3 (#386) and the activity-kinds proposal and its contract revision were filed (#387, #388).
 - 2026-12-11 asks for Krish now live in one ledger with a proof of done, so the same ask is not given twice from different chats.
@@ -49,7 +51,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): Read ai-observatory's `AGENTS.md` after the next canon sync and check the canon block is there; its docs steward also needs the Actions secret `CLAUDE_CODE_OAUTH_TOKEN`, which only Krish can add.
+- Next (2026-12-21): After the next nightly run, check that #282 is closed, that ai-observatory's `AGENTS.md` carries the canon block, and that `CURRENT.md` shows v2026.12.12.2 for Claude Code and Codex; if any did not happen, read that run's log.
 - After that (a session): add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open.
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names.
