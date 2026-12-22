@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
-import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -177,6 +177,14 @@ const GREEN_CANON = { runs: [run('operating-context', 'success'), run('closeout'
   assert.equal(stale.calls.filter((c) => c[0] === 'merge').length, 0, 'a rebuilt head waits for its own checks')
 }
 
+// The hold label covers the harness's own pull requests in other repositories too.
+{
+  const files = { [`heartside:base1:${T}`]: BASE_TEXT, [`heartside:head58:${T}`]: WANTED }
+  const gh = fakeGh({ pulls: { heartside: [open('heartside', 58, 'harness/canon-sync', { labels: [{ name: 'keep' }] })] }, files, prFiles: { 'heartside#58': [T] }, checks: { 'heartside:head58': GREEN_CANON } })
+  const r = new BotPrs(gh, { fleet, now: NOW }); await r.repo(heartside)
+  assert.equal(gh.calls.filter((c) => c[0] === 'merge').length, 0); assert.equal(r.results[0].reason, 'labelled keep')
+}
+
 // A branch someone added files to is held, never merged or rebuilt; a base that is already current closes it.
 {
   const files = { [`heartside:base1:${T}`]: BASE_TEXT, [`heartside:head58:${T}`]: WANTED }
@@ -228,6 +236,15 @@ const GREEN_CANON = { runs: [run('operating-context', 'success'), run('closeout'
   const asked = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 23, S)] }, prFiles: { 'ai-harness#23': [F] }, checks: { 'ai-harness:head23': GREEN_SESSION }, reviews: { 'ai-harness#23': [{ user: 'krishanraja', state: 'CHANGES_REQUESTED', commit_id: 'head23' }] } })
   const r4 = new BotPrs(asked, { fleet, now: NOW }); await r4.repo(harness)
   assert.equal(asked.calls.length, 0); assert.match(r4.waiting[0].held, /changes requested/)
+  // A hold label stops a green, judged pull request, whatever its case; any other label does not (2026-12-22).
+  for (const label of [...HOLD_LABELS, 'Keep']) {
+    const kept = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 25, S, { labels: [{ name: 'docs' }, { name: label }] })] }, prFiles: { 'ai-harness#25': [F] }, checks: { 'ai-harness:head25': GREEN_SESSION } })
+    const r6 = new BotPrs(kept, { fleet, now: NOW }); await r6.repo(harness)
+    assert.equal(kept.calls.length, 0, `${label} holds it`); assert.equal(r6.waiting[0].held, `label ${label.toLowerCase()}`); assert.equal(r6.awaiting.length, 0, 'and the wait loop does not come back for it')
+  }
+  const plain = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 26, S, { labels: [{ name: 'needs-krish' }] })] }, prFiles: { 'ai-harness#26': [F] }, checks: { 'ai-harness:head26': GREEN_SESSION } })
+  await new BotPrs(plain, { fleet, now: NOW }).repo(harness)
+  assert.equal(plain.calls.filter((c) => c[0] === 'merge').length, 1, 'a label that is not a hold merges as before')
   const someone = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 24, S, { user: { login: 'someone-else' } })] }, checks: { 'ai-harness:head24': GREEN_SESSION } })
   const r5 = new BotPrs(someone, { fleet, now: NOW }); await r5.repo(harness)
   assert.equal(someone.calls.filter((c) => c[0] === 'merge').length, 0, 'another person\'s pull request is never merged'); assert.equal(r5.waiting[0].number, 24)
