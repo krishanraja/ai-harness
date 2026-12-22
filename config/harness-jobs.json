@@ -117,7 +117,7 @@
       "owner": "harness-steward", "workflow_id": "harness-steward.yml", "job_name": "judge", "event": "pull_request",
       "cadence_seconds": null, "grace_seconds": 0, "max_run_seconds": 1800,
       "credentials": ["ANTHROPIC_API_KEY", "GITHUB_TOKEN"], "budget_class": "review", "allowed_side_effects": ["pull-request-check"],
-      "outputs": [], "completion_proof": "successful-named-job", "limits": "A skipped conditional review is not a measured review."
+      "outputs": [], "completion_proof": "successful-named-job", "verdict_step_name": "Fail on a measured blocking regression", "limits": "A skipped conditional review is not a measured review. A measured block is a review that ran: it holds its own pull request and is not a failed worker. A review that could not be read stays failed."
     },
     {
       "id": "central-fresh-context", "kind": "workflow", "required": true, "enabled": true,

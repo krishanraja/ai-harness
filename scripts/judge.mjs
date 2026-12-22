@@ -34,7 +34,7 @@
  */
 
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { appendFileSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
@@ -498,6 +498,15 @@ export async function anthropic({ system, user, bench, attempt }, { env = proces
 }
 
 // main
+/**
+ * The panel's exit code, and whether every bench was read. A bench that returned nothing usable, or lost a blocking
+ * finding, still fails the change (exit 1) but is not a measurement, even when the other bench did block.
+ */
+export function panelVerdict(results, uncovered) {
+  const unusable = results.some((r) => r.empty || (r.lostBlocking || []).length > 0)
+  return { code: uncovered.length || unusable ? 1 : 0, measured: !unusable }
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const base = flag('--base') || 'main'
@@ -563,6 +572,9 @@ if (isMain) {
 
   if (report.includes(EM_DASH)) { console.error('FAIL  the report carries an em dash after filtering'); process.exit(2) }
 
-  const unusable = results.some((r) => r.empty || (r.lostBlocking || []).length)
-  process.exit(uncovered.length || unusable ? 1 : 0)
+  const verdict = panelVerdict(results, uncovered)
+  // Exit 1 alone cannot say whether the panel read the change: an unusable bench exits 1, and so does a crash. This
+  // line is written only when both benches were read, and it is what the job's two gate steps and the watchdog go by.
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `measured=${verdict.measured}\n`)
+  process.exit(verdict.code)
 }
