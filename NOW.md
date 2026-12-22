@@ -2,7 +2,7 @@
 repo: krishanraja/ai-harness
 product: The harness
 as_of: 2026-12-22
-head: 1ddc83e
+head: 96cfe8b
 lifecycle: live
 production_url: none
 state_doc: state/skill-registry.yaml
@@ -55,9 +55,9 @@ This repository is not sold and carries no product name of its own; it is the in
 
 - Next (2026-12-22): After the nightly steward run of 2026-12-22 (20:40 UTC), check that ai-observatory's `AGENTS.md` carries the canon block and that `CURRENT.md` shows v2026.12.12.2 for Claude Code and Codex; if either did not happen, read that run's log. Issue 282 is no proof of the new proposal reconciler: GitHub closed it when #417 merged, because the description used a closing word. That proof is the log line `proposal settled and closed` on the next canon proposal issue.
 - After that (a session): add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
-- Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open.
-- Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names.
-- Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`).
+- Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open. Still open on 2026-12-22: nothing in the 2026-12-21 digest settles it.
+- Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names. Still open on 2026-12-22: nothing in the 2026-12-21 digest settles it.
+- Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`). Still open on 2026-12-22: neither is in the registry.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
 - North Star check (2026-12-22): holds.
 
