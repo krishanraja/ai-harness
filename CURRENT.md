@@ -21,9 +21,9 @@ Repository HEAD and open pull requests are volatile and must not be cached here.
 | Surface | Release | Integrity evidence | Status |
 |---|---|---|---|
 | codex-surface-07a67cda9f99 | v2026.10.06.3 | 29/29 exact | awaiting-automatic-install-of-v2026.12.12.2 |
-| cursor-primary | v2026.11.15.2 | 33/33 exact | awaiting-automatic-install-of-v2026.12.12.2 |
-| claude-code-user | v2026.11.11.1 | 30/30 exact | awaiting-automatic-install-of-v2026.12.12.2 |
-| codex-current | v2026.11.11.1 | 30/30 exact | awaiting-automatic-install-of-v2026.12.12.2 |
+| cursor-primary | v2026.12.12.2 | 35/35 exact | current-installed-hash-verified-automatic-install |
+| claude-code-user | v2026.12.12.2 | 35/35 exact | current-installed-hash-verified-automatic-install |
+| codex-current | v2026.12.12.2 | 35/35 exact | current-installed-hash-verified-automatic-install |
 | claude-cloud | v2026.10.06.3 | cloud inventory only | stale-manual-cloud-upload-required-for-v2026.12.12.2 |
 | claude-secondary-cloud | unknown | cloud inventory only | stale-manual-cloud-upload-required-for-v2026.12.12.2 |
 | perplexity-cloud | v2026.10.06.3 | cloud inventory only | stale-manual-cloud-upload-required-for-v2026.12.12.2 |
@@ -34,6 +34,9 @@ A local hash match proves installed bytes only. It does not prove client discove
 ## Behavioral evidence
 
 - **codex-surface-07a67cda9f99: partial.** [Evidence](state/canaries/v2026.10.06.3-codex-surface-07a67cda9f99.json).
+- **claude-code-user: partial.** [Evidence](state/canaries/v2026.12.12.2-claude-code-user.json).
+- **codex-current: failed.** [Evidence](state/canaries/v2026.12.12.2-codex-current.json).
+  - verification-trigger-005: expected verification-loop to fire, observed wrong-skill.
 
 ## Machine clocks
 
