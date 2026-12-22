@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T02:27:49.647Z",
+  "generated_at": "2026-12-22T03:18:33.418Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -24,13 +24,13 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "c1710404d70264212fe80c983df273b65ec3c114",
+      "base": "a462c0da08013ac740046f51dcbe982d2a59f717",
       "brain_revision": "5ca09cc3df52",
-      "before": 33865,
-      "after": 33865,
+      "before": 34087,
+      "after": 34087,
       "files": [],
       "skipped": [],
-      "source_seal": "6c4252346d9a1ed17f5dfb885ba4812e9ab6c91dfee33c829e38376f64f60067",
+      "source_seal": "c59c3a8b104dc7b7be2867393c9801ff75dcceb01c16100ec75490af4c0657d6",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,7 +52,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "ce999365dd9c9ec6d48afceda161c7ecc622e2c0",
+      "base": "8233e5e6198f7b50a4634d1134ff369c696bc441",
       "brain_revision": "155b79828fb7",
       "before": 34692,
       "after": 34692,
@@ -190,13 +190,13 @@
     },
     {
       "repository": "inspirationhouse",
-      "base": "22a20fc0e25c49f114e7b06cefcc75e64bd44990",
+      "base": "75b2541e144afcf0a315c25ec7f5d1002f5a3b54",
       "brain_revision": "72f9a61493dc",
-      "before": 83272,
-      "after": 83272,
+      "before": 84254,
+      "after": 84254,
       "files": [],
       "skipped": [],
-      "source_seal": "eb99d2acd5065f4ca9d006ced292e8b29670a5c8d288285fc4773e08566932b0",
+      "source_seal": "6d7c33ba67111ca0ac6b35b0f73aacb7d3b4e101595711faed4eec19eb2c5bd1",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -226,16 +226,13 @@
     },
     {
       "repository": "krishraja-site",
-      "base": "0426b316c7f948417eb892ae1d72d03d70ced069",
+      "base": "7b8c3f587439ca49b75b0f5c057df148517517df",
       "brain_revision": "0946b0ad59b3",
       "before": 59175,
       "after": 59175,
-      "files": [
-        "AGENTS.md",
-        "docs/HARNESS_CONTEXT.md"
-      ],
+      "files": [],
       "skipped": [],
-      "source_seal": "bae04c0d71953b953eb0a325cbfd0edf18d65ee76a93b053c3a4c31da7892abd",
+      "source_seal": "2c9566892ed6af26d7a7e80d97e7aa3ff05abce49a143a72787447563556cc0b",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -244,17 +241,7 @@
         "administration.evidence-and-acceptance",
         "accepted.review.535f8bfdc06c4bb85b08"
       ],
-      "status": "awaiting-checks",
-      "pr": 83,
-      "head": "44f0385206826ac5ac567ed9cb89514ac82797a7",
-      "checks": {
-        "missing": [],
-        "pending": [
-          "check"
-        ],
-        "failed": [],
-        "statuses": []
-      }
+      "status": "current"
     },
     {
       "repository": "sendlinks",
