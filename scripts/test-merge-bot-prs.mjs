@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
-import { BotPrs, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -272,6 +272,25 @@ assert.deepEqual(orphanPlan({ orphans: ['steward/2026-10-25', 'steward/2026-10-2
   await stuck.repo(heartside)
   await stuck.drain(0)
   assert.equal(stuck.awaiting.length, 1, 'no time, no waiting')
+}
+
+{
+  // A dead credential: every repository is named, none reads as quiet, and one bad repository never stops the rest.
+  const refused = fakeGh({})
+  refused.openPulls = async () => { throw Object.assign(new Error('Bad credentials'), { status: 401 }) }
+  const r = new BotPrs(refused, { fleet, now: NOW })
+  const unread = await sweep(r, [{ name: 'heartside' }, { name: 'legibility' }])
+  assert.deepEqual(unread, [{ repo: 'heartside', reason: 'github-401' }, { repo: 'legibility', reason: 'github-401' }])
+  assert.match(failures(r.report(), unread)[0], /^heartside could not be read \(github-401\)/)
+  assert.equal(failures(r.report(), unread).length, 2)
+  const one = fakeGh({})
+  const real = one.openPulls.bind(one)
+  one.openPulls = async (n) => { if (n === 'heartside') throw Object.assign(new Error('gone'), { status: 404 }); return real(n) }
+  const partial = new BotPrs(one, { fleet, now: NOW })
+  assert.deepEqual((await sweep(partial, [{ name: 'heartside' }, { name: 'legibility' }])).map((u) => u.repo), ['heartside'])
+  // A merge GitHub did not confirm fails the run too; a clean run has nothing to say.
+  assert.deepEqual(failures({ results: [{ repo: 'x', number: 4, kind: 'session', action: 'error', reason: 'merge-not-confirmed' }, { repo: 'x', number: 5, kind: 'session', action: 'merged' }] }, []), ['x#4 session: merge-not-confirmed'])
+  assert.deepEqual(failures({ results: [{ repo: 'x', number: 5, kind: 'session', action: 'hold', reason: 'draft' }] }, []), [])
 }
 
 console.log('BOT PR MERGER OK: kinds, checks, canon, machine evidence and steward plans, orphan fallbacks, merge at the checked head with read-back, holds, closes and the wait loop')

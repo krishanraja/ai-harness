@@ -25,14 +25,14 @@ repos:
     rules_files: [AGENTS.md, docs/MINDMAKE_OS_ARCHITECTURE.md]
 
   - name: mm-ctrl
-    # Same GitHub repository, id 1090040458; the former name redirects here.
-    aliases: [mindmake-ctrl]
+    # Same GitHub repository, id 1090040458, now named OLD-ctrl-mindmake on GitHub; the former names redirect here.
+    aliases: [mindmake-ctrl, OLD-ctrl-mindmake]
     canon_target: AGENTS.md
     entry: CLAUDE.md
     rules_files: [CLAUDE.md, project-documentation/AGENT_BRIEFING.md]
     canon_sync: false
     canon_sync_reason: >-
-      Ruling (Krish, 2026-11-24): OLD-ctrl-mindmake is excluded from the map. This entry is that repository (GitHub id 1090040458, formerly mm-ctrl and mindmake-ctrl); the live CTRL repository is ctrl-mindmake. Canon sync, the seeder and the publisher skip it.
+      Ruling (Krish, 2026-11-24): OLD-ctrl-mindmake is excluded from the map. This entry is that repository (GitHub id 1090040458, formerly mm-ctrl and mindmake-ctrl); the live CTRL repository is ctrl (formerly ctrl-mindmake). Canon sync, the seeder and the publisher skip it.
     note: >-
       Stays in this list for parity with the docs steward's fleet.json and so observations that name it stay readable.
 
@@ -95,6 +95,8 @@ repos:
       by design.
 
   - name: contentarchives
+    # Renamed personal-contentarchives on GitHub; read 2026-12-21.
+    aliases: [personal-contentarchives]
     canon_target: AGENTS.md
     entry: AGENTS.md
     rules_files: [AGENTS.md, RESUME.md]

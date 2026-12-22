@@ -412,6 +412,27 @@ export function waitingBlocker(waiting, { max = 8 } = {}) {
   }
 }
 
+/**
+ * Every repository, one after another: one that cannot be read never stops the
+ * rest, and is returned by name. An expired credential would otherwise read as
+ * a quiet night, with nothing to merge anywhere.
+ */
+export async function sweep(run, entries) {
+  const unread = []
+  for (const entry of entries) {
+    try { await run.repo(entry) } catch (e) { unread.push({ repo: entry.name, reason: String(e.status ? `github-${e.status}` : e.message).slice(0, 160) }) }
+  }
+  return unread
+}
+
+/** What did not work, one line each. Any line fails the run, after everything else was done. Pure. */
+export function failures(report, unread) {
+  return [
+    ...unread.map((u) => `${u.repo} could not be read (${u.reason}), so nothing there was merged or closed.`),
+    ...report.results.filter((r) => r.action === 'error').map((e) => `${e.repo}#${e.number} ${e.kind}: ${e.reason}`),
+  ]
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2), flag = (f) => { const i = args.indexOf(f); return i < 0 ? null : args[i + 1] }
@@ -420,14 +441,13 @@ if (isMain) {
   const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
   const gh = new Gh(token, { owner: fleet.owner, dryRun: args.includes('--dry-run') })
   const run = new BotPrs(gh, { fleet, log: (l) => console.log(l) })
-  for (const entry of targets(fleet, flag('--repo'))) {
-    try { await run.repo(entry) } catch (e) { console.log(`::warning::${entry.name}: ${String(e.status ? `github-${e.status}` : e.message).slice(0, 160)}`) }
-  }
+  const unread = await sweep(run, targets(fleet, flag('--repo')))
   await run.drain(Number(flag('--wait') || 0))
   const report = run.report()
   if (flag('--out')) { mkdirSync(dirname(resolve(flag('--out'))), { recursive: true }); writeFileSync(flag('--out'), JSON.stringify(report, null, 2) + '\n') }
   const merged = report.results.filter((r) => r.action === 'merged').length, closed = report.results.filter((r) => r.action === 'close').length
-  const errors = report.results.filter((r) => r.action === 'error')
   console.log(`\n${merged} merged, ${closed} closed as replaced, ${run.awaiting.length} still waiting on checks, ${report.waiting.length} waiting on Krish.`)
-  for (const e of errors) console.log(`::warning::${e.repo}#${e.number} ${e.kind}: ${e.reason}`)
+  const failed = failures(report, unread)
+  for (const line of failed) console.log(`::error::${line}`)
+  if (failed.length) process.exitCode = 1
 }
