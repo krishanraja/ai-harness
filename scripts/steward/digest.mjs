@@ -20,7 +20,7 @@
  */
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, basename, dirname } from 'node:path'
 
 const args = process.argv.slice(2)
@@ -193,5 +193,25 @@ if (exists('NOW.md')) {
   p('- Missing. This is a first reconciliation; write it per docs/steward/SCHEMA.md.')
 }
 p()
+
+// closeout notes
+// The workflow folds these only where the repository carries the fold script, and says nothing where it does not.
+// mindmake's run of 23 December 2026 moved seven notes to its history by hand, without the banner the validator
+// needs there, so the whole night's work went to the fallback. The digest names the notes and the rule instead.
+const notes = exists('now-notes') ? readdirSync(join(repo, 'now-notes')).filter((f) => f.endsWith('.md')).sort() : []
+if (notes.length) {
+  const kept = `${historyDir}/now-notes`
+  p('## Closeout notes waiting')
+  p()
+  for (const n of notes) p(`- now-notes/${n}`)
+  p()
+  if (exists('.claude/hooks/harness-closeout.mjs')) p('The workflow folds these before you start; `.steward/fold.log` says what it did. A note still there after it stays for a person.')
+  else {
+    p('This repository has no fold script, so nothing folds these before you start. Fold them by hand (runbook Step 4b): write what is still true into `NOW.md` and keep its one "Next" line on the step that matters most.')
+    p(exists(kept) ? `Then move each note to \`${kept}/\`, where this repository keeps them, with the three-line Historical banner on top (SCHEMA.md section 3). The validator refuses a note there without it.`
+      : 'Then delete each note in the same commit as the `NOW.md` change, the one deletion the validator allows.')
+  }
+  p()
+}
 
 process.stdout.write(out.join('\n') + '\n')
