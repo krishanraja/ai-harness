@@ -69,7 +69,8 @@ There is work if any of these is true: the digest lists at least one commit
 since `head` that touched something outside the steward's own files; the
 validator failed on the way in (`.steward/validation-before.log`);
 `.steward/now-audit.md` lists a finding; the workflow folded a closeout note
-(`.steward/fold.log`, and `NOW.md` differs from `HEAD`);
+(`.steward/fold.log`, and `NOW.md` differs from `HEAD`), or the digest lists one
+waiting in a repository with no fold script;
 `NOW.md` has "What changed recently" bullets older than 30 days; the digest
 lists a stale stamp, an unlabelled duplicate, or two files claiming current.
 
@@ -127,6 +128,14 @@ not run, so the workflow runs it before you start
 working tree. Commit those removals with your work; they are the one deletion
 the steward makes. A note the fold reports as malformed stays for a person and
 goes in the job summary.
+
+A repository with no fold script gets no fold, and the digest says so under
+"Closeout notes waiting". Fold those by hand: write what is still true into
+`NOW.md`, keep its one "Next" line on the step that matters most, then delete
+the note in the same commit. Where the repository keeps folded notes in its
+history (`<history>/now-notes/`), move the note there instead, with the
+three-line banner on top (`SCHEMA.md` section 3): the validator refuses one
+without it, and mindmake's run of 23 December 2026 lost a night's work to that.
 
 Then fix every finding in `.steward/now-audit.md`, written before this run by
 `scripts/steward/audit-now.mjs` against the limits in `config/now-audit.json`
