@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "limits": {
     "as_of_max_age_days": 7,
     "north_star_check_max_age_days": 7,
@@ -37,9 +37,20 @@
     },
     {
       "repo": "mindmake",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-23",
+      "findings": [
+        {
+          "rule": "too_long",
+          "severity": "fail",
+          "detail": "16601 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
+        },
+        {
+          "rule": "unfolded_notes",
+          "severity": "fail",
+          "detail": "1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-21); run the fold."
+        }
+      ]
     },
     {
       "repo": "fractionl-circle",
@@ -47,9 +58,9 @@
       "failing_since": "2026-12-22",
       "findings": [
         {
-          "rule": "next_step",
+          "rule": "where_too_many",
           "severity": "fail",
-          "detail": "No \"- Next\" line under \"What is next and what is waiting on Krish\"."
+          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
@@ -81,13 +92,7 @@
       "repo": "ai-harness",
       "status": "pass",
       "failing_since": null,
-      "findings": [
-        {
-          "rule": "old_dated_claims",
-          "severity": "warn",
-          "detail": "3 line(s) speak of something open or pending with no date newer than 14 days (lines 60, 61, 62)."
-        }
-      ]
+      "findings": []
     },
     {
       "repo": "answers-engine",
@@ -235,15 +240,9 @@
     },
     {
       "repo": "software-qa",
-      "status": "fail",
-      "failing_since": "2026-12-02",
-      "findings": [
-        {
-          "rule": "next_step",
-          "severity": "fail",
-          "detail": "2 \"Next\" lines under \"What is next and what is waiting on Krish\"; keep the single next action."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "ghostwriter",
@@ -253,6 +252,12 @@
     },
     {
       "repo": "ai-observatory",
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
+    },
+    {
+      "repo": "legibility-worker",
       "status": "pass",
       "failing_since": null,
       "findings": []

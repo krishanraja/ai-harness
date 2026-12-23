@@ -1,4 +1,4 @@
-# NOW.md audit 2026-12-22
+# NOW.md audit 2026-12-23
 
 Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. The docs steward fixes its repository's findings on its next run.
 
@@ -7,13 +7,13 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | control-center | pass |  | none |
 | mm-ctrl | pass |  | none |
 | ctrl | pass |  | none |
-| mindmake | pass |  | none |
-| fractionl-circle | fail | 2026-12-22 | next_step |
+| mindmake | fail | 2026-12-23 | too_long, unfolded_notes |
+| fractionl-circle | fail | 2026-12-22 | where_too_many |
 | fractionl-pulse | pass |  | none |
 | full-time | pass |  | none |
 | content-engine | pass |  | none |
 | contentarchives | pass |  | none |
-| ai-harness | pass |  | old_dated_claims |
+| ai-harness | pass |  | none |
 | answers-engine | pass |  | none |
 | makeyourmindup | pass |  | old_dated_claims |
 | heartside | pass |  | none |
@@ -36,17 +36,19 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 | humour-engine | pass |  | none |
 | divergence-engine | pass |  | none |
 | dothinkdo | pass |  | none |
-| software-qa | fail | 2026-12-02 | next_step |
+| software-qa | pass |  | none |
 | ghostwriter | pass |  | none |
 | ai-observatory | pass |  | none |
+| legibility-worker | pass |  | none |
+
+## mindmake
+
+- fail `too_long`: 16601 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current.
+- fail `unfolded_notes`: 1 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-21); run the fold.
 
 ## fractionl-circle
 
-- fail `next_step`: No "- Next" line under "What is next and what is waiting on Krish".
-
-## ai-harness
-
-- warning `old_dated_claims`: 3 line(s) speak of something open or pending with no date newer than 14 days (lines 60, 61, 62).
+- fail `where_too_many`: 9 bullets in "Where it is right now" (limit 8); it says where things are, not how they got there.
 
 ## makeyourmindup
 
@@ -55,7 +57,3 @@ Fixed rules, config/now-audit.json; written by scripts/steward/audit-now.mjs. Th
 ## growth-makeyourmindup
 
 - warning `old_dated_claims`: 2 line(s) speak of something open or pending with no date newer than 14 days (lines 59, 65).
-
-## software-qa
-
-- fail `next_step`: 2 "Next" lines under "What is next and what is waiting on Krish"; keep the single next action.
