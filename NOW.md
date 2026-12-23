@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- The nightly docs steward is now told which closeout notes wait in a repository, and how to fold them where no fold script runs. mindmake has none: its run of 23 December moved seven notes to its history without the banner the validator needs, so the night's work went to the fallback. The same work with the banner added passes the strict validator. Tonight's mindmake run is the live proof: it should land on main. The caller template's pin moves to #424, whose replay step ran cleanly in the six repositories that used it on 23 December. main had not moved in any of them, so the replay itself is still proven by its test alone. (2026-12-23)
 - When main moves during a nightly docs steward run, the publish job replays the steward's commits onto it and validates the result before pushing. Before this, such a run went to the fallback branch, on 14, 15, 16 and 22 December. A change to the same lines still falls back. The steward is also told to move `as_of` and the date in the "Where it is right now" heading together, the slip behind internal-auditor's fallback on 22 December. Repositories that pin the steward workflow by commit get the replay only when their pin moves. (2026-12-22)
 - The observer keeps waiting lines only from public repositories. A repository that is private, or whose privacy was not read, gives none. (2026-12-22)
 - The harness's merge bot leaves a pull request labelled `keep`, `do-not-merge` or `wip` open, as the operating contract says and as internal-auditor's merger already did. (2026-12-22)
@@ -52,13 +53,13 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-22): Add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
+- Next (2026-12-23): Add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`); both still undecided on 2026-12-23.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-22): holds.
+- North Star check (2026-12-23): holds.
 
 ## Read next
 
