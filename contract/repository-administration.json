@@ -130,9 +130,9 @@
       "actor": "Krish",
       "date": "2026-12-23",
       "extends": "plan:brain-repository-administration-v1",
-      "change": "Joins the canon sync as a canon surface and the docs steward list, and is excluded from this publisher until Krish accepts it here by name. The canon sync delivers the canon block, neighbours clause included; this publisher does not, so the exclusion keeps nothing from the repository.",
+      "change": "Excluded from this publisher until Krish accepts it by name. This does not keep the canon block from it: state/fleet.yaml puts it in the canon sync, which delivers that block. Until the first sync after krishanraja/ai-harness#418 merges, its own AGENTS.md governs; once that sync's pull request merges there, the canon block governs.",
       "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
-      "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block",
+      "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block until that first sync",
       "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
     }
   },
