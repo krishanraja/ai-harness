@@ -8,7 +8,7 @@ Before proposing material work, read who Krish is, his decision rules and where 
 
 Route skills using `C:\Users\krish\dev\ai-harness\contract\skill-routing-contract.md`.
 
-When Krish explicitly requests a pre-work interview or transfers new, materially ambiguous, or high-stakes end-to-end ownership, load `take-the-brief` before `strategy-brief`; keep it out of clear, urgent, routine, and already-briefed work. Before material execution, load `strategy-brief`. After execution or correction, load `verification-loop` and verify with observable evidence.
+When Krish explicitly requests a pre-work interview or transfers new, materially ambiguous, or high-stakes end-to-end ownership, load `take-the-brief` before `strategy-brief`; keep it out of clear, urgent, routine, and already-briefed work. Before material execution, load `strategy-brief`. After execution or correction, load `verification-loop` and verify with observable evidence even if `krish-principles` is already loaded (`docs/proposals/2026-12-23-codex-retests.md`).
 
 Canonical user skills are exposed through `C:\Users\krish\.codex\skills`. Use `mindmake-os` for mind/make OS architecture or operations, `mindmake` for the commercial business, `krish-voice` for outbound writing, and `ux-testing-agent` for app or repository QA.
 

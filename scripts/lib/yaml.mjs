@@ -85,6 +85,7 @@ export function parseYaml(text) {
       if (li > indent) throw new Error(`yaml: line ${l.n}: unexpected indent`)
       pos++
       const key = m[1].trim()
+      if (Object.hasOwn(out, key) || key === '__proto__') throw new Error(`yaml: line ${l.n}: duplicate or unsupported key`)
       const inline = m[2].trim()
       // Block scalars: > and >- fold newlines to spaces, | and |- keep them.
       if (/^[>|]-?$/.test(inline)) {
@@ -109,5 +110,7 @@ export function parseYaml(text) {
   }
 
   const firstIndent = lines.length ? indentOf(lines[0]) : 0
-  return parseBlock(firstIndent) ?? {}
+  const value = parseBlock(firstIndent) ?? {}
+  if (pos !== lines.length) throw new Error(`yaml: line ${lines[pos].n}: trailing input`)
+  return value
 }

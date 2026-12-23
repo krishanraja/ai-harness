@@ -26,6 +26,17 @@ const pr = (n, created = '2026-10-12T00:00:00Z') => ({ number: n, title: `Change
 test('a week with nothing ready and nothing blocked is silent', buildDigest({ today: '2026-10-14', policy }) === null)
 const one = buildDigest({ ready: [pr(130)], today: '2026-10-14', policy })
 test('one ready change produces one decision', one && one.decisions.length === 1 && one.decisions[0].pr === 130)
+const correctionLine = (overrides = {}) => buildDigest({
+  ready: [pr(130)], today: '2026-10-14', policy,
+  scoreboard: { week: '2026-W41', computed: '2026-10-11', correction_coverage: { status: 'measured', through: '2026-10-04' }, repeated_correction_rate: 0, ...overrides },
+}).md.split('\n').find((line) => line.includes('Repeated corrections'))
+test('a covered zero reaches the digest with its actual cutoff', /0%.*2026-10-04/.test(correctionLine()))
+test('an unsupported, stale, future or malformed rate stays unmeasured in the digest', [
+  { correction_coverage: undefined }, { correction_coverage: { status: 'unmeasured' } },
+  { correction_coverage: { status: 'measured', through: '2026-10-11' } },
+  { computed: '2026-10-04', week: '2026-W40' }, { computed: '2026-10-15', week: '2026-W42' },
+  { repeated_correction_rate: -1 }, { repeated_correction_rate: null }, { repeated_correction_rate: 'PRIVATE_SENTINEL' },
+].every((overrides) => /not measured/.test(correctionLine(overrides)) && !/PRIVATE_SENTINEL/.test(correctionLine(overrides))))
 test('a second run in the same ISO week is silent', buildDigest({ ready: [pr(130)], today: '2026-10-16', policy, lastSent: { week: one.week } }) === null)
 test('the next week speaks again', buildDigest({ ready: [pr(130)], today: '2026-10-20', policy, lastSent: { week: one.week } }) !== null)
 const many = buildDigest({ ready: [pr(1, '2026-10-13T00:00:00Z'), pr(2, '2026-10-10T00:00:00Z'), pr(3), pr(4), pr(5)], today: '2026-10-14', policy })

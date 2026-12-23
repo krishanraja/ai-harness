@@ -2,6 +2,8 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { observationId, envelopeSha } from '../import-harness-events.mjs'
+import { evidenceJson } from './evidence-json.mjs'
+import { validUtcTime } from './heartbeat-evidence.mjs'
 
 export const CLOUD_CHECKPOINT_PATH = 'state/session-miner/checkpoints.jsonl'
 const sha = (value) => createHash('sha256').update(String(value), 'utf8').digest('hex')
@@ -11,7 +13,7 @@ export const cloudSessionHash = (session) => sha(`claude-code-web\0${session}`)
 export const cloudEventHash = (event) => sha(`event\0${event}`)
 const sameKeys = (value, keys) => value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).sort().join(',') === [...keys].sort().join(',')
 // Cloud provider events carry microseconds (six fractional digits).
-const timestamp = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/.test(value) && Number.isFinite(Date.parse(value))
+const timestamp = (value) => validUtcTime(value) && !/\.\d{7}Z$/.test(value)
 
 export function validateCloudCheckpoint(checkpoint) {
   if (!sameKeys(checkpoint, ['schema_version', 'adapter', 'checkpoint_id', 'cursors', 'receipts']) || checkpoint.schema_version !== 1 || checkpoint.adapter !== 'cloud-events') throw new Error('invalid_cloud_checkpoint')
@@ -65,7 +67,7 @@ export function makeCloudCheckpoints(next, envelopes, { previous = {} } = {}) {
 export function cloudCheckpointState(text) {
   const checkpoints = new Map(), cursors = {}
   for (const line of text.split('\n').filter(Boolean)) {
-    const checkpoint = validateCloudCheckpoint(JSON.parse(line))
+    const checkpoint = validateCloudCheckpoint(evidenceJson(line))
     checkpoints.set(checkpoint.checkpoint_id, checkpoint)
     for (const cursor of checkpoint.cursors) {
       const old = cursors[cursor.session_sha256]

@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { budgetStatus, inferencePolicySeal } from './harness-api.mjs'
 import { measurementSeal, validateMeasurement } from './lib/repository-measurements.mjs'
+import { assessHeartbeat, validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
+import { isDeepStrictEqual } from 'node:util'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
 const SHA = /^[a-f0-9]{40}$/, HEX = /^[a-f0-9]{64}$/
@@ -13,10 +16,11 @@ const ID = /^[a-z][a-z0-9-]{1,79}$/, FILE = /^[a-z][a-z0-9-]*\.ya?ml$/
 const PATH = /^(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+$/
 const CLASSES = new Set(['free', 'review', 'proposals', 'docs', 'extraction', 'replay', 'context'])
 const GOOD = new Set(['healthy', 'healthy-no-work', 'running', 'not-applicable'])
+const RUN_STATUS = new Set(['requested', 'waiting', 'pending', 'queued', 'in_progress', 'completed'])
 // What the watchdog saw go wrong. Anything else short of GOOD means it could not see enough to say (2026-12-07).
 const DEGRADED = new Set(['failed', 'stale', 'overlong', 'missing', 'never-started'])
 const NAME = /^[A-Za-z0-9_.-]{1,100}$/, STATE = /^[a-z][a-z-]{0,39}$/
-const timestamp = (value) => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value) && Number.isFinite(Date.parse(value)) ? value : null
+const timestamp = (value) => validUtcTime(value) ? value : null
 const integer = (value) => Number.isSafeInteger(value) && value >= 0
 const safePath = (value) => typeof value === 'string' && PATH.test(value) && !value.split('/').includes('..')
 const age = (value, now) => timestamp(value) ? (Date.parse(now) - Date.parse(value)) / 1000 : null
@@ -70,19 +74,33 @@ function workflowState(job, snapshot, now) {
   // A main revision that could not be read leaves every stream unread; its sanitized code says why.
   if (!stream || stream.status !== 'available') return result(job, 'inaccessible', stream?.reason || (snapshot.api_error ? `github-api-${snapshot.api_error}` : 'workflow-evidence-unavailable'))
   if (stream.state !== 'active') return result(job, 'inaccessible', 'workflow-not-active')
-  const runs = [...stream.runs].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+  if (!Array.isArray(stream.runs) || stream.runs.some((run) => !timestamp(run?.created_at))) return result(job, 'unverified', 'invalid-run-history')
+  const unique = new Map()
+  for (const run of stream.runs) {
+    if (!integer(run.id) || run.id < 1) return result(job, 'unverified', 'invalid-run-identity')
+    if (unique.has(run.id) && !isDeepStrictEqual(unique.get(run.id), run)) return result(job, 'unverified', 'conflicting-run-history')
+    unique.set(run.id, run)
+  }
+  const runs = [...unique.values()].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id - a.id)
   // A job skipped in a failed run was blocked by that failure only if it was due then. The newest such run is held
   // until the job's own latest run is found: a weekly job that a daily run skipped by its own condition was not due.
-  let skipped = false, blockedAt = null
-  const due = (runAt) => job.cadence_seconds === null || (Date.parse(blockedAt) - Date.parse(runAt)) / 1000 >= job.cadence_seconds - job.grace_seconds
+  let skipped = false, blockedAt = null, blockedSchedule = null, missed = null
+  const due = (at, runAt) => job.cadence_seconds === null || (Date.parse(at) - Date.parse(runAt)) / 1000 >= job.cadence_seconds - job.grace_seconds
   for (const run of runs) {
     if (run.event !== job.event) continue
     if (job.head_branch_prefix && !String(run.head_branch || '').startsWith(job.head_branch_prefix)) continue
     const runAt = timestamp(run.run_started_at || run.created_at)
-    if (!runAt || age(runAt, now) < -300) return result(job, 'inaccessible', 'invalid-run-clock')
+    if (!runAt || age(runAt, now) < -300 || age(run.created_at, now) < -300) return result(job, 'inaccessible', 'invalid-run-clock')
     if (run.jobs_error) return result(job, 'inaccessible', 'job-evidence-unavailable')
-    const jobs = (run.jobs || []).filter((value) => matches(job, value))
+    if (!RUN_STATUS.has(run.status) || !Array.isArray(run.jobs) || run.jobs.some((item) => typeof item?.name !== 'string')) return result(job, 'unverified', 'invalid-workflow-evidence')
+    const jobs = run.jobs.filter((value) => matches(job, value))
+    if (jobs.some((value) => !RUN_STATUS.has(value.status))) return result(job, 'unverified', 'invalid-job-status')
     if (jobs.length && run.jobs_complete === false) return result(job, 'partial', 'job-list-incomplete')
+    // A green workflow can still omit or skip a due job. Check its own
+    // cadence before borrowing an earlier success inside the grace period.
+    if (job.event === 'schedule' && run.status === 'completed' && !missed && jobs.every((value) => value.conclusion === 'skipped')) {
+      missed = { last_run_at: runAt, scheduled_at: run.created_at, run_id: run.id, reason: jobs.length ? 'scheduled-job-skipped' : 'scheduled-job-missing' }
+    }
     if (!jobs.length) {
       if (run.status !== 'completed') return result(job, age(runAt, now) > job.max_run_seconds ? 'overlong' : 'running', 'workflow-started-job-not-yet-observed', { last_run_at: runAt })
       if (run.jobs_complete === false) return result(job, 'partial', 'job-list-incomplete')
@@ -90,18 +108,28 @@ function workflowState(job, snapshot, now) {
     }
     if (jobs.every((value) => value.conclusion === 'skipped')) {
       skipped = true
-      if ((run.conclusion === 'failure' || run.conclusion === 'timed_out') && !blockedAt) blockedAt = runAt
+      if ((run.conclusion === 'failure' || run.conclusion === 'timed_out') && !blockedAt) {
+        blockedAt = runAt
+        blockedSchedule = run.created_at
+      }
       continue
     }
-    if (blockedAt && due(runAt)) return result(job, 'failed', 'upstream-run-failed', { last_run_at: blockedAt })
+    if (blockedAt && due(blockedSchedule, run.created_at)) return result(job, 'failed', 'upstream-run-failed', { last_run_at: blockedAt })
     const detail = { last_run_at: runAt, run_id: integer(run.id) ? run.id : null, execution_revision: SHA.test(run.head_sha || '') ? run.head_sha : null, schedule_evidence: job.event === 'schedule' ? 'scheduled-run-observed' : 'event-driven-run', output_verification: 'not-claimed' }
     if (jobs.some((value) => value.status !== 'completed')) return result(job, age(runAt, now) > job.max_run_seconds ? 'overlong' : 'running', 'named-job-running', detail)
     const notGood = jobs.filter((value) => !['success', 'skipped', 'neutral'].includes(value.conclusion))
     if (notGood.length && notGood.every((value) => answeredNo(job, value))) return result(job, paused(job, snapshot.budget) ? 'budget-paused' : 'healthy', paused(job, snapshot.budget) ? 'next-paid-work-blocked-by-budget' : 'measured-block-holds-its-pull-request', { ...detail, output_verification: 'named-verdict-step-observed' })
     if (notGood.length) return result(job, 'failed', 'named-job-failed', { ...detail, paid_work_availability: paused(job, snapshot.budget) ? 'budget-paused' : 'not-claimed' })
-    if (job.expected_jobs && jobs.length !== job.expected_jobs) return result(job, 'partial', 'expected-job-matrix-incomplete', detail)
-    if (!jobs.some((value) => value.conclusion === 'success')) return result(job, 'unverified', 'no-successful-named-job', detail)
+    const successes = new Set(jobs.filter((value) => value.conclusion === 'success').map((value) => value.name))
+    if (job.expected_jobs && (jobs.length !== job.expected_jobs || successes.size !== job.expected_jobs)) return result(job, 'partial', 'expected-job-matrix-incomplete', detail)
+    if (!successes.size) return result(job, 'unverified', 'no-successful-named-job', detail)
     if (job.cadence_seconds !== null && age(runAt, now) > job.cadence_seconds + job.grace_seconds) return result(job, 'stale', 'scheduled-run-overdue', detail)
+    // Rerunning yesterday's job changes its start time, never which
+    // scheduled occurrence it belongs to.
+    if (missed && due(missed.scheduled_at, run.created_at)) return result(job, 'missing', missed.reason, {
+      last_run_at: missed.last_run_at, run_id: missed.run_id, previous_run_at: runAt,
+      scheduled_at: missed.scheduled_at, previous_scheduled_at: run.created_at,
+    })
     if (job.completion_proof === 'successful-named-step') {
       // The jobs API reports each step's own conclusion, so a conditional step that never ran cannot pass as run.
       const steps = jobs.flatMap((value) => (value.steps || []).filter((step) => step.name === job.step_name))
@@ -111,11 +139,14 @@ function workflowState(job, snapshot, now) {
     }
     if (job.completion_proof === 'successful-named-job-and-observer-heartbeat') {
       const beat = snapshot.evidence?.heartbeats
-      const last = timestamp(beat?.value?.observer?.last_run)
       if (beat?.status !== 'available') return result(job, 'inaccessible', 'observer-output-unavailable', detail)
-      if (!last) return result(job, 'missing', 'observer-output-missing', detail)
-      if (age(last, now) > job.cadence_seconds + job.grace_seconds || age(last, now) < -300) return result(job, 'stale', 'observer-output-overdue', detail)
-      if (Date.parse(last) < Date.parse(runAt) - 600000) return result(job, 'missing', 'observer-output-not-bound-to-current-run', detail)
+      const observer = beat.value?.observer
+      const { status } = assessHeartbeat(observer, { now, maxAgeSeconds: job.cadence_seconds + job.grace_seconds, requireStatus: false })
+      if (status === 'missing') return result(job, 'missing', 'observer-output-missing', detail)
+      if (status === 'stale') return result(job, 'stale', 'observer-output-overdue', detail)
+      if (status === 'blocked') return result(job, 'failed', 'observer-output-blocked', detail)
+      if (status !== 'ok') return result(job, 'unverified', 'observer-output-unverified', detail)
+      if (Date.parse(observer.last_run) < Date.parse(runAt) - 600000) return result(job, 'missing', 'observer-output-not-bound-to-current-run', detail)
       detail.output_verification = 'observer-heartbeat-observed'
     }
     if (job.completion_proof === 'successful-named-job-and-current-administration-report') {
@@ -165,11 +196,13 @@ function heartbeatState(job, snapshot, now) {
   const beats = snapshot.evidence?.heartbeats
   if (beats?.status !== 'available') return result(job, 'inaccessible', 'optional-local-heartbeats-unavailable')
   const beat = beats.value?.[job.heartbeat_key]
-  if (!beat) return result(job, 'never-started', 'optional-local-heartbeat-not-observed')
-  const at = timestamp(beat.last_run)
-  if (!at || age(at, now) < -300) return result(job, 'unverified', 'invalid-local-heartbeat-clock')
-  if (age(at, now) > job.cadence_seconds + job.grace_seconds) return result(job, 'stale', 'optional-local-heartbeat-overdue', { last_run_at: at })
-  return result(job, beat.status === 'ok' ? 'healthy' : 'failed', beat.status === 'ok' ? 'optional-local-heartbeat-observed' : 'optional-local-adapter-blocked', { last_run_at: at })
+  const { status } = assessHeartbeat(beat, { now, maxAgeSeconds: job.cadence_seconds + job.grace_seconds })
+  if (status === 'missing') return result(job, 'never-started', 'optional-local-heartbeat-not-observed')
+  if (status === 'invalid' || status === 'future') return result(job, 'unverified', 'invalid-local-heartbeat')
+  const detail = { last_run_at: beat.last_run, output_verification: 'not-claimed' }
+  if (status === 'stale') return result(job, 'stale', 'optional-local-heartbeat-overdue', detail)
+  if (status === 'degraded') return result(job, 'partial', 'optional-local-adapter-degraded', detail)
+  return result(job, status === 'ok' ? 'healthy' : 'failed', status === 'ok' ? 'optional-local-heartbeat-observed' : 'optional-local-adapter-blocked', detail)
 }
 
 const groupStatus = (rows) => !rows.length ? 'not-observed' : rows.every((row) => GOOD.has(row.status)) ? 'healthy' : rows.some((row) => DEGRADED.has(row.status)) ? 'degraded' : rows.some((row) => row.status === 'budget-paused') ? 'budget-paused' : 'unknown'
@@ -205,7 +238,7 @@ export async function collectWatchdogSnapshot(manifest, { token = process.env.GI
     if (Buffer.byteLength(text) > limits.max_response_bytes) throw failure('response-over-budget')
     return text
   }
-  const safeJSON = async (path, ref) => { try { return { status: 'available', value: JSON.parse(await file(path, ref)) } } catch (error) { return { status: 'inaccessible', reason: knownError(error) } } }
+  const safeJSON = async (path, ref) => { try { return { status: 'available', value: evidenceJson(await file(path, ref)) } } catch (error) { return { status: 'inaccessible', reason: knownError(error) } } }
   const snapshot = { workflows: {}, evidence: {}, budget: { status: 'unknown' }, targets: [] }
   try { snapshot.revision = (await request(`${prefix}/git/ref/heads/${manifest.default_branch}`)).object?.sha; if (!SHA.test(snapshot.revision || '')) throw failure('invalid-revision') } catch (error) { snapshot.api_error = knownError(error); return snapshot }
   const groups = [...new Map(manifest.jobs.filter((job) => job.enabled && job.kind === 'workflow').map((job) => [keyFor(job), job])).values()]

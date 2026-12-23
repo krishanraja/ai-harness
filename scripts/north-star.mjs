@@ -22,21 +22,18 @@
  * have been read yet (it runs at 05:47 UTC, after the nightly steward), or its
  * clock may have failed. taste-engine therefore sends one reading marker a
  * week (event id taste-ledger:<week>:reading, evidence_ref ending in the
- * week's total), also when the total is 0. Without the marker and without any
- * repeat row, or with fewer repeat rows than the marker's total, the reading is
+ * week's total), also when the total is 0. A missing or conflicting marker, or a
+ * mismatch between its total and the distinct repeats, leaves the reading
  * "not measured" with its reason, never 0. The observation intake re-measures
  * after every successful intake, so the number moves when the evidence lands.
  *
  * The harness's own count reads corrections from commits, NOW.md, the inbox
  * and audits; the corrections Krish types into AI conversations reach it only
  * through the session miner (inbox:session-miner rows, and the cloud miner's
- * checkpoints in state/session-miner/checkpoints.jsonl). When that source
- * processed nothing from the measured week on (its last event is before the
- * week's Monday, or there is none), a 0 would only say nobody looked, so the
- * reading is "not measured" with the date the source went silent, never a
- * clean 0. This checks that the source reached the week, not that it read all
- * of it. Also require a healthy local heartbeat for the current reading:
- * the cloud checkpoint cannot stand in for a blocked local run.
+ * checkpoints in state/session-miner/checkpoints.jsonl). A latest date helps
+ * diagnose a gap. To measure a week we also require evidence from that week
+ * for both active local clients and a healthy post-close job. A quiet client
+ * without a receipt stays unknown. This cannot prove every turn was read.
  *
  * It sets the measured fields (week_of, current, current_as_of,
  * current_source), and works out week_target and urgency from them: the target
@@ -51,11 +48,17 @@
  *   node scripts/north-star.mjs --write    and write it into NOW.md
  */
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { lstatSync, readFileSync, readdirSync } from 'node:fs'
+import { readEvidenceFile, replaceEvidenceFile } from './lib/evidence-file.mjs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assessHeartbeat, validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { loadLedger, normaliseRulings, cluster, isTasteReading } from './propose.mjs'
 import { loadCloudCheckpointState, CLOUD_CHECKPOINT_PATH } from './lib/miner-checkpoint.mjs'
+import { minerSource, missingReceipts, receiptMap, sameObservation, monthFile } from './lib/miner-receipts.mjs'
+import { observationId } from './import-harness-events.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const TASTE_PREFIX = 'inbox:taste-ledger:'
@@ -70,50 +73,167 @@ export function mondayOf(iso) {
   return addDays(iso, -((d.getUTCDay() + 6) % 7))
 }
 
-/**
- * The newest day the AI-conversation source processed: the later of the newest
- * inbox:session-miner row and the cloud miner's newest checkpoint cursor
- * (`checkpointAt`, an ISO time or null). Null when it never delivered. Pure.
- */
+const day = (row) => row.dated || row.seen_at
+const validDay = (value) => typeof value === 'string' && validUtcTime(`${value}T00:00:00Z`)
+const validObservation = (row) => row && typeof row.class === 'string' && row.class.trim() &&
+  validDay(day(row)) && (row.seen_at === undefined || validDay(row.seen_at)) &&
+  (!['correction', 'ruling'].includes(row.class) || (typeof row.quote === 'string' && row.quote.trim()))
+
+/** A prefix on a commit is not evidence that a miner delivered an event. */
 export function aiHistoryAt(rows, checkpointAt = null) {
-  const days = rows.filter((r) => String(r.evidence || '').startsWith(MINER_PREFIX)).map((r) => r.dated || r.seen_at || '').filter(Boolean)
-  if (checkpointAt) days.push(String(checkpointAt).slice(0, 10))
-  return days.sort().at(-1) || null
+  const days = rows.filter(minerSource).map(day)
+  if (checkpointAt) {
+    if (!validUtcTime(checkpointAt)) return null
+    days.push(checkpointAt.slice(0, 10))
+  }
+  return days.every(validDay) ? days.sort().at(-1) || null : null
 }
 
-/**
- * The reading for the last whole week before the week that holds `today`.
- * `aiHistory` is the newest day the AI-conversation source processed
- * (aiHistoryAt), or null when it never did; leave it undefined only to skip
- * that coverage check, as the CLI never does. Pure.
- */
-export function measure(rows, { today, jaccard = 0.5, aiHistory, localMiner }) {
+/** Read the same sources for the weekly number and the scoreboard. No writes. */
+export function readCorrectionInputs(root = HARNESS, rows) {
+  let sourceGap = null, checkpointAt = null, localMiner = null
+  const malformed = () => { sourceGap = 'observation ledger incomplete or unreadable' }
+  try {
+    if (rows == null) {
+      const path = join(root, 'state/observations')
+      const months = readdirSync(path).filter((f) => f.endsWith('.jsonl'))
+      if (!months.length || months.some((m) => !monthFile(m) || !lstatSync(join(path, m)).isFile())) throw new Error()
+      rows = loadLedger(root, { onMalformed: malformed })
+    }
+    if (rows.some((r) => !validObservation(r))) {
+      malformed()
+      rows = rows.filter(validObservation)
+    }
+    const unique = new Map()
+    for (const row of rows) {
+      if (typeof row.id !== 'string' || !/^[a-f0-9]{16}$/.test(row.id) || !validDay(row.seen_at)) malformed()
+      const prior = unique.get(row.id)
+      if (prior && !sameObservation(prior, row)) malformed()
+      if (!prior || row.seen_at < prior.seen_at) unique.set(row.id, row)
+    }
+    if (!sourceGap) rows = [...unique.values()]
+  } catch { malformed(); rows = [] }
+  try {
+    const { cursors, checkpoints } = loadCloudCheckpointState(join(root, CLOUD_CHECKPOINT_PATH))
+    checkpointAt = Object.values(cursors).map((c) => c.at).sort().at(-1)
+    const wanted = receiptMap([...checkpoints.values()].flatMap((c) => c.receipts))
+    const relevant = rows.filter((r) => wanted.has(r.id))
+    if (missingReceipts(wanted, relevant).size || relevant.some((r) => minerSource(r) !== 'claude-code-web')) {
+      sourceGap ??= 'session miner checkpoint receipts missing or mismatched'
+    }
+  } catch { sourceGap ??= 'session miner checkpoint unreadable' }
+  try {
+    localMiner = evidenceJson(readFileSync(join(root, 'state/heartbeats.json')))['session-miner-lorimer'] ?? null
+  } catch { /* An unreadable local clock is missing coverage. */ }
+  return { rows, aiHistory: aiHistoryAt(rows, checkpointAt), localMiner, sourceGap }
+}
+
+/** A later recovery cannot confirm last week's run. Reconstruct at most
+ * three earlier readings from local history and the append-only ledger.
+ * Missing history (for example, a shallow checkout) stays unmeasured. */
+export function priorReadings(root, rows, today, count = 2) {
+  const git = (...args) => execFileSync('git', args, {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 3000,
+    env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_CEILING_DIRECTORIES: resolve(root, '..') },
+  }).trim()
+  return [1, 8, 15].slice(0, count).map((offset) => {
+    const asOf = addDays(mondayOf(today), -offset)
+    const then = rows.filter((row) => row.seen_at && row.seen_at <= asOf)
+    let localMiner = null
+    try {
+      const revision = git('log', '-1', '--first-parent', '--format=%H', `--until=${asOf}T23:59:59Z`, '--', 'state/heartbeats.json')
+      if (/^[a-f0-9]{40}$/.test(revision)) localMiner = evidenceJson(git('show', `${revision}:state/heartbeats.json`))['session-miner-lorimer']
+    } catch { /* Never substitute the current heartbeat for an earlier one. */ }
+    return measure(then, { today: asOf, aiHistory: aiHistoryAt(then), localMiner })
+  })
+}
+
+function tasteReading(rows, week, end, today) {
+  const prefix = `${TASTE_PREFIX}${week}:`
+  const unique = new Map()
+  let expected = null, marker = null
+  const gap = (reason) => ({ count: null, reason })
+  for (const row of rows) {
+    const key = row.evidence
+    if (!key.startsWith(prefix) && !(day(row) >= week && day(row) < end)) continue
+    if (!key.startsWith(prefix) || day(row) !== week || row.source !== 'harness-inbox') return gap('taste ledger week or source mismatch')
+    if (row.id !== observationId(key.slice(6)) || typeof row.payload_sha256 !== 'string' ||
+        !/^[a-f0-9]{64}$/.test(row.payload_sha256) || typeof row.quote !== 'string' || !row.quote.trim() ||
+        !validDay(row.seen_at) || row.seen_at < week || row.seen_at > today) return gap('invalid taste ledger receipt')
+    if (isTasteReading(row)) {
+      const reference = /^inspirationhouse:taste_signals:(\d{4}-\d\d-\d\d):reading:(\d+)$/.exec(row.evidence_ref || '')
+      const count = Number(reference?.[2])
+      if (row.class !== 'successful_pattern' || reference?.[1] !== week || !Number.isSafeInteger(count)
+        || !validDay(row.seen_at) || row.seen_at < end || row.seen_at > today) return gap('invalid taste ledger receipt')
+      if (marker && (expected !== count || !sameObservation(marker, row))) return gap('conflicting taste ledger receipts')
+      marker = row
+      expected = count
+    } else {
+      if (row.class !== 'correction' || !/^[\w.-]+:[\w.-]+$/.test(key.slice(prefix.length))) return gap('invalid taste ledger repeat')
+      const prior = unique.get(key)
+      if (prior && !sameObservation(prior, row)) return gap('conflicting taste ledger repeats')
+      unique.set(key, row)
+    }
+  }
+  // The first recorded week predated the receipt (1feffda). Newer weeks
+  // need the marker, even if one or more repeats have already arrived.
+  const count = unique.size
+  if (expected === null && (!count || week > '2026-11-02')) return gap('taste ledger not yet read for this week')
+  if (expected !== null && count < expected) return gap(`taste ledger partly received (${count} of ${expected} repeats)`)
+  if (expected !== null && count > expected) return gap(`taste ledger totals disagree (${count} repeats, receipt says ${expected})`)
+  return { count, reason: null }
+}
+
+// Closed outages are history. Active failure fields contradict an OK result.
+export function minerClock(beat, now) {
+  const clock = assessHeartbeat(beat, { now, maxAgeSeconds: 7 * 86400, skewSeconds: 0 })
+  if (beat?.status === 'ok' && (beat.reason || beat.failing_since || beat.failing_runs ||
+      (beat.reasons != null && (!Array.isArray(beat.reasons) || beat.reasons.length)))) {
+    return { ...clock, status: 'invalid' }
+  }
+  return clock
+}
+
+/** The last completed ISO week. A missing input is a gap, never a zero. */
+export function measure(rows, { today, now = `${today}T23:59:59.999Z`, jaccard = 0.5, aiHistory, localMiner, sourceGap }) {
   const week = addDays(mondayOf(today), -7)
   const end = addDays(week, 7)
-  const day = (r) => r.dated || r.seen_at || ''
-  const inWeek = (r) => day(r) >= week && day(r) < end
-  const taste = rows.filter((r) => r.class === 'correction' && String(r.evidence || '').startsWith(TASTE_PREFIX) && inWeek(r))
-  const own = rows.filter((r) => !String(r.evidence || '').startsWith(TASTE_PREFIX))
-  const direct = [...normaliseRulings(own.filter(inWeek), own.filter((r) => day(r) < week)), ...own.filter((r) => r.class === 'correction' && inWeek(r))]
-  const repeatedClusters = cluster(direct, jaccard, () => 'direct').filter((c) => new Set(c.rows.map(day)).size >= 2).length
-  const marker = rows.find((r) => isTasteReading(r) && r.evidence === `${TASTE_PREFIX}${week}:reading`)
-  const expected = marker ? Number(/:(\d+)$/.exec(String(marker.evidence_ref || ''))?.[1]) : NaN
-  let reason = null
-  if (!marker && taste.length === 0) reason = 'taste ledger not yet read for this week'
-  else if (Number.isInteger(expected) && taste.length < expected) reason = `taste ledger partly received (${taste.length} of ${expected} repeats)`
-  // A silent AI-conversation source is a coverage gap, not a 0: say when it went quiet.
-  const aiGap = aiHistory === undefined || (aiHistory && aiHistory >= week) ? null
-    : aiHistory ? `AI-conversation corrections unread: the session miner last processed ${aiHistory}` : 'AI-conversation corrections unread: the session miner never delivered'
-  let localGap = null
-  if (localMiner !== undefined) {
-    const date = localMiner?.last_run
-    const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(date) && Number.isFinite(Date.parse(date))
-      ? new Date(date).toISOString().slice(0, 10) : null
-    if (!day || day > today || day < week) localGap = 'local session miner heartbeat missing or stale'
-    else if (localMiner.status !== 'ok') localGap = 'local session miner did not confirm both sources'
+  if (sourceGap || rows.some((r) => !validObservation(r) || (day(r) < end && r.seen_at > today))) {
+    return { week, current: null, taste: null, harness: null, reason: sourceGap || 'invalid observation or arrival date', ai_history: null }
   }
-  if (reason || aiGap || localGap) return { week, current: null, taste: reason ? null : taste.length, harness: repeatedClusters, reason: [reason, aiGap, localGap].filter(Boolean).join('; '), ai_history: aiHistory ?? null }
-  return { week, current: taste.length + repeatedClusters, taste: taste.length, harness: repeatedClusters, reason: null, ...(aiHistory === undefined ? {} : { ai_history: aiHistory }) }
+  const inWeek = (r) => day(r) >= week && day(r) < end
+  const delivered = new Set(), seen = new Map()
+  for (const row of rows) {
+    if (row.producer !== 'session-miner' && !String(row.evidence || '').startsWith(MINER_PREFIX)) continue
+    const source = minerSource(row)
+    if (!source || row.seen_at > today || (seen.has(row.id) && !sameObservation(seen.get(row.id), row))) {
+      return { week, current: null, taste: null, harness: null, reason: 'invalid session miner receipt', ai_history: null }
+    }
+    seen.set(row.id, row)
+    if (inWeek(row)) delivered.add(source)
+  }
+  const fromTaste = (r) => typeof r.evidence === 'string' && r.evidence.startsWith(TASTE_PREFIX)
+  const taste = tasteReading(rows.filter(fromTaste), week, end, today)
+  const own = rows.filter((r) => !fromTaste(r))
+  const direct = [...normaliseRulings(own.filter(inWeek), own.filter((r) => day(r) < week)), ...own.filter((r) => r.class === 'correction' && inWeek(r))]
+  const harness = cluster(direct, jaccard, () => 'direct').filter((c) => new Set(c.rows.map(day)).size >= 2).length
+  const history = validDay(aiHistory) && aiHistory <= today ? aiHistory : null
+  let aiGap = null
+  if (!history) aiGap = aiHistory == null ? 'AI-conversation corrections unread: the session miner never delivered' : 'invalid session miner date'
+  else if (history < week) aiGap = `AI-conversation corrections unread: the session miner last processed ${history}`
+  else {
+    const missing = ['claude-code', 'codex'].filter((s) => !delivered.has(s))
+    if (missing.length) aiGap = `no verified in-week observation for ${missing.join(' or ')}`
+  }
+  // This is a weekly coverage check, not a liveness alert. Last Monday's
+  // successful job cannot confirm the rest of a week it preceded.
+  const { status } = minerClock(localMiner, now)
+  let localGap = null
+  if (status === 'invalid') localGap = 'local session miner heartbeat invalid or contradictory'
+  else if (['missing', 'future', 'stale'].includes(status) || localMiner.last_run.slice(0, 10) < end) localGap = 'local session miner heartbeat missing or stale'
+  else if (status !== 'ok') localGap = 'local session miner did not confirm both sources'
+  const reason = [taste.reason, aiGap, localGap].filter(Boolean).join('; ') || null
+  return { week, current: reason ? null : taste.count + harness, taste: taste.count, harness, reason, ai_history: history }
 }
 
 /**
@@ -202,7 +322,7 @@ const STATE = /<!-- north-star-state (\{.*?\}) -->[^\n]*/
 export function writeState(now, reading, { asOf, number = { ladder: null }, history = [] }) {
   const m = STATE.exec(now)
   if (!m) throw new Error('NOW.md has no north-star-state line')
-  const prior = JSON.parse(m[1])
+  const prior = evidenceJson(m[1])
   const unmeasured = reading.current == null
   const u = urgencyOf(number, reading, { today: asOf, history })
   const state = {
@@ -220,35 +340,33 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
   if (same) return now
   const level = u.urgency == null ? 'paused' : `U${u.urgency}`
   const against = u.week_target == null ? '' : ` against a target of ${u.week_target} that week`
+  const seen = [reading.taste == null ? '' : `${reading.taste} from the taste ledger`, reading.harness == null ? '' : `${reading.harness} from the harness's own corrections seen so far`].filter(Boolean).join(', ')
   const sentence = unmeasured
-    ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}; ${reading.taste == null ? '' : `${reading.taste} from the taste ledger, `}${reading.harness} from the harness's own corrections seen so far), checked ${asOf}. Measuring it is the first job.`
+    ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}${seen ? `; ${seen}` : ''}), checked ${asOf}. Measuring it is the first job.`
     : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.`
   return now.replace(STATE, `<!-- north-star-state ${JSON.stringify(state)} --> ${sentence}`)
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
-  const today = new Date().toISOString().slice(0, 10)
-  const rows = loadLedger(HARNESS)
-  // Always checked here: a missing or unreadable checkpoint file means the cloud miner delivered nothing.
-  const cursors = Object.values(loadCloudCheckpointState(join(HARNESS, CLOUD_CHECKPOINT_PATH)).cursors).map((c) => c.at).sort()
-  const aiHistory = aiHistoryAt(rows, cursors.at(-1) || null)
-  let localMiner = null
-  try {
-    localMiner = JSON.parse(readFileSync(join(HARNESS, 'state/heartbeats.json'), 'utf8'))['session-miner-lorimer'] ?? null
-  } catch { /* An unreadable local clock is missing coverage. */ }
-  const reading = measure(rows, { today, aiHistory, localMiner })
+  const now = new Date().toISOString()
+  const today = now.slice(0, 10)
+  const { rows, ...sources } = readCorrectionInputs()
+  const reading = measure(rows, { today, now, ...sources })
   const number = readNumber(readFileSync(join(HARNESS, 'docs/NORTH_STAR.md'), 'utf8'))
-  const history = [7, 14].map((n) => measure(rows, { today: addDays(today, -n), aiHistory }))
+  const initial = urgencyOf(number, reading, { today })
+  const needsHistory = reading.current != null && initial.week_target != null && [2, 3, 4].includes(initial.urgency)
+  const history = needsHistory ? priorReadings(HARNESS, rows, today) : []
   const u = urgencyOf(number, reading, { today, history })
   console.log(reading.current == null
     ? `North Star: not measured for the week of ${reading.week} (${reading.reason}).`
     : `North Star: ${reading.current} corrections given twice in the week of ${reading.week} (${reading.taste} taste ledger, ${reading.harness} harness), against ${u.week_target ?? 'no target yet'}: U${u.urgency ?? '-'}, ${u.reason}.`)
   if (process.argv.includes('--write')) {
     const path = join(HARNESS, 'NOW.md')
-    const before = readFileSync(path, 'utf8')
+    const original = readEvidenceFile(path)
+    const before = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(original)
     const after = writeState(before, reading, { asOf: today, number, history })
-    if (after !== before) writeFileSync(path, after)
+    if (after !== before) replaceEvidenceFile(path, original, after)
     console.log(after === before ? 'NOW.md already carries this reading.' : 'NOW.md state line written.')
   }
 }

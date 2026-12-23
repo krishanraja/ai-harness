@@ -9,7 +9,8 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildCandidates, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
-import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan } from './scoreboard.mjs'
+import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan, computeScoreboard } from './scoreboard.mjs'
+import { testLearningEvidence } from './test-learning-evidence.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 let passed = 0
@@ -20,6 +21,8 @@ const test = (name, condition) => {
   console.log(`${condition ? 'ok  ' : 'FAIL'}  ${name}`)
 }
 
+// A proposal must never acquire authority just because it appeared in a brief.
+testLearningEvidence()
 const policy = loadPolicy()
 const root = mkdtempSync(join(tmpdir(), 'propose-test-'))
 for (const d of ['contract', 'brain', 'skills/krish-voice', 'skills/krish-principles', 'state/observations']) mkdirSync(join(root, d), { recursive: true })
@@ -97,6 +100,48 @@ const corrections = [
 ]
 const rc = repeatedCorrectionRate(corrections, { today: '2026-10-14' })
 test('the same correction given on two days counts as repeated', rc.repeated === 1 && rc.clusters === 2 && rc.rate === 0.5)
+const asOf = '2026-10-14'
+const delayed = [{ ...corrections[0] }, { ...corrections[1], seen_at: '2026-10-12' }]
+test('an in-window repeat counts when it arrives after close and remains absent before arrival',
+  repeatedCorrectionRate(delayed, { today: '2026-10-11', asOf }).rate === 1 &&
+  repeatedCorrectionRate(delayed, { today: '2026-10-11' }).rate === 0)
+test('late intake of an older pair cannot pull it inside the window',
+  repeatedCorrectionRate(delayed.map((r) => ({ ...r, dated: r.dated.replace('-10-', '-09-') })), { today: asOf }).rate === null)
+const replay = (date) => ({ ...corrections[0], dated: date, seen_at: date })
+test('the 28-day window does not borrow tomorrow or count a 29th day', repeatedCorrectionRate([
+  corrections[0], replay('2026-09-16'), replay('2026-10-15'),
+], { today: asOf }).rate === 0)
+const score = () => computeScoreboard({ root, today: asOf, rows: corrections })
+const unread = score()
+test('direct corrections alone do not certify a 28-day rate', unread.repeated_correction_rate === null && unread.correction_coverage?.status === 'unmeasured')
+test('the trend stops at the last closed Sunday, including on Sunday itself', unread.correction_coverage?.through === '2026-10-11' &&
+  computeScoreboard({ root, today: '2026-10-11', rows: corrections }).correction_coverage?.through === '2026-10-04')
+mkdirSync(join(root, 'state/canaries'))
+writeFileSync(join(root, 'state/skill-registry.yaml'), [
+  'latest_approved_release:', '  release_id: v2026.10.13.1', 'surface_deployments:',
+  '  codex-current:', '    release_id: v2026.10.13.1', '    evidence:', '      - state/canaries/v2026.10.13.1-codex-current.json',
+  '  claude-code-user:', '    release_id: v2026.10.12.1',
+  '  cursor-primary:', '    release_id: v2026.10.13.1',
+].join('\n'))
+writeFileSync(join(root, 'state/canaries/v2026.10.12.1-codex-current.json'), JSON.stringify({ surface: 'codex-current', verdict: 'passed', results: [{ outcome: 'fired' }] }))
+const latest = join(root, 'state/canaries/v2026.10.13.1-codex-current.json')
+writeFileSync(latest, '{"private": PRIVATE_SENTINEL}')
+const damaged = score()
+test('a broken current canary cannot revive a past pass', damaged.canary_pass_rate === null && damaged.canary_coverage?.surfaces?.['codex-current'] === 'invalid' && !JSON.stringify(damaged).includes('PRIVATE_SENTINEL'))
+test('manual and stale clients keep separate statuses', damaged.canary_coverage?.manual === 1 && damaged.canary_coverage?.stale === 1)
+writeFileSync(latest, JSON.stringify({ surface: 'codex-current', verdict: 'passed', results: [{ outcome: 'unreachable' }] }))
+test('cached verdict text never certifies a behavioural pass', score().canary_pass_rate === null)
+const history = join(root, 'state/scoreboard.jsonl')
+const historyRejected = (contents) => {
+  writeFileSync(history, contents)
+  try { score(); return false }
+  catch (error) { return /scoreboard.*history/i.test(error.message) && !error.message.includes('PRIVATE_SENTINEL') }
+}
+const saved = JSON.stringify(unread) + '\n'
+test('a damaged history blocks a new score without exposing its contents', historyRejected(saved + '{"private": PRIVATE_SENTINEL}\n'))
+test('duplicate rows and mismatched weeks block a new score', historyRejected(saved + saved) && historyRejected(saved.replace('2026-W42', '2026-W41')))
+writeFileSync(history, saved)
+test('restoring a single, dated row allows scoring again', score().week === '2026-W42')
 const outcomes = changeOutcomes([
   { kind: 'change', pr: 1, event: 'opened' }, { kind: 'change', pr: 1, event: 'merged', hours_to_decision: 10 },
   { kind: 'change', pr: 2, event: 'opened' }, { kind: 'change', pr: 2, event: 'expired', hours_to_decision: 336 },

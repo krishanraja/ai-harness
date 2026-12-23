@@ -26,7 +26,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, rename
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { isoWeek } from './scoreboard.mjs'
+import { isoWeek, lastClosedSunday } from './scoreboard.mjs'
+import { validUtcTime } from './lib/heartbeat-evidence.mjs'
 import { keptSection } from './kept-branches.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -129,7 +130,12 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
     const s = scoreboard
     const acc = s.change_requests?.acceptance
     lines.push('## Scoreboard', '')
-    lines.push(`- Repeated corrections (same correction given twice, 28 days): ${s.repeated_correction_rate ?? 'not measured yet'}`)
+    const rate = s.repeated_correction_rate
+    const age = (Date.parse(today) - Date.parse(s.computed)) / 86400000
+    const covered = s.correction_coverage?.status === 'measured' && validUtcTime(`${s.computed}T00:00:00Z`) &&
+      s.week === isoWeek(s.computed) && s.correction_coverage.through === lastClosedSunday(s.computed) &&
+      age >= 0 && age <= 7 && Number.isFinite(rate) && rate >= 0 && rate <= 1
+    lines.push(`- Repeated corrections over 28 days: ${covered ? `${Number((rate * 100).toFixed(1))}% of correction clusters through ${s.correction_coverage.through}` : 'not measured. Check the latest scoreboard for missing evidence.'}`)
     lines.push(`- Change requests accepted: ${acc === null || acc === undefined ? 'none decided yet' : acc}`)
     lines.push(`- Always-on context: ${Number(s.always_on_chars).toLocaleString('en-US')} characters${s.always_on_delta ? ` (${s.always_on_delta > 0 ? '+' : ''}${s.always_on_delta} this week)` : ''}`)
     lines.push(`- Real work signals captured this week: ${s.work_signals_week}`)

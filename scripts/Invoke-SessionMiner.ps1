@@ -111,11 +111,20 @@ foreach ($source in @('claude-code', 'codex')) {
     if ($code -eq 3) {
         if ($status -eq 'ok') {
             $status = 'degraded'
-            $reason = if ($message -match 'no submission route') { 'miner-route' } else { 'miner-pending' }
+            $reason = if ($message -match 'no submission route') { 'miner-route' }
+                elseif ($message -match 'Miner backlog remains') { 'miner-backlog' }
+                elseif ($message -match 'Legacy cursor gap') { 'miner-legacy' }
+                else { 'miner-pending' }
         }
         continue
     }
     $failure = switch -Regex ($message) {
+        '::error::(Source incomplete|Miner stopped \(source\))' { 'miner-source'; break }
+        '::error::Miner stopped \(conflict\)' { 'miner-conflict'; break }
+        '::error::Miner stopped \(legacy\)' { 'miner-legacy'; break }
+        '::error::Miner stopped \((readback|ledger)\)' { 'miner-readback'; break }
+        '::error::Miner stopped \(submission\)' { 'miner-submit'; break }
+        '::error::Miner stopped \((batch|cursor|changed|interrupted|state)\)' { 'miner-state'; break }
         '::error::Some episode interpretations failed validation' { 'miner-validation'; break }
         '::error::(The selected extractor|API extraction privacy)' { 'miner-extractor'; break }
         '::error::(Durable acknowledgement|Submission or durable)' { 'miner-receipts'; break }

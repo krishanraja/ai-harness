@@ -54,9 +54,17 @@ try {
   check([1, '::error::Some episode interpretations failed validation'], pending, 1, 'blocked', 'miner-validation')
   check(pending, [1, '::error::The selected extractor could not interpret'], 1, 'blocked', 'miner-extractor')
   check(ok, [1, '::error::Durable acknowledgement unavailable'], 1, 'blocked', 'miner-receipts')
+  check([3, 'Miner backlog remains.'], ok, 3, 'degraded', 'miner-backlog')
+  check([3, 'Legacy cursor gap.'], ok, 3, 'degraded', 'miner-legacy')
+  check([1, '::error::Miner stopped (legacy).'], ok, 1, 'blocked', 'miner-legacy')
+  check(pending, [1, '::error::Source incomplete'], 1, 'blocked', 'miner-source')
+  for (const [code, reason] of [['conflict', 'conflict'], ['readback', 'readback'], ['ledger', 'readback'],
+    ['submission', 'submit'], ['changed', 'state'], ['interrupted', 'state'], ['source', 'source']]) {
+    check(ok, [1, `::error::Miner stopped (${code}).`], 1, 'blocked', `miner-${reason}`)
+  }
   check([1, 'Unexpected failure'], ok, 1, 'blocked', 'miner-other')
   check(ok, ok, 0, 'ok')
-  console.log('6 session wrapper scenarios passed')
+  console.log('17 session wrapper scenarios passed')
 } finally {
   rmSync(root, { recursive: true, force: true })
 }

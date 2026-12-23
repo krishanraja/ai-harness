@@ -36,6 +36,8 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, appendFileSync, rea
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { reviewedReports } from './lib/canary-evidence.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { Gh } from './lib/github.mjs'
 import {
   observationId, extractRulings, rulingKey, seenRulingKeys, parseAuditReport, parseReconcileReport,
@@ -238,15 +240,10 @@ if (existsSync(auditPath) || existsSync(reconcilePath)) {
 // could never become a proposal, and the one instrument that finds real defects
 // on real clients fed nothing back into the canon.
 //
-// The report already carries the instrument's own verdict, so this does not
-// re-derive case polarity. A negative case that legitimately did not fire is
-// not a failure and must not enter the ledger as one.
-const canaryDir = join(HARNESS, 'state/canaries')
-for (const f of existsSync(canaryDir) ? readdirSync(canaryDir).sort() : []) {
-  if (!f.endsWith('.json')) continue
-  let report
-  try { report = JSON.parse(readFileSync(join(canaryDir, f), 'utf8')) } catch { continue }
-  const where = `state/canaries/${f}`
+// Recheck current evidence before proposing a learning signal. Leave previous
+// ledger rows in place. Existing observation ids keep a replay idempotent.
+for (const report of reviewedReports(HARNESS).reports) {
+  const where = `state/canaries/${report.file}`
   const when = report.ran_at || today
   for (const failure of report.failures || []) {
     if (record({
@@ -322,7 +319,7 @@ if (!dryRun && standingAfter !== standingBefore && (existsSync(auditPath) || exi
 // Routines died was by stopping without anyone noticing.
 const HEARTBEATS = join(HARNESS, 'state/heartbeats.json')
 if (!dryRun) {
-  const hb = existsSync(HEARTBEATS) ? JSON.parse(readFileSync(HEARTBEATS, 'utf8')) : {}
+  const hb = existsSync(HEARTBEATS) ? evidenceJson(readFileSync(HEARTBEATS)) : {}
   hb.observer = { last_run: new Date().toISOString(), observations_added: fresh.length, repos_read: stats.repos, ...(unread.length ? { repos_unread: unread } : {}) }
   writeFileSync(HEARTBEATS, JSON.stringify(hb, null, 2) + '\n')
 }
