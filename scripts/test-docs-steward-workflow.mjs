@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /** Verify free workflow paths, credential boundaries and diagnostic privacy without model/network calls. */
 import assert from 'node:assert/strict'
-import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,chmodSync} from 'node:fs'
-import {join} from 'node:path'
+import {cpSync,mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,chmodSync} from 'node:fs'
+import {dirname,join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import {parseYaml} from './lib/yaml.mjs'
@@ -95,6 +95,39 @@ assert.ok(diagnosticSteps.length>=4)
   }
  }finally{rmSync(box,{recursive:true,force:true})}
 }
+// A night whose work nobody would see is red (mindmake missed main on 11 of the 14 nights from
+// 10 to 23 December 2026, every run green). A pull request, or the bot merger that opens one, is enough.
+{
+ const box=mkdtempSync(join(tmpdir(),'docs-steward-unseen-'))
+ try{
+  const steps=workflow.jobs.publish.steps,publishStep=steps.find(s=>s.name?.startsWith('Publish to main'))
+  assert.equal(publishStep.env.MERGER,'${{ steps.verdict.outputs.merger }}','The publisher reads the answer; only a step without a token runs node')
+  assert.doesNotMatch(publishStep.run,/node /)
+  mkdirSync(join(box,'bin'));writeFileSync(join(box,'bin/gh'),'#!/bin/sh\ncase "$2" in create) exit "$CREATE";; list) printf %s "$LISTED";; esac\n');chmodSync(join(box,'bin/gh'),0o755)
+  for(const [kind,create,listed,merger,status,says] of [['opened','0','','no',0,/^$/],['already-open','1','7','no',0,/^$/],['left-to-the-merger','1','','yes',0,/^::warning::/],['unseen','1','','no',1,/^::error::.*steward\/\d{4}-\d{2}-\d{2}, not on main/],['merger-unknown','1','','',1,/^::error::/]]){
+   const home=join(box,kind),remote=join(home,'fixture/repo.git'),work=join(home,'work');mkdirSync(home)
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'fallback',MERGER:merger,CREATE:create,LISTED:listed,GITHUB_STEP_SUMMARY:join(home,'summary'),
+    GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
+   const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
+   git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)
+   writeFileSync(join(work,'NOW.md'),'before\n');git(work,'add','-A');git(work,'commit','-qm','Start');git(work,'push','-q',remote,'main')
+   writeFileSync(join(work,'NOW.md'),'steward\n');git(work,'commit','-qam','docs(steward): reconcile')
+   const r=spawnSync('bash',['-c',publishStep.run],{cwd:work,env,encoding:'utf8'})
+   assert.equal(r.status,status,`${kind}: ${r.stdout}${r.stderr}`);assert.match(r.stdout.trim(),says,kind)
+   assert.equal(git(remote,'show','main:NOW.md'),'before',`${kind}: main is untouched`)
+   assert.match(git(remote,'for-each-ref','--format=%(refname:short)'),/^main\nsteward\/\d{4}-\d{2}-\d{2}$/,`${kind}: the work is kept on its branch either way`)
+  }
+  // The real script, from only the directories the publisher checks out.
+  const checkout=steps.find(s=>s.with?.path==='.steward').with
+  assert.equal(checkout['sparse-checkout-cone-mode'],true)
+  for(const dir of checkout['sparse-checkout'].trim().split('\n')){mkdirSync(dirname(join(box,'.steward',dir)),{recursive:true});cpSync(dir,join(box,'.steward',dir),{recursive:true})}
+  const covers=name=>spawnSync(process.execPath,['.steward/scripts/steward/bot-merger-covers.mjs',...name],{cwd:box,encoding:'utf8'})
+  const fleet=parseYaml(readFileSync('state/fleet.yaml','utf8')).repos
+  assert.ok(fleet.some(r=>r.canon_sync===false)&&fleet.some(r=>r.canon_sync!==false),'The fleet holds both kinds')
+  for(const r of fleet)for(const name of [r.name,...(r.aliases||[])]){const got=covers([name]);assert.equal(got.stderr,'');assert.equal(got.status,r.canon_sync===false?1:0,name)}
+  for(const unknown of [['no-such-repository'],[]])assert.equal(covers(unknown).status,1,'A name the fleet does not hold is not covered')
+ }finally{rmSync(box,{recursive:true,force:true})}
+}
 const root=mkdtempSync(join(tmpdir(),'docs-steward-workflow-'))
 try{
  mkdirSync(join(root,'.steward'));mkdirSync(join(root,'bin'))
@@ -117,6 +150,7 @@ try{
     // A verdict step never fails the job: a failed guard sends the run to the fallback instead.
     assert.equal(result.status,0,`${step.name} records a verdict rather than failing`)
     assert.match(readFileSync(output,'utf8'),status===0?/verdict=ok/:/verdict=fallback/,`${step.name} sends a failed guard to the fallback`)
+    if(step.id==='verdict')assert.match(readFileSync(output,'utf8'),status===0?/^merger=yes$/m:/^merger=no$/m,'The publisher learns whether the bot merger works here')
    }else assert.equal(result.status,status===0?0:1,`${step.name} must preserve success/failure without printing its diagnostics`)
    assert.doesNotMatch(result.stdout+result.stderr+readFileSync(summary,'utf8'),new RegExp(marker),'Neither stdout, stderr nor summary may disclose source diagnostic content')
    if(step===validationStep){const actualArgs=readFileSync(args,'utf8');assert.equal(actualArgs.includes('--strict'),event!=='push','Pushes validate schema while explicit dry runs also inspect freshness')}
