@@ -362,7 +362,9 @@ jobs:
           sparse-checkout: |
             docs/steward
             scripts/steward
+            scripts/lib
             config
+            state
           sparse-checkout-cone-mode: true
 
       - uses: actions/setup-node@v4
@@ -381,12 +383,38 @@ jobs:
           git config user.email "noreply@anthropic.com"
           git am --committer-date-is-author-date .steward/in/*.patch
 
+      - name: Replay onto main if it moved during the run
+        # The harness's nightly jobs commit to main while the steward writes, so
+        # the push was refused and good work went to the fallback on 14, 15, 16
+        # and 22 December 2026. Only git runs here, and nothing is pushed. A
+        # change to the same lines leaves the commits where they were: the push
+        # is refused and the run falls back, as before.
+        id: replay
+        env:
+          BEFORE: ${{ needs.steward.outputs.before }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BASE="$BEFORE"
+          git fetch --quiet "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+          TIP="$(git rev-parse FETCH_HEAD)"
+          if [ "$TIP" != "$BEFORE" ]; then
+            if git rebase --quiet "$TIP"; then
+              BASE="$TIP"
+              echo "main moved during the run; replayed the steward's commits onto it." >> "$GITHUB_STEP_SUMMARY"
+            else
+              git rebase --abort
+              echo "main moved during the run and changed the same lines." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+
       - name: Validate before publishing
         # Re-run here, from ai-harness's validator only: the write job's verdict
         # can send a run to the fallback, never vouch for it on its own.
         id: verdict
         env:
-          BEFORE: ${{ needs.steward.outputs.before }}
+          BEFORE: ${{ steps.replay.outputs.base }}
           REPO_NAME: ${{ needs.steward.outputs.name }}
           UPSTREAM: ${{ needs.steward.outputs.verdict }}
         run: |
@@ -394,13 +422,20 @@ jobs:
           mkdir -p .steward/in
           verdict="$UPSTREAM"
           if ! node .steward/scripts/steward/validate.mjs . --strict --since "$BEFORE" --fleet .steward/docs/steward/fleet.json --repo "$REPO_NAME" > .steward/publish-validate.log 2>&1; then
-            verdict=fallback; echo "validator failed at publish" >> .steward/in/guard-reasons.txt
+            verdict=fallback
+            # What it found goes with the branch, which holds the same text; this log stays bare.
+            # Indented after a blank line, a pull request shows it as code and notifies nobody.
+            { echo "validator failed at publish"; echo; grep '^- ' .steward/publish-validate.log | head -n 20 | sed 's/^- /    /'; } >> .steward/in/guard-reasons.txt
           fi
           echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+          # Asked here because the next step holds a write token.
+          merger=no; node .steward/scripts/steward/bot-merger-covers.mjs "$REPO_NAME" > /dev/null 2>&1 && merger=yes
+          echo "merger=$merger" >> "$GITHUB_OUTPUT"
 
       - name: Publish to main, or to the fallback branch
         env:
           VERDICT: ${{ steps.verdict.outputs.verdict }}
+          MERGER: ${{ steps.verdict.outputs.merger }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -416,6 +451,14 @@ jobs:
           # request from it when this token cannot (runbook Step 6).
           git commit --allow-empty -q -m "docs(steward): $(date -u +%F) needs review" -m "$REASONS"
           git push --force "$REMOTE" "HEAD:refs/heads/$BRANCH"
-          gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --title "docs(steward): $(date -u +%F) needs review" --body "$REASONS" \
-            || echo "::warning::The pull request could not be opened; scripts/merge-bot-prs.mjs opens it from the branch's commit message."
           echo "Fallback: $BRANCH." >> "$GITHUB_STEP_SUMMARY"
+          if gh pr create --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --title "docs(steward): $(date -u +%F) needs review" --body "$REASONS"; then exit 0; fi
+          # A second run on one day finds its pull request already open.
+          if [ -n "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[].number' 2>/dev/null)" ]; then exit 0; fi
+          if [ "$MERGER" = "yes" ]; then
+            echo "::warning::The pull request could not be opened; scripts/merge-bot-prs.mjs opens it from the branch's commit message."
+            exit 0
+          fi
+          # The bot merger does not work here, so a green run would hide that nothing landed.
+          echo "::error::Tonight's documentation is on $BRANCH, not on main, and no pull request shows it. The branch's last commit says why."
+          exit 1

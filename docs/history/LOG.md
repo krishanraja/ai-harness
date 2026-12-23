@@ -5,6 +5,16 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-23
+
+- rolled from NOW.md: ai-observatory is in the canon sync and the docs steward list, on the same terms as ghostwriter, and stays out of the repository administration publisher until Krish accepts it there by name. (2026-12-21)
+
+- rolled from NOW.md: Added `.claude/hooks/harness-command-guard.mjs`, a log-only PreToolUse guard on Bash with five rails (fetch-to-exec, raw-disk-op, catastrophic-delete, force-push-main, send-endpoint), wired into ai-harness's own settings, with tests in `scripts/guard/test-command-guard.mjs` run by docs-steward-checks. Proposal: docs/proposals/2026-12-21-command-guard.md. (2026-12-21)
+
+- rolled from NOW.md: The owner pause covers both Heartside repository administration routes. The publisher skips them before GitHub access and reports the reason. Existing branches remain intact. (2026-12-21)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: red systems" (docs/proposals/2026-12-20-auditor-blind-spot-red-systems.md). (2026-12-20)
+
 ## 2026-12-21
 
 - corrected: four items `NOW.md` still listed as waiting on Krish were already settled: the engine-instruction paragraph (approved 2026-11-14), File routing (approved 2026-11-14), cold outbound not routed to Instantly (#233, merged 2026-11-14) and `tool-router` (Ruling, Krish, 2026-10-29).

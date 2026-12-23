@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   observationId, extractRulings, rulingKey, seenRulingKeys, parseAuditReport, standingKey,
-  parseReconcileReport, bootstrapStanding, updateStanding, proposalRows,
+  parseReconcileReport, bootstrapStanding, updateStanding, proposalRows, waitingQuotes,
 } from './lib/observe-parse.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -41,6 +41,15 @@ for (const f of readdirSync(ledgerDir).filter((f) => f.endsWith('.jsonl')).sort(
 const sample = [live.find((r) => r.source === 'commit'), live.find((r) => r.source === 'audit'), live.find((r) => r.source === 'canary')].filter(Boolean)
 test('three live ledger rows still hash to their stored ids', sample.length === 3 && sample.every((r) => observationId(r) === r.id))
 test('the observer source no longer carries a NUL byte', !readFileSync(join(HARNESS, 'scripts/observe.mjs')).includes(0))
+
+// waiting lists
+const waitingDoc = ['## Where it is right now', '- Not on the list, so never read.', '', '## What is next and what is waiting on Krish', '', '- Next: too soon to be waiting.', '- Waiting on Krish: the first waiting line.', '- Hold: the second waiting line.', '- short', '', '## Read next', '- docs/NORTH_STAR.md is not on the list.'].join('\n')
+const openLines = waitingQuotes(waitingDoc, { isPrivate: false })
+test('a public repository keeps its waiting lines word for word', JSON.stringify(openLines) === JSON.stringify(['the first waiting line.', 'Hold: the second waiting line.']))
+test('a private repository gives nothing', waitingQuotes(waitingDoc, { isPrivate: true }).length === 0)
+test('a repository whose privacy was not read counts as private', waitingQuotes(waitingDoc).length === 0)
+test('a public file with no list or an empty list gives nothing', !waitingQuotes('# NOW', { isPrivate: false }).length && !waitingQuotes('## What is next and what is waiting on Krish\n\n## Read next', { isPrivate: false }).length)
+test('the observer passes each repository\'s privacy on', /const \{ branch, isPrivate \} = await gh\.defaultBranch\(name\)/.test(readFileSync(join(HARNESS, 'scripts/observe.mjs'), 'utf8')) && /waitingQuotes\(now\.text, \{ isPrivate \}\)/.test(readFileSync(join(HARNESS, 'scripts/observe.mjs'), 'utf8')) && /isPrivate: r\.private !== false/.test(readFileSync(join(HARNESS, 'scripts/lib/github.mjs'), 'utf8')))
 
 // rulings
 const twoRulings = [

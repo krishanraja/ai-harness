@@ -139,7 +139,10 @@ if (!exists('NOW.md')) {
 } else {
   const text = read('NOW.md')
   const lines = text.split(/\r?\n/)
-  if (lines.length > 200) fail(`NOW.md: ${lines.length} lines, limit is 200. Link to the state doc instead of restating it.`)
+  // `wc -l` counts line ends, one fewer than the pieces here, and wc is all the steward has. On four
+  // nights in December 2026 it cut mindmake's page to a measured 200 and was refused for "201 lines".
+  const count = lines.length - 1
+  if (count >= 200) fail(`NOW.md: ${count} lines by wc -l, and it must be under 200 (199 at most). Link to the state doc instead of restating it.`)
   if (EM_DASH.test(text)) {
     const at = lines.findIndex((l) => EM_DASH.test(l)) + 1
     fail(`NOW.md: em dash at line ${at}`)

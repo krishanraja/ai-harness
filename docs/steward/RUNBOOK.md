@@ -69,15 +69,18 @@ There is work if any of these is true: the digest lists at least one commit
 since `head` that touched something outside the steward's own files; the
 validator failed on the way in (`.steward/validation-before.log`);
 `.steward/now-audit.md` lists a finding; the workflow folded a closeout note
-(`.steward/fold.log`, and `NOW.md` differs from `HEAD`);
+(`.steward/fold.log`, and `NOW.md` differs from `HEAD`), or the digest lists one
+waiting in a repository with no fold script;
 `NOW.md` has "What changed recently" bullets older than 30 days; the digest
 lists a stale stamp, an unlabelled duplicate, or two files claiming current.
 
 If none is true, append a "no change" line to the job summary and stop.
 
 If the only change is new commits with no documentation consequence (a
-refactor, a test, a dependency bump), update `head` and `as_of` in NOW.md
-and commit that alone. That commit is the proof an agent relies on that the
+refactor, a test, a dependency bump), update `head`, `as_of` and the date in
+the "Where it is right now (as of YYYY-MM-DD)" heading in NOW.md, and commit
+that alone. The heading and `as_of` always carry the same date; the validator
+fails a run that moves only one of them. That commit is the proof an agent relies on that the
 file is current at that sha.
 
 ### Step 3: reconcile the repo's own documents
@@ -126,6 +129,14 @@ working tree. Commit those removals with your work; they are the one deletion
 the steward makes. A note the fold reports as malformed stays for a person and
 goes in the job summary.
 
+A repository with no fold script gets no fold, and the digest says so under
+"Closeout notes waiting". Fold those by hand: write what is still true into
+`NOW.md`, keep its one "Next" line on the step that matters most, then delete
+the note in the same commit. Where the repository keeps folded notes in its
+history (`<history>/now-notes/`), move the note there instead, with the
+three-line banner on top (`SCHEMA.md` section 3): the validator refuses one
+without it, and mindmake's run of 23 December 2026 lost a night's work to that.
+
 Then fix every finding in `.steward/now-audit.md`, written before this run by
 `scripts/steward/audit-now.mjs` against the limits in `config/now-audit.json`
 (Ruling, Krish, 2026-10-28: regular objective audits so NOW.md never fills with
@@ -142,7 +153,8 @@ three days reaches Krish's digest.
 
 Per `SCHEMA.md`. Roll every "What changed recently" bullet older than 30 days
 into the LOG under its date with `rolled from NOW.md:`. Set `head` to the
-last non-steward commit and `as_of` to today. Write the Mindmake section for
+last non-steward commit, and set both `as_of` and the date in the "Where it is
+right now" heading to today. Write the Mindmake section for
 the buyer, not for the engineer: what this proves, what story it carries,
 which objection it answers.
 
@@ -185,12 +197,29 @@ your diff must pass them. A single failure sends the run to the fallback.
 5. Read the diff of NOW.md and the LOG once more for em dashes, invented
    numbers, and claims with no pointer.
 
+You cannot run the validator, so check these four yourself before you commit.
+Each one refused a night of mindmake's work in December 2026.
+
+- `wc -l NOW.md` says 199 or less. 200 is refused.
+- The LOG's `## YYYY-MM-DD` headings only go back in time down the page. A new
+  entry goes on top, and a bullet rolled from an earlier day goes in that day's
+  place.
+- The North Star check line stops at `holds.`, or reads
+  `recalibration proposed. <why>`. Where a closeout note says more, keep only
+  that much. Where it says neither, keep the line `NOW.md` already has.
+- Every file you moved into history starts with the three-line banner.
+
+If `main` moved during the run, the publish job first replays your commits onto
+it and validates the result there.
+
 Fallback (the publish job does it): the commits go to a branch
-`steward/YYYY-MM-DD` with a commit whose body names the failing guard, and a
-pull request titled `docs(steward): YYYY-MM-DD needs review`. The workflow's
+`steward/YYYY-MM-DD` with a commit whose body names the failing guard and lists
+what the validator found, and a pull request titled `docs(steward): YYYY-MM-DD needs review`. The workflow's
 token cannot always open the pull request, and the harness's bot merger
-(`scripts/merge-bot-prs.mjs`) then opens it with that commit message. Nothing
-is ever forced onto main.
+(`scripts/merge-bot-prs.mjs`) then opens it with that commit message. The
+merger works only where the canon sync goes. In any other repository the run
+fails and names the branch, because a green run would hide that nothing landed.
+Nothing is ever forced onto main.
 
 ### Step 7: commit and push
 

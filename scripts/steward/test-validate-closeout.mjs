@@ -10,6 +10,7 @@ import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const VALIDATE = resolve(dirname(fileURLToPath(import.meta.url)), 'validate.mjs')
+const DIGEST = resolve(dirname(fileURLToPath(import.meta.url)), 'digest.mjs')
 const dir = mkdtempSync(join(tmpdir(), 'steward-closeout-'))
 // Commit dates are pinned so the fixed as_of below never goes stale with the calendar.
 const g = (...a) => execFileSync('git', a, { cwd: dir, encoding: 'utf8', env: { ...process.env, GIT_AUTHOR_DATE: '2026-10-22T10:00:00Z', GIT_COMMITTER_DATE: '2026-10-22T10:00:00Z' } }).trim()
@@ -69,11 +70,26 @@ try {
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): recalibration proposed. Wholesale now leads revenue.')); g('commit', '-qam', 'Close out the session')
   assert.equal(run('--strict').status, 0, 'a session that updated NOW.md with its work leaves it current')
 
+  // The steward measures with wc -l, so the validator reports that count, and 199 is the most that passes.
+  const sized = (n) => { const page = now(head, '2026-10-22'); return page.replace('Building.\n', 'Building.\n'.repeat(1 + n - (page.split('\n').length - 1))) }
+  for (const [n, passes] of [[199, true], [200, false]]) {
+    put('NOW.md', sized(n)); assert.equal(Number(execFileSync('wc', ['-l'], { input: sized(n), encoding: 'utf8' })), n)
+    const got = run().stderr
+    if (passes) assert.equal(got, ''); else assert.match(got, new RegExp(`NOW\\.md: ${n} lines by wc -l, and it must be under 200 \\(199 at most\\)`))
+  }
+
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): fine')); g('commit', '-qam', 'Bad line')
   assert.match(run().stderr, /is not "- North Star check/)
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): holds.\n- North Star check (2026-10-21): holds.')); g('commit', '-qam', 'Two lines')
   assert.match(run().stderr, /more than one "North Star check" line/)
   put('NOW.md', now(head, '2026-10-22')); g('commit', '-qam', 'Fix')
+
+  // A run that moves as_of and leaves the heading's date fails, so the digest it reads names both
+  // (internal-auditor's nightly run went to the fallback on this, 2026-12-22).
+  put('NOW.md', now(head, '2026-10-22').replace('as_of: 2026-10-22', 'as_of: 2026-10-23'))
+  assert.match(run().stderr, /heading must carry as_of 2026-10-23/)
+  assert.match(execFileSync(process.execPath, [DIGEST, dir], { encoding: 'utf8' }), /as_of: 2026-10-23\n- "Where it is right now" heading date: 2026-10-22\. .*change both together/)
+  put('NOW.md', now(head, '2026-10-22'))
 
   // The fold: a closeout note folded into NOW.md is the one file the steward may delete (2026-11-12: every run that
   // folded notes was reported failed after its commit landed). A note deleted with NOW.md untouched, or any other
@@ -88,6 +104,23 @@ try {
   g('rm', '-q', 'now-notes/2026-10-22-a.md'); g('commit', '-qm', 'docs(steward): drop a note')
   assert.match(run('--since', unfolded).stderr, /now-notes\/2026-10-22-a.md was deleted/, 'a note deleted without being folded is a deletion')
   g('reset', '-q', '--hard', unfolded)
+
+  // A repository with no fold script gets no fold, so the digest names the notes and what the validator needs of a
+  // fold by hand (mindmake moved seven notes to its history without the banner and lost the night's work, 2026-12-23).
+  const digest = () => execFileSync(process.execPath, [DIGEST, dir], { encoding: 'utf8' })
+  assert.match(digest(), /## Closeout notes waiting\n\n- now-notes\/2026-10-22-a\.md\n\nThis repository has no fold script.*\nThen delete each note/)
+  const banner = '> **Historical.** Archived 2026-10-22 by the docs steward. Not current guidance.\n> Replaced by: `NOW.md`\n> Reason: closeout note, folded into `NOW.md`.\n\n'
+  put('docs/history/now-notes/2026-10-21-b.md', `${banner}Status: B.\n`); g('add', '-A'); g('commit', '-qm', 'Keep a folded note')
+  const kept = g('rev-parse', 'HEAD'), moved = 'docs/history/now-notes/2026-10-22-a.md'
+  assert.match(digest(), /Then move each note to `docs\/history\/now-notes\/`.* three-line Historical banner/)
+  g('mv', 'now-notes/2026-10-22-a.md', moved); put('NOW.md', now(head, '2026-10-22').replace('- 2026-10-22: started.', '- 2026-10-22: started.\n- 2026-10-22: A.')); g('add', '-A'); g('commit', '-qm', 'docs(steward): fold by hand')
+  assert.match(run('--since', kept).stderr, /now-notes\/2026-10-22-a\.md: no Historical banner/)
+  put(moved, `${banner}Status: A.\nNext: B.\nNorth Star check (2026-10-22): holds.\n`); g('commit', '-qam', 'docs(steward): label it')
+  assert.equal(run('--since', kept).status, 0, run('--since', kept).stderr)
+  assert.doesNotMatch(digest(), /Closeout notes waiting/, 'nothing waits once the notes are folded')
+  g('reset', '-q', '--hard', unfolded); put('.claude/hooks/harness-closeout.mjs', '')
+  assert.match(digest(), /The workflow folds these before you start/); rmSync(join(dir, '.claude'), { recursive: true })
+
   g('rm', '-q', 'now-notes/2026-10-22-a.md', 'docs/OLD.md'); g('commit', '-qm', 'Tidy')
 
   const before = g('rev-parse', 'HEAD')
@@ -103,4 +136,4 @@ try {
   assert.equal(run('--fleet', fleetPath, '--repo', 'X-OLD').status, 0, 'the name finds it, ignoring case')
   assert.match(run('--fleet', fleetPath, '--repo', 'someone-else').stderr, /no entry named "someone-else"/)
 } finally { rmSync(dir, { recursive: true, force: true }) }
-console.log('STEWARD CLOSEOUT OK: session freshness, automation ignored, one North Star check line, folded closeout notes the only deletion, North Star never steward-written, renamed repositories found by alias')
+console.log('STEWARD CLOSEOUT OK: session freshness, automation ignored, one North Star check line, folded closeout notes the only deletion, notes no script folds named with their rule, North Star never steward-written, renamed repositories found by alias')

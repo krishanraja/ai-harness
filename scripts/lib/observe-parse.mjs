@@ -235,3 +235,25 @@ export function proposalRows(pulls, knownIds) {
   }
   return rows
 }
+
+const WAITING_HEAD = /^##\s+What is next and what is waiting on Krish\s*$/m
+
+/**
+ * The waiting lines the ledger keeps from one NOW.md. Pure. Only a public
+ * repository gives any. One whose privacy was not read counts as private.
+ */
+export function waitingQuotes(text, { isPrivate = true } = {}) {
+  if (isPrivate) return []
+  const at = text.search(WAITING_HEAD)
+  if (at === -1) return []
+  const quotes = []
+  for (const line of text.slice(at).split('\n').slice(1)) {
+    if (/^##\s/.test(line)) break
+    const m = line.match(/^-\s+(?:\*\*)?Waiting on Krish(?:\*\*)?[^:]*:\s*(.+)$/i) || line.match(/^-\s+(.+)$/)
+    if (!m) continue
+    const quote = m[1].replace(/\s+/g, ' ').trim()
+    if (quote.length < 12 || /^Next:/i.test(quote)) continue
+    quotes.push(quote.slice(0, 400))
+  }
+  return quotes
+}
