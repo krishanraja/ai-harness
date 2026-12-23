@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- the banned font list and its exception test are in krish-design, and any repository can call one shared check that fails a pull request adding a banned font. (2026-12-23)
 - Krish accepted legibility-worker by name on 2026-12-23, so it is in the canon sync and the docs steward list. It stays out of the repository administration publisher, which he was not asked about. (2026-12-23)
 - The docs steward's validator now reports `NOW.md`'s length as `wc -l` counts it, the only counter the steward has. It used to say one more, so on 17, 18, 19 and 20 December the steward cut mindmake's page to a measured 200, was refused for "201 lines", and the night's work was lost. What passes is unchanged: 199 lines at most. Runbook Step 6 now lists the four things that have refused a night, for the steward to check before it commits, and a fallback branch's message lists what the validator found instead of only "validator failed". Repositories pinned to an older workflow get the fuller message with their next pin; the rest holds everywhere from tonight. (2026-12-23)
 - A docs steward night that lands nowhere is red. When its work goes to a `steward/YYYY-MM-DD` branch, no pull request can be opened and the bot merger does not work in that repository, the publish job fails and names the branch (`scripts/steward/bot-merger-covers.mjs` reads `state/fleet.yaml`, as the merger does). That is true of mindmake, fractionl-circle, contentarchives and the retired mm-ctrl. From 10 to 23 December mindmake's documentation missed main on 11 of 14 nights and contentarchives' on 13, every run green. The three that still run nightly call the workflow at `@main`, so it holds from tonight. (2026-12-23)
@@ -43,6 +44,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-23 Krish banned Instrument Serif and the common AI fonts, kept room for a common font used in an uncommon way, and ruled that ventures must not look alike.
 - 2026-12-22 The steward's publish job now replays its commits onto a moved main (#424), and the watchdog separates a judge panel that said no from one that broke (#419), after nightly steward runs fell back to a branch on 14, 15, 16 and 22 December.
 - 2026-12-21 Four guards were green or red for the wrong reason: #339, #365 and #402 all arrived with a failing test caused by the change they proposed, #282 stayed open after its repository was exact, and an expired fleet credential would have read as a quiet night.
 - 2026-12-12 activity reports now cover work or a personal project only; a private session reports nothing (#387, #388), narrowing the contract's exemption.
@@ -56,7 +58,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): Add a routing case or description fix for `verification-trigger-005`, the one Codex failure of 2026-12-21, then review that evidence so the interrupted run's stash can go. Done when a Codex canary record shows 0 failures.
+- Next (2026-12-23): add the `font-rule` job to each repository's pull request workflow, then design each venture's own type system one at a time, Make Your Mind Up first.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
