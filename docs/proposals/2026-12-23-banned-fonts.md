@@ -10,14 +10,20 @@ Status: ruled. Rulings (Krish):
 
 - `skills/krish-design/references/fonts.json`: the never, banned and watch lists. The only copy.
 - `skills/krish-design/references/fonts.md`: the rule, the exception test drawn from the two Mindmake pages, and each venture's own type system.
-- `skills/krish-design/SKILL.md`: two anti-defaults in section 6. The dossier template no longer asks for Fraunces and JetBrains Mono, both of which it used to prescribe.
+- `skills/krish-design/SKILL.md`: two anti-defaults in section 6. The dossier template keeps its serif and mono pairing and its JetBrains Mono, and no longer prescribes Fraunces.
 - `scripts/fonts/font-rule.mjs` and `.github/workflows/font-rule.yml`: a check any repository calls from its pull requests. It compares the pull request with its base and fails only on an added use.
 
 ## How the lists were drawn
 
-Research on 2026-12-22 counted independent sources that name a font as an AI default: measured site cohorts, detectors' code, published lists and Anthropic's own notes. Three or more sources is banned, fewer is watch. Inter has 16, Space Grotesk 14, Fraunces 11, Instrument Serif 10, Geist 9.
+Research on 2026-12-22 counted independent sources that name a font as an AI default: measured site cohorts, detectors' code, published lists and Anthropic's own notes. Three or more sources is banned, fewer is watch, and a font on the line with contested evidence went to watch. The count for each font and every page read are in `fonts.json` under `evidence`, not here, so this file never becomes a second copy of the lists.
 
-Newsreader, JetBrains Mono and Geist Mono sat on or near the line with contested evidence, so they are on watch. Archivo and Figtree are named by one list Krish shared on 2026-12-23 and little else; Archivo is also the plain text face on the two pages he holds up as the good example, so both are on watch.
+## What it costs
+
+One check of under a minute on each pull request. Krish is asked once per venture when its type system is settled, which he asked for, and otherwise only when lettering is itself the idea.
+
+## After the first judge run
+
+The panel found the list membership repeated here, no review date, no source list, an exception a session could write by itself, and two allowances of which the skill named one. Each is fixed: one source with its evidence and a review date, a taste ledger id on every exception and a notice on the pull request that adds one, and both allowances in the skill.
 
 ## What it does not change
 

@@ -1,11 +1,11 @@
 # Fonts: what is banned, and how a common font earns its place
 
-The lists live in `fonts.json` beside this file and nowhere else. `scripts/fonts/font-rule.mjs` reads them and fails a pull request that adds a banned font to any repository that calls it.
+The lists, the evidence for each ban and the date they were last reviewed live in `fonts.json` beside this file, the only source. Any font named elsewhere, here included, is an example and never says which list it is on. `scripts/fonts/font-rule.mjs` reads the lists and fails a pull request that adds a banned font to any repository that calls it.
 
 ## The rule
 
 1. **Never:** Instrument Serif. No exception (Krish, 2026-12-22: "Instrument Serif is the first font, totally banned").
-2. **Banned by default:** the `banned` list. These are the faces AI tools reach for, each named by at least three independent sources in the December 2026 research. Do not add one to anything Krish or an engine produces: a site, app, email, video, caption, card, deck, document or prompt that asks for one.
+2. **Banned by default:** the `banned` list. These are the faces AI tools reach for, each named by at least three independent sources. Do not add one to anything Krish or an engine produces: a site, app, email, video, caption, card, deck, document or prompt that asks for one.
 3. **Watch:** the `watch` list is allowed. Its evidence is thin or contested. Do not reach for one as the answer to "not Inter"; have a reason that belongs to the venture.
 4. **Already in use:** a banned font that is live today stays until that venture has a replacement Krish approved on a rendered picture. List it under `current_until_replaced` in that repository's `font-rule.json` so its daily work goes on, and delete it from there when the replacement lands. The rule changes no look by itself.
 
@@ -24,10 +24,13 @@ A font on the `banned` list may be used when all three hold:
 ```json
 { "current_until_replaced": [],
   "exceptions": [{ "font": "Poppins", "files": ["public/art/title.js"], "does": "what the letters do, in one line",
-                   "approved_on": "2026-12-23", "words": "his exact words" }] }
+                   "approved_on": "2026-12-23", "words": "his exact words",
+                   "taste_report": "the report_id report_to_taste_engine gave for those words" }] }
 ```
 
-Never write an entry without his words. The check refuses an incomplete one, and refuses Instrument Serif in any.
+Never write an entry without his words. Send them to `report_to_taste_engine` first and record the id it returns, so the approval can be read back from his own ledger. The check refuses an incomplete entry, refuses Instrument Serif in any, and puts a notice on the pull request naming every entry it adds, so none arrives unseen.
+
+He is asked for this only when a venture's type system is settled (once each) or when a piece of lettering is itself the idea (rare). Nothing else waits on him: any font off the banned list needs no approval from this rule.
 
 ## Every venture has its own type system
 
@@ -38,5 +41,7 @@ Krish, 2026-12-23: "I don't want every single one of my ventures to look the sam
 - Control Center is its own tool. It is never the template for a venture.
 
 ## Changing the lists
+
+The lists describe a habit of AI tools, so they age. After the `review_by` date in `fonts.json` the check still works but says the list is due: a session redoes the count, updates `evidence` and both dates, and proposes what moved.
 
 Krish decides. A session proposes, with the sources that name the font. A font that starts turning up everywhere moves from `watch` to `banned` the same way.

@@ -3564,12 +3564,12 @@ skill_sections:
   - id: krish-design.3-narrative-flow-document
     file: skills/krish-design/SKILL.md
     heading: "3. Narrative flow: document templates"
-    text_sha: "bac4155825fb"
+    text_sha: "16fcf27122d0"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-23-banned-fonts.md"
-      sha256: "9DB1F86F5C961A4467C7D7AE3824711A1230F99F3D067EB10372AAAC4766A970"
+      sha256: "B7C433FED524219EDE67BF4CD22A29BAD7FDF05290090A996E6CD6C49D4BF004"
     history:
       - text_sha: "82a8e28bbd38"
         valid_until: "2026-12-23"
@@ -3598,12 +3598,12 @@ skill_sections:
   - id: krish-design.6-anti-defaults-what
     file: skills/krish-design/SKILL.md
     heading: "6. Anti-defaults: what gets rejected on sight"
-    text_sha: "84c903ceab81"
+    text_sha: "8e951be60357"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-23-banned-fonts.md"
-      sha256: "9DB1F86F5C961A4467C7D7AE3824711A1230F99F3D067EB10372AAAC4766A970"
+      sha256: "B7C433FED524219EDE67BF4CD22A29BAD7FDF05290090A996E6CD6C49D4BF004"
     history:
       - text_sha: "d712d1a85a88"
         valid_until: "2026-12-23"

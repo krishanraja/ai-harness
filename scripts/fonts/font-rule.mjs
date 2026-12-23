@@ -121,8 +121,8 @@ export function readOwn(text) {
     if (never(e?.font)) own.errors.push(`${at}: ${e.font} has no exception.`)
     else if (!banned(e?.font)) own.errors.push(`${at}: "${e?.font}" is not a banned font, so it needs no exception.`)
     else if (!Array.isArray(e.files) || !e.files.length || e.files.some((f) => typeof f !== 'string' || /^\*+(\/\*+)*$/.test(f))) own.errors.push(`${at}: name the exact files, not the whole repository.`)
-    else if (!String(e.does ?? '').trim() || !String(e.words ?? '').trim() || !/^\d{4}-\d{2}-\d{2}$/.test(e.approved_on ?? '')) own.errors.push(`${at}: needs "does", "approved_on" and Krish's exact "words".`)
-    else own.entries.push({ font: banned(e.font), res: e.files.map(globRe) })
+    else if (!String(e.does ?? '').trim() || !String(e.words ?? '').trim() || !/^\d{4}-\d{2}-\d{2}$/.test(e.approved_on ?? '') || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(e.taste_report ?? '')) own.errors.push(`${at}: needs "does", "approved_on", Krish's exact "words" and the "taste_report" id they were filed under.`)
+    else own.entries.push({ font: banned(e.font), res: e.files.map(globRe), key: JSON.stringify(e), note: `${banned(e.font)} in ${e.files.join(', ')}, approved ${e.approved_on}, taste report ${e.taste_report}` })
   }
   return own
 }
@@ -148,7 +148,8 @@ export function check(repo, base, head) {
       if (left) old.set(key(u), left - 1); else added.push(u)
     }
   }
-  return { errors, added, was: a, now: b }
+  const before = new Set(readOwn(showOrNull(repo, base, 'font-rule.json')).entries.map((e) => e.key))
+  return { errors, added, approvals: entries.filter((e) => !before.has(e.key)).map((e) => e.note), was: a, now: b }
 }
 
 function selfTest() {
@@ -177,11 +178,12 @@ function selfTest() {
   is('comment', f('a.css', '/* font-family: Inter */ h1{font-family:Anton}'), [])
   is('prose', f('README.md', 'font-family: Inter'), [])
   is('marked list', f('a.ts', "const fonts = ['Inter'] // font-rule: names only"), [])
-  is('exception complete', readOwn('{"exceptions":[{"font":"Poppins","files":["a.js"],"does":"x","approved_on":"2026-12-23","words":"yes"}]}').errors, [])
+  is('exception complete', readOwn('{"exceptions":[{"font":"Poppins","files":["a.js"],"does":"x","approved_on":"2026-12-23","words":"yes","taste_report":"0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"}]}').errors, [])
   is('exception without words', readOwn('{"exceptions":[{"font":"Poppins","files":["a.js"],"does":"x","approved_on":"2026-12-23"}]}').errors.length, 1)
-  is('exception for everything', readOwn('{"exceptions":[{"font":"Poppins","files":["**"],"does":"x","approved_on":"2026-12-23","words":"yes"}]}').errors.length, 1)
+  is('exception without a ledger id', readOwn('{"exceptions":[{"font":"Poppins","files":["a.js"],"does":"x","approved_on":"2026-12-23","words":"yes"}]}').errors.length, 1)
+  is('exception for everything', readOwn('{"exceptions":[{"font":"Poppins","files":["**"],"does":"x","approved_on":"2026-12-23","words":"yes","taste_report":"0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"}]}').errors.length, 1)
   is('the one never is never current', readOwn('{"current_until_replaced":["Instrument Serif"]}').errors.length, 1) // font-rule: names only
-  is('exception for the one never', readOwn('{"exceptions":[{"font":"Instrument Serif","files":["a.js"],"does":"x","approved_on":"2026-12-23","words":"yes"}]}').errors.length, 1) // font-rule: names only
+  is('exception for the one never', readOwn('{"exceptions":[{"font":"Instrument Serif","files":["a.js"],"does":"x","approved_on":"2026-12-23","words":"yes","taste_report":"0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"}]}').errors.length, 1) // font-rule: names only
   const dir = mkdtempSync(join(tmpdir(), 'font-rule-'))
   try {
     const put = (p, s) => { mkdirSync(dirname(join(dir, p)), { recursive: true }); writeFileSync(join(dir, p), s) }
@@ -190,13 +192,15 @@ function selfTest() {
     put('a.css', 'h1{font-family:Poppins}'); const one = commit()
     put('a.css', 'p{color:red}'); put('b.css', 'h1{font-family:Poppins}'); const moved = commit()
     put('c.css', 'h2{font-family:Poppins}'); const more = commit()
-    put('font-rule.json', '{"exceptions":[{"font":"Poppins","files":["c.css"],"does":"x","approved_on":"2026-12-23","words":"yes"}]}'); const approved = commit()
+    put('font-rule.json', '{"exceptions":[{"font":"Poppins","files":["c.css"],"does":"x","approved_on":"2026-12-23","words":"yes","taste_report":"0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f"}]}'); const approved = commit()
     put('d.css', 'h3{font-family:Poppins}'); const again = commit()
     put('font-rule.json', '{"current_until_replaced":["Poppins"]}'); const current = commit()
     put('font-rule.json', '{"current_until_replaced":["Lato"]}'); const smuggled = commit()
     is('moving a use passes', check(dir, one, moved).added.length, 0)
     is('adding a use fails and is named', check(dir, one, more).added.some((u) => u.file === 'c.css'), true)
     is('an approved use passes', check(dir, one, approved).added.length, 0)
+    is('a new approval is named', check(dir, one, approved).approvals.length, 1)
+    is('an old approval is not', check(dir, approved, again).approvals.length, 0)
     is('an approved use hides nothing else', check(dir, one, again).added.some((u) => u.file === 'd.css'), true)
     is('a current font may still be used', check(dir, one, current).added.length + check(dir, one, current).errors.length, 0)
     is('a font not in use cannot be called current', check(dir, one, smuggled).errors.length, 1)
@@ -219,7 +223,9 @@ function main() {
   }
   const base = flag('--base')
   if (!base) { console.error('font-rule: give --base <ref>, --report or --self-test'); return 2 }
-  const { errors, added } = check(repo, base, head)
+  const { errors, added, approvals } = check(repo, base, head)
+  if (new Date().toISOString().slice(0, 10) > LISTS.review_by) console.log(`::notice::The banned font list was last reviewed on ${LISTS.reviewed} and is due a review.`)
+  for (const a of approvals) console.log(`::warning file=font-rule.json::This adds an approved use of a banned font: ${a}. Check it against Krish's taste ledger.`)
   for (const e of errors) console.log(`::error file=font-rule.json::${e}`)
   for (const u of added.slice(0, 40)) console.log(`::error file=${u.file}${u.line ? `,line=${u.line}` : ''}::${u.font} is banned: ${u.text}`)
   if (errors.length || added.length) {
