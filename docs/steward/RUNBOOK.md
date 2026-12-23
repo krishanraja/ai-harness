@@ -204,8 +204,10 @@ Fallback (the publish job does it): the commits go to a branch
 `steward/YYYY-MM-DD` with a commit whose body names the failing guard, and a
 pull request titled `docs(steward): YYYY-MM-DD needs review`. The workflow's
 token cannot always open the pull request, and the harness's bot merger
-(`scripts/merge-bot-prs.mjs`) then opens it with that commit message. Nothing
-is ever forced onto main.
+(`scripts/merge-bot-prs.mjs`) then opens it with that commit message. The
+merger works only where the canon sync goes. In any other repository the run
+fails and names the branch, because a green run would hide that nothing landed.
+Nothing is ever forced onto main.
 
 ### Step 7: commit and push
 
