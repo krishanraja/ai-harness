@@ -3,153 +3,228 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseYaml } from './lib/yaml.mjs'
+import { describeCorrectionGap, describeInstall, exitFor, nextStep, statusText } from './lib/operator-status.mjs'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
 const OUTPUT = join(ROOT, 'CURRENT.md')
-const CHECK = process.argv.includes('--check')
-
-const registry = parseYaml(readFileSync(join(ROOT, 'state/skill-registry.yaml'), 'utf8'))
-
-const esc = (value) => String(value ?? 'unknown').replaceAll('|', '\\|')
-const relative = (value) => String(value ?? '').replaceAll('\\', '/')
-const release = registry.latest_approved_release
-const deployments = registry.surface_deployments || {}
-const provisionalOverlays = registry.provisional_overlays || []
-
-function readCanary(evidence) {
-  if (!evidence || !String(evidence).startsWith('state/canaries/')) return null
-  const path = join(ROOT, relative(evidence))
-  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null
+const args = process.argv.slice(2)
+const CHECK = args.includes('--check')
+const STATUS = args.includes('--status')
+const help = 'Use --status [--json] [--case <id> [--compare <submission-or-run-directory>]] for read-only inspection, --check to verify CURRENT.md, or no flags to render.'
+if (args.length === 1 && args[0] === '--help') { console.log(help); process.exit(0) }
+const at = args.indexOf('--case')
+const compare = args.indexOf('--compare')
+const caseId = at < 0 ? undefined : args[at + 1]
+if (new Set(args).size !== args.length || (at >= 0 && !/^[a-z0-9][a-z0-9-]*$/.test(caseId || '')) ||
+    (compare >= 0 && (!caseId || !args[compare + 1] || args[compare + 1].startsWith('-'))) ||
+    args.some((arg, i) => !(STATUS ? ['--status','--json','--case','--compare'].includes(arg) ||
+      (at >= 0 && i === at + 1) || (compare >= 0 && i === compare + 1) : arg === '--check'))) {
+  console.error(help)
+  process.exit(2)
 }
 
-const localRows = []
-const cloudRows = []
-for (const [surface, deployment] of Object.entries(deployments)) {
-  const row = {
-    surface,
-    release: deployment.release_id,
-    parity: deployment.per_skill_hashes_exact
-      ? `${deployment.per_skill_hashes_exact}/${deployment.installed_skill_count} exact`
-      : 'cloud inventory only',
-    status: deployment.status,
-    evidence: Array.isArray(deployment.evidence) ? deployment.evidence[0] : deployment.evidence,
+let registry, evidence, isRelease
+try {
+  ;({ registry, isRelease } = await import('./lib/canary-sheet.mjs'))
+  const { releaseEvidence, compareFollowUp } = await import('./lib/release-evidence.mjs')
+  evidence = releaseEvidence({ snapshot: !STATUS, caseId })
+  if (STATUS) {
+    const { measure, readCorrectionInputs } = await import('./north-star.mjs')
+    const now = new Date().toISOString()
+    const inputs = readCorrectionInputs(ROOT)
+    const { week, current, reason } = measure(inputs.rows, { ...inputs, today: now.slice(0, 10), now })
+    if (caseId) {
+      const { traceClientFailure } = await import('./lib/learning-evidence.mjs')
+      for (const client of evidence.clients) {
+        const trace = traceClientFailure({ root: ROOT, rows: inputs.rows, release: evidence.release, client, caseId, asOf: now.slice(0, 10) })
+        if (!trace) continue
+        client.learning = trace
+        if (trace.status === 'invalid') {
+          evidence.issues.push(`${client.surface} has conflicting or incomplete learning evidence.`)
+          evidence.status = 'invalid'
+        }
+      }
+    }
+    evidence.corrections = { week, current, reason: describeCorrectionGap(reason) }
+    if (current === null && ['blocked', 'degraded'].includes(inputs.localMiner?.status)) {
+      const { REASONS } = await import('./heartbeat-reasons.mjs')
+      const code = inputs.localMiner.reason
+      evidence.corrections.minerReason = typeof code === 'string' && code.startsWith('miner-') && Object.hasOwn(REASONS, code)
+        ? code : 'Miner check'
+    }
+    if (compare >= 0) {
+      evidence.comparison = compareFollowUp(evidence, args[compare + 1], new Date(now))
+      if (evidence.comparison.status === 'invalid') {
+        evidence.issues.push(`Follow-up declined. ${evidence.comparison.reason}`)
+        evidence.status = 'invalid'
+      }
+    }
+    if (current == null && evidence.status === 'passed') evidence.status = 'incomplete'
+    const text = args.includes('--json') ? JSON.stringify(evidence, null, 2) + '\n'
+      : statusText(evidence, process.stdout.columns || Number(process.env.COLUMNS) || 80)
+    process.stdout.write(text)
+    process.exitCode = exitFor[evidence.status]
   }
-  if (surface.endsWith('-cloud')) cloudRows.push(row)
-  else localRows.push(row)
+} catch (error) {
+  const message = error.code === 'UNKNOWN_CASE'
+    ? 'Unknown or ambiguous case. Use a full ID such as --case verification-trigger-005. List selected cases with node scripts/canaries.mjs --sheet.'
+    : 'Cannot verify the release or evaluation. Preserve the inputs and compare the registry and evaluation files with Git.'
+  if (STATUS && args.includes('--json')) console.log(JSON.stringify({ schema_version: 1, status: 'invalid', issues: [message] }))
+  else console.error(message)
+  process.exit(2)
 }
 
-const canaryRows = localRows.map((row) => {
-  const report = readCanary(row.evidence)
-  return report ? { surface: row.surface, verdict: report.verdict, failures: report.failures || [], path: row.evidence } : null
-}).filter(Boolean)
+if (!STATUS) render()
+function render() {
+  const esc = (value) => String(value ?? 'unknown').replaceAll('|', '\\|')
+  const release = registry.latest_approved_release
+  const deployments = registry.surface_deployments || {}
+  const provisionalOverlays = registry.provisional_overlays || []
+  const failed = evidence.clients.find((row) => row.route === 'failed')
+  const detail = failed?.details.find((d) => d.failed)
+  const credentialText = readFileSync(join(ROOT, 'state/credential-exposure-2026-09-12.md'), 'utf8')
+  const credentialStatus = (credentialText.match(/^Status:\s*(.+)$/m)?.[1]?.trim() || 'unknown').replace(/[.]+$/, '')
 
-const credentialText = readFileSync(join(ROOT, 'state/credential-exposure-2026-09-12.md'), 'utf8')
-const credentialStatus = (credentialText.match(/^Status:\s*(.+)$/m)?.[1]?.trim() || 'unknown').replace(/[.]+$/, '')
+  const lines = []
+  const out = (line = '') => lines.push(line)
 
-const lines = []
-const out = (line = '') => lines.push(line)
-
-out('<!-- Generated by scripts/render-current-state.mjs. Do not hand-edit. -->')
-out('# Current harness state')
-out()
-out('This is the only committed human-readable statement of live harness state. It is rendered from the machine-owned evidence named below. `README.md`, architecture documents, dated reports and chat history are explanatory or historical, never current-state authorities.')
-out()
-out(`Rendered from registry reconciliation date **${registry.last_reconciled}**.`)
-out()
-out('## Release authority')
-out()
-out(`- Latest approved release: **${release.release_id}** (${release.tag})`)
-out(`- Immutable and published: **${release.immutable === true && release.published === true ? 'yes' : 'no'}**, ${release.published_at}`)
-out(`- Release source commit: \`${release.source_commit}\``)
-out(`- Manifest SHA-256: \`${release.manifest_sha256}\``)
-out(`- Release: ${release.release_url}`)
-out(`- Current deployment verdict: **${registry.deployed_release.status}**`)
-if (provisionalOverlays.length) {
-  out(`- Provisional single-surface overlays: **${provisionalOverlays.length}**. These are not durable releases.`)
-}
-out()
-out('Repository HEAD and open pull requests are volatile and must not be cached here. Read them live with `git rev-parse HEAD` and `gh pr list --state open`. Main may legitimately be newer than the latest immutable release.')
-out()
-if (provisionalOverlays.length) {
-  out('## Provisional overlays')
+  out('<!-- Generated by scripts/render-current-state.mjs. Do not hand-edit. -->')
+  out('# Current harness state')
   out()
-  out('| Surface | Overlay | Skills | Status | Next gate |')
-  out('|---|---|---|---|---|')
-  for (const overlay of provisionalOverlays) {
-    out(`| ${esc(overlay.surface)} | ${esc(overlay.release_id)} | ${esc((overlay.skills || []).join(', '))} | ${esc(overlay.status)} | ${esc(overlay.next_gate)} |`)
+  out(`**${evidence.status.toUpperCase()}** · ${release.release_id} · Saved client evidence`)
+  out()
+  for (const issue of evidence.issues) out(`- **Invalid evidence** · ${issue}`)
+  if (detail) {
+    out(`**${failed.surface}** matched \`${detail.id}\` on **${detail.matches} of ${detail.attempts.length} attempts** on ${failed.date}.`)
+    out()
+    const reads = detail.attempts.map((a) => a.loaded.join(' + ') || a.outcome).join(' → ')
+    out(`Expected ${detail.shouldTrigger ? '' : 'no load of '}\`${detail.skill}\`. Observed \`${reads}\`.`)
+    out()
+  }
+  out(`**Next** · ${nextStep(evidence)}`)
+  out()
+  out('Run `node scripts/render-current-state.mjs --status` for the current job clocks, Git comparison and last closed week. See the [operator guide](docs/harness/MACHINE-JOB.md).')
+  out()
+  out('## Client evidence')
+  out()
+  out('| Client | Recorded install | Routing | Evidence |')
+  out('|---|---|---|---|')
+  for (const row of evidence.clients) {
+    const proof = [
+      row.install.path && `[Install](${row.install.path})`,
+      row.run?.path && `[Run](${row.run.path})`,
+      row.report && `[Client](${row.report})`,
+    ].filter(Boolean).join(' · ')
+    out(`| ${row.name} | ${describeInstall(row, true)} | **${row.route}**${row.gaps ? ` · ${row.gaps} gap${row.gaps === 1 ? '' : 's'}` : ''} | ${proof || 'Awaiting current release'} |`)
   }
   out()
-  out('An overlay proves only the named surface and evidence. It must not be called a harness upgrade until it is merged, published as an immutable approved release, installed on each in-scope surface, and canaried there.')
+  out('An install receipt describes recorded bytes. Only the named client can show what it loaded. A sync heartbeat dates a job. It cannot clear a routing failure.')
   out()
-}
-out('## Surface state')
-out()
-out('| Surface | Release | Integrity evidence | Status |')
-out('|---|---|---|---|')
-for (const row of [...localRows, ...cloudRows]) out(`| ${esc(row.surface)} | ${esc(row.release)} | ${esc(row.parity)} | ${esc(row.status)} |`)
-out()
-out('A local hash match proves installed bytes only. It does not prove client discovery, routing or behavior. Cloud names and dates are inventory evidence, not byte parity.')
-out()
-out('## Behavioral evidence')
-out()
-if (!canaryRows.length) out('- No committed live canary reports are linked by the deployment registry.')
-for (const row of canaryRows) {
-  out(`- **${row.surface}: ${row.verdict}.** [Evidence](${relative(row.path)}).`)
-  for (const failure of row.failures) out(`  - ${failure}`)
-}
-for (const row of localRows.filter((item) => item.status?.includes('manual-canary-required'))) {
-  out(`- **${row.surface}: manual-required.** This client has no supported headless invocation evidence.`)
-}
-out()
-out('## Machine clocks')
-out()
-out('Read `state/heartbeats.json` directly for the latest timestamps, job status and reported release. Heartbeats change independently of documentation and are deliberately not copied into this file.')
-out()
-out('A heartbeat status proves the scheduled job ran; it does not override deployment or behavioral evidence. A silent or old secondary-machine heartbeat means unavailable or stale, not failed. Each machine updates itself from an immutable release when it is online; the mounted drive is not a deployment channel.')
-out()
-out('## Other open gates')
-out()
-out(`- Credential exposure lifecycle: **${credentialStatus}**. See [the lifecycle record](state/credential-exposure-2026-09-12.md). Containment is not provider-side revocation.`)
-out('- Claude Cloud and Perplexity remain supervised account surfaces until their personal catalogues expose trustworthy inventory, upload and rollback APIs.')
-out('- GitHub repository controls are a live account-plan fact. Check them through the GitHub API; do not rely on dated setup instructions.')
-out()
-out('## Start the next session')
-out()
-out('1. Read this file, then `state/skill-registry.yaml`, `state/heartbeats.json`, and the linked failing canary reports.')
-out('2. Run `git status --short`, `git rev-parse HEAD`, `git log -8 --oneline`, and `gh pr list --state open` for live repository state.')
-out('3. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/Test-Harness.ps1` before changing canon or release state.')
-out('4. Treat every recorded failure as evidence. Correct the lowest owning layer and create a new release; never rewrite an immutable release or its report.')
-out()
-out('## Authority order')
-out()
-out('1. Live target readback for volatile external state.')
-out('2. `state/skill-registry.yaml` for releases and deployments.')
-out('3. `state/heartbeats.json` and linked machine/canary records for observed execution.')
-out('4. Canonical contracts for durable policy.')
-out('5. This generated rendering for human handoff.')
-out('6. README, architecture and dated narrative documents for explanation and history.')
-out()
+  for (const row of evidence.clients) {
+    out(`- **${row.surface}: ${row.route}.** ${row.cases ? `${row.cases} cases on ${row.date}.` : row.route === 'manual-required' ? 'A manual check is needed.' : 'No verified current client report.'}`)
+    for (const failure of row.failures) out(`  - ${failure}`)
+  }
+  out()
+  out('This is the committed handoff. For changes since the recorded checks, read the sources below.')
+  out()
+  out('## Release authority')
+  out()
+  const changed = release.changed_skills
+  const baseline = registry.previous_published_release?.release_id
+  out(`- Latest approved release: **${release.release_id}** (${release.tag})`)
+  if (Array.isArray(changed)) {
+    out(`- Changed skills in the registry: ${changed.length ? changed.map((name) => '`' + name + '`').join(', ') : 'none listed'}`)
+  }
+  if (isRelease(baseline)) {
+    out(`- [Previous release ${baseline}](https://github.com/krishanraja/ai-harness/releases/tag/harness-${baseline}) · [Check the installed baseline before rollback](docs/harness/MACHINE-JOB.md#interrupted-install-or-rollback).`)
+  }
+  out(`- Immutable and published: **${release.immutable === true && release.published === true ? 'yes' : 'no'}**, ${release.published_at}`)
+  out(`- Release source commit: \`${release.source_commit}\``)
+  out(`- Manifest SHA-256: \`${release.manifest_sha256}\``)
+  out(`- Release: ${release.release_url}`)
+  if (provisionalOverlays.length) {
+    out(`- Provisional single-surface overlays: **${provisionalOverlays.length}**. These are not durable releases.`)
+  }
+  out()
+  out('Repository HEAD and open pull requests are volatile and must not be cached here. Read them live with `git rev-parse HEAD` and `gh pr list --state open`. Main may legitimately be newer than the latest immutable release.')
+  out()
+  if (provisionalOverlays.length) {
+    out('## Provisional overlays')
+    out()
+    out('| Surface | Overlay | Skills | Status | Next gate |')
+    out('|---|---|---|---|---|')
+    for (const overlay of provisionalOverlays) {
+      out(`| ${esc(overlay.surface)} | ${esc(overlay.release_id)} | ${esc((overlay.skills || []).join(', '))} | ${esc(overlay.status)} | ${esc(overlay.next_gate)} |`)
+    }
+    out()
+    out('An overlay proves only the named surface and evidence. It must not be called a harness upgrade until it is merged, published as an immutable approved release, installed on each in-scope surface, and canaried there.')
+    out()
+  }
+  out('## Cloud inventory')
+  out()
+  out('| Catalog | Recorded release | Inventory status |')
+  out('|---|---|---|')
+  for (const id of evidence.cloud) {
+    const row = deployments[id]
+    out(`| ${esc(id)} | ${esc(row.release_id)} | ${esc(row.status)} |`)
+  }
+  out()
+  out('Cloud names and dates document inventory. They provide no proof of installed bytes or behavior.')
+  out()
+  out('## Machine clocks')
+  out()
+  out('Read `state/heartbeats.json` directly for the latest timestamps, job status and reported release. Heartbeats change independently of documentation and are deliberately not copied into this file.')
+  out()
+  out('A heartbeat status proves the scheduled job ran; it does not override deployment or behavioral evidence. A silent or old secondary-machine heartbeat means unavailable or stale, not failed. Each machine updates itself from an immutable release when it is online; the mounted drive is not a deployment channel.')
+  out()
+  out('## Other open gates')
+  out()
+  out(`- Credential exposure lifecycle: **${credentialStatus}**. See [the lifecycle record](state/credential-exposure-2026-09-12.md). Containment is not provider-side revocation.`)
+  out('- Claude Cloud and Perplexity remain supervised account surfaces until their personal catalogues expose trustworthy inventory, upload and rollback APIs.')
+  out('- GitHub repository controls are a live account-plan fact. Check them through the GitHub API; do not rely on dated setup instructions.')
+  out()
+  out('## Start the next session')
+  out()
+  out('1. Read this file, then `state/skill-registry.yaml`, `state/heartbeats.json`, and the linked failing canary reports.')
+  out('2. Run `git status --short`, `git rev-parse HEAD`, `git log -8 --oneline`, and `gh pr list --state open` for live repository state.')
+  out('3. Run `pwsh -NoProfile -File scripts/Test-Harness.ps1` before changing canon or release state.')
+  out('4. Treat every recorded failure as evidence. Correct the lowest owning layer and create a new release; never rewrite an immutable release or its report.')
+  out()
+  out('## Authority order')
+  out()
+  out('1. Live target readback for volatile external state.')
+  out('2. `state/skill-registry.yaml` for releases and deployments.')
+  out('3. `state/heartbeats.json` and linked machine/canary records for observed execution.')
+  out('4. Canonical contracts for durable policy.')
+  out('5. This generated rendering for human handoff.')
+  out('6. README, architecture and dated narrative documents for explanation and history.')
+  out()
 
-const rendered = lines.join('\n')
-if (CHECK) {
-  const current = existsSync(OUTPUT) ? readFileSync(OUTPUT, 'utf8') : ''
-  if (current !== rendered) {
-    console.error('CURRENT.md is stale. Run node scripts/render-current-state.mjs and commit the result.')
-    process.exit(1)
+  const rendered = lines.join('\n')
+  if (evidence.issues.length) {
+    for (const issue of evidence.issues) console.error(issue)
+    console.error('Preserve the original evidence. Compare it with the approved release before retrying.')
+    process.exitCode = 2
   }
-  const docFailures = []
-  const read = (path) => readFileSync(join(ROOT, path), 'utf8')
-  if (/^## Current status$/m.test(read('README.md'))) docFailures.push('README.md duplicates generated current state.')
-  if (/^Status:\s*`harness-v/m.test(read('architecture/CROSS_CLIENT_RELEASE_SYSTEM.md'))) docFailures.push('Architecture document caches a current release.')
-  if (!read('AGENTS.md').includes('Read `CURRENT.md` first')) docFailures.push('AGENTS.md does not route new sessions to CURRENT.md.')
-  if (!read('docs/harness/OPEN-ON-KRISH.md').includes('Historical handoff, superseded')) docFailures.push('Dated handoff is not labelled historical.')
-  if (docFailures.length) {
-    for (const failure of docFailures) console.error(failure)
-    process.exit(1)
+  if (CHECK) {
+    const current = existsSync(OUTPUT) ? readFileSync(OUTPUT, 'utf8') : ''
+    if (current !== rendered) {
+      console.error('CURRENT.md is stale. Run node scripts/render-current-state.mjs and commit the result.')
+      process.exit(1)
+    }
+    const docFailures = []
+    const read = (path) => readFileSync(join(ROOT, path), 'utf8')
+    if (/^## Current status$/m.test(read('README.md'))) docFailures.push('README.md duplicates generated current state.')
+    if (/^Status:\s*`harness-v/m.test(read('architecture/CROSS_CLIENT_RELEASE_SYSTEM.md'))) docFailures.push('Architecture document caches a current release.')
+    if (!read('AGENTS.md').includes('Read `CURRENT.md` first')) docFailures.push('AGENTS.md does not route new sessions to CURRENT.md.')
+    if (!read('docs/harness/OPEN-ON-KRISH.md').includes('Historical handoff, superseded')) docFailures.push('Dated handoff is not labelled historical.')
+    if (docFailures.length) {
+      for (const failure of docFailures) console.error(failure)
+      process.exit(1)
+    }
+    if (!evidence.issues.length) console.log(`CURRENT.md matches ${release.release_id}. Saved client status is ${evidence.status}.`)
+  } else {
+    writeFileSync(OUTPUT, rendered)
+    console.log(`Rendered CURRENT.md for ${release.release_id}.`)
   }
-  console.log(`CURRENT.md matches ${release.release_id} and committed surface evidence.`)
-} else {
-  writeFileSync(OUTPUT, rendered)
-  console.log(`Rendered CURRENT.md for ${release.release_id}.`)
 }

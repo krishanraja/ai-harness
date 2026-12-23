@@ -93,6 +93,15 @@ const run = (args, mode = '', bin = fake) => spawnSync(process.execPath, [SCRIPT
   env: { ...process.env, CODEX_THREAD_BIN: bin, FAKE_MODE: mode }, encoding: 'utf8', timeout: 30000,
 })
 
+// A URL-encoded pathname used to bypass main and silently exit 0.
+const encoded = join(dir, 'Codex helper é #100%.mjs')
+writeFileSync(encoded, readFileSync(SCRIPT))
+const missing = spawnSync(process.execPath, [encoded, 'read', 'absent', '--home', home], {
+  env: { ...process.env, CODEX_THREAD_BIN: fake }, encoding: 'utf8', timeout: 30000,
+})
+test('a path containing spaces, Unicode, # and % preserves a missing-session failure',
+  missing.status === 1 && !missing.stdout && /no session file for absent/.test(missing.stderr))
+
 let r = run(['open', 'first message'])
 test('open prints the thread id and Codex\'s reply', r.status === 0 && /thread T1/.test(r.stdout) && /direct reply/.test(r.stdout))
 

@@ -80,6 +80,13 @@ data = snapshot(); run(data).jobs[0].conclusion = 'failure'
 assert.equal(row(report(data), 'central-checks').status, 'failed')
 data = snapshot(); run(data).status = 'in_progress'; run(data).jobs[0].status = 'in_progress'
 assert.equal(row(report(data), 'central-checks').status, 'running')
+data = snapshot(); delete run(data).jobs[0].status
+assert.equal(row(report(data), 'central-checks').status, 'unverified', 'A missing job status is not evidence of work in progress')
+data = snapshot(); run(data).status = 'PRIVATE_SENTINEL'
+assert.equal(row(report(data), 'central-checks').status, 'unverified', 'A malformed workflow status cannot certify a passing job')
+assert.ok(!JSON.stringify(report(data)).includes('PRIVATE_SENTINEL'))
+data = snapshot(); run(data).jobs = [null]
+assert.equal(row(report(data), 'central-checks').status, 'unverified', 'A damaged job list must not suppress all other checks')
 data = snapshot(); run(data).run_started_at = '2026-10-18T08:00:00.000Z'; run(data).jobs[0].status = 'in_progress'
 assert.equal(row(report(data), 'central-checks').status, 'overlong')
 data = snapshot(); data.workflows['harness-steward.yml:schedule'].status = 'inaccessible'
@@ -104,6 +111,52 @@ data = week([daily(42, '2026-10-17T02:00:00.000Z', 'failure', 'skipped')])
 assert.equal(row(report(data, config), 'central-proposals').status, 'failed', 'With no run of its own in view, a blocked run still reads failed')
 data = week([daily(43, '2026-10-18T11:00:00.000Z', 'success', 'skipped'), daily(41, '2026-10-01T01:00:00.000Z', 'success', 'success')])
 assert.equal(row(report(data, config), 'central-proposals').status, 'stale', 'A weekly job not run for over a week is overdue')
+
+// An earlier success is still inside its grace period. The latest scheduled
+// run is complete and shows that the job it owed never executed.
+const skipped = daily(44, at, 'success', 'skipped')
+skipped.jobs[0].conclusion = 'skipped'
+const prior = daily(43, '2026-10-17T11:00:00Z', 'success', 'success')
+data = week([prior, skipped])
+const missed = row(report(data, config), 'central-checks')
+assert.equal(missed.status, 'missing', 'Yesterday cannot certify a skipped daily job')
+assert.equal(missed.reason, 'scheduled-job-skipped')
+assert.equal(missed.last_run_at, at)
+assert.equal(missed.run_id, skipped.id)
+const rerun = { ...prior, run_attempt: 2, run_started_at: at }
+assert.equal(row(report(week([skipped, rerun])), 'central-checks').status, 'missing', 'A rerun from yesterday cannot mask a skipped job')
+assert.equal(row(report(week([prior, { ...prior, jobs: [] }])), 'central-checks').reason, 'conflicting-run-history')
+assert.equal(row(report(week([prior, structuredClone(prior)])), 'central-checks').status, 'healthy')
+assert.equal(watchdogVerdict(report(data, config)).exit_code, 1)
+assert.equal(row(report(data, config), 'central-proposals').status, 'healthy', 'A weekly job was not due after one day')
+assert.equal(row(report(week([prior, { ...skipped, jobs: [] }])), 'central-checks').reason, 'scheduled-job-missing')
+assert.equal(row(report(week([prior, { ...skipped, jobs: [], jobs_complete: false }])), 'central-checks').status, 'partial')
+assert.equal(row(report(week([prior, { ...skipped, created_at: '2026-10-18T07:59:59Z', run_started_at: '2026-10-18T07:59:59Z' }])), 'central-checks').status, 'healthy', 'Before cadence minus grace an extra run is not due')
+assert.equal(row(report(week([prior, { ...skipped, created_at: '2026-10-18T08:00:00Z', run_started_at: '2026-10-18T08:00:00Z' }])), 'central-checks').status, 'missing', 'The first due second counts')
+data.workflows['harness-steward.yml:schedule'].runs.push(daily(45, '2026-10-18T11:15:00Z', 'success', 'skipped'))
+assert.equal(row(report(data, config), 'central-checks').run_id, 45, 'The later successful run recovers the job')
+
+const localSync = full.jobs.find((job) => job.id === 'optional-local-sync')
+const localAt = (ageSeconds) => new Date(Date.parse(now) - ageSeconds * 1000).toISOString()
+const limit = localSync.cadence_seconds + localSync.grace_seconds
+for (const [last_run, status, outcome] of [
+  [localAt(limit), 'ok', 'healthy'], [localAt(limit + 1), 'ok', 'stale'], [localAt(-301), 'ok', 'unverified'],
+  ['invalid', 'ok', 'unverified'], [at, 'invalid', 'unverified'], [at, 'degraded', 'partial'], [at, 'blocked', 'failed'],
+]) {
+  data = snapshot()
+  data.evidence.heartbeats.value[localSync.heartbeat_key] = { last_run, status }
+  const checked = report(data)
+  assert.equal(row(checked, localSync.id).status, outcome)
+  assert.equal(checked.central.status, 'healthy', 'An optional local clock does not gate central work')
+}
+config = production()
+config.jobs.push(structuredClone(full.jobs.find((job) => job.id === 'central-observation')))
+data = snapshot()
+run(data).jobs.push({ name: 'observe', status: 'completed', conclusion: 'success' })
+data.evidence.heartbeats.value.observer = { last_run: at, status: 'blocked' }
+assert.equal(row(report(data, config), 'central-observation').status, 'failed', 'An explicit failure beats a fresh timestamp')
+data.evidence.heartbeats.value.observer = { last_run: at }
+assert.equal(row(report(data, config), 'central-observation').status, 'healthy', 'Existing observer records have no status word')
 
 // A conditional step inside a matrix job is proved by its own conclusion in the jobs API.
 config = manifest(); config.jobs.push(structuredClone(full.jobs.find((job) => job.id === 'central-native-title-replay')))
@@ -219,6 +272,14 @@ assert.equal(row(report(data, config), 'central-repository-administration').stat
 config = manifest(); config.jobs.push(structuredClone(full.jobs.find((job) => job.id === 'central-fresh-context')))
 const prRun = (id, branch, conclusion, jobs) => ({ id, event: 'pull_request', head_branch: branch, status: 'completed', conclusion, created_at: at, run_started_at: at, head_sha: sha, jobs_complete: true, jobs })
 const matrix = (conclusion) => ['content-engine', 'AEO-Engine'].flatMap((r) => ['orientation', 'iteration'].map((k) => ({ name: `fresh-context (${r}, ${k})`, status: 'completed', conclusion })))
+for (const missing of ['skipped', 'duplicate']) {
+  const legs = matrix('success')
+  if (missing === 'skipped') legs[3].conclusion = 'skipped'
+  else legs[3] = legs[2]
+  data = snapshot()
+  data.workflows['repository-administration.yml:pull_request'] = { status: 'available', state: 'active', history_complete: true, runs: [prRun(31, 'harness/brain-repository-administration-fixture', 'success', legs)] }
+  assert.equal(row(report(data, config), 'central-fresh-context').status, 'partial', `A ${missing} matrix leg is not a fourth completed check`)
+}
 data = snapshot(); data.workflows['repository-administration.yml:pull_request'] = { status: 'available', state: 'active', history_complete: true, runs: [prRun(31, 'claude/one-live-board', 'failure', matrix('skipped'))] }
 assert.equal(row(report(data, config), 'central-fresh-context').status, 'never-started', "Another branch's failed run is not this job's upstream failure")
 data.workflows['repository-administration.yml:pull_request'].runs.push({ ...prRun(30, 'harness/brain-repository-administration-2026-11-01', 'success', matrix('success')), created_at: old, run_started_at: old })

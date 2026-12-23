@@ -4,7 +4,9 @@ Canonical source for Krish Raja's cross-client AI operating contract, personaliz
 
 ## What it does for Krish
 
-The harness is the brain structure of Krish's AI second brain: one operating contract, one routing contract and 35 skills, shipped identically to every AI that works for him, so a ruling he types once is learned everywhere and checked by hash on every copy. Of his three jobs it serves organise the mundane: its [North Star](docs/NORTH_STAR.md) number is the corrections he had to give twice in a week, driven to zero, and every correction never repeated is attention handed back for taste, rooms and the passions Ikigai rule 8 protects. Where that number stands, and the one next step that moves it, are at the top of [`NOW.md`](NOW.md); start there and push on that step first. The neighbours table (`skills/krish-principles/references/capabilities.md`) brings the creative specialists in at the right moment, and `docs/proposals/2026-11-29-the-second-brain.md` maps every repository to its job.
+Krish wants to give a correction once and see it hold across clients. The harness packages 35 skills with a common operating and routing contract. Each installation needs a file comparison. Each client needs its own test of what actually loaded.
+
+The [North Star](docs/NORTH_STAR.md) is zero repeat corrections in a week by 15 February 2027. A missing source leaves the count unknown. Check [CURRENT.md](CURRENT.md) for release evidence and [NOW.md](NOW.md) for priorities. The [specialist guide](skills/krish-principles/references/capabilities.md) explains which skill to bring in. [The second brain](docs/proposals/2026-11-29-the-second-brain.md) maps each repository to its job.
 
 **This repository is public.** Anything committed here is readable by anyone and indexed permanently, so nothing in it is private. Krish chose to publish his ikigai, venture objectives, pricing and revenue here and in `krishanraja/control-center` (Ruling, Krish, 2026-10-05). control-center has been private since 2026-10-15; what it still publishes is `KRISH.md` and `PORTFOLIO.md`, at https://controlcenter.krishraja.com/api/canon/KRISH.md and beside it. Two limits still hold: no credentials, secret names or infrastructure identifiers, and no other person's personal details.
 
@@ -14,7 +16,16 @@ Who Krish is (his locked purpose, decision rules, the one queue in which his pro
 
 ## Start here
 
-Read `CURRENT.md` first. It is generated from the registry, heartbeats, deployment records, and live canary evidence. `NOW.md` is the longer narrative maintained by the documentation steward; it is not the live operational authority.
+Open [CURRENT.md](CURRENT.md) for the saved release and the next check. For the latest evidence in this checkout, run the read-only status command from the repository root with Node 24 and Git history available.
+
+```sh
+node scripts/render-current-state.mjs --status
+node scripts/render-current-state.mjs --status --case verification-trigger-005
+```
+
+The exit code is intentional. `1` means a recorded failure, `2` invalid evidence or arguments, `3` incomplete coverage and `0` passed checks. Check the client that failed even if the sync clock is healthy. Add `--json` for structured results. The [operator guide](docs/harness/MACHINE-JOB.md) covers inspection, recovery and rollback. [NOW.md](NOW.md) describes the broader work.
+
+For an unknown weekly count, use `node scripts/inspect-miner.mjs`. It reads one local Git revision, reports the last job and each source's latest observation, and leaves private state alone. [Compare private copies on the machine](docs/harness/MACHINE-JOB.md#recover-a-missing-week) when the ledger cannot explain the gap.
 
 ## Design
 
@@ -33,40 +44,42 @@ Read `CURRENT.md` first. It is generated from the registry, heartbeats, deployme
 
 Dynamic operational facts are retrieved from their live sources. They are not copied into skill bodies merely to make the harness feel complete.
 
-## Validate
+## Validate a change
+
+Use PowerShell 7, Node 24 and Git from the repository root. Run each command separately and stop on any nonzero exit. These checks validate the contracts and generated files, then exercise client reports, correction history, interrupted jobs and recovery with fixtures.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\Test-Harness.ps1
+pwsh -NoProfile -File ./scripts/Test-Harness.ps1
+node scripts/render.mjs --check
+node scripts/render-current-state.mjs --check
+node scripts/validate-release-coherence.mjs
+node scripts/test-canary-evidence.mjs
+node scripts/test-learning-evidence.mjs
+node scripts/test-miner-recovery.mjs
+pwsh -NoProfile -File ./scripts/Invoke-HarnessSync.ps1 -SelfTest
 ```
 
-The validator checks portable frontmatter, names, description limits, the 500-line main-file limit, reference integrity, UI metadata, duplicate manifests, required held-out suites, standalone package paths, CTRL stage numbering, adapter contracts, and high-confidence secret patterns.
+Keep `-SelfTest` on the last command. A normal sync can install skills and submit evidence. A passing fixture says nothing about which skill a live client chose.
 
-## Build a preview release
+## Preview packages and an installation plan
+
+In a clean checkout, build into a new temporary directory. In the same PowerShell session, plan against an unused target. The example leaves installed skills alone.
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\Build-HarnessRelease.ps1 -ReleaseId preview
+$preview = Join-Path ([IO.Path]::GetTempPath()) ("harness-" + [guid]::NewGuid())
+pwsh -NoProfile -File ./scripts/Build-HarnessRelease.ps1 -ReleaseId preview -OutputDirectory $preview
+if ($LASTEXITCODE -ne 0) { throw 'Preview build failed' }
+pwsh -NoProfile -File ./scripts/Install-HarnessRelease.ps1 `
+  -ManifestPath (Join-Path $preview 'release-preview.json') `
+  -TargetSkillsDirectory (Join-Path $preview 'trial/skills') -SurfaceId preview
 ```
 
-The builder requires a clean Git tree, validates first, then creates deterministic `.skill` archives and a release manifest containing the source commit, full source-skill SHA-256, manifest SHA-256, artifact SHA-256, and working-tree state. `-AllowDirtyPreview` exists only for testing the tooling and must not be used as release evidence.
+Expect a plan with missing skills for the empty target. The installer checks the manifest, archive paths, package hashes and extracted trees. Reusing a directory containing the same release's artifacts stops the build. A dirty preview cannot serve as release evidence.
 
-## Plan or install a verified local release
+For an existing installation, [plan against the last complete deployment record](docs/harness/MACHINE-JOB.md#plan-from-a-verified-baseline). Preserve unexplained edits. [Recover an interrupted run](docs/harness/MACHINE-JOB.md#interrupted-install-or-rollback) before retrying.
 
-`Install-HarnessRelease.ps1` defaults to a non-mutating plan. It verifies the clean release manifest, package hashes, archive paths, and extracted full-directory hashes before reporting exact, known-baseline replacement, explicitly reconciled replacement, unreconciled drift, and missing skills. `-Apply` refuses every unknown drift before mutation. A differing directory may be replaced only when it still matches the named prior deployment record or a release-bound reconciliation record matches both its current hash and the candidate hash. Approved replacements are backed up, installed, hash-verified, recorded, and transactionally rolled back on failure.
+## What a merge releases
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\Install-HarnessRelease.ps1 `
-  -ManifestPath C:\path\to\release-v2026.08.05.1.json `
-  -TargetSkillsDirectory C:\Users\krish\.claude\skills `
-  -SurfaceId claude-code-user `
-  -ExpectedDeploymentRecordPath C:\path\to\prior\deployment-record.json
-```
+After validation passes on `main`, [automatic release](.github/workflows/harness-auto-release.yml) compares `skills/` and `contract/templates/canon-block.md` with the last release. Changes there trigger a [repeat build, installer test, immutable publication and registration](.github/workflows/release.yml). An approved release becomes eligible for automatic installation on the PCs. Review this effect before merging.
 
-GitHub validation runs on pull requests and `main`. A tag matching `harness-vYYYY.MM.DD.N` creates an immutable GitHub Release after another validation and repeat-build proof. Neither workflow installs or enables a client.
-
-## Release boundary
-
-A build does not install or publish anything. Local directory-link changes, Claude cloud uploads, enable/disable actions, credential changes, and external publication require their own explicit approval and verification.
-
-See `architecture/CROSS_CLIENT_RELEASE_SYSTEM.md` for the governed automatic release and self-correction system. GitHub validation, immutable releases, local reconciliation, live canaries, heartbeat evidence, and controlled observation capture are active. Cloud catalogue uploads remain supervised because the personal catalogues expose no suitable unattended API.
-
-Current release and surface status deliberately do not appear here. Run `node scripts/render-current-state.mjs --check` and read `CURRENT.md`.
+Check [the release and each client separately](docs/harness/MACHINE-JOB.md#after-a-release). A skill archive excludes the repository adapter and helper scripts. Cloud uploads remain supervised. See the [cross-client design](architecture/CROSS_CLIENT_RELEASE_SYSTEM.md) for the full approval and rollback process.

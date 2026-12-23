@@ -23,6 +23,85 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $script:ArtifactHashAlgorithm = 'sha256-path-nul-file-sha256-ordinal-v1'
+$script:inputHashes = @{}
+
+function Read-InstallEvidence {
+    param([string]$Path, [string]$Label)
+
+    # A replaced manifest or withdrawn ruling invalidates the plan. Do not
+    # echo JSON parser diagnostics which can include private file contents.
+    if ((Get-Item -LiteralPath $Path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw "$Label is a link. Preserve the original and supply a regular file."
+    }
+    $script:inputHashes[$Path] = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+    try {
+        $json = [IO.File]::ReadAllText($Path)
+        $settings = [Newtonsoft.Json.Linq.JsonLoadSettings]::new()
+        $settings.DuplicatePropertyNameHandling = 'Error'
+        $null = [Newtonsoft.Json.Linq.JObject]::Parse($json, $settings)
+        $options = @{}
+        if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $options.DateKind = 'String' }
+        return ConvertFrom-Json -InputObject $json @options
+    }
+    catch { throw "$Label is unreadable. Preserve it and supply a complete JSON record." }
+}
+
+# PowerShell coerces the right operand to the left operand's type. In
+# particular, true compares equal to any nonempty string. Check JSON types
+# before comparing any identity, verdict, receipt or approval.
+function Assert-EvidenceFields {
+    param($Value, [string]$Label, [string[]]$Required, [string[]]$Optional = @(), [int]$Schema = 0)
+
+    if ($Value -isnot [pscustomobject]) { throw "$Label must be a JSON object." }
+    if ($Schema -and (($Value.schema_version -isnot [int] -and $Value.schema_version -isnot [long]) -or
+        $Value.schema_version -ne $Schema -or $Value.skills -isnot [array] -or -not $Value.skills.Count)) {
+        throw "$Label has an invalid schema or skill list."
+    }
+    foreach ($key in ($Required + $Optional)) {
+        if ($key -in $Optional -and -not $Value.PSObject.Properties[$key]) { continue }
+        if ($Value.$key -isnot [string] -or [string]::IsNullOrWhiteSpace($Value.$key)) {
+            throw "$Label requires nonempty text in $key."
+        }
+    }
+}
+
+function Test-EvidenceTime {
+    param($Value)
+    # Older ConvertFrom-Json versions turn a Z timestamp into a UTC DateTime.
+    if ($Value -is [DateTime]) { return $Value.Kind -eq [DateTimeKind]::Utc -and $Value -le [DateTime]::UtcNow }
+    $stamp = [DateTimeOffset]::MinValue
+    return $Value -is [string] -and
+        $Value -cmatch '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,7})?(?:Z|\+00:00)\z' -and
+        [DateTimeOffset]::TryParse($Value, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$stamp) -and
+        $stamp -le [DateTimeOffset]::UtcNow
+}
+
+function Assert-InstallEvidenceUnchanged {
+    foreach ($path in $script:inputHashes.Keys) {
+        if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $script:inputHashes[$path]) {
+            throw 'Installation evidence changed. Recheck the manifest, baseline and reconciliation, then plan again.'
+        }
+    }
+}
+
+function Assert-InstallDirectories {
+    param([string[]]$Paths)
+    # A regular leaf below a linked ancestor would still redirect writes.
+    $checked = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($path in $Paths) {
+        $parents = [Collections.Generic.Stack[string]]::new()
+        for ($dir = [IO.DirectoryInfo]::new($path); $dir -and $checked.Add($dir.FullName); $dir = $dir.Parent) {
+            $parents.Push($dir.FullName)
+        }
+        foreach ($part in $parents) {
+            if (-not (Test-Path -LiteralPath $part)) { continue }
+            $location = Get-Item -LiteralPath $part -Force
+            if (-not $location.PSIsContainer -or ($location.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'A skills or backup location is a file or link. Preserve it and verify the intended directories before retrying.'
+            }
+        }
+    }
+}
 
 function Get-OrdinalSortedStrings {
     param([string[]]$Values)
@@ -35,7 +114,10 @@ function Get-OrdinalSortedStrings {
 function Get-OrdinalSortedFiles {
     param([string]$DirectoryPath)
 
-    $paths = [string[]]@(Get-ChildItem -LiteralPath $DirectoryPath -Recurse -File -Force | ForEach-Object FullName)
+    $paths = [string[]]@(Get-ChildItem -LiteralPath $DirectoryPath -Recurse -Force | ForEach-Object {
+        if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'A skill contains a link. Reconcile it separately before installing.' }
+        if (-not $_.PSIsContainer) { $_.FullName }
+    })
     [Array]::Sort($paths, [StringComparer]::Ordinal)
     return @($paths | ForEach-Object { Get-Item -LiteralPath $_ -Force })
 }
@@ -43,10 +125,13 @@ function Get-OrdinalSortedFiles {
 function Get-DirectoryArtifactSha256 {
     param([IO.DirectoryInfo]$Directory)
 
+    if ($Directory.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw "Refusing to use a linked skill directory: $($Directory.Name)."
+    }
     $records = New-Object System.Collections.Generic.List[string]
     $files = @(Get-OrdinalSortedFiles -DirectoryPath $Directory.FullName)
     foreach ($file in $files) {
-        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\') -replace '\\', '/'
+        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
         $fileHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
         $records.Add("$relative`0$fileHash")
     }
@@ -74,7 +159,7 @@ function Expand-VerifiedSkillArchive {
             if ($entry.FullName.StartsWith('/') -or
                 $entry.FullName.StartsWith('\') -or
                 $path -match '^[A-Za-z]:' -or
-                $parts -contains '..' -or
+                $parts -contains '.' -or $parts -contains '..' -or
                 $parts -contains '' -or
                 -not $path.StartsWith("$SkillName/", [StringComparison]::Ordinal)) {
                 throw "Unsafe or unexpected archive path '$($entry.FullName)' in $($ArchiveFile.Name)."
@@ -108,17 +193,37 @@ function Expand-VerifiedSkillArchive {
 
 $manifestFull = [IO.Path]::GetFullPath($ManifestPath)
 if (-not (Test-Path -LiteralPath $manifestFull -PathType Leaf)) { throw "Manifest not found: $manifestFull" }
-$release = Get-Content -LiteralPath $manifestFull -Raw | ConvertFrom-Json
-if ($release.validation -ne 'passed' -or $release.working_tree -ne 'clean') {
+$release = Read-InstallEvidence $manifestFull 'Release manifest'
+Assert-EvidenceFields $release 'Release manifest' @('validation', 'working_tree', 'release_id', 'source_commit', 'artifact_hash_algorithm') -Schema 4
+if ($release.validation -cne 'passed' -or $release.working_tree -cne 'clean') {
     throw 'Only a validated release built from a clean working tree may be installed.'
 }
-if (-not $release.release_id -or -not $release.source_commit -or -not $release.skills) {
-    throw 'Release manifest is missing required identity fields.'
+if ($release.release_id -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*\z' -or
+    $release.source_commit -notmatch '^[A-Fa-f0-9]{40}(?:[A-Fa-f0-9]{24})?\z' -or
+    ($release.PSObject.Properties['built_at_utc'] -and -not (Test-EvidenceTime $release.built_at_utc))) {
+    throw 'Missing or invalid release identity or skill list. Use a complete release manifest.'
 }
 if ($release.artifact_hash_algorithm -ne $ArtifactHashAlgorithm) {
     throw "Unsupported or missing release artifact hash algorithm: $($release.artifact_hash_algorithm)"
 }
+$manifestByName = @{}
 foreach ($skill in @($release.skills)) {
+    Assert-EvidenceFields $skill 'Manifest skill' @(
+        'name', 'artifact', 'release_id', 'source_commit', 'artifact_hash_algorithm',
+        'source_manifest_sha256', 'artifact_sha256', 'source_skill_sha256'
+    ) -Optional @('perplexity_artifact', 'perplexity_artifact_sha256')
+    foreach ($size in @('bytes', 'perplexity_bytes')) {
+        if ($skill.PSObject.Properties[$size] -and
+            (($skill.$size -isnot [int] -and $skill.$size -isnot [long]) -or $skill.$size -lt 1)) {
+            throw "Manifest skill requires a positive integer in $size."
+        }
+    }
+    if ([string]$skill.name -cnotmatch '^[a-z0-9][a-z0-9-]*\z' -or $manifestByName.ContainsKey([string]$skill.name) -or
+        [string]$skill.artifact -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*\.skill\z' -or
+        $skill.release_id -cne $release.release_id -or $skill.source_commit -cne $release.source_commit) {
+        throw 'Unsafe, duplicate or mismatched skill identity. Use the original release manifest and artifacts together.'
+    }
+    $manifestByName[[string]$skill.name] = $skill
     if ($skill.artifact_hash_algorithm -ne $ArtifactHashAlgorithm) {
         throw "Skill $($skill.name) does not name the required artifact hash algorithm."
     }
@@ -126,30 +231,59 @@ foreach ($skill in @($release.skills)) {
 
 if (-not $ArtifactsDirectory) { $ArtifactsDirectory = Split-Path -Parent $manifestFull }
 $artifactsFull = [IO.Path]::GetFullPath($ArtifactsDirectory)
-$targetFull = [IO.Path]::GetFullPath($TargetSkillsDirectory).TrimEnd('\')
+$targetFull = [IO.Path]::GetFullPath($TargetSkillsDirectory).TrimEnd('\', '/')
 if ([IO.Path]::GetFileName($targetFull) -ne 'skills') { throw 'TargetSkillsDirectory must resolve to a directory named skills.' }
 if (-not $BackupRoot) { $BackupRoot = Join-Path (Split-Path -Parent $targetFull) 'skills.harness-backups' }
-$backupFull = [IO.Path]::GetFullPath($BackupRoot)
+$backupFull = [IO.Path]::GetFullPath($BackupRoot).TrimEnd('\', '/')
+$pathComparison = if ([IO.Path]::DirectorySeparatorChar -eq '\') { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+if (($backupFull + [IO.Path]::DirectorySeparatorChar).StartsWith($targetFull + [IO.Path]::DirectorySeparatorChar, $pathComparison)) {
+    throw 'BackupRoot must be outside the skills directory.'
+}
+$surfaceBackup = Join-Path $backupFull $SurfaceId
+$installRoots = @($targetFull, $backupFull, $surfaceBackup)
+Assert-InstallDirectories $installRoots
 
 $baselineHashes = @{}
+$sameRelease = $false
 if ($ExpectedDeploymentRecordPath) {
     $expectedRecordFull = [IO.Path]::GetFullPath($ExpectedDeploymentRecordPath)
     if (-not (Test-Path -LiteralPath $expectedRecordFull -PathType Leaf)) {
         throw "Expected deployment record not found: $expectedRecordFull"
     }
-    $expectedRecord = Get-Content -LiteralPath $expectedRecordFull -Raw | ConvertFrom-Json
-    if ($expectedRecord.artifact_hash_algorithm -and $expectedRecord.artifact_hash_algorithm -ne $ArtifactHashAlgorithm) {
-        throw 'Expected deployment record uses a different artifact hash algorithm.'
+    $expectedRecord = Read-InstallEvidence $expectedRecordFull 'Expected deployment record'
+    Assert-EvidenceFields $expectedRecord 'Deployment record' @(
+        'result', 'artifact_hash_algorithm', 'source_commit', 'release_id', 'surface_id', 'target'
+    ) -Optional @('backup_directory', 'manifest_sha256') -Schema 1
+    if ($expectedRecord.result -cne 'installed-and-hash-verified' -or
+        $expectedRecord.artifact_hash_algorithm -ne $ArtifactHashAlgorithm -or
+        $expectedRecord.source_commit -notmatch '^[A-Fa-f0-9]{40}(?:[A-Fa-f0-9]{24})?\z' -or
+        $expectedRecord.release_id -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*\z' -or
+        ($expectedRecord.manifest_sha256 -and $expectedRecord.manifest_sha256 -notmatch '^[A-Fa-f0-9]{64}\z') -or
+        ($expectedRecord.PSObject.Properties['deployed_at_utc'] -and -not (Test-EvidenceTime $expectedRecord.deployed_at_utc))) {
+        throw 'Expected deployment record is incomplete or unverified. Supply the last hash-verified deployment for this surface.'
     }
-    if ($expectedRecord.surface_id -ne $SurfaceId) {
+    if ($expectedRecord.surface_id -cne $SurfaceId) {
         throw "Expected deployment record surface '$($expectedRecord.surface_id)' does not match '$SurfaceId'."
     }
-    if ([IO.Path]::GetFullPath([string]$expectedRecord.target).TrimEnd('\') -ne $targetFull) {
+    if (-not $targetFull.Equals([IO.Path]::GetFullPath([string]$expectedRecord.target).TrimEnd('\', '/'), $pathComparison)) {
         throw 'Expected deployment record target does not match TargetSkillsDirectory.'
     }
+    $sameRelease = $expectedRecord.release_id -ceq $release.release_id
+    if ($sameRelease -and ($expectedRecord.source_commit -cne $release.source_commit -or
+        ($expectedRecord.manifest_sha256 -and $expectedRecord.manifest_sha256 -ne $inputHashes[$manifestFull]))) {
+        throw 'Deployment and manifest disagree about the same release. Retain both and verify the source before retrying.'
+    }
     foreach ($entry in @($expectedRecord.skills)) {
-        if (-not $entry.name -or [string]$entry.installed_sha256 -notmatch '^[A-Fa-f0-9]{64}$') {
+        Assert-EvidenceFields $entry 'Deployment skill' @('name', 'installed_sha256', 'package_sha256') -Optional @('action')
+        if ($entry.name -cnotmatch '^[a-z0-9][a-z0-9-]*\z' -or $entry.installed_sha256 -notmatch '^[A-Fa-f0-9]{64}\z' -or
+            $entry.package_sha256 -notmatch '^[A-Fa-f0-9]{64}\z' -or
+            ($entry.action -and $entry.action -cnotin @('missing', 'exact', 'replace-known-baseline', 'replace-reconciled'))) {
             throw 'Expected deployment record contains an invalid skill hash entry.'
+        }
+        $priorSkill = $manifestByName[[string]$entry.name]
+        if ($sameRelease -and ($priorSkill.source_skill_sha256 -ne $entry.installed_sha256 -or
+            $priorSkill.artifact_sha256 -ne $entry.package_sha256)) {
+            throw 'Deployment and manifest disagree about skill hashes for the same release. Retain both and verify the source before retrying.'
         }
         if ($baselineHashes.ContainsKey([string]$entry.name)) {
             throw "Expected deployment record contains duplicate skill '$($entry.name)'."
@@ -164,31 +298,32 @@ if ($ReconciliationRecordPath) {
     if (-not (Test-Path -LiteralPath $reconciliationFull -PathType Leaf)) {
         throw "Reconciliation record not found: $reconciliationFull"
     }
-    $reconciliation = Get-Content -LiteralPath $reconciliationFull -Raw | ConvertFrom-Json
-    if ($reconciliation.artifact_hash_algorithm -and $reconciliation.artifact_hash_algorithm -ne $ArtifactHashAlgorithm) {
+    $reconciliation = Read-InstallEvidence $reconciliationFull 'Reconciliation record'
+    Assert-EvidenceFields $reconciliation 'Reconciliation record' @(
+        'surface_id', 'target', 'candidate_release_id', 'candidate_source_commit', 'approved_by', 'rationale'
+    ) -Optional @('artifact_hash_algorithm') -Schema 1
+    if ($reconciliation.artifact_hash_algorithm -and $reconciliation.artifact_hash_algorithm -cne $ArtifactHashAlgorithm) {
         throw 'Reconciliation record uses a different artifact hash algorithm.'
     }
-    if ($reconciliation.schema_version -ne 1 -or $reconciliation.surface_id -ne $SurfaceId) {
+    if ($reconciliation.surface_id -cne $SurfaceId) {
         throw 'Reconciliation record schema or surface does not match this installation.'
     }
-    if ([IO.Path]::GetFullPath([string]$reconciliation.target).TrimEnd('\') -ne $targetFull) {
+    if (-not $targetFull.Equals([IO.Path]::GetFullPath([string]$reconciliation.target).TrimEnd('\', '/'), $pathComparison)) {
         throw 'Reconciliation record target does not match TargetSkillsDirectory.'
     }
-    if ($reconciliation.candidate_release_id -ne $release.release_id -or
-        $reconciliation.candidate_source_commit -ne $release.source_commit) {
+    if ($reconciliation.candidate_release_id -cne $release.release_id -or
+        $reconciliation.candidate_source_commit -cne $release.source_commit) {
         throw 'Reconciliation record is not bound to this candidate release and source commit.'
     }
-    $approvalTime = [DateTime]::MinValue
-    if ([string]::IsNullOrWhiteSpace([string]$reconciliation.approved_by) -or
-        [string]::IsNullOrWhiteSpace([string]$reconciliation.rationale) -or
-        -not [DateTime]::TryParse([string]$reconciliation.approved_at_utc, [ref]$approvalTime)) {
-        throw 'Reconciliation record must name the approver, rationale, and a valid approval timestamp.'
+    if (-not (Test-EvidenceTime $reconciliation.approved_at_utc)) {
+        throw 'Reconciliation requires a valid UTC approval timestamp no later than now.'
     }
     foreach ($entry in @($reconciliation.skills)) {
-        if (-not $entry.name -or
-            [string]$entry.current_sha256 -notmatch '^[A-Fa-f0-9]{64}$' -or
-            [string]$entry.candidate_sha256 -notmatch '^[A-Fa-f0-9]{64}$' -or
-            [string]$entry.decision -notin @('promote-to-canonical', 'merge-into-canonical', 'retire-local-drift', 'replace-approved')) {
+        Assert-EvidenceFields $entry 'Reconciliation skill' @('name', 'current_sha256', 'candidate_sha256', 'decision')
+        if ($entry.name -cnotmatch '^[a-z0-9][a-z0-9-]*\z' -or
+            $entry.current_sha256 -notmatch '^[A-Fa-f0-9]{64}\z' -or
+            $entry.candidate_sha256 -notmatch '^[A-Fa-f0-9]{64}\z' -or
+            $entry.decision -cnotin @('promote-to-canonical', 'merge-into-canonical', 'retire-local-drift', 'replace-approved')) {
             throw 'Reconciliation record contains an invalid skill decision.'
         }
         if ($reconciledDrift.ContainsKey([string]$entry.name)) {
@@ -211,19 +346,23 @@ $stagingRoot = Join-Path ([IO.Path]::GetTempPath()) "ai-harness-stage-$sessionId
 New-Item -ItemType Directory -Path $stagingRoot | Out-Null
 $plan = New-Object System.Collections.Generic.List[object]
 $deployed = New-Object System.Collections.Generic.List[object]
+$committed = $false
 
 try {
     foreach ($skill in ($manifestSkills | Sort-Object name)) {
-        if ($skill.name -notmatch '^[a-z0-9][a-z0-9-]*$') { throw "Unsafe skill name in manifest: $($skill.name)" }
         $archivePath = Join-Path $artifactsFull $skill.artifact
         if (-not (Test-Path -LiteralPath $archivePath -PathType Leaf)) { throw "Artifact not found: $archivePath" }
         $archiveFile = Get-Item -LiteralPath $archivePath
+        if ($archiveFile.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'A release archive is a link. Use a verified package directory.' }
         $packageHash = (Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash
         if ($packageHash -ne $skill.artifact_sha256) { throw "Package hash mismatch for $($skill.name)." }
 
         $stagedDirectory = Expand-VerifiedSkillArchive -ArchiveFile $archiveFile -SkillName $skill.name -DestinationRoot $stagingRoot
         $stagedHash = Get-DirectoryArtifactSha256 -Directory $stagedDirectory
         if ($stagedHash -ne $skill.source_skill_sha256) { throw "Extracted source hash mismatch for $($skill.name)." }
+        if ((Get-FileHash -LiteralPath (Join-Path $stagedDirectory.FullName 'SKILL.md') -Algorithm SHA256).Hash -ne $skill.source_manifest_sha256) {
+            throw "Extracted SKILL.md hash mismatch for $($skill.name)."
+        }
 
         $target = Join-Path $targetFull $skill.name
         $relation = 'missing'
@@ -231,9 +370,6 @@ try {
         if (Test-Path -LiteralPath $target) {
             $targetItem = Get-Item -LiteralPath $target -Force
             if (-not $targetItem.PSIsContainer) { throw "Target exists but is not a directory: $target" }
-            if ($targetItem.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-                throw "Refusing to replace reparse-point target without a separate migration: $target"
-            }
             $installedHash = Get-DirectoryArtifactSha256 -Directory $targetItem
             if ($installedHash -eq $skill.source_skill_sha256) {
                 $relation = 'exact'
@@ -282,30 +418,56 @@ try {
         throw "Refusing to overwrite unreconciled drift on surface '$SurfaceId': $($unreconciled.name -join ', '). Promote, merge, or retire each source explicitly and supply a release-bound reconciliation record."
     }
 
-    New-Item -ItemType Directory -Force -Path $targetFull | Out-Null
-    $releaseBackup = Join-Path (Join-Path $backupFull $SurfaceId) ("$($release.release_id)-$sessionId")
-    New-Item -ItemType Directory -Force -Path $releaseBackup | Out-Null
+    Assert-InstallEvidenceUnchanged
+    # The root may now be a link, which would redirect every write.
+    Assert-InstallDirectories $installRoots
+    [void][IO.Directory]::CreateDirectory($targetFull)
+    $releaseBackup = Join-Path $surfaceBackup ("$($release.release_id)-$sessionId")
+    $installRoots += $releaseBackup
+    $changes = @($plan | Where-Object relation -ne 'exact')
+    if ($changes.Count) { New-Item -ItemType Directory -Path $releaseBackup | Out-Null }
 
-    foreach ($item in ($plan | Where-Object relation -ne 'exact')) {
-        $backup = $null
+    foreach ($item in $changes) {
+        Assert-InstallDirectories $installRoots
+        # Move-Item can nest the staged skill inside a directory that appeared
+        # since planning. Directory.Move will not overwrite or merge it.
+        if ($item.relation -eq 'missing' -and (Test-Path -LiteralPath $item.target)) {
+            throw "$($item.name) appeared after planning. Keep it in place and run the plan again."
+        }
+        $step = [pscustomobject]@{ name = $item.name; target = $item.target; backup = $null; placed = $false }
+        $deployed.Add($step)
         if ($item.relation -like 'replace-*') {
             $backup = Join-Path $releaseBackup $item.name
-            Move-Item -LiteralPath $item.target -Destination $backup
+            [IO.Directory]::Move($item.target, $backup)
+            $step.backup = $backup
+            # The displaced tree must still be the exact one authorised.
+            if ((Get-DirectoryArtifactSha256 -Directory (Get-Item -LiteralPath $backup -Force)) -ne $item.installed_sha256) {
+                throw "$($item.name) changed after planning. Review the local edit and run the plan again."
+            }
         }
+        [IO.Directory]::Move($item.staged_path, $item.target)
+        $step.placed = $true
+        $verified = Get-DirectoryArtifactSha256 -Directory (Get-Item -LiteralPath $item.target -Force)
+        if ($verified -ne $item.release_sha256) { throw "Post-install hash mismatch for $($item.name)." }
+        Write-Output "INSTALLED $($item.name) $verified"
+    }
 
-        try {
-            Move-Item -LiteralPath $item.staged_path -Destination $item.target
-            $verified = Get-DirectoryArtifactSha256 -Directory (Get-Item -LiteralPath $item.target)
-            if ($verified -ne $item.release_sha256) { throw "Post-install hash mismatch for $($item.name)." }
-            $deployed.Add([pscustomobject]@{ name = $item.name; target = $item.target; backup = $backup; sha256 = $verified })
-            Write-Output "INSTALLED $($item.name) $verified"
-        }
-        catch {
-            if (Test-Path -LiteralPath $item.target) { Remove-Item -LiteralPath $item.target -Recurse -Force }
-            if ($backup -and (Test-Path -LiteralPath $backup)) { Move-Item -LiteralPath $backup -Destination $item.target }
-            throw
+    # A plan is only a snapshot. Re-read even exact entries before writing
+    # evidence, in case another process edited an earlier skill.
+    Assert-InstallDirectories $installRoots
+    foreach ($item in $plan) {
+        if ((Get-DirectoryArtifactSha256 -Directory (Get-Item -LiteralPath $item.target -Force)) -ne $item.release_sha256) {
+            throw "$($item.name) changed during installation. Review the local edit and run the plan again."
         }
     }
+    Assert-InstallEvidenceUnchanged
+    if (-not $changes.Count -and $sameRelease -and $baselineHashes.Count -eq $plan.Count -and
+        @($plan | Where-Object { -not $baselineHashes.ContainsKey($_.name) }).Count -eq 0) {
+        Write-Output "DEPLOYED surface=$SurfaceId release=$($release.release_id) changed=0 exact=$($plan.Count)"
+        Write-Output "RECORD $expectedRecordFull"
+        return
+    }
+    if (-not $changes.Count) { New-Item -ItemType Directory -Path $releaseBackup | Out-Null }
 
     $record = [ordered]@{
         schema_version = 1
@@ -313,6 +475,7 @@ try {
         target = $targetFull
         release_id = $release.release_id
         source_commit = $release.source_commit
+        manifest_sha256 = $inputHashes[$manifestFull]
         artifact_hash_algorithm = $ArtifactHashAlgorithm
         deployed_at_utc = [DateTime]::UtcNow.ToString('o')
         backup_directory = $releaseBackup
@@ -327,18 +490,36 @@ try {
         })
     }
     $recordPath = Join-Path $releaseBackup 'deployment-record.json'
-    $record | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $recordPath -Encoding utf8
+    $record | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$recordPath.tmp" -Encoding utf8
+    [IO.File]::Move("$recordPath.tmp", $recordPath)
+    $committed = $true
     Write-Output "DEPLOYED surface=$SurfaceId release=$($release.release_id) changed=$($deployed.Count) exact=$(@($plan | Where-Object relation -eq 'exact').Count)"
     Write-Output "RECORD $recordPath"
 }
 catch {
-    if ($Apply -and $deployed.Count -gt 0) {
+    if ($Apply -and -not $committed -and $deployed.Count -gt 0) {
+        $reason = $_.Exception.Message
+        $quarantine = Join-Path $releaseBackup '_interrupted'
+        $blocked = @()
         $rollbackItems = @($deployed.ToArray())
         [array]::Reverse($rollbackItems)
         foreach ($item in $rollbackItems) {
-            if (Test-Path -LiteralPath $item.target) { Remove-Item -LiteralPath $item.target -Recurse -Force }
-            if ($item.backup -and (Test-Path -LiteralPath $item.backup)) { Move-Item -LiteralPath $item.backup -Destination $item.target }
+            try {
+                # Keep every displaced byte. A late local edit may already be
+                # inside the candidate, or the target may belong to someone else.
+                Assert-InstallDirectories ($installRoots + $quarantine)
+                if ($item.placed -and (Test-Path -LiteralPath $item.target)) {
+                    [void][IO.Directory]::CreateDirectory($quarantine)
+                    [IO.Directory]::Move($item.target, (Join-Path $quarantine $item.name))
+                }
+                if ($item.backup) { [IO.Directory]::Move($item.backup, $item.target) }
+            }
+            catch { $blocked += $item.name }
         }
+        if ($blocked.Count) {
+            throw "$reason Rollback incomplete for $($blocked -join ', '). Compare the target and $releaseBackup before retrying."
+        }
+        throw "$reason Rolled back. Inspect $releaseBackup for interrupted files before retrying."
     }
     throw
 }

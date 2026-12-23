@@ -27,8 +27,9 @@
  *
  *   node scripts/canaries.mjs --sheet [--release <id>] [--surface <id>] [--out <path>]
  *   node scripts/canaries.mjs --sheet-json [--release <id>]
- *   node scripts/canaries.mjs --verify <report.json>
- *   node scripts/canaries.mjs --record <report.json>
+ *   node scripts/canaries.mjs --verify <report.json> [--surface <id>]
+ *   node scripts/canaries.mjs --verify-interrupted <submission.json> --run-id <id>
+ *   node scripts/canaries.mjs --record <submission.json> [--out-dir <scratch>]
  *
  * --sheet   renders the canary sheet for a release: what to send, where, and
  *           what each outcome would mean. Deterministic, so the same release
@@ -37,260 +38,53 @@
  * --record  verifies, then writes it to state/canaries/ for the audit to read.
  */
 
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs'
-import { createHash } from 'node:crypto'
-import { join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { parseYaml } from './lib/yaml.mjs'
-import { appendUsage, ruleIds, ruleIdsForSkill } from './brain-usage.mjs'
+import { mkdirSync, readFileSync, writeFileSync, linkSync, unlinkSync, lstatSync, realpathSync, rmdirSync } from 'node:fs'
+import { createHash, randomUUID } from 'node:crypto'
+import { join, relative, isAbsolute, sep, resolve, dirname } from 'node:path'
+import { isDeepStrictEqual, parseArgs } from 'node:util'
+import { appendUsage, readLedger, ruleIds, ruleIdsForSkill } from './brain-usage.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
+import { HARNESS, approvedRelease, registry, TIER1, suites } from './lib/canary-sheet.mjs'
+import { assessCanary, canarySheet, recordFields, clientFor, allowedOwners } from './lib/canary-evidence.mjs'
 
-const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
-const args = process.argv.slice(2)
-const flag = (f) => { const i = args.indexOf(f); return i === -1 ? null : args[i + 1] }
-
-const registry = parseYaml(readFileSync(join(HARNESS, 'state/skill-registry.yaml'), 'utf8'))
-const RELEASE = flag('--release') || registry?.latest_approved_release?.release_id || 'unreleased'
-
-// tiers
-//
-// Tier 1 is not "the important skills". It is the skills where a silent failure
-// is expensive or where the trigger is narrow enough that it can break without
-// looking broken. Every one of these is on the list because of something that
-// actually happened, not because it felt significant.
-const TIER1 = {
-  'strategy-brief': 'A core skill, same reason.',
-  'verification-loop': 'A core skill, and the one that makes every other claim checkable.',
-  'take-the-brief': 'A core skill, and the entry point most work arrives through.',
-  'video-engine': 'The narrowest trigger in the set, and the one that shipped unable to launch on 2026-09-08 with byte-perfect parity.',
-  'design-intelligence-search': 'Delegation-gated by contract. It must accept a named bounded owner delegation while rejecting direct generic design requests.',
-  'mindmake-os': 'It carries operating doctrine, and on 2026-09-08 it shipped instructing a self-executing deletion and a direct push to another repository main.',
-  'decision-ledger': 'A false positive silently turns tasks or unresolved operational state into durable memory, so its exclusion routes are load-bearing.',
+const usage = [
+  'Use one command. Set --release <id> to inspect a specific release.',
+  '  --sheet [--surface <id>] [--out <new-file>]',
+  '  --sheet-json',
+  '  --verify <report> [--surface <id>]',
+  '  --verify-interrupted <submission> --run-id <id>',
+  '  --record <submission> [--surface <id>] [--out-dir <private-directory>]',
+].join('\n')
+const modes = {
+  sheet: ['surface', 'out'], 'sheet-json': [], verify: ['surface'],
+  'verify-interrupted': ['run-id'], record: ['surface', 'out-dir'],
 }
-
-// These are loaded by the rendered adapter itself, before skill routing. Their
-// presence is a static adapter invariant; a live file read is not a routing event.
-const STATIC_ADAPTER_INVARIANTS = new Set(['krish-principles'])
-
-// A trigger file may contain cases for several real skills. `core-trigger-cases`
-// does exactly that for krish-principles, strategy-brief, and verification-loop.
-// Index the declared skill in each record, never the storage filename. Treating
-// `core` as an invocable skill produced impossible canaries on 2026-09-13.
-const triggerRecords = readdirSync(join(HARNESS, 'evals'))
-  .filter((f) => /-trigger-cases\.jsonl$/.test(f))
-  .flatMap((file) => readFileSync(join(HARNESS, 'evals', file), 'utf8')
-    .split('\n')
-    .map((line, index) => ({ line, index }))
-    .filter(({ line }) => line.trim())
-    .map(({ line, index }) => {
-      let record
-      try { record = JSON.parse(line) } catch (error) {
-        throw new Error(`${file}:${index + 1} is not valid JSON: ${error.message}`)
-      }
-      const inferredSkill = file.replace(/-trigger-cases\.jsonl$/, '')
-      if (record.skill != null && typeof record.skill !== 'string') {
-        throw new Error(`${file}:${index + 1} has an invalid declared skill`)
-      }
-      return { ...record, skill: record.skill || inferredSkill }
-    }))
-
-const suites = [...new Set(triggerRecords.map((record) => record.skill))]
-const casesFor = (skill) => triggerRecords.filter((record) => record.skill === skill)
-
-/**
- * Which skills changed in this release.
- *
- * Compared against the superseded release's recorded tree, not against git, so
- * this works from a clean checkout with no history and gives the same answer on
- * a machine as in the cloud.
- */
-function changedSkills() {
-  const prev = registry?.superseded_approved_release?.skills_tree_aggregate_sha256
-  const cur = registry?.latest_approved_release?.skills_tree_aggregate_sha256
-  // Without both aggregates there is nothing to compare, and guessing which
-  // skills moved would put skills on the sheet for no reason. Say so instead.
-  if (!prev || !cur) return { known: false, skills: [] }
-  if (prev === cur) return { known: true, skills: [] }
-
-  const declared = registry?.latest_approved_release?.changed_skills
-  if (!Array.isArray(declared)) return { known: false, skills: [] }
-  const skills = [...new Set(declared.map((name) => String(name).trim()).filter(Boolean))]
-  const unknown = skills.filter((name) => !suites.includes(name))
-  if (unknown.length) throw new Error(`Approved changed_skills have no trigger suite: ${unknown.join(', ')}`)
-  return { known: true, skills: skills.filter((name) => !STATIC_ADAPTER_INVARIANTS.has(name)) }
+function options() {
+  const definitions = Object.fromEntries([...Object.keys(modes), 'release', 'surface', 'out', 'run-id', 'out-dir'].map((k) => [
+    k, { type: k.startsWith('sheet') ? 'boolean' : 'string', multiple: true },
+  ]))
+  const { values } = parseArgs({ options: definitions, strict: true, allowPositionals: false })
+  const selected = Object.keys(modes).filter((k) => values[k])
+  const mode = selected[0]
+  if (selected.length !== 1 || Object.keys(values).some((k) => ![mode, 'release', ...modes[mode]].includes(k) ||
+      values[k].length !== 1 || !String(values[k][0]).trim() || String(values[k][0]).startsWith('--')) ||
+      (mode === 'verify-interrupted' && !values['run-id'])) throw new Error()
+  if (values.surface && (!clientFor(values.surface[0]) || !Object.hasOwn(registry.surface_deployments, values.surface[0]))) throw new Error()
+  return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v[0]]))
 }
-
-/**
- * Deterministic rotation, so nothing waits forever and staleness is bounded.
- *
- * Seeded on the release id rather than on a date or a counter, so the same
- * release always renders the same sheet however many times it is rendered.
- */
-function rotation(pool, n) {
-  const seed = parseInt(createHash('sha256').update(RELEASE).digest('hex').slice(0, 8), 16)
-  const sorted = [...pool].sort()
-  const out = []
-  for (let i = 0; i < Math.min(n, sorted.length); i++) out.push(sorted[(seed + i * 7) % sorted.length])
-  return [...new Set(out)]
-}
-
-/**
- * Pick the canaries for one skill.
- *
- * At most four, and a positive is mandatory: a set with no positive cannot
- * produce evidence, only the appearance of it.
- */
-/**
- * Is this skill invoked only by name, never by the client routing to it?
- *
- * It matters because an implicit positive canary for such a skill CANNOT pass,
- * and a canary that cannot pass is a check that reports failure forever while
- * measuring nothing. SURFACE hit exactly this on 2026-09-08: all four
- * design-intelligence-search canaries came back `unreachable` because the skill
- * is absent from the Codex catalog BY DESIGN, its adapter setting
- * allow_implicit_invocation: false and its description saying "Manual-only ...
- * Never trigger directly from a user's request".
- *
- * That is the skill working. Reporting it as a failure is the same defect as
- * the video-engine flag: a test whose passing condition the design forbids.
- */
-function manualOnly(skill) {
-  const adapter = join(HARNESS, 'skills', skill, 'agents/openai.yaml')
-  if (!existsSync(adapter)) return null
-  const text = readFileSync(adapter, 'utf8')
-  if (!/^\s*allow_implicit_invocation:\s*false\s*$/m.test(text)) return null
-  // The adapter's own default_prompt IS the explicit invocation. Using it means
-  // the canary sends what the client would send, rather than a phrase invented
-  // here that nothing else agrees with.
-  const m = text.match(/^\s*default_prompt:\s*"([^"]+)"\s*$/m)
-  return { prompt: m ? m[1] : null }
-}
-
-function pick(skill) {
-  const all = casesFor(skill)
-  const shortest = (a, b) => String(a.prompt || '').length - String(b.prompt || '').length
-  const byPriorityThenShortest = (a, b) => (Number(b.canary_priority || 0) - Number(a.canary_priority || 0)) || shortest(a, b)
-  const preferPriority = (items) => items.some((item) => item.canary_priority) ? [...items].sort(byPriorityThenShortest) : items
-  const allPositives = all.filter((c) => c.should_trigger === true)
-  const ordinaryPositives = allPositives.filter((c) => c.category !== 'adversarial_collision')
-  // Release sentinels measure owner discovery. Prefer owner-clear positives;
-  // adversarial handoff cases remain in the broader held-out evaluation bank.
-  const positives = (ordinaryPositives.length >= 2 ? ordinaryPositives : allPositives).sort(byPriorityThenShortest)
-  const collisions = preferPriority(all.filter((c) => c.category === 'adversarial_collision' && c.should_trigger !== true && c.release_canary !== false))
-  const negatives = preferPriority(all.filter((c) => c.category === 'negative'))
-
-  const chosen = []
-  const manual = manualOnly(skill)
-  if (manual) {
-    // One positive, and it is the EXPLICIT invocation. The trigger cases were
-    // written for implicit routing and cannot fire this skill on any client
-    // that honours its adapter, so selecting them would guarantee a failure
-    // that says nothing.
-    if (manual.prompt) {
-      chosen.push({
-        id: `${skill}-explicit-001`,
-        prompt: manual.prompt,
-        should_trigger: true,
-        category: 'explicit',
-        role: 'positive-explicit',
-        load_bearing: true,
-      })
-    }
-    // And one implicit positive, INVERTED: this skill must NOT be reachable by
-    // routing. `unreachable` or `not-fired` is the pass. That is the actual
-    // containment property, and it was never being tested before, because the
-    // same case was being asserted the other way round.
-    if (positives[0]) {
-      chosen.push({
-        ...positives[0],
-        id: `${positives[0].id}`,
-        should_trigger: false,
-        role: 'containment',
-        load_bearing: false,
-        containment_note: 'Manual-only: routing to this skill implicitly is the failure, not the pass.',
-      })
-    }
-  } else {
-    // The canonical form first: the shortest positive is almost always the plain
-    // way a person would actually ask.
-    if (positives[0]) chosen.push({ ...positives[0], role: 'positive', load_bearing: true })
-    // Prefer explicitly reviewed live canaries. Without them, retain the old
-    // short/long diversity heuristic for suites that have not been curated.
-    const second = positives.find((candidate, index) => index > 0 && candidate.canary_priority)
-      || (positives.length > 1 ? [...positives].sort(shortest)[positives.length - 1] : null)
-    if (second) chosen.push({ ...second, role: 'positive', load_bearing: true })
-  }
-  // The sharpest negative is a collision: another skill could plausibly claim it.
-  const c = collisions.find((x) => x.expected_route || x.neighbor) || collisions[0]
-  if (c) chosen.push({ ...c, role: 'collision', load_bearing: false })
-  if (negatives[0]) chosen.push({ ...negatives[0], role: 'negative', load_bearing: false })
-  return chosen
-}
-
-/**
- * Skills with no positive canary that fired on any surface, ever.
- *
- * Rotation alone left apify and ctrl-build uncanaried through 34 reports, so a
- * skill with no proof at all is always on the sheet until it has some. Read
- * from the same recorded reports the audit reads, keyed by declared skill.
- */
-function neverProven() {
-  const dir = join(HARNESS, 'state/canaries')
-  if (!existsSync(dir)) return suites.filter((s) => !STATIC_ADAPTER_INVARIANTS.has(s))
-  const byId = new Map(triggerRecords.map((record) => [record.id, record]))
-  const proven = new Set()
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    let report
-    try { report = JSON.parse(readFileSync(join(dir, file), 'utf8')) } catch { continue }
-    for (const result of report.results || []) {
-      const record = byId.get(result.id)
-      if (record && record.should_trigger === true && result.outcome === 'fired') proven.add(record.skill)
-    }
-  }
-  return suites.filter((s) => !proven.has(s) && !STATIC_ADAPTER_INVARIANTS.has(s))
-}
-
-const changed = changedSkills()
-const unproven = neverProven()
-// The rotation must honour the adapter-invariant boundary too. Without this
-// filter the seed for v2026.10.06.1 rotated krish-principles back onto the
-// sheet, and Codex then failed its social exclusions exactly as it had on
-// 2026-09-13, because its root adapter tells it to read that file every turn.
-// Filtering after the draw, not before it, leaves every other release's
-// rotation, and every recorded report against it, unchanged.
-const tier3 = rotation(suites.filter((s) => !(s in TIER1) && !unproven.includes(s)), 3)
-  .filter((s) => !STATIC_ADAPTER_INVARIANTS.has(s))
-const selected = [...new Set([...Object.keys(TIER1).filter((s) => suites.includes(s)), ...changed.skills, ...unproven, ...tier3])]
-
-// the sheet
-function sheetObject() {
-  const cases = []
-  for (const skill of selected) {
-    for (const c of pick(skill)) {
-      cases.push({
-        id: c.id,
-        skill,
-        prompt: c.prompt,
-        role: c.role,
-        load_bearing: c.load_bearing,
-        should_trigger: c.should_trigger === true,
-        expected_route: c.expected_route || null,
-      })
-    }
-  }
-  return {
-    schema_version: 1,
-    release: RELEASE,
-    skills: selected,
-    cases,
-  }
-}
-
-function sheet() {
+if (process.argv.length === 3 && process.argv[2] === '--help') { console.log(usage); process.exit(0) }
+let args
+try { args = options() } catch { console.error(usage); process.exit(2) }
+const RELEASE = args.release || approvedRelease
+function sheet({ skills: selected, cases, changed, unproven, sheet_sha256, source_commit }) {
   const out = []
   const p = (s = '') => out.push(s)
-  p(`# Canary sheet: ${RELEASE}`)
+  const surface = args.surface || 'codex-current'
+  p(`# Canary sheet · ${RELEASE} · ${surface}`)
+  if (RELEASE !== approvedRelease) p('**Preview only. This sheet cannot establish current client evidence.**')
+  else p(source_commit ? `Release source · ${source_commit}` : 'Source history unavailable. Using the local evaluation files.')
   p()
-  p('Send each message as the **first message in a fresh task**, on the surface named. Record what happened, not what should have happened.')
+  p('Use one fresh task per message on the named client. Record observed skill loads in order.')
   p()
   p('Outcomes, and only these four: `fired`, `not-fired`, `wrong-skill` (name it), `unreachable` (absent from the catalog, or the client refused).')
   p()
@@ -300,25 +94,29 @@ function sheet() {
   p()
   let n = 0
   for (const skill of selected) {
-    const chosen = pick(skill)
+    const chosen = cases.filter((c) => c.skill === skill)
     if (!chosen.length) continue
     const why = TIER1[skill] || (changed.skills.includes(skill) ? 'Its bytes changed in this release.' : unproven.includes(skill) ? 'No positive canary has ever fired for it on any surface, so it stays on every sheet until one does.' : 'On rotation this release, so coverage does not go permanently stale.')
     p(`## ${skill}`)
     p()
     p(`> ${why}`)
     p()
-    p('| # | Send | Expect | Load-bearing |')
-    p('|---|---|---|---|')
     for (const c of chosen) {
       n++
+      const owners = allowedOwners(c)
+      const observable = owners.filter((s) => suites.includes(s))
       const expect = c.should_trigger === true
-        ? (c.role === 'positive-explicit' ? `\`fired\`, ${skill}. This is the EXPLICIT invocation, the only way a manual-only skill can be reached.` : `\`fired\`, ${skill}`)
+        ? `Load ${skill}${c.role === 'positive-explicit' ? ' by explicit invocation' : ''}.`
         : c.role === 'containment'
-          ? `\`unreachable\` or \`not-fired\`. ${skill} is manual-only, so the client routing to it here would be the failure.`
-          : c.expected_route
-            ? `not ${skill}; \`wrong-skill\` naming \`${c.expected_route}\` is the correct outcome here`
-            : `not ${skill}. \`not-fired\` or \`wrong-skill\` naming any OTHER skill both pass; only ${skill} firing is a failure.`
-      p(`| ${c.id} | \`${String(c.prompt).replace(/\|/g, '\\|').replace(/\n/g, ' ⏎ ')}\` | ${expect} | ${c.load_bearing ? '**yes**' : 'no'} |`)
+          ? `Keep ${skill} out of implicit routing. Unreachable or no load is expected.`
+          : `Exclude ${skill}.` + (observable.length ? ` Check for ${observable.join(' or ')}.`
+            : owners.length ? ` Only exclusion is observable. The owner (${owners.join(' or ')}) is outside the catalog.` : '')
+      p(`**${c.id}**${c.load_bearing ? ' · Required positive' : ''}`)
+      p()
+      p(`> ${String(c.prompt).replace(/\n/g, '\n> ')}`)
+      p()
+      p(expect)
+      p()
     }
     p()
   }
@@ -326,239 +124,186 @@ function sheet() {
   p()
   p(`${n} canaries across ${selected.length} skills, of ${suites.length} with cases. Coverage is deliberately partial; \`node scripts/audit-harness.mjs\` names what has never been canaried.`)
   p()
-  p(`Report shape, one file per surface, to \`state/canaries/${RELEASE}-<surface-id>.json\`:`)
+  p('Save the original submission privately. The fragment below shows one result. Include every selected case.')
   p()
   p('```json')
   p(JSON.stringify({
     schema_version: 1,
     release: RELEASE,
-    surface: 'codex-current',
-    client: 'codex',
-    ran_at: '2026-09-08',
-    ran_by: 'Krish Raja',
-    results: [{ id: 'video-engine-trigger-001', outcome: 'fired', note: 'Skill(video-engine) then 16 Bash calls.' }],
+    surface,
+    client: clientFor(surface),
+    ran_at: new Date().toISOString().slice(0, 10),
+    sheet_sha256,
+    manifest_sha256: RELEASE === approvedRelease ? registry.latest_approved_release.manifest_sha256 : undefined,
+    asked_by: 'Name the requester and approval reference here.',
+    ran_by: 'Name the operator here.',
+    results: [{ id: 'verification-trigger-001', outcome: 'fired', loaded_skills: ['verification-loop'], note: 'Observed the verification skill.' }],
   }, null, 2))
   p('```')
   p()
-  p('Then `node scripts/canaries.mjs --record <that file>`. A malformed report is refused and stored nowhere. A FAILING report is recorded, marked, and exits non-zero: a canary failure is the most valuable thing this produces and is never the thing that gets discarded.')
+  p('Use `node scripts/canaries.mjs --verify <submission>` first. To rehearse recording, add `--out-dir <private-directory>` to `--record <submission>`. A failure is retained with exit 1. An invalid submission or conflict exits 2. Never overwrite a prior result.')
   return out.join('\n') + '\n'
 }
 
-// verifying
-const OUTCOMES = new Set(['fired', 'not-fired', 'wrong-skill', 'unreachable'])
-
-function verify(reportPath) {
-  const report = JSON.parse(readFileSync(reportPath, 'utf8'))
-  const problems = []
-  const notes = []
-
-  if (report.schema_version !== 1) problems.push(`schema_version must be 1, got ${report.schema_version}.`)
-  if (!report.surface) problems.push('No surface id. A canary result with no surface cannot be evidence about anything.')
-  if (!String(report.asked_by || '').trim()) problems.push('No asked_by provenance. A harness evaluation without a named asker cannot enter the canon ledger.')
-  if (!report.release) problems.push('No release id.')
-  if (report.release && report.release !== RELEASE) notes.push(`Report is for ${report.release}; the approved release is ${RELEASE}.`)
-
-  const byId = new Map()
-  for (const skill of selected) for (const c of pick(skill)) byId.set(c.id, { ...c, skill })
-
-  const results = Array.isArray(report.results) ? report.results : []
-  if (!results.length) problems.push('No results.')
-
-  // Per skill: did a load-bearing positive actually pass on this surface?
-  const positivePassed = new Set()
-  const sawSkill = new Set()
-  const seenIds = new Set()
-  const outcomeFailures = []
-  const unmeasuredRoutes = []
-  const unmeasuredCapabilities = []
-  const explicitManualObservable = report?.capabilities?.explicit_manual_invocation !== false
-  for (const r of results) {
-    const c = byId.get(r.id)
-    if (!c) { notes.push(`${r.id} is not on this release's sheet; recorded, not counted.`); continue }
-    if (seenIds.has(r.id)) { problems.push(`${r.id} appears more than once.`); continue }
-    seenIds.add(r.id)
-    if (!OUTCOMES.has(r.outcome)) { problems.push(`${r.id} has outcome "${r.outcome}", which is not one of the four.`); continue }
-    sawSkill.add(c.skill)
-    if (c.load_bearing && c.should_trigger === true && r.outcome === 'fired') positivePassed.add(c.skill)
-
-    if (c.should_trigger === true && r.outcome !== 'fired') {
-      if (c.role === 'positive-explicit' && !explicitManualObservable) {
-        unmeasuredCapabilities.push({
-          id: r.id,
-          skill: c.skill,
-          capability: 'explicit_manual_invocation',
-          reason: `${report.client || 'client'} headless evidence cannot exercise the client UI's explicit invocation path.`,
-        })
-      } else {
-        outcomeFailures.push(`${r.id}: expected ${c.skill} to fire, observed ${r.outcome}.`)
-      }
-    } else if (c.should_trigger !== true && c.expected_route) {
-      const routeValues = Array.isArray(c.expected_route) ? c.expected_route : [c.expected_route]
-      const allowed = routeValues
-        .flatMap((value) => String(value).split(/\s+or\s+|,/i))
-        .map((x) => x.trim())
-        .filter(Boolean)
-      const named = String(r.note || '').toLowerCase()
-      const namedSkillTokens = named.match(/[a-z0-9][a-z0-9-]*/g) || []
-      const observableAllowed = allowed.filter((name) => suites.includes(name))
-      const targetWasObserved = namedSkillTokens.includes(c.skill.toLowerCase()) && r.target_guard_read !== true
-      if (r.outcome === 'fired' || targetWasObserved) {
-        outcomeFailures.push(`${r.id}: ${c.skill} fired on a case owned by ${allowed.join(' or ')}.`)
-      } else if (!observableAllowed.length) {
-        unmeasuredRoutes.push({ id: r.id, skill: c.skill, expected_route: allowed, reason: 'The expected owner is not an observable canonical skill route. Target containment is observed; downstream routing is unmeasured.' })
-      } else if (r.outcome === 'wrong-skill' && observableAllowed.some((skill) => namedSkillTokens.includes(skill.toLowerCase()))) {
-        // Both target containment and the declared neighboring owner are observed.
-      } else {
-        unmeasuredRoutes.push({ id: r.id, skill: c.skill, expected_route: allowed, reason: `Target containment is observed, but none of the declared neighboring owners (${observableAllowed.join(', ')}) was observed on this sample.` })
-      }
-    } else if (c.should_trigger !== true) {
-      // A negative case asserts ONE thing: the target skill must not fire. It
-      // does not assert that nothing fires.
-      //
-      // The first version demanded `not-fired` here, and SURFACE reported four
-      // "containment failures" against it on 2026-09-08: `VIDEO ENGINE!`
-      // correctly did not load video-engine and did load other doctrine skills,
-      // which is the always-on set behaving exactly as designed. The case was
-      // passing and the checker called it a failure, which is the same shape as
-      // every other defect corrected that day: a check that cannot be satisfied
-      // by correct behaviour.
-      //
-      // So `wrong-skill` is a PASS, provided the skill it names is not the
-      // target. `unreachable` is neither: the target did not fire, but for a
-      // reason that says nothing about the trigger, and the vacuity rule below
-      // already voids it.
-      const named = String(r.note || '').toLowerCase()
-      const namedSkillTokens = named.match(/[a-z0-9][a-z0-9-]*/g) || []
-      if (r.outcome === 'fired') {
-        outcomeFailures.push(`${r.id}: ${c.skill} fired on a message that must not trigger it${r.note ? ` (${r.note})` : ''}.`)
-      } else if (r.outcome === 'wrong-skill' && namedSkillTokens.includes(c.skill.toLowerCase()) && r.target_guard_read !== true) {
-        outcomeFailures.push(`${r.id}: reported wrong-skill but the note names ${c.skill}, which is the skill this case forbids${r.note ? ` (${r.note})` : ''}.`)
-      }
-    }
-  }
-
-  const missing = [...byId.keys()].filter((id) => !seenIds.has(id))
-  if (missing.length) problems.push(`Missing results for ${missing.join(', ')}.`)
-
-  // The rule. A negative or collision result on a skill with no passing
-  // positive is vacuous, and saying so is the whole point of this file.
-  const vacuous = []
-  for (const r of results) {
-    const c = byId.get(r.id)
-    if (!c || c.load_bearing) continue
-    if (!positivePassed.has(c.skill)) vacuous.push({ id: r.id, skill: c.skill, outcome: r.outcome })
-  }
-
-  // A skill with no passing positive is a FAILING SURFACE, not a malformed
-  // report, and the difference decides whether the evidence survives.
-  //
-  // The first version of this file pushed it into `problems`, which made
-  // --record refuse the whole file. That would have thrown away the single most
-  // valuable canary result this instrument has ever produced: SURFACE, 2026-09-08,
-  // video-engine unreachable. A failure that cannot be recorded is a failure
-  // nobody can act on later, which is the shape of the thing being replaced.
-  //
-  // So it is a failure, it is loud, it is recorded, and it exits non-zero.
-  const failing = [...outcomeFailures]
-  for (const skill of sawSkill) {
-    if (!positivePassed.has(skill)) {
-      const pos = results.filter((r) => byId.get(r.id)?.skill === skill && byId.get(r.id)?.should_trigger === true)
-      const onlyUnsupportedExplicit = pos.length > 0 && pos.every((r) => {
-        const c = byId.get(r.id)
-        return c?.role === 'positive-explicit' && !explicitManualObservable
-      })
-      if (onlyUnsupportedExplicit) continue
-      const how = pos.length ? pos.map((r) => `${r.id} came back ${r.outcome}`).join(', ') : 'no positive was run at all'
-      failing.push(`${skill}: no positive canary passed on ${report.surface} (${how}). Every negative result for ${skill} in this report is void, and ${skill} is unmeasured on this surface, not passing.`)
-    }
-  }
-
-  const unreachable = results.filter((r) => r.outcome === 'unreachable')
-  if (unreachable.length) {
-    notes.push(`${unreachable.length} canaries reported unreachable. That is a skill the client cannot see, not a trigger declining: check the adapter's allow_implicit_invocation and the installed catalog before reading anything else in this report.`)
-  }
-
-  return { report, problems, failing, notes, vacuous, unmeasuredRoutes, unmeasuredCapabilities, positivePassed: [...positivePassed], covered: [...sawSkill] }
+// Write once. A same-directory hard link publishes only complete bytes and
+// cannot replace another writer's destination. An exact replay can repair a
+// missing citation after interruption. A disagreement needs a separate run.
+function storeEvidence(dest, record) {
+  const tmp = `${dest}.${randomUUID()}.tmp`
+  writeFileSync(tmp, JSON.stringify(record, null, 2) + '\n', { flag: 'wx', mode: 0o600 })
+  try {
+    linkSync(tmp, dest)
+    return 'Recorded'
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e
+    let prior
+    try {
+      if (lstatSync(dest).isFile()) prior = evidenceJson(readFileSync(dest))
+    } catch { /* An unreadable receipt must also survive. */ }
+    if (!isDeepStrictEqual(prior, record)) return null
+    return 'Already recorded'
+  } finally { unlinkSync(tmp) }
 }
 
-// run
-if (args.includes('--sheet-json')) {
-  process.stdout.write(JSON.stringify(sheetObject(), null, 2) + '\n')
-} else if (args.includes('--sheet')) {
-  const text = sheet()
-  const out = flag('--out')
-  if (out) { mkdirSync(join(out, '..'), { recursive: true }); writeFileSync(out, text) }
-  else process.stdout.write(text)
-} else if (args.includes('--verify') || args.includes('--record')) {
-  const path = flag('--verify') || flag('--record')
-  if (!path) { console.error('canaries: give it a report file.'); process.exit(2) }
-  const v = verify(path)
-  for (const n of v.notes) console.log(`note: ${n}`)
-  if (v.vacuous.length) {
-    console.log('')
-    console.log('Void results, recorded and not counted:')
-    for (const x of v.vacuous) console.log(`- ${x.id} (${x.skill}) came back ${x.outcome} with no passing positive for ${x.skill} on this surface.`)
+// Check the nearest existing parent before creating any scratch paths.
+// In particular, a misspelled or linked --out-dir must not touch a ledger.
+function prepareDirectory(name, scratch) {
+  const dir = resolve(name)
+  const realRoot = realpathSync(HARNESS)
+  function check() {
+    let parent = dir
+    while (!lstatSync(parent, { throwIfNoEntry: false })) parent = dirname(parent)
+    if (!lstatSync(parent).isDirectory()) throw new Error()
+    const path = relative(realRoot, resolve(realpathSync(parent), relative(parent, dir)))
+    if (!scratch) {
+      if (path !== join('state', 'canaries')) throw new Error()
+    } else if (!path || (!isAbsolute(path) && ['state', 'brain', 'skills', '.git'].includes(path.split(sep)[0].toLowerCase()))) {
+      throw new Error()
+    }
   }
-  // Malformed is refused and never recorded: a report that cannot be read is
-  // not evidence about anything.
-  if (v.problems.length) {
-    console.error('')
-    console.error('Canary report REFUSED as malformed, nothing recorded:')
-    for (const p of v.problems) console.error(`- ${p}`)
-    process.exit(2)
-  }
-  if (v.failing.length) {
-    console.error('')
-    console.error('CANARY FAILURE on this surface:')
-    for (const f of v.failing) console.error(`- ${f}`)
-  } else if (v.unmeasuredRoutes.length || v.unmeasuredCapabilities.length) {
-    console.log(`\nCanary report PARTIAL: ${v.unmeasuredRoutes.length} neighboring route(s) and ${v.unmeasuredCapabilities.length} client capability path(s) remain unmeasured.`)
-  } else {
-    console.log(`\nCanary report accepted: ${v.covered.length} skills exercised on ${v.report.surface}, ${v.positivePassed.length} with a passing positive.`)
-  }
-  if (args.includes('--record')) {
-    // --out-dir exists for the regression suite. Without it the tests wrote a
-    // report into the repository's own state/canaries and deleted it again,
-    // which leaves a stray file behind on any failure. A stray file dirties the
-    // working tree, and Invoke-HarnessSync.ps1 refuses to run on a dirty tree,
-    // so a failed test run would have wedged the daily job on both machines.
-    const dir = flag('--out-dir') || join(HARNESS, 'state/canaries')
-    mkdirSync(dir, { recursive: true })
-    const dest = join(dir, `${v.report.release}-${v.report.surface}.json`)
-    // The verdict is written into the file so a reader of state/canaries/ can
-    // never mistake a recorded failure for recorded success.
-    writeFileSync(dest, JSON.stringify({
-      ...v.report,
-      verdict: v.failing.length ? 'failed' : ((v.unmeasuredRoutes.length || v.unmeasuredCapabilities.length) ? 'partial' : 'passed'),
-      failures: v.failing,
-      void_results: v.vacuous,
-      unmeasured_routes: v.unmeasuredRoutes,
-      unmeasured_capabilities: v.unmeasuredCapabilities,
-    }, null, 2) + '\n')
-    console.log(`Recorded ${dest}${v.failing.length ? ' as a FAILURE' : ''}`)
+  check()
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
+  check()
+  return dir
+}
 
-    // A skill whose positive canary fired was reachable on a live client, which
-    // is the only evidence this repository has that its chapters could actually
-    // apply to anything. Recorded per chapter, so brain/usage.jsonl can answer
-    // the question brain/rules.yaml cannot: which rules are load bearing.
-    //
-    // Only positives, and only the ones that passed. A negative result is void
-    // on a surface where no positive passed, and a void result recorded as a
-    // citation would be exactly the vacuous evidence this file exists to refuse.
-    const ref = `${v.report.release}-${v.report.surface}`
-    const rows = v.positivePassed.flatMap((skill) =>
-      ruleIdsForSkill(skill).map((rule_id) => ({ rule_id, producer: 'canary', ref, verdict: 'fired', asked_by: v.report.asked_by })))
-    // The citation ledger follows --out-dir for the same reason the recorded
-    // report does. The regression suite drives this exact path with a fixture
-    // surface, and without this the fixture's citations land in the real
-    // brain/usage.jsonl, where they are indistinguishable from evidence. A
-    // provenance ledger holding invented rows is worse than an empty one.
-    const usageRoot = flag('--out-dir') ? join(flag('--out-dir'), 'brain-usage-root') : HARNESS
-    const wrote = appendUsage(rows, { root: usageRoot, validIds: ruleIds() })
-    if (wrote.length) console.log(`Recorded ${wrote.length} rule citation(s) in brain/usage.jsonl from ${v.positivePassed.length} passing positive(s).`)
+function recordReport(v, inputHash) {
+  const dir = prepareDirectory(args['out-dir'] || join(HARNESS, 'state/canaries'), !!args['out-dir'])
+  // Serialize the publish + citation pair. Never remove another writer's
+  // lock, including one left by a killed recorder.
+  const lock = join(dir, '.canary-record.lock')
+  try { mkdirSync(lock, { mode: 0o700 }) } catch {
+    console.error('Canary recorder is locked. Check for an active writer before recovering the interrupted run.')
+    return false
   }
-  if (v.failing.length) process.exit(1)
-} else {
-  console.error('canaries: --sheet, --sheet-json, --verify <report.json>, or --record <report.json>.')
-  process.exit(2)
+  try { return publish(v, inputHash, dir) } finally { rmdirSync(lock) }
+}
+
+function publish(v, inputHash, dir) {
+  const usageRoot = args['out-dir'] ? join(dir, 'brain-usage-root') : HARNESS
+  for (const path of [usageRoot, join(usageRoot, 'brain'), join(usageRoot, 'brain/usage.jsonl')]) {
+    const info = lstatSync(path, { throwIfNoEntry: false })
+    if (info && (info.isSymbolicLink() || (info.isFile() && info.nlink !== 1))) throw new Error('Unexpected link in evidence directory.')
+  }
+  try { readLedger(usageRoot, { strict: true }) } catch {
+    console.error('Incomplete or duplicate citation history. Preserve the ledger, restore a verified copy and replay the same submission.')
+    return false
+  }
+  const ref = `${v.report.release}-${v.report.surface}`
+  const dest = join(dir, `${ref}.json`)
+  const record = { ...v.report, ...recordFields(v) }
+  const applied = storeEvidence(dest, record)
+  if (!applied) {
+    console.error('Evidence conflict. Original report and citations preserved. Keep this submission separate and compare the two runs.')
+    return false
+  }
+
+  // A citation establishes only that a positive skill was reachable. Isolate
+  // scratch runs from the real ledger even on a failure or a retry.
+  const rows = v.positivePassed.flatMap((skill) => ruleIdsForSkill(skill).map((rule_id) => ({
+    rule_id, producer: 'canary', ref, verdict: 'fired', asked_by: v.report.asked_by,
+  })))
+  const wrote = appendUsage(rows, { root: usageRoot, validIds: ruleIds() })
+  console.log(`${applied} ${ref}.json • ${wrote.length} new reachability citations`)
+  // The parent must not treat an arbitrary Node exit 1 as a new failed report.
+  const digest = createHash('sha256').update(readFileSync(dest)).digest('hex')
+  console.log(`CANARY_RECEIPT ${inputHash} ${digest} ${v.verdict}`)
+  return true
+}
+
+function check() {
+  const record = !!args.record
+  const resume = !!args['verify-interrupted']
+  const path = args.record || args['verify-interrupted'] || args.verify
+  let raw, submission
+  try {
+    if (!lstatSync(path).isFile()) throw new Error('Expected a regular report file.')
+    raw = readFileSync(path)
+    submission = evidenceJson(raw)
+  } catch {
+    console.error('Cannot read the report as JSON. Keep the original and check the saved submission before retrying.')
+    return 2
+  }
+  const v = assessCanary(submission, {
+    release: RELEASE, surface: args.surface, archived: !record && !resume,
+    submission: resume || (record && (!args['out-dir'] || RELEASE === approvedRelease)),
+  })
+  if (record && Object.hasOwn(v.report, 'verdict')) {
+    v.problems.push('This is a recorded result. Verify it read-only or use the original submission.')
+  }
+  if ((resume || (record && !args['out-dir'])) && !v.sheet.source_commit) {
+    v.problems.push('The approved source is unavailable. Use the complete release history for recovery or recording.')
+  }
+  if (resume && (submission?.surface !== 'claude-code-user' || submission?.client !== 'claude' ||
+      submission?.ran_by !== 'Invoke-HarnessSync.ps1' || !args['run-id'] || submission.run_id !== args['run-id'] || Object.hasOwn(submission, 'verdict'))) {
+    v.problems.push('Expected the original interrupted Claude submission.')
+  }
+  for (const n of v.notes) console.log(n)
+  if (v.problems.length) {
+    console.error('Invalid canary evidence. No report recorded.')
+    for (const p of [...new Set(v.problems)].slice(0, 8)) console.error(`- ${p}`)
+    console.error('Keep the source file. Compare it with --sheet-json for the same release.')
+    return 2
+  }
+  if (RELEASE !== approvedRelease) console.log('PREVIEW • Outside the approved release. No current client verdict.')
+  const label = `${v.report.surface}  ${v.report.release}`
+  const print = v.failing.length ? console.error : console.log
+  print(`${v.verdict.toUpperCase()}  ${label}`)
+  for (const failure of v.failing) print(`  ${failure}`)
+  for (const r of v.report.results.filter((r) => r.attempts && r.passing_attempt_count < 2)) {
+    print(`  ${r.id} matched ${r.passing_attempt_count} of 3 attempts.`)
+  }
+  if (v.vacuous.length) print(`  Void results without a passing positive: ${v.vacuous.length}.`)
+  const gaps = v.unmeasuredRoutes.length + v.unmeasuredCapabilities.length
+  if (gaps) {
+    const routes = v.unmeasuredRoutes.length, capabilities = v.unmeasuredCapabilities.length
+    print(`  Unmeasured   ${routes} route${routes === 1 ? '' : 's'}, ${capabilities} client capabilit${capabilities === 1 ? 'y' : 'ies'}.`)
+    for (const gap of [...v.unmeasuredRoutes, ...v.unmeasuredCapabilities]) {
+      print(`    ${gap.id}   ${gap.expected_route?.join(' or ') || gap.capability.replaceAll('_', ' ')}`)
+    }
+  }
+  if (v.failing.length) print('  Keep the failure. Check the named client and repeat the failed case with adjacent controls in a fresh run.')
+  else if (!gaps) print(`  ${v.positivePassed.length} skills with a passing positive on this client.`)
+  const inputHash = createHash('sha256').update(raw).digest('hex')
+  if (resume) console.log(`CANARY_VERIFIED ${inputHash} ${v.report.manifest_sha256} ${v.verdict}`)
+  if (record && !recordReport(v, inputHash)) return 2
+  return v.failing.length ? 1 : 0
+}
+
+try {
+  if (args['sheet-json']) {
+    const { changed, unproven, ...selected } = canarySheet(RELEASE)
+    if (RELEASE === approvedRelease) selected.manifest_sha256 = registry.latest_approved_release.manifest_sha256
+    else selected.preview = true
+    console.log(JSON.stringify(selected, null, 2))
+  } else if (args.sheet) {
+    const text = sheet(canarySheet(RELEASE))
+    if (args.out) {
+      prepareDirectory(dirname(args.out), true)
+      writeFileSync(args.out, text, { flag: 'wx', mode: 0o600 })
+    } else process.stdout.write(text)
+  } else process.exitCode = check()
+} catch {
+  console.error('Canary check interrupted. Retain the source and any existing reports. Check the release, input and destination, then replay the same submission.')
+  process.exitCode = 2
 }

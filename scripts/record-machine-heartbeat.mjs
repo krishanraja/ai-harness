@@ -1,16 +1,25 @@
 #!/usr/bin/env node
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
+import { readEvidenceFile, replaceEvidenceFile } from './lib/evidence-file.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { REASONS } from './heartbeat-reasons.mjs'
+import { validUtcTime } from './lib/heartbeat-evidence.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const args = process.argv.slice(2)
-const flag = (name) => {
-  const index = args.indexOf(name)
-  return index === -1 ? null : args[index + 1]
+const options = new Map()
+const names = new Set(['--clock', '--status', '--release', '--out', '--reason', '--n8n-cycle-start', '--n8n-executions', '--gateway-jobs'])
+for (let i = 0; i < args.length; i += 2) {
+  if (!names.has(args[i]) || options.has(args[i]) || args[i + 1] === undefined) {
+    console.error('heartbeat: supply each known option once with a value.')
+    process.exit(2)
+  }
+  options.set(args[i], args[i + 1])
 }
+const flag = (name) => options.get(name) ?? null
 
 const clock = flag('--clock')
 const status = flag('--status')
@@ -30,11 +39,7 @@ const releaseClocks = new Set(['harness-sync-surface', 'harness-sync-lorimer'])
 
 // A number that is absent and a number that is zero mean opposite things: no
 // counter versus an idle counter. Anything unparseable stays absent.
-const num = (value) => {
-  if (value === null || value === '' || value === 'null') return null
-  const parsed = Number(value)
-  return Number.isFinite(parsed) ? parsed : null
-}
+const num = (value) => /^\d+$/.test(value || '') && Number.isSafeInteger(Number(value)) ? Number(value) : null
 
 if (!allowedClocks.has(clock)) {
   console.error(`heartbeat: clock must be one of ${[...allowedClocks].join(', ')}.`)
@@ -56,20 +61,38 @@ if (releaseClocks.has(clock) && !unknownButFailing && !/^v\d{4}\.\d{2}\.\d{2}\.\
   process.exit(2)
 }
 
-let state = {}
-if (existsSync(output)) {
-  state = JSON.parse(readFileSync(output, 'utf8'))
+let state = {}, original
+try {
+  original = readEvidenceFile(output)
+  if (original !== null) state = evidenceJson(original)
   if (!state || Array.isArray(state) || typeof state !== 'object') {
-    console.error('heartbeat: the existing state file is not an object.')
-    process.exit(2)
+    throw new Error('invalid-state')
   }
+} catch {
+  console.error('heartbeat: could not read the existing state as a JSON object. Preserve it and check the last good revision before retrying.')
+  process.exit(2)
 }
 
+const previous = state[clock]
 const entry = {
   last_run: new Date().toISOString(),
   status,
 }
 if (releaseClocks.has(clock)) entry.release = release
+
+// GitHub keeps this sequence on retry. It orders workflow runs, not the
+// original machine events. Two separate dispatches have separate numbers.
+if (process.env.GITHUB_EVENT_NAME === 'repository_dispatch' && process.env.GITHUB_WORKFLOW === 'Harness machine heartbeat') {
+  entry.dispatch_run = num(process.env.GITHUB_RUN_NUMBER)
+  if (!entry.dispatch_run) {
+    console.error('heartbeat: missing or invalid workflow run number. The clock is unchanged.')
+    process.exit(2)
+  }
+  if (Number.isSafeInteger(previous?.dispatch_run) && previous.dispatch_run >= entry.dispatch_run) {
+    console.log('heartbeat: duplicate or older workflow run. The clock is unchanged.')
+    process.exit(0)
+  }
+}
 
 // A clock that is not ok says why (one word from scripts/heartbeat-reasons.mjs,
 // never free text), since when, and for how many reported runs in a row, so one
@@ -90,9 +113,8 @@ if (releaseClocks.has(clock)) entry.release = release
 // dropped and the span starts afresh, so a damaged entry cannot inflate a count
 // that reaches Krish.
 const MAX_KEPT = 10
-const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
-const iso = (v) => (typeof v === 'string' && ISO.test(v) ? v : null)
-const runs = (v) => (Number.isInteger(v) && v > 0 ? v : null)
+const iso = (v) => validUtcTime(v) && Date.parse(v) <= Date.parse(entry.last_run) ? v : null
+const runs = (v) => (Number.isSafeInteger(v) && v > 0 && v < Number.MAX_SAFE_INTEGER ? v : null)
 const word = (v) => (typeof v === 'string' && Object.hasOwn(REASONS, v) ? v : null)
 const spans = (list) => (Array.isArray(list) ? list : [])
   .filter((x) => x && word(x.reason) && iso(x.since))
@@ -101,8 +123,7 @@ const closed = (list) => (Array.isArray(list) ? list : [])
   .filter((x) => x && iso(x.since) && iso(x.until) && runs(x.runs))
   .map((x) => ({ since: x.since, until: x.until, runs: x.runs, reasons: spans(x.reasons) }))
 
-const previous = state[clock]
-const failing = Boolean(previous && previous.status && previous.status !== 'ok')
+const failing = ['blocked', 'degraded'].includes(previous?.status)
 // The words the open span has carried so far. An entry from before `reasons`
 // existed contributes its one word, dated from its own run.
 const carried = !failing ? [] : spans(previous.reasons).length ? spans(previous.reasons)
@@ -131,7 +152,8 @@ if (status !== 'ok') {
 const cycleStart = flag('--n8n-cycle-start')
 const executions = num(flag('--n8n-executions'))
 const gatewayJobs = num(flag('--gateway-jobs'))
-if (cycleStart && cycleStart !== 'null') entry.n8n_cycle_start = cycleStart
+// The VPS sends the equivalent UTC suffix +00:00. Keep the producer value.
+if (validUtcTime(cycleStart?.replace(/\+00:00$/, 'Z'))) entry.n8n_cycle_start = cycleStart
 if (executions !== null) entry.n8n_executions_this_cycle = executions
 if (gatewayJobs !== null) entry.gateway_jobs_defined = gatewayJobs
 
@@ -140,7 +162,10 @@ state[clock] = entry
 
 const ordered = Object.fromEntries(Object.entries(state).sort(([a], [b]) => a.localeCompare(b)))
 mkdirSync(dirname(output), { recursive: true })
-const pending = `${output}.pending`
-writeFileSync(pending, JSON.stringify(ordered, null, 2) + '\n')
-renameSync(pending, output)
+try {
+  replaceEvidenceFile(output, original, JSON.stringify(ordered, null, 2) + '\n')
+} catch {
+  console.error('heartbeat: update stopped. Compare the state file with any .pending file and preserve both before retrying.')
+  process.exit(2)
+}
 console.log(`Recorded ${clock} at ${ordered[clock].last_run}.`)

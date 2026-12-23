@@ -7,13 +7,14 @@
  * quotes it and the process review reads it.
  *
  *   repeated_correction_rate   share of direct corrections and rulings in the
- *                              last 28 days that had to be given on two or more
- *                              days. The same correction twice is a failure to learn.
+ *                              last 28 days through the last closed Sunday
+ *                              that had to be given on two or more days.
  *   change_acceptance          merged / decided steward change requests, all time.
  *   median_hours_to_decision   how long a change request waited for him.
  *   always_on_chars            the context every session pays for, and its delta.
  *   real_use_citation_share    live rules cited by real use (not synthetic canaries).
- *   canary_pass_rate           latest canary report per surface.
+ *   canary_pass_rate           cases on the approved local release. Null
+ *                              while any local client lacks complete evidence.
  *   decisions_asked            in this week's digest.
  *   auto_merge_revisit_due     the revisit trigger in contract/learning-policy.yaml.
  *
@@ -28,11 +29,17 @@
  * annotation, never a quiet "nothing appended".
  */
 
-import { existsSync, readFileSync, readdirSync, appendFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { readEvidenceFile, replaceEvidenceFile } from './lib/evidence-file.mjs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
-import { loadLedger, loadPolicy, normaliseRulings, cluster } from './propose.mjs'
+import { loadPolicy, normaliseRulings, cluster } from './propose.mjs'
+import { measure as measureWeek, mondayOf, priorReadings, readCorrectionInputs } from './north-star.mjs'
+import { readSurfaceCanary } from './lib/canary-evidence.mjs'
+import { safeId, isRelease } from './lib/canary-sheet.mjs'
+import { validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { loadBudget, measure, reader } from './context-budget.mjs'
 import { repositoryHealth } from './repository-health.mjs'
 
@@ -50,13 +57,34 @@ export function isoWeek(dateStr) {
 }
 
 const daysBefore = (today, n) => new Date(Date.parse(`${today}T00:00:00Z`) - n * 86400000).toISOString().slice(0, 10)
+export const lastClosedSunday = (today) => daysBefore(mondayOf(today), 1)
 const median = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 
+// Skipping a damaged row here could authorize a second append for its week.
+function weeklyHistory(path) {
+  const original = readEvidenceFile(path)
+  const raw = original ? new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(original) : ''
+  const weeks = new Set()
+  const rows = raw.split('\n').filter((line) => line.trim()).map((line) => {
+    let row
+    try { row = evidenceJson(line) } catch { /* Do not echo the original line. */ }
+    if (!validUtcTime(`${row?.computed}T00:00:00Z`) || isoWeek(row.computed) !== row.week || weeks.has(row.week)) {
+      throw new Error('Scoreboard history has an invalid or duplicate week. Preserve the file and compare it with the last good revision before retrying.')
+    }
+    weeks.add(row.week)
+    return row
+  })
+  return { rows, raw, original }
+}
+
 /** Repeated-correction rate over a window: clusters of direct corrections given on two or more days. */
-export function repeatedCorrectionRate(rows, { today, windowDays = 28, jaccard = 0.5 }) {
-  const from = daysBefore(today, windowDays)
-  const inWin = rows.filter((r) => (r.seen_at || r.dated || '') >= from)
-  const prior = rows.filter((r) => (r.seen_at || r.dated || '') < from)
+export function repeatedCorrectionRate(rows, { today, asOf = today, windowDays = 28, jaccard = 0.5 }) {
+  const from = daysBefore(today, windowDays - 1)
+  // A late delivery still belongs to the day Krish gave the correction.
+  const arrived = rows.filter((r) => (r.seen_at || r.dated) <= asOf)
+  const day = (r) => r.dated || r.seen_at
+  const inWin = arrived.filter((r) => day(r) >= from && day(r) <= today)
+  const prior = arrived.filter((r) => day(r) < from)
   const direct = [...normaliseRulings(inWin, prior), ...inWin.filter((r) => r.class === 'correction')]
   const clusters = cluster(direct, jaccard, () => 'direct')
   if (!clusters.length) return { rate: null, clusters: 0, repeated: 0 }
@@ -85,21 +113,48 @@ export function changeOutcomes(proposals) {
   }
 }
 
-export function canaryPassRate(root) {
-  const dir = join(root, 'state/canaries')
-  const latest = {}
-  for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')).sort() : []) {
-    try { const r = JSON.parse(readFileSync(join(dir, f), 'utf8')); latest[r.surface] = r } catch { /* skip */ }
+// Read the registry links, never a filename sort or saved pass count. A
+// malformed current report must not reveal an older green result underneath.
+function localCanaries(root, now) {
+  const coverage = { surfaces: {}, manual: 0, stale: 0 }
+  let registry
+  try { registry = parseYaml(readFileSync(join(root, 'state/skill-registry.yaml'), 'utf8')) } catch { /* no evidence */ }
+  const release = registry?.latest_approved_release?.release_id
+  const local = Object.entries(registry?.surface_deployments || {}).filter(([id]) => !id.endsWith('-cloud'))
+  if (!isRelease(release) || !local.length || !local.every(([id]) => safeId(id))) {
+    return { rate: null, coverage: { ...coverage, reason: 'release or local client inventory unavailable' } }
   }
-  let results = 0
-  let failures = 0
-  for (const r of Object.values(latest)) { results += (r.results || []).length; failures += (r.failures || []).length }
-  return results ? Number(((results - failures) / results).toFixed(3)) : null
+  coverage.release = release
+  let results = 0, failures = 0, complete = true
+  for (const [surface, deployment] of local) {
+    const checked = readSurfaceCanary(surface, deployment, { root, release, now })
+    coverage.surfaces[surface] = checked.verdict
+    if (checked.verdict === 'manual-required') coverage.manual++
+    if (checked.verdict === 'stale') coverage.stale++
+    if (!['passed', 'failed'].includes(checked.verdict) || checked.vacuous.length || checked.unmeasuredRoutes.length || checked.unmeasuredCapabilities.length) {
+      complete = false
+      continue
+    }
+    results += checked.report.results.length
+    failures += checked.failing.length
+  }
+  if (!complete || !results || failures > results) return { rate: null, coverage: { ...coverage, reason: 'incomplete local client evidence' } }
+  return { rate: (results - failures) / results, coverage }
 }
 
-export function computeScoreboard({ root = HARNESS, today = new Date().toISOString().slice(0, 10), rows = loadLedger(root), policy = loadPolicy(root) } = {}) {
+export function canaryPassRate(root, now = new Date()) {
+  return localCanaries(root, now).rate
+}
+
+export function computeScoreboard({ root = HARNESS, now = new Date(), today = now.toISOString().slice(0, 10), rows: supplied, policy = loadPolicy(root) } = {}) {
+  const asOf = today === now.toISOString().slice(0, 10) ? now : new Date(`${today}T23:59:59.999Z`)
+  const { rows, ...sources } = readCorrectionInputs(root, supplied)
+  const current = measureWeek(rows, { today, now: asOf.toISOString(), ...sources })
+  const through = lastClosedSunday(today)
+  const gap = current.current === null ? current : priorReadings(root, rows, today, 3).find((r) => r.current === null)
+  const canaries = localCanaries(root, asOf)
   const proposals = jsonl(join(root, 'brain/proposals.jsonl'))
-  const history = jsonl(join(root, 'state/scoreboard.jsonl'))
+  const { rows: history } = weeklyHistory(join(root, 'state/scoreboard.jsonl'))
   const usage = jsonl(join(root, 'brain/usage.jsonl'))
   const rules = parseYaml(readFileSync(join(root, 'brain/rules.yaml'), 'utf8'))
   const live = [...(rules.contract_rules || []), ...(rules.skill_sections || [])].filter((e) => e.status === 'live' || e.status === 'contested')
@@ -117,13 +172,15 @@ export function computeScoreboard({ root = HARNESS, today = new Date().toISOStri
     week: isoWeek(today), computed: today,
     observations_week: rows.filter((r) => (r.seen_at || '') >= weekFrom).length,
     work_signals_week: rows.filter((r) => r.source === 'harness-inbox' && (r.seen_at || '') >= weekFrom).length,
-    repeated_correction_rate: repeatedCorrectionRate(rows, { today }).rate,
+    repeated_correction_rate: gap ? null : repeatedCorrectionRate(rows, { today: through, asOf: today }).rate,
+    correction_coverage: gap ? { status: 'unmeasured', through, week: gap.week, reason: gap.reason } : { status: 'measured', through },
     change_requests: changes,
     always_on_chars: alwaysOn,
     always_on_delta: prev ? alwaysOn - prev.always_on_chars : null,
     live_rules: live.length,
     real_use_citation_share: live.length ? Number((live.filter((e) => realCited.has(e.id)).length / live.length).toFixed(3)) : null,
-    canary_pass_rate: canaryPassRate(root),
+    canary_pass_rate: canaries.rate,
+    canary_coverage: canaries.coverage,
     decisions_asked: digest && digest.week === isoWeek(today) ? (digest.decisions || []).length : 0,
     standing_open: standing.filter((e) => e.open).length,
     standing_closed_28d: standing.filter((e) => !e.open && (e.closed_at || '') >= daysBefore(today, 28)).length,
@@ -162,10 +219,13 @@ if (isMain) {
   let row = computeScoreboard()
   if (args.includes('--append')) {
     const path = join(HARNESS, 'state/scoreboard.jsonl')
-    const plan = appendPlan(jsonl(path).map((h) => h.week), new Date().toISOString().slice(0, 10), { force: args.includes('--force') })
+    const { rows, raw, original } = weeklyHistory(path)
+    const plan = appendPlan(rows.map((h) => h.week), row.computed, { force: args.includes('--force') })
     if (plan.action === 'append') {
       if (plan.as_of !== row.computed) row = computeScoreboard({ today: plan.as_of })
-      appendFileSync(path, JSON.stringify(row) + '\n'); console.log(`scoreboard: appended ${row.week}${plan.as_of === new Date().toISOString().slice(0, 10) ? '' : ` (late Sunday run, measured as of ${plan.as_of})`}.`)
+      const separator = raw && !raw.endsWith('\n') ? '\n' : ''
+      replaceEvidenceFile(path, original, raw + separator + JSON.stringify(row) + '\n')
+      console.log(`scoreboard: appended ${row.week}${plan.as_of === new Date().toISOString().slice(0, 10) ? '' : ` (late Sunday run, measured as of ${plan.as_of})`}.`)
     } else console.log(plan.message)
   }
   if (args.includes('--json') || !args.includes('--append')) console.log(JSON.stringify(row, null, args.includes('--json') ? 0 : 2))

@@ -32,6 +32,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { rulingKey, splitLegacyQuote, normaliseSubject } from './lib/observe-parse.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -42,14 +43,17 @@ export function loadPolicy(root = HARNESS) {
   return parseYaml(readFileSync(join(root, 'contract/learning-policy.yaml'), 'utf8'))
 }
 
-export function loadLedger(root = HARNESS) {
+export function loadLedger(root = HARNESS, { onMalformed } = {}) {
   const dir = join(root, 'state/observations')
   const rows = []
   for (const f of existsSync(dir) ? readdirSync(dir).sort() : []) {
     if (!f.endsWith('.jsonl')) continue
-    for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(join(dir, f)))
+    for (const line of text.split('\n')) {
       if (!line.trim()) continue
-      try { rows.push(JSON.parse(line)) } catch { /* a malformed line is not a reason to stop */ }
+      // Callers measuring coverage need to know about a gap. Never send
+      // ledger text or a JSON parse error into a public report.
+      try { rows.push(evidenceJson(line)) } catch { onMalformed?.() }
     }
   }
   return rows
