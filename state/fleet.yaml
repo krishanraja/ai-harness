@@ -327,8 +327,9 @@ repos:
     note: >-
       Legibility's background worker, on this file's registry since 2026-11-24 but absent from this
       list, so nothing told its sessions what the other repositories do, which Krish asked for in
-      every repository that day (docs/proposals/2026-11-24-registry-and-neighbours.md). Out of the
-      repository administration publisher until Krish accepts it there by name.
+      every repository that day (docs/proposals/2026-11-24-registry-and-neighbours.md). Krish
+      accepted it by name for the canon sync and the docs steward on 2026-12-23 (#418). Out of the
+      repository administration publisher until he accepts it there by name.
 
 adapters:
   - id: claude

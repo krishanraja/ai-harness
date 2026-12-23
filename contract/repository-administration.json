@@ -127,13 +127,13 @@
       "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01"
     },
     "legibility-worker": {
-      "actor": "Claude",
-      "date": "2026-12-21",
+      "actor": "Krish",
+      "date": "2026-12-23",
       "extends": "plan:brain-repository-administration-v1",
-      "change": "Excluded from this publisher until Krish accepts it by name.",
-      "asked_by": "Krish, 2026-11-24, his words: \"every single repo must be able to understand what other repos (capabilities) exist around it so collaboration is proactive at all times\". The canon block is what tells a repository that. He has not accepted this one for the publisher, so it is excluded.",
-      "source": "docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@534becc AGENTS.md, which carries no canon block",
-      "retrieved": "2026-12-21: krishanraja/legibility-worker main read at 534becc"
+      "change": "Joins the canon sync as a canon surface and the docs steward list, and is excluded from this publisher until Krish accepts it here by name. The canon sync delivers the canon block, neighbours clause included; this publisher does not, so the exclusion keeps nothing from the repository.",
+      "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
+      "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block",
+      "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
     }
   },
   "families": [
