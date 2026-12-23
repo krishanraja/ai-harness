@@ -422,7 +422,10 @@ jobs:
           mkdir -p .steward/in
           verdict="$UPSTREAM"
           if ! node .steward/scripts/steward/validate.mjs . --strict --since "$BEFORE" --fleet .steward/docs/steward/fleet.json --repo "$REPO_NAME" > .steward/publish-validate.log 2>&1; then
-            verdict=fallback; echo "validator failed at publish" >> .steward/in/guard-reasons.txt
+            verdict=fallback
+            # What it found goes with the branch, which holds the same text; this log stays bare.
+            # Indented after a blank line, a pull request shows it as code and notifies nobody.
+            { echo "validator failed at publish"; echo; grep '^- ' .steward/publish-validate.log | head -n 20 | sed 's/^- /    /'; } >> .steward/in/guard-reasons.txt
           fi
           echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
           # Asked here because the next step holds a write token.

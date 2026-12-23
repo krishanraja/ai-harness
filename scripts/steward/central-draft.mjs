@@ -190,7 +190,7 @@ function modelRequest({ pack, model, requestId }) {
     'Preserve all existing history entries exactly; new dated entries go before the old dates, newest first. Never rewrite archived files.',
     'For mirrored truth/config/source changes outside write_paths, return blocked and list the required_updates. Do not emit a knowingly inconsistent docs-only update.',
     'No invented facts, metrics or quotations. Never update a verified stamp without inspecting supplied evidence. Mark unknowns as unverified.',
-    'Keep NOW.md within 200 lines and follow the supplied schema. No em dashes or secrets. Do not claim coverage of omitted files.',
+    'Keep NOW.md under 200 lines (199 at most) and follow the supplied schema. No em dashes or secrets. Do not claim coverage of omitted files.',
     readFileSync(join(ROOT, 'docs/steward/RUNBOOK.md'), 'utf8'),
     readFileSync(join(ROOT, 'docs/steward/SCHEMA.md'), 'utf8'),
   ].join('\n\n')
