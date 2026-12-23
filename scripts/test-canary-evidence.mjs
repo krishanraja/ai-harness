@@ -37,6 +37,19 @@ for (const entry of sheet.cases) {
   assert.equal(selected.prompt, entry.prompt.replace(/[\r\n]+/g, ' '))
 }
 assert.equal(focusCase(sheet, 'verification-trigger-025').selected, false)
+// A generic retest, a checkout acceptance test and a plan with no result
+// have different owners. Looking them up cannot add them to the submission.
+const beforeFocus = JSON.stringify(sheet)
+for (const [key, owner, trigger, neighbor] of [
+  [id, 'verification-loop', true, null],
+  ['verification-trigger-025', 'verification-loop', true, 'krish-build'],
+  ['verification-trigger-032', 'verification-loop', false, 'strategy-brief'],
+  ['uxqa-trigger-007', 'ux-testing-agent', true, null],
+]) {
+  const entry = focusCase(sheet, key)
+  assert.deepEqual([entry.skill, entry.shouldTrigger, entry.neighbor], [owner, trigger, neighbor])
+}
+assert.equal(JSON.stringify(sheet), beforeFocus)
 assert.equal(focusCase(sheet, neg).kind, 'negative')
 assert.throws(() => focusCase(sheet, '005'), { code: 'UNKNOWN_CASE' })
 const unrelated = { issues: [], clients: [{ route: 'failed', name: 'Codex', details: [
