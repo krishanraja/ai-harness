@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T02:15:02.583Z",
-  "measurement_verification_at": "2026-12-23T02:15:02.455Z",
+  "generated_at": "2026-12-23T05:48:48.933Z",
+  "measurement_verification_at": "2026-12-23T05:48:48.854Z",
   "sources": {
     "github": {
       "status": "available",
@@ -65,7 +65,7 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "155b79828fb7",
-      "source_base": "c88360f808dddee028106c71b150a7701b1becfb",
+      "source_base": "f3eacc205c265bb435bb4871435a626ba5e41f78",
       "bootstrap_before": 34402,
       "bootstrap_after": 34402,
       "observed_use": {
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "848375e34d49",
-      "source_base": "e38cb7e15d4c8dde76cfeda8aa811bc741b22341",
-      "bootstrap_before": 523806,
-      "bootstrap_after": 523806,
+      "source_base": "42047867b2b70d6e33140f9932bc2218ba971dfa",
+      "bootstrap_before": 523261,
+      "bootstrap_after": 523261,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -197,9 +197,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "ba41f521a760",
-      "source_base": "70599e97b6889ac316ed90a048d32358fb1023a3",
-      "bootstrap_before": 161663,
-      "bootstrap_after": 161663,
+      "source_base": "444861292dedf19eb7a89bf60f379678eab92371",
+      "bootstrap_before": 161914,
+      "bootstrap_after": 161914,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,

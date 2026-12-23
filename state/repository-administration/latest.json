@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T02:15:02.356Z",
+  "generated_at": "2026-12-23T05:48:48.785Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "e38cb7e15d4c8dde76cfeda8aa811bc741b22341",
+      "base": "42047867b2b70d6e33140f9932bc2218ba971dfa",
       "brain_revision": "848375e34d49",
-      "before": 523806,
-      "after": 523806,
+      "before": 523261,
+      "after": 523261,
       "files": [],
       "skipped": [],
-      "source_seal": "94da0a460cc2b68f92587571955d6930b99e988538bcc0c0ed2d87a8f888aeb7",
+      "source_seal": "6b6b6d4119b3496c22c20cc0e733986b63dbd02d75e7929f4d22254297c2d52b",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,7 +52,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "c88360f808dddee028106c71b150a7701b1becfb",
+      "base": "f3eacc205c265bb435bb4871435a626ba5e41f78",
       "brain_revision": "155b79828fb7",
       "before": 34402,
       "after": 34402,
@@ -70,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "70599e97b6889ac316ed90a048d32358fb1023a3",
+      "base": "444861292dedf19eb7a89bf60f379678eab92371",
       "brain_revision": "ba41f521a760",
-      "before": 161663,
-      "after": 161663,
+      "before": 161914,
+      "after": 161914,
       "files": [],
       "skipped": [],
-      "source_seal": "684303d1fd19c6f8f903f7f5ea47f8cc69e99adedab5bdde5d48caac11a118fa",
+      "source_seal": "a6359e48807f765e00dce32d5c9b11cecfd224827139cdf31d926cdfeb8a1499",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
