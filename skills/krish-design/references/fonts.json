@@ -1,0 +1,13 @@
+{
+  "ruling": "Krish, 2026-12-22 and 2026-12-23. Read fonts.md beside this file for the rule and the exception test.",
+  "never": ["Instrument Serif"],
+  "banned": [
+    "Inter", "Space Grotesk", "Fraunces", "Geist", "Playfair Display", "Roboto", "Open Sans", "Lato", "DM Sans",
+    "Poppins", "Montserrat", "Sora", "Plus Jakarta Sans", "DM Serif", "Cormorant", "Outfit", "Syne", "Manrope",
+    "Bricolage Grotesque", "Satoshi", "General Sans"
+  ],
+  "watch": [
+    "Newsreader", "JetBrains Mono", "Geist Mono", "Clash Display", "Cabinet Grotesk", "Instrument Sans", "Inter Tight",
+    "Figtree", "Archivo", "Urbanist", "Space Mono", "IBM Plex Mono", "IBM Plex Sans", "Work Sans", "Hanken Grotesk"
+  ]
+}

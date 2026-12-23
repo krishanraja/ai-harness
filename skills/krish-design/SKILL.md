@@ -114,7 +114,7 @@ Reach for these without re-deciding. They are defaults to deviate from on purpos
 ### The verified-record dossier
 For guest prep, prospect intelligence, and any research subject.
 - Structure: constant spine across the series (identity block, career arc, current thesis, covered ground, question ladder, host notes).
-- Type: Fraunces (serif display), JetBrains Mono (metadata elements).
+- Type: the venture's own faces, a display face for names and a plain one for metadata. Neither from the banned list (section 6).
 - Palette: varied per subject, and the variation carries meaning (see section 5). Examples from the record: teal and oxblood for a verification thesis; bronze with a segmented fraction ring for a four-role portfolio operator.
 - Question styling encodes intent: inquiry styling for laddered gentle questions, pressure styling for the press. Steelman notes precede any press question (per krish-principles section 6).
 
@@ -161,6 +161,8 @@ Across any series (dossiers, episode assets, workshop pages): hold the structura
 ## 6. Anti-defaults: what gets rejected on sight
 
 - **The three current AI-site aesthetics.** [LOAD-BEARING] Whatever the prevailing template looks are (gradient-mesh hero, glassmorphism cards, mascot illustration), if it reads as generated-default, it is out. Check what the current defaults are and design away from them.
+- **The AI fonts.** [LOAD-BEARING] Before naming, loading or prompting for a font, read `references/fonts.md` and its lists in `references/fonts.json`. Instrument Serif never. The rest of the banned list only when the lettering itself performs the idea and Krish approved that rendered picture, as on Mindmake's Creative Brain and Vision Brain pages. (Rulings, Krish, 2026-12-22 and 2026-12-23.)
+- **One look for every venture.** [LOAD-BEARING] Each venture keeps its own faces, colours, layout and pictures; no two share a headline face. Only the banned list is shared. (Ruling, Krish, 2026-12-23.)
 - **Cramped density.** [LOAD-BEARING] Rejected on sight. Add a page before shrinking the type. Breathing room is a feature, not waste.
 - **Cartoon faces.** [LOAD-BEARING] Read as childish. Silhouettes, geometric abstraction, or type-led instead.
 - **AI-tell copy patterns on the page.** [LOAD-BEARING] "Fragment. Fragment. Rhetorical turn." and its relatives. On-page copy follows krish-voice fully, including no em dashes anywhere and the banned word list.
