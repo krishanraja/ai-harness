@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Verify free workflow paths, credential boundaries and diagnostic privacy without model/network calls. */
 import assert from 'node:assert/strict'
-import {cpSync,mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,chmodSync} from 'node:fs'
+import {cpSync,existsSync,mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,chmodSync} from 'node:fs'
 import {dirname,join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
@@ -131,8 +131,8 @@ assert.ok(diagnosticSteps.length>=4)
 const root=mkdtempSync(join(tmpdir(),'docs-steward-workflow-'))
 try{
  mkdirSync(join(root,'.steward'));mkdirSync(join(root,'bin'))
- const marker='DO_NOT_PUBLISH_SOURCE_DIAGNOSTIC'
- writeFileSync(join(root,'bin/node'),`#!/bin/sh\nprintf '%s\\n' '${marker}'\nprintf '%s\\n' '${marker}' >&2\nprintf '%s\\n' "$*" >> "$ARG_LOG"\nexit "\${STUB_STATUS:-0}"\n`)
+ const marker='DO_NOT_PUBLISH_SOURCE_DIAGNOSTIC',finding='FOUND_BY_THE_VALIDATOR'
+ writeFileSync(join(root,'bin/node'),`#!/bin/sh\nprintf '%s\\n' '${marker}'\nprintf '%s\\n' '${marker}' '- NOW.md: ${finding}' >&2\nprintf '%s\\n' "$*" >> "$ARG_LOG"\nexit "\${STUB_STATUS:-0}"\n`)
  writeFileSync(join(root,'bin/git'),'#!/bin/sh\nexit 0\n')
  for(const executable of ['node','git'])chmodSync(join(root,'bin',executable),0o755)
  let sequence=0
@@ -144,7 +144,7 @@ try{
    const run=step.run.replaceAll('${{ steps.digest.outputs.name }}','fixture-repository').replaceAll('${{ steps.before.outputs.sha }}','a'.repeat(40))
    assert.doesNotMatch(run,/\$\{\{/,'The exercised validation commands must not leave an unevaluated workflow expression')
    const stepEnv={BEFORE:'a'.repeat(40),REPO_NAME:'fixture-repository',UPSTREAM:'ok'}
-   const output=join(root,`output-${sequence}.txt`);writeFileSync(output,'')
+   const output=join(root,`output-${sequence}.txt`);writeFileSync(output,'');rmSync(join(root,'.steward/in'),{recursive:true,force:true})
    const result=spawnSync('bash',['-c',run],{cwd:root,encoding:'utf8',env:{...process.env,...stepEnv,PATH:join(root,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/fixture-repository',GITHUB_OUTPUT:output,GITHUB_STEP_SUMMARY:summary,EVENT_NAME:event,STUB_STATUS:String(status),ARG_LOG:args}})
    if(step.id==='guards'||step.id==='verdict'){
     // A verdict step never fails the job: a failed guard sends the run to the fallback instead.
@@ -152,7 +152,9 @@ try{
     assert.match(readFileSync(output,'utf8'),status===0?/verdict=ok/:/verdict=fallback/,`${step.name} sends a failed guard to the fallback`)
     if(step.id==='verdict')assert.match(readFileSync(output,'utf8'),status===0?/^merger=yes$/m:/^merger=no$/m,'The publisher learns whether the bot merger works here')
    }else assert.equal(result.status,status===0?0:1,`${step.name} must preserve success/failure without printing its diagnostics`)
-   assert.doesNotMatch(result.stdout+result.stderr+readFileSync(summary,'utf8'),new RegExp(marker),'Neither stdout, stderr nor summary may disclose source diagnostic content')
+   // A refused night's branch says what was found; until 23 December 2026 it said only "validator failed".
+   if(step.id==='verdict'){const reasons=join(root,'.steward/in/guard-reasons.txt');assert.equal(existsSync(reasons)?readFileSync(reasons,'utf8'):'',status===0?'':`validator failed at publish\n\n    NOW.md: ${finding}\n`,'The findings, and nothing else the validator printed, go with the branch')}
+   assert.doesNotMatch(result.stdout+result.stderr+readFileSync(summary,'utf8'),new RegExp(`${marker}|${finding}`),'Neither stdout, stderr nor summary may disclose source diagnostic content')
    if(step===validationStep){const actualArgs=readFileSync(args,'utf8');assert.equal(actualArgs.includes('--strict'),event!=='push','Pushes validate schema while explicit dry runs also inspect freshness')}
   }
  }

@@ -70,6 +70,14 @@ try {
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): recalibration proposed. Wholesale now leads revenue.')); g('commit', '-qam', 'Close out the session')
   assert.equal(run('--strict').status, 0, 'a session that updated NOW.md with its work leaves it current')
 
+  // The steward measures with wc -l, so the validator reports that count, and 199 is the most that passes.
+  const sized = (n) => { const page = now(head, '2026-10-22'); return page.replace('Building.\n', 'Building.\n'.repeat(1 + n - (page.split('\n').length - 1))) }
+  for (const [n, passes] of [[199, true], [200, false]]) {
+    put('NOW.md', sized(n)); assert.equal(Number(execFileSync('wc', ['-l'], { input: sized(n), encoding: 'utf8' })), n)
+    const got = run().stderr
+    if (passes) assert.equal(got, ''); else assert.match(got, new RegExp(`NOW\\.md: ${n} lines by wc -l, and it must be under 200 \\(199 at most\\)`))
+  }
+
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): fine')); g('commit', '-qam', 'Bad line')
   assert.match(run().stderr, /is not "- North Star check/)
   put('NOW.md', now(head, '2026-10-22', '- North Star check (2026-10-22): holds.\n- North Star check (2026-10-21): holds.')); g('commit', '-qam', 'Two lines')

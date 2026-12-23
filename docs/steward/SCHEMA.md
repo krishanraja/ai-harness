@@ -58,7 +58,8 @@ Rules the validator enforces:
 - `state_doc`, `history_log` and every `truth_files` entry exist. Entries in
   `authority_order` that look like paths must exist too; prose entries such
   as "production readback" are allowed.
-- Under 200 lines. No em dash anywhere in the file.
+- Under 200 lines: 199 at most, as `wc -l` counts them. No em dash anywhere in
+  the file.
 
 ### Body (seven H2 sections, this order, these exact headings)
 
@@ -142,8 +143,10 @@ is deleted in a `docs(closeout)` commit.
 
 ## 2. `docs/history/LOG.md`
 
-The chronological record. Append-only, newest entry first. The steward
-writes to it; nobody rewrites it.
+The chronological record, newest entry first. The steward adds to it; nobody
+rewrites what is there. A new entry goes on top. One for an earlier day, such as
+a bullet rolled from `NOW.md`, goes in that day's place, because the validator
+refuses a date that sits below an older one.
 
 ```markdown
 # History log

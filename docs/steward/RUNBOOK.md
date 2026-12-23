@@ -197,12 +197,24 @@ your diff must pass them. A single failure sends the run to the fallback.
 5. Read the diff of NOW.md and the LOG once more for em dashes, invented
    numbers, and claims with no pointer.
 
+You cannot run the validator, so check these four yourself before you commit.
+Each one refused a night of mindmake's work in December 2026.
+
+- `wc -l NOW.md` says 199 or less. 200 is refused.
+- The LOG's `## YYYY-MM-DD` headings only go back in time down the page. A new
+  entry goes on top, and a bullet rolled from an earlier day goes in that day's
+  place.
+- The North Star check line stops at `holds.`, or reads
+  `recalibration proposed. <why>`. Where a closeout note says more, keep only
+  that much. Where it says neither, keep the line `NOW.md` already has.
+- Every file you moved into history starts with the three-line banner.
+
 If `main` moved during the run, the publish job first replays your commits onto
 it and validates the result there.
 
 Fallback (the publish job does it): the commits go to a branch
-`steward/YYYY-MM-DD` with a commit whose body names the failing guard, and a
-pull request titled `docs(steward): YYYY-MM-DD needs review`. The workflow's
+`steward/YYYY-MM-DD` with a commit whose body names the failing guard and lists
+what the validator found, and a pull request titled `docs(steward): YYYY-MM-DD needs review`. The workflow's
 token cannot always open the pull request, and the harness's bot merger
 (`scripts/merge-bot-prs.mjs`) then opens it with that commit message. The
 merger works only where the canon sync goes. In any other repository the run
