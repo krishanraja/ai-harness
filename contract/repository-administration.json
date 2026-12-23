@@ -68,7 +68,8 @@
     "ctrl-mindmake",
     "software-qa",
     "ghostwriter",
-    "ai-observatory"
+    "ai-observatory",
+    "legibility-worker"
   ],
   "renamed": {
     "krish-raja": {
@@ -124,6 +125,15 @@
       "asked_by": "Krish approved the plan in docs/proposals/2026-12-03-ai-observatory.md, which says that once the repository is created it joins repos, docs/steward/fleet.json and these exclusions in its own change. The ruling recorded on 2026-12-03 in krishanraja/ai-harness#351: \"open the PRs merge to main, and create the 'ai-observatory' repo; do everything else end to end\".",
       "source": "krishanraja/ai-observatory@02b7e01 NOW.md, \"Held, harness rows\"; docs/proposals/2026-12-03-ai-observatory.md, as revised 2026-12-21",
       "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01"
+    },
+    "legibility-worker": {
+      "actor": "Krish",
+      "date": "2026-12-23",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name. This does not keep the canon block from it: state/fleet.yaml puts it in the canon sync, which delivers that block. Until the first sync after krishanraja/ai-harness#418 merges, its own AGENTS.md governs; once that sync's pull request merges there, the canon block governs.",
+      "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
+      "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block until that first sync",
+      "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
     }
   },
   "families": [

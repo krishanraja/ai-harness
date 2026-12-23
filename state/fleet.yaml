@@ -320,6 +320,16 @@ repos:
       Live since 2026-12-03 and on this file's capability registry, but absent from this list, so
       it had no canon block, docs steward or closeout fold. Admitted to the canon sync on the same
       terms as ghostwriter, to keep it current as Krish asked on 2026-12-21. Out of the repository administration publisher until Krish accepts it there by name.
+  - name: legibility-worker
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      Legibility's background worker, on this file's registry since 2026-11-24 but absent from this
+      list, so nothing told its sessions what the other repositories do, which Krish asked for in
+      every repository that day (docs/proposals/2026-11-24-registry-and-neighbours.md). Krish
+      accepted it by name for the canon sync and the docs steward on 2026-12-23 (#418). Out of the
+      repository administration publisher until he accepts it there by name.
 
 adapters:
   - id: claude
