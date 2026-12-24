@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T02:32:50.233Z",
+  "generated_at": "2026-12-24T05:49:18.235Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "9b5203814dc46fe95c3554dfdb2f6bd13b595c13",
+      "base": "37744e4f32852a80fd67280229aacb55fd307c27",
       "brain_revision": "155b79828fb7",
       "before": 34596,
       "after": 34596,
