@@ -46,13 +46,17 @@ export function floors(standard) {
 
 /** skills: folder names. suites: file name in evals/ -> its text. Returns the faults, as sentences. */
 export function faults(skills, suites, minimum) {
-  const found = []
+  const found = skills.length ? [] : ['skills/ holds no skill, so nothing was counted']
   const parsed = new Map()
   const read = (file) => {
     if (!parsed.has(file)) {
-      parsed.set(file, suites[file].split(/\r?\n/).flatMap((line, i) => {
+      parsed.set(file, suites[file].replace(/^\uFEFF/, '').split(/\r?\n/).flatMap((line, i) => {
         if (!line.trim()) return []
-        try { return [JSON.parse(line)] } catch { found.push(`evals/${file} line ${i + 1} is not valid JSON`); return [] }
+        let one = null
+        try { one = JSON.parse(line) } catch { /* reported below, like any line that is not a case */ }
+        if (one && typeof one === 'object') return [one]
+        found.push(`evals/${file} line ${i + 1} is not a case written as JSON`)
+        return []
       }))
     }
     return parsed.get(file)
@@ -88,10 +92,11 @@ export function faults(skills, suites, minimum) {
 /** files: paths a change touched. Returns one { skill, cases } per changed skill. */
 export function changedSkills(files) {
   const touched = files.filter((f) => f !== GENERATED).map((f) => /^skills\/([^/]+)\//.exec(f)?.[1]).filter(Boolean)
-  const cases = files.filter((f) => /^evals\/[^/]+-cases\.jsonl$/.test(f))
   return [...new Set(touched)].sort().map((skill) => ({
     skill,
-    cases: cases.filter((f) => f.startsWith(`evals/${CORE.includes(skill) ? 'core' : skill}-`) || /^evals\/(skill-routing|global-chain)-/.test(f)),
+    // The whole name, because "mindmake" also begins "mindmake-os".
+    cases: files.filter((f) => ['trigger', 'behavior', 'regression'].some((kind) => f === `evals/${CORE.includes(skill) ? 'core' : skill}-${kind}-cases.jsonl`) ||
+      ['evals/skill-routing-cases.jsonl', 'evals/global-chain-cases.jsonl'].includes(f)),
   }))
 }
 
@@ -119,10 +124,14 @@ function selfTest() {
     ['a trigger case with no should_trigger is caught', faults(['a'], { ...good, 'a-trigger-cases.jsonl': trigger(({ should_trigger, ...c }) => c) }, minimum), 1],
     ['a positive case marked false is caught', faults(['a'], { ...good, 'a-trigger-cases.jsonl': trigger((c) => ({ ...c, should_trigger: false })) }, minimum), 1],
     ['a repeated id is caught', faults(['a'], { ...good, 'a-trigger-cases.jsonl': trigger((c) => ({ ...c, id: 'same' })) }, minimum), 1],
+    ['a line that is no case is reported, not a crash', faults(['a'], { ...good, 'a-trigger-cases.jsonl': `${trigger()}\nnull\n{` }, minimum), 2],
+    ['a file saved with a byte order mark is read', faults(['a'], { ...good, 'a-trigger-cases.jsonl': `\uFEFF${trigger()}` }, minimum), 0],
+    ['an empty skills folder is no pass', faults([], good, minimum), 1],
     ['a core skill is held to the core numbers', faults([CORE[0]], {
       'core-trigger-cases.jsonl': trigger((c) => ({ ...c, skill: CORE[0] })),
       'core-behavior-cases.jsonl': BEHAVIOR.map((category, i) => JSON.stringify({ id: `b${i}`, category, skill: CORE[0] })).join('\n') }, minimum), 2],
     ['a skill changed without a case is named', changedSkills(['skills/a/SKILL.md', 'evals/b-trigger-cases.jsonl']).filter((s) => !s.cases.length), 1],
+    ["another skill's case does not count", changedSkills(['skills/a/SKILL.md', 'evals/a-os-trigger-cases.jsonl']).filter((s) => !s.cases.length), 1],
     ['a skill changed with its case is not', changedSkills(['skills/a/SKILL.md', 'evals/a-behavior-cases.jsonl']).filter((s) => !s.cases.length), 0],
     ['the generated roster is no skill change', changedSkills([GENERATED]), 0],
   ]
@@ -145,8 +154,11 @@ function report(base, head) {
   const changed = changedSkills(files)
   if (!changed.length) { console.log('Skill cases: no skill changed.'); return }
   for (const { skill, cases } of changed) {
-    console.log(cases.length ? `Skill cases: ${skill} changed, with ${cases.join(', ')}.`
-      : `::warning title=No case for a skill change::${skill} changed and no case in evals/ did. Gate 10 of ${STANDARD} asks each accepted change to add or update one. Add it, or say in the closeout note why none fits.`)
+    if (cases.length) { console.log(`Skill cases: ${skill} changed, with ${cases.join(', ')}.`); continue }
+    const text = `${skill} changed and no case in evals/ did. Gate 10 of ${STANDARD} asks each accepted change to add or update one. Add it, or say in the closeout note why none fits.`
+    // The plain line goes to the run summary, the annotation to the pull request.
+    console.log(`Skill cases: ${text}`)
+    console.error(`::warning title=No case for a skill change::${text}`)
   }
 }
 
