@@ -1,6 +1,6 @@
 # Quality manual
 
-**What this repository makes.** Krish's operating contract, his routing rules and 35 skills, released to Codex, Claude Code and Cursor. It also makes the canon block, the closeout check and the nightly docs steward that his other repositories receive.
+**What this repository makes.** Krish's operating contract, his routing rules and 35 skills, released to Codex, Claude Code and Cursor. It also makes what his other repositories receive: the canon block (the shared rules in each `AGENTS.md`), the closeout check, the nightly docs steward and a few copied tools.
 
 **What 11 out of 10 means.** The [quality standard](../contract/active-skill-quality-standard.md) defines it for a skill: it passes every gate and beats its baseline on held-out work. The one test that would prove it, a proposal: freeze 20 real past tasks each for `krish-voice`, `krish-design` and `verification-loop`, do each task with and without the new version, and let Krish pick blind. Release at 14 picks of 20 or more, with no hard safety failure and a passing canary on Codex and Claude Code first. It costs 40 model runs and 20 choices by Krish for each skill.
 
@@ -41,7 +41,7 @@ A pull request merges itself when every check is green, and three must be among 
 
 ### Routing and canaries
 
-- **Bar.** In a fresh task on a real client the right skill loads, and a positive case passes on every client. A negative proves nothing where no positive passed ([canary contract](../contract/canary-contract.md)).
+- **Bar.** A canary is one message sent to a real client in a fresh task. The right skill loads, and a positive case passes on every client. A negative proves nothing where no positive passed ([canary contract](../contract/canary-contract.md)).
 - **Good.** 8 September: four canaries on two PCs found four real defects in about an hour that 613 automated cases had missed (same contract).
 - **Bad.** 21 December: Codex loaded `verification-loop` on one of three attempts at `verification-trigger-005` ([report](../state/canaries/v2026.12.12.2-codex-current.json)).
 - **Check.** Blocks the merge: `node scripts/validate-surfaces.mjs` and `node scripts/test-control-plane.mjs`. They cover the registry and the evidence rules. Run by hand: `node scripts/canaries.mjs --sheet --surface codex-current` prints the messages to send. The PC sync also sends them after each install.
@@ -58,7 +58,7 @@ A pull request merges itself when every check is green, and three must be among 
 - **Check.** Blocks the merge: `node scripts/check-aggregate.mjs` and `node scripts/validate-release-coherence.mjs`. `validate.yml` also runs `scripts/Build-HarnessRelease.ps1` twice and tests the installer against the result. None of them can see a real PC.
 - **Judge.** The hash comparison on the machine, which reads installed files and never the installer's own word.
 - **Last result.** Codex, Claude Code and Cursor last recorded an install of v2026.12.12.2. On 24 December the sync was blocked again (`checkout-update`, first run).
-- **Raise it.** Clear that block with the [operator guide](harness/MACHINE-JOB.md) and read the next heartbeat. Next: refresh the cloud catalogues, all recorded as stale.
+- **Raise it.** Clear that block with the [operator guide](harness/MACHINE-JOB.md) and read the next heartbeat. Next: refresh the four cloud catalogues. [CURRENT.md](../CURRENT.md) records three as stale and Codex Cloud as awaiting a refresh.
 - **Stop when.** Installed files match and only the behaviour is wrong. That is a routing problem.
 
 ### The judge panel
@@ -69,7 +69,7 @@ A pull request merges itself when every check is green, and three must be among 
 - **Check.** Blocks the merge: `node scripts/test-steward-workflow.mjs` holds how the job reports a verdict. The `judge` job itself runs `scripts/test-judge.mjs` on every pull request with no model call. It runs `scripts/judge.mjs`, the paid review, only when those three folders change. With no key at all the job passes with a warning and the commit status reads `error`, which holds the automatic merge.
 - **Judge.** Krish, through the ruling line that overrides a finding. The benches are separate model runs that did not write the change.
 - **Last result.** The verdict on each pull request is read live on GitHub. This repository keeps none.
-- **Raise it.** Plant five known defects from past reviews in a branch and record how many the panel names. Nobody has measured what it misses. It costs five paid reviews.
+- **Raise it.** Nobody has measured what the panel misses. Put five known defects from past reviews in one draft pull request labelled `do-not-merge`, record how many the panel names, then close it. Without the label, a defect the panel misses could merge and release itself. It costs one paid review each time the branch is pushed.
 - **Stop when.** A finding cites no rule. Discard it.
 
 ### The voice list and the font rule
@@ -85,12 +85,12 @@ A pull request merges itself when every check is green, and three must be among 
 
 ### Capture and weekly proposals
 
-- **Bar.** Every correction Krish gives reaches `state/observations/` once and redacted. A repeated one becomes a change he can merge.
+- **Bar.** Every correction Krish gives reaches `state/observations/` once and redacted. The session miner reads them from his AI conversations on his PC; commits and the clients' own reports bring the rest. A repeated one becomes a change he can merge.
 - **Good.** The Codex miss of 21 December was in the ledger on the 22nd and its repair merged on the 23rd (commit 8a7305d).
 - **Bad.** By 14 October, 589 of 1,357 rows were about 50 audit findings recorded again each night (commit fd6f6a1).
 - **Check.** Blocks the merge: `node scripts/test-observe.mjs`, `node scripts/test-session-miner.mjs`, `node scripts/test-redact.mjs` and `node scripts/test-propose.mjs`. They use fixtures and cannot tell that a live source has stopped.
 - **Judge.** Krish, who merges, closes or ignores each proposal.
-- **Last result.** 24 December: 36 repositories read. The session miner has been blocked since 18 October. The score of 20 December counts 4 change requests opened: none merged, 3 closed, 1 expired ([scoreboard](../state/scoreboard.jsonl)).
+- **Last result.** 24 December: 36 repositories read. The session miner has had no clean run since 18 October, and the last conversation it read is dated 23 October. The score of 20 December counts 4 change requests opened: none merged, 3 closed, 1 expired ([scoreboard](../state/scoreboard.jsonl)).
 - **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the three closed requests and stop proposing what he keeps refusing.
 - **Stop when.** A proposal rests on one observation. Wait for the second.
 
@@ -98,7 +98,7 @@ A pull request merges itself when every check is green, and three must be among 
 
 - **Bar.** A number every week from every source, or a plain "not measured" with the reason. A missing source never counts as zero.
 - **Good.** The current line in [NOW.md](../NOW.md): not measured, and it names the source that is missing.
-- **Bad.** No week since that of 30 November has a reading. The reason `NOW.md` gives is the session miner, which last processed a conversation on 23 October.
+- **Bad.** No week since that of 30 November has a reading. The reason `NOW.md` gives is the session miner.
 - **Check.** Blocks the merge: `node scripts/test-north-star.mjs`. It proves the arithmetic and the refusal to guess. It cannot prove that two corrections mean the same thing.
 - **Judge.** Krish: he knows whether he has said it before.
 - **Last result.** 12, week of 30 November. The first honest reading was 18, week of 2 November.
@@ -112,13 +112,13 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bad.** 10 to 23 December: mindmake's documents missed main on 11 of 14 nights and every run was green (commit fc9dd95).
 - **Check.** Blocks the merge: `node scripts/test-docs-steward-workflow.mjs`, `node scripts/test-audit-now.mjs`, `node scripts/test-harness-watchdog.mjs` and `node scripts/test-digest.mjs`. They hold the rules of the job. They do not read whether a page is true.
 - **Judge.** `scripts/steward/audit-now.mjs`, which reads the result from outside the job that wrote it.
-- **Last result.** The audit above. mindmake's page was over the length limit on 23 December.
+- **Last result.** The audit above. mindmake's page was too long with a note left unfolded, and fractionl-circle's had nine bullets where eight are allowed.
 - **Raise it.** Read mindmake's next nightly run first: it is the live proof of the 23 December repairs. Next: sample five "current" lines a week from five pages and check them against the code.
 - **Stop when.** A page passes and its repository is retired. Take it off `docs/steward/fleet.json`.
 
 ### The brain and repository guides
 
-- **Bar.** Every accepted lesson points to its evidence and to the merge by which Krish accepted it, and reaches only the repositories it applies to ([guide](harness/repository-administration.md)).
+- **Bar.** Every accepted lesson points to its evidence and to the plan or merge by which Krish accepted it, and reaches only the repositories it applies to ([guide](harness/repository-administration.md)).
 - **Good.** The rule that krishraja-site's copy for AI crawlers must carry the same words as the page, accepted by the merge of #403 and scoped to that site (`brain/knowledge.jsonl`).
 - **Bad.** 3,451 records on 24 December, 6 of them accepted. The weekly score has shown no rule cited by real use in any week since it began in October.
 - **Check.** Blocks the merge: `node scripts/test-brain-usage.mjs` refuses invented evidence of use. The `verify` job of `repository-administration.yml` runs `scripts/validate-repository-brain.mjs`, `scripts/test-repository-brain.mjs` and `scripts/test-repository-admin.mjs` on every pull request. These hold scope, evidence and size. They cannot show that a guide changed what a session did.
@@ -130,13 +130,24 @@ A pull request merges itself when every check is green, and three must be among 
 ### Closeout and merging
 
 - **Bar.** A session that changes a repository leaves its status, one next step and a North Star line, and a green pull request merges without Krish.
-- **Good.** 23 December: six merged changes each left a note, and the fold wrote each into `NOW.md` within a minute or two (the last is commit 15acdcf).
+- **Good.** 23 December: six merged changes each left a note, and the fold job wrote each into `NOW.md` within a minute (the last is commit 15acdcf).
 - **Bad.** 22 December: three pull requests from the weekly process review (#339, #365, #402) each arrived with a test that their own change broke, so none could merge (commit ae5c649).
 - **Check.** Blocks the merge: `node .claude/hooks/harness-closeout.mjs --ci` and `node scripts/test-merge-bot-prs.mjs`. They read the form of the note and the merge rules. They cannot tell whether the status is true.
 - **Judge.** The next session, which starts from the note.
 - **Last result.** 21 December: 5 pull requests across the fleet waited on Krish, the oldest for 21 days ([digest](../state/digest/latest.json)).
 - **Raise it.** Clear the conflicts in the waiting pull requests before opening new ones. Next: count how often a "Next" line names something already done.
-- **Stop when.** A note needs more than its three lines. The detail belongs in the owning document.
+- **Stop when.** A note needs more than its three lines and the optional `Changed:`. The detail belongs in the owning document.
+
+### Files other repositories copy
+
+- **Bar.** `scripts/codex_thread.mjs` and the weekly branch sweep are changed here first and copied unchanged (Rulings, Krish, 2026-11-15). The tool never fails silently, and the sweep never deletes work that is not on main or approved.
+- **Good.** The [digest](../state/digest/latest.json) of 21 December lists 54 branches the sweep kept because each holds work not on its main branch.
+- **Bad.** 17 November: on Windows `codex_thread` failed with no output and exit code 0, which held up film work for hours (commit f95305e).
+- **Check.** Blocks the merge: `node scripts/test-codex-thread.mjs` and `node scripts/test-codex-thread-copies.mjs`. They use a fake Codex and a fake fleet. Run by hand: `node scripts/codex-thread-copies.mjs` reads the real copies, changes nothing and needs the fleet token. Nothing tests `.github/scripts/branch_sweep.py`, which deletes branches.
+- **Judge.** The bytes on each repository's default branch.
+- **Last result.** 23 December: `codex_thread` changed here (commit 8a7305d) and its closeout note says the copies elsewhere did not. No run of the comparison is recorded here.
+- **Raise it.** Run the comparison and send the new version to each repository it names. Next: test the sweep against a fake GitHub, starting with a branch that holds unmerged work and must survive.
+- **Stop when.** A copy needs a local change. Make the change here, or stop calling it a copy.
 
 ## The loop
 
@@ -148,7 +159,7 @@ The steps are in [harness-maintainer](../skills/harness-maintainer/SKILL.md), "M
 
 ## Focus on
 
-1. The North Star count. Until the miner reads again nobody knows whether the harness works (`state/heartbeats.json`, blocked since 18 October).
+1. The North Star count. Until the miner reads again nobody knows whether the harness works (`state/heartbeats.json`, failing since 18 October).
 2. A test on every client. The last release repaired a failed Codex canary and has not been tested (`state/canaries`).
 3. Behaviour cases on the skills Krish uses most. They run on demand and never on a schedule ([evals](../evals/README.md)).
 4. The 17 skills past their review date, led by `apify` and `n8n-operator` at 73 days on 24 December ([NOW.md](../NOW.md)).
@@ -169,13 +180,15 @@ The steps are in [harness-maintainer](../skills/harness-maintainer/SKILL.md), "M
 | 8 September | A script reported a wrong fingerprint for correctly installed skills (commit a27170f) | `node scripts/check-aggregate.mjs` |
 | 14 October | A rejected key left canon changes unreviewed and green | `node scripts/test-judge.mjs`; an unmeasured review fails |
 | 14 November | A database address sat in four public files (commit 7182a48) | `node scripts/check-public-leaks.mjs` |
-| 22 December | An expired credential looked like a quiet night (commit ae5c649) | `node scripts/test-observe.mjs` |
+| 22 December | The merge bot and the observer passed when they could not read a repository, so an expired credential would have looked like a quiet night (commit ae5c649) | `node scripts/test-merge-bot-prs.mjs` and `node scripts/test-observe.mjs` |
+| 17 November | `codex_thread` failed with no output and exit code 0 (commit f95305e) | `node scripts/test-codex-thread.mjs` |
 | 22 December | The watchdog read the panel's "no" as a breakdown (commit 64b1985) | `node scripts/test-harness-watchdog.mjs` |
 | 22 December | A night's documentation was refused when main moved (commit e742967) | `node scripts/test-docs-steward-workflow.mjs` |
 | 23 December | Nights of lost documentation were green (commit fc9dd95) | The same test, and `scripts/steward/bot-merger-covers.mjs` in the job |
 | 24 December | `tool-router`'s behaviour cases could be deleted and the harness validator still passed, because it names each skill by hand | `node scripts/check-skill-cases.mjs` |
 | Since 15 October | Always-on text grows without the reason Krish asked for | no check yet; it is printed on each pull request |
 | Since 12 November | A skill changes and no case does (Gate 10) | no check yet; it is named on each pull request |
+| 24 December | The branch sweep deletes branches and has no test | no check yet; a fake GitHub with an unmerged branch that must survive |
 | 23 December | A release goes out while a client's last canary is failed or stale | no check yet; a plain block would have stopped the 23 December repair |
 
 ## Open
