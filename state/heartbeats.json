@@ -1,8 +1,18 @@
 {
   "harness-sync-lorimer": {
-    "last_run": "2026-12-23T11:15:59.901Z",
-    "status": "ok",
-    "release": "v2026.12.12.2",
+    "last_run": "2026-12-24T07:34:24.303Z",
+    "status": "blocked",
+    "release": "v2026.12.23.2",
+    "dispatch_run": 387,
+    "reason": "checkout-update",
+    "failing_since": "2026-12-24T07:34:24.303Z",
+    "failing_runs": 1,
+    "reasons": [
+      {
+        "reason": "checkout-update",
+        "since": "2026-12-24T07:34:24.303Z"
+      }
+    ],
     "outages": [
       {
         "since": "2026-10-16T07:45:36.839Z",
