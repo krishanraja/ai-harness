@@ -228,25 +228,22 @@
     "klass": "surface-parity",
     "subject": "cursor-primary",
     "first_seen": "2026-10-15",
-    "open": false,
-    "reopened": "2026-11-19",
-    "closed_at": "2026-12-23"
+    "open": true,
+    "reopened": "2026-12-24"
   },
   "surface-parity:claude-code-user": {
     "klass": "surface-parity",
     "subject": "claude-code-user",
     "first_seen": "2026-10-15",
-    "open": false,
-    "reopened": "2026-11-14",
-    "closed_at": "2026-12-23"
+    "open": true,
+    "reopened": "2026-12-24"
   },
   "surface-parity:codex-current": {
     "klass": "surface-parity",
     "subject": "codex-current",
     "first_seen": "2026-10-15",
-    "open": false,
-    "reopened": "2026-11-14",
-    "closed_at": "2026-12-23"
+    "open": true,
+    "reopened": "2026-12-24"
   },
   "surface-parity:claude-cloud": {
     "klass": "surface-parity",
@@ -331,8 +328,8 @@
     "klass": "freshness",
     "subject": "ux-testing-agent",
     "first_seen": "2026-11-04",
-    "open": false,
-    "closed_at": "2026-11-15"
+    "open": true,
+    "reopened": "2026-12-24"
   },
   "freshness:ctrl-compile": {
     "klass": "freshness",
@@ -385,9 +382,8 @@
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
-    "open": false,
-    "reopened": "2026-12-18",
-    "closed_at": "2026-12-22"
+    "open": true,
+    "reopened": "2026-12-24"
   },
   "description-budget:krish-design": {
     "klass": "description-budget",
