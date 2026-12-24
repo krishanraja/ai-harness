@@ -1,0 +1,4 @@
+Status: `docs/QUALITY_MANUAL.md` gives each live part of the harness its bar, check, judge and last result, and the README lists every current document. Every pull request now fails when a skill has fewer cases than the quality standard asks for, or when the manual names a command that has moved. A pull request that changes a skill and no case is named in its summary and still passes.
+Changed: the harness validator counts cases skill by skill from a list kept by hand, and `tool-router` was never on it. The release design, capture, repository administration and steward pages also described behaviour the code had left behind.
+Next: Check verification-trigger-005 with positive 001 and negative 013 on the PC that runs `codex-current`, after confirming the new Codex installation and adapter. Keep the old attempts and interrupted run intact.
+North Star check (2026-12-24): holds.

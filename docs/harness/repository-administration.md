@@ -79,6 +79,8 @@ These are administration procedures, not invented editorial preferences.
 - This publisher owns `krish-repo-admin` in `AGENTS.md` (400 words maximum),
   the complete generated `docs/HARNESS_CONTEXT.md` (1,200 words maximum), and
   `.github/workflows/harness-repository-context.yml`.
+- It also delivers `.claude/hooks/harness-closeout.mjs` and that hook's entry in
+  `.claude/settings.json`; the rest of the settings file stays the repository's.
 - `CLAUDE.md` routes to `@AGENTS.md`. An initial hash-bound migration may
   compress duplicated boilerplate while retaining unique rules. Subsequent
   runs preserve unmanaged bytes exactly.
@@ -91,14 +93,16 @@ remain on demand. The migration must not grow measured startup context.
 This is a deterministic character measure, not a claim about a client's
 actual tokenization or undocumented loading behaviour.
 
-The admission contract names ten targets, with content engine and AEO as
-pilots. `mindmake` is excluded before any new-writer request. New fleet entries
-are not automatically admitted. The writer changes at most four declared
-files, requires a successful measured check before merge, rereads the exact
-head/base, and verifies every delivered file after merging. Human drift,
-unknown branches, source changes and unresolved accepted conflicts stop that
-target. No application actions, publishing, sends, spending or permissions
-are authorized by a generated guide.
+`contract/repository-administration.json` lists the targets: 18 on 24
+December 2026, with content engine and AEO as pilots. Heartside and
+growth-heartside are on a delivery hold recorded there. `mindmake` is
+excluded before any new-writer request. New fleet entries are not
+automatically admitted. The writer changes at most six declared files
+(`max_files`, four until 2026-10-22), requires a successful measured check
+before merge, rereads the exact head/base, and verifies every delivered file
+after merging. Human drift, unknown branches, source changes and unresolved
+accepted conflicts stop that target. No application actions, publishing,
+sends, spending or permissions are authorized by a generated guide.
 
 ## GitHub operation
 
@@ -114,9 +118,9 @@ GitHub and AI credentials remain necessary. The hosted exporter is optional;
 missing configuration reports a coverage gap without stopping independent
 GitHub intake. A configured exporter failure remains visible in Actions.
 
-History-source coverage is independent of core availability. The existing
-standing Claude cloud session can supply authorized history via its own
-tools; local history adapters are optional. GitHub cannot read a provider's
+History-source coverage is independent of core availability. The Claude cloud
+session reader was retired on 2026-11-13 ([record](cloud-session-miner.md));
+local history adapters are optional. GitHub cannot read a provider's
 unexposed chat history. Missing account enumeration, pagination or source
 metadata remains unverified until that adapter supplies evidence. Do not
 report complete Claude or Codex history coverage from delivered counts.

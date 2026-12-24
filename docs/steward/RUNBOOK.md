@@ -333,8 +333,8 @@ Say "closed out by each session, validated on every push, reconciled nightly"
 in any prose that describes this; "reconciled on every push" is wrong. The
 strict validator counts `NOW.md` current when no product commit landed after
 the last commit that touched it; automation commits (`docs(steward)`,
-`docs(harness)`, `docs(canon)`, `chore(heartbeat)`, `chore(brain)`) never make
-it stale.
+`docs(harness)`, `docs(canon)`, `docs(closeout)`, `chore(heartbeat)`,
+`chore(brain)`, `chore(audit)`) never make it stale.
 
 Shipped 2026-09-07 with `push` in the trigger list and no mode split, which
 failed every push for a day. The nightly runs succeeded throughout, so the only

@@ -8,11 +8,11 @@ tool that reads the brain and writes nothing back.
 
 | Tool | How it feeds the brain | State |
 |---|---|---|
-| Claude Code and Codex on LORIMER | The hosted `record_harness_observation` tool, Ruling lines in commits, and the private weekly session miner | Tool and Ruling lines live; the miner runs from the nightly sync and waits for a submission route (below) |
-| Claude Code cloud sessions | Ruling lines in merged commits, and `record_harness_observation` through the Control Center connector | Both live: the ledger holds `[claude-code-web]` rows from 2026-10-15 to 2026-11-11. Live capture is the route; the weekly cloud session miner is retired (step 7) |
-| claude.ai and Claude Desktop | One custom connector plus the account instructions' fixed pointer (`adapters/cloud/account-instructions.md`) | Live: the endpoint takes a capability URL (control-center ADR-037, 2026-10-15) and the ledger holds `[claude-ai]` rows from 2026-10-20 to 2026-10-30 |
-| ChatGPT | The same hosted endpoint as a custom connector | Live, best effort: write tools ask for confirmation on every call; the ledger holds `[chatgpt]` rows from 2026-10-17 to 2026-11-11 |
-| Cursor | The hosted tool | Configured; its headless agent needs logging in again |
+| Claude Code and Codex on Krish's PC | The hosted `record_harness_observation` tool, Ruling lines in commits, and the private weekly session miner | Tool and Ruling lines live. The miner runs from the PC sync and submits its lessons itself (step 6). It was blocked on 2026-12-24: read live in `state/heartbeats.json` |
+| Claude Code cloud sessions | Ruling lines in merged commits, and `record_harness_observation` through the Control Center connector | Both live: the ledger holds `[claude-code-web]` rows from 2026-10-07 to 2026-12-19. Live capture is the route; the weekly cloud session miner is retired (step 7) |
+| claude.ai and Claude Desktop | One custom connector plus the account instructions' fixed pointer (`adapters/cloud/account-instructions.md`) | Live: the endpoint takes a capability URL (control-center ADR-037, 2026-10-15) and the ledger holds `[claude-ai]` rows from 2026-10-20 to 2026-12-22 |
+| ChatGPT | The same hosted endpoint as a custom connector | Live, best effort: write tools ask for confirmation on every call; the ledger holds `[chatgpt]` rows from 2026-10-17 to 2026-12-17 |
+| Cursor | The hosted tool | Configured; the ledger holds one `[cursor]` row, from 2026-09-12. Its headless agent needed logging in again when this was last checked |
 | Perplexity | None | Out of scope by Krish's ruling of 2026-10-14: deep research only |
 
 ## What only Krish can do, once each
@@ -38,9 +38,11 @@ tool that reads the brain and writes nothing back.
    custom connector for the `chatgpt` identity, and accept that every write asks
    for confirmation.
 6. **Nothing to install for the session miner.** The nightly PC sync runs it
-   once a week. Where its lessons go is Krish's call, recorded in
-   `contract/learning-policy.yaml` (`miner.submit`); until he chooses, it reads
-   nothing and its clock reports degraded.
+   once a week and submits redacted lessons through this repository's dispatch
+   route (`miner.submit: dispatch` in `contract/learning-policy.yaml`; Ruling,
+   Krish, 2026-10-15). When it is blocked, `node scripts/inspect-miner.mjs`
+   says what it last read, and the
+   [operator guide](MACHINE-JOB.md#recover-a-missing-week) covers recovery.
 7. **Nothing to do for the cloud session miner: it is retired.** Ruling
    (Krish, 2026-11-13: "readers not required"): the two cloud-account reader
    slots are not required; live capture through the connector (above) is the
