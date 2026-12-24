@@ -14,6 +14,8 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 
 Read `CURRENT.md` first, then read `NOW.md`.
 
+Before you raise the quality of any part, read its entry in `docs/QUALITY_MANUAL.md`.
+
 Contracts: `contract/krish-operating-contract.md`, `contract/skill-routing-contract.md`.
 
 <!-- krish-canon:start release=v2026.12.12.2 sha=8425a8396e5c rendered=2026-12-15 -->

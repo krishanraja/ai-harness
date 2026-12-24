@@ -27,6 +27,24 @@ The exit code is intentional. `1` means a recorded failure, `2` invalid evidence
 
 For an unknown weekly count, use `node scripts/inspect-miner.mjs`. It reads one local Git revision, reports the last job and each source's latest observation, and leaves private state alone. [Compare private copies on the machine](docs/harness/MACHINE-JOB.md#recover-a-missing-week) when the ledger cannot explain the gap.
 
+## Documents
+
+Current documents, by what you need:
+
+| You want | Read |
+|---|---|
+| Where things stand | [NOW.md](NOW.md), [CURRENT.md](CURRENT.md) (generated), [the North Star](docs/NORTH_STAR.md) |
+| To raise the quality of any part | [Quality manual](docs/QUALITY_MANUAL.md): read it before you start |
+| The rules every session follows | [Operating contract](contract/krish-operating-contract.md), [routing contract](contract/skill-routing-contract.md), [North Star metric](contract/north-star-metric.md), [channel tasks](contract/channel-tasks.md) |
+| To add or change a skill | [Quality standard](contract/active-skill-quality-standard.md), [canary contract](contract/canary-contract.md), [eval cases](evals/README.md), [experience quality](contract/experience-quality-contract.md), [harness theory](contract/references/harness-theory.md) |
+| To release, install or recover | [Operator guide](docs/harness/MACHINE-JOB.md), [release design](architecture/CROSS_CLIENT_RELEASE_SYSTEM.md), [account setup](adapters/cloud/account-setup.md) |
+| To follow what is learned | [Capture](docs/harness/capture-connectors.md), [event envelope](architecture/HARNESS_EVENT_ENVELOPE.md), [the brain](brain/README.md), [auditor blind spots](docs/harness/auditor-blind-spots.md) |
+| To work on the fleet's documents and guides | [Steward runbook](docs/steward/RUNBOOK.md), [NOW.md schema](docs/steward/SCHEMA.md), [repository administration](docs/harness/repository-administration.md), [measurements](docs/harness/repository-measurements.md), [operating guide](docs/HARNESS_CONTEXT.md) (generated) |
+| To run a scheduled job or an engineering mission | [Automation routes](docs/harness/subscription-independence.md), [engineering missions](docs/harness/engineering-missions.md) |
+| State files and history | [state](state/README.md), [history log](docs/history/LOG.md) |
+
+Records, kept and not current: `docs/proposals/` (one file per change, with its ruling), `docs/research/`, and in `docs/harness/` every `VPS-` and `OPENCLAW-` file (the server went on 2026-11-14, whether or not the file says so), `OPEN-ON-KRISH.md`, `cloud-session-miner.md` and the two `repository-administration-*-2026-10-17.md` reports. [The output sentinel](architecture/SENTINEL.md) is a plan that is not built.
+
 ## Design
 
 - `contract/`: durable operating, routing, and active-skill quality contracts.
@@ -53,6 +71,8 @@ pwsh -NoProfile -File ./scripts/Test-Harness.ps1
 node scripts/render.mjs --check
 node scripts/render-current-state.mjs --check
 node scripts/validate-release-coherence.mjs
+node scripts/check-skill-cases.mjs
+node scripts/check-quality-manual.mjs
 node scripts/test-canary-evidence.mjs
 node scripts/test-learning-evidence.mjs
 node scripts/test-miner-recovery.mjs
