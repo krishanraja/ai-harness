@@ -103,6 +103,20 @@ jobs:
       - name: Release and overlay claims are coherent
         run: node scripts/validate-release-coherence.mjs
 
+      # scripts/Test-Harness.ps1 counts the cases of the skills it names. This
+      # reads the folders, so a skill nobody added to that list is counted too.
+      - name: Every skill has the cases the standard asks for
+        run: |
+          node scripts/check-skill-cases.mjs --self-test
+          node scripts/check-skill-cases.mjs
+
+      # The manual names commands, files and workflows. One that has moved, or a
+      # check said to block that does not run on a pull request, fails here.
+      - name: The quality manual still describes this repository
+        run: |
+          node scripts/check-quality-manual.mjs --self-test
+          node scripts/check-quality-manual.mjs
+
       - name: Control-plane regressions still fail closed
         run: node scripts/test-control-plane.mjs
 
@@ -270,6 +284,14 @@ jobs:
           git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
           git fetch --no-tags --depth=50 origin "${{ github.event.pull_request.head.sha }}"
           node scripts/context-budget.mjs --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Gate 10 of the quality standard: an accepted change to a skill adds or
+      # updates a case. Report only; it compares the merge with its base.
+      - name: Say which changed skills changed no case
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --no-tags --depth=2 origin "$GITHUB_SHA" || true
+          node scripts/check-skill-cases.mjs --changed HEAD^1 HEAD | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Render twice and prove the second run changes nothing
         run: |
