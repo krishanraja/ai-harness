@@ -63,7 +63,7 @@ A pull request merges itself when every check is green, and three must be among 
 
 ### The judge panel
 
-- **Bar.** Every change to `contract/`, `skills/` or `brain/` is reviewed before it merges, by two benches that must cite a rule or be ignored. An unmeasured review never reads as a pass.
+- **Bar.** Every pull request that changes `contract/`, `skills/` or `brain/` is reviewed before it merges, by two benches (sets of written criteria in `brain/benches`) that must cite a rule or be ignored. An unmeasured review never reads as a pass.
 - **Good.** 14 November, commit 7182a48: it blocked a fact overwritten with no record of the old value, and the file gained one.
 - **Bad.** From at least 6 to 14 October a rejected key left canon changes green and unreviewed (commit fd6f6a1).
 - **Check.** Blocks the merge: `node scripts/test-steward-workflow.mjs` holds how the job reports a verdict. The `judge` job itself runs `scripts/test-judge.mjs` on every pull request with no model call. It runs `scripts/judge.mjs`, the paid review, only when those three folders change. With no key at all the job passes with a warning and the commit status reads `error`, which holds the automatic merge.
