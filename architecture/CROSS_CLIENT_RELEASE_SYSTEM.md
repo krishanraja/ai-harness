@@ -50,9 +50,9 @@ Advancement is evidence-based. `active`, retirement, and deletion are user-owned
 
 ## Repository and GitHub setup
 
-1. Keep `krishanraja/ai-harness` private and make it the only repository allowed to produce an approved release. Surface edits remain preserved inbound candidates until reconciled here.
+1. `krishanraja/ai-harness` is public (Ruling, Krish, 2026-10-05; see [README.md](../README.md)), so nothing private is committed to it. It is the only repository allowed to produce an approved release. Surface edits remain preserved inbound candidates until reconciled here.
 2. Preserve repository text as LF using the committed `.gitattributes`; still deploy from deterministic archives because Git configuration and non-Git transports are client-specific.
-3. Protect `main`. Require the harness validation check and the deterministic repeat-build check before merge. Do not permit a failed check to be bypassed for a production release.
+3. Protect `main`. Require the harness validation check and the deterministic repeat-build check before merge. Do not permit a failed check to be bypassed for a production release. Whether GitHub enforces this is read live in the repository's branch settings; no file here can show it. The bot merger applies its own list of required checks (`scripts/merge-bot-prs.mjs`).
 4. Give GitHub Actions read-only repository permissions by default. Grant narrowly scoped release-write permission only to the release job.
 5. Never put credentials, browser sessions, live customer data, or unredacted observations in Git. Use each client's credential store or environment and keep secret scanning enabled.
 6. Tag approved releases as `harness-vYYYY.MM.DD.N`. Build from the exact clean tagged commit.
@@ -60,29 +60,27 @@ Advancement is evidence-based. `active`, retirement, and deletion are user-owned
    - every deterministic `.skill` archive for directory-based Agent Skills clients and Claude Cloud;
    - every deterministic `-perplexity.zip` archive with `SKILL.md` at the ZIP root;
    - `release-<id>.json` containing source and artifact hashes;
-   - a checksum file covering the manifest and all archives;
-   - evaluation and security summaries that contain no secrets.
+   - `SHA256SUMS.txt`, a checksum file covering the manifest and all archives.
 8. Prefer signed commits/tags and immutable releases. A changed skill is a new release, never an overwritten asset.
 
-### Proposed CI gates
+### CI gates
 
-On every pull request and push to `main`:
+`.github/workflows/validate.yml`, on every pull request and push to `main`:
 
 1. Run `scripts/Test-Harness.ps1`.
 2. Build twice into two fresh directories from the same commit.
 3. Assert that every `.skill` filename and SHA-256 is identical across builds.
-4. Run held-out trigger, routing, ambiguity, coexistence, and behavior suites.
-5. Scan for credentials, unsafe filesystem scope, unapproved network calls, broken references, and duplicate skill names.
-6. Publish the reports as workflow artifacts, but do not deploy.
+4. Scan for credentials, broken references, paths outside a skill's own package, and duplicate skill manifests.
+5. Test the installer against the build. Deploy nothing.
 
-On an explicitly approved release tag:
+The held-out trigger and behavior suites do not run here. They call a paid model, so they run on demand ([evals/README.md](../evals/README.md)); canaries run on the clients.
 
-1. Repeat all gates on a clean runner.
-2. package from the tag;
-3. attach the immutable packages and evidence to a GitHub Release;
-4. update no client directly.
+A release follows a merge without another step (Rulings, Krish, 2026-10-15 and 2026-11-24). `.github/workflows/harness-auto-release.yml` waits for validation to pass on `main`, compares `skills/` and `contract/templates/canon-block.md` with the last release tag, and starts `.github/workflows/release.yml` only when one changed. Pushing a `harness-vYYYY.MM.DD.N` tag starts the same workflow. It:
 
-The approved workflows are stored under `.github/workflows/`. Validation runs on pull requests and `main`; release packaging runs only when an explicitly created `harness-vYYYY.MM.DD.N` tag is pushed.
+1. repeats the harness validation on a clean runner;
+2. packages the tagged commit twice and compares the two builds;
+3. attaches the packages, manifest and checksums to a GitHub Release;
+4. registers the release in `state/skill-registry.yaml` and `CURRENT.md`, and updates no client directly.
 
 ## Local update controller
 
@@ -120,9 +118,10 @@ Do not point all clients directly at the Git working tree. Client-specific cache
 Treat every machine as a separately identified deployment and inbound-candidate surface. A remote machine may fetch an approved immutable release and may push preserved observations, hashes, tests, or a candidate branch, but its unattended schedule must never overwrite `main`, retag a release, or assume its local bytes are superior.
 
 The central reconciler must fetch all remote branches and tags before building a candidate, compare each machine's complete normalized path/file-hash set with its last deployment record, and preserve changes that descend from neither baseline. If two machines changed the same skill, merge by source authority, behavior, and regression evidence; never by timestamp. Only a clean reconciled commit that passes the full release gates may become a new tag. Each machine then consumes that new release through its own backup, install, and canary record.
-### Scheduling recommendation
 
-Run a read-only inbound change sentinel daily and a full drift, freshness, dependency, and behavior audit weekly. The daily check inventories all available local and authenticated cloud surfaces, compares them with the last deployment records, and opens a preserved candidate when it sees novel bytes or observable cloud content. Downloading and staging can be automatic. Replacement, first installation on a new surface, activation, deletion, and rollback-policy changes remain approval-gated.
+### What runs on a schedule
+
+The PC sync installs the latest approved release each morning, tests the clients and reports ([operator guide](../docs/harness/MACHINE-JOB.md)); an automatic release counts as approved (Ruling, Krish, 2026-10-15). `.github/workflows/harness-steward.yml` audits the harness every night. The inbound change sentinel, which would open a candidate whenever a client's bytes differ, is a recommendation and is not built. A first installation on a new surface, a deletion and a rollback-policy change still need approval.
 
 Every present or future harness-maintenance schedule must explicitly test complete supporting-file preservation, repeat-identical standard and Perplexity transport layouts, and paired-resource loading for routes that require multiple files. While the `ctrl-intake` voice route exists, its scheduled regression must prove that `leaves/voice.md` and `leaves/transcripts.md` load together and preserve authorization, withdrawal, exact-owner handoff, one-question behavior, and the required stop condition. Read the stored schedule prompt back after creation or revision; a generic freshness instruction does not satisfy this invariant.
 
@@ -164,7 +163,7 @@ Use a controlled bridge:
 4. Upload no more than Perplexity's current UI batch limit, wait for each batch to finish, and verify the exact enabled name set after the final batch.
 5. Run a fresh Computer task that proves discovery, reference loading, routing, behavior, and stopping conditions before claiming the surface active.
 6. Record source commit, transport hashes, visible enabled state, canary evidence, retrieval time, and the residual absence of a downloadable cloud hash.
-7. Paste `adapters/cloud/account-instructions.md` into the account's persistent instructions whenever it changes, for the same reason as the Claude account.
+7. Paste `adapters/cloud/perplexity-account-instructions.md` into the account's persistent instructions whenever it changes. It is the Perplexity version: 1,500 characters at most, with every production skill named in it.
 
 Perplexity's account-level upload is not a second release authority and is not a byte-parity claim. Its observable content may still be an inbound change candidate and must be preserved for review rather than overwritten by assumption. Do not create a fake local skills folder for the desktop app. Updates remain supervised until Perplexity exposes a stable authenticated API with equivalent inventory, upload, enabled-state, and rollback evidence.
 
@@ -190,17 +189,20 @@ Never learn from a single unconfirmed inference, copy live operational facts int
 
 ### Shared event inbox
 
-Work surfaces do not run local collectors, scheduled scripts or n8n workflows.
-When a surface can make an authenticated HTTPS request, it submits one strict,
-redacted versioned envelope to Control Center's harness event endpoint. If a
-client cannot make that request, the capability remains visibly unavailable on
-that surface rather than being simulated through an unverified local process.
+Work surfaces do not run local collectors, scheduled scripts or n8n workflows,
+with one exception: the weekly session miner on Krish's PC
+(`architecture/HARNESS_EVENT_ENVELOPE.md`). When a surface can make an
+authenticated HTTPS request, it submits one strict, redacted versioned envelope
+to Control Center's harness event endpoint. If a client cannot make that
+request, the capability remains visibly unavailable on that surface rather than
+being simulated through an unverified local process.
 
 Supabase owns this raw append-only inbox because it is operational event state.
 GitHub remains the only authority for harness doctrine. The nightly GitHub
-observer reads the inbox through a separate read-only bearer, appends unseen
-events to `state/observations/`, and advances a monotonic cursor. It never marks
-an event applied and never writes a skill, contract, registry or rule.
+observer reads the inbox through a separate read-only bearer where one is
+configured, appends unseen events to `state/observations/`, and advances a
+monotonic cursor. It never marks an event applied and never writes a skill,
+contract, registry or rule.
 
 The envelope contains only a stable event id, schema version, occurrence time,
 surface family, event kind, short redacted summary, opaque evidence reference,
@@ -217,7 +219,7 @@ classify, schedule, propose or promote harness learning.
 ## Freshness loop
 
 - Each canonical skill has an owner, last-reviewed date, and freshness SLA in `state/skill-registry.yaml`.
-- A daily sentinel opens an inbound candidate when local hashes or observable cloud content differ from the last proven deployment; a weekly deep audit additionally opens a proposal when an SLA expires, a dependency changes, a provider changes its format, or an evaluation declines.
+- `scripts/skill-reviews.mjs` writes the count of overdue skills into `NOW.md` each night, and `scripts/audit-harness.mjs` reports each one.
 - Dynamic facts are fetched from their live authoritative source at task time; a recent `Last Updated` label cannot make copied facts authoritative.
 - Re-run the complete suite after any model/client update that could affect discovery or instruction following.
 - Review overlap and recall as the active set grows. More active skills can reduce correct selection, so bundles are routed by role/task instead of enabling everything everywhere.
@@ -235,7 +237,9 @@ There is no mass-delete step. Every existing local or cloud artifact is classifi
 
 A deletion proposal must name the exact artifact and surface, its replacement or reason for retirement, evidence that no unique behavior is lost, the backup location/hash, the rollback method, and the completed observation window. Disabling is preferred before deletion. Provider-managed caches are outside this migration.
 
-## Rollout order
+## Rollout order (history, 2026-08)
+
+The order used for the first rollout, kept as the record. It is not a list of work to do.
 
 1. Finish the single `harness-maintainer` Codex canary in a new task: discovery, routing, behavior, and coexistence.
 2. Add and approve CI validation/release workflows; publish one immutable no-deploy release.
@@ -245,7 +249,9 @@ A deletion proposal must name the exact artifact and surface, its replacement or
 6. Reconcile the Claude account catalog and upload only the approved Claude bundle.
 7. Observe real use, resolve overlap, and only then propose exact disables, archives, or deletions.
 
-## Current approval boundary
+## Approval of 2026-08-29 (history)
+
+Later rulings replaced this boundary for releases (above). `contract/krish-operating-contract.md` holds the authority rules in force.
 
 Approved by Krish on 2026-08-29 for this reconciliation: ingest the additional Codex machine's GitHub release evidence; preserve and reconcile Claude's newer source-backed changes; create and push a new immutable release after all gates pass; and deploy that verified release to every reachable local and authenticated cloud surface. The approval does not authorise permanent deletion, credential rotation, publication unrelated to the harness, or overwriting an unexplained divergence. Replaced local skill directories must remain recoverable through deployment backups; cloud deletion remains separately gated.
 
