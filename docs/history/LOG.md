@@ -15,7 +15,25 @@ moved. Nothing here is ever rewritten.
 
 - rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: red systems" (docs/proposals/2026-12-20-auditor-blind-spot-red-systems.md). (2026-12-20)
 
+## 2026-12-22
+
+- rolled from NOW.md: When main moves during a nightly docs steward run, the publish job replays the steward's commits onto it and validates the result before pushing. Before this, such a run went to the fallback branch, on 14, 15, 16 and 22 December. A change to the same lines still falls back. The steward is also told to move `as_of` and the date in the "Where it is right now" heading together, the slip behind internal-auditor's fallback on 22 December. Repositories that pin the steward workflow by commit get the replay only when their pin moves. (2026-12-22)
+
+- rolled from NOW.md: The observer keeps waiting lines only from public repositories. A repository that is private, or whose privacy was not read, gives none. (2026-12-22)
+
+- rolled from NOW.md: The harness's merge bot leaves a pull request labelled `keep`, `do-not-merge` or `wip` open, as the operating contract says and as internal-auditor's merger already did. (2026-12-22)
+
+- rolled from NOW.md: The hourly watchdog tells a judge panel that said no from one that broke. A measured block holds its own pull request and leaves the watchdog green; a panel that could not be read in full fails on a different step, is recorded as unmeasured, and still turns the watchdog red. (2026-12-22)
+
+- rolled from NOW.md: LORIMER runs v2026.12.12.2 for Claude Code and Codex, and `CURRENT.md` says so since the nightly run of 2026-12-22 (02:22 UTC). The same run put the canon block into ai-observatory. (2026-12-22)
+
 ## 2026-12-21
+
+- rolled from NOW.md: The process review's own tests no longer fail on the proposal they wrote. A settled canon proposal issue closes itself. The merge bot and the observer fail by name when a repository cannot be read, after everything readable was done. One action asked three weeks running leads the weekly digest with the weeks waited. (2026-12-21)
+
+- rolled from NOW.md: The North Star contract now says how a README, an entry file and NOW.md push for the outcome, in every repository and not only the growth engines (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). LORIMER's verification of v2026.12.12.2 is recorded (#410): Claude Code installed with 0 canary failures and 4 routes unmeasured; Codex installed with 1 failure, verification-trigger-005, where another skill fired in place of verification-loop. The stash of the interrupted run stays until that evidence is reviewed. (2026-12-21)
+
+- rolled from NOW.md: The session miner is the only reader of corrections Krish types into AI conversations. It last processed 2026-10-23 and has been blocked since 2026-10-18, now with the reason `miner-receipts`, so the North Star line reads "not measured" and never a clean 0. (2026-12-21)
 
 - corrected: four items `NOW.md` still listed as waiting on Krish were already settled: the engine-instruction paragraph (approved 2026-11-14), File routing (approved 2026-11-14), cold outbound not routed to Instantly (#233, merged 2026-11-14) and `tool-router` (Ruling, Krish, 2026-10-29).
 
@@ -62,6 +80,10 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: 2026-11-29 krish-raja was renamed krishraja-site in the registry, the steward manifest, the repository administration contract and the brain records, with the old name kept as an alias and old ledger records read through a `renamed` map, so a renamed repository does not split its history.
 
 - rolled from NOW.md: 2026-11-27 every build now has a library and a floor to check against before Krish sees it; the anti-defaults he rejects on sight are caught by a command.
+
+## 2026-12-14
+
+- rolled from NOW.md: The shadow routing policy failed blind admission on 2026-12-14: 12 of 20 unseen requests routed correctly. Nothing is installed or enabled, and the account route is unchanged. Way out: a candidate that passes a fresh blind test, or a ruling from Krish to stop. (2026-12-14)
 
 ## 2026-12-13
 
