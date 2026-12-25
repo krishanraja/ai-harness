@@ -27,7 +27,7 @@ Two parts, in two files, with two owners.
 2. **Where it stands** (agents', updated whenever the number can be measured): one line, placed directly under the `## Where it is right now` heading of `NOW.md`. It opens with an HTML comment carrying the state as JSON, which machines read, followed by one sentence people read:
 
    ```markdown
-   <!-- north-star-state {"week_of":"2026-10-26","week_target":1,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured yet"} --> **North Star number: U4, far behind.** Production agents making trusted reads: not measured yet, against 1 this week, on the way to 1,000 by 29 March 2027. Measuring it comes first.
+   <!-- north-star-state {"week_of":"2026-10-26","week_target":1,"current":null,"current_as_of":null,"current_source":null,"urgency":4,"urgency_reason":"not measured yet"} --> **North Star number: U4, not measured yet.** Production agents making trusted reads: not measured yet, against 1 this week, on the way to 1,000 by 29 March 2027. Measuring it comes first.
    ```
 
    One line keeps every `NOW.md` inside the steward's 200-line limit. A repository with no `NOW.md` and a rule against new root files keeps this line at the end of its North Star file instead.
@@ -48,10 +48,12 @@ Computed each week from the current value against this week's ladder target.
 | Level | When | What every session and agent in the repository does |
 |---|---|---|
 | U1, on pace | at or above this week's target | Steady. One proposal a week that would raise the ceiling. |
-| U2, behind | 75% or more of this week's target | The North Star number leads every session's agenda. |
-| U3, well behind | 40% to 75% | Two experiments a week. The growth engine raises its volume to its repository's policy bounds (Engines, rule 2; this supersedes "doubles its draft output", in force until 2026-10-29). Control Center keeps the repository in the top three of the daily move. |
-| U4, far behind | under 40%, or not measured, or the reading is more than 7 days old | A bold swing proposed every day. Work that does not move the number is dropped or deferred. If the number is not measured, measuring it is the first job. |
-| U5, stalled | under 40% two weeks running, or no movement for 14 days, or past the deadline off target | Everything else in the repository pauses unless it moves the number. Control Center pushes Krish once a day. The strategist (`krishanraja/strategist`) brings three unconventional recovery plays within 24 hours and convenes the council at once (Rulings, Krish, 2026-11-23). Once a week Krish is asked to change the plan or change the target. |
+| U2, nearly there | 75% or more of this week's target | The North Star number leads every session's agenda. |
+| U3, part way | 40% to 75% | Two experiments a week. The growth engine raises its volume to its repository's policy bounds (Engines, rule 2; this supersedes "doubles its draft output", in force until 2026-10-29). Control Center keeps the repository in the top three of the daily move. |
+| U4, a long way to go | under 40%, or not measured, or the reading is more than 7 days old | A bold swing proposed every day. Work that does not move the number is dropped or deferred. If the number is not measured, measuring it is the first job. |
+| U5, needs a new route | under 40% two weeks running, or no movement for 14 days, or past the deadline off target | Everything else in the repository pauses unless it moves the number. Control Center pushes Krish once a day. The strategist (`krishanraja/strategist`) brings three unconventional recovery plays within 24 hours and convenes the council at once (Rulings, Krish, 2026-11-23). Once a week Krish is asked to change the plan or change the target. |
+
+The name beside each level is what a line shows a person. Since 2026-12-25 the names beside U2 to U5 supersede "behind", "well behind", "far behind" and "stalled". No new line names a level the old way, and a line that still does is rewritten the next time its writer runs. A U4 with no reading is named by its cause instead: "not measured yet", or "the reading is old" when the reading is more than 7 days old (an engine's gap line keeps `not measured, U4`, Engines rule 1). The levels, when each applies, the state comment and every `urgency_reason` are unchanged (Ruling, Krish, 2026-12-25; docs/proposals/2026-12-25-plain-words-about-numbers.md, which says which words are his and which are the session's reading of them).
 
 Control Center pushes Krish about a U5 only for a repository on the mission or the priority ladder; any other repository keeps its U5 in Control Center's numbers and is never pushed (Ruling, Krish, 2026-11-14). A number never measured stays U4 past its deadline, "not measured, and its deadline has passed", and never becomes U5 by the calendar alone.
 
@@ -68,6 +70,7 @@ A `README.md`, an entry file (`AGENTS.md`, `CLAUDE.md`) and `NOW.md` are written
 3. **One next step that can be checked.** `Next` names one action, who can do it, and the proof that it is done, and it is the open step that moves the number most. "Continue", "monitor", "consider" and "look into" are not next steps.
 4. **Every hold names its way out.** Anything blocked or waiting says what clears it and whose move that is. Most are a session's own move; only what the Authority section leaves to Krish goes to Krish, filed once by the canon's Asks for Krish clause.
 5. **A missed date stays visible.** A deadline that passed is written as missed, beside the recovery step a session can take now.
+6. **Say the distance, then the step.** A line about a number that is not on pace gives the distance first (point 2), in the number's own unit, or as a share where the figure is private. Then it gives the open step that moves the number most (point 3). It uses no word that grades Krish, a venture or the work: not "stalled", "far behind", "well behind", "failing" or "recovery". A new plan is "a new route to the number". A passed date is still written as missed (point 5), and no reading, date or reason is left out or softened. A number never measured is named by its cause (Urgency, the note under the table). This sets only the words a person reads: the U5 row's recovery plays and point 5's recovery step keep their names as this file's own terms, and nothing a machine reads changes (Ruling, Krish, 2026-12-25; docs/proposals/2026-12-25-plain-words-about-numbers.md).
 
 No reading, date, owner or result is made up to sound urgent. A paused, held or retired repository says so first. A personal or family repository keeps its own form and takes from this only accuracy and one next step.
 

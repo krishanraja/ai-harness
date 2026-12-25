@@ -272,7 +272,8 @@ export function shareOf(direction, current, target) {
   return current / target
 }
 
-export const URGENCY_LABEL = { 1: 'on pace', 2: 'behind', 3: 'well behind', 4: 'far behind', 5: 'stalled' }
+/** The name a person reads beside each level: the first column of the contract's Urgency table, word for word. */
+export const URGENCY_LABEL = { 1: 'on pace', 2: 'nearly there', 3: 'part way', 4: 'a long way to go', 5: 'needs a new route' }
 
 /**
  * The contract's urgency for a whole week's reading (contract/north-star-metric.md,
@@ -340,10 +341,14 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
   if (same) return now
   const level = u.urgency == null ? 'paused' : `U${u.urgency}`
   const against = u.week_target == null ? '' : ` against a target of ${u.week_target} that week`
+  // Say the distance, then the step (contract, Every document pushes, point 6). The step itself is the page's one Next line.
+  const short = unmeasured || u.week_target == null ? 0 : number.direction === 'down' ? reading.current - u.week_target : u.week_target - reading.current
+  const distance = short > 0 ? `, ${short} ${number.direction === 'down' ? 'over' : 'short of'} it` : ''
+  const step = !unmeasured && u.week_target != null && u.urgency > 1 ? ' The step that moves it most is the Next line below.' : ''
   const seen = [reading.taste == null ? '' : `${reading.taste} from the taste ledger`, reading.harness == null ? '' : `${reading.harness} from the harness's own corrections seen so far`].filter(Boolean).join(', ')
   const sentence = unmeasured
     ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}${seen ? `; ${seen}` : ''}), checked ${asOf}. Measuring it is the first job.`
-    : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.`
+    : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against}${distance} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.${step}`
   return now.replace(STATE, `<!-- north-star-state ${JSON.stringify(state)} --> ${sentence}`)
 }
 

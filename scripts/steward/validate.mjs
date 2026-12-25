@@ -44,6 +44,8 @@ const repoName = flag('--repo')
 
 const failures = []
 const fail = (m) => failures.push(m)
+// Said, never failed on. Printed without the "- " that marks a failure, which the workflow copies into its reasons.
+const warnings = []
 // core.quotePath=false: git otherwise octal-escapes and quotes any path with a
 // non-ASCII byte, and a quoted "docs/history/x.md" fails the *.md glob. Found
 // on mm-ctrl's first run with an en dash in a filename.
@@ -66,6 +68,10 @@ const SECTIONS = [
   'Do not trust',
 ]
 const EM_DASH = /\u2014/
+// The level names retired on 2026-12-25 (contract/north-star-metric.md, Urgency), where a state line names a level.
+// "behind by 3" is a distance and may stay.
+const RETIRED_LEVEL = /\bU([2-5]), (well behind|far behind|stalled|behind(?! by\b))\b/i
+const LEVEL_NAMES = { 2: 'nearly there', 3: 'part way', 4: 'a long way to go, or its cause when there is no reading', 5: 'needs a new route' }
 const SECRET_RULES = [
   { name: 'jwt', re: /eyJhbGciOi[A-Za-z0-9_.-]{20,}/ },
   { name: 'openai-or-anthropic-key', re: /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}/ },
@@ -147,6 +153,12 @@ if (!exists('NOW.md')) {
     const at = lines.findIndex((l) => EM_DASH.test(l)) + 1
     fail(`NOW.md: em dash at line ${at}`)
   }
+  // A warning only: the lines already written keep the old names until their own writers next run.
+  lines.forEach((l, i) => {
+    if (!l.includes('<!-- north-star-state ')) return
+    const old = RETIRED_LEVEL.exec(l.replace(/<!--[\s\S]*?-->/g, ''))
+    if (old) warnings.push(`NOW.md: the state line at line ${i + 1} uses the retired name "${old[2]}" for U${old[1]}. The name now is: ${LEVEL_NAMES[old[1]]}.`)
+  })
   const parsed = parseFrontmatter(text)
   if (!parsed) fail('NOW.md: no YAML frontmatter block')
   else {
@@ -322,6 +334,7 @@ if (since) {
 }
 
 // -------------------------------------------------------------------- result
+for (const w of warnings) console.error(`warning: ${w}`)
 if (failures.length) {
   console.error(`Docs steward validation failed for ${relative(process.cwd(), repo) || '.'}:`)
   for (const f of failures) console.error(`- ${f}`)
