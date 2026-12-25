@@ -1,4 +1,10 @@
-"""Run microsoft/SkillOpt's trainer on one skill text. By hand only.
+"""Run microsoft/SkillOpt's trainer on one skill text. By hand only, and not through this repository's command.
+
+`skill-optimiser.mjs run` refuses SkillOpt: the trainer calls SkillOpt's own
+model backend with whatever provider settings the operator's machine holds, and
+it has no dollar cap. This file can therefore only be started directly, and the
+trainer path refuses to start without --allow-uncapped-model-calls. Whether it
+ever gets a run is Krish's decision. --adapter-check is offline and needs no flag.
 
 Interface used, read from skillopt 0.2.0 as installed on 2026-12-25:
 
@@ -132,8 +138,19 @@ def main() -> None:
     p.add_argument("--config", help="A SkillOpt YAML config from a checkout at tag v0.2.0, with the operator's own model settings.")
     p.add_argument("--num-epochs", type=int, default=1)
     p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--allow-uncapped-model-calls", action="store_true",
+                   help="Required for the trainer. It calls SkillOpt's own model backend and nothing here caps its spend.")
     p.add_argument("--adapter-check", action="store_true", help="Offline: load the split and score one validation rollout, then stop. No trainer, no model.")
     args = p.parse_args()
+    if not args.adapter_check:
+        # Refusals first, before anything is imported or written.
+        if not args.allow_uncapped_model_calls:
+            raise SystemExit("refused: the SkillOpt trainer calls its own model backend and has no dollar cap; "
+                             "it needs --allow-uncapped-model-calls, typed by the person who accepts that")
+        if not args.config:
+            raise SystemExit("refused: --config is required for a real run (SkillOpt's base config is not in the wheel)")
+        if args.num_epochs > args.max_proposals:
+            raise SystemExit("refused: --num-epochs may not exceed --max-proposals")
 
     data = load_input(args.input)
     _STATE["original"] = data["skillText"]
@@ -154,10 +171,6 @@ def main() -> None:
             f"adapter check only: {len(results)} validation case(s) scored, {sum(r['hard'] for r in results)} passed; task types {adapter.get_task_types()}; the trainer was not run"])
         return
 
-    if not args.config:
-        raise SystemExit("refused: --config is required for a real run (SkillOpt's base config is not in the wheel)")
-    if args.num_epochs > args.max_proposals:
-        raise SystemExit("refused: --num-epochs may not exceed --max-proposals")
 
     import scripts.train as skillopt_train
 
@@ -168,13 +181,16 @@ def main() -> None:
                 "--num_epochs", str(args.num_epochs), "--batch_size", str(args.batch_size),
                 "--eval_test", "false", "--use_gate", "true", "--seed", str(args.seed)]
     notes = [f"skillopt num_epochs={args.num_epochs} batch_size={args.batch_size}; SkillOpt has no dollar cap of its own"]
+    stopped = False
     try:
         skillopt_train.main()
     except BudgetStop as stop:
+        # A cap is a stop, not a result: return the starting text so the gate has nothing to accept.
+        stopped = True
         notes.append(f"stopped at a cap before skillopt finished: {stop}")
     best_path = os.path.join(out_root, "best_skill.md")
     best = data["skillText"]
-    if os.path.exists(best_path):
+    if not stopped and os.path.exists(best_path):
         with open(best_path, encoding="utf-8") as f:
             best = same_ending(f.read(), data["skillText"])
     write_output(args.output, best, None, notes)

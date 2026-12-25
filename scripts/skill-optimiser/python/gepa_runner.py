@@ -9,8 +9,12 @@ Interface used, read from gepa 0.1.4 as installed on 2026-12-25:
     ReflectionConfig(reflection_lm=callable(prompt) -> str)
     result.best_candidate, result.total_metric_calls
 
-The reflection model is whatever command the operator names with
---reflection-cmd: the prompt goes in on stdin and the reply is read from stdout.
+The reflection model is a command: the prompt goes in on stdin and the reply is
+read from stdout. It is a paid model call, so --reflection-cmd is refused
+without --allow-model-calls. Run through `skill-optimiser.mjs run`, the command
+given here is that tool's own `reflect` step, which counts the proposal and
+reserves its stated cost in the ledger before the operator's model command
+starts; a refusal there for the cap stops this run and returns the starting text.
 This file never names a model, reads a key or opens a connection of its own.
 --reflection-mock-file replays fixed replies and is for the offline smoke test.
 """
@@ -36,11 +40,14 @@ BACKGROUND = (
 
 def main() -> None:
     p = base_parser(__doc__.splitlines()[0])
-    p.add_argument("--reflection-cmd", help="JSON array: prompt on stdin, reply on stdout. The operator's model route.")
+    p.add_argument("--reflection-cmd", help="JSON array: prompt on stdin, reply on stdout. A paid model route; needs --allow-model-calls.")
+    p.add_argument("--allow-model-calls", action="store_true", help="Required with --reflection-cmd. Never needed for the mock file.")
     p.add_argument("--reflection-mock-file", help="JSON list of replies to replay in order. Offline smoke test only.")
     args = p.parse_args()
     if bool(args.reflection_cmd) == bool(args.reflection_mock_file):
         raise SystemExit("refused: give exactly one of --reflection-cmd and --reflection-mock-file")
+    if args.reflection_cmd and not args.allow_model_calls:
+        raise SystemExit("refused: --reflection-cmd calls a paid model; it needs --allow-model-calls")
 
     from gepa.optimize_anything import EngineConfig, GEPAConfig, ReflectionConfig, optimize_anything
 
@@ -66,6 +73,8 @@ def main() -> None:
             text = prompt if isinstance(prompt, str) else json.dumps(prompt)
             done = subprocess.run(cmd, input=text, capture_output=True, text=True)
             if done.returncode != 0:
+                if '"budget_exhausted"' in done.stderr:
+                    raise BudgetStop(done.stderr.strip())
                 raise RuntimeError("the reflection command failed")
             return done.stdout
 

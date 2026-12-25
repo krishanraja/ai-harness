@@ -7,21 +7,25 @@
  *   1. the split is built and the optimiser's input is proved free of held-out
  *      rows before anything else runs;
  *   2. the current skill is scored on held-out first (twice when the scorer is
- *      a model, to measure the scorer's own noise). Those results go to the
- *      gate and nowhere else. If the current skill fails fewer held-out cases
- *      than the gate needs clean wins, nothing could be proven, so the run
- *      stops here and the optimiser is never paid for;
+ *      a model). Those results go to the gate and nowhere else. If the current
+ *      skill fails fewer held-out cases than the gate needs clean wins, in
+ *      either run, nothing could be proven, so the run stops here and the
+ *      optimiser is never paid for. Both runs must leave the room: stopping
+ *      only when one bad-looking run does would pick out the runs where the
+ *      current skill happened to score low, and a candidate would then "win"
+ *      by the baseline drifting back;
  *   3. the optimiser gets a sealed scorer, which refuses held-out cases and
  *      counts every evaluation against the cap;
  *   4. only after the optimiser has returned is its candidate scored on
- *      held-out, once, and gated.
+ *      held-out (twice when the scorer is a model), and every pairing of a
+ *      candidate run with a baseline run is gated.
  *
  * It returns a report. It writes nothing unless the caller asks for a proposal,
  * and then only through propose.mjs.
  */
 
 import { lineDiff, LIMITS } from '../change-guard.mjs'
-import { gate, winsNeeded } from './gate.mjs'
+import { gateRuns, winsNeeded } from './gate.mjs'
 import { assertNoLeak, buildOptimiserInput, checkBudget } from './optimisers.mjs'
 import { sealedScorer } from './scorers.mjs'
 import { sha256 } from './task-set.mjs'
@@ -50,19 +54,26 @@ export function boundedEdit(currentText, candidateText) {
   return { ok: !problems.length, problems, changedLines: changed }
 }
 
+/** One run of the scorer on held-out when it always answers the same, two when it is a model. */
+export async function heldOutRuns(scorer, skillText, heldOut) {
+  const runs = [(await scorer.score({ skillText, cases: heldOut })).results]
+  if (!scorer.deterministic) runs.push((await scorer.score({ skillText, cases: heldOut })).results)
+  return runs
+}
+
 export async function runPipeline({ taskSet, skillText, optimiser, scorer, budget, book, workDir = null, scorerSession = null, seed = 'gate', resamples }) {
   checkBudget(budget)
   const { split, manifest, skill } = taskSet
   const input = buildOptimiserInput({ skill, skillText, split })
   assertNoLeak(input, split.held_out)
 
-  const baseline = (await scorer.score({ skillText, cases: split.held_out })).results
-  const baselineRepeat = scorer.deterministic ? null : (await scorer.score({ skillText, cases: split.held_out })).results
-  const headroom = baseline.filter((r) => !r.pass).length
+  const baselineRuns = await heldOutRuns(scorer, skillText, split.held_out)
+  const fails = baselineRuns.map((run) => run.filter((r) => !r.pass).length)
+  const headroom = Math.min(...fails)
   const base = { schema_version: 1, skill, optimiser: optimiser.name, pin: optimiser.pin || null, scorer: scorer.name, manifest_sha256: manifest.manifest_sha256, current_sha256: sha256(skillText), budget }
   if (headroom < winsNeeded()) {
-    const reason = `not provable on this split: the current skill fails ${headroom} of ${split.held_out.length} held-out cases and ${winsNeeded()} clean wins are needed, so the optimiser was not run`
-    return { report: { ...base, optimiser_ran: false, gate: { verdict: 'not-proven', reasons: [reason], held_out_cases: split.held_out.length, baseline_passed: split.held_out.length - headroom }, spent: book.read() }, candidateText: skillText }
+    const reason = `not provable on this split: the current skill fails ${headroom} of ${split.held_out.length} held-out cases${fails.length > 1 ? ` in its better run (${fails.join(' and ')} across the two)` : ''} and ${winsNeeded()} clean wins are needed, so the optimiser was not run`
+    return { report: { ...base, optimiser_ran: false, gate: { verdict: 'not-proven', reasons: [reason], held_out_cases: split.held_out.length, baseline_passed: split.held_out.length - headroom, baseline_failed_by_run: fails }, spent: book.read() }, candidateText: skillText }
   }
 
   const open = sealedScorer(scorer, { allowedIds: [...split.train, ...split.validation].map((c) => c.id), book })
@@ -79,7 +90,7 @@ export async function runPipeline({ taskSet, skillText, optimiser, scorer, budge
   }
 
   // The candidate meets held-out here for the first time, after the optimiser is done.
-  const candidate = (await scorer.score({ skillText: candidateText, cases: split.held_out })).results
-  const verdict = gate({ heldOut: split.held_out, baseline, candidate, baselineRepeat, deterministic: scorer.deterministic, seed, resamples })
+  const candidateRuns = await heldOutRuns(scorer, candidateText, split.held_out)
+  const verdict = gateRuns({ heldOut: split.held_out, baselineRuns, candidateRuns, deterministic: scorer.deterministic, seed, resamples })
   return { report: { ...report, gate: verdict, spent: book.read() }, candidateText }
 }

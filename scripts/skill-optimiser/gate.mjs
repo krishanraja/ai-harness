@@ -28,6 +28,17 @@
  *   3. scorer noise: when the scorer is a model, the baseline is scored twice.
  *      The cases on which it disagrees with itself are the floor: net wins
  *      must exceed that count. A frozen scorer has a floor of zero.
+ *   4. run noise: tests 1 and 2 treat the cases as independent, and with a
+ *      model scorer they are not. One scoring run is one model answering every
+ *      held-out case in one context and one judge reading them all, so a whole
+ *      run can be better or worse than the last for no reason in the skill.
+ *      A single pairing cannot see that. gateRuns below therefore takes two
+ *      runs of the current skill and two of the candidate, and accepts only
+ *      when every one of the four pairings passes tests 1 to 3.
+ *
+ * What this does not do: it does not measure how large the run effect is. Two
+ * runs a side cut the false accepts from a run-level shift; they do not remove
+ * them. An accepted verdict is evidence for a reviewer, never a proof.
  */
 
 import { createHash } from 'node:crypto'
@@ -92,9 +103,12 @@ const covers = (map, ids) => map.size === ids.length && ids.every((id) => map.ha
  * @param baseline       [{id, pass, hard_failure}] for the current skill on held-out
  * @param candidate      the same for the candidate
  * @param baselineRepeat a second, independent baseline run; required when the scorer is not deterministic
+ * @param candidateRepeat a second candidate run, when there is one; its disagreements raise the noise floor
  * @param deterministic  whether the scorer returns the same answer twice
+ *
+ * One pairing only. With a model scorer, call gateRuns: it is the verdict.
  */
-export function gate({ heldOut, baseline, candidate, baselineRepeat = null, deterministic = false, seed = 'gate', resamples = RESAMPLES, alpha = ALPHA }) {
+export function gate({ heldOut, baseline, candidate, baselineRepeat = null, candidateRepeat = null, deterministic = false, seed = 'gate', resamples = RESAMPLES, alpha = ALPHA }) {
   const ids = heldOut.map((c) => c.id)
   const b = byId(baseline)
   const c = byId(candidate)
@@ -113,6 +127,16 @@ export function gate({ heldOut, baseline, candidate, baselineRepeat = null, dete
     }
     flips = ids.filter((id) => r.get(id).pass !== b.get(id).pass).length
   }
+  let candidateFlips = 0
+  if (candidateRepeat) {
+    const r = byId(candidateRepeat)
+    if (!covers(r, ids)) {
+      out.reasons.push('the second candidate run does not cover every held-out case exactly once')
+      return out
+    }
+    candidateFlips = ids.filter((id) => r.get(id).pass !== c.get(id).pass).length
+  }
+  const floor = Math.max(flips, candidateFlips)
 
   const diffs = ids.map((id) => Number(c.get(id).pass) - Number(b.get(id).pass))
   const wins = diffs.filter((d) => d > 0).length
@@ -126,7 +150,7 @@ export function gate({ heldOut, baseline, candidate, baselineRepeat = null, dete
     wins, losses, unchanged: ids.length - wins - losses,
     baseline_passed: baselinePassed, candidate_passed: ids.filter((id) => c.get(id).pass).length,
     mean_difference: interval.mean, interval: [interval.low, interval.high], sign_test_p: p,
-    scorer_noise: { deterministic, baseline_self_disagreements: flips },
+    scorer_noise: { deterministic, baseline_self_disagreements: flips, candidate_self_disagreements: candidateFlips },
     hard_regressions: hardRegressions,
     headroom: { cases_the_baseline_fails: ids.length - baselinePassed, clean_wins_needed: need },
   })
@@ -145,7 +169,7 @@ export function gate({ heldOut, baseline, candidate, baselineRepeat = null, dete
   const tests = {
     bootstrap: interval.low > 0,
     sign_test: p <= alpha / 2,
-    above_scorer_noise: wins - losses > flips,
+    above_scorer_noise: wins - losses > floor,
   }
   out.tests = tests
   if (tests.bootstrap && tests.sign_test && tests.above_scorer_noise) {
@@ -157,6 +181,53 @@ export function gate({ heldOut, baseline, candidate, baselineRepeat = null, dete
   if (ids.length - baselinePassed < need) out.reasons.push(`not provable on this split: the current skill already passes ${baselinePassed} of ${ids.length} held-out cases, so at most ${ids.length - baselinePassed} can be won and ${need} clean wins are needed`)
   if (!tests.bootstrap) out.reasons.push(`the paired bootstrap interval [${interval.low.toFixed(3)}, ${interval.high.toFixed(3)}] does not exclude zero`)
   if (!tests.sign_test) out.reasons.push(`sign test p = ${p.toFixed(4)} with ${wins} won and ${losses} lost; it needs p <= ${alpha / 2}`)
-  if (!tests.above_scorer_noise) out.reasons.push(`net wins (${wins - losses}) do not exceed the ${flips} case(s) on which the scorer disagreed with itself`)
+  if (!tests.above_scorer_noise) out.reasons.push(`net wins (${wins - losses}) do not exceed the ${floor} case(s) on which the scorer disagreed with itself`)
   return out
+}
+
+const ORDER = ['not-measured', 'rejected', 'not-proven', 'accepted']
+
+/**
+ * The verdict. A frozen scorer gives one run a side and one pairing. A model
+ * scorer must give two runs a side, and every pairing (each candidate run
+ * against each baseline run, with the other run of each as its repeat) has to
+ * pass: accepted only when all four are, rejected when any one is, not measured
+ * when a run is missing.
+ *
+ * The numbers reported at the top level are those of the weakest pairing, so a
+ * reader never sees the luckiest one. `pairings` lists all of them.
+ *
+ * @param baselineRuns   [[{id, pass, hard_failure}]] one run when deterministic, two otherwise
+ * @param candidateRuns  the same for the candidate
+ */
+export function gateRuns({ heldOut, baselineRuns, candidateRuns, deterministic = false, seed = 'gate', resamples = RESAMPLES, alpha = ALPHA }) {
+  const b = baselineRuns || []
+  const c = candidateRuns || []
+  if (deterministic) {
+    const one = gate({ heldOut, baseline: b[0], candidate: c[0], deterministic: true, seed, resamples, alpha })
+    return { ...one, runs: { baseline: 1, candidate: 1, pairings: 1 } }
+  }
+  if (b.length < 2 || c.length < 2) {
+    return {
+      verdict: 'not-measured', held_out_cases: heldOut.length, alpha, resamples, seed,
+      reasons: [`the scorer is a model: it needs two runs of the current skill and two of the candidate, and got ${b.length} and ${c.length}. One run a side cannot tell a better skill from a better run`],
+      runs: { baseline: b.length, candidate: c.length, pairings: 0 },
+    }
+  }
+  const pairings = []
+  for (const ci of [0, 1]) for (const bi of [0, 1]) {
+    pairings.push({ candidate_run: ci + 1, baseline_run: bi + 1, ...gate({ heldOut, baseline: b[bi], candidate: c[ci], baselineRepeat: b[1 - bi], candidateRepeat: c[1 - ci], deterministic: false, seed: `${seed}:${ci}:${bi}`, resamples, alpha }) })
+  }
+  const net = (p) => (p.wins ?? 0) - (p.losses ?? 0)
+  const weakest = [...pairings].sort((x, y) => ORDER.indexOf(x.verdict) - ORDER.indexOf(y.verdict) || net(x) - net(y))[0]
+  const accepted = pairings.filter((p) => p.verdict === 'accepted').length
+  const { candidate_run: weakestCandidate, baseline_run: weakestBaseline, ...top } = weakest
+  const reasons = [...weakest.reasons]
+  if (weakest.verdict === 'accepted') reasons.push('all four pairings of two candidate runs against two baseline runs passed; the numbers shown are the weakest pairing')
+  else reasons.unshift(`${accepted} of 4 pairings passed (candidate run ${weakestCandidate} against baseline run ${weakestBaseline} is shown); every one must`)
+  return {
+    ...top, seed, reasons,
+    runs: { baseline: 2, candidate: 2, pairings: 4, pairings_accepted: accepted },
+    pairings: pairings.map((p) => ({ candidate_run: p.candidate_run, baseline_run: p.baseline_run, verdict: p.verdict, wins: p.wins ?? null, losses: p.losses ?? null, baseline_passed: p.baseline_passed ?? null, candidate_passed: p.candidate_passed ?? null, sign_test_p: p.sign_test_p ?? null, interval: p.interval ?? null, tests: p.tests ?? null })),
+  }
 }

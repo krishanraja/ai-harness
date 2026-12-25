@@ -1,6 +1,6 @@
 """Shared by the two runners: the bridge back to the repository's own scorer.
 
-A runner holds no key and calls no model. Every score comes from
+A runner holds no key. Every score comes from
 `node scripts/skill-optimiser.mjs score-batch`, which refuses a case outside the
 open splits and refuses the batch that would pass the cap. A refusal there ends
 the run here: it is never caught and scored as zero.

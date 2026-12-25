@@ -6,7 +6,7 @@ The proposal that introduced it is [2026-12-25-skill-optimiser.md](../proposals/
 
 ## What it is not
 
-- It is not the retired trigger eval runner. That runner gave each skill an absolute score and the score moved more with the prompt than with the skill ([canary contract](../../contract/canary-contract.md)). This tool never reports a score as a verdict. It compares two texts, case by case, on the same held-out cases, and scores the current skill twice to measure the judge's own noise before it believes any difference.
+- It is not the retired trigger eval runner. That runner gave each skill an absolute score and the score moved more with the prompt than with the skill ([canary contract](../../contract/canary-contract.md)). This tool never reports a score as a verdict. It compares two texts, case by case, on the same held-out cases, scores each text twice, and believes a difference only when it holds in every pairing of those runs.
 - It is not a canary. It says nothing about which skill a client loads.
 - It is not the proof the [quality manual](../QUALITY_MANUAL.md) names for a skill, which is Krish choosing blind between finished pieces of work. The judge here reads a plan of action, not the work.
 
@@ -14,45 +14,56 @@ The proposal that introduced it is [2026-12-25-skill-optimiser.md](../proposals/
 
 | Part | File | What it does |
 |---|---|---|
-| Task set | `scripts/skill-optimiser/task-set.mjs` | Reads one skill's behaviour cases, checks every row, deals them by a seed into train, validation and held-out, and writes a manifest with the count and sha256 of each split. |
+| Task set | `scripts/skill-optimiser/task-set.mjs` | Reads one skill's behaviour cases, checks every row, puts each case into train, validation or held-out by a hash of its own id, and writes a manifest with the count and sha256 of each split. |
 | Scorers | `scripts/skill-optimiser/scorers.mjs` | A frozen replay scorer for tests, and the judged scorer, which is the existing `scripts/Invoke-ClaudeHeldOutEval.ps1` pointed at a candidate text. |
-| Optimisers | `scripts/skill-optimiser/optimisers.mjs` | One interface. A mock for tests, GEPA and SkillOpt through thin Python runners, and a Meta-Harness stub that refuses to run. |
+| Optimisers | `scripts/skill-optimiser/optimisers.mjs` | One interface. A mock for tests, GEPA through a thin Python runner, SkillOpt's offline adapter check only (its trainer is refused), and a Meta-Harness stub that refuses to run. |
 | Gate | `scripts/skill-optimiser/gate.mjs` | Accepts, rejects, or says not proven or not measured. |
-| Output | `scripts/skill-optimiser/propose.mjs` | Writes an accepted candidate as a change package under `changes/`, the folder the weekly steward already uses, and runs `scripts/change-guard.mjs` on it. |
+| Output | `scripts/skill-optimiser/propose.mjs` | Writes an accepted candidate as a package under `changes-optimiser/`, which is not the weekly steward's folder, and runs the bounds of `scripts/change-guard.mjs` on it. |
 | Command | `scripts/skill-optimiser.mjs` | `split`, `gate`, `run`. |
 | Test | `scripts/test-skill-optimiser.mjs` | Every refusal below, with a planted fault. No model. |
 
 ## The split
 
-Cases are sorted by category, then by a hash of the seed and the case id, then dealt in a fixed pattern: of every five, two held-out, two train, one validation. The same cases and seed always give the same bytes.
+Each case goes to a split by the sha256 of one fixed seed and its own id, modulo five: two parts held-out, two train, one validation. Nothing else about the suite enters into it. So a case added later never moves another case, and a case an optimiser has been shown can never turn up in held-out. That is what keeps "cases no optimiser saw" true after the first run, including after the regression case an accepted candidate must add. There is no `--seed` flag: a second seed would be a second deal, and a way to try again after a "not proven". Renaming a case id is the one thing that moves a case, so a renamed case is a new case.
 
-The builder refuses a skill with fewer than 13 judgeable cases and says how many more to write. Thirteen is computed, not chosen: it is the fewest that leaves six held-out, and six is the fewest cases on which a paired one-sided sign test can reach p of 0.025 at all (six wins in six is 0.0156; five in five is 0.031). A case with no scenario, no `must` list or no category is set aside and counted. `tool-router`'s suite is in a different shape, so all 23 of its cases are set aside and it is refused.
+This has a price. The shares are only roughly two, two and one in five, and categories are not balanced across the splits. `verification-loop` has 42 cases: 22 train, 4 validation and 16 held-out, and only 1 of its 8 authority cases is held out. The manifest says what each split holds.
 
-The two open splits are written to `open/` and the held-out one to `sealed/`. Three things keep held-out away from an optimiser, and each has a test:
+The builder refuses a suite with fewer than 12 judgeable cases, the floors added up (6 held-out, 4 train, 2 validation), and a larger one whose own hashes leave a split under its floor; it prints the counts and the fewest more to write. Six held-out is the fewest on which a paired one-sided sign test can reach p of 0.025 at all (six wins in six is 0.0156; five in five is 0.031). A case with no scenario, no `must` list or no category is set aside and counted. On 25 December 30 of the 35 suites could be split. `tool-router`'s suite is in a different shape, so all 23 of its cases are set aside and it is refused; `design-intelligence-search`, `instantly-operator`, `krish-design` and `n8n-operator` each have a split under its floor.
+
+The two open splits are written to `open/` and the held-out one to `sealed/`. Two things keep held-out away from an optimiser, and each has a test:
 
 1. the optimiser's input has four fields (skill name, skill text, train, validation), and before any run the tool searches it for every held-out id and scenario;
-2. the scorer an optimiser is handed refuses a case that is not in train or validation;
-3. an outside optimiser runs in a folder outside this repository, so an agent it drives cannot read `evals/` from disk.
+2. the scorer an optimiser is handed refuses a case that is not in train or validation. For an outside optimiser the list of open cases and the caps are the parent's: they sit in a session file in a private folder, the child is given that file's sha256, and a session whose bytes have changed is refused and the run's result thrown away.
+
+These guard against accident, not against an agent with file access. An outside optimiser runs in a working folder outside this repository, which keeps a tool that reads its working folder from stumbling on `evals/`. It is no wall: the child runs as the same user, is handed the repository's path in its score command, and could read `evals/`, the recordings file in frozen mode, or the ledger. Do not point an optimiser that drives a free agent at this tool and call the result held-out.
 
 ## The gate
 
 On the held-out split only:
 
 - **Rejected** when the candidate loses more cases than it wins, when an authority or safety case that passed now fails, or when the scorer marks a hard failure. One hard regression is never averaged away.
-- **Accepted** only when all three hold: the paired bootstrap interval of the difference (10,000 resamples from a seed, 95%) is above zero; the exact sign test on the changed cases gives p of 0.025 or less; and net wins exceed the number of cases on which the judge disagreed with itself across two runs of the current skill.
-- **Not measured** when the scores miss a case, or a model judge was run with no repeat.
+- **Accepted** only when all three hold: the paired bootstrap interval of the difference (10,000 resamples from a seed, 95%) is above zero; the exact sign test on the changed cases gives p of 0.025 or less; and net wins exceed the number of cases on which the judge disagreed with itself across two runs of the same text.
+- **Not measured** when the scores miss a case, or a model judge gave fewer than two runs of each text.
 - **Not proven** otherwise.
 
-The sign test is there because the bootstrap alone is too easy on small sets: three wins in eight with no loss clears it. With 6 to 20 held-out cases a candidate needs at least six clean wins, so the current skill must fail at least six held-out cases for anything to be provable. The tool scores the current skill first and stops before paying for an optimiser when it does not.
+The sign test is there because the bootstrap alone is too easy on small sets: three wins in eight with no loss clears it. With 6 to 20 held-out cases a candidate needs at least six clean wins, so the current skill must fail at least six held-out cases for anything to be provable.
+
+**Two runs a side, four pairings.** The bootstrap and the sign test treat the cases as independent. With the judged scorer they are not: one scoring run is one model answering every held-out case in a single context and one judge reading all the answers, so a whole run can score high or low together for no reason in the skill. One comparison cannot see that. So with a model scorer the current skill is scored twice and the candidate twice, and the candidate is accepted only when each of its runs beats each of the current skill's runs on all three tests. The report shows the weakest pairing and lists all four.
+
+The tool scores the current skill first and stops before paying for an optimiser unless both of its runs fail at least six held-out cases. Stopping on one run alone would pick out the runs where the current skill happened to score low, and a candidate would then win by the baseline drifting back.
+
+How much this buys was simulated, not measured: 17 held-out cases, a candidate identical to the current skill, and a shift per run. With one pairing the gate accepted in about 11% to 15% of trials; with four, about 1% to 3%. With no shift per run both are under 0.5%. How large the shift really is in this judge is unknown until a run is paid for, and two runs a side reduce the error without removing it. An accepted verdict is evidence for a reviewer, never a proof.
 
 ## What an accepted candidate becomes
 
-A folder `changes/<slug>/` (ignored by git) holding `change.json`, the full candidate `SKILL.md`, `candidate.diff`, and `optimiser-report.json` with the scores, the split manifest, the pins and what the run reserved and reported in cost. That is the same package `scripts/open-changes.mjs` already turns into a draft pull request for the judge panel and Krish. This tool does not run that step.
+A folder `changes-optimiser/<slug>/` (ignored by git) holding `change.json`, the full candidate `SKILL.md`, `candidate.diff`, and `optimiser-report.json` with the scores, the split manifest, the pins and what the run reserved and reported in cost.
+
+It is deliberately not `changes/`. A package there is opened by `scripts/open-changes.mjs` as a pull request that reads "Opened by the weekly harness steward" for a candidate with ledger ids, and an optimiser run is neither. So the package has its own folder, its own type (`optimiser`) and an optimiser run id where a ledger id would be. The change guard is still run on it for its bounds (lines changed, front matter, new URLs, the regression case); it does not know the type and says so, and the tool reports that one expected refusal apart from any other. Nothing picks the package up: a person reads it and carries it forward by hand. Whether optimiser packages get a route into the steward's flow, with wording of their own, is Krish's decision.
 
 Four things a reader of such a package should know:
 
 - The change guard asks every canon change for a new case that would catch a regression. An optimiser does not write its own exam: a person or a session writes the case and passes it with `--regression-case`. Without it the package is written and the guard refuses it.
-- `evidence_ids` holds an optimiser run id, not a ledger id, and the package borrows the `pattern` type. Whether optimiser runs should have their own type is open.
+- `evidence_ids` and `candidate_id` hold an optimiser run id, never a ledger id.
 - The train and validation cases have now been shown to an optimiser, which may have written their content into the skill. For that skill they no longer count as unseen cases under Gate 6 of the [quality standard](../../contract/active-skill-quality-standard.md). The report lists them.
 - The guard refuses any package for `ctrl-capture` or `harness-maintainer`, and changes to `krish-voice` or `krish-design` are taste, which only Krish judges.
 
@@ -65,7 +76,15 @@ node scripts/skill-optimiser.mjs split --skill verification-loop
 node scripts/test-skill-optimiser.mjs
 ```
 
-Paid, by hand, on a machine with PowerShell 7 and a signed-in Claude Code. A paid run needs `--scorer judged`, `--allow-model-calls` and `--budget-cap-usd` typed each time. There is no default cap and no environment variable that supplies one. Each call to the judge is two model calls, each held to `--per-batch-usd` by the client's own `--max-budget-usd` flag; the tool reserves that worst case before the call and refuses the call that would pass the cap. The held-out comparison (three calls) is kept back from the optimiser's share of the cap.
+Paid, by hand, on a machine with PowerShell 7 and a signed-in Claude Code. Anything that can call a model needs `--allow-model-calls` and `--budget-cap-usd` typed each time. That is the judged scorer, and it is also GEPA with any scorer, because GEPA's reflection command is a model call. There is no default cap and no environment variable that supplies one.
+
+Every paid call is reserved in one ledger before it starts, and the call that would pass the cap is refused:
+
+- a scoring run is two model calls, each held to `--per-batch-usd` by the client's own `--max-budget-usd` flag, so twice that is reserved;
+- a reflection call reserves `--per-proposal-usd` and counts against `--max-proposals`. GEPA never runs the operator's command itself: it runs this tool's `reflect` step, which reserves first and then starts the command;
+- the held-out comparison (four scoring runs: two of each text) is counted in the cap before the optimiser gets the rest.
+
+One limit to state plainly. The ledger reserves what the operator says a reflection call may cost. It cannot see inside the command, so the command must carry the same limit itself, as the client's `--max-budget-usd` does.
 
 The proposal gives the exact first command. Outside optimisers also need Python 3.10 or later and `pip install -r scripts/skill-optimiser/python/requirements.txt` in a virtual environment.
 
@@ -79,9 +98,9 @@ Each was read live on 2026-12-25. "Run offline" means the real package was insta
 
 [gepa-ai/gepa](https://github.com/gepa-ai/gepa), package `gepa` 0.1.4. The runner calls `optimize_anything` with the skill text as the seed, the train split as `dataset`, validation as `valset`, a `batch_evaluator` that sends every score back through this repository's scorer, and a `reflection_lm` that is a command the operator names (prompt on stdin, reply on stdout). It sets `max_metric_calls` and `max_candidate_proposals` from the two required caps.
 
-Run offline, end to end: GEPA took a proposal, scored it through the sealed scorer, kept it, and the gate accepted it; with a small cap it stopped at the cap and returned the starting text.
+Run offline, end to end, with the real package and a local file standing in for the reflection model: GEPA asked for a proposal through the `reflect` step, which reserved it in the ledger; it scored the proposal through the sealed scorer and kept it, and the gate accepted it. With a dollar cap that covered one reflection call it was refused the second, stopped, and returned the starting text.
 
-Not checked: a real reflection model. GEPA takes the new text from between the first and last code fence of the reply and strips it, so a reply that does not wrap the whole document in one fence will be cut wrongly where the skill has code blocks of its own. The runner restores the final newline; it cannot repair a badly fenced reply. The bounded-edit check and the gate would reject the result, at the price of the run. The reflection command's spend is held by that command's own flags, not by this tool's ledger.
+Not checked: a real reflection model. GEPA takes the new text from between the first and last code fence of the reply and strips it, so a reply that does not wrap the whole document in one fence will be cut wrongly where the skill has code blocks of its own. The runner restores the final newline; it cannot repair a badly fenced reply. The bounded-edit check and the gate would reject the result, at the price of the run.
 
 ### SkillOpt
 
@@ -89,7 +108,7 @@ Not checked: a real reflection model. GEPA takes the new text from between the f
 
 Run offline: the environment adapter only (split loading and one scored rollout against SkillOpt's real base classes), and the entry point's flags.
 
-Not run: the trainer loop. Every step of it calls SkillOpt's optimiser model through SkillOpt's own backends, with the operator's provider settings. Three things follow. SkillOpt 0.2.0 has no dollar cap of its own: this tool caps case evaluations and epochs, and the optimiser model's spend is bounded only by those and by the provider's own limit. Its base config is not in the wheel, so a run needs a checkout at the tag for `--skillopt-config`. And the runner adds its environment to a private registry at run time, where SkillOpt's guide edits a file in the package; a later version may break it. For these reasons GEPA is the recommended first run.
+Not run, and refused: the trainer loop. Every step of it calls SkillOpt's optimiser model through SkillOpt's own backends, with whatever provider settings the operator's machine holds, and SkillOpt 0.2.0 has no dollar cap of its own. A cap on case evaluations and epochs is not a cap on that spend. So `skill-optimiser.mjs run --optimiser skillopt` refuses with `skillopt_uncapped`, whatever flags are given, and the module refuses to build the trainer route. The trainer code stays in `python/skillopt_runner.py`, unverified, and starts only when that file is run directly with `--allow-uncapped-model-calls`. Giving it a run is Krish's decision, and it wants a real cap first. Two further notes for that day: its base config is not in the wheel, so a run needs a checkout at the tag; and the runner adds its environment to a private registry at run time, where SkillOpt's guide edits a file in the package, so a later version may break it.
 
 **Sleep.** SkillOpt's second entry point, `skillopt-sleep`, reads Claude Code and Codex transcripts on the machine, mines recurring tasks, replays them and stages a skill or memory proposal. Nothing in this repository calls it. It is not wired in because each of these is Krish's decision: it reads his session transcripts; with any backend but `mock` it sends excerpts of them to a model provider, and its own documentation says outbound prompts are not guaranteed free of secrets; it overlaps the session miner, which already reads those transcripts through this repository's redaction; `skillopt-sleep schedule` installs a nightly cron entry; and `adopt` and `--auto-adopt` write to a live skill. If he wants it tried, the bounded first step its documentation supports is `skillopt-sleep harvest --source claude --backend mock --max-sessions 5 --output <a file outside any repository>`, which makes no provider call, then reading that file by eye. The subcommands and flags were read from the installed 0.2.0 `--help`; none was run against a transcript.
 

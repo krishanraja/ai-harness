@@ -17,6 +17,11 @@
  *                       judges it. Paid. It refuses to start unless the caller
  *                       passed allowModelCalls and a budget cap, and it refuses
  *                       a call that could take the run past the cap.
+ *
+ * One call to the judged scorer is one run: one model answers every case it is
+ * given in a single context and one judge reads all the answers. The results of
+ * a run therefore rise and fall together, which is why gate.mjs asks for two
+ * runs a side and never trusts one.
  */
 
 import { execFileSync } from 'node:child_process'
@@ -69,7 +74,7 @@ export function frozenReplayScorer(recordingsPath) {
 
 /** A shared, on-disk count of what a run has spent, so the cap holds across processes. */
 export function ledger(path, caps) {
-  const read = () => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { metric_calls: 0, usd_reserved: 0, usd_reported: 0, model_calls: 0 })
+  const read = () => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { metric_calls: 0, proposals: 0, usd_reserved: 0, usd_reported: 0, model_calls: 0 })
   const write = (state) => writeFileSync(path, JSON.stringify(state, null, 2) + '\n')
   return {
     read,
@@ -80,10 +85,26 @@ export function ledger(path, caps) {
       state.metric_calls += n
       write(state)
     },
+    /**
+     * One reflection call: count the proposal and reserve its stated cost together, before the
+     * model command starts. Both caps are checked first, so a refused call changes nothing.
+     */
+    takeReflection(amount) {
+      const state = read()
+      const used = state.proposals || 0
+      if (!Number.isInteger(caps.maxProposals)) throw new ScorerError('budget_cap_missing', 'a reflection call needs a cap on proposals')
+      if (!Number.isFinite(caps.capUsd)) throw new ScorerError('budget_cap_missing', 'a paid call needs a budget cap in US dollars')
+      if (used + 1 > caps.maxProposals) throw new ScorerError('budget_exhausted', `${used} proposal(s) used; one more would pass the cap of ${caps.maxProposals}`)
+      if (state.usd_reserved + amount > caps.capUsd + 1e-9) throw new ScorerError('budget_exhausted', `${state.usd_reserved.toFixed(2)} US dollars reserved; ${amount.toFixed(2)} more would pass the cap of ${caps.capUsd.toFixed(2)}`)
+      state.proposals = used + 1
+      state.usd_reserved += amount
+      state.model_calls += 1
+      write(state)
+    },
     /** Reserve the worst case in dollars before a paid call; refuse the call that could pass the cap. */
     reserveUsd(amount, modelCalls) {
       const state = read()
-      if (!Number.isFinite(caps.capUsd)) throw new ScorerError('budget_cap_missing', 'a paid scorer needs a budget cap in US dollars')
+      if (!Number.isFinite(caps.capUsd)) throw new ScorerError('budget_cap_missing', 'a paid call needs a budget cap in US dollars')
       if (state.usd_reserved + amount > caps.capUsd + 1e-9) throw new ScorerError('budget_exhausted', `${state.usd_reserved.toFixed(2)} US dollars reserved; ${amount.toFixed(2)} more would pass the cap of ${caps.capUsd.toFixed(2)}`)
       state.usd_reserved += amount
       state.model_calls += modelCalls

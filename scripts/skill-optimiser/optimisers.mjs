@@ -7,6 +7,7 @@
  *   scorer  a sealed scorer: it refuses any case outside train and validation
  *           and counts every evaluation against the cap
  *   budget  { maxMetricCalls, maxProposals }          both required, no default
+ *           { capUsd }                                 required as well when a model is called
  *
  * The held-out split is not a field of the input, and assertNoLeak proves it for
  * every run before an optimiser starts: no held-out id and no held-out scenario
@@ -15,20 +16,26 @@
  *   mock          deterministic, no model. Picks the best of a fixed list of
  *                 candidate texts by train then validation score. For tests.
  *   gepa          gepa-ai/gepa optimize_anything, through python/gepa_runner.py
- *   skillopt      microsoft/SkillOpt's trainer, through python/skillopt_runner.py
+ *   skillopt      microsoft/SkillOpt's trainer, through python/skillopt_runner.py.
+ *                 Refused here: its trainer calls its own model backend and has
+ *                 no dollar cap. Only its offline adapter check can be run.
  *   meta-harness  stanford-iris-lab/meta-harness. A stub: it searches harness
  *                 code, not skill text, and needs a fixed offline evaluator this
  *                 repository does not have yet. See docs/harness/skill-optimiser.md.
  *
- * The Python runners are optional and run by hand. They hold no key and call no
- * model themselves: scoring comes back to this repository's scorer through
- * `skill-optimiser.mjs score-batch`, and the reflection model is a command the
- * operator names. Nothing here is imported by a workflow.
+ * The Python runners are optional and run by hand. They hold no key. Scoring
+ * comes back to this repository's scorer through `skill-optimiser.mjs
+ * score-batch`. GEPA's reflection model is a command the operator names, and it
+ * is paid: it runs only through `skill-optimiser.mjs reflect`, which counts the
+ * proposal and reserves a stated amount in the same ledger before the command
+ * starts. Nothing here is imported by a workflow.
  */
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { isAbsolute, join, relative, resolve } from 'node:path'
+import { sha256 } from './task-set.mjs'
 import { fileURLToPath } from 'node:url'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../../..')
@@ -92,34 +99,83 @@ export const PINS = Object.freeze({
   skillopt: { package: 'skillopt', version: '0.2.0', runner: 'python/skillopt_runner.py' },
 })
 
+/** True when `dir` is the repository or anywhere under it. Another drive on Windows is outside. */
+export function insideRepository(dir, root = HARNESS, paths = { isAbsolute, relative, resolve }) {
+  const rel = paths.relative(paths.resolve(root), paths.resolve(dir))
+  return !(paths.isAbsolute(rel) || rel.startsWith('..'))
+}
+
 /**
  * An outside optimiser, run as a child process in a working folder outside this
- * repository, so an agent it drives cannot read evals/ from disk.
+ * repository.
  *
- * session.json tells `score-batch` which scorer to use and which case ids are
- * open; ledger.json is the shared count that holds the cap across processes.
+ * What that folder does and does not do. It keeps a tool that reads its working
+ * folder from stumbling on evals/. It is no wall against an agent with file
+ * access: the child runs as the same user, is handed the repository's path in
+ * its score command, and could read any file that user can. The seal that holds
+ * is the input (searched for held-out rows) and the scorer (which refuses them).
+ *
+ * The caps and the list of open case ids are the parent's. They are written to
+ * session.json in a private folder that is not the child's working folder, and
+ * the child is given the file's sha256 on its command line: score-batch and
+ * reflect refuse a session whose bytes no longer match, and the parent checks
+ * again when the child returns. ledger.json, beside it, is the shared count that
+ * holds the caps across processes. This too guards against accident, not attack.
+ *
+ * @param reflection  { cmd: [...], perProposalUsd } the operator's model command for GEPA, and the
+ *                    amount reserved in the ledger before each call to it. Needs
+ *                    scorerSession.allow_model_calls and budget.capUsd.
+ * @param adapterCheckOnly  skillopt only: load the split and score one rollout offline, no trainer
  */
-export function externalOptimiser(kind, { pythonPath = 'python3', nodePath = process.execPath, sessionExtras = {}, runnerArgs = [], root = HARNESS, timeoutMs = 6 * 3600 * 1000 } = {}) {
+export function externalOptimiser(kind, { pythonPath = 'python3', nodePath = process.execPath, sessionExtras = {}, runnerArgs = [], reflection = null, adapterCheckOnly = false, root = HARNESS, timeoutMs = 6 * 3600 * 1000 } = {}) {
   const pin = PINS[kind]
   if (!pin) throw new OptimiserError('optimiser_unknown', kind)
+  if (kind === 'skillopt' && adapterCheckOnly !== true) throw new OptimiserError('skillopt_uncapped', 'the SkillOpt trainer calls its own model backend with the operator\'s provider settings and has no dollar cap, so this tool does not start it. Only its offline adapter check runs here. Giving it a run is Krish\'s decision and needs a cap first.')
   return {
     name: kind,
     pin,
     async optimise({ input, budget, workDir, scorerSession }) {
       checkBudget(budget)
       if (!workDir) throw new OptimiserError('work_dir_missing')
-      const rel = relative(root, resolve(workDir))
-      if (!rel.startsWith('..')) throw new OptimiserError('work_dir_inside_repository', 'an outside optimiser runs in a folder outside the repository, where the held-out cases are not on disk')
+      if (insideRepository(workDir, root)) throw new OptimiserError('work_dir_inside_repository', 'an outside optimiser runs in a folder outside the repository')
       if (!scorerSession) throw new OptimiserError('scorer_session_missing')
+      const extra = []
+      if (kind === 'skillopt') extra.push('--adapter-check')
+      if (kind === 'gepa') {
+        const mocked = runnerArgs.includes('--reflection-mock-file')
+        if (reflection && mocked) throw new OptimiserError('reflection_ambiguous', 'give a reflection command or a mock file, not both')
+        if (!reflection && !mocked) throw new OptimiserError('reflection_missing', 'gepa needs a reflection command (paid) or a mock file (offline)')
+        if (reflection) {
+          if (scorerSession.allow_model_calls !== true) throw new OptimiserError('model_calls_not_enabled', 'the reflection command calls a paid model; pass --allow-model-calls and a budget cap to use it')
+          if (!(Number.isFinite(budget.capUsd) && budget.capUsd > 0)) throw new OptimiserError('budget_cap_missing', 'a reflection command needs a budget cap in US dollars')
+          if (!Array.isArray(reflection.cmd) || !reflection.cmd.length || !reflection.cmd.every((x) => typeof x === 'string')) throw new OptimiserError('reflection_invalid', 'the reflection command is a JSON array of strings')
+          if (!(reflection.perProposalUsd > 0)) throw new OptimiserError('per_proposal_budget_invalid', 'state what one reflection call may cost at most, in US dollars, above zero')
+        }
+      }
       mkdirSync(workDir, { recursive: true })
-      const sessionPath = join(workDir, 'session.json')
-      writeFileSync(sessionPath, JSON.stringify({ ...scorerSession, ...sessionExtras, allowed_case_ids: [...input.train, ...input.validation].map((c) => c.id), ledger: join(workDir, 'ledger.json'), caps: { maxMetricCalls: budget.maxMetricCalls, capUsd: budget.capUsd ?? null } }, null, 2))
+      const stateDir = scorerSession.state_dir || mkdtempSync(join(tmpdir(), 'skill-optimiser-state-'))
+      if (insideRepository(stateDir, root) || resolve(stateDir) === resolve(workDir)) throw new OptimiserError('state_dir_invalid', 'the session and ledger live outside the repository and outside the optimiser\'s working folder')
+      const { state_dir: _stateDir, ...sessionFields } = scorerSession
+      const sessionPath = join(stateDir, 'session.json')
+      const sessionText = JSON.stringify({
+        ...sessionFields, ...sessionExtras,
+        allowed_case_ids: [...input.train, ...input.validation].map((c) => c.id),
+        ledger: join(stateDir, 'ledger.json'),
+        caps: { maxMetricCalls: budget.maxMetricCalls, maxProposals: budget.maxProposals, capUsd: budget.capUsd ?? null },
+        reflection_cmd: reflection ? reflection.cmd : null,
+        per_proposal_usd: reflection ? reflection.perProposalUsd : null,
+      }, null, 2)
+      writeFileSync(sessionPath, sessionText)
+      const sealed = ['--session', sessionPath, '--session-sha256', sha256(sessionText)]
+      const cli = [nodePath, join(root, 'scripts', 'skill-optimiser.mjs')]
+      if (reflection) extra.push('--allow-model-calls', '--reflection-cmd', JSON.stringify([...cli, 'reflect', ...sealed]))
       writeFileSync(join(workDir, 'input.json'), JSON.stringify(input))
       const outputPath = join(workDir, 'output.json')
       execFileSync(pythonPath, ['-B', join(HERE, pin.runner), '--input', join(workDir, 'input.json'), '--output', outputPath, '--work-dir', workDir,
         '--max-metric-calls', String(budget.maxMetricCalls), '--max-proposals', String(budget.maxProposals),
-        '--score-cmd', JSON.stringify([nodePath, join(root, 'scripts', 'skill-optimiser.mjs'), 'score-batch', '--session', sessionPath]), ...runnerArgs],
-      { cwd: workDir, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 1 << 26, stdio: ['ignore', 'inherit', 'inherit'] })
+        '--score-cmd', JSON.stringify([...cli, 'score-batch', ...sealed]), ...extra, ...runnerArgs],
+      { cwd: workDir, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 1 << 26, stdio: ['ignore', 2, 'inherit'] })
+      if (readFileSync(sessionPath, 'utf8') !== sessionText) throw new OptimiserError('session_changed', 'the session file was changed while the optimiser ran; its caps and open cases can no longer be trusted, so the result is thrown away')
       if (!existsSync(outputPath)) throw new OptimiserError('optimiser_no_output', `${kind} wrote no output`)
       const output = JSON.parse(readFileSync(outputPath, 'utf8'))
       if (typeof output.candidate_text !== 'string' || !output.candidate_text.trim()) throw new OptimiserError('optimiser_no_candidate', `${kind} returned no candidate text`)

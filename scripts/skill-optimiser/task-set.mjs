@@ -1,18 +1,23 @@
 /**
  * The task-set builder: one skill's behaviour cases, split once and sealed.
  *
- * It reads a skill's cases from evals/, checks every row, and deals them into
- * three splits by a seed: train and validation, which an optimiser may see, and
+ * It reads a skill's cases from evals/, checks every row, and puts each one in
+ * one of three splits: train and validation, which an optimiser may see, and
  * held-out, which no optimiser ever sees and which alone decides the gate.
  *
- * The split is a pure function of (cases, seed). Two runs give the same bytes,
- * and the manifest carries the sha256 of each split so a later report can be
- * checked against the split it claims to rest on.
+ * A case's split comes from the case alone: the sha256 of the fixed seed and
+ * its id, modulo five (two parts held-out, two train, one validation). So a
+ * case added to the suite later never moves another case, and a case that was
+ * shown to an optimiser once can never turn up in held-out. The seed is a
+ * constant here and has no command line flag: a second seed would be a second
+ * deal, and a way to shop for a lucky one. Renaming a case id is the one thing
+ * that moves a case; treat a renamed case as a new one.
  *
- * It refuses a skill with too few cases to gate honestly and says the number it
- * needs. The floor is arithmetic, worked out in minimumCases below: six held-out
- * cases is the fewest on which a paired one-sided sign test can reach p <= 0.025
- * at all (0.5^6 = 0.0156; 0.5^5 = 0.031 cannot).
+ * The price is that the counts are no longer exact fifths and categories are
+ * not balanced across the splits. The manifest says what each split holds, and
+ * the builder refuses a suite whose held-out, train or validation share falls
+ * under its floor. Six held-out cases is the fewest on which a paired one-sided
+ * sign test can reach p <= 0.025 at all (0.5^6 = 0.0156; 0.5^5 = 0.031 cannot).
  */
 
 import { createHash } from 'node:crypto'
@@ -23,7 +28,9 @@ import { fileURLToPath } from 'node:url'
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../../..')
 export const sha256 = (text) => createHash('sha256').update(String(text), 'utf8').digest('hex')
 
-/** The deal: of every five cases in order, two held-out, two train, one validation. */
+/** The one seed. Changing it re-deals every suite and voids every "unseen" claim made under it. */
+export const SEED = 'harness-skill-optimiser-v1'
+/** The deal: a case's hash modulo five picks its split, so two parts held-out, two train, one validation. */
 export const DEAL = Object.freeze(['held_out', 'train', 'held_out', 'train', 'validation'])
 /** The fewest cases each split may hold. Held-out is the binding one. */
 export const FLOORS = Object.freeze({ held_out: 6, train: 4, validation: 2 })
@@ -34,19 +41,14 @@ export class SplitRefused extends Error {
   constructor(message, detail) { super(message); this.name = 'SplitRefused'; this.detail = detail }
 }
 
-const countsFor = (n) => {
-  const counts = { train: 0, validation: 0, held_out: 0 }
-  for (let i = 0; i < n; i++) counts[DEAL[i % DEAL.length]] += 1
-  return counts
+/** The fewest judgeable cases that could fill every floor: their sum. Computed, never typed in. */
+export function minimumCases() {
+  return SPLIT_NAMES.reduce((n, name) => n + FLOORS[name], 0)
 }
 
-/** The smallest number of judgeable cases that fills every floor. Computed, never typed in. */
-export function minimumCases() {
-  for (let n = 1; n < 1000; n++) {
-    const c = countsFor(n)
-    if (SPLIT_NAMES.every((name) => c[name] >= FLOORS[name])) return n
-  }
-  throw new Error('no case count satisfies the floors')
+/** Which split one case id belongs to, for good. Depends on the seed and the id and on nothing else. */
+export function splitOf(id, seed = SEED) {
+  return DEAL[parseInt(sha256(`${seed}:${id}`).slice(0, 12), 16) % DEAL.length]
 }
 
 /** Stable JSON: keys sorted at every depth, so one case has one byte form. */
@@ -98,23 +100,30 @@ export function readCases(text, { skill, shared = false } = {}) {
 export const isHardCategory = (category) => /authority|security|safety/i.test(String(category))
 
 /**
- * Deal the cases. Sorted by category, then by a seeded hash of the id, then dealt
- * in the fixed five-step pattern: every category is spread across the three
- * splits in proportion, and the counts depend only on how many cases there are.
+ * Put each case in its split by its own hash. The order of the input and the
+ * presence of any other case change nothing about where a case lands.
  */
-export function buildSplit(cases, { seed = 'harness-skill-optimiser-v1', skill = '' } = {}) {
+export function buildSplit(cases, { seed = SEED, skill = '' } = {}) {
+  const who = skill || 'this skill'
+  const floors = `${FLOORS.held_out} held-out, ${FLOORS.train} train and ${FLOORS.validation} validation at the least`
   const need = minimumCases()
   if (cases.length < need) {
-    const floors = `${FLOORS.held_out} held-out, ${FLOORS.train} train and ${FLOORS.validation} validation at the least`
     throw new SplitRefused(
-      `${skill || 'this skill'} has ${cases.length} judgeable behaviour case(s); an honest gate needs at least ${need} (${floors}; six held-out is the fewest on which a paired sign test can reach p <= 0.025). Write ${need - cases.length} more before optimising it.`,
+      `${who} has ${cases.length} judgeable behaviour case(s); an honest gate needs at least ${need} (${floors}; six held-out is the fewest on which a paired sign test can reach p <= 0.025). Write at least ${need - cases.length} more before optimising it.`,
       { have: cases.length, need, floors: { ...FLOORS } },
     )
   }
-  const key = (c) => sha256(`${seed}:${c.id}`)
-  const ordered = [...cases].sort((a, b) => (a.category === b.category ? (key(a) < key(b) ? -1 : 1) : a.category < b.category ? -1 : 1))
   const split = { train: [], validation: [], held_out: [] }
-  ordered.forEach((c, i) => split[DEAL[i % DEAL.length]].push(c))
+  for (const c of [...cases].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) split[splitOf(c.id, seed)].push(c)
+  const short = SPLIT_NAMES.filter((name) => split[name].length < FLOORS[name])
+  if (short.length) {
+    const counts = Object.fromEntries(SPLIT_NAMES.map((name) => [name, split[name].length]))
+    const missing = short.reduce((n, name) => n + FLOORS[name] - split[name].length, 0)
+    throw new SplitRefused(
+      `${who} has ${cases.length} judgeable behaviour case(s), and each case's own hash puts ${counts.held_out} in held-out, ${counts.train} in train and ${counts.validation} in validation; an honest gate needs ${floors}. Write at least ${missing} more: a new case lands in held-out or train two times in five and in validation one time in five, and no existing case moves.`,
+      { have: cases.length, need, counts, floors: { ...FLOORS } },
+    )
+  }
   return split
 }
 
@@ -133,6 +142,7 @@ export function manifestFor({ skill, source, sourceText, split, excluded, seed }
     skill,
     source: { path: source.path, sha256: sha256(sourceText), shared_file: source.shared },
     seed,
+    assignment: 'sha256(seed:id) modulo 5 into deal; a case never moves when another is added',
     deal: [...DEAL],
     floors: { ...FLOORS },
     minimum_cases: minimumCases(),
@@ -146,7 +156,7 @@ export function manifestFor({ skill, source, sourceText, split, excluded, seed }
 }
 
 /** Read, check, deal and describe one skill's suite. Nothing is written. */
-export function buildTaskSet(skill, { root = HARNESS, seed = 'harness-skill-optimiser-v1' } = {}) {
+export function buildTaskSet(skill, { root = HARNESS, seed = SEED } = {}) {
   const source = sourceFor(skill, root)
   const sourceText = readFileSync(join(root, source.path), 'utf8')
   const { cases, excluded } = readCases(sourceText, { skill, shared: source.shared })

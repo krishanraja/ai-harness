@@ -1,24 +1,33 @@
 /**
- * The output: a change package, never an edit.
+ * The output: a package for a person to read, never an edit.
  *
- * A candidate the gate accepted is written as a package in the shape the weekly
- * steward already uses and scripts/change-guard.mjs already checks:
+ * A candidate the gate accepted is written in the shape scripts/change-guard.mjs
+ * checks, so the guard's bounds can be run on it:
  *
- *   changes/<slug>/change.json                       what and why
- *   changes/<slug>/files/skills/<skill>/SKILL.md     the full candidate text
- *   changes/<slug>/files/evals/<suite>.jsonl         the suite plus one regression case
- *   changes/<slug>/optimiser-report.json             scores, split manifest, cost, pins
- *   changes/<slug>/candidate.diff                    the diff a person reads
+ *   changes-optimiser/<slug>/change.json                       what and why
+ *   changes-optimiser/<slug>/files/skills/<skill>/SKILL.md     the full candidate text
+ *   changes-optimiser/<slug>/files/evals/<suite>.jsonl         the suite plus one regression case
+ *   changes-optimiser/<slug>/optimiser-report.json             scores, split manifest, cost, pins
+ *   changes-optimiser/<slug>/candidate.diff                    the diff a person reads
  *
- * changes/ is ignored by git. Nothing here touches skills/, opens a branch or a
- * pull request, or calls a model. scripts/open-changes.mjs is the existing step
- * that turns a guarded package into a draft pull request, and the judge panel
- * and Krish decide after that.
+ * It is NOT written to changes/, the weekly steward's folder. A package there is
+ * opened by scripts/open-changes.mjs as a pull request that says "Opened by the
+ * weekly harness steward" for a candidate with ledger ids. An optimiser run is
+ * neither, so it gets its own ignored folder and an honest type, `optimiser`,
+ * with an optimiser run id and no ledger id. The guard does not know that type
+ * and says so; that one refusal is expected and is reported apart from any
+ * other. Whether optimiser packages get a route into the steward's flow, with
+ * wording of their own, is Krish's decision. Until then a person carries an
+ * accepted candidate forward by hand.
+ *
+ * Nothing here touches skills/, opens a branch or a pull request, or calls a model.
  *
  * The guard asks every canon change for a new case that would catch a
  * regression. An optimiser cannot be trusted to write its own exam, so that case
  * is written by a person or a session and passed in with --regression-case.
  * Without it the package is still written, the guard refuses it, and this says so.
+ * The new case's split comes from its own id, like every other: it moves no
+ * existing case.
  */
 
 import { execFileSync } from 'node:child_process'
@@ -54,7 +63,7 @@ export function slugFor(skill, candidateText) {
  * @param regressionCase  one behaviour case object written by a person or session, or null
  * @param run             { optimiser, pin, scorer, cost, budget, train } for the report
  */
-export function writeProposal({ skill, currentText, candidateText, verdict, manifest, run = {}, regressionCase = null, outRoot = join(HARNESS, 'changes'), root = HARNESS }) {
+export function writeProposal({ skill, currentText, candidateText, verdict, manifest, run = {}, regressionCase = null, outRoot = join(HARNESS, 'changes-optimiser'), root = HARNESS }) {
   if (verdict?.verdict !== 'accepted') throw new ProposeRefused('gate_not_passed', `the gate said ${verdict?.verdict || 'nothing'}; only an accepted candidate becomes a proposal`)
   if (candidateText === currentText) throw new ProposeRefused('no_change', 'the candidate is the current text')
   const skillPath = `skills/${skill}/SKILL.md`
@@ -77,12 +86,13 @@ export function writeProposal({ skill, currentText, candidateText, verdict, mani
   const pct = (n, d) => `${n} of ${d}`
   const change = {
     slug,
-    type: 'pattern',
-    candidate_id: `pattern:${sha256(`${skill}:${candidateText}`).slice(0, 10)}`,
+    type: 'optimiser',
+    opened_by: 'the skill optimiser, run by hand; not the weekly steward',
+    candidate_id: `optimiser-run:${manifest.manifest_sha256.slice(0, 16)}:${sha256(candidateText).slice(0, 10)}`,
     title: `Optimiser candidate for ${skill}: better on held-out cases`,
-    why: `A ${run.optimiser || 'optimiser'} run proposed this text. On ${verdict.held_out_cases} held-out behaviour cases no optimiser saw, the current skill passed ${pct(verdict.baseline_passed, verdict.held_out_cases)} and the candidate ${pct(verdict.candidate_passed, verdict.held_out_cases)}: ${verdict.wins} won, ${verdict.losses} lost, paired bootstrap interval ${verdict.interval[0].toFixed(3)} to ${verdict.interval[1].toFixed(3)}, sign test p ${verdict.sign_test_p.toFixed(4)}. Scorer: ${run.scorer || 'unknown'}.`,
+    why: `A ${run.optimiser || 'optimiser'} run proposed this text. On ${verdict.held_out_cases} held-out behaviour cases no optimiser saw, the current skill passed ${pct(verdict.baseline_passed, verdict.held_out_cases)} and the candidate ${pct(verdict.candidate_passed, verdict.held_out_cases)}: ${verdict.wins} won, ${verdict.losses} lost, paired bootstrap interval ${verdict.interval[0].toFixed(3)} to ${verdict.interval[1].toFixed(3)}, sign test p ${verdict.sign_test_p.toFixed(4)}.${verdict.runs?.pairings > 1 ? ` Those are the weakest of ${verdict.runs.pairings} pairings of two runs a side, all of which passed.` : ''} Scorer: ${run.scorer || 'unknown'}.`,
     evidence_ids: [`optimiser-run:${manifest.manifest_sha256.slice(0, 16)}`],
-    alternative_explanations: 'The held-out set is small, so a real effect and a lucky split can look alike. The scorer is a model judging a plan, which is not the work itself. The optimiser saw the train and validation cases, so those no longer count as unseen for this skill.',
+    alternative_explanations: 'The held-out set is small, so a real effect and a lucky split can look alike. One scoring run answers every case in one context, so a whole run can score high or low together; two runs a side reduce that and do not remove it. The scorer is a model judging a plan, which is not the work itself. The optimiser saw the train and validation cases, so those no longer count as unseen for this skill.',
     if_wrong: `Work done with ${skill} gets worse in a way these cases do not cover; Krish notices on real work, and the next canary or correction shows it.`,
     validation: regressionCase ? `The appended case ${regressionCase.id} and the held-out comparison in optimiser-report.json, whose split is fixed by the manifest hash.` : 'The held-out comparison in optimiser-report.json. No regression case was supplied, so the change guard refuses this package until one is.',
     rollback: 'Revert the pull request; the previous SKILL.md returns and the next release carries it.',
@@ -103,5 +113,13 @@ export function writeProposal({ skill, currentText, candidateText, verdict, mani
     decides: 'the judge panel and Krish; this file approves nothing',
   }, null, 2) + '\n')
   const guard = checkPackage(dir, { root })
-  return { dir, slug, guard: { ok: guard.ok, problems: guard.problems, changedLines: guard.changedLines ?? null, evalLines: guard.evalLines ?? null } }
+  // The guard knows the steward's types only. That one refusal is expected; anything else is a real problem.
+  const typeProblem = `unknown type ${change.type}`
+  const otherProblems = guard.problems.filter((p) => p !== typeProblem)
+  return {
+    dir, slug,
+    steward_ready: false,
+    next: 'a person reads the package; it is not in changes/ and scripts/open-changes.mjs will not pick it up',
+    guard: { ok: guard.ok, bounds_ok: otherProblems.length === 0, problems: guard.problems, other_problems: otherProblems, changedLines: guard.changedLines ?? null, evalLines: guard.evalLines ?? null },
+  }
 }
