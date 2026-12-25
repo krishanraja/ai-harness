@@ -97,6 +97,12 @@ jobs:
       - name: The neighbours table is the registry's rendering
         run: node scripts/render-capabilities.mjs
 
+      - name: The goals checker can still fail
+        run: node scripts/test-render-goals.mjs
+
+      - name: Krish's goals are sound and their copies match
+        run: node scripts/render-goals.mjs
+
       - name: Surfaces valid
         run: node scripts/validate-surfaces.mjs --fleet-json docs/steward/fleet.json
 

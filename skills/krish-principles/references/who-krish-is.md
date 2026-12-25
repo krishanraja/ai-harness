@@ -183,15 +183,25 @@ For every tool:
 to mission."). This supersedes the 2026-10-05 ruling that the two were "both current,
 explicitly split", and it retires the rule for tools that went with it.
 
+**Heartside, Full Time, Legibility and Pulse are autonomous and opportunistic only**
+(Ruling, Krish, 2026-12-24: "They should all 4 be autonomous and opportunistic only").
+They and their growth repositories keep running on their own, with their numbers as he set
+them. They do not compete for his attention: they are off the order that decides what
+pushes him, they sort after the mission and CTRL, and the strategist spends no move on them
+unless a stranger paid, a partner asked, or the number moved without him. This replaces the
+order of 5 October 2026 for these four. The ruling of 6 October 2026 that the portfolio
+rolls into the mission stands. The record is
+`docs/proposals/2026-12-25-ikigai-above-every-north-star.md`.
+
 - **Mindmake is the one company and the one swing.** Heartside, Full Time, Legibility,
   CTRL and Pulse are parts of it, not a separate lane competing for Krish's time. Circle
   is dormant: preserved, never purged, not worked.
 - **There is one queue, and the mission is its parent.** When a surface can show only one
   "do this next", the mission leads. Product work is ordered beneath it by the live
   priority ladder (section 9).
-- **The ladder stands.** Heartside and Full Time 1, Legibility 2, CTRL and Pulse 3,
-  Circle dormant. Read it live; its code source is `src/lib/portfolio.ts` in Control
-  Center.
+- **The ladder is read live.** Its code source is `src/lib/portfolio.ts` in Control
+  Center. The four products above are marked there as
+  running on their own, and come after it.
 - **Full Time is a B2C monetisation experiment app** (Ruling, Krish, 2026-10-06:
   "fulltime is not a job search thing, its a b2c monetization experiment app."). It is not
   a job search or career asset. Never frame it as a route to a role or say employers are
@@ -206,18 +216,18 @@ explicitly split", and it retires the rule for tools that went with it.
 
 **Rules 7 and 8, read against this ruling.** Rule 7 says work that does not put a
 leader's edge back is off mission, and Rule 8 says football is protected, yet Heartside,
-a gift shop, and Full Time, a football app, sit at ladder position 1. Krish resolved that
+a gift shop, and Full Time, a football app, are products he grows. Krish resolved that
 tension by placing the portfolio inside the mission on 2026-10-06. The rules themselves
 are unchanged and stay verbatim in the ikigai. So:
 
-1. **Do not cite Rule 7 or Rule 8 to refuse, kill or quietly deprioritise product work on
-   the ladder.** The ruling placed it inside the mission.
+1. **Do not cite Rule 7 or Rule 8 to refuse, kill or quietly deprioritise product work,
+   on the ladder or off it.** The ruling placed it inside the mission.
 2. **Do not cite the ladder to displace mission work.** The mission is the parent of the
    queue.
 3. **Rule 8 still guards Krish's own time.** When work asks him personally to spend hours
    on Full Time, note Rule 8 once, then do what he decides.
 4. **Work the OS can do without Krish needs no trade-off.** Agents growing products within
-   their existing authority proceed on the ladder.
+   their existing authority proceed, on the ladder or off it.
 
 This matches the sheet's own reading (section 3, "Portfolio of ventures"): every task on
 the calendar sits under the one company.
@@ -283,7 +293,6 @@ links above are public, and an anonymous raw.githubusercontent.com read of anyth
 returns 404. If a live source is missing or unreachable, say so and treat the fact as
 unknown. Never fill the gap from memory or from this file.
 
-**Dated snapshot, 2026-10-05, restated by the 2026-10-06 ruling. Defer to the live ladder
-above whenever it differs.**
-Priority 1: Heartside and Full Time. Priority 2: Legibility. Priority 3: CTRL and Pulse.
-Circle: dormant.
+This file keeps no copy of the ladder. The snapshot of 5 October 2026 that stood here was
+retired on 2026-12-25, because his ruling of 2026-12-24 replaced that order for four products
+(section 7).
