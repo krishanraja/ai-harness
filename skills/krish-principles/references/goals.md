@@ -4,6 +4,12 @@
 
 The order, top to bottom: his Ikigai, then these goals, then each repository's North Star and its number, then the vision, then judgement, taste and standards (`contract/north-star-metric.md`, "What sits above the number").
 
+The one line everything points up to, in his words (Krish, 2026-12-25: "All 3 in one"). It guides what a tool does. No tool says it back to him.
+
+> I can build empires and dynasties, and nothing is out of my reach. I see what is coming before it is obvious and make it legible to people while it still counts. I build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.
+
+Who it is for: His family, the people who build it with him, the next generation, and the ideas themselves (his answer, 2026-12-25).
+
 There are 7 goals for October 2031. Each has four steps down to it, and each step leads to the one above. Before you start, say which goal the task moves. A North Star names its goal in its `Serves:` line.
 
 "His number" marks a number Krish set. "Proposed" marks one a session drafted. It is not his until he says so, so never treat it as set, and never use it to change a North Star. A reading says where things stand. It is never a limit on what he can build.
@@ -12,7 +18,7 @@ There are 7 goals for October 2031. Each has four steps down to it, and each ste
 
 By October 2031. Ikigai: "I see what is coming before it is obvious and make it legible to people while it still counts."
 
-By October 2031, when a leader asks who helps them keep their edge as AI arrives, the first name they hear is Mindmake. People say it and AI assistants say it. It starts with today's buyer, a commercial or operating leader in a media, entertainment, sport or creative business, and it widens only when Krish says so. A million people read the publication (proposed, his to set bigger). The book is in leaders' hands (proposed). Five years of dated calls stand scored against a simple guess they had to beat.
+By October 2031, when a leader asks who helps them keep their edge as AI arrives, the first name they hear is Mindmake. People say it and AI assistants say it. It starts with today's buyer, a commercial or operating leader in a media, entertainment, sport or creative business, and it widens only when Krish says so. A hundred thousand people read the publication (his number, 25 December 2026). The book is in leaders' hands (proposed). Five years of dated calls stand scored against a simple guess they had to beat, right and wrong, in public.
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
@@ -25,11 +31,11 @@ By October 2031, when a leader asks who helps them keep their edge as AI arrives
 
 By October 2031. Ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
 
-By October 2031 a thousand leaders have said in their own words, with their consent, that they acted earlier because of Mindmake (proposed, his to set bigger). This is the second half of his ten-year proof.
+By October 2031 more than a hundred leaders have said in their own words, with their consent, that they acted earlier because of Mindmake, and new ones say it every month. The hundred is his number and he wants it four years early, by December 2027 (Krish, 2026-12-25). Each leader counts once, as a person and never as a team. This is the second half of his ten-year proof.
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
-| 2027-12-31 | A hundred leaders on the record | By December 2027 a hundred leaders have said it out loud, with consent (proposed). | A hundred consents with dated quotes in the proof file. |
+| 2027-12-31 | A hundred leaders on the record | By December 2027 a hundred leaders have said it out loud, with consent (his number, 25 December 2026). | A hundred consents with dated quotes in the proof file. |
 | 2027-06-30 | Thirty leaders on the record | By 30 June 2027 thirty leaders have said it out loud, with consent (proposed). His twelve for March 2027 sit under this, so this goal never reads below his own number. | Thirty consents with dated quotes in the proof file. |
 | 2027-03-31 | Twelve leaders who vouch out loud | By March 2027 twelve leaders run an AI brain they would vouch for out loud. This is his own number, in his words from Mindmake's Horizon: 'twelve leaders run one they would vouch for out loud'. | Twelve consents with dated quotes in the proof file. |
 | 2027-01-24 | A new leader on the record | Private. Control Center holds it. | Private. |
@@ -38,11 +44,11 @@ By October 2031 a thousand leaders have said in their own words, with their cons
 
 By October 2031. Ikigai: "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it."
 
-By October 2031 ten thousand leaders keep the Brain that Mindmake built with them, and most say each week that it changed something they did (proposed, his to set bigger).
+By October 2031 more than a thousand leaders keep the Brain that Mindmake built with them, and most say each week that it changed something they did. The thousand is his number and he wants it four years early, by December 2027 (Krish, 2026-12-25).
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
-| 2027-12-31 | A thousand leaders keep their Brain | By December 2027 a thousand leaders keep their Brain (proposed). | CTRL's own counter. |
+| 2027-12-31 | A thousand leaders keep their Brain | By December 2027 a thousand leaders keep their Brain (his number, 25 December 2026). | CTRL's own counter. |
 | 2027-06-30 | Two hundred leaders keep their Brain | By 30 June 2027 two hundred leaders keep their Brain (proposed). His forty a week for 29 March 2027 sit under this, so this goal never reads below his own number. | CTRL's own counter. |
 | 2027-03-29 | Forty leaders a week use their Brain | By 29 March 2027 forty leaders a week say their Brain changed something they did, each confirmed within seven days (his number). | CTRL's live counter, read each week against his own weekly steps. |
 | 2027-01-24 | A new leader in their Brain | Private. Control Center holds it. | Private. |
@@ -51,20 +57,20 @@ By October 2031 ten thousand leaders keep the Brain that Mindmake built with the
 
 By October 2031. Ikigai: "A company he owns, delivered through the room."
 
-By October 2031 three hundred trained operators and partner firms in thirty countries run the rooms (proposed, his to set bigger). Agents do the work between rooms. Every regular agent job has passed its test in the last 14 days. Someone else runs the day to day. Krish owns the company and is in a room only when he chooses. Nothing sends, posts, spends, deletes or approves without his press.
+By October 2031 thirty trained people and partner firms in three countries run the rooms (his numbers, 25 December 2026). Agents do the work between rooms. Every regular agent job has passed its test in the last 14 days. Someone else runs the day to day. Krish owns the company and is in a room only when he chooses. Nothing sends, posts, spends, deletes or approves without his press.
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
-| 2027-12-31 | Ten others run Sprints without him | By December 2027 ten operators or partner firms have each run a Sprint to the Mindmake standard with Krish not in the room (proposed; needs his yes on rooms led by others). Every regular agent job has a pass under 14 days old (proposed). His full examiner coverage from 30 June 2027 still holds. | Ten rows in the delivery log with another person's name, a passed quality check and a leader who vouched. The agent examiner's own number, with the count of jobs that passed beside it. |
+| 2027-12-31 | Ten others run Sprints without him | By December 2027 ten people or partner firms have each run a Sprint to the Mindmake standard with Krish not in the room (his number, 25 December 2026). Every regular agent job has a pass under 14 days old (proposed). His full examiner coverage from 30 June 2027 still holds. | Ten rows in the delivery log with another person's name, a passed quality check and a leader who vouched. The agent examiner's own number, with the count of jobs that passed beside it. |
 | 2027-06-30 | Agent jobs examined, three others run Sprints | By 30 June 2027 the agent examiner reaches full coverage of the live agent job families (his number). Beside it sits a count of jobs that passed, because a job the examiner holds back still counts as covered (a proposed measure; his number stays as he set it). Three people who are not Krish have each run a whole Sprint to standard (proposed). | The agent examiner's own number. The proposed count of passes beside it. Three rows in the delivery log with a passed check. |
-| 2027-03-31 | His standard, written once | No correction is given twice in a week across the fleet by 15 February 2027 (his number). Makers read forty taste rules he approved by 22 February 2027 (his number; it already reads fifty as written, so a bigger number and a better measure are put to him). People who know him cannot tell his clone from him nine times in ten by 22 February 2027 (his number). By 31 March 2027 one person other than Krish has been trained beside him through a full Sprint (proposed; needs his yes). | The harness's count of repeat corrections. The taste engine's count of approved rules that makers read. The clone's own test. The delivery log. Where a reader has not run, the read says unknown or not measured, never zero. |
+| 2027-03-31 | His standard, written once | No correction is given twice in a week across the fleet by 15 February 2027 (his number). Makers read forty taste rules he approved by 22 February 2027 (his number; it already reads fifty as written, so a bigger number and a better measure are put to him). People who know him cannot tell his clone from him nine times in ten by 22 February 2027 (his number). By 31 March 2027 one person other than Krish has been trained beside him through a full Sprint (his yes, 25 December 2026). | The harness's count of repeat corrections. The taste engine's count of approved rules that makers read. The clone's own test. The delivery log. Where a reader has not run, the read says unknown or not measured, never zero. |
 | 2027-01-24 | The whole fleet points one way | By 24 January 2027 every in-scope North Star file names the goal it serves in one plain line. The goals have one home. The agent examiner covers its first job. The Sprint method is written so a new person can follow it (proposed). The auditor's full map is due on 25 January 2027, a date carried from an older number that he may reset. | The auditor's two daily counts: how many in-scope repositories trace up to a goal, and how many are doing their job. The agent examiner's own number. |
 
 ## A company at empire size, and his
 
 By October 2031. Ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
 
-By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Most of its money comes in without his hours. Selling or holding is his choice. The size in money is a proposal and is kept in Control Center until he rules on it.
+By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Most of its money comes in without his hours. Selling or holding is his choice. The size in money is his, set on 25 December 2026, and is kept in Control Center.
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
@@ -77,7 +83,7 @@ By October 2031 Mindmake is a company worth owning at the size of an empire, sol
 
 By October 2031. Ikigai: "What the company is worth, sold or held."
 
-By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. Music and football are protected, and enter the work only after it runs without him.
+By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. Once it runs without him, music, football, media and backing young talent are the directions that interest him. He has decided none of them, so nothing starts, and music and football stay protected until then (Krish, 2026-12-25).
 
 | By | Step | What is true | How we know |
 |---|---|---|---|

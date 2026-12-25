@@ -57,6 +57,14 @@ to him, and says how to roll it back.
 
 ## 1. The locked core
 
+**The one line everything points up to** (Ruling, Krish, 2026-12-25). Shown three lines, he
+answered "All 3 in one", so it joins his own sentences:
+
+> I can build empires and dynasties, and nothing is out of my reach. I see what is coming before it is obvious and make it legible to people while it still counts. I build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.
+
+It sits above his goals and is carried by `references/goals.md`. It locks nothing below: the
+mission keeps its own status.
+
 Quote these exactly. Never paraphrase them into copy or into a plan.
 
 | Element | Statement | Status |
@@ -67,7 +75,7 @@ Quote these exactly. Never paraphrase them into copy or into a plan.
 | The enemy | "Fear and noise that stop capable people acting on what is already happening." | Locked |
 | Mission (the decade) | "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it." | **Working, not locked.** It passes only when he can say it to someone he respects without hedging (R12.6). |
 | The form | "A company he owns, delivered through the room." Writing and broadcasting "is the demand engine only." | Locked |
-| The binding | "A partner or co-founder who owns the selling or polices it weekly, plus an autonomous engine underneath, with enough evolution that he does not get bored." | **Supported, unbuilt.** No partner exists yet. |
+| The binding | "A partner or co-founder who owns the selling or polices it weekly, plus an autonomous engine underneath, with enough evolution that he does not get bored." | **Supported, unbuilt.** No partner exists yet. He wants the right person watched for among people he already meets, and no plan waits on one (Ruling, Krish, 2026-12-25). |
 | Proof at ten years | What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so. | Locked |
 | Protected | Music and football stay out of the work until it runs without him. | Locked |
 
@@ -90,7 +98,7 @@ traits to flatter.
   is selling something unproven, not selling itself.
 - **Money is the first thing to solve** (R1.4, R1.6). Do not treat it as a background
   concern.
-- **Alone, he stalls** (E1, R4.5). Build toward a partner who owns or polices selling, but never wait on one to start (Rule 4).
+- **Alone, he stalls** (E1, R4.5). Build toward a partner who owns or polices selling, but never wait on one to start (Rule 4). Ruling (Krish, 2026-12-25), "Look, but never wait": when someone he already meets looks like that person, tell him, with why.
 - **Ten things, not two.** With ten tasks he finishes them; with two he finishes nothing
   (R5.5). He gets bored without evolution (R6.5).
 - **He wants evidence fast** (D5: four weeks) and abandons things when something shinier
@@ -262,15 +270,20 @@ All by Krish, dated 2026-10-05 unless marked otherwise.
   (in chat, image requests or banter, where he is the only audience), use all six traits in
   `krish-voice` (`references/humour.md`) with none of its surface limits. A roast is
   welcome when he asks for one. Where those words may go beyond him is ruled there, not here.
-- **Founder visibility is open, except for his clone** (2026-10-06: not ruled). Ruling
-  (Krish, 2026-10-22): his HeyGen face clone and ElevenLabs voice clone are for Mindmake
-  outbound and makeyourmindup shorts, which closes founder visibility for those two uses;
-  creating each clone and sending anything made with it stay action-time approvals, and
-  taste rule s075bbc2d7d keeps the synthetic Krish on backup until it is convincing
-  (ai-harness `docs/proposals/2026-10-22-outcome-allocation.md`). Everything else stays
-  open: the ikigai's mission says "with my name on it"; the acquisition rule warns against
-  plans that lean on his personal brand. Do not resolve it for him. When a proposal depends
-  on it, name the open decision and let him choose.
+- **His name and Mindmake together** (Ruling, Krish, 2026-12-25: "You and Mindmake
+  together", chosen from three). His name and face lead the talks, the book, the publication
+  and the podcast. Mindmake is the company people buy from. He still approves each thing that
+  goes out. This closes founder visibility, which was open from 2026-10-06, and replaces the
+  acquisition rule of 2026-07-06 against plans that lean on his personal brand. His clone keeps
+  its own ruling (Krish, 2026-10-22): his HeyGen face clone and ElevenLabs voice clone are for
+  Mindmake outbound and makeyourmindup shorts, creating each clone and sending anything made
+  with it stay action-time approvals, and taste rule s075bbc2d7d keeps the synthetic Krish on
+  backup until it is convincing (ai-harness `docs/proposals/2026-10-22-outcome-allocation.md`).
+- **A number that misses its date keeps its size** (Ruling, Krish, 2026-12-25: "Keep it, new
+  date"). `contract/north-star-metric.md`, "When a date passes", owns how.
+- **How he will know this system works** (Krish, 2026-12-25, asked what would show it within a
+  month): "I act every day", "I feel unstoppable" and "It runs without me pushing". Test a
+  change to anything he sees against these three.
 
 ## 9. What he works on: live sources only
 

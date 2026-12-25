@@ -32,6 +32,7 @@ export function goalProblems(doc, core) {
   const goals = doc.goals ?? []
   if (horizons.length < 2) return ['state/goals.yaml has no horizons']
   if (!goals.length) return ['state/goals.yaml has no goals']
+  if (!flat(doc.top?.line)) out.push('top.line is missing: the one line above every goal')
   const by = new Map()
   for (const g of goals) { if (by.has(g.id)) out.push(`${g.id}: listed twice`); by.set(g.id, g) }
   const names = new Set()
@@ -84,6 +85,12 @@ export function renderMd(doc) {
     '',
     'The order, top to bottom: his Ikigai, then these goals, then each repository\'s North Star and its number, then the vision, then judgement, taste and standards (`contract/north-star-metric.md`, "What sits above the number").',
     '',
+    'The one line everything points up to, in his words (Krish, 2026-12-25: "All 3 in one"). It guides what a tool does. No tool says it back to him.',
+    '',
+    `> ${flat(doc.top?.line)}`,
+    '',
+    `Who it is for: ${flat(doc.top?.for_whom)}`,
+    '',
     `There are ${top.length} goals for October 2031. Each has four steps down to it, and each step leads to the one above. Before you start, say which goal the task moves. A North Star names its goal in its \`Serves:\` line.`,
     '',
     '"His number" marks a number Krish set. "Proposed" marks one a session drafted. It is not his until he says so, so never treat it as set, and never use it to change a North Star. A reading says where things stand. It is never a limit on what he can build.',
@@ -103,7 +110,7 @@ export function renderMd(doc) {
 }
 
 export function renderJson(doc) {
-  return `${JSON.stringify({ _generated: `by scripts/render-goals.mjs from ${SOURCE}. Do not edit by hand: change that file.`, version: doc.version, horizons: doc.horizons, goals: doc.goals }, null, 2)}\n`
+  return `${JSON.stringify({ _generated: `by scripts/render-goals.mjs from ${SOURCE}. Do not edit by hand: change that file.`, version: doc.version, top: doc.top, horizons: doc.horizons, goals: doc.goals }, null, 2)}\n`
 }
 
 function main() {
