@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "limits": {
     "as_of_max_age_days": 7,
     "north_star_check_max_age_days": 7,
@@ -31,9 +31,20 @@
     },
     {
       "repo": "ctrl",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-25",
+      "findings": [
+        {
+          "rule": "recent_too_many",
+          "severity": "fail",
+          "detail": "13 \"What changed recently\" bullets older than a day (limit 12)."
+        },
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "13 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "mindmake",
@@ -133,15 +144,9 @@
     },
     {
       "repo": "growth-full-time",
-      "status": "fail",
-      "failing_since": "2026-12-24",
-      "findings": [
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "growth-legibility",
@@ -149,17 +154,28 @@
       "failing_since": "2026-12-24",
       "findings": [
         {
+          "rule": "recent_too_old",
+          "severity": "fail",
+          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-24); roll them into docs/history/LOG.md."
+        },
+        {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "14 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "15 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
     {
       "repo": "claude-archive",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-25",
+      "findings": [
+        {
+          "rule": "recent_too_old",
+          "severity": "fail",
+          "detail": "1 \"What changed recently\" bullet(s) older than 30 days (oldest 2026-11-24); roll them into docs/history/LOG.md."
+        }
+      ]
     },
     {
       "repo": "content-watcher",
@@ -217,9 +233,15 @@
     },
     {
       "repo": "humour-engine",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-25",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "divergence-engine",
