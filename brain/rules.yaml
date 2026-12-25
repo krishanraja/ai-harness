@@ -70,6 +70,15 @@ contract_rules:
           kind: ruling
           ref: "60106bef02bd"
     status: live
+  - id: who-krish-is.his-name-and-mindmake
+    file: contract/krish-operating-contract.md
+    text_sha: "2a0c5f2cb471"
+    first_seen: "2026-12-25"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-25-his-nineteen-answers.md"
+      sha256: "E47CA711339522A0CE167656D1B54C8DEEB2FD759954ACB8301DE4D2DBF195DA"
+    status: live
   - id: who-krish-is.founder-visibility-is-an
     file: contract/krish-operating-contract.md
     text_sha: "ff66508c49c0"
@@ -83,7 +92,8 @@ contract_rules:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-06-rulings-carry-and-mindmake-exclusion.md"
-    status: live
+    status: superseded
+    valid_until: "2026-12-25"
   - id: who-krish-is.read-the-venture-list
     file: contract/krish-operating-contract.md
     text_sha: "d72803c2a175"
@@ -3700,12 +3710,12 @@ skill_sections:
   - id: krish-principles.who-krish-is
     file: skills/krish-principles/SKILL.md
     heading: "Who Krish is"
-    text_sha: "f7c2879e0100"
+    text_sha: "d510c073007f"
     first_seen: "2026-10-05"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
-      sha256: "0E05726A2916EFB33245FDC0F54F4F1932E8142EFF0B97509FE186C5D17B0F0B"
+      ref: "docs/proposals/2026-12-25-his-nineteen-answers.md"
+      sha256: "E47CA711339522A0CE167656D1B54C8DEEB2FD759954ACB8301DE4D2DBF195DA"
     history:
       - text_sha: "d06d8a102719"
         valid_until: "2026-10-06"
@@ -3734,6 +3744,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-24-ikigai-v5.md"
           sha256: "79BA3731CF634DE5B5EE775493E84A4F48D945CA8CC2A2F9AC82AE261667E0F5"
+      - text_sha: "f7c2879e0100"
+        valid_until: "2026-12-25"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
+          sha256: "0E05726A2916EFB33245FDC0F54F4F1932E8142EFF0B97509FE186C5D17B0F0B"
     status: live
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md

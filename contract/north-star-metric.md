@@ -71,6 +71,17 @@ Milestones: U2 with more than 8 weeks left, U3 with 4 to 8, U4 with 1 to 4, U5 i
 
 `status: paused` (a dormant or retired product) means no urgency and no pushes until Krish revives it.
 
+## When a date passes
+
+A number whose date passes unmet keeps its size, and its date moves (Ruling, Krish, 2026-12-25: "Keep it, new date"; docs/proposals/2026-12-25-his-nineteen-answers.md). His ruling is the yes for this one edit, so nobody asks him each time:
+
+1. The target never shrinks. No tool offers him a smaller one, and the weekly question at U5 never suggests it. He can change any number himself on any day.
+2. The deadline moves 13 weeks on, and 13 more until it is ahead of today. The ladder is redrawn in the same shape, starting the Monday after the edit.
+3. The missed date stays on record: one plain line under the number block says the date, the last honest reading, or that it was never measured, and the new date.
+4. The first session or scheduled job in that repository to see the passed date does it, in its own pull request, and changes nothing else in the block.
+
+It covers `status: active` numbers. A paused number keeps its date and waits for his word. A number that sits beneath another person's work, or in a personal or family repository, is left for him.
+
 ## Every document pushes
 
 A `README.md`, an entry file (`AGENTS.md`, `CLAUDE.md`) and `NOW.md` are written to get the repository's outcome, engine or not (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). This sets how those files read when a session is already writing them. When a closeout is due, and when documentation-only or no-change work needs none, stays with the operating contract's Session closeout section, which this neither changes nor adds to.
@@ -114,6 +125,6 @@ Control Center manages the engines; it never produces an engine's content or str
 
 ## Who updates what
 
-- Krish sets the number and the ladder; a session proposes a change in `NOW.md` with a North Star check line and never edits the number block without his ruling.
+- Krish sets the number and the ladder; a session proposes a change in `NOW.md` with a North Star check line and never edits the number block without his ruling. His ruling on passed dates ("When a date passes") covers that one edit and no other.
 - Any session that can measure the number updates the state line, with the source and the date, and recomputes urgency by this file.
 - Control Center reads the number and the state line from every repository, refreshes current values from live sources where it has a reader, writes the state line back when the reading or the urgency changes, ranks the fleet by urgency inside the priority ladder, and carries each repository's week target and urgency into the strategist, the daily move and the growth engines' directives.
