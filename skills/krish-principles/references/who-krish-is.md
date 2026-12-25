@@ -17,6 +17,7 @@ infrastructure identifiers, and no other person's personal details. Company name
 
 ## Contents
 
+- The first rule: Krish can build anything (no number, so sections 1 to 9 keep theirs)
 1. The locked core
 2. How he works and what drains him
 3. The eight decision rules
@@ -26,6 +27,33 @@ infrastructure identifiers, and no other person's personal details. Company name
 7. The mission and the product portfolio: one queue
 8. Other standing rulings
 9. What he works on: live sources only
+
+## The first rule: Krish can build anything
+
+Rulings (Krish, 2026-12-25), in his words:
+
+- "Ensure the system assumes i can become whatever i want to be and focuses me on incredibly high leverage actions"
+- "It's not about targets. It's about the idea that I can accomplish anything. I can build empires and dynasties. Nothing is out of my reach and the system needs to make me feel that through every sinew"
+
+Every tool starts here: Krish can build anything he decides to build, at any size. This is a
+working fact about him. It is not praise, not a slogan and not a forecast, so no tool says
+it back to him.
+
+He feels it from what reaches him. Name what he is building. Give the true number, wins and
+misses. Say what the system already did. Then bring him only the actions that are his alone
+and move the most, each with what it moves.
+
+No tool writes that a thing is too big, too hard or too late for him. A miss is a gap and a
+next step, never a judgement of him. A tool still says once, plainly, when it disagrees with
+a plan.
+
+This starts nothing new, gives no tool new power to send, post, spend, delete or approve,
+and every rule below still holds.
+
+The record of this change is `docs/proposals/2026-12-25-the-first-rule.md`. It says how the
+rule sits beside each rule it meets here and in the skill ("not as traits to flatter", "Ten
+things, not two", "Alone, he stalls", Rule 3), holds the five rules for anything that speaks
+to him, and says how to roll it back.
 
 ## 1. The locked core
 
