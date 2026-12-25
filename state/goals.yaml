@@ -87,7 +87,7 @@ goals:
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
     statement: "By October 2031 more than 100 leaders have said, in their own words and with their permission, that they acted sooner because of Mindmake. New ones say it every month. The 100 is his number and he wants it four years early, by December 2027 (Krish, 2026-12-25). Each leader counts once, as one person and never as a team. This is one of the two things that would prove his ten years of work."
-    known_by: "Signed permissions, each with a quote and a date, counted by a program from one file."
+    known_by: "Signed permissions, each with a dated quote, counted by a program from one file."
   - id: hundred-leaders-on-record
     thread: leaders-on-the-record
     horizon: "twelve months"
@@ -97,7 +97,7 @@ goals:
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
     statement: "By December 2027 100 leaders have said publicly, with their permission, that Mindmake helped them (his number, 25 December 2026)."
-    known_by: "100 signed permissions, each with a quote and a date."
+    known_by: "100 permissions on record in that one file, each with a dated quote."
   - id: thirty-leaders-on-record
     thread: leaders-on-the-record
     horizon: "six months"
@@ -107,7 +107,7 @@ goals:
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
     statement: "By 30 June 2027 30 leaders have said publicly, with their permission, that Mindmake helped them (proposed). His own number for March 2027 is 12, so this step never asks for less than he did."
-    known_by: "30 signed permissions, each with a quote and a date."
+    known_by: "30 permissions on record in that one file, each with a dated quote."
   - id: twelve-leaders-vouch
     thread: leaders-on-the-record
     horizon: "three months"
@@ -117,7 +117,7 @@ goals:
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
     statement: "By March 2027 12 leaders use an AI assistant that Mindmake built with them, and would recommend it to other people out loud. This is his own number. His words were: 'twelve leaders run one they would vouch for out loud'."
-    known_by: "12 signed permissions, each with a quote and a date."
+    known_by: "12 permissions on record in that one file, each with a dated quote."
   - id: first-leader-on-record
     thread: leaders-on-the-record
     horizon: "one month"
@@ -216,7 +216,7 @@ goals:
     leads_to: "agent-jobs-examined-others-run-sprints"
     ikigai: "A company he owns, delivered through the room."
     public: true
-    statement: "By 15 February 2027 he never has to give the same correction twice in one week to any of his AI tools (his number). By 22 February 2027 the AI tools that make things follow 40 rules about his taste that he approved (his number; the count already reads 50, so a bigger number and a better way to count are put to him). By 22 February 2027 people who know him cannot tell the AI copy of his voice and face from the real him nine times in ten (his number). By 31 March 2027 one other person has been trained beside him through a full client programme (his yes, 25 December 2026)."
+    statement: "By 15 February 2027 no correction has to be given twice in one week, in any of his projects (his number). By 22 February 2027 the AI tools that make things follow 40 rules about his taste that he approved (his number; the count already reads 50, so a bigger number and a better way to count are put to him). By 22 February 2027 people who know him cannot tell the AI copy of his voice and face from the real him nine times in ten (his number). By 31 March 2027 one other person has been trained beside him through a full client programme (his yes, 25 December 2026)."
     known_by: "The count of corrections he had to repeat. The count of approved taste rules that AI tools read. The test of the AI copy of him. The record of client programmes. If a count has not run, it says unknown or not measured, and never zero."
   - id: whole-fleet-points-one-way
     thread: runs-without-him
@@ -286,7 +286,7 @@ goals:
     leads_to: "ikigai"
     ikigai: "What the company is worth, sold or held."
     public: true
-    statement: "By October 2031 Mindmake is one of a group of companies that Krish controls. Four smaller products run by themselves and pay their own way, or are paused because he said so: Heartside (gifts for dog owners), Full Time (a football show), Legibility (product facts for AI tools) and Pulse (a daily number about demand for part-time leaders). AI starts and runs new companies inside limits he sets. He owns his name, his book, his method, his voice and his own AI assistant, and they last longer than any one product. Once Mindmake runs without him, he is interested in music, football, media and backing young talent. He has not decided on any of them, so nothing starts, and music and football stay as things he does for joy until then (Krish, 2026-12-25)."
+    statement: "By October 2031 Mindmake is one of a group of companies that Krish controls. Four smaller products run by themselves and pay their own way, or are paused because he said so: Heartside (gifts for dog owners), Full Time (a football show), Legibility (product facts for AI tools) and Pulse (a daily number about demand for part-time leaders). AI starts and runs new companies inside limits he sets. He owns his name, his book, his method, his voice and his own AI assistant, and they last longer than any one product. Once Mindmake runs without him, he is interested in music, football, media and backing young talent. He has not decided on any of them, so nothing starts. The time he keeps for music and football stays protected until then (Krish, 2026-12-25)."
     known_by: "Each company has its own number, read every week. None of them asks him for anything unless there is a real opportunity: a new customer paid, a partner asked to work together, or the product's number moved without him. Music and football are not measured."
   - id: four-products-run-themselves
     thread: dynasty-that-lasts

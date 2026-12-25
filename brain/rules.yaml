@@ -3767,7 +3767,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
-      sha256: "F628E6EC006518FDC35F74B9091859488661DE2012C2A37D989812DFF27006B8"
+      sha256: "738A79419AC131F2DC5AC1E8583155A129B93F67C95B877539487A55E5683AA5"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"

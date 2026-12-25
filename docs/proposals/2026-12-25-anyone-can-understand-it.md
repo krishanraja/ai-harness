@@ -67,7 +67,17 @@ He had already said in the same session: "Don't make me have to hire a translato
 | Every stream in one money picture | All the money he earns is shown in one place |
 | The wealth goal, read as it is | He knows exactly how far he is from his wealth goal |
 
+## Where a plainer line could have changed the meaning
+
+- **Music and football** stay protected until Mindmake runs without him, in the same word as before.
+- **"Consents with dated quotes"** is now "permissions on record, each with a dated quote". The proof asked for is the same.
+- **"No correction is given twice in a week across the fleet"** is now "no correction has to be given twice in one week, in any of his projects". It still covers every project.
+- **What each smaller product is**, a few words after its name, comes from that product's own North Star file.
+- **The rows whose sizes are private** say what the goal is, as they did before, and give no figure.
+
 ## Beside the rules already there
+
+- **Route evidence** (`contract/skill-routing-contract.md`, "Required route evidence") still names exact skills, sources and versions. It is a record, so the new rule leaves its names alone and asks only that it comes after the plain sentences.
 
 - **"No AI-cliché rhetoric"** stays. The new point sits above it and covers more: a sentence can avoid every cliché and still make no sense to a stranger.
 - **`krish-voice`** still decides how his published words sound. Those words must also pass this test.
