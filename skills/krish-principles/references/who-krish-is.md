@@ -18,6 +18,7 @@ infrastructure identifiers, and no other person's personal details. Company name
 ## Contents
 
 - The first rule: Krish can build anything (no number, so sections 1 to 9 keep theirs)
+- The second rule: anyone can understand every sentence (no number, for the same reason)
 1. The locked core
 2. How he works and what drains him
 3. The eight decision rules
@@ -54,6 +55,42 @@ The record of this change is `docs/proposals/2026-12-25-the-first-rule.md`. It s
 rule sits beside each rule it meets here and in the skill ("not as traits to flatter", "Ten
 things, not two", "Alone, he stalls", Rule 3), holds the five rules for anything that speaks
 to him, and says how to roll it back.
+
+## The second rule: anyone can understand every sentence
+
+Ruling (Krish, 2026-12-25), in his words:
+
+- "We can't have cryptic smartass sentences. Everything needs to be able to be understood easily by anyone with no context"
+
+This covers everything a person reads: messages to him, jobs on his list, emails, screens,
+goal names, North Star files, reports, and the titles of tasks and pull requests.
+
+The test: show the sentence, by itself, to someone who has never met Krish and has never seen
+the project. Can they say what it is about, and what happened or who should do what next? If
+they cannot, rewrite it.
+
+How to pass the test:
+
+- Write a normal, whole sentence that says who does what. A longer clear sentence is better
+  than a short puzzling one.
+- Say what a thing is before you use its name. "The AI assistant Mindmake built with them"
+  comes first, and "we call it their Brain" comes after it, if the name is needed at all.
+- Leave out our own shorthand: code names, session names, repository names, file names, ids,
+  level codes such as U4, and names for parts of our own system. Say what the thing does.
+- No clever lines, no wordplay, no "not this but that", and no sentence squeezed into a title.
+- Give a number its meaning. "40 leaders a week", never "40 on the ladder".
+
+| A stranger cannot follow this | A stranger can follow this |
+|---|---|
+| A company at empire size, and his | Mindmake is a hugely valuable company that he owns |
+| His standard, written once | No AI tool needs the same correction from him twice |
+| Twelve leaders who vouch out loud | 12 leaders say publicly that Mindmake helped them |
+| Give the Lane A session the new offer lines | Give the AI chat that writes Mindmake's website the new prices |
+
+His Ikigai is still quoted exactly. Code, commands and file paths stay where someone needs them
+to do the work, with a plain sentence that says what they are for. Writing in his name keeps his
+own voice (`krish-voice`) and must pass the same test. The record of this rule is
+`docs/proposals/2026-12-25-anyone-can-understand-it.md`.
 
 ## 1. The locked core
 
