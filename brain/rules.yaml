@@ -38,7 +38,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
-      sha256: "9F582F20DB1DFD408043A3A49326E1811BE60096A48E3E4FE64D228823E765CF"
+      sha256: "0E05726A2916EFB33245FDC0F54F4F1932E8142EFF0B97509FE186C5D17B0F0B"
     history:
       - text_sha: "8df6b922b4eb"
         valid_until: "2026-10-06"
@@ -1623,7 +1623,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
-      sha256: "1BD9078A6BD734E608C2E18D05AB58B1B5655E017369EF6FE63B6E72AE903DF2"
+      sha256: "0E05726A2916EFB33245FDC0F54F4F1932E8142EFF0B97509FE186C5D17B0F0B"
     history:
       - text_sha: "951a603d5052"
         valid_until: "2026-11-14"
@@ -3705,7 +3705,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
-      sha256: "9F582F20DB1DFD408043A3A49326E1811BE60096A48E3E4FE64D228823E765CF"
+      sha256: "0E05726A2916EFB33245FDC0F54F4F1932E8142EFF0B97509FE186C5D17B0F0B"
     history:
       - text_sha: "d06d8a102719"
         valid_until: "2026-10-06"
