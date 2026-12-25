@@ -13,8 +13,8 @@ const goal = (o) => ({ thread: 'big-one', ikigai: 'I see what is coming before i
 const doc = (edit = (d) => d) => edit({
   version: '1', top: { line: 'I can build anything.', for_whom: 'His family.' }, horizons: [{ id: 'five years', by: '2031-10-31' }, { id: 'one month', by: '2027-01-24' }],
   goals: [
-    goal({ id: 'big-one', horizon: 'five years', by: '2031-10-31', name: 'The big one', leads_to: 'ikigai' }),
-    goal({ id: 'first-step', horizon: 'one month', by: '2027-01-24', name: 'The first step', leads_to: 'big-one' }),
+    goal({ id: 'big-one', horizon: 'five years', by: '2031-10-31', name: 'He owns a very big company', leads_to: 'ikigai' }),
+    goal({ id: 'first-step', horizon: 'one month', by: '2027-01-24', name: 'He takes the first small step', leads_to: 'big-one' }),
   ],
 })
 let n = 0
@@ -30,12 +30,16 @@ caught('an Ikigai line that is not his exact words', /word for word/, (d) => { d
 caught('a private goal that says more than its name', /name only/, (d) => { d.goals[1].public = false })
 caught('a money figure', /money figure/, (d) => { d.goals[0].statement = 'Worth $5 million.' })
 caught('a money size in words', /money figure/, (d) => { d.goals[0].statement = 'Worth a billion.' })
-caught('one name used twice', /used twice/, (d) => { d.goals[1].name = 'The big one' })
+caught('one name used twice', /used twice/, (d) => { d.goals[1].name = 'He owns a very big company' })
+caught('a name too short to be a sentence', /plain sentence/, (d) => { d.goals[1].name = 'Pieces out' })
+caught('a name in our own shorthand', /"on the record" is our own shorthand/, (d) => { d.goals[1].name = 'Twelve new leaders are on the record' })
+caught('a private name in our own shorthand', /"cash months" is our own shorthand/, (d) => { Object.assign(d.goals[1], { public: false, name: 'He has three cash months in a row', statement: PRIVATE_TEXT, known_by: PRIVATE_TEXT }) })
+caught('shorthand in the text under a name', /"lock receipts" is our own shorthand/, (d) => { d.goals[0].known_by = 'The lock receipts.' })
 caught('an id listed twice', /listed twice/, (d) => { d.goals[1].id = 'big-one' })
 ok('the chain runs from a step up to its five-year goal', () => assert.deepEqual(chainOf(doc(), 'first-step').map((g) => g.id), ['first-step', 'big-one']))
 ok('a private step shows its name and hides the rest', () => {
   const md = renderMd(doc((d) => { Object.assign(d.goals[1], { public: false, statement: PRIVATE_TEXT, known_by: PRIVATE_TEXT }); return d }))
-  assert.match(md, /The first step \| Private/)
+  assert.match(md, /He takes the first small step \| Private/)
 })
 ok('both copies carry the line at the top', () => {
   assert.match(renderMd(doc()), /> I can build anything\./)

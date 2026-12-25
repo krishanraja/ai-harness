@@ -4,9 +4,9 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-12-21
 
-Serves: the goal "The company runs without him" in Krish's goals (ai-harness `state/goals.yaml`), and through it Ikigai rule 8 and the purpose's "see what is coming before it is obvious", through attention handed back: every correction learned once frees Krish's hours for taste, rooms and the passions rule 8 protects.
+Serves: the goal "Mindmake runs from day to day without him", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). When every AI tool learns a correction the first time, Krish spends fewer hours repeating himself. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "A company he owns, delivered through the room."
 
-Job: teach every AI that works for Krish the same rules, his Ikigai and his goals, so he never corrects the same thing twice.
+Job: teach every AI tool that works for Krish the same rules, his written purpose and his goals, so he never has to give the same correction twice.
 
 > By 15 February 2027, no AI working for Krish, in any client or repository, needs the same correction twice: every ruling is learned once, shipped everywhere and proven by a canary.
 >

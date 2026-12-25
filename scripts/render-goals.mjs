@@ -23,6 +23,16 @@ export const JSON_PATH = 'state/goals.json'
 const CORE = 'skills/krish-principles/references/who-krish-is.md'
 /** What a private goal says here. This repository is public, so its words and figures live elsewhere. */
 export const PRIVATE_TEXT = 'The words and the figure are private. Control Center holds them.'
+/**
+ * Words only this fleet understands. A goal's name must make sense by itself to someone who has never met Krish or
+ * seen a project (Ruling, Krish, 2026-12-25: "Everything needs to be able to be understood easily by anyone with no
+ * context"), so a name with one of these is refused and has to say the thing itself.
+ */
+const SHORTHAND = /\b(?:fleet|harness|ladder|sprints?|brains?|on the record|vouch\w*|empire|dynasty|cash months?|locked|scored|the four|his standard|streams?|observatory|canon|U[1-5])\b/i
+/** A name's shortest length in words: fewer than this is a label, not a sentence. */
+const NAME_WORDS = [5, 16]
+/** Shorthand that a public goal's own text may not use either, because nothing beside it says what it means. */
+const TEXT_SHORTHAND = /\b(?:machine calls?|lock receipts?|the rooms|his press|real chance|the harness|the fleet|cash month|dry run)\b/i
 const flat = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
 
 /** Every rule the goals break. `core` is the profile that holds his exact Ikigai lines. Empty means sound. Pure. */
@@ -41,7 +51,10 @@ export function goalProblems(doc, core) {
     const at = horizons.indexOf(g.horizon)
     if (!/^[a-z][a-z0-9-]{2,60}$/.test(g.id ?? '')) out.push(`${g.id}: an id is lower-case words joined by hyphens`)
     if (at < 0) { out.push(`${g.id}: horizon "${g.horizon}" is not one of ${horizons.join(', ')}`); continue }
-    if (!flat(g.name) || flat(g.name).split(' ').length > 9) out.push(`${g.id}: a name is one to nine words`)
+    const words = flat(g.name).split(' ').length
+    if (words < NAME_WORDS[0] || words > NAME_WORDS[1]) out.push(`${g.id}: a name is a plain sentence of ${NAME_WORDS.join(' to ')} words`)
+    const short = SHORTHAND.exec(flat(g.name))?.[0] ?? (g.public === false ? undefined : TEXT_SHORTHAND.exec(`${flat(g.statement)} ${flat(g.known_by)}`)?.[0])
+    if (short) out.push(`${g.id}: "${short}" is our own shorthand. Say the thing itself, so someone who has never seen this project understands it`)
     if (names.has(flat(g.name))) out.push(`${g.id}: the name "${g.name}" is used twice`)
     names.add(flat(g.name))
     if (!/^\d{4}-\d{2}-\d{2}$/.test(g.by ?? '')) out.push(`${g.id}: by is a date`)
