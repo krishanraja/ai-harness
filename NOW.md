@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- the rules now say what sits above every North Star (his Ikigai, then his goals) and what sits below it. Heartside, Full Time, Legibility and Pulse run on their own and are off the order that decides what is pushed to Krish. No number, target or date changed. (2026-12-25)
 - The words shown beside a North Star number now say how far there is to go and what comes next, and the old names for being off pace are retired; no level, number, target or date changed. (2026-12-25)
 - Every tool now starts from the first rule, that Krish can build anything he decides to build. It is a new section at the top of who-krish-is.md and one sentence in the paragraph every synced repository carries. No authority, number or decision rule changed. (2026-12-25)
 - a skill optimiser is built, reviewed once and has never called a model. `scripts/skill-optimiser.mjs` puts one skill's behaviour cases into fixed splits by a hash of each case's id, lets GEPA propose an edit, and accepts it only when it beats the current text on held-out cases in every pairing of two runs of each; otherwise it says not proven. Review found two blockers, both closed: one comparison could accept on a judge's good run, and GEPA's model command could start with no flag and no cap. SkillOpt's trainer is now refused because it has no dollar cap. It never edits `skills/`, no workflow runs it, and its costs are unknown. It moves nothing on the North Star number, which is still unmeasured; the miner remains the first job. (2026-12-25)
@@ -40,6 +41,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-25 Krish ruled both on 2026-12-24 (docs/proposals/2026-12-25-ikigai-above-every-north-star.md).
 - 2026-12-25 Krish ruled the direction on 2026-12-25; the new names and the narrower weekly U5 question are a session's reading of it (docs/proposals/2026-12-25-plain-words-about-numbers.md).
 - 2026-12-25 Krish said on 2026-12-25 that the system must assume he can accomplish anything and bring him only the actions that move the most (docs/proposals/2026-12-25-the-first-rule.md).
 - 2026-12-25 the fleet had 919 behaviour cases and no way to show that a proposed skill edit is better before it ships.
@@ -59,7 +61,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): run the one capped run Krish approved on 2026-12-25 (docs/proposals/2026-12-25-skill-optimiser.md: verification-loop, GEPA, inside the cost cap that file sets) on a machine with PowerShell 7 and the Claude client, since a cloud session has neither.
+- Next (2026-12-25): run the one capped run Krish approved on 2026-12-25 (docs/proposals/2026-12-25-skill-optimiser.md: verification-loop, GEPA, 14.50 US dollars at worst, all held by the tool's ledger) on a machine with PowerShell 7 and the Claude client, since a cloud session has neither.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
