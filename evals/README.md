@@ -23,3 +23,12 @@ could be tested at all.
 A case sitting in a directory is not coverage. A behaviour suite counts only for the run that
 judged it, with its report saved beside the change (for example the apple-design admission in
 `docs/proposals/2026-11-25-apple-design.md`).
+
+## Using the behaviour cases to compare two versions of a skill
+
+`node scripts/skill-optimiser.mjs split --skill <name>` deals one skill's behaviour cases into
+train, validation and held-out splits by a seed and prints their hashes. The held-out split is what
+`scripts/skill-optimiser.mjs` gates a proposed skill edit on. It is run by hand, budgeted, and never
+on a schedule; the guide is `docs/harness/skill-optimiser.md`. It is not the retired runner: it gives
+no skill a score, and it compares two texts on the same cases after measuring the judge's own noise.
+A case shown to an optimiser no longer counts as unseen for that skill.

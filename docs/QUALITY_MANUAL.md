@@ -28,6 +28,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Raise it.** Turn the last correction Krish gave on `krish-voice` into a behaviour case that fails on the old text, then change the skill. Of 46 commits that changed a skill since 12 November, 8 changed a case for every skill they touched. Next: run the frozen-task test on `krish-voice`, the skill with the most commits (47).
 - **Stop when.** Two correction cycles fail (Gate 7). Propose retiring a skill that does no better than working without it; retiring is Krish's decision.
 
+### The skill optimiser
+
+- **Bar.** A proposed skill edit is accepted only when it beats the current text on behaviour cases no optimiser saw, beyond the judge's own noise, with no authority or safety case lost. Anything less is reported as not proven ([guide](harness/skill-optimiser.md)).
+- **Good.** None yet. No run against a model is recorded.
+- **Bad.** None yet from use. The known weak point is size: with 6 to 20 held-out cases a candidate needs six clean wins, so most runs will end "not proven".
+- **Check.** Blocks the merge: `node scripts/test-skill-optimiser.mjs`. It plants a worse candidate, one that wins only on train, a hard regression, a held-out row in the optimiser's input and a paid call with no cap, and expects each refused. It calls no model, so it cannot tell whether the judge is any good. Run by hand: `node scripts/skill-optimiser.mjs split --skill verification-loop` prints one skill's split and its hashes.
+- **Judge.** The blind run in `scripts/Invoke-ClaudeHeldOutEval.ps1`, scored twice on the current skill so its noise is known, then the judge panel and Krish on the change package.
+- **Last result.** 25 December: built, 71 checks pass, never run against a model. Costs are unknown.
+- **Raise it.** The one capped run in the [proposal](proposals/2026-12-25-skill-optimiser.md), if Krish approves it: read what it spent and how often the judge disagreed with itself before trusting any verdict. Next: a frozen task set, which this tool and the frozen-task test above both need.
+- **Stop when.** The judge disagrees with itself on more held-out cases than a candidate could win. Then the instrument is the larger variable, as the first eval runner was.
+
 ### The contract and the canon block
 
 - **Bar.** One owner per rule, each rule traceable to a dated ruling, and no net growth in what every session loads. Growth needs a `Growth justified:` line in a commit body ([context budget](../contract/context-budget.yaml); Ruling, Krish, 2026-10-14).
