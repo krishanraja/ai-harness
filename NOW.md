@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries. (2026-12-25)
 - The weekly question about a number that needs a new route now asks Krish for a new plan only, and the target keeps its size (contract/north-star-metric.md; Ruling, Krish, 2026-12-25: "Keep it, new date"). (2026-12-25)
 - Krish answered nineteen questions on 25 December 2026 about the whole picture. The goals carry his own sizes and one line at the top, his name leads beside Mindmake, and a number that misses its date keeps its size and moves 13 weeks on. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
@@ -66,7 +67,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): read the strategist's memo of Sunday 27 December 2026 and check that its one question to Krish is about the plan.
+- Next (2026-12-25): Update the line in each repository's North Star file that quotes a goal's name, and Control Center's copy of the names.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
