@@ -16,9 +16,9 @@ By October 2031, when a leader asks who helps them keep their edge as AI arrives
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
-| 2027-12-31 | Fifty thousand readers and the book out | By 27 December 2027 the publication has 50,000 subscribers (his number). The book is on sale (proposed). A hundred machine calls are resolved and ahead of the baseline (proposed; his number is fifty by 3 June 2027). Mindmake or one of its products is still cited first on at least half of tracked buyer questions (his number for 25 January 2027, held all year as a proposal). | The publication's subscriber count. The book's first sale on record. The observatory's score sheet. The answers engine's read every two weeks. |
-| 2027-06-30 | Twelve chapters locked, fifty calls scored | By 3 June 2027 all twelve chapters of the book are locked and fifty machine calls are resolved ahead of the baseline (both his numbers). By 30 June 2027 a route to sale for the book is chosen (proposed) and the publication is on its weekly steps to 50,000. | The lock receipts in the book's repository. The observatory's score sheet. The publication's weekly count against its drawn steps. Weekly steps for the book and for the calls are drawn from his numbers and dates, marked proposed, for his yes. |
-| 2027-03-31 | Thirty pieces a week, twelve talks booked | Twelve paid talks are confirmed by 22 February 2027 (his number). Thirty finished pieces are published a week by 1 March 2027, each passing its judges (his number). By 31 March 2027 the first calls are resolved and scored. The first can resolve in late January at the earliest. | The content engine's publish count. The booking count on his site. The observatory's first results. |
+| 2027-12-31 | Fifty thousand readers and the book out | By 27 December 2027 the publication has 50,000 subscribers (his number). The book is on sale (proposed). A hundred machine calls are resolved and ahead of the simple guess (proposed; his number is fifty by 3 June 2027). Mindmake or one of its products is still cited first on at least half of tracked buyer questions (his number for 25 January 2027, held all year as a proposal). | The publication's subscriber count. The book's first sale on record. The observatory's score sheet. The answers engine's read every two weeks. |
+| 2027-06-30 | Twelve chapters locked, fifty calls scored | By 3 June 2027 all twelve chapters of the book are locked and fifty machine calls are resolved ahead of the simple guess (both his numbers). By 30 June 2027 a route to sale for the book is chosen (proposed) and the publication is on its weekly steps to 50,000. | The lock receipts in the book's repository. The observatory's score sheet. The publication's weekly count against its drawn steps. Weekly steps for the book and for the calls are drawn from his numbers and dates, marked proposed, for his yes. |
+| 2027-03-31 | Thirty pieces a week, twelve talks booked | Twelve paid talks are confirmed by 22 February 2027 (his number). Thirty finished pieces are published a week by 1 March 2027, each passing its judges (his number). By 31 March 2027 the first calls are resolved and scored. This follows from the six-month goal: pieces bring the readers the publication needs, talks put the book's ideas in front of leaders, and the first scored calls start the count to fifty. | The content engine's publish count. The booking count on his site. The observatory's first results. |
 | 2027-01-24 | Pieces out every week | From the week of 4 January 2027 finished pieces go out every week on the content engine's own weekly steps, and the weekly email goes out each week on his press. The book proposal is locked with its two sample chapters by 14 January 2027 (his milestone). Mindmake or one of its products is cited first on half of tracked buyer questions by 25 January 2027 (his number). The observatory makes its first dated calls from 28 December 2026. | The publish log. The email log. The lock receipts. The answers engine's read. The call log. Each exists today. |
 
 ## Leaders on the record, in their own words
@@ -32,7 +32,7 @@ By October 2031 a thousand leaders have said in their own words, with their cons
 | 2027-12-31 | A hundred leaders on the record | By December 2027 a hundred leaders have said it out loud, with consent (proposed). | A hundred consents with dated quotes in the proof file. |
 | 2027-06-30 | Thirty leaders on the record | By 30 June 2027 thirty leaders have said it out loud, with consent (proposed). His twelve for March 2027 sit under this, so this goal never reads below his own number. | Thirty consents with dated quotes in the proof file. |
 | 2027-03-31 | Twelve leaders who vouch out loud | By March 2027 twelve leaders run an AI brain they would vouch for out loud. This is his own number, in his words from Mindmake's Horizon: 'twelve leaders run one they would vouch for out loud'. | Twelve consents with dated quotes in the proof file. |
-| 2027-01-24 | First leader on the record | By 24 January 2027 a first leader has said in their own words, with consent, that it works (proposed). | One consent with a dated quote in the proof file. |
+| 2027-01-24 | A new leader on the record | Private. Control Center holds it. | Private. |
 
 ## Leaders keep their Brain
 
@@ -42,10 +42,10 @@ By October 2031 ten thousand leaders keep the Brain that Mindmake built with the
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
-| 2027-12-31 | A thousand leaders keep their Brain | By December 2027 a thousand leaders keep their Brain: Sprint leaders, their teams and paid readers (proposed). | CTRL's own counter. |
+| 2027-12-31 | A thousand leaders keep their Brain | By December 2027 a thousand leaders keep their Brain (proposed). | CTRL's own counter. |
 | 2027-06-30 | Two hundred leaders keep their Brain | By 30 June 2027 two hundred leaders keep their Brain (proposed). His forty a week for 29 March 2027 sit under this, so this goal never reads below his own number. | CTRL's own counter. |
 | 2027-03-29 | Forty leaders a week use their Brain | By 29 March 2027 forty leaders a week say their Brain changed something they did, each confirmed within seven days (his number). | CTRL's live counter, read each week against his own weekly steps. |
-| 2027-01-24 | First leader in their Brain | By the middle of January 2027 a first leader has a session in their Brain and counts in CTRL's number, the first step on his own weekly steps. | CTRL's own counter. |
+| 2027-01-24 | A new leader in their Brain | Private. Control Center holds it. | Private. |
 
 ## The company runs without him
 
@@ -64,18 +64,18 @@ By October 2031 three hundred trained operators and partner firms in thirty coun
 
 By October 2031. Ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
 
-By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Krish holds the largest share, and most of its money comes in without his hours. Selling or holding is his choice. The size in money is a proposal and is kept in Control Center until he rules on it.
+By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Most of its money comes in without his hours. Selling or holding is his choice. The size in money is a proposal and is kept in Control Center until he rules on it.
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
 | 2027-12-31 | Ready to raise, and he decides | Private. Control Center holds it. | Private. |
 | 2027-06-30 | Three cash months in a row | Private. Control Center holds it. | Private. |
 | 2027-03-29 | The Mindmake cash month | Private. Control Center holds it. | Private. |
-| 2027-01-24 | Notes sent every working day | From Monday 28 December 2026 every note prepared for a working day is sent or binned that day. The number prepared is worked down from his twenty good meetings a week, split by route. Each Friday he sends the week's result to one person he respects. | His sent mail matched to the prepared drafts, which Control Centre already records. Replies and good meetings sit beside the count, so sending more never beats sending well. A day with nothing prepared by the set hour is the engine's miss and is shown as the engine's. |
+| 2027-01-24 | Notes sent every working day | From Monday 28 December 2026 every note prepared for a working day is sent or binned that day. The number prepared is worked down from his twenty good meetings a week, split by route. Each Friday he sends the week's result to one person he respects. | His sent mail matched to the prepared drafts, which Control Centre already records. Replies and good meetings sit beside the count, so more sends alone never score higher. A day with nothing prepared by the set hour is the engine's miss and is shown as the engine's. |
 
 ## A dynasty that lasts
 
-By October 2031. Ikigai: "A company he owns, delivered through the room."
+By October 2031. Ikigai: "What the company is worth, sold or held."
 
 By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. Music and football are protected, and enter the work only after it runs without him.
 

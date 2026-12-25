@@ -31,7 +31,7 @@ goals:
     ikigai: "I see what is coming before it is obvious and make it legible to people while it still counts."
     public: true
     statement: "By October 2031, when a leader asks who helps them keep their edge as AI arrives, the first name they hear is Mindmake. People say it and AI assistants say it. It starts with today's buyer, a commercial or operating leader in a media, entertainment, sport or creative business, and it widens only when Krish says so. A million people read the publication (proposed, his to set bigger). The book is in leaders' hands (proposed). Five years of dated calls stand scored against a simple guess they had to beat."
-    known_by: "The answers engine's share of tracked buyer questions where Mindmake or one of its products is cited first reads four in five (proposed; his number is half by 25 January 2027 and this sits above it). The publication's own subscriber count reads one million (proposed; his number is 50,000 by 27 December 2027). The book is on sale. The observatory's score beats its baseline every year from 2027. The answers read, the subscriber count and the score sheet exist today, and the book's first sale is recorded on the day it goes on sale. A failed read says unknown, never zero. Showing calls in public needs his ruling."
+    known_by: "The answers engine's share of tracked buyer questions where Mindmake or one of its products is cited first reads four in five (proposed; his number is half by 25 January 2027 and this sits above it). The publication's own subscriber count reads one million (proposed; his number is 50,000 by 27 December 2027). The book is on sale. The observatory's score beats the simple guess every year from 2027. The answers read, the subscriber count and the score sheet exist today, and the book's first sale is recorded on the day it goes on sale. A failed read says unknown, never zero. Showing calls in public needs his ruling."
   - id: fifty-thousand-readers-book-out
     thread: first-name-leaders-say
     horizon: "twelve months"
@@ -40,7 +40,7 @@ goals:
     leads_to: "first-name-leaders-say"
     ikigai: "I see what is coming before it is obvious and make it legible to people while it still counts."
     public: true
-    statement: "By 27 December 2027 the publication has 50,000 subscribers (his number). The book is on sale (proposed). A hundred machine calls are resolved and ahead of the baseline (proposed; his number is fifty by 3 June 2027). Mindmake or one of its products is still cited first on at least half of tracked buyer questions (his number for 25 January 2027, held all year as a proposal)."
+    statement: "By 27 December 2027 the publication has 50,000 subscribers (his number). The book is on sale (proposed). A hundred machine calls are resolved and ahead of the simple guess (proposed; his number is fifty by 3 June 2027). Mindmake or one of its products is still cited first on at least half of tracked buyer questions (his number for 25 January 2027, held all year as a proposal)."
     known_by: "The publication's subscriber count. The book's first sale on record. The observatory's score sheet. The answers engine's read every two weeks."
   - id: twelve-chapters-fifty-calls
     thread: first-name-leaders-say
@@ -50,7 +50,7 @@ goals:
     leads_to: "fifty-thousand-readers-book-out"
     ikigai: "I see what is coming before it is obvious and make it legible to people while it still counts."
     public: true
-    statement: "By 3 June 2027 all twelve chapters of the book are locked and fifty machine calls are resolved ahead of the baseline (both his numbers). By 30 June 2027 a route to sale for the book is chosen (proposed) and the publication is on its weekly steps to 50,000."
+    statement: "By 3 June 2027 all twelve chapters of the book are locked and fifty machine calls are resolved ahead of the simple guess (both his numbers). By 30 June 2027 a route to sale for the book is chosen (proposed) and the publication is on its weekly steps to 50,000."
     known_by: "The lock receipts in the book's repository. The observatory's score sheet. The publication's weekly count against its drawn steps. Weekly steps for the book and for the calls are drawn from his numbers and dates, marked proposed, for his yes."
   - id: thirty-pieces-twelve-talks
     thread: first-name-leaders-say
@@ -60,7 +60,7 @@ goals:
     leads_to: "twelve-chapters-fifty-calls"
     ikigai: "I see what is coming before it is obvious and make it legible to people while it still counts."
     public: true
-    statement: "Twelve paid talks are confirmed by 22 February 2027 (his number). Thirty finished pieces are published a week by 1 March 2027, each passing its judges (his number). By 31 March 2027 the first calls are resolved and scored. The first can resolve in late January at the earliest."
+    statement: "Twelve paid talks are confirmed by 22 February 2027 (his number). Thirty finished pieces are published a week by 1 March 2027, each passing its judges (his number). By 31 March 2027 the first calls are resolved and scored. This follows from the six-month goal: pieces bring the readers the publication needs, talks put the book's ideas in front of leaders, and the first scored calls start the count to fifty."
     known_by: "The content engine's publish count. The booking count on his site. The observatory's first results."
   - id: pieces-out-every-week
     thread: first-name-leaders-say
@@ -116,12 +116,12 @@ goals:
     thread: leaders-on-the-record
     horizon: "one month"
     by: "2027-01-24"
-    name: "First leader on the record"
+    name: "A new leader on the record"
     leads_to: "twelve-leaders-vouch"
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
-    public: true
-    statement: "By 24 January 2027 a first leader has said in their own words, with consent, that it works (proposed)."
-    known_by: "One consent with a dated quote in the proof file."
+    public: false
+    statement: "The words and the figure are private. Control Center holds them."
+    known_by: "The words and the figure are private. Control Center holds them."
   - id: leaders-keep-their-brain
     thread: leaders-keep-their-brain
     horizon: "five years"
@@ -140,7 +140,7 @@ goals:
     leads_to: "leaders-keep-their-brain"
     ikigai: "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it."
     public: true
-    statement: "By December 2027 a thousand leaders keep their Brain: Sprint leaders, their teams and paid readers (proposed)."
+    statement: "By December 2027 a thousand leaders keep their Brain (proposed)."
     known_by: "CTRL's own counter."
   - id: two-hundred-keep-brain
     thread: leaders-keep-their-brain
@@ -166,12 +166,12 @@ goals:
     thread: leaders-keep-their-brain
     horizon: "one month"
     by: "2027-01-24"
-    name: "First leader in their Brain"
+    name: "A new leader in their Brain"
     leads_to: "forty-leaders-a-week"
     ikigai: "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it."
-    public: true
-    statement: "By the middle of January 2027 a first leader has a session in their Brain and counts in CTRL's number, the first step on his own weekly steps."
-    known_by: "CTRL's own counter."
+    public: false
+    statement: "The words and the figure are private. Control Center holds them."
+    known_by: "The words and the figure are private. Control Center holds them."
   - id: runs-without-him
     thread: runs-without-him
     horizon: "five years"
@@ -230,7 +230,7 @@ goals:
     leads_to: "ikigai"
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
-    statement: "By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Krish holds the largest share, and most of its money comes in without his hours. Selling or holding is his choice. The size in money is a proposal and is kept in Control Center until he rules on it."
+    statement: "By October 2031 Mindmake is a company worth owning at the size of an empire, sold or held. Most of its money comes in without his hours. Selling or holding is his choice. The size in money is a proposal and is kept in Control Center until he rules on it."
     known_by: "A priced round, a signed offer or an audited value. Control Center's money statement by stream, split into money that needs his hours and money that does not."
   - id: ready-to-raise-he-decides
     thread: empire-size-company-his
@@ -271,14 +271,14 @@ goals:
     ikigai: "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so."
     public: true
     statement: "From Monday 28 December 2026 every note prepared for a working day is sent or binned that day. The number prepared is worked down from his twenty good meetings a week, split by route. Each Friday he sends the week's result to one person he respects."
-    known_by: "His sent mail matched to the prepared drafts, which Control Centre already records. Replies and good meetings sit beside the count, so sending more never beats sending well. A day with nothing prepared by the set hour is the engine's miss and is shown as the engine's."
+    known_by: "His sent mail matched to the prepared drafts, which Control Centre already records. Replies and good meetings sit beside the count, so more sends alone never score higher. A day with nothing prepared by the set hour is the engine's miss and is shown as the engine's."
   - id: dynasty-that-lasts
     thread: dynasty-that-lasts
     horizon: "five years"
     by: "2031-10-31"
     name: "A dynasty that lasts"
     leads_to: "ikigai"
-    ikigai: "A company he owns, delivered through the room."
+    ikigai: "What the company is worth, sold or held."
     public: true
     statement: "By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. Music and football are protected, and enter the work only after it runs without him."
     known_by: "Each company's own number, read each week. His list shows no ask from them except a real chance: a stranger paid, a partner asked, or its number moved without him. No measure is put on music or football."
@@ -288,7 +288,7 @@ goals:
     by: "2027-12-31"
     name: "Four products run themselves"
     leads_to: "dynasty-that-lasts"
-    ikigai: "A company he owns, delivered through the room."
+    ikigai: "What the company is worth, sold or held."
     public: true
     statement: "By December 2027 Heartside, Full Time, Legibility and Pulse have run for 26 straight weeks with no ask to him except a real chance (proposed), as he ruled: they 'should all 4 be autonomous and opportunistic only'. Each keeps the number he set and is measured each week. Each has taken money from a stranger or is parked on his word (proposed)."
     known_by: "His actions list shows no ask from the four except a real chance. Each product's own number, read weekly. The payment record for each."
@@ -298,7 +298,7 @@ goals:
     by: "2027-06-30"
     name: "Twelve weeks, no asks from the four"
     leads_to: "four-products-run-themselves"
-    ikigai: "A company he owns, delivered through the room."
+    ikigai: "What the company is worth, sold or held."
     public: true
     statement: "By 30 June 2027 the four have run for twelve straight weeks with no ask to him except a real chance (proposed). Each number stays on file as he set it."
     known_by: "His actions list. Each engine's weekly report shows work done with no press from him."
@@ -308,7 +308,7 @@ goals:
     by: "2027-03-31"
     name: "The four run on their own"
     leads_to: "twelve-weeks-no-asks-from-the-four"
-    ikigai: "A company he owns, delivered through the room."
+    ikigai: "What the company is worth, sold or held."
     public: true
     statement: "By 31 March 2027 the four run inside limits already set and none has asked him anything for four straight weeks (proposed), unless a stranger paid, a partner asked or its number moved without him. Heartside stays paused until his word. The two growth engines he held stay held until his press. Every number stays on file as he set it."
     known_by: "His actions list. Each engine's report. The strategist's dry run lists the four as running on their own."
@@ -318,7 +318,7 @@ goals:
     by: "2027-01-24"
     name: "The four stop pushing his phone"
     leads_to: "four-run-on-their-own"
-    ikigai: "A company he owns, delivered through the room."
+    ikigai: "What the company is worth, sold or held."
     public: true
     statement: "Before 29 December 2026 the four are marked as running on their own in Control Centre, the strategist, the auditor and the contract together. From that day none of them pushes his phone, takes one of the strategist's moves, or asks him every 14 days to release an engine. Their numbers stay as he set them and stay measured. By 24 January 2027 this has held for three straight weeks (proposed)."
     known_by: "The mark in Control Centre's product file and its tests. The strategist's dry run. His list shows no new ask from the four."
