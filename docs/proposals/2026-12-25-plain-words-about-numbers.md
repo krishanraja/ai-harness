@@ -14,7 +14,7 @@ Ruling (Krish, 2026-12-25): "Yes, start building it into the fleet. Get as far a
 
 - **His:** the two quotes above, word for word, and nothing else in this file.
 - **The session's reading:** the four new level names, point 6 and the validator's warning. He approved building the recommendations. He did not type these words.
-- **Left for him:** the U5 row says "Once a week Krish is asked to change the plan or change the target." A first version of this change cut "or change the target". Two judges objected: he never said to stop asking, and with it gone nothing would bring him a target that is itself wrong. The sentence is back as it was. Whether to keep it is his to say.
+- **Left for him:** the U5 row says "Once a week Krish is asked to change the plan or change the target." A first version of this change cut "or change the target". Two judges objected: he never said to stop asking, and with it gone nothing would bring him a target that is itself wrong. The sentence is back as it was. Whether to keep it is his to say. Settled later the same day: he answered "Keep it, new date", so the sentence now asks for a new plan and the target keeps its size ([a new plan, never another target](2026-12-25-a-new-plan-never-another-target.md)).
 
 ## Which part of the North Star it moves
 
