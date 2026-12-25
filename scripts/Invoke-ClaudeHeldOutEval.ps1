@@ -31,7 +31,12 @@ param(
     [ValidateSet('all', 'trigger', 'behavior')]
     [string]$CaseKind = 'all',
 
-    [string]$ClaudePath = 'C:\Users\krish\.local\bin\claude.exe'
+    [string]$ClaudePath = 'C:\Users\krish\.local\bin\claude.exe',
+
+    # A folder holding <skill>/SKILL.md for a candidate text under comparison. Empty means the
+    # canonical skills/ folder. scripts/skill-optimiser uses it so a candidate is judged by this
+    # same route without ever being written into skills/.
+    [string]$SkillRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -67,6 +72,11 @@ function Get-ClaudeResultText {
     param([Parameter(Mandatory = $true)][string]$RawJson)
 
     $outer = $RawJson | ConvertFrom-Json
+    $costProperty = $outer.PSObject.Properties['total_cost_usd']
+    if ($null -ne $costProperty -and $null -ne $costProperty.Value) {
+        $script:ReportedCostUsd = [decimal]$script:ReportedCostUsd + [decimal]$costProperty.Value
+        $script:ReportedCostCalls = [int]$script:ReportedCostCalls + 1
+    }
     if ($outer.is_error) {
         throw "Claude evaluation failed: $($outer.result)"
     }
@@ -130,20 +140,29 @@ function Invoke-ClaudeBatch {
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
+$script:ReportedCostUsd = [decimal]0
+$script:ReportedCostCalls = 0
+$skillsBase = if ([string]::IsNullOrWhiteSpace($SkillRoot)) { Join-Path $repoRoot 'skills' } else { [IO.Path]::GetFullPath($SkillRoot) }
+$judgingCandidate = -not [string]::IsNullOrWhiteSpace($SkillRoot)
+$skillTextHashes = [ordered]@{}
 $resolvedOutput = [IO.Path]::GetFullPath($OutputDirectory)
 [IO.Directory]::CreateDirectory($resolvedOutput) | Out-Null
 $selectedCaseIds = @($CaseId | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 
 $skillDocuments = [System.Collections.Generic.List[object]]::new()
 foreach ($name in $SkillName) {
-    $skillRoot = Join-Path $repoRoot (Join-Path 'skills' $name)
-    if (-not (Test-Path -LiteralPath $skillRoot -PathType Container)) {
-        throw "Canonical skill not found: $name"
+    $skillDirectory = Join-Path $skillsBase $name
+    if (-not (Test-Path -LiteralPath $skillDirectory -PathType Container)) {
+        throw "Skill not found under the skill root: $name"
+    }
+    $skillFile = Join-Path $skillDirectory 'SKILL.md'
+    if (Test-Path -LiteralPath $skillFile -PathType Leaf) {
+        $skillTextHashes[$name] = ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($skillFile)))).Replace('-', '').ToLowerInvariant()
     }
 
     $files = [System.Collections.Generic.List[object]]::new()
-    foreach ($file in Get-ChildItem -LiteralPath $skillRoot -Recurse -File | Sort-Object FullName) {
-        $relative = $file.FullName.Substring($skillRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+    foreach ($file in Get-ChildItem -LiteralPath $skillDirectory -Recurse -File | Sort-Object FullName) {
+        $relative = $file.FullName.Substring($skillDirectory.Length).TrimStart('\', '/') -replace '\\', '/'
         # Vendored executable/data payloads are deterministically tested elsewhere. Sending them to
         # the semantic evaluator bloats context and lets third-party corpus rows drown the control plane.
         if ($relative -like 'scripts/vendor/*') { continue }
@@ -279,6 +298,10 @@ $result = [ordered]@{
     model = $Model
     per_batch_budget_usd = [decimal]$MaxBudgetUsd
     skills = @($SkillName)
+    skill_source = if ($judgingCandidate) { 'candidate' } else { 'canonical' }
+    skill_text_sha256 = if ($SkillName.Count -eq 1) { [string]$skillTextHashes[$SkillName[0]] } else { $null }
+    skill_text_sha256_by_skill = $skillTextHashes
+    reported_cost_usd = if ($script:ReportedCostCalls -gt 0) { $script:ReportedCostUsd } else { $null }
     trigger_case_count = $triggerRecords.Count
     behavior_case_count = $behaviorRecords.Count
     judge = $judgeParsed

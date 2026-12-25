@@ -28,6 +28,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Raise it.** Turn the last correction Krish gave on `krish-voice` into a behaviour case that fails on the old text, then change the skill. Of 46 commits that changed a skill since 12 November, 8 changed a case for every skill they touched. Next: run the frozen-task test on `krish-voice`, the skill with the most commits (47).
 - **Stop when.** Two correction cycles fail (Gate 7). Propose retiring a skill that does no better than working without it; retiring is Krish's decision.
 
+### The skill optimiser
+
+- **Bar.** A proposed skill edit is accepted only when it beats the current text on behaviour cases no optimiser saw, in every pairing of two runs of each, beyond the judge's own noise, with no authority or safety case lost. Anything less is reported as not proven ([guide](harness/skill-optimiser.md)).
+- **Good.** None yet. No run against a model is recorded.
+- **Bad.** None yet from use. Found in review on 25 December, before any run: a single comparison could accept on a judge's good or bad run, and an outside optimiser's model command could start with no flag and no cap. Both are closed and tested. The known weak point is size: with 6 to 20 held-out cases a candidate needs six clean wins, so most runs will end "not proven".
+- **Check.** Blocks the merge: `node scripts/test-skill-optimiser.mjs`. It plants a worse candidate, one that wins only on train, a hard regression, a held-out row in the optimiser's input, a run of the judge that scores high for no reason, an outside optimiser with no flag or cap, and a paid call with no cap, and expects each refused. It calls no model, so it cannot tell whether the judge is any good. Run by hand: `node scripts/skill-optimiser.mjs split --skill verification-loop` prints one skill's split and its hashes.
+- **Judge.** The blind run in `scripts/Invoke-ClaudeHeldOutEval.ps1`, run twice on each text so its noise is known, then the judge panel and Krish on the package.
+- **Last result.** 25 December: built and reviewed once, 117 checks pass (112 where PowerShell 7 is absent), never run against a model. Costs and the judge's run-to-run noise are unknown.
+- **Raise it.** The one capped run in the [proposal](proposals/2026-12-25-skill-optimiser.md), if Krish approves it: read what it spent and how often the judge disagreed with itself before trusting any verdict. Next: a frozen task set, which this tool and the frozen-task test above both need.
+- **Stop when.** The judge disagrees with itself on more held-out cases than a candidate could win. Then the instrument is the larger variable, as the first eval runner was.
+
 ### The contract and the canon block
 
 - **Bar.** One owner per rule, each rule traceable to a dated ruling, and no net growth in what every session loads. Growth needs a `Growth justified:` line in a commit body ([context budget](../contract/context-budget.yaml); Ruling, Krish, 2026-10-14).

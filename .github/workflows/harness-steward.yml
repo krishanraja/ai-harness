@@ -236,6 +236,11 @@ jobs:
       - name: The change guard refuses what it promises to refuse
         run: node scripts/test-change-guard.mjs
 
+      # The optimiser itself is run by hand and by nothing here. This is its
+      # test only: no model, no network, recordings it writes for itself.
+      - name: The skill optimiser gates on held-out cases and refuses what it should
+        run: node scripts/test-skill-optimiser.mjs
+
       - name: The digest stays silent unless only Krish can act
         run: node scripts/test-digest.mjs
 

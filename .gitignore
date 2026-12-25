@@ -5,6 +5,8 @@ work/
 .DS_Store
 Thumbs.db
 changes/
+# Packages the skill optimiser writes by hand. Not the steward's folder above.
+changes-optimiser/
 .intent/
 .claude/worktrees/
 # The steward's per-run reports, written at the root by harness-steward.yml and
