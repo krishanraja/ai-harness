@@ -830,6 +830,8 @@ registry:
     role: One good way for every engine to make pictures, video and sound (placed when Krish set its number, 2026-12-25).
     capability: Skills that turn a brief into a finished picture, video or sound through Higgsfield, with what each model is good at.
     call: Attach the repository and follow the skill that fits the job; the Higgsfield connector runs it. Making anything spends credits, so it waits for the approval that spend needs.
+    first_seen: "2026-12-25"
+    source: "higgsfield-generator AGENTS.md, README.md and docs/NORTH_STAR.md, read 2026-12-25; docs/proposals/2026-12-25-his-nineteen-answers.md"
     when: You are about to make a picture, a video or a sound for something that will be published.
   - name: mindmake-kits
     scope: in
@@ -839,6 +841,8 @@ registry:
     role: Sells one small piece of an AI brain to a stranger, with none of Krish's hours (placed when Krish set its number, 2026-12-25).
     capability: The small finished parts a leader can buy and run on their own files.
     call: Its own repository's issues; the fix queue takes auditor-fix.
+    first_seen: "2026-12-25"
+    source: "mindmake-kits AGENTS.md, README.md and docs/NORTH_STAR.md, read 2026-12-25; docs/proposals/2026-12-25-his-nineteen-answers.md"
     when: You need a small part that does one job for a leader, or a first thing a stranger can buy.
   - name: mindmake-brain-onboarding
     scope: in
@@ -848,6 +852,8 @@ registry:
     role: Lets a client's people set up their own AI brain without Krish's help (placed when Krish set its number, 2026-12-25).
     capability: A short guided setup that ends with a person's own working AI brain.
     call: Its own repository's issues; the fix queue takes auditor-fix.
+    first_seen: "2026-12-25"
+    source: "mindmake-brain-onboarding AGENTS.md, README.md and docs/NORTH_STAR.md, read 2026-12-25; docs/proposals/2026-12-25-his-nineteen-answers.md"
     when: People at a client need to set up their own AI brain alone.
   - name: OLD-ctrl-mindmake
     scope: excluded

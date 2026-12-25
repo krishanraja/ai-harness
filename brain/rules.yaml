@@ -79,6 +79,7 @@ contract_rules:
       ref: "docs/proposals/2026-12-25-his-nineteen-answers.md"
       sha256: "E47CA711339522A0CE167656D1B54C8DEEB2FD759954ACB8301DE4D2DBF195DA"
     status: live
+    supersedes: [who-krish-is.founder-visibility-is-an]
   - id: who-krish-is.founder-visibility-is-an
     file: contract/krish-operating-contract.md
     text_sha: "ff66508c49c0"
