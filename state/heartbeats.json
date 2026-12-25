@@ -1,16 +1,20 @@
 {
   "harness-sync-lorimer": {
-    "last_run": "2026-12-24T07:34:24.303Z",
+    "last_run": "2026-12-25T08:08:58.796Z",
     "status": "blocked",
     "release": "v2026.12.23.2",
-    "dispatch_run": 387,
-    "reason": "checkout-update",
+    "dispatch_run": 388,
+    "reason": "canary-failed",
     "failing_since": "2026-12-24T07:34:24.303Z",
-    "failing_runs": 1,
+    "failing_runs": 2,
     "reasons": [
       {
         "reason": "checkout-update",
         "since": "2026-12-24T07:34:24.303Z"
+      },
+      {
+        "reason": "canary-failed",
+        "since": "2026-12-25T08:08:58.796Z"
       }
     ],
     "outages": [
