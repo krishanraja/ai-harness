@@ -50,14 +50,14 @@ Which job it serves: "Organise the mundane". It pays inside ninety days by freei
 - The top line joins two of his sentences of 25 December to his purpose and his mission. Every clause is his. The joins ("and", and "I" before "build") are the session's.
 - Dividing by ten gives a hundred thousand readers, a thousand leaders who keep their Brain, thirty trained people and firms, and three countries. A hundred leaders on the record follows from the next question, where that size was shown to him as the 2031 size.
 - "Four years early" makes the December 2027 step equal to the 2031 size for two goals. The five-year words therefore say "more than", and the count keeps growing after 2027.
-- "When a date passes" leaves out paused numbers and personal and family repositories. That limit is the session's.
+- "When a date passes": the 13 weeks, the new weekly steps, the number never shrinking and the missed date staying on record were all in the option he picked. Leaving out paused numbers and personal and family repositories, starting the steps on the next Monday, and showing him a number that has missed two dates are the session's.
 - The June 2027 steps are still drafts and still say so.
 
 ## What it replaces
 
 | Older rule | What happens to it |
 |---|---|
-| "Founder visibility is an open decision" (2026-10-06) and the acquisition rule of 2026-07-06 against plans that lean on his personal brand | Replaced by "His name and Mindmake together". The July rule's only live text was the bullet this replaces, so no other line needs closing |
+| "Founder visibility is an open decision" (2026-10-06) and the acquisition rule of 2026-07-06 against plans that lean on his personal brand | Replaced by "His name and Mindmake together". The July rule's only live text was the bullet this replaces, so no other line needs closing. Section 4 of `who-krish-is.md`, "Acquisition doctrine", says nothing about his personal brand and stands as it was |
 | "never edits the number block without his ruling" | Stands. The ruling on passed dates is his ruling for that one edit |
 | "Once a week Krish is asked to change the plan or change the target" | Stands, and never suggests a smaller target |
 | "A missed date stays visible" | Stands. The line under the number block keeps it |
