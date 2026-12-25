@@ -139,11 +139,18 @@ contract_rules:
     status: live
   - id: north-star.only-krish-changes-a
     file: contract/krish-operating-contract.md
-    text_sha: "27578a750b20"
+    text_sha: "5e38394099e6"
     first_seen: "2026-10-18"
     source:
-      kind: ruling
-      ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
+      kind: proposal
+      ref: "docs/proposals/2026-12-25-his-nineteen-answers.md"
+      sha256: "75C18E612C804A46B67E92CBB1711AA9911F6BA2ECC77739BC616F0BB286946E"
+    history:
+      - text_sha: "27578a750b20"
+        valid_until: "2026-12-25"
+        source:
+          kind: ruling
+          ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
     status: live
   - id: north-star.a-repository-with-no
     file: contract/krish-operating-contract.md

@@ -26,6 +26,25 @@ He had been sent one open question on his actions list instead of being asked. H
 | How often to see the whole picture | "Monthly, five minutes" | Control Center |
 | How he would know this worked | "I act every day", "I feel unstoppable", "It runs without me pushing" | who-krish-is, section 8 |
 
+## What he was choosing between
+
+The choices he was shown, by their own labels. He picked the first one each time unless it says otherwise.
+
+- **The top line.** "Empires and dynasties": "I can build empires and dynasties. Nothing is out of my reach. It starts with the company that gives leaders their edge back."; "Your mission", quoted whole; "Your purpose", quoted whole. He picked none of them and typed "All 3 in one".
+- **The 2031 sizes.** "Yes, these are mine", "Ten times bigger" or "No sizes, just direction". The draft in the question: a million readers, ten thousand leaders who keep the AI brain built with them, 300 trained people and firms running sessions in 30 countries, and two sizes in money that are private. He typed "Divide all these numbers by 10".
+- **A missed date.** "Keep it, new date", "Ask me each time" or "Leave the date as missed".
+- **His name.** "You and Mindmake together", "You lead everything" or "Mindmake leads", where the July rule stays.
+- **A partner.** "Look, but never wait", "Look hard, starting now" or "No partner".
+- **Predictions.** "Clients first, then everyone", "Public from the first one" or "Only you and your clients".
+
+## What a person will see
+
+- Krish: a five-minute picture on his phone on the first Sunday of each month (built in Control Center), and no question about a missed date again.
+- Readers and audiences: his name and face on the talks, the book, the publication and the podcast, with Mindmake as the company to buy from.
+- Clients: each dated prediction before anyone else sees it.
+
+Which job it serves: "Organise the mundane". It pays inside ninety days by freeing his hours for the notes and rooms that bring money in; it adds no work for him.
+
 ## What is a reading, not his words
 
 - The top line joins two of his sentences of 25 December to his purpose and his mission. Every clause is his. The joins ("and", and "I" before "build") are the session's.
@@ -38,7 +57,7 @@ He had been sent one open question on his actions list instead of being asked. H
 
 | Older rule | What happens to it |
 |---|---|
-| "Founder visibility is an open decision" (2026-10-06) and the acquisition rule of 2026-07-06 against plans that lean on his personal brand | Replaced by "His name and Mindmake together" |
+| "Founder visibility is an open decision" (2026-10-06) and the acquisition rule of 2026-07-06 against plans that lean on his personal brand | Replaced by "His name and Mindmake together". The July rule's only live text was the bullet this replaces, so no other line needs closing |
 | "never edits the number block without his ruling" | Stands. The ruling on passed dates is his ruling for that one edit |
 | "Once a week Krish is asked to change the plan or change the target" | Stands, and never suggests a smaller target |
 | "A missed date stays visible" | Stands. The line under the number block keeps it |

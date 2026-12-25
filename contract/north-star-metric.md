@@ -78,7 +78,9 @@ A number whose date passes unmet keeps its size, and its date moves (Ruling, Kri
 1. The target never shrinks. No tool offers him a smaller one, and the weekly question at U5 never suggests it. He can change any number himself on any day.
 2. The deadline moves 13 weeks on, and 13 more until it is ahead of today. The ladder is redrawn in the same shape, starting the Monday after the edit.
 3. The missed date stays on record: one plain line under the number block says the date, the last honest reading, or that it was never measured, and the new date.
-4. The first session or scheduled job in that repository to see the passed date does it, in its own pull request, and changes nothing else in the block.
+4. The first session or scheduled job in that repository to see the passed date does it, in its own pull request, and changes nothing else in the block. The pull request names the old date and the new one.
+5. A number that was never measured moves too and stays U4. Getting its first honest reading is then the first step of the new plan.
+6. A number that has missed two dates goes in Krish's next monthly picture, with its last reading, so a moving date never hides it from him.
 
 It covers `status: active` numbers. A paused number keeps its date and waits for his word. A number that sits beneath another person's work, or in a personal or family repository, is left for him.
 

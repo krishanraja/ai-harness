@@ -83,7 +83,7 @@ By October 2031 Mindmake is a company worth owning at the size of an empire, sol
 
 By October 2031. Ikigai: "What the company is worth, sold or held."
 
-By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. It is for his family, the people who build it with him, the next generation, and the ideas themselves. Once it runs without him, music, football, media and backing young talent are the directions that interest him. He has decided none of them, so nothing starts, and music and football stay protected until then (Krish, 2026-12-25).
+By October 2031 Mindmake sits inside a family of companies Krish controls. Heartside, Full Time, Legibility and Pulse run themselves and pay their own way, or are parked on his word. Agents start and run new companies inside limits he sets. His name, the book, the method, his voice and his own AI brain are assets he owns and that last past any one product. Once it runs without him, music, football, media and backing young talent are the directions that interest him. He has decided none of them, so nothing starts, and music and football stay protected until then (Krish, 2026-12-25).
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
