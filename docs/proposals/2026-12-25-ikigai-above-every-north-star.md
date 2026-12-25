@@ -28,9 +28,13 @@ He typed them in one planning session. His words are not filed in the taste engi
 - `skills/mindmake/references/commercial-canon.md`: Legibility is no longer said to be on the ladder.
 - `brain/benches/personal.yaml`: the comment on Rules 7 and 8 also covers products off the ladder. No criterion changes.
 - `evals/`: four new cases (`principles-behavior-043` to `045` and `mindmake-behavior-027`) and two old ones put right (`principles-behavior-040`, `principles-trigger-034`).
-- `brain/rules.yaml`: the two changed rules keep their ids. Their old text hashes move to history.
+- `state/goals.yaml` (new): the one home of his goals. Seven for October 2031, and for each one a step at December 2027, June 2027, March 2027 and January 2027. Every step leads to the one above it. Numbers he set are marked "his number" and are copied, never lowered. Every other size is marked "proposed" and is his to set. A private goal carries its name only, because this repository is public, and no size in money is written here.
+- `scripts/render-goals.mjs` (new) checks the goals and writes the two copies: `skills/krish-principles/references/goals.md` for sessions and `state/goals.json` for other repositories. `scripts/test-render-goals.mjs` breaks a small set of goals nine ways and sees each one caught. Both run in `harness-steward.yml` beside the capabilities check.
+- `contract/krish-operating-contract.md`, "One system: where each fact lives": one row, for the goals.
+- `contract/templates/canon-block.md`: the North Star clause also asks which of his goals the North Star serves.
+- `brain/rules.yaml`: the changed rules keep their ids. Their old text hashes move to history. The ledger tracks contract bullets, canon clauses and skill chapters. It does not track the Who Krish is paragraph or a new section of a contract file, so for those this file is the record of when each began (25 December 2026) and what it replaced.
 
-It adds no skill, agent, store or subsystem.
+It adds no skill, agent or service. It adds one state file and the script that checks it.
 
 ## What each ruling replaces, by date
 
@@ -48,7 +52,8 @@ It adds no skill, agent, store or subsystem.
 - **Which file wins.** The order is about aims, not files. The canon's Precedence clause (`canon.precedence`) still says when a repository's own rules win. A dated ruling still wins over the Ikigai sheet (`who-krish-is.md`, opening lines).
 - **Safety and truth.** Approval, security, truth and legal rules are not taste or standards in this order. No aim overrules them.
 - **Only Krish changes a North Star** (`north-star.only-krish-changes-a`). A North Star that does not fit a goal is a proposal to him, not an edit.
-- **No invented dates.** `who-krish-is.md` section 6 still says no new stop date is set and no tool makes one up. The goals are his to set.
+- **No invented dates.** `who-krish-is.md` section 6 still says no new stop date is set and no tool makes one up. The goals set none: 6 September 2027 is the end of his own twelve month commitment, and it is a review.
+- **Read the live copy** (`who-krish-is.read-the-venture-list`, `truth-and-freshness.prefer-live-state-for`). Both stand. The judge panel found that a first draft told tools to follow section 7 "even where a live copy still ranks them". That line is gone. Control Center marks the four itself (control-center pull request 1226), so the live copy and this file say the same.
 
 ## Sources read (2026-12-25)
 
@@ -56,8 +61,7 @@ ai-harness at `b80b430`: the files listed above, `contract/templates/canon-block
 
 ## What is not done here
 
-- **The goal ladder is not in Control Center `docs/KRISH.md` yet.** The contract names its home. Until Krish's goals are written there, a session says the goal is unknown and makes none up.
-- **Control Center main still lists the old order.** Its own pull request changes `src/lib/portfolio.ts` and `docs/PORTFOLIO.md`. Until that lands, section 7 decides for the four.
+- **Control Center** gets its own pull requests: one for the four products (1226), and one that reads `state/goals.json` and shows him what each action leads to.
 - **Many North Star files have no `Serves:` line, or one that names no goal.** Each repository gets its own pull request. This repository's North Star is not edited here.
 - **The check-ins of their growth engines** (Engines, rules 5 and 7) are not changed. Whether they should also go quiet is Krish's to say.
 
@@ -67,7 +71,7 @@ Organise the mundane. His hours go to the mission, and four products stop asking
 
 ## Does it change the priority, and where is the money
 
-Yes, for four products. The mission still leads, and CTRL is next. The change makes no claim about revenue: a stranger paying is one of the three things that bring a product back to him.
+Yes, for four products. The mission still leads, and CTRL is next. The money inside ninety days is Mindmake's: rooms and Sprints, which only he can sell. None of the four brings in regular money today, so taking their asks off his list gives those hours to the work that pays soonest (Rule 3). A stranger paying is one of the three things that bring a product back to him.
 
 ## What a person will see
 

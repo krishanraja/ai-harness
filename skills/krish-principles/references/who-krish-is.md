@@ -200,7 +200,8 @@ rolls into the mission stands. The record is
   "do this next", the mission leads. Product work is ordered beneath it by the live
   priority ladder (section 9).
 - **The ladder is read live.** Its code source is `src/lib/portfolio.ts` in Control
-  Center. The four products above are off it, even where a live copy still ranks them.
+  Center. The four products above are marked there as
+  running on their own, and come after it.
 - **Full Time is a B2C monetisation experiment app** (Ruling, Krish, 2026-10-06:
   "fulltime is not a job search thing, its a b2c monetization experiment app."). It is not
   a job search or career asset. Never frame it as a route to a role or say employers are

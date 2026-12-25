@@ -120,6 +120,7 @@ Each fact has one home and one primary writer (Ruling, Krish, 2026-10-22); as in
 | Who Krish is | `krish-principles` and its references | the same | a pointer |
 | The venture list and the priority ladder | Control Center `docs/PORTFOLIO.md` and `src/lib/portfolio.ts` | control-center sessions | a live read |
 | A venture's status, numbers and next steps | that repository's `NOW.md` (Truth and freshness) | the session that did the work (Session closeout), then the docs steward | a live read |
+| Krish's goals: seven for October 2031 and the steps down to each | `state/goals.yaml` in ai-harness | Krish; a session drafts a goal marked "proposed" | `skills/krish-principles/references/goals.md`, `state/goals.json` and each North Star's `Serves:` line |
 | A repository's ambition | its `docs/NORTH_STAR.md` (North Star) | Krish | the `north-star` block's pointer |
 | A finalized decision and its rationale | `decision-ledger` | the session recording it | a pointer; a decision's follow-up steps go to the venture's `NOW.md`, which the ledger never replaces |
 | Tool placements, retired routes, unit costs | Control Center's tool catalog | control-center sessions | `get_tool_value_catalog` |

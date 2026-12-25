@@ -38,7 +38,7 @@ A number that must not be public (revenue in `krishanraja/mindmake`, client cont
 
 The order, top to bottom (Ruling, Krish, 2026-12-24): his Ikigai; then his goals, which are big, dated and tied to the Ikigai; then each repository's North Star and its number; then the vision, which is the picture in words of the day that North Star is met; then judgement, taste and standards, which are the detail. A lower level never overrules a higher one.
 
-Every North Star file says what it serves in one plain line that starts `Serves:` at the start of a line, near the top of the file and outside the number block. The line names the goal the repository helps and the Ikigai line behind it. It may be followed by one line that starts `Job:` and says what the repository is there to do. His goals have one home, the goal ladder in Control Center `docs/KRISH.md`. internal-auditor checks the `Serves:` line.
+Every North Star file says what it serves in one plain line that starts `Serves:` at the start of a line, near the top of the file and outside the number block. The line names the goal the repository helps and the Ikigai line behind it. It may be followed by one line that starts `Job:` and says what the repository is there to do. His goals have one home, `state/goals.yaml` here, which every session reads as `skills/krish-principles/references/goals.md` and every repository as `state/goals.json`. A size marked "proposed" there is not his until he rules on it. internal-auditor checks the `Serves:` line.
 
 The record, and how this order sits beside the older rules on which file wins, is `docs/proposals/2026-12-25-ikigai-above-every-north-star.md`.
 

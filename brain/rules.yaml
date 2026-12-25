@@ -1618,11 +1618,12 @@ contract_rules:
     status: live
   - id: canon.north-star
     file: contract/templates/canon-block.md
-    text_sha: "5269b79a1481"
+    text_sha: "36bd3db45e87"
     first_seen: "2026-10-18"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-14-engine-instructions.md"
+      ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
+      sha256: "1BD9078A6BD734E608C2E18D05AB58B1B5655E017369EF6FE63B6E72AE903DF2"
     history:
       - text_sha: "951a603d5052"
         valid_until: "2026-11-14"
@@ -1631,6 +1632,11 @@ contract_rules:
           ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
       - text_sha: "fffb0b70a08b"
         valid_until: "2026-11-14"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-14-engine-instructions.md"
+      - text_sha: "5269b79a1481"
+        valid_until: "2026-12-25"
         source:
           kind: proposal
           ref: "docs/proposals/2026-11-14-engine-instructions.md"
