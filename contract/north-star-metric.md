@@ -34,6 +34,14 @@ Two parts, in two files, with two owners.
 
 A number that must not be public (revenue in `krishanraja/mindmake`, client contract values, personal money) stays out of the repository: the blocks state the metric and the urgency, write `target: private` and percentages of the week's target, and the absolute figures live with the private owner named in the block.
 
+## What sits above the number
+
+The order, top to bottom (Ruling, Krish, 2026-12-24): his Ikigai; then his goals, which are big, dated and tied to the Ikigai; then each repository's North Star and its number; then the vision, which is the picture in words of the day that North Star is met; then judgement, taste and standards, which are the detail. A lower level never overrules a higher one.
+
+Every North Star file says what it serves in one plain line that starts `Serves:` at the start of a line, near the top of the file and outside the number block. The line names the goal the repository helps and the Ikigai line behind it. It may be followed by one line that starts `Job:` and says what the repository is there to do. His goals have one home, the goal ladder in Control Center `docs/KRISH.md`. internal-auditor checks the `Serves:` line.
+
+The record, and how this order sits beside the older rules on which file wins, is `docs/proposals/2026-12-25-ikigai-above-every-north-star.md`.
+
 ## Ladder shapes
 
 - **front-loaded** (the default): value(week i of n) = seed x (target / seed) ^ ((i / (n - 1)) ^ 0.6). Fastest growth now, from the small base, easing to about +20% a week near the deadline.
@@ -56,6 +64,8 @@ Computed each week from the current value against this week's ladder target.
 The name beside each level is what a line shows a person. Since 2026-12-25 the names beside U2 to U5 supersede "behind", "well behind", "far behind" and "stalled". No new line names a level the old way, and a line that still does is rewritten the next time its writer runs. A U4 with no reading is named by its cause instead: "not measured yet", or "the reading is old" when the reading is more than 7 days old (an engine's gap line keeps `not measured, U4`, Engines rule 1). The levels, when each applies, the state comment and every `urgency_reason` are unchanged (Ruling, Krish, 2026-12-25; docs/proposals/2026-12-25-plain-words-about-numbers.md, which says which words are his and which are the session's reading of them).
 
 Control Center pushes Krish about a U5 only for a repository on the mission or the priority ladder; any other repository keeps its U5 in Control Center's numbers and is never pushed (Ruling, Krish, 2026-11-14). A number never measured stays U4 past its deadline, "not measured, and its deadline has passed", and never becomes U5 by the calendar alone.
+
+A product that is autonomous and opportunistic only (named in `skills/krish-principles/references/who-krish-is.md`, section 7) keeps its number, its level and its work in its own repository. It is off the priority ladder, so what the table above brings to Krish or to the strategist (the daily push, the place in the daily move, the three plays, the council and the weekly question) does not happen for it, or for its growth repository, unless that section's exceptions apply (Ruling, Krish, 2026-12-24; docs/proposals/2026-12-25-ikigai-above-every-north-star.md).
 
 Milestones: U2 with more than 8 weeks left, U3 with 4 to 8, U4 with 1 to 4, U5 inside the final week or overdue. A countdown is on target only at or below the ladder value.
 

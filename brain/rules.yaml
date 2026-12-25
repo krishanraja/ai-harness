@@ -33,11 +33,12 @@ contract_rules:
     status: live
   - id: who-krish-is.mindmake-the-mission-and
     file: contract/krish-operating-contract.md
-    text_sha: "24380d87410f"
+    text_sha: "653e279e3e08"
     first_seen: "2026-10-05"
     source:
-      kind: ruling
-      ref: "b2db7d6a717b"
+      kind: proposal
+      ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
+      sha256: "9F582F20DB1DFD408043A3A49326E1811BE60096A48E3E4FE64D228823E765CF"
     history:
       - text_sha: "8df6b922b4eb"
         valid_until: "2026-10-06"
@@ -49,6 +50,11 @@ contract_rules:
         source:
           kind: ruling
           ref: "db5cd4c3bd10"
+      - text_sha: "24380d87410f"
+        valid_until: "2026-12-25"
+        source:
+          kind: ruling
+          ref: "b2db7d6a717b"
     status: live
   - id: who-krish-is.the-ikigai-s-twelve
     file: contract/krish-operating-contract.md
@@ -3688,12 +3694,12 @@ skill_sections:
   - id: krish-principles.who-krish-is
     file: skills/krish-principles/SKILL.md
     heading: "Who Krish is"
-    text_sha: "9a8e692c27de"
+    text_sha: "f7c2879e0100"
     first_seen: "2026-10-05"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-24-ikigai-v5.md"
-      sha256: "79BA3731CF634DE5B5EE775493E84A4F48D945CA8CC2A2F9AC82AE261667E0F5"
+      ref: "docs/proposals/2026-12-25-ikigai-above-every-north-star.md"
+      sha256: "9F582F20DB1DFD408043A3A49326E1811BE60096A48E3E4FE64D228823E765CF"
     history:
       - text_sha: "d06d8a102719"
         valid_until: "2026-10-06"
@@ -3716,6 +3722,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-24-registry-and-neighbours.md"
           sha256: "C41A24EC1C9622344F92205285CFFE25D59B700E536FC946FE702555BBC2DE58"
+      - text_sha: "9a8e692c27de"
+        valid_until: "2026-12-25"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-24-ikigai-v5.md"
+          sha256: "79BA3731CF634DE5B5EE775493E84A4F48D945CA8CC2A2F9AC82AE261667E0F5"
     status: live
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
