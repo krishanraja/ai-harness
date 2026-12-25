@@ -3762,12 +3762,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "a8f5f15fc95a"
+    text_sha: "23fbbc0055d5"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-04-powershell-only.md"
-      sha256: "4674811154081D39FE1FC42CD314C1AED4AE0FF1ECB609362745B4103230DBC5"
+      ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
+      sha256: "F628E6EC006518FDC35F74B9091859488661DE2012C2A37D989812DFF27006B8"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3784,6 +3784,11 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-29-working-with-krish.md"
+      - text_sha: "a8f5f15fc95a"
+        valid_until: "2026-12-25"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-04-powershell-only.md"
     status: live
   - id: krish-principles.stability-tags
     file: skills/krish-principles/SKILL.md
