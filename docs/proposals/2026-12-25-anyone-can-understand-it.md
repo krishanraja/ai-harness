@@ -69,7 +69,7 @@ He had already said in the same session: "Don't make me have to hire a translato
 
 ## Where a plainer line could have changed the meaning
 
-- **Music and football** stay protected until Mindmake runs without him, in the same word as before.
+- **Music and football** stay protected until Mindmake runs without him. The line says "stay protected from work until then", because a stranger would ask what they are protected from.
 - **"Consents with dated quotes"** is now "permissions on record, each with a dated quote". The proof asked for is the same.
 - **"No correction is given twice in a week across the fleet"** is now "no correction has to be given twice in one week, in any of his projects". It still covers every project.
 - **What each smaller product is**, a few words after its name, comes from that product's own North Star file.
@@ -77,7 +77,7 @@ He had already said in the same session: "Don't make me have to hire a translato
 
 ## Beside the rules already there
 
-- **Route evidence** (`contract/skill-routing-contract.md`, "Required route evidence") still names exact skills, sources and versions. It is a record, so the new rule leaves its names alone and asks only that it comes after the plain sentences.
+- **"Truth and freshness"** (`contract/krish-operating-contract.md`) and **"Required route evidence"** (`contract/skill-routing-contract.md`) still ask for exact sources, versions, retrieval times and skill names. Those are records, so the new rule leaves every one of them as it is. It asks only that the plain sentence comes first and the record after it.
 
 - **"No AI-cliché rhetoric"** stays. The new point sits above it and covers more: a sentence can avoid every cliché and still make no sense to a stranger.
 - **`krish-voice`** still decides how his published words sound. Those words must also pass this test.

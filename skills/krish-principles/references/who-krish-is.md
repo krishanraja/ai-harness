@@ -77,9 +77,11 @@ How to pass the test:
   comes first, and "we call it their Brain" comes after it, if the name is needed at all.
 - Leave out our own shorthand: code names, session names, repository names, file names, ids,
   level codes such as U4, and names for parts of our own system. Say what the thing does.
-- One exception: a record that must name exact skills, sources and versions, such as the route
-  evidence in `contract/skill-routing-contract.md`, keeps every exact name. Put that record
-  after the plain sentences, and never in their place.
+- The records that other rules ask for keep every exact name, and this rule changes none of
+  them: the source, version and retrieval time beside a fact
+  (`contract/krish-operating-contract.md`, "Truth and freshness"), the skills and checks used
+  (`contract/skill-routing-contract.md`, "Required route evidence"), and commit lines. Write
+  the plain sentence first and put the record after it.
 - No clever lines, no wordplay, no "not this but that", and no sentence squeezed into a title.
 - Give a number its meaning. "40 leaders a week", never "40 on the ladder".
 

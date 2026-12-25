@@ -83,7 +83,7 @@ By October 2031 Mindmake is worth a very large amount, whether he sells it or ke
 
 By October 2031. Ikigai: "What the company is worth, sold or held."
 
-By October 2031 Mindmake is one of a group of companies that Krish controls. Four smaller products run by themselves and pay their own way, or are paused because he said so: Heartside (gifts for dog owners), Full Time (a football show), Legibility (product facts for AI tools) and Pulse (a daily number about demand for part-time leaders). AI starts and runs new companies inside limits he sets. He owns his name, his book, his method, his voice and his own AI assistant, and they last longer than any one product. Once Mindmake runs without him, he is interested in music, football, media and backing young talent. He has not decided on any of them, so nothing starts. The time he keeps for music and football stays protected until then (Krish, 2026-12-25).
+By October 2031 Mindmake is one of a group of companies that Krish controls. Four smaller products run by themselves and pay their own way, or are paused because he said so: Heartside (gifts for dog owners), Full Time (a football show), Legibility (product facts for AI tools) and Pulse (a daily number about demand for part-time leaders). AI starts and runs new companies inside limits he sets. He owns his name, his book, his method, his voice and his own AI assistant, and they last longer than any one product. Once Mindmake runs without him, he is interested in music, football, media and backing young talent. He has not decided on any of them, so nothing starts, and music and football stay protected from work until then (Krish, 2026-12-25).
 
 | By | Step | What is true | How we know |
 |---|---|---|---|
