@@ -17,7 +17,7 @@ He had been sent one open question on his actions list instead of being asked. H
 | The steps on the way | "Get there four years early": the December 2027 steps stay at full size | The three December 2027 steps, now marked as his numbers |
 | New ways to earn; the wealth goal's start; the order money goes in | Answered | Private. Control Center and his finance repository |
 | A number that misses its date | "Keep it, new date" | `contract/north-star-metric.md`, "When a date passes" |
-| Numbers for the five repositories without one: software-qa, mindmake-kits, mindmake-brain-onboarding, higgsfield-generator and sendlinks | Yes to the drafts for the first four; for sendlinks "1, leading to 2" (typed) | Each repository's own North Star file. A repository with a number is in use, so the three the map did not place are placed in `state/fleet.yaml`, and `capabilities.md` is rendered from it |
+| Numbers for the five repositories without one: software-qa, mindmake-kits, mindmake-brain-onboarding, higgsfield-generator and sendlinks | Yes to the drafts for the first four; for sendlinks "1, leading to 2" (typed) | Each repository's own North Star file. The map of who calls what (`state/fleet.yaml`) is unchanged: he was asked about their numbers, not about the map |
 | His name or Mindmake's | "You and Mindmake together" | who-krish-is, section 8 |
 | A partner who owns the selling | "Look, but never wait" | who-krish-is, sections 1 and 2 |
 | Jobs AI should take off him first | All four offered | ai-observatory and ai-agent-eval |
@@ -52,7 +52,6 @@ Which job it serves: "Organise the mundane". It pays inside ninety days by freei
 - "Four years early" makes the December 2027 step equal to the 2031 size for two goals. The five-year words therefore say "more than", and the count keeps growing after 2027.
 - "When a date passes": the 13 weeks, the new weekly steps, the number never shrinking and the missed date staying on record were all in the option he picked. Leaving out paused numbers and personal and family repositories, starting the steps on the next Monday, and showing him a number that has missed two dates are the session's.
 - The June 2027 steps are still drafts and still say so.
-- Placing higgsfield-generator, mindmake-kits and mindmake-brain-onboarding on the map follows from his yes to their numbers. He was not asked about the map itself. Before this, two of them read "No caller found" and one was missing, so no session could find them. What each does and how it is called was read from its own `AGENTS.md` and `README.md` on 25 December 2026. Placing one starts no work and spends nothing.
 
 ## What it replaces
 
@@ -63,7 +62,6 @@ Which job it serves: "Organise the mundane". It pays inside ninety days by freei
 | "Once a week Krish is asked to change the plan or change the target" | Stands, and never suggests a smaller target |
 | "A missed date stays visible" | Stands. The line under the number block keeps it |
 | Sizes marked "proposed" on 25 December | Replaced by his numbers where he answered. `state/goals.yaml` is the source, and `goals.md` is rendered from it in the same commit |
-| "No caller found" for higgsfield-generator and mindmake-kits in `state/fleet.yaml` | Replaced by their rows. That line said nobody had looked for a use yet. It was never a ruling that they stay out |
 
 ## What did not change
 
