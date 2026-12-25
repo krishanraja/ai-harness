@@ -4,7 +4,9 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-12-21
 
-Serves: Ikigai rule 8 and the purpose's "see what is coming before it is obvious", through attention handed back: every correction learned once frees Krish's hours for taste, rooms and the passions rule 8 protects.
+Serves: the goal "The company runs without him" in Krish's goals (ai-harness `state/goals.yaml`), and through it Ikigai rule 8 and the purpose's "see what is coming before it is obvious", through attention handed back: every correction learned once frees Krish's hours for taste, rooms and the passions rule 8 protects.
+
+Job: teach every AI that works for Krish the same rules, his Ikigai and his goals, so he never corrects the same thing twice.
 
 > By 15 February 2027, no AI working for Krish, in any client or repository, needs the same correction twice: every ruling is learned once, shipped everywhere and proven by a canary.
 >
