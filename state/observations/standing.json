@@ -140,9 +140,8 @@
     "klass": "heartbeat",
     "subject": "harness-sync-lorimer",
     "first_seen": "2026-09-09",
-    "open": false,
-    "reopened": "2026-11-14",
-    "closed_at": "2026-12-23"
+    "open": true,
+    "reopened": "2026-12-25"
   },
   "heartbeat:harness-sync-surface": {
     "klass": "heartbeat",
@@ -444,6 +443,12 @@
     "klass": "freshness",
     "subject": "ugc-avatar",
     "first_seen": "2026-12-16",
+    "open": true
+  },
+  "freshness:tool-router": {
+    "klass": "freshness",
+    "subject": "tool-router",
+    "first_seen": "2026-12-25",
     "open": true
   }
 }
