@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- a skill optimiser is built, reviewed once and has never called a model. `scripts/skill-optimiser.mjs` puts one skill's behaviour cases into fixed splits by a hash of each case's id, lets GEPA propose an edit, and accepts it only when it beats the current text on held-out cases in every pairing of two runs of each; otherwise it says not proven. Review found two blockers, both closed: one comparison could accept on a judge's good run, and GEPA's model command could start with no flag and no cap. SkillOpt's trainer is now refused because it has no dollar cap. It never edits `skills/`, no workflow runs it, and its costs are unknown. It moves nothing on the North Star number, which is still unmeasured; the miner remains the first job. (2026-12-25)
 - `docs/QUALITY_MANUAL.md` gives each live part of the harness its bar, check, judge and last result, and the README lists every current document. Every pull request now fails when a skill has fewer cases than the quality standard asks for, or when the manual names a command that has moved. A pull request that changes a skill and no case is named in its summary and still passes. (2026-12-24)
 - The Codex post-fix route now calls for verification-loop. On v2026.12.12.2 it matched once in three attempts. A fresh client result is still needed. The miner remains blocked and the week of 14 December is unmeasured. (2026-12-23)
 - the banned font list and its exception test are in krish-design, and any repository can call one shared check that fails a pull request adding a banned font. (2026-12-23)
@@ -37,6 +38,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-25 the fleet had 919 behaviour cases and no way to show that a proposed skill edit is better before it ships.
 - 2026-12-24 the harness validator counts cases skill by skill from a list kept by hand, and `tool-router` was never on it. The release design, capture, repository administration and steward pages also described behaviour the code had left behind.
 - 2026-12-23 The release and recovery guide separates installed files, client results and job clocks. Private receipt checks identify gaps without reading sessions or advancing a cursor. The Codex helper handles paths with spaces here. Fleet copies remain unchanged.
 - 2026-12-23 Krish banned Instrument Serif and the common AI fonts, kept room for a common font used in an uncommon way, and ruled that ventures must not look alike.
@@ -53,13 +55,13 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-24): Check verification-trigger-005 with positive 001 and negative 013 on the PC that runs `codex-current`, after confirming the new Codex installation and adapter. Keep the old attempts and interrupted run intact.
+- Next (2026-12-25): run the one capped run Krish approved on 2026-12-25 (docs/proposals/2026-12-25-skill-optimiser.md: verification-loop, GEPA, 14.50 US dollars at worst, all held by the tool's ledger) on a machine with PowerShell 7 and the Claude client, since a cloud session has neither.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`); both still undecided on 2026-12-23.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-24): holds.
+- North Star check (2026-12-25): holds.
 
 ## Read next
 
