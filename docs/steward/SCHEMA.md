@@ -60,6 +60,8 @@ Rules the validator enforces:
   as "production readback" are allowed.
 - Under 200 lines: 199 at most, as `wc -l` counts them. No em dash anywhere in
   the file.
+- A warning, never a failure: the North Star state line uses a level name
+  retired on 2026-12-25 (`contract/north-star-metric.md`, Urgency).
 
 ### Body (seven H2 sections, this order, these exact headings)
 

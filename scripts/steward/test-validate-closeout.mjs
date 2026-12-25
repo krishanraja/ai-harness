@@ -84,6 +84,21 @@ try {
   assert.match(run().stderr, /more than one "North Star check" line/)
   put('NOW.md', now(head, '2026-10-22')); g('commit', '-qam', 'Fix')
 
+  // The level names retired on 2026-12-25 are a warning, never a failure, and only where the state line names a level.
+  const stated = (words) => now(head, '2026-10-22').replace('Building.\n', `<!-- north-star-state {"urgency":5,"urgency_reason":"U5, stalled"} --> **North Star number: ${words}.** Sales: 0.\n\n- the draft queue stalled for a day.\n`)
+  const passing = ['U5, needs a new route', 'U4, a long way to go', 'U4, not measured yet', 'U3, part way', 'U2, nearly there', 'U1, on pace', 'U2, behind by 3']
+  for (const words of passing) {
+    put('NOW.md', stated(words)); const got = run()
+    assert.equal(got.status, 0, got.stderr); assert.equal(got.stderr, '', words)
+  }
+  for (const [words, old] of [['U5, stalled', 'stalled'], ['U4, far behind', 'far behind'], ['U3, well behind', 'well behind'], ['U2, behind', 'behind']]) {
+    put('NOW.md', stated(words)); const got = run()
+    assert.equal(got.status, 0, `"${words}" is a warning, never a failure: ${got.stderr}`)
+    assert.match(got.stderr, new RegExp(`^warning: NOW\\.md: the state line at line \\d+ uses the retired name "${old}" for ${words.slice(0, 2)}\\.`))
+    assert.doesNotMatch(got.stderr, /^- /m, 'the workflow reads "- " lines as failures')
+  }
+  put('NOW.md', now(head, '2026-10-22'))
+
   // A run that moves as_of and leaves the heading's date fails, so the digest it reads names both
   // (internal-auditor's nightly run went to the fallback on this, 2026-12-22).
   put('NOW.md', now(head, '2026-10-22').replace('as_of: 2026-10-22', 'as_of: 2026-10-23'))
@@ -136,4 +151,4 @@ try {
   assert.equal(run('--fleet', fleetPath, '--repo', 'X-OLD').status, 0, 'the name finds it, ignoring case')
   assert.match(run('--fleet', fleetPath, '--repo', 'someone-else').stderr, /no entry named "someone-else"/)
 } finally { rmSync(dir, { recursive: true, force: true }) }
-console.log('STEWARD CLOSEOUT OK: session freshness, automation ignored, one North Star check line, folded closeout notes the only deletion, notes no script folds named with their rule, North Star never steward-written, renamed repositories found by alias')
+console.log('STEWARD CLOSEOUT OK: session freshness, automation ignored, one North Star check line, retired level names warned and never failed, folded closeout notes the only deletion, notes no script folds named with their rule, North Star never steward-written, renamed repositories found by alias')

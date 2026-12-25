@@ -6,7 +6,7 @@
  * NOW.md changes. No network, no ledger: every row is synthetic.
  */
 
-import { measure, writeState, mondayOf, readNumber, urgencyOf, aiHistoryAt, readCorrectionInputs, priorReadings, SOURCE } from './north-star.mjs'
+import { measure, writeState, mondayOf, readNumber, urgencyOf, aiHistoryAt, readCorrectionInputs, priorReadings, SOURCE, URGENCY_LABEL } from './north-star.mjs'
 import { isTasteReading } from './propose.mjs'
 import { toEnvelope } from './mine-sessions.mjs'
 import { toObservation, envelopeSha } from './import-harness-events.mjs'
@@ -120,7 +120,16 @@ const fixed = writeState(stale, real, { asOf: '2026-11-29', number, history })
 const s4 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(fixed)[1])
 test('a measured week replaces a stale target, urgency and "not measured" reason: 29 against 3 after 21 against 8 is U5',
   s4.week_target === 3 && s4.urgency === 5 && !/not measured/.test(s4.urgency_reason) && /two weeks running/.test(s4.urgency_reason))
-test('the sentence says U5 and the week\'s target', fixed.includes('**North Star number: U5, stalled.**') && fixed.includes('29 in the week of 2026-11-16 against a target of 3 that week'))
+test('the sentence says U5 and the week\'s target', fixed.includes('**North Star number: U5, needs a new route.**') && fixed.includes('29 in the week of 2026-11-16 against a target of 3 that week'))
+test('a line off pace says the distance, then why, then where the next step is (contract, Every document pushes, point 6)',
+  /against a target of 3 that week, 26 over it \(.*two weeks running.* The step that moves it most is the Next line below\.$/m.test(fixed))
+const upward = writeState(stale, { ...real, current: 2 }, { asOf: '2026-11-29', number: { ...number, direction: 'up' } })
+test('a number that should rise says how far short it is', upward.includes('**North Star number: U3, part way.**') && upward.includes('2 in the week of 2026-11-16 against a target of 3 that week, 1 short of it'))
+const onPace = writeState(stale, { ...real, current: 3 }, { asOf: '2026-11-29', number })
+test('a line on pace has no distance and no pointer', onPace.includes('**North Star number: U1, on pace.**') && !/over it|short of it|Next line/.test(onPace))
+const contractRows = [...readFileSync(new URL('../contract/north-star-metric.md', import.meta.url), 'utf8').matchAll(/^\| U([1-5]), ([^|]+?) \|/gm)].map((m) => [m[1], m[2]])
+test('the names beside the levels are the contract table\'s own, word for word', contractRows.length === 5 && JSON.stringify(Object.fromEntries(contractRows)) === JSON.stringify(URGENCY_LABEL))
+test('no level name grades him or the work', !Object.values(URGENCY_LABEL).some((name) => /behind|stalled|failing|recovery/.test(name)))
 test('the corrected line is left alone the next night', writeState(fixed, real, { asOf: '2026-11-30', number, history }) === fixed)
 test('29 against 3 with no earlier week on file is U4, under 40%',
   urgencyOf(number, real, { today: '2026-11-29' }).urgency === 4)
