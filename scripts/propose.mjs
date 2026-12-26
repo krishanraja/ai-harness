@@ -20,6 +20,8 @@
  *     stale period, never nightly.
  *   - One slot is always kept for consolidation, so the brain gets leaner as
  *     well as smarter.
+ *   - A candidate whose change request is open, or was closed without merging,
+ *     is not offered again until the evidence behind it has doubled.
  *   - The top candidates are shown in full; everything else is a count.
  *
  * Every number comes from contract/learning-policy.yaml.
@@ -32,7 +34,9 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
-import { rulingKey, splitLegacyQuote, normaliseSubject } from './lib/observe-parse.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
+import { rulingKey, splitLegacyQuote, normaliseSubject, stripGluedTrailers } from './lib/observe-parse.mjs'
+import { EVIDENCE_KEY, REOPEN_AT, changeHistory, holding } from './lib/change-memory.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const sha = (s) => createHash('sha256').update(String(s), 'utf8').digest('hex')
@@ -42,24 +46,35 @@ export function loadPolicy(root = HARNESS) {
   return parseYaml(readFileSync(join(root, 'contract/learning-policy.yaml'), 'utf8'))
 }
 
-export function loadLedger(root = HARNESS) {
+export function loadLedger(root = HARNESS, { onMalformed } = {}) {
   const dir = join(root, 'state/observations')
   const rows = []
   for (const f of existsSync(dir) ? readdirSync(dir).sort() : []) {
     if (!f.endsWith('.jsonl')) continue
-    for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(join(dir, f)))
+    for (const line of text.split('\n')) {
       if (!line.trim()) continue
-      try { rows.push(JSON.parse(line)) } catch { /* a malformed line is not a reason to stop */ }
+      // Callers measuring coverage need to know about a gap. Never send
+      // ledger text or a JSON parse error into a public report.
+      try { rows.push(evidenceJson(line)) } catch { onMalformed?.() }
     }
   }
   return rows
 }
 
+/** The log of steward pull requests, which says what has already been asked. */
+export function loadProposals(root = HARNESS) {
+  const path = join(root, 'brain/proposals.jsonl')
+  if (!existsSync(path)) return []
+  return readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).flatMap((l) => { try { return [JSON.parse(l)] } catch { return [] } })
+}
+
 const when = (r) => r.seen_at || r.dated || ''
 
 /**
- * Rulings deduped by text and split where old rows joined two. A ruling already
- * seen before the window never re-qualifies on cadence.
+ * Rulings deduped by text, split where old rows joined two and trimmed where a
+ * commit trailer was joined on. A ruling already seen before the window never
+ * re-qualifies on cadence.
  */
 export function normaliseRulings(windowRows, priorRows) {
   const priorKeys = new Set()
@@ -72,7 +87,7 @@ export function normaliseRulings(windowRows, priorRows) {
   const seen = new Set()
   for (const r of windowRows) {
     if (r.class !== 'ruling') continue
-    const parts = r.ruling_key ? [{ quote: r.quote, dated: r.dated }] : splitLegacyQuote(r.quote).map((p, i) => ({ quote: p.quote, dated: i === 0 ? r.dated : (p.dated || r.dated) }))
+    const parts = r.ruling_key ? [{ quote: stripGluedTrailers(r.quote), dated: r.dated }] : splitLegacyQuote(r.quote).map((p, i) => ({ quote: p.quote, dated: i === 0 ? r.dated : (p.dated || r.dated) }))
     for (const p of parts) {
       const key = rulingKey(p.quote, p.dated)
       if (priorKeys.has(key) || seen.has(key)) continue
@@ -192,7 +207,10 @@ export function standingCandidates(standing, { cutoff, today, policy, rows }) {
       type: e.reopened ? 'ineffective-change' : 'standing-condition',
       title: `${e.klass === '*' ? 'audit' : e.klass}: ${e.subject}`,
       reason: e.reopened ? `closed, then reopened on ${e.reopened}` : fresh ? `opened ${e.first_seen}` : `standing since ${e.first_seen} (${age} days)`,
-      standing_key: key,
+      standing_key: key, opened,
+      // Its size is how long it has stood open. A first period counts whole, so a
+      // finding asked about in its first week is not twice as old a week later.
+      measured: Math.max(stale, days(opened, today)),
       evidence: evidence.length ? evidence : [{ id: key, repo: 'ai-harness', dated: e.first_seen, quote: e.detail || e.subject }],
     })
   }
@@ -235,7 +253,9 @@ export function consolidationCandidates(root, policy, { standing = {}, today }) 
     out.push({
       type: 'consolidation', title: `${dupes.length} near-duplicate sentence(s) between always-on text and skills`,
       reason: 'always-on text repeated in a skill costs every session twice',
-      evidence: dupes.slice(0, 5).map((d, i) => ({ id: `dup-${i + 1}`, repo: 'ai-harness', dated: today, quote: `${d.a} ~ ${d.b}: ${d.s.slice(0, 200)}` })),
+      measured: dupes.length,
+      // Named by its content. A position in the list would name another sentence next week.
+      evidence: dupes.slice(0, 5).map((d) => ({ id: `dup-${sha(`${d.a}|${d.b}|${d.s}`).slice(0, 10)}`, repo: 'ai-harness', dated: today, quote: `${d.a} ~ ${d.b}: ${d.s.slice(0, 200)}` })),
     })
   }
 
@@ -244,6 +264,7 @@ export function consolidationCandidates(root, policy, { standing = {}, today }) 
     out.push({
       type: 'consolidation', title: `compress ${over.length} over-budget skill description(s)`,
       reason: 'descriptions are loaded into every session; exclusions at the end are what truncation removes first',
+      measured: over.length,
       evidence: over.map((e) => ({ id: `description-budget:${e.subject}`, repo: 'ai-harness', dated: e.first_seen, quote: e.subject })),
     })
   }
@@ -260,6 +281,7 @@ export function consolidationCandidates(root, policy, { standing = {}, today }) 
       out.push({
         type: 'consolidation', title: `${idle.length} skill chapter(s) never cited in ${num(c.uncited_days, 60)}+ days`,
         reason: 'a chapter nothing reaches for is a candidate to compress or move to a reference; never cited is not the same as dead, so check exposure first',
+        measured: idle.length,
         evidence: idle.slice(0, 8).map((e) => ({ id: e.id, repo: 'ai-harness', dated: e.first_seen, quote: `${e.id} (${e.file})` })),
       })
     }
@@ -289,7 +311,60 @@ export function tasteKey(r) {
 }
 export const isTasteReading = (r) => /^inbox:taste-ledger:\d{4}-\d{2}-\d{2}:reading$/.test(String(r?.evidence || ''))
 
-export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, all = false, ctx = scopeContext(root, rows) }) {
+// memory
+/** What a request is remembered by: the finding itself where there is one, otherwise the records it rests on. */
+const evidenceKeys = (c) => [...new Set((c.standing_key ? [c.standing_key] : c.evidence.map((e) => e.id)).map((k) => (EVIDENCE_KEY.test(k) ? k : `key-${sha(k).slice(0, 10)}`)))]
+
+/**
+ * The earlier change requests that hold a candidate back, or none.
+ *
+ * A candidate's id is a fingerprint of this week's rows, and the brief reads
+ * one week, so the same pattern has a new id every week, also when it has only
+ * lost a row. Two requests mean the same when they are of one type and rest on
+ * the same finding, share a record, or would have joined one cluster by their
+ * words. Taste-ledger rows share one sentence, so for them only the slug and
+ * the skill count.
+ *
+ * A held candidate returns when its evidence has doubled. For Krish's own
+ * words that is as many new records, over any number of weeks, as were
+ * refused: each time he says it again counts. For what the machinery reports
+ * it is twice the size, because the same condition writes new rows every week.
+ */
+export function answeredBefore(c, history, { rows, policy }) {
+  const byId = new Map(rows.map((r) => [r.id, r]))
+  const keys = c.evidence_keys
+  const mine = keys.map((k) => byId.get(k)).filter(Boolean)
+  const clustered = Object.values(TYPE_OF).includes(c.type)
+  /** Would a row have joined this group, had they been seen in one week? */
+  const joining = (group) => {
+    const taste = group.map(tasteKey).find(Boolean) || null
+    const all = new Set(group.flatMap((r) => [...words(r.quote)]))
+    return (r) => (taste || tasteKey(r) ? tasteKey(r) === taste : jaccard(all, words(r.quote)) > num(policy.cluster_jaccard, 0.35))
+  }
+  const by = holding(history, (e) => {
+    if (e.candidate?.split(':')[0] !== c.type) return false
+    if (!e.evidence) return e.candidate === c.id
+    // A finding that closed and opened again since is a new fact.
+    if (c.standing_key) return e.evidence.includes(keys[0]) && String(e.opened_at).slice(0, 10) >= c.opened
+    if (e.evidence.some((k) => keys.includes(k))) return true
+    if (!clustered) return false
+    const theirs = e.evidence.map((k) => byId.get(k)).filter(Boolean)
+    return theirs.length > 0 && mine.some(joining(theirs))
+  })
+  if (!by.length || by.some((e) => e.event === 'opened') || by.some((e) => !e.evidence)) return by
+  const direct = (policy.thresholds?.direct_classes || []).map((k) => TYPE_OF[k])
+  if (!direct.includes(c.type)) return c.measured >= REOPEN_AT * Math.max(...by.map((e) => e.measured ?? e.evidence.length)) ? [] : by
+  const refused = new Set(by.flatMap((e) => e.evidence))
+  const since = String(by.at(-1).opened_at).slice(0, 10)
+  const later = rows.filter((r) => when(r) >= since)
+  const joins = joining(mine)
+  const said = [...normaliseRulings(later, rows.filter((r) => when(r) < since)), ...later.filter((r) => r.class !== 'ruling' && !isTasteReading(r))]
+    .filter((r) => TYPE_OF[r.class] === c.type && joins(r))
+  const fresh = new Set([...keys, ...said.map((r) => r.id)].filter((k) => !refused.has(k)))
+  return refused.size + fresh.size >= REOPEN_AT * refused.size ? [] : by
+}
+
+export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, all = false, ctx = scopeContext(root, rows), proposals = loadProposals(root) }) {
   const inWindow = (r) => all || when(r) >= cutoff
   const windowRows = rows.filter((r) => inWindow(r) && !isTasteReading(r))
   const priorRows = all ? [] : rows.filter((r) => !inWindow(r))
@@ -327,7 +402,7 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
     }
     candidates.push({
       type, title: c.rows[0].quote.slice(0, 120), reason: e.reason,
-      repos: [...new Set(c.rows.map((r) => r.repo))],
+      repos: [...new Set(c.rows.map((r) => r.repo))], measured: uniqueEpisodes.length,
       evidence: c.rows.map((r) => ({ id: r.id, repo: r.repo, dated: r.dated || r.seen_at, quote: r.quote, url: r.url || null })),
     })
   }
@@ -341,6 +416,12 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
   for (const c of [...candidates, ...consolidation]) {
     c.id = `${c.type}:${sha(c.evidence.map((e) => `${e.id}:${sha(e.quote)}`).sort().join(',')).slice(0, 10)}`
     c.priority = PRIORITY[c.type] || 9
+    c.evidence_keys = evidenceKeys(c)
+  }
+  const history = changeHistory(proposals)
+  let held = 0
+  for (const list of [candidates, consolidation]) {
+    for (let i = list.length - 1; i >= 0; i--) if (answeredBefore(list[i], history, { rows, policy }).length) { list.splice(i, 1); held++ }
   }
   candidates.sort((a, b) => a.priority - b.priority || b.evidence.length - a.evidence.length)
   const top = num(policy.brief_top, 6)
@@ -349,11 +430,11 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
   const rest = [...candidates.slice(top - keepConsolidation), ...consolidation.slice(keepConsolidation)]
   const restCounts = {}
   for (const c of rest) restCounts[c.type] = (restCounts[c.type] || 0) + 1
-  return { windowRows, chosen, restCounts, local, below, carried, standing, repositoryCandidates }
+  return { windowRows, chosen, restCounts, local, below, carried, held, standing, repositoryCandidates }
 }
 
 // brief
-export function renderBrief({ chosen, restCounts, local, below, carried = 0, windowRows }, { today, cutoff, all, intent = [] }) {
+export function renderBrief({ chosen, restCounts, local, below, carried = 0, held = 0, windowRows }, { today, cutoff, all, intent = [] }) {
   const out = []
   const p = (s = '') => out.push(s)
   p(`# Weekly proposal brief, ${today}`)
@@ -389,10 +470,11 @@ export function renderBrief({ chosen, restCounts, local, below, carried = 0, win
   const counts = Object.entries(restCounts)
   const localCounts = Object.entries(local)
   const belowCounts = Object.entries(below)
-  if (counts.length || localCounts.length || belowCounts.length || carried) {
+  if (counts.length || localCounts.length || belowCounts.length || carried || held) {
     p('## Counted, not shown')
     p()
     if (carried) p(`- Rulings already carried by the ai-harness commit that made them: ${carried}.`)
+    if (held) p(`- Candidates already asked in a change request that is open or was closed without merging, and the evidence behind them has not doubled since: ${held}.`)
     if (counts.length) p(`- Also eligible, outside the top: ${counts.map(([k, v]) => `${v} ${k}`).join(', ')}.`)
     if (localCounts.length) p(`- Rulings that stayed local to their product: ${localCounts.map(([k, v]) => `${k} ${v}`).join(', ')}.`)
     if (belowCounts.length) p(`- Below the bar: ${belowCounts.map(([k, v]) => `${v} ${k}`).join(', ')}.`)
@@ -422,7 +504,7 @@ if (isMain) {
   const jsonPath = flag('--json')
   if (jsonPath) {
     mkdirSync(dirname(resolve(jsonPath)), { recursive: true })
-    writeFileSync(jsonPath, JSON.stringify({ generated: today, window: { from: all ? null : cutoff, to: today }, intent, candidates: result.chosen, repository_candidates: result.repositoryCandidates, counted: result.restCounts, local: result.local, below: result.below, carried: result.carried }, null, 2) + '\n')
+    writeFileSync(jsonPath, JSON.stringify({ generated: today, window: { from: all ? null : cutoff, to: today }, intent, candidates: result.chosen, repository_candidates: result.repositoryCandidates, counted: result.restCounts, local: result.local, below: result.below, carried: result.carried, held: result.held }, null, 2) + '\n')
   }
   process.stdout.write(text)
   console.log(`\nSummary: ${result.windowRows.length} observations, ${result.chosen.length} shown, ${Object.values(result.restCounts).reduce((a, b) => a + b, 0)} more eligible, ${Object.values(result.local).reduce((a, b) => a + b, 0)} local rulings.`)

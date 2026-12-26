@@ -105,7 +105,7 @@ Use current canonical names exactly when current first-party evidence confirms t
 **Dead names. Never use one as a live offer or venture:** Mindmaker, Mindmaker Live, The Money of AI, Built with AI, Paid, Built, Techonomic, Builder Economy, inspect.the.build, Newsflash, Plinth, The Teardown, The Handover, The Signal Session, The Revenue Architecture, The AI Immersion, AI Decision Cohort, AdFixus, Meliora, Amperity, OnAlert, gutted, Merciless. Their history and contacts stay queryable; only the offer is gone. A verbatim quote is never edited, so a quote may still say Mindmaker.
 Daily Briefing.
 
-Legibility left the dead list on 2026-10-05: it is a live portfolio product on Krish's priority ladder (Ruling, Krish, 2026-10-05). Plinth, its earlier name, stays dead.
+Legibility left the dead list on 2026-10-05: it is a live portfolio product (Ruling, Krish, 2026-10-05), and since 2026-12-24 it is off his priority ladder and runs on its own (`krish-principles`, `references/who-krish-is.md`, section 7; docs/proposals/2026-12-25-ikigai-above-every-north-star.md). Plinth, its earlier name, stays dead.
 
 follow.the.money left the dead list on 2026-10-06: it is a live channel of the publication, on Mondays (Ruling, Krish, 2026-10-06).
 

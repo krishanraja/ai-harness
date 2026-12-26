@@ -20,23 +20,29 @@ function Get-OrdinalSortedStrings {
 }
 
 function Get-OrdinalSortedFiles {
-    param(
-        [string]$DirectoryPath,
-        [switch]$Force
-    )
+    param([string]$DirectoryPath)
 
-    $items = $(if ($Force) {
-        Get-ChildItem -LiteralPath $DirectoryPath -Recurse -File -Force
-    } else {
-        Get-ChildItem -LiteralPath $DirectoryPath -Recurse -File
+    # Hash and ship the same files, including tracked dotfiles. Never follow
+    # links or absorb ignored local files into an otherwise clean release.
+    $paths = [string[]]@(Get-ChildItem -LiteralPath $DirectoryPath -Recurse -Force | ForEach-Object {
+        if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'A skill contains a link. Use regular files in standalone packages.' }
+        if (-not $_.PSIsContainer) { $_.FullName }
     })
-    $paths = [string[]]@($items | ForEach-Object FullName)
     [Array]::Sort($paths, [StringComparer]::Ordinal)
     return @($paths | ForEach-Object { Get-Item -LiteralPath $_ -Force })
 }
 
-if ($ReleaseId -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') {
+if ($ReleaseId -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*\z') {
     throw 'ReleaseId must start with an alphanumeric character and contain only alphanumerics, dots, underscores, or hyphens.'
+}
+if (Test-Path -LiteralPath $OutputDirectory) {
+    $output = Get-Item -LiteralPath $OutputDirectory -Force
+    if (-not $output.PSIsContainer -or ($output.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        @(Get-ChildItem -LiteralPath $OutputDirectory -Force | Where-Object {
+            $_.Name -eq "release-$ReleaseId.json" -or $_.Name.EndsWith("-$ReleaseId.skill") -or $_.Name.EndsWith("-$ReleaseId-perplexity.zip")
+        }).Count) {
+        throw 'Build destination is linked or already contains this release. Keep the previous artifacts and choose a fresh directory.'
+    }
 }
 
 $commit = (& git -C $Root rev-parse HEAD 2>$null)
@@ -54,6 +60,16 @@ $validator = Join-Path $PSScriptRoot 'Test-Harness.ps1'
 & $validator -Root $Root
 if (-not $?) { throw 'Harness validation failed; no release was built.' }
 
+function Assert-ReleaseSource {
+    $head = & git -C $Root rev-parse HEAD 2>$null
+    if ($LASTEXITCODE -ne 0 -or $head -ne $commit) { throw 'Release source moved. Build again from a fixed commit.' }
+    $changes = @(& git -C $Root status --porcelain --untracked-files=all --ignored -- skills/ 2>$null)
+    if ($LASTEXITCODE -ne 0 -or ($treeState -eq 'clean' -and $changes.Count) -or ($changes -match '^!! ')) {
+        throw 'Skill contents changed or include ignored files. Preserve local files and build from a fresh checkout.'
+    }
+}
+
+Assert-ReleaseSource
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
 function New-DeterministicSkillArchive {
@@ -64,13 +80,13 @@ function New-DeterministicSkillArchive {
     )
 
     $destinationFull = [IO.Path]::GetFullPath($Destination)
-    $stream = [IO.File]::Open($destinationFull, [IO.FileMode]::Create, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    $stream = [IO.File]::Open($destinationFull, [IO.FileMode]::CreateNew, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
     try {
         $archive = New-Object IO.Compression.ZipArchive($stream, [IO.Compression.ZipArchiveMode]::Create, $false)
         try {
             $files = @(Get-OrdinalSortedFiles -DirectoryPath $SkillDirectory.FullName)
             foreach ($file in $files) {
-                $relative = $file.FullName.Substring($SkillDirectory.FullName.Length).TrimStart('\') -replace '\\', '/'
+                $relative = $file.FullName.Substring($SkillDirectory.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
                 $entryName = $(if ($FilesAtArchiveRoot) { $relative } else { $SkillDirectory.Name + '/' + $relative })
                 $entry = $archive.CreateEntry($entryName, [IO.Compression.CompressionLevel]::Optimal)
                 $entry.LastWriteTime = [DateTimeOffset]::new(1980, 1, 1, 0, 0, 0, [TimeSpan]::Zero)
@@ -89,9 +105,9 @@ function Get-DirectoryArtifactSha256 {
     param([IO.DirectoryInfo]$Directory)
 
     $records = New-Object System.Collections.Generic.List[string]
-    $files = @(Get-OrdinalSortedFiles -DirectoryPath $Directory.FullName -Force)
+    $files = @(Get-OrdinalSortedFiles -DirectoryPath $Directory.FullName)
     foreach ($file in $files) {
-        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\') -replace '\\', '/'
+        $relative = $file.FullName.Substring($Directory.FullName.Length).TrimStart('\', '/') -replace '\\', '/'
         $fileHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
         $records.Add("$relative`0$fileHash")
     }
@@ -105,7 +121,8 @@ function Get-DirectoryArtifactSha256 {
 $records = New-Object System.Collections.Generic.List[object]
 $skillsRoot = Join-Path $Root 'skills'
 $skillDirectoryByName = @{}
-foreach ($directory in @(Get-ChildItem -LiteralPath $skillsRoot -Directory | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') })) {
+foreach ($directory in @(Get-ChildItem -LiteralPath $skillsRoot -Directory -Force | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') })) {
+    if ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Release source skills must be regular directories.' }
     $skillDirectoryByName[$directory.Name] = $directory
 }
 $skillDirectories = @((Get-OrdinalSortedStrings -Values ([string[]]@($skillDirectoryByName.Keys))) | ForEach-Object { $skillDirectoryByName[$_] })
@@ -132,6 +149,7 @@ foreach ($skill in $skillDirectories) {
     })
 }
 
+Assert-ReleaseSource
 $release = [ordered]@{
     schema_version = 4
     release_id = $ReleaseId
@@ -145,7 +163,12 @@ $release = [ordered]@{
 
 $releasePath = Join-Path $OutputDirectory ('release-' + $ReleaseId + '.json')
 $releaseJson = $release | ConvertTo-Json -Depth 5
-[IO.File]::WriteAllText($releasePath, $releaseJson + "`n", [Text.UTF8Encoding]::new($false))
+$tmpManifest = "$releasePath.$([Guid]::NewGuid().ToString('N')).tmp"
+try {
+    [IO.File]::WriteAllText($tmpManifest, $releaseJson + "`n", [Text.UTF8Encoding]::new($false))
+    [IO.File]::Move($tmpManifest, $releasePath)
+}
+finally { if ([IO.File]::Exists($tmpManifest)) { [IO.File]::Delete($tmpManifest) } }
 Write-Output "BUILT $($records.Count) skill records and $($records.Count * 2) deterministic transport artifacts"
 Write-Output "SOURCE $commit ($treeState)"
 Write-Output "MANIFEST $releasePath"

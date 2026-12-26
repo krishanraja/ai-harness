@@ -1,0 +1,452 @@
+{
+  "_generated": "by scripts/render-goals.mjs from state/goals.yaml. Do not edit by hand: change that file.",
+  "version": "2026-12-25.3",
+  "top": {
+    "line": "I can build empires and dynasties, and nothing is out of my reach. I see what is coming before it is obvious and make it legible to people while it still counts. I build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+    "for_whom": "His family, the people who build it with him, the next generation, and the ideas themselves (his answer, 2026-12-25)."
+  },
+  "horizons": [
+    {
+      "id": "five years",
+      "by": "2031-10-31"
+    },
+    {
+      "id": "twelve months",
+      "by": "2027-12-31"
+    },
+    {
+      "id": "six months",
+      "by": "2027-06-30"
+    },
+    {
+      "id": "three months",
+      "by": "2027-03-31"
+    },
+    {
+      "id": "one month",
+      "by": "2027-01-24"
+    }
+  ],
+  "goals": [
+    {
+      "id": "first-name-leaders-say",
+      "thread": "first-name-leaders-say",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "Leaders name Mindmake first when asked who helps with AI",
+      "leads_to": "ikigai",
+      "ikigai": "I see what is coming before it is obvious and make it legible to people while it still counts.",
+      "public": true,
+      "statement": "By October 2031, when a leader asks who can help them stay good at their job as AI changes it, Mindmake is the first name they hear. People say it, and so do AI assistants such as ChatGPT. Mindmake sells today to people who lead sales or operations in media, entertainment, sport and creative companies. It widens only when Krish says so. 100,000 people read his publication, Make Your Mind Up (his number, 25 December 2026). His book is on sale and people are reading it (proposed). Five years of predictions about AI, each with a date, have been checked in public. The right and the wrong ones are both shown, and together they beat a simple guess.",
+      "known_by": "AI assistants name Mindmake or one of its products first on four in five of the buyer questions checked (proposed; his number is half by 25 January 2027 and this sits above it). Make Your Mind Up has 100,000 subscribers (his number; his step on the way is 50,000 by 27 December 2027). The book is on sale. The predictions beat a simple guess every year from 2027. All of these are counted today except book sales, which start on the day the book goes on sale. If a count fails, it says unknown and never zero. Paying clients see each prediction early. Each one goes public once it has been checked, right or wrong (Ruling, Krish, 2026-12-25). Krish approves each post himself."
+    },
+    {
+      "id": "fifty-thousand-readers-book-out",
+      "thread": "first-name-leaders-say",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "50,000 people read his publication, and his book is on sale",
+      "leads_to": "first-name-leaders-say",
+      "ikigai": "I see what is coming before it is obvious and make it legible to people while it still counts.",
+      "public": true,
+      "statement": "By 27 December 2027 his publication, Make Your Mind Up, has 50,000 subscribers (his number). His book is on sale (proposed). 100 predictions about AI have been checked and beat a simple guess (proposed; his number is 50 by 3 June 2027). AI assistants still name Mindmake or one of its products first on at least half of the buyer questions checked (his number for 25 January 2027, held all year as a proposal).",
+      "known_by": "The publication's subscriber count. The first copy of the book sold. The record of predictions, right and wrong. The check of AI assistants' answers, done every two weeks."
+    },
+    {
+      "id": "twelve-chapters-fifty-calls",
+      "thread": "first-name-leaders-say",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "All 12 chapters of his book are finished, and 50 predictions are checked",
+      "leads_to": "fifty-thousand-readers-book-out",
+      "ikigai": "I see what is coming before it is obvious and make it legible to people while it still counts.",
+      "public": true,
+      "statement": "By 3 June 2027 all 12 chapters of his book are finished and approved, and 50 predictions about AI have been checked and beat a simple guess (both his numbers). By 30 June 2027 he has chosen how the book will be sold (proposed), and his publication is growing on time towards 50,000 subscribers.",
+      "known_by": "The record of each chapter he approved. The record of predictions, right and wrong. The publication's subscriber count each week, next to where it should be that week. The weekly steps for the book and the predictions are worked out from his numbers and dates. They are marked proposed until he says yes."
+    },
+    {
+      "id": "thirty-pieces-twelve-talks",
+      "thread": "first-name-leaders-say",
+      "horizon": "three months",
+      "by": "2027-03-31",
+      "name": "30 posts and videos come out each week, and 12 paid talks are booked",
+      "leads_to": "twelve-chapters-fifty-calls",
+      "ikigai": "I see what is coming before it is obvious and make it legible to people while it still counts.",
+      "public": true,
+      "statement": "12 paid talks are confirmed by 22 February 2027 (his number). 30 finished posts, articles and videos are published each week by 1 March 2027, and each has passed its quality checks (his number). By 31 March 2027 the first predictions about AI have been checked. Each part helps the next step: the posts bring readers, the talks put the ideas in his book in front of leaders, and the first checked predictions start the count to 50.",
+      "known_by": "The count of what was published. The count of booked talks on his website. The first checked predictions."
+    },
+    {
+      "id": "pieces-out-every-week",
+      "thread": "first-name-leaders-say",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "New posts, articles and videos come out every week",
+      "leads_to": "thirty-pieces-twelve-talks",
+      "ikigai": "I see what is coming before it is obvious and make it legible to people while it still counts.",
+      "public": true,
+      "statement": "From the week of 4 January 2027 finished posts, articles and videos come out every week, in line with the weekly plan. The weekly email goes out each week after he approves it. The pitch for his book that publishers will read is finished, with two sample chapters, by 14 January 2027 (his milestone). AI assistants name Mindmake or one of its products first on half of the buyer questions checked by 25 January 2027 (his number). The first predictions with dates are made from 28 December 2026.",
+      "known_by": "The list of what was published. The list of emails sent. The record of what he approved for the book. The check of AI assistants' answers. The list of predictions. All of these exist today."
+    },
+    {
+      "id": "leaders-on-the-record",
+      "thread": "leaders-on-the-record",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "New leaders say publicly every month that Mindmake helped them",
+      "leads_to": "ikigai",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "By October 2031 more than 100 leaders have said, in their own words and with their permission, that they acted sooner because of Mindmake. New ones say it every month. The 100 is his number and he wants it four years early, by December 2027 (Krish, 2026-12-25). Each leader counts once, as one person and never as a team. This is one of the two things that would prove his ten years of work.",
+      "known_by": "Signed permissions, each with a dated quote, counted by a program from one file."
+    },
+    {
+      "id": "hundred-leaders-on-record",
+      "thread": "leaders-on-the-record",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "100 leaders say publicly that Mindmake helped them",
+      "leads_to": "leaders-on-the-record",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "By December 2027 100 leaders have said publicly, with their permission, that Mindmake helped them (his number, 25 December 2026).",
+      "known_by": "100 permissions on record in that one file, each with a dated quote."
+    },
+    {
+      "id": "thirty-leaders-on-record",
+      "thread": "leaders-on-the-record",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "30 leaders say publicly that Mindmake helped them",
+      "leads_to": "hundred-leaders-on-record",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "By 30 June 2027 30 leaders have said publicly, with their permission, that Mindmake helped them (proposed). His own number for March 2027 is 12, so this step never asks for less than he did.",
+      "known_by": "30 permissions on record in that one file, each with a dated quote."
+    },
+    {
+      "id": "twelve-leaders-vouch",
+      "thread": "leaders-on-the-record",
+      "horizon": "three months",
+      "by": "2027-03-31",
+      "name": "12 leaders say publicly that Mindmake helped them",
+      "leads_to": "thirty-leaders-on-record",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "By March 2027 12 leaders use an AI assistant that Mindmake built with them, and would recommend it to other people out loud. This is his own number. His words were: 'twelve leaders run one they would vouch for out loud'.",
+      "known_by": "12 permissions on record in that one file, each with a dated quote."
+    },
+    {
+      "id": "first-leader-on-record",
+      "thread": "leaders-on-the-record",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "A new leader says publicly that Mindmake helped them",
+      "leads_to": "twelve-leaders-vouch",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "leaders-keep-their-brain",
+      "thread": "leaders-keep-their-brain",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "More than 1,000 leaders keep using the AI assistant Mindmake built with them",
+      "leads_to": "ikigai",
+      "ikigai": "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+      "public": true,
+      "statement": "By October 2031 more than 1,000 leaders still use the AI assistant that Mindmake built with them. It learns how they make decisions, and Mindmake calls it their Brain. Most of them say each week that it changed something they did. The 1,000 is his number and he wants it four years early, by December 2027 (Krish, 2026-12-25).",
+      "known_by": "The app, called CTRL, counts the leaders who said their assistant changed what they did this week. The live count stays private."
+    },
+    {
+      "id": "thousand-leaders-keep-brain",
+      "thread": "leaders-keep-their-brain",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "1,000 leaders keep using the AI assistant Mindmake built with them",
+      "leads_to": "leaders-keep-their-brain",
+      "ikigai": "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+      "public": true,
+      "statement": "By December 2027 1,000 leaders still use the AI assistant that Mindmake built with them (his number, 25 December 2026).",
+      "known_by": "The count in the app, called CTRL."
+    },
+    {
+      "id": "two-hundred-keep-brain",
+      "thread": "leaders-keep-their-brain",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "200 leaders keep using the AI assistant Mindmake built with them",
+      "leads_to": "thousand-leaders-keep-brain",
+      "ikigai": "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+      "public": true,
+      "statement": "By 30 June 2027 200 leaders still use the AI assistant that Mindmake built with them (proposed). His own number for 29 March 2027 is 40 a week, so this step never asks for less than he did.",
+      "known_by": "The count in the app, called CTRL."
+    },
+    {
+      "id": "forty-leaders-a-week",
+      "thread": "leaders-keep-their-brain",
+      "horizon": "three months",
+      "by": "2027-03-29",
+      "name": "40 leaders a week say their AI assistant changed something they did",
+      "leads_to": "two-hundred-keep-brain",
+      "ikigai": "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+      "public": true,
+      "statement": "By 29 March 2027 40 leaders a week say that the AI assistant Mindmake built with them changed something they did. Each one is confirmed within seven days (his number).",
+      "known_by": "The live count in the app, called CTRL, read each week next to where it should be that week."
+    },
+    {
+      "id": "first-paying-leader-in-brain",
+      "thread": "leaders-keep-their-brain",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "A new leader starts using their AI assistant from Mindmake",
+      "leads_to": "forty-leaders-a-week",
+      "ikigai": "Build the company that gives leaders their edge back before what is coming takes it, and sell it at scale with my name on it.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "runs-without-him",
+      "thread": "runs-without-him",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "Mindmake runs from day to day without him",
+      "leads_to": "ikigai",
+      "ikigai": "A company he owns, delivered through the room.",
+      "public": true,
+      "statement": "By October 2031 30 trained people and partner firms in three countries lead Mindmake's sessions with clients (his numbers, 25 December 2026). AI does the work between sessions. Every regular AI job has passed a test in the last 14 days. Someone else manages the company from day to day. Krish owns it and leads a session only when he wants to. Nothing is sent, posted, paid for, deleted or approved unless he presses the button.",
+      "known_by": "A record of every client session shows who led it and whether it passed its quality check. A count shows how many AI jobs passed their test. For three months in a row his own list holds only client sessions he chose, matters of taste and big decisions. He agreed on 25 December 2026 that other people can lead sessions, so the record starts with the first session another person leads."
+    },
+    {
+      "id": "ten-others-run-sprints",
+      "thread": "runs-without-him",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "10 other people each lead a full client programme without him",
+      "leads_to": "runs-without-him",
+      "ikigai": "A company he owns, delivered through the room.",
+      "public": true,
+      "statement": "By December 2027 10 people or partner firms have each led one full client programme, called a Sprint, to Mindmake's standard, with Krish not in the room (his number, 25 December 2026). Every regular AI job has passed a test in the last 14 days (proposed). His number for 30 June 2027, every kind of AI job tested, still holds.",
+      "known_by": "10 entries in the record of client programmes. Each has another person's name, a passed quality check and a leader who would recommend it. The count of AI jobs that passed their test."
+    },
+    {
+      "id": "agent-jobs-examined-others-run-sprints",
+      "thread": "runs-without-him",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "Every kind of AI job is tested, and 3 other people lead client programmes",
+      "leads_to": "ten-others-run-sprints",
+      "ikigai": "A company he owns, delivered through the room.",
+      "public": true,
+      "statement": "By 30 June 2027 every kind of job that AI does for him has been tested (his number). A second count shows how many passed, because a job that failed its test still counts as tested (a proposed measure; his number stays as he set it). Three people who are not Krish have each led one full client programme, called a Sprint, to Mindmake's standard (proposed).",
+      "known_by": "The count of AI jobs tested. Next to it, the proposed count of jobs that passed. Three entries in the record of client programmes, each with a passed quality check."
+    },
+    {
+      "id": "his-standard-written-once",
+      "thread": "runs-without-him",
+      "horizon": "three months",
+      "by": "2027-03-31",
+      "name": "No AI tool needs the same correction from him twice",
+      "leads_to": "agent-jobs-examined-others-run-sprints",
+      "ikigai": "A company he owns, delivered through the room.",
+      "public": true,
+      "statement": "By 15 February 2027 no correction has to be given twice in one week, in any of his projects (his number). By 22 February 2027 the AI tools that make things follow 40 rules about his taste that he approved (his number; the count already reads 50, so a bigger number and a better way to count are put to him). By 22 February 2027 people who know him cannot tell the AI copy of his voice and face from the real him nine times in ten (his number). By 31 March 2027 one other person has been trained beside him through a full client programme (his yes, 25 December 2026).",
+      "known_by": "The count of corrections he had to repeat. The count of approved taste rules that AI tools read. The test of the AI copy of him. The record of client programmes. If a count has not run, it says unknown or not measured, and never zero."
+    },
+    {
+      "id": "whole-fleet-points-one-way",
+      "thread": "runs-without-him",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "Every project says which of his goals it helps",
+      "leads_to": "his-standard-written-once",
+      "ikigai": "A company he owns, delivered through the room.",
+      "public": true,
+      "statement": "By 24 January 2027 every one of his work projects says in one plain line which of these goals it helps. The goals are kept in one place. The first AI job has been tested. The steps of the client programme are written down so that a new person can follow them (proposed). A full map of how the projects connect is due on 25 January 2027, a date from an older plan that he may change.",
+      "known_by": "Two daily counts: how many projects name a goal, and how many are doing their job. The count of AI jobs tested."
+    },
+    {
+      "id": "empire-size-company-his",
+      "thread": "empire-size-company-his",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "Mindmake is a hugely valuable company that he owns",
+      "leads_to": "ikigai",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "By October 2031 Mindmake is worth a very large amount, whether he sells it or keeps it. He chooses which. Most of its money comes in without him working the hours for it. He set the exact size on 25 December 2026, and it is kept private in Control Center.",
+      "known_by": "Investors have put money in at a set price, or someone has signed an offer to buy it, or an accountant has valued it. Control Center's money page shows where each amount came from, split into money that needs his hours and money that does not."
+    },
+    {
+      "id": "ready-to-raise-he-decides",
+      "thread": "empire-size-company-his",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "Mindmake is ready for investors, and he decides whether to take their money",
+      "leads_to": "empire-size-company-his",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "three-cash-months-in-a-row",
+      "thread": "empire-size-company-his",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "Mindmake reaches its monthly money target three months in a row",
+      "leads_to": "ready-to-raise-he-decides",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "mindmake-cash-month",
+      "thread": "empire-size-company-his",
+      "horizon": "three months",
+      "by": "2027-03-29",
+      "name": "Mindmake reaches its money target for one whole month",
+      "leads_to": "three-cash-months-in-a-row",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "notes-sent-every-working-day",
+      "thread": "empire-size-company-his",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "Every note written for a possible client is sent or deleted that day",
+      "leads_to": "mindmake-cash-month",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": true,
+      "statement": "From Monday 28 December 2026 every note prepared for a working day is sent or deleted that day. The number of notes comes from his target of 20 good meetings a week. Each Friday he sends the week's result to one person he respects.",
+      "known_by": "Control Center checks his sent email against the notes that were prepared. Replies and good meetings are shown next to the count, so sending more notes does not score higher by itself. If no notes were ready in time, the day counts against the system and never against him."
+    },
+    {
+      "id": "dynasty-that-lasts",
+      "thread": "dynasty-that-lasts",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "He owns a group of companies built to last for generations",
+      "leads_to": "ikigai",
+      "ikigai": "What the company is worth, sold or held.",
+      "public": true,
+      "statement": "By October 2031 Mindmake is one of a group of companies that Krish controls. Four smaller products run by themselves and pay their own way, or are paused because he said so: Heartside (gifts for dog owners), Full Time (a football show), Legibility (product facts for AI tools) and Pulse (a daily number about demand for part-time leaders). AI starts and runs new companies inside limits he sets. He owns his name, his book, his method, his voice and his own AI assistant, and they last longer than any one product. Once Mindmake runs without him, he is interested in music, football, media and backing young talent. He has not decided on any of them, so nothing starts, and music and football stay protected from work until then (Krish, 2026-12-25).",
+      "known_by": "Each company has its own number, read every week. None of them asks him for anything unless there is a real opportunity: a new customer paid, a partner asked to work together, or the product's number moved without him. Music and football are not measured."
+    },
+    {
+      "id": "four-products-run-themselves",
+      "thread": "dynasty-that-lasts",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "His four smaller products run for 26 weeks without needing him",
+      "leads_to": "dynasty-that-lasts",
+      "ikigai": "What the company is worth, sold or held.",
+      "public": true,
+      "statement": "By December 2027 Heartside, Full Time, Legibility and Pulse have run for 26 weeks in a row without asking him for anything except a real opportunity (proposed). He ruled that they 'should all 4 be autonomous and opportunistic only'. Each keeps the number he set and is measured each week. Each has been paid by a customer he does not know, or is paused because he said so (proposed).",
+      "known_by": "His list shows nothing from the four except real opportunities. Each product's own number is read weekly. Each product's record of payments."
+    },
+    {
+      "id": "twelve-weeks-no-asks-from-the-four",
+      "thread": "dynasty-that-lasts",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "His four smaller products run for 12 weeks without needing him",
+      "leads_to": "four-products-run-themselves",
+      "ikigai": "What the company is worth, sold or held.",
+      "public": true,
+      "statement": "By 30 June 2027 Heartside, Full Time, Legibility and Pulse have run for 12 weeks in a row without asking him for anything except a real opportunity (proposed). Each keeps the number he set.",
+      "known_by": "His list. Each product's weekly report shows work done without him pressing anything."
+    },
+    {
+      "id": "four-run-on-their-own",
+      "thread": "dynasty-that-lasts",
+      "horizon": "three months",
+      "by": "2027-03-31",
+      "name": "His four smaller products run for 4 weeks without needing him",
+      "leads_to": "twelve-weeks-no-asks-from-the-four",
+      "ikigai": "What the company is worth, sold or held.",
+      "public": true,
+      "statement": "By 31 March 2027 Heartside, Full Time, Legibility and Pulse work inside limits he has already set, and none has asked him for anything for four weeks in a row (proposed). The only exceptions are a new customer who paid, a partner who asked to work together, or a number that moved without him. Heartside stays paused until he says otherwise. The two marketing tools he paused stay paused until he restarts them. Each product keeps the number he set.",
+      "known_by": "His list. Each product's weekly report. The weekly money advice he gets lists the four as running by themselves."
+    },
+    {
+      "id": "four-stop-pushing-his-phone",
+      "thread": "dynasty-that-lasts",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "His four smaller products stop sending alerts to his phone",
+      "leads_to": "four-run-on-their-own",
+      "ikigai": "What the company is worth, sold or held.",
+      "public": true,
+      "statement": "Before 29 December 2026 Heartside, Full Time, Legibility and Pulse are marked everywhere as running by themselves. From that day none of them sends an alert to his phone, takes up a place in his weekly money advice, or asks him every 14 days to restart a tool. Their numbers stay as he set them and are still measured. By 24 January 2027 this has held for three weeks in a row (proposed).",
+      "known_by": "The setting in Control Center and its tests. The weekly money advice. His list shows nothing new from the four."
+    },
+    {
+      "id": "wealth-goal-met",
+      "thread": "wealth-goal-met",
+      "horizon": "five years",
+      "by": "2031-10-31",
+      "name": "He reaches his personal wealth goal",
+      "leads_to": "ikigai",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "wealth-goal-second-mark",
+      "thread": "wealth-goal-met",
+      "horizon": "twelve months",
+      "by": "2027-12-31",
+      "name": "He reaches the second step of his personal wealth goal",
+      "leads_to": "wealth-goal-met",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "wealth-read-weekly-plan-written",
+      "thread": "wealth-goal-met",
+      "horizon": "six months",
+      "by": "2027-06-30",
+      "name": "His wealth is checked every week, and the plan for it is written down",
+      "leads_to": "wealth-goal-second-mark",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "every-stream-in-one-money-picture",
+      "thread": "wealth-goal-met",
+      "horizon": "three months",
+      "by": "2027-03-31",
+      "name": "All the money he earns is shown in one place",
+      "leads_to": "wealth-read-weekly-plan-written",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    },
+    {
+      "id": "wealth-goal-read-as-it-is",
+      "thread": "wealth-goal-met",
+      "horizon": "one month",
+      "by": "2027-01-24",
+      "name": "He knows exactly how far he is from his wealth goal",
+      "leads_to": "every-stream-in-one-money-picture",
+      "ikigai": "What the company is worth, sold or held. Second: leaders who acted earlier because of him and will say so.",
+      "public": false,
+      "statement": "The words and the figure are private. Control Center holds them.",
+      "known_by": "The words and the figure are private. Control Center holds them."
+    }
+  ]
+}

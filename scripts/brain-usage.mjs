@@ -43,6 +43,7 @@ import { existsSync, readFileSync, appendFileSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 
 export const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const LEDGER = 'brain/usage.jsonl'
@@ -62,13 +63,25 @@ export function usageId({ rule_id, producer, ref }) {
 }
 
 /** Every row currently in the ledger. A missing file is an empty ledger, not an error. */
-export function readLedger(root = HARNESS) {
+export function readLedger(root = HARNESS, { strict = false } = {}) {
   const abs = join(root, LEDGER)
   if (!existsSync(abs)) return []
   const out = []
-  for (const line of readFileSync(abs, 'utf8').split('\n')) {
+  const text = readFileSync(abs, 'utf8')
+  const seen = new Set()
+  if (strict && text && !text.endsWith('\n')) throw new Error('Missing citation line ending.')
+  for (const line of text.split('\n')) {
     const s = line.trim()
     if (!s) continue
+    if (strict) {
+      const row = evidenceJson(s)
+      if (!row?.rule_id || !PRODUCERS.has(row.producer) || !row.ref || row.id !== usageId(row) || seen.has(row.id)) {
+        throw new Error('Invalid or duplicate citation.')
+      }
+      seen.add(row.id)
+      out.push(row)
+      continue
+    }
     // A corrupt line is skipped and never silently repaired. Repairing it here
     // would edit the ledger in place, which is the one thing this file cannot do.
     try { out.push(JSON.parse(s)) } catch { continue }

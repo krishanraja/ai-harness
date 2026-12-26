@@ -7,12 +7,13 @@
  * language through the digest. No network.
  */
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { REASONS } from './heartbeat-reasons.mjs'
+import { assessHeartbeat } from './lib/heartbeat-evidence.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 let passed = 0
@@ -24,10 +25,11 @@ const test = (name, condition) => {
 }
 
 const out = join(mkdtempSync(join(tmpdir(), 'heartbeat-')), 'heartbeats.json')
+const localEnv = { ...process.env, GITHUB_EVENT_NAME: '' }
 const beat = (status, reason, release = 'v2026.10.15.2') => {
   const args = [join(HARNESS, 'scripts/record-machine-heartbeat.mjs'), '--clock', 'harness-sync-lorimer', '--status', status, '--release', release, '--out', out]
   if (reason !== undefined) args.push('--reason', reason)
-  execFileSync(process.execPath, args, { encoding: 'utf8' })
+  execFileSync(process.execPath, args, { encoding: 'utf8', env: localEnv })
   return JSON.parse(readFileSync(out, 'utf8'))['harness-sync-lorimer']
 }
 
@@ -81,6 +83,55 @@ test(`every word the sync sends is one the recorder keeps${unknown.length ? ` (m
 const unworded = [...reasons].filter((r) => typeof REASONS[r] !== 'string' || REASONS[r].length < 20)
 test(`every word reaches Krish in plain language${unworded.length ? ` (missing: ${unworded.join(', ')})` : ''}`, unworded.length === 0)
 test('the shared list cannot be changed at run time', Object.isFrozen(REASONS))
+
+// A workflow rerun keeps its run number. An old rerun must never renew an
+// expired heartbeat or close a newer outage. Use a private fixture, no dispatch.
+const ledger = out + '.fixture'
+const read = () => readFileSync(ledger, 'utf8')
+const entry = () => JSON.parse(read())['session-miner-lorimer']
+const record = (number, status, ...extra) => spawnSync(process.execPath, [
+  join(HARNESS, 'scripts/record-machine-heartbeat.mjs'),
+  '--clock', 'session-miner-lorimer', '--status', status, '--out', ledger, ...extra,
+], { encoding: 'utf8', env: { ...localEnv, GITHUB_EVENT_NAME: 'repository_dispatch', GITHUB_WORKFLOW: 'Harness machine heartbeat', GITHUB_RUN_NUMBER: String(number) } })
+test('a new failed run counts once', record(21, 'blocked').status === 0 && entry().failing_runs === 1)
+const held = read()
+test('replaying the same run keeps the original date and failure count', record(21, 'blocked').status === 0 && read() === held)
+test('a late success cannot close a newer failure', record(20, 'ok').status === 0 && read() === held)
+test('a bad run number leaves the outage intact', record('broken', 'ok').status !== 0 && read() === held)
+test('a new recovery closes one outage', record(22, 'ok').status === 0 && entry().outages?.length === 1 && entry().outages[0].runs === 1)
+const saved = read()
+test('replaying a recovery never refreshes it', record(22, 'ok').status === 0 && read() === saved)
+test('the second clean cycle keeps the history', record(23, 'ok').status === 0 && entry().dispatch_run === 23 && entry().outages.length === 1)
+const cycle = '2026-09-01T00:00:00+00:00'
+const counters = (start, count, jobs) => spawnSync(process.execPath, [
+  join(HARNESS, 'scripts/record-machine-heartbeat.mjs'),
+  '--clock', 'openclaw-vps', '--status', 'ok', '--n8n-cycle-start', start, '--n8n-executions', count, '--gateway-jobs', jobs, '--out', ledger,
+], { encoding: 'utf8', env: localEnv })
+const vps = () => JSON.parse(read())['openclaw-vps']
+test('producer UTC offsets and actual zero counters survive', counters(cycle, '0', '0').status === 0 &&
+  vps().n8n_cycle_start === cycle && vps().n8n_executions_this_cycle === 0 && vps().gateway_jobs_defined === 0)
+test('free text, negative and fractional counts never reach the ledger', counters('PRIVATE_SENTINEL', '-1', '2.5').status === 0 &&
+  !read().includes('PRIVATE_SENTINEL') && vps().n8n_executions_this_cycle === undefined && vps().gateway_jobs_defined === undefined)
+const good = read()
+writeFileSync(ledger, '{"fixture": PRIVATE_SENTINEL}')
+const bad = record(24, 'ok')
+test('malformed input stays intact and no input text reaches logs', bad.status === 2 && !/PRIVATE_SENTINEL/.test(bad.stderr + bad.stdout) && read() === '{"fixture": PRIVATE_SENTINEL}')
+const ambiguous = '{"other":{"status":"blocked","st\\u0061tus":"ok"}}'
+writeFileSync(ledger, ambiguous)
+test('a duplicate field on another clock cannot erase the outage', record(24, 'ok').status === 2 && read() === ambiguous)
+const broken = Buffer.from([123,34,255,34,58,49,125])
+writeFileSync(ledger, broken)
+test('a bad UTF-8 sequence survives an attempted update', record(24, 'ok').status === 2 && readFileSync(ledger).equals(broken))
+writeFileSync(ledger, good)
+writeFileSync(ledger + '.pending', 'unfinished')
+test('an interrupted write is preserved for review', record(24, 'ok').status !== 0 && read() === good && readFileSync(ledger + '.pending', 'utf8') === 'unfinished')
+
+const clock = (last_run, status = 'ok') => assessHeartbeat({ last_run, status }, { now: '2026-03-01T01:00:00Z', maxAgeSeconds: 3600 }).status
+test('zero age and the exact deadline are fresh', clock('2026-03-01T01:00:00Z') === 'ok' && clock('2026-03-01T00:00:00Z') === 'ok')
+test('one second past the deadline a successful beat is stale', clock('2026-02-28T23:59:59Z') === 'stale')
+test('a future beat beyond the five minute tolerance is unverified', clock('2026-03-01T01:05:00Z') === 'ok' && clock('2026-03-01T01:05:01Z') === 'future')
+test('a rolled-over date, timezone-free timestamp and unknown status are invalid',
+  clock('2026-02-29T00:00:00Z') === 'invalid' && clock('2026-03-01T01:00:00') === 'invalid' && clock('2026-03-01T01:00:00Z', 'unknown') === 'invalid')
 
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

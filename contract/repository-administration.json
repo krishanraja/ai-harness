@@ -2,7 +2,14 @@
   "schema_version": 1,
   "owner": "krishanraja",
   "approval": "brain-repository-administration-v1",
+  "targets_scope": "Existing delivery permissions and exclusions remain unchanged for every other target. Only the two entries named in target_hold_refs have their delivery permission suspended by heartside-delivery-2026-12-20. Check the references before access. Remove both references together when the owner lifts the hold.",
+  "target_hold_refs": {
+    "heartside": "heartside-delivery-2026-12-20",
+    "growth-heartside": "heartside-delivery-2026-12-20"
+  },
   "targets": [
+    "heartside",
+    "growth-heartside",
     "ai-harness",
     "control-center",
     "mm-ctrl",
@@ -13,14 +20,32 @@
     "contentarchives",
     "AEO-Engine",
     "makeyourmindup",
-    "heartside",
     "legibility",
-    "growth-heartside",
     "content-watcher",
     "inspirationhouse",
     "krish-clone",
     "krishraja-site",
     "sendlinks"
+  ],
+  "delivery_holds": [
+    {
+      "id": "heartside-delivery-2026-12-20",
+      "repositories": ["heartside", "growth-heartside"],
+      "owner": "Krish Raja",
+      "source": {
+        "kind": "owner_instruction",
+        "ref": "Krish Raja, release conversation on 2026-12-20, before the draft hold on krishanraja/heartside#187",
+        "quote": "Heartside site is paused till further notice",
+        "corroboration": "https://github.com/krishanraja/heartside/pull/187"
+      },
+      "first_seen": "2026-12-20",
+      "as_of": "2026-12-21",
+      "review_on": "2027-01-20",
+      "scope": "Repository administration delivery only. The site and its growth automation share one owner instruction. This sets no venture status, priority or revenue target. Live operating state remains authoritative for those facts.",
+      "supersedes": "The automatic delivery permission from targets for these two repositories only. This hold wins before any read, write or merge. Admission and historical receipts remain intact.",
+      "reason": "Automatic maintenance could merge pending work during the site pause. Keep both routes idle and continue verifying active products. No revenue impact is claimed.",
+      "resume": "Review at the monthly maintenance review or on new owner evidence, whichever comes first. Only an explicit instruction from Krish to resume permits removing this hold by reviewed change. A date or a green check never resumes delivery. Recheck pending changes on current main before delivery."
+    }
   ],
   "pilots": [
     "content-engine",
@@ -42,7 +67,9 @@
     "dothinkdo",
     "ctrl-mindmake",
     "software-qa",
-    "ghostwriter"
+    "ghostwriter",
+    "ai-observatory",
+    "legibility-worker"
   ],
   "renamed": {
     "krish-raja": {
@@ -89,6 +116,24 @@
       "change": "Joins the canon sync as a canon surface and is excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish approved the cross-repository wiring for ghostwriter as follow-on pull requests in his build interview on 2026-12-03, his words: \"Yes, as follow-on PRs\"",
       "source": "Ruling (Krish, 2026-12-03): ghostwriter joins the fleet registry and the canon sync; docs/proposals/2026-12-03-ghostwriter.md"
+    },
+    "ai-observatory": {
+      "actor": "Claude",
+      "date": "2026-12-21",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish approved the plan in docs/proposals/2026-12-03-ai-observatory.md, which says that once the repository is created it joins repos, docs/steward/fleet.json and these exclusions in its own change. The ruling recorded on 2026-12-03 in krishanraja/ai-harness#351: \"open the PRs merge to main, and create the 'ai-observatory' repo; do everything else end to end\".",
+      "source": "krishanraja/ai-observatory@02b7e01 NOW.md, \"Held, harness rows\"; docs/proposals/2026-12-03-ai-observatory.md, as revised 2026-12-21",
+      "retrieved": "2026-12-21: krishanraja/ai-observatory main read at 02b7e01"
+    },
+    "legibility-worker": {
+      "actor": "Krish",
+      "date": "2026-12-23",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name. This does not keep the canon block from it: state/fleet.yaml puts it in the canon sync, which delivers that block. Until the first sync after krishanraja/ai-harness#418 merges, its own AGENTS.md governs; once that sync's pull request merges there, the canon block governs.",
+      "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
+      "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block until that first sync",
+      "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
     }
   },
   "families": [

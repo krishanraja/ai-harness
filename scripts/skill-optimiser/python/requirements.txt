@@ -1,0 +1,6 @@
+# Optional. Only for a hand run of an outside optimiser; nothing in CI installs this.
+# Each version was read from the package index and the package inspected on 2026-12-25.
+gepa==0.1.4
+skillopt==0.2.0
+# stanford-iris-lab/meta-harness has no package here. The index package named
+# "meta-harness" is a different project and must not be installed for this.

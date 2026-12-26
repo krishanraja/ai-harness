@@ -55,8 +55,10 @@
  * this repository, on any branch but the canon sync, machine evidence and
  * steward fallbacks, so change requests on harness/ branches too) merges at
  * the head it checked when it is not a draft, has no conflict, no review
- * asks for changes on that head, and every check finished green with
- * closeout, the validation build and the judge panel among them. GitHub
+ * asks for changes on that head, no hold label (keep, do-not-merge or wip,
+ * which stop every kind above too), and every check finished green with
+ * closeout, the validation build and the judge panel among them. A code fix
+ * by internal-auditor is the exception and is held (see unreadFix). GitHub
  * writes the squash body from the commits, so each Ruling line survives.
  *
  * Every other open pull request is listed, with its age and state, as what
@@ -88,6 +90,21 @@ const GREEN = new Set(['success', 'skipped', 'neutral'])
 export const SELF_CHECK = 'bot-pr-merge'
 // What a session pull request in ai-harness must have passed, by name, before it merges.
 export const SESSION_CHECKS = ['closeout', 'validate-and-repeat-build', 'judge']
+
+// A label a person puts on to hold a pull request. The operating contract says a held one never merges itself, and
+// internal-auditor's central merger reads the same three.
+export const HOLD_LABELS = ['keep', 'do-not-merge', 'wip']
+/**
+ * Why a code fix by internal-auditor is never merged yet, or null for any other
+ * branch. The terms (contract/closing-the-loops.md, section 1) let one merge
+ * only when the panel has read the code. The judge job starts the panel for
+ * contract/, skills/ and brain/ alone, so on such a fix the `judge` check is
+ * green with nothing read. This comes out in the change that makes the panel
+ * read these fixes. Its proposals use other branch names and are not affected.
+ */
+export const AUDITOR_FIX = 'auditor/fix-'
+export const unreadFix = (ref) => (String(ref || '').startsWith(AUDITOR_FIX) ? 'a code fix by internal-auditor, and the judge panel does not read it yet' : null)
+export const heldBy = (pr) => (pr.labels || []).map((l) => String(l.name || '').toLowerCase()).find((l) => HOLD_LABELS.includes(l)) || null
 
 /** Which lifecycle a pull request belongs to. Pure. */
 export function kindOf(pr, repo, owner) {
@@ -150,7 +167,8 @@ export function machinePlan({ files, mergeable, newer }) {
  * asking for changes holds it only while it stands on the current head: a
  * judge panel review on an earlier head was answered by the push after it.
  */
-export function sessionPlan({ draft, mergeable, reviews = [], head }) {
+export function sessionPlan({ draft, mergeable, reviews = [], head, ref }) {
+  if (unreadFix(ref)) return { action: 'hold', reason: unreadFix(ref) }
   if (draft) return { action: 'hold', reason: 'draft' }
   const latest = new Map()
   for (const r of reviews) if (r.state !== 'COMMENTED') latest.set(r.user, r)
@@ -260,6 +278,7 @@ export class BotPrs {
       repo, number: pr.number, title: pr.title, url: pr.html_url, kind,
       age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft,
       mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: state.pending.length > 0,
+      ...(kind === 'session' && unreadFix(pr.head.ref) ? { held: unreadFix(pr.head.ref) } : {}),
     })
   }
 
@@ -316,7 +335,7 @@ export class BotPrs {
 
   async session(repo, listed) {
     const pr = await this.gh.getPull(repo, listed.number)
-    const plan = sessionPlan({ draft: !!pr.draft, mergeable: pr.mergeable_state, reviews: await this.gh.pullReviews(repo, pr.number), head: pr.head.sha })
+    const plan = sessionPlan({ draft: !!pr.draft, mergeable: pr.mergeable_state, reviews: await this.gh.pullReviews(repo, pr.number), head: pr.head.sha, ref: pr.head.ref })
     if (plan.action === 'hold') { this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind: 'session', age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: [], pending: false, held: plan.reason }); return this.record(repo, pr, 'session', plan) }
     if (plan.action === 'update-branch') {
       await this.gh.updateBranch(repo, pr.number, pr.head.sha)
@@ -332,9 +351,14 @@ export class BotPrs {
     }, { repo })
   }
 
-  /** Merge when green; leave it for the wait loop while checks run; report red. */
+  /** Merge when green; leave it for the wait loop while checks run; report red. A hold label stops every kind. */
   async tryMerge(repo, pr, kind, required, readBack, retry) {
+    const label = heldBy(pr)
     const state = checksGreen(await this.gh.checksFor(repo, pr.head.sha), required)
+    if (label) {
+      this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind, age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: !!state.pending.length, held: `label ${label}` })
+      return this.record(repo, pr, kind, { action: 'hold', reason: `labelled ${label}` })
+    }
     if (state.failing.length) {
       this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind, age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: false, held: 'checks-failing' })
       return this.record(repo, pr, kind, { action: 'hold', reason: `checks failing: ${state.failing.join(', ')}` })
@@ -412,6 +436,27 @@ export function waitingBlocker(waiting, { max = 8 } = {}) {
   }
 }
 
+/**
+ * Every repository, one after another: one that cannot be read never stops the
+ * rest, and is returned by name. An expired credential would otherwise read as
+ * a quiet night, with nothing to merge anywhere.
+ */
+export async function sweep(run, entries) {
+  const unread = []
+  for (const entry of entries) {
+    try { await run.repo(entry) } catch (e) { unread.push({ repo: entry.name, reason: String(e.status ? `github-${e.status}` : e.message).slice(0, 160) }) }
+  }
+  return unread
+}
+
+/** What did not work, one line each. Any line fails the run, after everything else was done. Pure. */
+export function failures(report, unread) {
+  return [
+    ...unread.map((u) => `${u.repo} could not be read (${u.reason}), so nothing there was merged or closed.`),
+    ...report.results.filter((r) => r.action === 'error').map((e) => `${e.repo}#${e.number} ${e.kind}: ${e.reason}`),
+  ]
+}
+
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2), flag = (f) => { const i = args.indexOf(f); return i < 0 ? null : args[i + 1] }
@@ -420,14 +465,13 @@ if (isMain) {
   const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
   const gh = new Gh(token, { owner: fleet.owner, dryRun: args.includes('--dry-run') })
   const run = new BotPrs(gh, { fleet, log: (l) => console.log(l) })
-  for (const entry of targets(fleet, flag('--repo'))) {
-    try { await run.repo(entry) } catch (e) { console.log(`::warning::${entry.name}: ${String(e.status ? `github-${e.status}` : e.message).slice(0, 160)}`) }
-  }
+  const unread = await sweep(run, targets(fleet, flag('--repo')))
   await run.drain(Number(flag('--wait') || 0))
   const report = run.report()
   if (flag('--out')) { mkdirSync(dirname(resolve(flag('--out'))), { recursive: true }); writeFileSync(flag('--out'), JSON.stringify(report, null, 2) + '\n') }
   const merged = report.results.filter((r) => r.action === 'merged').length, closed = report.results.filter((r) => r.action === 'close').length
-  const errors = report.results.filter((r) => r.action === 'error')
   console.log(`\n${merged} merged, ${closed} closed as replaced, ${run.awaiting.length} still waiting on checks, ${report.waiting.length} waiting on Krish.`)
-  for (const e of errors) console.log(`::warning::${e.repo}#${e.number} ${e.kind}: ${e.reason}`)
+  const failed = failures(report, unread)
+  for (const line of failed) console.log(`::error::${line}`)
+  if (failed.length) process.exitCode = 1
 }

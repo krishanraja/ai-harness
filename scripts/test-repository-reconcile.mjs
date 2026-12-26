@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict'
-import { reconcileRepository, checksPassed, checksWaiting } from './reconcile-repository-admin.mjs'
+import { reconcileFleet, reconcileRepository, checksPassed, checksWaiting } from './reconcile-repository-admin.mjs'
 import { rollbackFile, region } from './repository-admin.mjs'
 import { Gh } from './lib/github.mjs'
 const profile = { schema_version: 1, repository: 'content-engine', enabled: true, families: ['repository-administration'], source_revision: 'a'.repeat(40), context_path: 'docs/HARNESS_CONTEXT.md', entrypoints: { agents: 'AGENTS.md', claude: 'CLAUDE.md' }, bootstrap_limit_chars: 10000, sources: [{ path: 'README.md', role: 'orientation', label: 'Purpose' }], workflows: [] }
@@ -104,3 +104,21 @@ assert.equal((await reconcileRepository({ profile, gh: spent.gh, history: [], wr
 assert.match(spent.created[0], /^harness\/repository-administration-[0-9a-f]{12}-[0-9a-f]{7}$/, 'a spent squash-merged branch gets a fresh, content-named branch')
 await assert.rejects(() => reconcileRepository({ profile, gh: leftover('e'.repeat(40)).gh, history: [], write: true }), /unknown_drift/, 'a divergence no merged pull request explains still blocks')
 console.log('REPOSITORY RECONCILE OK: exclusion before reads, planning, atomic writes, measured checks, safe rollback and spent squash branches')
+
+// No GitHub access, even if both write and merge were requested.
+const deliveryPolicy = (await import('./repository-brain.mjs')).policyAt()
+assert.deepEqual(deliveryPolicy.target_hold_refs, Object.fromEntries(
+  deliveryPolicy.delivery_holds.flatMap(h => h.repositories.map(r => [r, h.id]))
+))
+for (const hold of deliveryPolicy.delivery_holds ?? []) {
+  assert.ok(hold.source.ref && hold.owner && hold.supersedes && hold.resume)
+  assert.ok(hold.first_seen <= hold.as_of && hold.as_of < hold.review_on)
+  assert.ok(hold.repositories.every(r => deliveryPolicy.targets.includes(r)))
+}
+for (const repository of (deliveryPolicy.delivery_holds ?? []).flatMap(h => h.repositories)) {
+  const noAccess = new Proxy({}, { get() { assert.fail('paused repository accessed') } })
+  const expected = { repository, status: 'excluded', reason: 'owner-paused' }
+  const options = { gh: noAccess, write: true, merge: true }
+  assert.deepEqual((await reconcileFleet({ ...options, only: repository })).results, [expected])
+  assert.deepEqual(await reconcileRepository({ ...options, profile: { ...profile, repository } }), expected)
+}

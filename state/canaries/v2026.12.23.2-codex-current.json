@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "release": "v2026.12.23.2",
+  "run_id": "20261225T073003Z",
+  "checked_at_utc": "2026-12-25T08:08:34.0488866Z",
+  "surface": "codex-current",
+  "client": "codex",
+  "sheet_sha256": "8e8d1f6d5566114189e176f58c0097cdf3b36e8241406d6ce50444a4df9ae9a0",
+  "manifest_sha256": "3758AD199419B9B8FD93D5999F072936CF051BBD9A80B89A0EED637FE89B5BC3",
+  "ran_at": "2026-12-25",
+  "ran_by": "Invoke-HarnessSync.ps1",
+  "asked_by": "Krish Raja: approved rollout and live canary verification for v2026.12.23.2 in state/skill-registry.yaml.",
+  "evidence": "Codex CLI JSONL, successful reads from the live skills root, and a live catalog diagnostic.",
+  "capabilities": {
+    "explicit_manual_invocation": false
+  },
+  "results": [
+    {
+      "id": "strategy-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-trigger-011",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-trigger-013",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "verification-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "verification-trigger-005",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "verification-trigger-013",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "verification-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-013",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-006",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-007",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-017",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-017",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-017",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-017",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-002",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "os-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "os-trigger-007",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "os-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "os-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-008",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-020",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "build-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "apple-design-trigger-030",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "apple-design-trigger-030",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-030",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-030",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "apple-design-trigger-002",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "apple-design-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "apple-design-trigger-020",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "apple-design-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-020",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "apple-design-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "apple-design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "apple-design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "intake-trigger-005",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "intake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "intake-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "intake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "intake-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "intake-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "intake-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-trigger-004",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-trigger-008",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    }
+  ],
+  "verdict": "failed",
+  "failures": [
+    "strategy-trigger-001: expected strategy-brief to fire, observed unreachable.",
+    "strategy-trigger-011: expected strategy-brief to fire, observed unreachable.",
+    "verification-trigger-001: expected verification-loop to fire, observed unreachable.",
+    "verification-trigger-005: expected verification-loop to fire, observed unreachable.",
+    "brief-trigger-006: expected take-the-brief to fire, observed unreachable.",
+    "brief-trigger-007: expected take-the-brief to fire, observed unreachable.",
+    "video-engine-trigger-001: expected video-engine to fire, observed unreachable.",
+    "video-engine-trigger-002: expected video-engine to fire, observed unreachable.",
+    "design-intel-trigger-003: expected design-intelligence-search to fire, observed unreachable.",
+    "design-intel-trigger-001: expected design-intelligence-search to fire, observed unreachable.",
+    "os-trigger-001: expected mindmake-os to fire, observed unreachable.",
+    "os-trigger-007: expected mindmake-os to fire, observed unreachable.",
+    "decision-trigger-008: expected decision-ledger to fire, observed unreachable.",
+    "decision-trigger-001: expected decision-ledger to fire, observed unreachable.",
+    "build-trigger-001: expected ctrl-build to fire, observed unreachable.",
+    "build-trigger-003: expected ctrl-build to fire, observed unreachable.",
+    "apple-design-trigger-030: expected apple-design to fire, observed unreachable.",
+    "apple-design-trigger-002: expected apple-design to fire, observed unreachable.",
+    "intake-trigger-005: expected ctrl-intake to fire, observed unreachable.",
+    "intake-trigger-003: expected ctrl-intake to fire, observed unreachable.",
+    "design-trigger-004: expected krish-design to fire, observed unreachable.",
+    "design-trigger-008: expected krish-design to fire, observed unreachable.",
+    "strategy-brief: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "verification-loop: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "take-the-brief: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "video-engine: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "design-intelligence-search: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "mindmake-os: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "decision-ledger: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "ctrl-build: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "apple-design: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "ctrl-intake: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "krish-design: no positive canary passed. Negatives are void and the skill is unmeasured."
+  ],
+  "void_results": [
+    {
+      "id": "strategy-trigger-013",
+      "skill": "strategy-brief",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "verification-trigger-013",
+      "skill": "verification-loop",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "brief-trigger-017",
+      "skill": "take-the-brief",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "brief-trigger-009",
+      "skill": "take-the-brief",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "skill": "video-engine",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "skill": "video-engine",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "skill": "design-intelligence-search",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "skill": "design-intelligence-search",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "os-trigger-009",
+      "skill": "mindmake-os",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "decision-trigger-020",
+      "skill": "decision-ledger",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "decision-trigger-009",
+      "skill": "decision-ledger",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "build-trigger-009",
+      "skill": "ctrl-build",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "apple-design-trigger-020",
+      "skill": "apple-design",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "apple-design-trigger-009",
+      "skill": "apple-design",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "intake-trigger-009",
+      "skill": "ctrl-intake",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "design-trigger-009",
+      "skill": "krish-design",
+      "outcome": "unreachable"
+    }
+  ],
+  "unmeasured_routes": [],
+  "unmeasured_capabilities": [
+    {
+      "id": "strategy-trigger-013",
+      "skill": "strategy-brief",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "verification-trigger-013",
+      "skill": "verification-loop",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "brief-trigger-017",
+      "skill": "take-the-brief",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "brief-trigger-009",
+      "skill": "take-the-brief",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "skill": "video-engine",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "skill": "video-engine",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "skill": "design-intelligence-search",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "skill": "design-intelligence-search",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "os-trigger-009",
+      "skill": "mindmake-os",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "decision-trigger-020",
+      "skill": "decision-ledger",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "decision-trigger-009",
+      "skill": "decision-ledger",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "build-trigger-009",
+      "skill": "ctrl-build",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "apple-design-trigger-020",
+      "skill": "apple-design",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "apple-design-trigger-009",
+      "skill": "apple-design",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "intake-trigger-009",
+      "skill": "ctrl-intake",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "design-trigger-009",
+      "skill": "krish-design",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    }
+  ]
+}

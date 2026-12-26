@@ -22,11 +22,12 @@
  * Called by scripts/steward-housekeeping.mjs; exported for its tests.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { isoWeek } from './scoreboard.mjs'
+import { isoWeek, lastClosedSunday } from './scoreboard.mjs'
+import { validUtcTime } from './lib/heartbeat-evidence.mjs'
 import { keptSection } from './kept-branches.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -52,13 +53,35 @@ const digestFilename = (digest) => digest.notification_kind === 'incident'
   ? `${digest.date}-incident-${digest.notification_key.slice(0, 40)}.md`
   : `${digest.date}.md`
 
+// An ask that is one action for Krish and has gone unanswered this many digests running leads the next one.
+export const ESCALATE_WEEKS = 3
+const ONE_ACTION = new Set(['machine', 'credential'])
+
+/** Past weekly digests, newest first, from state/digest. */
+export function pastDigests(root = HARNESS) {
+  const dir = join(root, 'state/digest')
+  if (!existsSync(dir)) return []
+  return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort().reverse().map((f) => readFileSync(join(dir, f), 'utf8'))
+}
+
+/** How many digests in a row, this one included, have made the same ask. A digest without it ends the run. Pure. */
+export function weeksAsked(title, past = []) {
+  let weeks = 1
+  for (const text of past) {
+    if (!text.split('\n').some((line) => /^\d+\. /.test(line) && line.includes(`**${title}.**`))) break
+    weeks++
+  }
+  return weeks
+}
+
 /**
+ * past:     pastDigests, the weekly digests already written, newest first
  * ready:    [{ number, title, html_url, created_at, head: { ref, sha } }] change
  *           requests whose checks passed and whose judge measured them
  * blockers: [{ kind, title, detail, only_you }] something only Krish can unblock
  * branches: scripts/kept-branches.mjs keptAcrossFleet, shown whole when the digest speaks
  */
-export function buildDigest({ ready = [], blockers = [], scoreboard = null, branches = null, today, policy, lastSent = null, notifications = loadNotificationPolicy() }) {
+export function buildDigest({ ready = [], blockers = [], scoreboard = null, branches = null, today, policy, lastSent = null, past = [], notifications = loadNotificationPolicy() }) {
   const week = isoWeek(today)
   const enabled = incidentGate(notifications), priorKeys = lastSent?.incident_keys || []
   if (!Array.isArray(priorKeys) || priorKeys.some((key) => !HEX.test(key))) throw new Error('incident_history_invalid')
@@ -74,11 +97,15 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
   const sameWeek = lastSent?.week === week
   const novel = eligible.filter((blocker) => blocker.incident)
   if (sameWeek && !novel.length) return null
-  const selectedBlockers = sameWeek ? novel : eligible
+  const chosen = sameWeek ? novel : eligible
+  // One action asked week after week leads, longest first; everything else keeps its order.
+  const waited = new Map(chosen.map((b) => [b, ONE_ACTION.has(b.kind) && !b.incident ? weeksAsked(b.title, past) : 1]))
+  const leads = (b) => waited.get(b) >= ESCALATE_WEEKS
+  const selectedBlockers = [...chosen.filter(leads).sort((a, b) => waited.get(b) - waited.get(a)), ...chosen.filter((b) => !leads(b))]
   if (!(sameWeek ? 0 : ready.length) && !selectedBlockers.length) return null
   const budget = num(policy?.decision_budget, 3)
   const decisions = [
-    ...selectedBlockers.map((b) => ({ kind: b.kind, title: b.title, detail: b.detail, only_you: b.only_you || 'permission', ...(b.incident ? { incident_key: incidentKey(b.incident) } : {}) })),
+    ...selectedBlockers.map((b) => ({ kind: b.kind, title: b.title, detail: b.detail, only_you: b.only_you || 'permission', ...(leads(b) ? { weeks_asked: waited.get(b) } : {}), ...(b.incident ? { incident_key: incidentKey(b.incident) } : {}) })),
     // I-32: each merge decision names the exact head commit Krish approves, so
     // Control Center's harness list source can merge that commit and refuse if
     // the branch moved. A change without a readable head is not asked.
@@ -93,7 +120,7 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
   lines.push(decisions.length === 1 ? 'One thing needs you this week.' : `${decisions.length} things need you this week.`, '')
   for (const [i, d] of decisions.entries()) {
     if (d.kind === 'merge') lines.push(`${i + 1}. **Merge or close** [#${d.pr}](${d.url}): ${d.title}. ${d.delivery==='repository'?'Merging accepts this scoped knowledge and schedules checked repository delivery.':'Merging accepts the change and starts the normal release process.'}`)
-    else lines.push(`${i + 1}. **${d.title}.** ${d.detail}`)
+    else lines.push(`${i + 1}. **${d.title}.** ${i === 0 && d.weeks_asked ? `Do this one first: it has been asked ${d.weeks_asked} weeks running. ` : ''}${d.detail}`)
   }
   lines.push('')
   // Ruling (Krish, 2026-11-15): the branches the weekly sweep keeps are listed
@@ -103,7 +130,12 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
     const s = scoreboard
     const acc = s.change_requests?.acceptance
     lines.push('## Scoreboard', '')
-    lines.push(`- Repeated corrections (same correction given twice, 28 days): ${s.repeated_correction_rate ?? 'not measured yet'}`)
+    const rate = s.repeated_correction_rate
+    const age = (Date.parse(today) - Date.parse(s.computed)) / 86400000
+    const covered = s.correction_coverage?.status === 'measured' && validUtcTime(`${s.computed}T00:00:00Z`) &&
+      s.week === isoWeek(s.computed) && s.correction_coverage.through === lastClosedSunday(s.computed) &&
+      age >= 0 && age <= 7 && Number.isFinite(rate) && rate >= 0 && rate <= 1
+    lines.push(`- Repeated corrections over 28 days: ${covered ? `${Number((rate * 100).toFixed(1))}% of correction clusters through ${s.correction_coverage.through}` : 'not measured. Check the latest scoreboard for missing evidence.'}`)
     lines.push(`- Change requests accepted: ${acc === null || acc === undefined ? 'none decided yet' : acc}`)
     lines.push(`- Always-on context: ${Number(s.always_on_chars).toLocaleString('en-US')} characters${s.always_on_delta ? ` (${s.always_on_delta > 0 ? '+' : ''}${s.always_on_delta} this week)` : ''}`)
     lines.push(`- Real work signals captured this week: ${s.work_signals_week}`)
@@ -118,7 +150,9 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
     lines.push('')
   }
   const merges = decisions.filter((d) => d.kind === 'merge').length
-  const title = selectedBlockers.length && !merges
+  const title = decisions[0].weeks_asked
+    ? `Harness: ${decisions[0].title.toLowerCase()}, asked ${decisions[0].weeks_asked} weeks running`
+    : selectedBlockers.length && !merges
     ? `Harness: ${decisions[0].title.toLowerCase()}`
     : `Harness: ${merges} change${merges === 1 ? '' : 's'} ready for your merge${selectedBlockers.length ? `, and ${selectedBlockers.length} blocker` : ''}`
   return { week, date: today, decisions, md: lines.join('\n'), title, only_you: decisions[0].only_you,

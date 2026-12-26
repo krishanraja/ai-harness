@@ -5,6 +5,84 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-23
+
+- rolled from NOW.md: The Codex post-fix route now calls for verification-loop. On v2026.12.12.2 it matched once in three attempts. A fresh client result is still needed. The miner remains blocked and the week of 14 December is unmeasured. (2026-12-23)
+
+- rolled from NOW.md: the banned font list and its exception test are in krish-design, and any repository can call one shared check that fails a pull request adding a banned font. (2026-12-23)
+
+- rolled from NOW.md: Krish accepted legibility-worker by name on 2026-12-23, so it is in the canon sync and the docs steward list. It stays out of the repository administration publisher, which he was not asked about. (2026-12-23)
+
+- rolled from NOW.md: The docs steward's validator now reports `NOW.md`'s length as `wc -l` counts it, the only counter the steward has. It used to say one more, so on 17, 18, 19 and 20 December the steward cut mindmake's page to a measured 200, was refused for "201 lines", and the night's work was lost. What passes is unchanged: 199 lines at most. Runbook Step 6 now lists the four things that have refused a night, for the steward to check before it commits, and a fallback branch's message lists what the validator found instead of only "validator failed". Repositories pinned to an older workflow get the fuller message with their next pin; the rest holds everywhere from tonight. (2026-12-23)
+
+- rolled from NOW.md: A docs steward night that lands nowhere is red. When its work goes to a `steward/YYYY-MM-DD` branch, no pull request can be opened and the bot merger does not work in that repository, the publish job fails and names the branch (`scripts/steward/bot-merger-covers.mjs` reads `state/fleet.yaml`, as the merger does). That is true of mindmake, fractionl-circle, contentarchives and the retired mm-ctrl. From 10 to 23 December mindmake's documentation missed main on 11 of 14 nights and contentarchives' on 13, every run green. The three that still run nightly call the workflow at `@main`, so it holds from tonight. (2026-12-23)
+
+- rolled from NOW.md: The nightly docs steward is now told which closeout notes wait in a repository, and how to fold them where no fold script runs. mindmake has none: its run of 23 December moved seven notes to its history without the banner the validator needs, so the night's work went to the fallback. The same work with the banner added passes the strict validator. Tonight's mindmake run is the live proof: it should land on main. The caller template's pin moves to #424, whose replay step ran cleanly in the six repositories that used it on 23 December. main had not moved in any of them, so the replay itself is still proven by its test alone. (2026-12-23)
+
+- rolled from NOW.md: ai-observatory is in the canon sync and the docs steward list, on the same terms as ghostwriter, and stays out of the repository administration publisher until Krish accepts it there by name. (2026-12-21)
+
+- rolled from NOW.md: Added `.claude/hooks/harness-command-guard.mjs`, a log-only PreToolUse guard on Bash with five rails (fetch-to-exec, raw-disk-op, catastrophic-delete, force-push-main, send-endpoint), wired into ai-harness's own settings, with tests in `scripts/guard/test-command-guard.mjs` run by docs-steward-checks. Proposal: docs/proposals/2026-12-21-command-guard.md. (2026-12-21)
+
+- rolled from NOW.md: The owner pause covers both Heartside repository administration routes. The publisher skips them before GitHub access and reports the reason. Existing branches remain intact. (2026-12-21)
+
+- rolled from NOW.md: internal-auditor proposes "Close the auditor's recurring blind spot: red systems" (docs/proposals/2026-12-20-auditor-blind-spot-red-systems.md). (2026-12-20)
+
+## 2026-12-22
+
+- rolled from NOW.md: When main moves during a nightly docs steward run, the publish job replays the steward's commits onto it and validates the result before pushing. Before this, such a run went to the fallback branch, on 14, 15, 16 and 22 December. A change to the same lines still falls back. The steward is also told to move `as_of` and the date in the "Where it is right now" heading together, the slip behind internal-auditor's fallback on 22 December. Repositories that pin the steward workflow by commit get the replay only when their pin moves. (2026-12-22)
+
+- rolled from NOW.md: The observer keeps waiting lines only from public repositories. A repository that is private, or whose privacy was not read, gives none. (2026-12-22)
+
+- rolled from NOW.md: The harness's merge bot leaves a pull request labelled `keep`, `do-not-merge` or `wip` open, as the operating contract says and as internal-auditor's merger already did. (2026-12-22)
+
+- rolled from NOW.md: The hourly watchdog tells a judge panel that said no from one that broke. A measured block holds its own pull request and leaves the watchdog green; a panel that could not be read in full fails on a different step, is recorded as unmeasured, and still turns the watchdog red. (2026-12-22)
+
+- rolled from NOW.md: LORIMER runs v2026.12.12.2 for Claude Code and Codex, and `CURRENT.md` says so since the nightly run of 2026-12-22 (02:22 UTC). The same run put the canon block into ai-observatory. (2026-12-22)
+
+## 2026-12-21
+
+- rolled from NOW.md: The process review's own tests no longer fail on the proposal they wrote. A settled canon proposal issue closes itself. The merge bot and the observer fail by name when a repository cannot be read, after everything readable was done. One action asked three weeks running leads the weekly digest with the weeks waited. (2026-12-21)
+
+- rolled from NOW.md: The North Star contract now says how a README, an entry file and NOW.md push for the outcome, in every repository and not only the growth engines (Ruling, Krish, 2026-12-21; docs/proposals/2026-12-21-every-document-pushes.md). LORIMER's verification of v2026.12.12.2 is recorded (#410): Claude Code installed with 0 canary failures and 4 routes unmeasured; Codex installed with 1 failure, verification-trigger-005, where another skill fired in place of verification-loop. The stash of the interrupted run stays until that evidence is reviewed. (2026-12-21)
+
+- rolled from NOW.md: The session miner is the only reader of corrections Krish types into AI conversations. It last processed 2026-10-23 and has been blocked since 2026-10-18, now with the reason `miner-receipts`, so the North Star line reads "not measured" and never a clean 0. (2026-12-21)
+
+- corrected: four items `NOW.md` still listed as waiting on Krish were already settled: the engine-instruction paragraph (approved 2026-11-14), File routing (approved 2026-11-14), cold outbound not routed to Instantly (#233, merged 2026-11-14) and `tool-router` (Ruling, Krish, 2026-10-29).
+
+- rolled from NOW.md: Foreground recovery launcher for #408. Pinned to the tested sync script. The scheduled task stays unchanged. A disposable checkout proved the unrelated-file refusal and recovery of both tracked and untracked evidence from the local stash. (2026-12-21)
+
+- rolled from NOW.md: Added explicit LORIMER verification recovery when all deployment records are current and an interrupted run saved the Claude submission. The original manifest must match. Recheck parity, rescore the saved cases and run Codex live. Keep Cursor manual. No install on this path. (2026-12-21)
+
+- rolled from NOW.md: Both LORIMER ctrl-intake fingerprints match dcc6e643 in #248. The merged version adds two lines and removes none. Release and package checksums verified. Tested both records against disposable copies with Linux path separators. Further drift refused and backups matched. (2026-12-21)
+
+- rolled from NOW.md: LORIMER's Claude sync recognises nine external directory names from the local diagnostic. The guard refuses unknown names and manifest collisions. Linux PowerShell passed the sync self-test and a private fixture for all nine names. No PC result yet. (2026-12-21)
+
+- rolled from NOW.md: The scoped publisher verified Content Watcher, SendLinks and Krish Raja Site on main. All three administration plans returned zero remaining files. The Windows heartbeat still reports an unclassified directory on LORIMER. (2026-12-20)
+
+- rolled from NOW.md: False-green sweep of the scheduled jobs. The North Star line no longer reads a clean 0 while the session miner, the only reader of corrections typed into AI conversations, is silent (last processed 2026-10-23): it reads "not measured, U4" with that date until the miner reaches the week measured. The scoreboard now writes the week a late Sunday run missed on Monday and warns when a week is lost; 2026-W50 stays unscored. The watchdog's red since 2026-12-11 is a true signal: central-docs failed until 2026-12-13, then central-proposals is failed because the 2026-12-13 and 2026-12-14 steward runs died in surfaces (a dated audit key, fixed on main in 8de4dad on 2026-12-14), so the weekly propose job was skipped; it clears on the next Sunday propose run. central-repository-administration stays partial: AEO-Engine #63 has a failing verify check and 13 repositories wait on that pilot. session-miner-lorimer has been blocked since 2026-10-18 with no reason recorded. (2026-12-19)
+
+- rolled from NOW.md: Local shadow policy and offline adapter checked against the existing registry. No client installation or change to the active account route. Krish allowed isolated local Codex changes for this programme only. The offline client now resolves the current context before and after a read. Reordered replies, stale inputs and mismatched policy pins fail closed. Receipt fields keep a plan distinct from execution. The cue extractor remains experimental. (2026-12-14)
+
+- rolled from NOW.md: The shadow routing policy now follows the documented owners on a fresh, independently adjudicated test, and refuses another venture named in untrusted text. It still fails blind admission: 12 of 20 unseen requests routed correctly, against 10 for the previous candidate. Nothing was installed, enabled or pushed; the active account route is unchanged. (2026-12-14)
+
+- rolled from NOW.md: Activity receipts: every session decides first whether it is work, a personal project on Control Center's lane list, or private, and reports `report_activity` for the first two only; it is the cross-tool receipt beside a move's `report_session_move` and a repository's closeout note, replacing neither, and `get_work_context` is read for the work's own venture only. The Authority section exempts it from approval (Ruling, Krish, 2026-12-11; amended 2026-12-12).
+
+- rolled from NOW.md: Voice: krish-voice carries Krish's 2026-12-10 rulings (an Email register, observation and recipient openers hard-failed except in a reply, "Not X, Y" machine-checked as `hard.not_x_y`, humour per channel), one current rule per file, and a tiktok kill-list channel; the canon block's Voice clause covers the five moments from reading before drafting to cloned speech bound by sha256. (2026-12-10; detail in `docs/proposals/2026-12-10-voice-at-the-right-moment.md`)
+
+- rolled from NOW.md: The engineering adapter routes Control Center records through existing skills and stages evidence-backed learning for review. The local miner now attempts both sources, reports a fixed failure reason and keeps a blocked local clock from reading as a clean zero. Local fixtures passed. The live correction count remains unknown. (2026-12-20)
+
+- rolled from NOW.md: Proposed, waiting on Krish (carried forward from 2026-11-14, unverified; the 2026-12-17 steward digest shows no change to those proposals): the canon's engine-instruction paragraph (I-13, `docs/proposals/2026-11-14-engine-instructions.md`); the krish and jonny voices' pin on krish-raja's retired names (I-08); File routing naming only folders that exist (I-15, `docs/proposals/2026-11-14-drive-truth.md`); no cold outbound routed to Instantly (#233); the canon preamble's start-marker wording.
+
+- rolled from NOW.md: Contract state: every pull request Krish or his bots open merges itself once nothing on it failed or is running (Ruling, Krish, 2026-12-07); subscription, card and plan changes are Krish's actions only (Ruling, Krish, 2026-12-06); the hourly watchdog fails only on a required route it saw fail, go stale, overrun or stop, and warns on a route it could not observe. (2026-12-07)
+
+- rolled from NOW.md: Waiting on a person (2026-12-10): none. Six apple-design closeout notes of 2026-11-25 were refused by the fold for lacking an exact North Star check line; their lines are now corrected, and their content is already in the apple-design bullets above.
+
+- rolled from NOW.md: Waiting on Krish: rule on `docs/harness/VPS-ROLE-2026-10-03.md` (carried forward from 2026-10-03, still open per the last record on 2026-11-13, not rechecked since 2026-10-29, still open on 2026-12-13, the steward digest shows no change to that file; the Lozatron sandbox container was stopped then), and on founder visibility (commit `88a059d`).
+
+- rolled from NOW.md: Waiting on Krish (carried forward from 2026-11-03; the 2026-12-09 steward digest shows no change to those proposals, so still open): whether `tool-router` goes back on Codex from the current `candidates/tool-router`, and admission decisions for `tool-router`, `tool-economics` and `consumer-app-outcomes` (`docs/proposals/2026-10-19-tool-router.md`, `docs/proposals/2026-10-19-tool-economics.md`, `docs/proposals/2026-09-25-consumer-app-outcomes.md`); the expired skill reviews (14 of 35, per the Skill review dates line above); the manual cloud uploads; closing the credential-exposure lifecycle.
+
+- rolled from NOW.md: Waiting on Krish: add `CONTENT_ENGINE_KEY` so the harness can confirm the digest reached the Control Center queue (carried forward, unverified since 2026-11-12, still open on 2026-12-13 with no change in the steward digest; `ANTHROPIC_API_KEY` works, the judge measured pull request 209 on 2026-11-09); add `CLAUDE_CODE_OAUTH_TOKEN` to Heartside and Legibility for the nightly steward.
+
 ## 2026-12-17
 
 - stamped: `NOW.md` audit findings fixed (`where_too_many`, `old_dated_claims`); head moved to 0918c06.
@@ -14,6 +92,10 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: 2026-11-29 krish-raja was renamed krishraja-site in the registry, the steward manifest, the repository administration contract and the brain records, with the old name kept as an alias and old ledger records read through a `renamed` map, so a renamed repository does not split its history.
 
 - rolled from NOW.md: 2026-11-27 every build now has a library and a floor to check against before Krish sees it; the anti-defaults he rejects on sight are caught by a command.
+
+## 2026-12-14
+
+- rolled from NOW.md: The shadow routing policy failed blind admission on 2026-12-14: 12 of 20 unseen requests routed correctly. Nothing is installed or enabled, and the account route is unchanged. Way out: a candidate that passes a fresh blind test, or a ruling from Krish to stop. (2026-12-14)
 
 ## 2026-12-13
 
@@ -65,6 +147,20 @@ moved. Nothing here is ever rewritten.
 
 - rolled from NOW.md (where it is right now, replaced by a summary bullet): The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
 
+## 2026-12-12
+
+- rolled from NOW.md: activity reports now cover work or a personal project only; a private session reports nothing (#387, #388), narrowing the contract's exemption. (2026-12-12)
+
+- rolled from NOW.md: the canon block was synced to v2026.12.11.3 (#386) and the activity-kinds proposal and its contract revision were filed (#387, #388). (2026-12-12)
+
+## 2026-12-11
+
+- rolled from NOW.md: asks for Krish now live in one ledger with a proof of done, so the same ask is not given twice from different chats. (2026-12-11)
+
+## 2026-12-10
+
+- rolled from NOW.md: contract/templates/canon-block.md, contract/skill-routing-contract.md, skills/krish-voice/SKILL.md, skills/krish-voice/references/kill-list.json, state/fleet.yaml, skills/krish-principles/references/capabilities.md, brain/rules.yaml, docs/proposals/2026-12-10-voice-at-the-right-moment.md. (2026-12-10)
+
 ## 2026-12-09
 
 - stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 413cb9e.
@@ -96,6 +192,18 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: 2026-11-24 Krish ruled that everything should happen automatically.
 
 - rolled from NOW.md: 2026-11-24 Krish asked that every repository report folder changes to filearchives.
+
+## 2026-12-08
+
+- rolled from NOW.md: the canon block was synced to v2026.12.07.2 (#370) and operating knowledge was reviewed for content-engine (#366); the digest of 2026-12-07 to 2026-12-09 shows no change to the registry's skills. (2026-12-08)
+
+## 2026-12-07
+
+- rolled from NOW.md: scripts/harness-watchdog.mjs, scripts/test-harness-watchdog.mjs and .github/workflows/harness-watchdog.yml (WATCHDOG_UNKNOWN: warn; Krish changes that one line to fail if unknown should fail); docs/proposals/2026-12-07-watchdog-fails-only-on-what-it-saw.md. (2026-12-07)
+
+- rolled from NOW.md: contract/templates/canon-block.md, contract/krish-operating-contract.md, brain/rules.yaml, docs/proposals/2026-11-23-auditor-fixes-auto-merge.md, docs/proposals/2026-11-24-auditor-merges-the-fleet.md, docs/proposals/2026-12-07-merge-rule-tidy-ups.md. (2026-12-07)
+
+- rolled from NOW.md: Ruling (Krish, 2026-12-07): every pull request in every session across every repository merges automatically; docs/proposals/2026-12-07-every-pull-request-merges-itself.md. (2026-12-07)
 
 ## 2026-12-05
 

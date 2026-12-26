@@ -139,7 +139,8 @@ export function auditNow({ text, today, notes = [], unreconciled = null, prState
   const longest = lines.reduce((m, l, i) => (l.length > m.len ? { len: l.length, at: i + 1 } : m), { len: 0, at: 0 })
   const sizes = []
   if (chars > L.max_chars) sizes.push(`${chars} characters (limit ${L.max_chars})`)
-  if (lines.length > L.max_lines) sizes.push(`${lines.length} lines (limit ${L.max_lines})`)
+  // Counted as `wc -l` does, because wc is what the steward measures with.
+  if (lines.length > L.max_lines) sizes.push(`${lines.length - 1} lines by wc -l (must be under ${L.max_lines})`)
   if (longest.len > L.max_line_chars) sizes.push(`line ${longest.at} is ${longest.len} characters (limit ${L.max_line_chars})`)
   if (sizes.length) add('too_long', `${sizes.join('; ')}. Roll history into docs/history/LOG.md and keep what is current.`)
 

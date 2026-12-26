@@ -204,7 +204,7 @@ else {
 
 $skillsRoot = Join-Path $Root 'skills'
 $rootItem = Get-Item -LiteralPath $Root
-$manifests = @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Filter 'SKILL.md')
+$manifests = @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Force -Filter 'SKILL.md')
 if ($manifests.Count -eq 0) { Add-Failure 'No skill manifests found.' }
 # Candidates get the same package checks as admitted skills but live outside
 # skills/, because Build-HarnessRelease.ps1 packages everything under skills/.
@@ -226,7 +226,7 @@ $secretPatterns = [ordered]@{
 
 $hashes = @{}
 foreach ($manifest in @($manifests + $candidateManifests)) {
-    $relative = $manifest.FullName.Substring($rootItem.FullName.Length).TrimStart('\')
+    $relative = $manifest.FullName.Substring($rootItem.FullName.Length).TrimStart('\', '/')
     $raw = [IO.File]::ReadAllText($manifest.FullName)
     $lines = $raw -split "`r?`n"
 
@@ -318,9 +318,9 @@ foreach ($entry in $hashes.GetEnumerator()) {
     }
 }
 
-$skillMarkdownFiles = @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Filter '*.md')
+$skillMarkdownFiles = @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Force -Filter '*.md')
 foreach ($markdownFile in $skillMarkdownFiles) {
-    $relative = $markdownFile.FullName.Substring($rootItem.FullName.Length).TrimStart('\')
+    $relative = $markdownFile.FullName.Substring($rootItem.FullName.Length).TrimStart('\', '/')
     $raw = [IO.File]::ReadAllText($markdownFile.FullName)
     if ($raw -match '(?i)`(?:\.\./|\.\.\\|[^`/\\]+[/\\]\.\.[/\\])[^`]*`' -or $raw -match '(?i)\]\((?:\.\./|\.\.\\)') {
         Add-Failure "$relative references a path outside its standalone skill package."
@@ -332,7 +332,7 @@ foreach ($markdownFile in $skillMarkdownFiles) {
 
 $packagedNodeModules = @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -Directory -Force | Where-Object Name -eq 'node_modules')
 foreach ($directory in $packagedNodeModules) {
-    $relative = $directory.FullName.Substring($rootItem.FullName.Length).TrimStart('\')
+    $relative = $directory.FullName.Substring($rootItem.FullName.Length).TrimStart('\', '/')
     Add-Failure "$relative is a packaged dependency directory. Skills must ship auditable source files, not node_modules trees."
 }
 
@@ -344,12 +344,12 @@ foreach ($directory in $packagedNodeModules) {
 # vendored bytes stay upstream's, loaded only after a first-party script has
 # set the flag.
 foreach ($skillDirectory in @(Get-ChildItem -LiteralPath $skillsRoot -Directory)) {
-    $pythonFiles = @(Get-ChildItem -LiteralPath $skillDirectory.FullName -Recurse -File -Filter '*.py')
+    $pythonFiles = @(Get-ChildItem -LiteralPath $skillDirectory.FullName -Recurse -File -Force -Filter '*.py')
     if ($pythonFiles.Count -eq 0) { continue }
     $siblingModules = @($pythonFiles | ForEach-Object BaseName | Sort-Object -Unique)
     foreach ($scriptFile in $pythonFiles) {
-        $relativeInSkill = $scriptFile.FullName.Substring($skillDirectory.FullName.Length).TrimStart('\')
-        if ($relativeInSkill -match '(?:^|\\)(?:tests|vendor)\\') { continue }
+        $relativeInSkill = $scriptFile.FullName.Substring($skillDirectory.FullName.Length).TrimStart('\', '/')
+        if ($relativeInSkill -match '(?:^|[\\/])(?:tests|vendor)[\\/]') { continue }
         $scriptLines = [IO.File]::ReadAllLines($scriptFile.FullName)
         $bytecodeOff = $false
         $loadsSiblingFirst = $false
@@ -372,8 +372,11 @@ $scanFiles = @(Get-ChildItem -LiteralPath $Root -Recurse -File | Where-Object {
     $_.Extension.ToLowerInvariant() -in $scanExtensions -and
     $_.FullName -notmatch '[\\/](?:\.git|dist|node_modules)[\\/]'
 })
-foreach ($file in $scanFiles) {
-    $relative = $file.FullName.Substring($rootItem.FullName.Length).TrimStart('\')
+# Packaged resources include tracked dotfiles. Keep the rest of the
+# repository scan scoped as before, without walking hidden worktrees.
+$scanFiles += @(Get-ChildItem -LiteralPath $skillsRoot -Recurse -File -Force | Where-Object { $_.Extension -in $scanExtensions })
+foreach ($file in ($scanFiles | Sort-Object -Property FullName -CaseSensitive -Unique)) {
+    $relative = $file.FullName.Substring($rootItem.FullName.Length).TrimStart('\', '/')
     $raw = [IO.File]::ReadAllText($file.FullName)
     foreach ($entry in $secretPatterns.GetEnumerator()) {
         if ([regex]::IsMatch($raw, $entry.Value)) {
@@ -714,9 +717,9 @@ else {
         $designIntelligenceTestExitCode = $LASTEXITCODE
         Push-Location $designIntelligenceVendorRoot
         try {
-            $designIntelligenceVendorTestOutput = @(& $pythonCommand.Source -B -m unittest discover -s 'scripts\tests' -p 'test_*.py' 2>&1)
+            $designIntelligenceVendorTestOutput = @(& $pythonCommand.Source -B -m unittest discover -s 'scripts/tests' -p 'test_*.py' 2>&1)
             $designIntelligenceVendorTestExitCode = $LASTEXITCODE
-            $designIntelligenceValidationOutput = @(& $pythonCommand.Source -B 'scripts\validate_data.py' 2>&1)
+            $designIntelligenceValidationOutput = @(& $pythonCommand.Source -B 'scripts/validate_data.py' 2>&1)
             $designIntelligenceValidationExitCode = $LASTEXITCODE
         }
         finally { Pop-Location }
@@ -946,6 +949,10 @@ $skillRoutes = @(Read-JsonLines -Path $skillRoutingCases)
 Test-EvalCategoryMinimums -Records $globalChains -Minimums @{} -Label 'global chain suite'
 Test-EvalCategoryMinimums -Records $skillRoutes -Minimums @{} -Label 'skill routing suite'
 
+$adapterCheck = @(& node (Join-Path $Root 'scripts/render.mjs') --check 2>&1)
+if ($LASTEXITCODE -ne 0) {
+    Add-Failure 'Client adapters differ from their templates. Review local edits before regenerating with node scripts/render.mjs.'
+}
 $currentStateCheck = @(& node (Join-Path $Root 'scripts\render-current-state.mjs') --check 2>&1)
 if ($LASTEXITCODE -ne 0) {
     Add-Failure "Generated current-state handoff is stale or inconsistent: $($currentStateCheck -join ' | ')"
@@ -954,6 +961,10 @@ if ($LASTEXITCODE -ne 0) {
 $canaryRegressionCheck = @(& node (Join-Path $Root 'scripts\test-canaries.mjs') 2>&1)
 if ($LASTEXITCODE -ne 0) {
     Add-Failure "Canary instrument regression suite failed: $($canaryRegressionCheck -join ' | ')"
+}
+foreach ($suite in 'canary-evidence','learning-evidence') {
+    $evidenceChecks = @(& node (Join-Path $Root "scripts/test-$suite.mjs") 2>&1)
+    if ($LASTEXITCODE -ne 0) { Add-Failure "$suite regression failed. $($evidenceChecks -join ' | ')" }
 }
 
 $stageConveyorRegressionCheck = @(& node (Join-Path $Root 'scripts\test-stage-conveyor.mjs') 2>&1)

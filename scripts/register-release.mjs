@@ -30,33 +30,40 @@
  */
 
 import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { ALGORITHM, HOST_CLOCK, REPORTED, skillsAggregate, assessDeployment, readReceipt } from './lib/deployment-evidence.mjs'
+import { assessHeartbeat, validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { readEvidenceFile, replaceEvidenceFile } from './lib/evidence-file.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
+import { parseYaml } from './lib/yaml.mjs'
+export { skillsAggregate }
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
-const ALGORITHM = 'sha256-path-nul-file-sha256-ordinal-v1'
-const NUL = String.fromCharCode(0)
 const CLOUD_UPLOAD = new Set(['claude-cloud', 'claude-secondary-cloud', 'perplexity-cloud'])
 const FOLLOWS_MAIN = new Set(['codex-cloud'])
+const VERIFIED = 'current-installed-hash-verified-automatic-install'
+const hash = (s) => typeof s === 'string' && /^[A-F0-9]{64}$/.test(s)
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex').toUpperCase()
 
-/**
- * The repository's skills-tree aggregate (see scripts/reconcile-surface.mjs for
- * why every detail matters), computed from the committed objects at `commit`
- * so it never depends on a working tree.
- */
-export function skillsAggregate(commit, { root = HARNESS, run = execFileSync } = {}) {
-  const git = (args, input) => run('git', args, { cwd: root, input, maxBuffer: 1 << 28 })
-  const names = String(git(['ls-tree', '-r', '--name-only', commit, '--', 'skills/'])).split('\n').filter(Boolean)
-  const lines = []
-  for (const name of names) {
-    const bytes = git(['cat-file', 'blob', `${commit}:${name}`])
-    const digest = createHash('sha256').update(bytes).digest('hex').toUpperCase()
-    lines.push(`${name.slice('skills/'.length)}${NUL}${digest}`)
+function version(id) {
+  if (typeof id !== 'string' || !/^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id) ||
+      !validUtcTime(id.slice(1, 11).replaceAll('.', '-') + 'T00:00:00Z')) throw new Error('Invalid release id.')
+  return id.slice(1).split('.').map(BigInt)
+}
+
+// One delayed build must never displace the newer release or rotate away
+// the rollback target. A rollback is a separate, explicit operation.
+function assertNewer(id, publishedAt, latest, today) {
+  const next = version(id)
+  const prior = version(scalar(latest, 'release_id'))
+  const first = next.findIndex((v, i) => v !== prior[i])
+  const priorTime = scalar(latest, 'published_at')
+  if (first < 0 || next[first] < prior[first] || !validUtcTime(publishedAt) || !validUtcTime(priorTime) ||
+      Date.parse(publishedAt) <= Date.parse(priorTime) || !validUtcTime(`${today}T00:00:00Z`) || publishedAt.slice(0, 10) > today) {
+    throw new Error('Expected a later version and publication time. Keep the current release and rollback targets.')
   }
-  lines.sort()
-  return { aggregate: createHash('sha256').update(Buffer.from(lines.join('\n'), 'utf8')).digest('hex').toUpperCase(), files: names.length }
 }
 
 /** Skills whose source bytes differ from the previous release, plus new ones. */
@@ -109,12 +116,21 @@ const folded = (text) => {
 /** The new registry text with `manifest` recorded as the latest approved release. */
 export function registerRelease(text, { manifest, manifestSha, publishedAt, aggregate, changed, today }) {
   const id = manifest.release_id
-  if (!/^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id || '')) throw new Error(`invalid release id ${id}`)
   if (manifest.validation !== 'passed' || manifest.working_tree !== 'clean') throw new Error('the manifest does not record a passed validation from a clean tree')
+  // GitHub reports publication to the second. The PowerShell builder emits
+  // seven fractional digits. Compare at the precision of the publication.
+  const built = manifest.built_at_utc
+  if (!validUtcTime(built) || !validUtcTime(publishedAt) ||
+      built.slice(0, -1).slice(0, publishedAt.length - 1) > publishedAt.slice(0, -1)) {
+    throw new Error('Expected a valid UTC build time at or before publication. Keep both rollback targets.')
+  }
+  if (!hash(manifestSha) || !hash(aggregate) || !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(manifest.source_commit) ||
+      !Array.isArray(changed) || changed.some((s) => !/^[a-z0-9][a-z0-9-]*$/.test(s))) throw new Error('Invalid source, digest or changed skill.')
+  parseYaml(text)
   const latest = getBlock(text, 'latest_approved_release')
   const previous = getBlock(text, 'previous_published_release')
   const oldId = scalar(latest, 'release_id')
-  if (oldId === id) throw new Error(`${id} is already the latest approved release`)
+  assertNewer(id, publishedAt, latest, today)
   const short = String(manifest.source_commit).slice(0, 12)
   const next = [
     'latest_approved_release:',
@@ -209,63 +225,72 @@ function editSurfaces(text, fn) {
   return [...lines.slice(0, r[0] + 1), ...rebuilt, ...lines.slice(r[1])].join('\n')
 }
 
-const VERIFIED = /installed-and-hash-verified|hash-verified/
-
-// Which machine clock reports for which surface (Resolve-HostDefinition in
-// scripts/Invoke-HarnessSync.ps1): LORIMER installs Claude Code, Codex and
-// Cursor; SURFACE installs Codex only.
-const HOST_CLOCK = { 'claude-code-user': 'harness-sync-lorimer', 'codex-current': 'harness-sync-lorimer', 'cursor-primary': 'harness-sync-lorimer', 'codex-surface-07a67cda9f99': 'harness-sync-surface' }
-
 /**
- * Move awaiting surfaces onto the latest release. A committed install record
- * (state/deployments) is hash-verified evidence. Without one, a machine
- * heartbeat that reports `ok` for this release is honest but weaker evidence,
- * and the status says which it was.
+ * A machine clock can report the release but cannot carry forward counts,
+ * hashes or links belonging to an earlier installation. A later exact receipt
+ * supersedes the weaker report, including when the release id is unchanged.
  */
-export function reconcileDeployments(text, { root = HARNESS, today = new Date().toISOString().slice(0, 10), aggregateFor = skillsAggregate } = {}) {
+export function reconcileDeployments(text, { root = HARNESS, now = new Date(), aggregateFor = skillsAggregate } = {}) {
+  const inventory = parseYaml(text).surface_deployments
   const latest = getBlock(text, 'latest_approved_release')
-  const id = scalar(latest, 'release_id')
-  const commit = scalar(latest, 'source_commit')
-  const hbPath = join(root, 'state/heartbeats.json')
-  const heartbeats = existsSync(hbPath) ? JSON.parse(readFileSync(hbPath, 'utf8')) : {}
-  const updated = []
-  let tree = null
+  const release = Object.fromEntries(['release_id', 'source_commit', 'published_at', 'manifest_sha256',
+    'skills_tree_aggregate_sha256', 'artifact_hash_algorithm'].map((k) => [k, scalar(latest, k)]))
+  const { release_id: id, source_commit: commit } = release
+  if (!/^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id) || !validUtcTime(release.published_at)) throw new Error('Invalid release identity.')
+  const heartbeats = readReceipt(join(root, 'state/heartbeats.json')).record || {}
+  const updated = [], refused = []
+  let tree
   const out = editSurfaces(text, (surface, fields) => {
-    if (fields.status !== `awaiting-automatic-install-of-${id}`) return null
-    const record = join(root, 'state/deployments', `${id}-${surface}.json`)
-    if (!existsSync(record)) {
+    const weak = fields.status === REPORTED && fields.release_id === id
+    if (!Object.hasOwn(HOST_CLOCK, surface)) return null
+    const canary = `state/canaries/${id}-${surface}.json`
+    const deployment = `state/deployments/${id}-${surface}.json`
+    const present = existsSync(join(root, canary))
+    const linked = inventory[surface].evidence
+    const late = fields.status === VERIFIED && fields.release_id === id && present
+    if (late) {
+      if (Array.isArray(linked) && linked.includes(canary)) return null
+      if (!Array.isArray(linked) || !linked.includes(deployment) || linked.some((p) => typeof p !== 'string' || p.startsWith('state/canaries/'))) {
+        refused.push({ surface, reason: 'The later client report conflicts with existing evidence links.' })
+        return null
+      }
+    } else if (!weak && fields.status !== `awaiting-automatic-install-of-${id}`) return null
+    const receipt = readReceipt(join(root, deployment))
+    if (receipt.status === 'missing') {
+      if (late) { refused.push({ surface, reason: 'Missing install receipt for the later client report.' }); return null }
       const beat = heartbeats[HOST_CLOCK[surface]]
-      if (!beat || beat.release !== id || beat.status !== 'ok') return null
+      if (weak || beat?.release !== id || assessHeartbeat(beat, { now, maxAgeSeconds: 48 * 3600 }).status !== 'ok' ||
+          Date.parse(beat.last_run) < Date.parse(release.published_at)) return null
       updated.push(surface)
       return {
-        previous_release: fields.release_id,
-        release_id: id,
-        source_commit: commit,
-        deployed_at: String(beat.last_run).slice(0, 10),
-        evidence: ['state/heartbeats.json'],
-        status: 'current-reported-by-machine-heartbeat-install-record-not-committed',
+        previous_release: fields.release_id, release_id: id, source_commit: commit, rollback_directory: null,
+        deployed_at: null, deployed_at_utc: null, installed_skill_count: null, installed_file_count: null,
+        installed_ordinal_aggregate_sha256: null, per_skill_hashes_exact: null,
+        evidence: ['state/heartbeats.json'], status: REPORTED,
       }
     }
-    const d = JSON.parse(readFileSync(record, 'utf8'))
-    if (d.release_id !== id || !VERIFIED.test(String(d.result || ''))) return null
-    tree = tree || aggregateFor(commit, { root })
-    const count = Array.isArray(d.skills) ? d.skills.length : null
-    const canary = join(root, 'state/canaries', `${id}-${surface}.json`)
+    const d = receipt.record
+    if (d && tree === undefined) tree = aggregateFor(commit, { root })
+    const result = assessDeployment(d, { release, surface, tree, now, summary: late ? inventory[surface] : undefined })
+    if (result.status !== 'verified') {
+      refused.push({ surface, reason: receipt.status === 'invalid' ? 'Unreadable install receipt.' : result.reason })
+      return null
+    }
     updated.push(surface)
+    // Link the report even if it failed. The canary reader independently
+    // verifies its contents. A reference is never a behavioural verdict.
+    if (late) return { evidence: [canary, ...linked] }
     return {
-      previous_release: fields.release_id,
-      release_id: id,
-      source_commit: commit,
-      ...(count ? { installed_skill_count: count, per_skill_hashes_exact: count } : {}),
-      installed_file_count: tree.files,
-      installed_ordinal_aggregate_sha256: tree.aggregate,
-      deployed_at: String(d.deployed_at_utc || today).slice(0, 10),
-      deployed_at_utc: d.deployed_at_utc || today,
-      evidence: [...(existsSync(canary) ? [`state/canaries/${id}-${surface}.json`] : []), `state/deployments/${id}-${surface}.json`],
-      status: 'current-installed-hash-verified-automatic-install',
+      previous_release: weak ? fields.previous_release : fields.release_id,
+      release_id: id, source_commit: commit, rollback_directory: null,
+      installed_skill_count: result.skills, per_skill_hashes_exact: result.skills,
+      installed_file_count: result.files, installed_ordinal_aggregate_sha256: tree.aggregate,
+      deployed_at: d.deployed_at_utc.slice(0, 10), deployed_at_utc: d.deployed_at_utc,
+      evidence: [...(present ? [canary] : []), deployment],
+      status: VERIFIED,
     }
   })
-  return { text: out, updated }
+  return { text: out, updated, refused }
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
@@ -274,30 +299,60 @@ if (isMain) {
   const flag = (f) => { const i = args.indexOf(f); return i === -1 ? null : args[i + 1] }
   const registryPath = resolve(flag('--registry') || join(HARNESS, 'state/skill-registry.yaml'))
   const dryRun = args.includes('--dry-run')
-  const text = readFileSync(registryPath, 'utf8')
   try {
+    const allowed = args.includes('--reconcile-deployments') ? ['--reconcile-deployments'] : ['--manifest', '--previous-manifest', '--today', '--published-at']
+    const seen = new Set()
+    for (let i = 0; i < args.length; i++) {
+      const key = args[i]
+      if (seen.has(key) || ![...allowed, '--registry', '--dry-run'].includes(key) ||
+          (!['--reconcile-deployments', '--dry-run'].includes(key) && (!args[++i] || args[i].startsWith('--')))) {
+        throw new Error('Supply each supported option once with its value.')
+      }
+      seen.add(key)
+    }
+    const original = readEvidenceFile(registryPath)
+    if (!original) throw new Error('Existing registry missing.')
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(original)
     if (args.includes('--reconcile-deployments')) {
       const r = reconcileDeployments(text)
-      if (!dryRun && r.updated.length) writeFileSync(registryPath, r.text)
+      for (const item of r.refused) console.error(`Refused ${item.surface}. ${item.reason} Preserve the receipt and compare it with the approved source.`)
+      if (r.refused.length) process.exitCode = 1
+      if (!dryRun && r.updated.length && !r.refused.length) replaceEvidenceFile(registryPath, original, r.text)
+      if (r.refused.length) { console.error('Registry unchanged. Compare the conflicting receipts before retrying.'); process.exit(1) }
       console.log(r.updated.length ? `Reconciled onto the latest release: ${r.updated.join(', ')}.` : 'No awaiting surface has a verified install record yet.')
     } else {
       const manifestPath = flag('--manifest')
       const publishedAt = flag('--published-at')
       if (!manifestPath || !publishedAt) throw new Error('--manifest and --published-at are required')
       const raw = readFileSync(manifestPath)
-      const manifest = JSON.parse(raw.toString('utf8'))
-      const previous = flag('--previous-manifest') ? JSON.parse(readFileSync(flag('--previous-manifest'), 'utf8')) : null
-      const { aggregate } = skillsAggregate(manifest.source_commit)
+      const manifest = evidenceJson(raw)
+      const prior = flag('--previous-manifest') ? readFileSync(flag('--previous-manifest')) : null
+      const previous = prior ? evidenceJson(prior) : null
+      const latest = getBlock(text, 'latest_approved_release')
+      if (prior && (previous?.release_id !== scalar(latest, 'release_id') || sha(prior) !== scalar(latest, 'manifest_sha256'))) {
+        throw new Error('Previous manifest differs from the registered release. Preserve both and check their origin.')
+      }
+      const { aggregate, bySkill, manifests } = skillsAggregate(manifest.source_commit)
+      if (!validUtcTime(publishedAt) || Date.parse(publishedAt) > Date.now() + 300_000 ||
+          manifest.schema_version !== 4 || manifest.artifact_hash_algorithm !== ALGORITHM ||
+          !Array.isArray(manifest.skills) || Object.keys(bySkill).length !== manifest.skills.length ||
+          new Set(manifest.skills.map((s) => s?.name)).size !== manifest.skills.length ||
+          !manifest.skills.every((s) => s && Object.hasOwn(bySkill, s.name) && s.source_skill_sha256 === bySkill[s.name] &&
+            s.source_commit === manifest.source_commit && s.release_id === manifest.release_id && s.artifact_hash_algorithm === ALGORITHM &&
+            s.artifact === `${s.name}-${manifest.release_id}.skill` && s.perplexity_artifact === `${s.name}-${manifest.release_id}-perplexity.zip` &&
+            s.source_manifest_sha256 === manifests[s.name] && hash(s.artifact_sha256) && hash(s.perplexity_artifact_sha256))) {
+        throw new Error('The manifest, publication time or skill inventory disagrees with the release source.')
+      }
       const out = registerRelease(text, {
         manifest,
-        manifestSha: createHash('sha256').update(raw).digest('hex').toUpperCase(),
+        manifestSha: sha(raw),
         publishedAt,
         aggregate,
         changed: previous ? changedSkills(manifest, previous) : (manifest.skills || []).map((s) => s.name).sort(),
         today: flag('--today') || new Date().toISOString().slice(0, 10),
       })
-      if (!dryRun) writeFileSync(registryPath, out)
-      console.log(`Registered ${manifest.release_id} (aggregate ${aggregate.slice(0, 12)}).`)
+      if (!dryRun) replaceEvidenceFile(registryPath, original, out)
+      console.log(`${dryRun ? 'Would register' : 'Registered'} ${manifest.release_id} (aggregate ${aggregate.slice(0, 12)}).`)
     }
   } catch (error) {
     console.error(`::error::${error.message}`)

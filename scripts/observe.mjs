@@ -14,7 +14,7 @@
  *                  already in use, machine-detectable, and it needs no new habit.
  *   reverts        a revert is a correction with the reason usually attached.
  *   inbound-edit   a canon block edited in place, from the reconciler.
- *   waiting        the "waiting on Krish" bullets in every NOW.md, because a
+ *   waiting        the "waiting on Krish" bullets in every public NOW.md, because a
  *                  thing that stays on that list for weeks is itself evidence.
  *   audit          findings from scripts/audit-harness.mjs.
  *
@@ -36,10 +36,12 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync, appendFileSync, rea
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { reviewedReports } from './lib/canary-evidence.mjs'
+import { evidenceJson } from './lib/evidence-json.mjs'
 import { Gh } from './lib/github.mjs'
 import {
   observationId, extractRulings, rulingKey, seenRulingKeys, parseAuditReport, parseReconcileReport,
-  bootstrapStanding, updateStanding, proposalRows,
+  bootstrapStanding, updateStanding, proposalRows, waitingQuotes,
 } from './lib/observe-parse.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -99,16 +101,15 @@ function record(o) {
 // Rulings (`Ruling (Krish, DATE): ...` and `Krish, DATE: ...`) are parsed in
 // scripts/lib/observe-parse.mjs, where they are tested. Each ruling is unwrapped
 // on its own and deduped by its text across commits.
-const WAITING_HEAD = /^##\s+What is next and what is waiting on Krish\s*$/m
 
 const stats = { repos: 0, commits: 0, rulings: 0, rulingsRepeated: 0, reverts: 0, waiting: 0, canaries: 0, proposals: 0, proposalRows: 0, standingOpened: 0, standingClosed: 0 }
+const unread = []
 
 for (const repo of fleet.repos) {
   if (only && repo.name !== only) continue
-  stats.repos++
   const name = repo.name
   try {
-    const { branch } = await gh.defaultBranch(name)
+    const { branch, isPrivate } = await gh.defaultBranch(name)
 
     // the window
     // Start at the last commit this observer recorded for this repository. Only
@@ -177,27 +178,20 @@ for (const repo of fleet.repos) {
     // not just about the repository. The proposer decides what that means.
     const now = await gh.getFile(name, 'NOW.md', branch)
     if (now) {
-      const at = now.text.search(WAITING_HEAD)
-      if (at !== -1) {
-        const rest = now.text.slice(at).split('\n').slice(1)
-        for (const line of rest) {
-          if (/^##\s/.test(line)) break
-          const m = line.match(/^-\s+(?:\*\*)?Waiting on Krish(?:\*\*)?[^:]*:\s*(.+)$/i) || line.match(/^-\s+(.+)$/)
-          if (!m) continue
-          const quote = m[1].replace(/\s+/g, ' ').trim()
-          if (quote.length < 12) continue
-          if (/^Next:/i.test(quote)) continue
-          if (record({
-            source: 'now', repo: name, evidence: `${branch}:NOW.md`, class: 'waiting',
-            dated: today, quote: quote.slice(0, 400), author: null,
-            url: `https://github.com/${fleet.owner}/${name}/blob/${branch}/NOW.md`,
-          })) stats.waiting++
-        }
+      for (const quote of waitingQuotes(now.text, { isPrivate })) {
+        if (record({
+          source: 'now', repo: name, evidence: `${branch}:NOW.md`, class: 'waiting',
+          dated: today, quote, author: null,
+          url: `https://github.com/${fleet.owner}/${name}/blob/${branch}/NOW.md`,
+        })) stats.waiting++
       }
     }
 
+    // Counted once it was read to the end, so the heartbeat never claims a repository it did not see.
+    stats.repos++
     console.log(`${name.padEnd(24)} ${String(list.length).padStart(3)} commits (${windowNote})`)
   } catch (e) {
+    unread.push(name)
     console.log(`::warning::${name}: ${e.message}`)
   }
 }
@@ -246,15 +240,10 @@ if (existsSync(auditPath) || existsSync(reconcilePath)) {
 // could never become a proposal, and the one instrument that finds real defects
 // on real clients fed nothing back into the canon.
 //
-// The report already carries the instrument's own verdict, so this does not
-// re-derive case polarity. A negative case that legitimately did not fire is
-// not a failure and must not enter the ledger as one.
-const canaryDir = join(HARNESS, 'state/canaries')
-for (const f of existsSync(canaryDir) ? readdirSync(canaryDir).sort() : []) {
-  if (!f.endsWith('.json')) continue
-  let report
-  try { report = JSON.parse(readFileSync(join(canaryDir, f), 'utf8')) } catch { continue }
-  const where = `state/canaries/${f}`
+// Recheck current evidence before proposing a learning signal. Leave previous
+// ledger rows in place. Existing observation ids keep a replay idempotent.
+for (const report of reviewedReports(HARNESS).reports) {
+  const where = `state/canaries/${report.file}`
   const when = report.ran_at || today
   for (const failure of report.failures || []) {
     if (record({
@@ -330,8 +319,8 @@ if (!dryRun && standingAfter !== standingBefore && (existsSync(auditPath) || exi
 // Routines died was by stopping without anyone noticing.
 const HEARTBEATS = join(HARNESS, 'state/heartbeats.json')
 if (!dryRun) {
-  const hb = existsSync(HEARTBEATS) ? JSON.parse(readFileSync(HEARTBEATS, 'utf8')) : {}
-  hb.observer = { last_run: new Date().toISOString(), observations_added: fresh.length, repos_read: stats.repos }
+  const hb = existsSync(HEARTBEATS) ? evidenceJson(readFileSync(HEARTBEATS)) : {}
+  hb.observer = { last_run: new Date().toISOString(), observations_added: fresh.length, repos_read: stats.repos, ...(unread.length ? { repos_unread: unread } : {}) }
   writeFileSync(HEARTBEATS, JSON.stringify(hb, null, 2) + '\n')
 }
 
@@ -341,3 +330,12 @@ if (stats.proposalRows) console.log(`brain/proposals.jsonl: ${stats.proposalRows
 console.log(`Ledger: state/observations/${month}.jsonl${dryRun ? ' (dry run, nothing written)' : ''}`)
 for (const r of fresh.slice(0, 20)) console.log(`  ${r.class.padEnd(10)} ${r.repo.padEnd(22)} ${r.quote.slice(0, 90)}`)
 if (fresh.length > 20) console.log(`  ... ${fresh.length - 20} more`)
+
+// What was read is kept either way. In the steward's observe job the ledger is
+// committed first and a later step fails the run on this output; anywhere else
+// this process fails itself.
+if (unread.length) {
+  console.log(`\n${unread.length} repositor${unread.length === 1 ? 'y was' : 'ies were'} not read: ${unread.join(', ')}.`)
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `unread=${unread.join(', ')}\n`)
+  else process.exitCode = 1
+}

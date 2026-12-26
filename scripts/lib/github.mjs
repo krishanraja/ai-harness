@@ -58,7 +58,7 @@ export class Gh {
 
   async defaultBranch(repo) {
     const r = await this.req('GET', `/repos/${this.owner}/${repo}`)
-    return { branch: r.default_branch, fullName: r.full_name }
+    return { branch: r.default_branch, fullName: r.full_name, isPrivate: r.private !== false }
   }
 
   async headSha(repo, branch) {
@@ -138,6 +138,11 @@ export class Gh {
   async comment(repo, number, body) {
     if (this.dryRun) return { dryRun: true }
     return this.req('POST', `/repos/${this.owner}/${repo}/issues/${number}/comments`, { body })
+  }
+
+  async closeIssue(repo, number, reason = 'completed') {
+    if (this.dryRun) return { dryRun: true }
+    return this.req('PATCH', `/repos/${this.owner}/${repo}/issues/${number}`, { state: 'closed', state_reason: reason })
   }
 
   async openPull(repo, { title, head, base, body, draft = false }) {

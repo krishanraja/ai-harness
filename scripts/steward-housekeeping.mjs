@@ -44,7 +44,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Gh } from './lib/github.mjs'
 import { loadPolicy } from './propose.mjs'
-import { buildDigest, writeDigest, lastSent, pendingDigest } from './digest.mjs'
+import { buildDigest, writeDigest, lastSent, pastDigests, pendingDigest } from './digest.mjs'
 import { REASONS } from './heartbeat-reasons.mjs'
 import { parseYaml } from './lib/yaml.mjs'
 import { waitingOnKrish, waitingBlocker } from './merge-bot-prs.mjs'
@@ -212,7 +212,7 @@ if (isMain) {
   }
   const sbPath = join(HARNESS, 'state/scoreboard.jsonl')
   const scoreboard = existsSync(sbPath) ? readFileSync(sbPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).at(-1) || null : null
-  const digest = pendingDigest() || buildDigest({ ready, blockers, scoreboard, branches, today, policy, lastSent: lastSent() })
+  const digest = pendingDigest() || buildDigest({ ready, blockers, scoreboard, branches, today, policy, lastSent: lastSent(), past: pastDigests() })
   if (!digest) log.push('digest: nothing needs Krish this week, or it was already sent; silent.')
   else if (dryRun) log.push(`digest (dry run): ${digest.title}`)
   else {

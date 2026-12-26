@@ -27,6 +27,12 @@ assert.deepEqual(rules(auditNow({ text: now({ check: '- North Star check (2026-1
 assert.deepEqual(rules(auditNow({ text: now({ check: '' }), today: TODAY, limits })), ['north_star_check'])
 assert.deepEqual(rules(auditNow({ text: now({ where: `- ${'x'.repeat(limits.max_line_chars + 1)}` }), today: TODAY, limits })), ['too_long'], 'one wall-of-text line fails even in a short file')
 assert.deepEqual(rules(auditNow({ text: now({ where: Array.from({ length: 60 }, (_, i) => `Line ${i} ${'y'.repeat(300)}`).join('\n') }), today: TODAY, limits })), ['too_long'])
+{
+  // Counted as wc -l counts, which is all the steward can measure with: 199 lines pass, 200 do not.
+  const sized = (n) => { const page = now({}); return page + '\n'.repeat(n - (page.split('\n').length - 1)) }
+  assert.deepEqual(auditNow({ text: sized(199), today: TODAY, limits }).filter((f) => f.rule === 'too_long'), [])
+  assert.match(JSON.stringify(auditNow({ text: sized(200), today: TODAY, limits })), /200 lines by wc -l \(must be under 200\)/)
+}
 assert.deepEqual(rules(auditNow({ text: now({ recent: '- 2026-09-01 An old change that belongs in the log.' }), today: TODAY, limits })), ['recent_too_old'])
 assert.deepEqual(rules(auditNow({ text: now({ recent: Array.from({ length: 13 }, () => '- 2026-10-21 A change.').join('\n') }), today: TODAY, limits })), ['recent_too_many'])
 assert.deepEqual(rules(auditNow({ text: now({ where: Array.from({ length: 9 }, (_, i) => `- Status ${i}.`).join('\n') }), today: TODAY, limits })), ['where_too_many'])

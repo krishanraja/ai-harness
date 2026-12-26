@@ -1,0 +1,41 @@
+# The font rule, called by every repository Krish or an engine makes things in.
+# A pull request may not add a font he banned: skills/krish-design/references/fonts.md.
+# The lists and the check live only here, so a change to either reaches every repository at once.
+#
+# A repository calls it from its own pull request workflow with:
+#   font-rule:
+#     if: github.event_name == 'pull_request'
+#     uses: krishanraja/ai-harness/.github/workflows/font-rule.yml@main
+name: Font rule
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  font-rule:
+    name: font rule
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Two commits: the pull request merged into its base, and that base.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          path: repo
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: krishanraja/ai-harness
+          ref: main
+          persist-credentials: false
+          path: rule
+          sparse-checkout: |
+            scripts/fonts
+            skills/krish-design/references
+      - name: No banned font added
+        run: |
+          # Annotations need paths relative to the repository, which is what the script prints.
+          node rule/scripts/fonts/font-rule.mjs --repo repo --base HEAD^1 --head HEAD

@@ -19,14 +19,14 @@ Each step names what it reads, what it writes on the sheet and where it stops. T
 ## 3. Stage check
 
 - `references/stage-check.md` decides whether anything past this step may run.
-- With no buyer seen and no fresh counted step, the verdict is `measure-first`: the sheet names the reading plan and stops. No constraint, reach check or test card is written.
+- With no buyer seen, or no fresh counted step, the verdict is `measure-first`: the sheet names the reading plan and stops. No constraint, reach check or test card is written.
 
 ## 4. Money path and constraint
 
 - Walk the steps in the adapter's order and find the first one where the count collapses against the one before it.
 - Slice that step by the slices the adapter lists (source, offer, cohort, week, box, lane) before averaging. One bad slice hidden inside a fair average is the usual finding.
 - Name the constraint step and the slice that carries the drop. The constraint must be a fresh reading: a blind step is a reading problem, not a constraint.
-- Before any other constraint, check that the work the path assumes is being done at all: compare the work actually done (drafts sent, posts live) with the throughput the engine's own strategy assumes. If the work is not happening, that is the constraint.
+- Before any other constraint, check that the work the path assumes is being done at all: compare the work actually done (drafts sent, posts live) with the throughput the engine's own strategy assumes. If the work is not happening, that is the constraint. When finished work is waiting to go out, the plan for the week is that Krish sends it, or approves its go-live; the desk proposes that and sends nothing. No work on reply rates comes before it.
 
 ## 5. Reach check
 
@@ -41,7 +41,7 @@ Only the rules the stage check allows for that business shape (`references/stage
 
 ## 7. One test
 
-- For each alarmed venture, one test card (`references/test-card.md`): one variable, a primary and a guardrail metric, a predicted floor, expected and stretch, a stop rule, a kill rule and a review date.
+- For each alarmed venture, one test card for a test that runs seven days (`references/test-card.md`): one variable, a primary and a guardrail metric, a predicted floor, expected and stretch, a stop rule, a kill rule and a review date.
 - If the stall is the idea itself, the test is an `insight-desk` run; the desk names it and hands over.
 - A test that touches a price, a discount or a code is checked against the adapter's offer terms before it is written, and the day's dissent is required.
 
@@ -62,4 +62,4 @@ Only the rules the stage check allows for that business shape (`references/stage
 - On the review date, read the actual from the same source as the prediction, and write it beside floor, expected and stretch with its date.
 - The signed bias is actual minus expected. The hit rate per venture is how often the actual landed between floor and stretch.
 - A cause seen five times becomes a proposed gate. Krish's declines, in his own words, go through the existing capture paths; a defect goes to `record_harness_observation`.
-- Predictions and actuals are kept as decision-ledger entries, with kill criteria and the dissent word for word. There is no second decision store.
+- A prediction stays on its sheet until Krish says yes to the test. From then it is kept as a decision-ledger entry with its actual, kill criteria and the dissent word for word. There is no second decision store.

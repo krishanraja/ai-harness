@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
-import { BotPrs, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingOnKrish, SELF_CHECK, targets } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -43,6 +43,13 @@ assert.equal(sessionPlan({ mergeable: 'clean', head: 'h2', reviews: [{ user: 'a'
 assert.equal(sessionPlan({ mergeable: 'clean', head: 'h2', reviews: [{ user: 'a', state: 'CHANGES_REQUESTED', commit_id: 'h2' }, { user: 'a', state: 'COMMENTED', commit_id: 'h2' }] }).action, 'hold', 'a comment does not withdraw an ask')
 assert.equal(kindOf({ ...pr('harness/canon-sync'), user: { login: 'someone-else' } }, 'x', OWNER), 'person', 'only the fleet owner opens bot pull requests')
 assert.equal(kindOf({ ...pr('harness/canon-sync'), head: { ref: 'harness/canon-sync', repo: { full_name: 'fork/x' } } }, 'x', OWNER), 'person', 'a fork is never a bot pull request')
+
+// A code fix by internal-auditor never merges while the panel does not read it. Its proposals still do.
+assert.match(sessionPlan({ mergeable: 'clean', head: 'h', ref: 'auditor/fix-7' }).reason, /judge panel does not read it/)
+assert.equal(sessionPlan({ mergeable: 'behind', head: 'h', ref: 'auditor/fix-internal-auditor-7' }).action, 'hold', 'nor is its branch updated')
+for (const ref of ['auditor/2026-12-20-blind-spot', 'claude/auditor/fix-7', undefined]) assert.equal(sessionPlan({ mergeable: 'clean', head: 'h', ref }).action, 'merge', `${ref} is no code fix by internal-auditor`)
+// internal-auditor opens fixes here once it reads this text on main, so the text and the refusal never stand together.
+assert.ok(!readFileSync(join(HARNESS, 'scripts/judge.mjs'), 'utf8').includes('auditor-fix-code-is-judged'), 'while the merger refuses these fixes, scripts/judge.mjs must not say that they are judged')
 
 const run = (name, conclusion, status = 'completed') => ({ name, status, conclusion })
 assert.equal(checksGreen({ runs: [run('closeout', 'success'), run('typecheck', 'skipped')], statuses: { vercel: 'success' } }, ['closeout']).green, true)
@@ -177,6 +184,14 @@ const GREEN_CANON = { runs: [run('operating-context', 'success'), run('closeout'
   assert.equal(stale.calls.filter((c) => c[0] === 'merge').length, 0, 'a rebuilt head waits for its own checks')
 }
 
+// The hold label covers the harness's own pull requests in other repositories too.
+{
+  const files = { [`heartside:base1:${T}`]: BASE_TEXT, [`heartside:head58:${T}`]: WANTED }
+  const gh = fakeGh({ pulls: { heartside: [open('heartside', 58, 'harness/canon-sync', { labels: [{ name: 'keep' }] })] }, files, prFiles: { 'heartside#58': [T] }, checks: { 'heartside:head58': GREEN_CANON } })
+  const r = new BotPrs(gh, { fleet, now: NOW }); await r.repo(heartside)
+  assert.equal(gh.calls.filter((c) => c[0] === 'merge').length, 0); assert.equal(r.results[0].reason, 'labelled keep')
+}
+
 // A branch someone added files to is held, never merged or rebuilt; a base that is already current closes it.
 {
   const files = { [`heartside:base1:${T}`]: BASE_TEXT, [`heartside:head58:${T}`]: WANTED }
@@ -228,6 +243,15 @@ const GREEN_CANON = { runs: [run('operating-context', 'success'), run('closeout'
   const asked = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 23, S)] }, prFiles: { 'ai-harness#23': [F] }, checks: { 'ai-harness:head23': GREEN_SESSION }, reviews: { 'ai-harness#23': [{ user: 'krishanraja', state: 'CHANGES_REQUESTED', commit_id: 'head23' }] } })
   const r4 = new BotPrs(asked, { fleet, now: NOW }); await r4.repo(harness)
   assert.equal(asked.calls.length, 0); assert.match(r4.waiting[0].held, /changes requested/)
+  // A hold label stops a green, judged pull request, whatever its case; any other label does not (2026-12-22).
+  for (const label of [...HOLD_LABELS, 'Keep']) {
+    const kept = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 25, S, { labels: [{ name: 'docs' }, { name: label }] })] }, prFiles: { 'ai-harness#25': [F] }, checks: { 'ai-harness:head25': GREEN_SESSION } })
+    const r6 = new BotPrs(kept, { fleet, now: NOW }); await r6.repo(harness)
+    assert.equal(kept.calls.length, 0, `${label} holds it`); assert.equal(r6.waiting[0].held, `label ${label.toLowerCase()}`); assert.equal(r6.awaiting.length, 0, 'and the wait loop does not come back for it')
+  }
+  const plain = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 26, S, { labels: [{ name: 'needs-krish' }] })] }, prFiles: { 'ai-harness#26': [F] }, checks: { 'ai-harness:head26': GREEN_SESSION } })
+  await new BotPrs(plain, { fleet, now: NOW }).repo(harness)
+  assert.equal(plain.calls.filter((c) => c[0] === 'merge').length, 1, 'a label that is not a hold merges as before')
   const someone = fakeGh({ pulls: { 'ai-harness': [open('ai-harness', 24, S, { user: { login: 'someone-else' } })] }, checks: { 'ai-harness:head24': GREEN_SESSION } })
   const r5 = new BotPrs(someone, { fleet, now: NOW }); await r5.repo(harness)
   assert.equal(someone.calls.filter((c) => c[0] === 'merge').length, 0, 'another person\'s pull request is never merged'); assert.equal(r5.waiting[0].number, 24)
@@ -272,6 +296,37 @@ assert.deepEqual(orphanPlan({ orphans: ['steward/2026-10-25', 'steward/2026-10-2
   await stuck.repo(heartside)
   await stuck.drain(0)
   assert.equal(stuck.awaiting.length, 1, 'no time, no waiting')
+}
+
+// Every check green, the judge among them because its job skipped the panel: a code fix by internal-auditor is still held, and a session's pull request beside it merges.
+{
+  const green = { runs: SESSION_CHECKS.map((n) => run(n, 'success')) }
+  const pulls = { 'ai-harness': [open('ai-harness', 70, 'auditor/fix-7'), open('ai-harness', 71, 'claude/work')] }
+  const gh = fakeGh({ pulls, checks: { 'ai-harness:head70': green, 'ai-harness:head71': green } })
+  const r = new BotPrs(gh, { fleet, now: NOW }); await r.repo(harness)
+  assert.deepEqual(gh.calls.filter((c) => c[0] === 'merge').map((c) => c[2]), [71])
+  assert.match(r.waiting.find((w) => w.number === 70).held, /judge panel does not read it/)
+  const digest = waitingBlocker((await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })).filter((w) => w.number === 70))
+  assert.match(digest.detail, /held: .*judge panel does not read it/, 'the digest never calls it ready')
+}
+
+{
+  // A dead credential: every repository is named, none reads as quiet, and one bad repository never stops the rest.
+  const refused = fakeGh({})
+  refused.openPulls = async () => { throw Object.assign(new Error('Bad credentials'), { status: 401 }) }
+  const r = new BotPrs(refused, { fleet, now: NOW })
+  const unread = await sweep(r, [{ name: 'heartside' }, { name: 'legibility' }])
+  assert.deepEqual(unread, [{ repo: 'heartside', reason: 'github-401' }, { repo: 'legibility', reason: 'github-401' }])
+  assert.match(failures(r.report(), unread)[0], /^heartside could not be read \(github-401\)/)
+  assert.equal(failures(r.report(), unread).length, 2)
+  const one = fakeGh({})
+  const real = one.openPulls.bind(one)
+  one.openPulls = async (n) => { if (n === 'heartside') throw Object.assign(new Error('gone'), { status: 404 }); return real(n) }
+  const partial = new BotPrs(one, { fleet, now: NOW })
+  assert.deepEqual((await sweep(partial, [{ name: 'heartside' }, { name: 'legibility' }])).map((u) => u.repo), ['heartside'])
+  // A merge GitHub did not confirm fails the run too; a clean run has nothing to say.
+  assert.deepEqual(failures({ results: [{ repo: 'x', number: 4, kind: 'session', action: 'error', reason: 'merge-not-confirmed' }, { repo: 'x', number: 5, kind: 'session', action: 'merged' }] }, []), ['x#4 session: merge-not-confirmed'])
+  assert.deepEqual(failures({ results: [{ repo: 'x', number: 5, kind: 'session', action: 'hold', reason: 'draft' }] }, []), [])
 }
 
 console.log('BOT PR MERGER OK: kinds, checks, canon, machine evidence and steward plans, orphan fallbacks, merge at the checked head with read-back, holds, closes and the wait loop')

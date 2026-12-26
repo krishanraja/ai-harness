@@ -17,7 +17,7 @@
 import {
   loadBench, parseFindings, runBench, render, systemPrompt,
   hasDissent, blockingRegressions, clauseUniverse, BENCHES, salvage, TRUNCATED, recordedRulings,
-  rulingsFromLog, failureReport, groundedFiles, citedScripts, citedProposals, commitsFromLog, overrulings,
+  rulingsFromLog, failureReport, groundedFiles, citedScripts, citedProposals, commitsFromLog, overrulings, panelVerdict,
 } from './judge.mjs'
 
 let failures = 0
@@ -272,6 +272,16 @@ T('a bench that returns nothing usable twice is unmeasured, never clean', async 
   assert(/Unmeasured, not clean/.test(out), 'the report must not read as a pass')
   assert(!/No blocking regression\./.test(out), 'the report must never claim no blocking regression here')
   assert(/bench-empty/.test(out), 'the bench must be marked empty')
+})
+
+T('a block is a measurement only when both benches were read', () => {
+  const read = { empty: false, lostBlocking: [] }, block = [{ finding: {} }]
+  const same = (a, b, why) => assert(JSON.stringify(a) === JSON.stringify(b), `${why}: ${JSON.stringify(a)}`)
+  same(panelVerdict([read, read], []), { code: 0, measured: true }, 'a clean review passes')
+  same(panelVerdict([read, read], block), { code: 1, measured: true }, 'a block both benches were read for is measured')
+  same(panelVerdict([read, { empty: true, lostBlocking: [] }], []), { code: 1, measured: false }, 'an empty bench fails unmeasured')
+  same(panelVerdict([read, { empty: false, lostBlocking: ['refusals'] }], []), { code: 1, measured: false }, 'a lost block fails unmeasured')
+  same(panelVerdict([read, { empty: true, lostBlocking: [] }], block), { code: 1, measured: false }, 'one bench blocking does not cover the other')
 })
 
 T('a lost blocking criterion is named in the report', async () => {

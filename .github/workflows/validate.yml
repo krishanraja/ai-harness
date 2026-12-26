@@ -43,6 +43,13 @@ jobs:
           node scripts/check-public-leaks.mjs
           if ($LASTEXITCODE -ne 0) { throw 'A key, JWT or database address is in a tracked file.' }
 
+      # Every repository's pull requests run this script (font-rule.yml), so it proves itself here first.
+      - name: Prove the font rule can still catch and let through what it names
+        shell: pwsh
+        run: |
+          node scripts/fonts/font-rule.mjs --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'The font rule self-test failed.' }
+
       - name: Check engineering routing and both local miner sources
         shell: pwsh
         run: |

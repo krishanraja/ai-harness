@@ -4,12 +4,13 @@
  * it says it counts. Fixture trees only.
  */
 
-import { copyFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildCandidates, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
-import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan } from './scoreboard.mjs'
+import { buildCandidates, normaliseRulings, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
+import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan, computeScoreboard } from './scoreboard.mjs'
+import { testLearningEvidence } from './test-learning-evidence.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 let passed = 0
@@ -20,6 +21,8 @@ const test = (name, condition) => {
   console.log(`${condition ? 'ok  ' : 'FAIL'}  ${name}`)
 }
 
+// A proposal must never acquire authority just because it appeared in a brief.
+testLearningEvidence()
 const policy = loadPolicy()
 const root = mkdtempSync(join(tmpdir(), 'propose-test-'))
 for (const d of ['contract', 'brain', 'skills/krish-voice', 'skills/krish-principles', 'state/observations']) mkdirSync(join(root, d), { recursive: true })
@@ -65,9 +68,75 @@ const scoped=buildCandidates({root,policy,today:'2026-10-14',cutoff:'2026-10-07'
 test('lexically similar scoped episodes remain separate repository candidates with conditions',scoped.repositoryCandidates.length===2&&scoped.repositoryCandidates.every(c=>c.evidence.length===1&&c.evidence[0].episode.conditions.length===1)&&!scoped.chosen.some(c=>c.evidence.some(e=>e.id.startsWith('episode-'))))
 test('an unattributed episode cannot become a global proposal',scoped.below['unknown-scope']===1)
 const ids = result.chosen.map((c) => c.type)
+// The same evidence, after Krish left its change request unmerged.
+const refusedId = result.chosen.find((c) => c.type === 'ruling-cluster').id
+const answered = (event) => [{ kind: 'change', pr: 7, branch: 'harness/change-2026-10-13-ruling-cluster-x', event: 'opened', at: '2026-10-13T00:00:00Z', candidate: refusedId, evidence: result.chosen.find((c) => c.id === refusedId).evidence_keys, measured: 1 }, { kind: 'change', pr: 7, branch: 'harness/change-2026-10-13-ruling-cluster-x', event, at: '2026-10-13T12:00:00Z' }]
+writeFileSync(join(root, 'brain/proposals.jsonl'), answered('expired').map((r) => JSON.stringify(r)).join('\n') + '\n')
+const afterNo = buildCandidates({ root, rows, policy, today: '2026-10-14', cutoff: '2026-10-07' })
+test('a candidate refused on this evidence is counted and not offered again', afterNo.held === 1 && !afterNo.chosen.some((c) => c.id === refusedId) && /closed without merging, and the evidence behind them has not doubled since: 1\./.test(renderBrief(afterNo, { today: '2026-10-14', cutoff: '2026-10-07' })))
+const moreRows = [...rows, row({ source: 'commit', repo: 'control-center', class: 'ruling', dated: '2026-10-12', quote: 'once he has given the goal, agents do every reversible step without asking him again, in any repository.' })]
+const afterNew = buildCandidates({ root, rows: moreRows, policy, today: '2026-10-14', cutoff: '2026-10-07' })
+test('the same candidate with one more ruling behind it is offered', afterNew.held === 0 && afterNew.chosen.some((c) => /reversible step/.test(c.evidence[0].quote)))
+writeFileSync(join(root, 'brain/proposals.jsonl'), '')
+
+// The brief reads one week at a time, so a refused pattern comes back with other
+// rows and another id. It is remembered by what it is about.
+const on = (day, id, o) => row({ id, seen_at: day, dated: day, repo: 'ai-harness', ...o })
+const week = (theRows, cutoff, today, log = [], extra = {}) => buildCandidates({ root, rows: theRows, policy: { ...policy, brief_top: 50, ...extra }, today, cutoff, proposals: log })
+const asked = (c, day, ...events) => [{ event: 'opened', at: `${day}T01:00:00Z`, candidate: c.id, evidence: c.evidence_keys, measured: c.measured }, ...events].map((e) => ({ kind: 'change', pr: 50, branch: `harness/change-${day}-${c.type}-x`, ...e }))
+const no = { event: 'closed', at: '2026-12-20T02:00:00Z' }
+const said = (day, i) => on(day, `said-${i}`, { class: 'correction', quote: `The picture was never opened on a phone before the work was called finished, occasion ${i}.` })
+const six = ['14', '15', '16', '17', '18', '19'].map((d, i) => said(`2026-12-${d}`, i))
+const first = week(six, '2026-12-13', '2026-12-20').chosen.find((c) => c.type === 'correction-cluster')
+const smaller = week(six, '2026-12-15', '2026-12-22')
+const smallerOne = smaller.chosen.find((c) => c.type === 'correction-cluster')
+test('the fault: a cluster that only lost a row has a new id', first.measured === 6 && smallerOne.measured === 5 && smallerOne.id !== first.id)
+const heldWith = (theRows, cutoff, today, log, type) => { const r = week(theRows, cutoff, today, log); return r.held === 1 && !r.chosen.some((c) => c.type === type) }
+test('a refused cluster that only lost a row is held', heldWith(six, '2026-12-15', '2026-12-22', asked(first, '2026-12-20', no), 'correction-cluster'))
+const more = (n) => [...six, ...Array.from({ length: n }, (_, i) => said(`2026-12-${21 + i}`, 10 + i))]
+test('five new corrections after six refused ones are still held', heldWith(more(5), '2026-12-20', '2026-12-27', asked(first, '2026-12-20', no), 'correction-cluster'))
+test('six new corrections after six refused ones are offered, also when no old row is left in the week', week(more(6), '2026-12-20', '2026-12-27', asked(first, '2026-12-20', no)).chosen.some((c) => c.type === 'correction-cluster'))
+test('corrections spread over several weeks add up', week(more(6), '2026-12-25', '2027-01-01', asked(first, '2026-12-20', no)).chosen.some((c) => c.type === 'correction-cluster' && c.measured === 2))
+test('a stronger case waits while the earlier request is open, and a merge frees it', heldWith(more(6), '2026-12-20', '2026-12-27', asked(first, '2026-12-20'), 'correction-cluster') && week(six, '2026-12-15', '2026-12-22', asked(first, '2026-12-20', { ...no, event: 'merged' })).held === 0)
+test('a request about something else holds nothing', week([...six, on('2026-12-01', 'other', { class: 'correction', quote: 'The weekly letter used invented numbers and never read the source table.' })], '2026-12-15', '2026-12-22', asked({ id: 'correction-cluster:0123456789', type: 'correction-cluster', evidence_keys: ['other'], measured: 1 }, '2026-12-02', no)).held === 0)
+
+// What the machinery reports is new rows every week, so a full week of them is not news.
+const waits = (from, n, tag) => Array.from({ length: n }, (_, i) => on(`2026-12-${String(from + (i % 6)).padStart(2, '0')}`, `${tag}-${i}`, { class: 'waiting', repo: `repo-${i}`, quote: `Waiting on Krish: approve the nightly publisher key for project number ${i}.` }))
+const one = waits(7, 5, 'a')
+const refusedWait = week(one, '2026-12-06', '2026-12-13').chosen.find((c) => c.type === 'friction')
+test('the same friction with every row replaced is held', heldWith([...one, ...waits(14, 9, 'b')], '2026-12-14', '2026-12-21', asked(refusedWait, '2026-12-13', no), 'friction'))
+test('friction twice the size of what was refused is offered', week([...one, ...waits(14, 10, 'b')], '2026-12-14', '2026-12-21', asked(refusedWait, '2026-12-13', no)).chosen.some((c) => c.type === 'friction'))
+
+// Taste-ledger rows share one sentence, so words must never join two of them.
+const slugRow = (day, slug) => on(day, `taste-${slug}-${day}`, { class: 'correction', evidence: `inbox:taste-ledger:${day}:one:${slug}`, quote: `[github-actions] Krish gave the same correction (${slug}) again this week. Related: krish-voice.` })
+const slugRows = [slugRow('2026-12-07', 'tone.plain'), slugRow('2026-12-07', 'layout.wide'), slugRow('2026-12-14', 'tone.plain'), slugRow('2026-12-14', 'layout.wide')]
+const twoRefused = asked({ id: 'correction-cluster:0123456789', type: 'correction-cluster', evidence_keys: ['taste-tone.plain-2026-12-07', 'taste-gone'], measured: 2 }, '2026-12-08', { ...no, at: '2026-12-09T00:00:00Z' })
+const tasteWeek = week(slugRows, '2026-12-13', '2026-12-20', twoRefused)
+test('a refused taste repeat holds its own slug and no other', tasteWeek.held === 1 && tasteWeek.chosen.filter((c) => c.type === 'correction-cluster').map((c) => c.evidence_keys[0]).join() === 'taste-layout.wide-2026-12-14')
+
+// A standing finding is one finding, whichever audit row reports it.
+const openedOn = (first_seen, extra = {}) => writeFileSync(join(root, 'state/observations/standing.json'), JSON.stringify({ 'freshness:video-engine': { klass: 'freshness', subject: 'video-engine', first_seen, open: true, ...extra } }))
+const standingWas = readFileSync(join(root, 'state/observations/standing.json'), 'utf8')
+const audit = (day) => on(day, `audit-${day}`, { class: 'audit', quote: 'video-engine: due.' })
+openedOn('2026-11-01')
+const finding = week([audit('2026-11-01')], '2026-10-27', '2026-11-03').chosen.find((c) => c.type === 'standing-condition')
+const findingLog = asked(finding, '2026-11-03', { ...no, at: '2026-11-10T00:00:00Z' })
+const later = [audit('2026-11-01'), audit('2026-11-28')]
+test('a refused standing finding is held at its next reminder, under a new audit row', finding.evidence_keys.join() === 'freshness:video-engine' && heldWith(later, '2026-11-24', '2026-12-01', findingLog, 'standing-condition') && week(later, '2026-11-24', '2026-12-01').chosen.some((c) => c.type === 'standing-condition'))
+test('it is asked again once it has stood twice as long', week(later, '2026-12-20', '2026-12-27', findingLog).chosen.some((c) => c.type === 'standing-condition'))
+openedOn('2026-11-01', { reopened: '2026-12-20' })
+const reopenedLog = asked({ id: 'ineffective-change:0123456789', type: 'ineffective-change', evidence_keys: ['freshness:video-engine'], measured: 28 }, '2026-12-01', no)
+test('a finding that closed and came back since the refusal is offered', week(later, '2026-12-19', '2026-12-26', reopenedLog).chosen.some((c) => c.type === 'ineffective-change'))
+writeFileSync(join(root, 'state/observations/standing.json'), standingWas)
+const duplicate = result.chosen.find((c) => c.type === 'consolidation')
+test('a duplicated sentence is named by its content and stays refused', /^dup-[0-9a-f]{10}$/.test(duplicate.evidence_keys[0]) && heldWith([], '2026-12-13', '2026-12-20', asked(duplicate, '2026-12-01', no), 'consolidation'))
+
 const agent = result.chosen.filter((c) => c.type === 'ruling-cluster' && /reversible step/.test(c.evidence[0].quote))
 test('a cross-cutting agent ruling is a candidate, once', agent.length === 1)
 test('a one-product ruling stays local and is only counted', result.local['content-engine'] >= 1 && !result.chosen.some((c) => /Wednesday board/.test(c.evidence[0].quote)))
+const twinQuote = 'every skill keeps one behaviour case for each correction he has given it.'
+const glued = normaliseRulings([row({ class: 'ruling', ruling_key: 'aaaaaaaaaaaaaaaa', quote: `${twinQuote} Specialists-called: none` }), row({ class: 'ruling', ruling_key: 'bbbbbbbbbbbbbbbb', quote: `${twinQuote} Red-first: not needed, documentation only.` })], [])
+test('one ruling stored under two trailers is counted once, in its own words', glued.length === 1 && glued[0].quote === twinQuote)
 test('a short task approval never reaches the canon', !result.chosen.some((c) => /merge everything/.test(c.evidence[0].quote)))
 test('a ruling already made in an ai-harness commit is carried, not re-proposed', result.carried >= 1 && !result.chosen.some((c) => /mindmake repository/.test(c.evidence[0].quote)))
 test('a high-severity single lesson qualifies under the override', result.chosen.some((c) => c.type === 'pattern'))
@@ -97,6 +166,48 @@ const corrections = [
 ]
 const rc = repeatedCorrectionRate(corrections, { today: '2026-10-14' })
 test('the same correction given on two days counts as repeated', rc.repeated === 1 && rc.clusters === 2 && rc.rate === 0.5)
+const asOf = '2026-10-14'
+const delayed = [{ ...corrections[0] }, { ...corrections[1], seen_at: '2026-10-12' }]
+test('an in-window repeat counts when it arrives after close and remains absent before arrival',
+  repeatedCorrectionRate(delayed, { today: '2026-10-11', asOf }).rate === 1 &&
+  repeatedCorrectionRate(delayed, { today: '2026-10-11' }).rate === 0)
+test('late intake of an older pair cannot pull it inside the window',
+  repeatedCorrectionRate(delayed.map((r) => ({ ...r, dated: r.dated.replace('-10-', '-09-') })), { today: asOf }).rate === null)
+const replay = (date) => ({ ...corrections[0], dated: date, seen_at: date })
+test('the 28-day window does not borrow tomorrow or count a 29th day', repeatedCorrectionRate([
+  corrections[0], replay('2026-09-16'), replay('2026-10-15'),
+], { today: asOf }).rate === 0)
+const score = () => computeScoreboard({ root, today: asOf, rows: corrections })
+const unread = score()
+test('direct corrections alone do not certify a 28-day rate', unread.repeated_correction_rate === null && unread.correction_coverage?.status === 'unmeasured')
+test('the trend stops at the last closed Sunday, including on Sunday itself', unread.correction_coverage?.through === '2026-10-11' &&
+  computeScoreboard({ root, today: '2026-10-11', rows: corrections }).correction_coverage?.through === '2026-10-04')
+mkdirSync(join(root, 'state/canaries'))
+writeFileSync(join(root, 'state/skill-registry.yaml'), [
+  'latest_approved_release:', '  release_id: v2026.10.13.1', 'surface_deployments:',
+  '  codex-current:', '    release_id: v2026.10.13.1', '    evidence:', '      - state/canaries/v2026.10.13.1-codex-current.json',
+  '  claude-code-user:', '    release_id: v2026.10.12.1',
+  '  cursor-primary:', '    release_id: v2026.10.13.1',
+].join('\n'))
+writeFileSync(join(root, 'state/canaries/v2026.10.12.1-codex-current.json'), JSON.stringify({ surface: 'codex-current', verdict: 'passed', results: [{ outcome: 'fired' }] }))
+const latest = join(root, 'state/canaries/v2026.10.13.1-codex-current.json')
+writeFileSync(latest, '{"private": PRIVATE_SENTINEL}')
+const damaged = score()
+test('a broken current canary cannot revive a past pass', damaged.canary_pass_rate === null && damaged.canary_coverage?.surfaces?.['codex-current'] === 'invalid' && !JSON.stringify(damaged).includes('PRIVATE_SENTINEL'))
+test('manual and stale clients keep separate statuses', damaged.canary_coverage?.manual === 1 && damaged.canary_coverage?.stale === 1)
+writeFileSync(latest, JSON.stringify({ surface: 'codex-current', verdict: 'passed', results: [{ outcome: 'unreachable' }] }))
+test('cached verdict text never certifies a behavioural pass', score().canary_pass_rate === null)
+const history = join(root, 'state/scoreboard.jsonl')
+const historyRejected = (contents) => {
+  writeFileSync(history, contents)
+  try { score(); return false }
+  catch (error) { return /scoreboard.*history/i.test(error.message) && !error.message.includes('PRIVATE_SENTINEL') }
+}
+const saved = JSON.stringify(unread) + '\n'
+test('a damaged history blocks a new score without exposing its contents', historyRejected(saved + '{"private": PRIVATE_SENTINEL}\n'))
+test('duplicate rows and mismatched weeks block a new score', historyRejected(saved + saved) && historyRejected(saved.replace('2026-W42', '2026-W41')))
+writeFileSync(history, saved)
+test('restoring a single, dated row allows scoring again', score().week === '2026-W42')
 const outcomes = changeOutcomes([
   { kind: 'change', pr: 1, event: 'opened' }, { kind: 'change', pr: 1, event: 'merged', hours_to_decision: 10 },
   { kind: 'change', pr: 2, event: 'opened' }, { kind: 'change', pr: 2, event: 'expired', hours_to_decision: 336 },

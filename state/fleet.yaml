@@ -25,14 +25,14 @@ repos:
     rules_files: [AGENTS.md, docs/MINDMAKE_OS_ARCHITECTURE.md]
 
   - name: mm-ctrl
-    # Same GitHub repository, id 1090040458; the former name redirects here.
-    aliases: [mindmake-ctrl]
+    # Same GitHub repository, id 1090040458, now named OLD-ctrl-mindmake on GitHub; the former names redirect here.
+    aliases: [mindmake-ctrl, OLD-ctrl-mindmake]
     canon_target: AGENTS.md
     entry: CLAUDE.md
     rules_files: [CLAUDE.md, project-documentation/AGENT_BRIEFING.md]
     canon_sync: false
     canon_sync_reason: >-
-      Ruling (Krish, 2026-11-24): OLD-ctrl-mindmake is excluded from the map. This entry is that repository (GitHub id 1090040458, formerly mm-ctrl and mindmake-ctrl); the live CTRL repository is ctrl-mindmake. Canon sync, the seeder and the publisher skip it.
+      Ruling (Krish, 2026-11-24): OLD-ctrl-mindmake is excluded from the map. This entry is that repository (GitHub id 1090040458, formerly mm-ctrl and mindmake-ctrl); the live CTRL repository is ctrl (formerly ctrl-mindmake). Canon sync, the seeder and the publisher skip it.
     note: >-
       Stays in this list for parity with the docs steward's fleet.json and so observations that name it stay readable.
 
@@ -95,6 +95,8 @@ repos:
       by design.
 
   - name: contentarchives
+    # Renamed personal-contentarchives on GitHub; read 2026-12-21.
+    aliases: [personal-contentarchives]
     canon_target: AGENTS.md
     entry: AGENTS.md
     rules_files: [AGENTS.md, RESUME.md]
@@ -309,6 +311,25 @@ repos:
       block renders into its AGENTS.md by the normal sync and nobody writes it by hand (Ruling, Krish,
       2026-12-03; docs/proposals/2026-12-03-ghostwriter.md). Out of the repository administration
       publisher until Krish accepts it there by name.
+  - name: ai-observatory
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      The one reader of where AI is going, and the one maker and scorer of dated calls about it.
+      Live since 2026-12-03 and on this file's capability registry, but absent from this list, so
+      it had no canon block, docs steward or closeout fold. Admitted to the canon sync on the same
+      terms as ghostwriter, to keep it current as Krish asked on 2026-12-21. Out of the repository administration publisher until Krish accepts it there by name.
+  - name: legibility-worker
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      Legibility's background worker, on this file's registry since 2026-11-24 but absent from this
+      list, so nothing told its sessions what the other repositories do, which Krish asked for in
+      every repository that day (docs/proposals/2026-11-24-registry-and-neighbours.md). Krish
+      accepted it by name for the canon sync and the docs steward on 2026-12-23 (#418). Out of the
+      repository administration publisher until he accepts it there by name.
 
 adapters:
   - id: claude
@@ -466,6 +487,8 @@ surface_contracts:
 #   rename   an approved new name, applied by its own pull request (Krish, 2026-11-24)
 #   figures  private where the repository's money never appears outside its owner: the one home of
 #            that list, read by the strategist (src/scope.ts) and the revenue desk's validate_sheet.py
+#   personal_lane  true where Control Center lists the repository as one of Krish's personal projects, whatever
+#            its scope: the weekly session sample never reads its sessions (docs/harness/session-sample.md)
 registry:
   - name: ai-harness
     scope: in
@@ -777,6 +800,7 @@ registry:
     role: Private finances.
   - name: music-watcher
     scope: in
+    personal_lane: true
     layer: service
     moments_exempt: >-
       Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.
@@ -813,16 +837,22 @@ registry:
     aliases: [mm-ctrl, mindmake-ctrl]
     role: The old CTRL repository (GitHub id 1090040458). The canon surface named mm-ctrl above resolves here.
   - name: contentarchives
+    # Renamed personal-contentarchives on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-contentarchives]
     role: Krish's personal photos and videos (Krish, 2026-11-24).
   - name: conclusiv
     scope: excluded
   - name: merciless
     scope: excluded
   - name: kimon
+    # Renamed personal-kimon on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-kimon]
   - name: dipti-health
+    # Renamed personal-dipti-health on GitHub; read 2026-12-21.
     scope: excluded
+    aliases: [personal-dipti-health]
   - name: lozatron
     scope: excluded
   - name: legacy-ascend

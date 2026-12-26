@@ -42,7 +42,20 @@ const surfaces = job(yml, 'surfaces')
 
 test('the observer commits brain/proposals.jsonl', /git add [^\n]*brain\/proposals\.jsonl/.test(observe))
 test('the observer detects untracked files before deciding there is nothing to commit', /git status --porcelain -- [^\n]*brain\/proposals\.jsonl/.test(observe))
-test('the judge fails on an unmeasured run as well as a blocking one', /verdict == '2'/.test(judge) && /verdict == '1'/.test(judge))
+test('a repository the observer could not read turns the run red, after the ledger is committed', /unread: \$\{\{ steps\.observe\.outputs\.unread \}\}/.test(observe) && /id: observe/.test(observe) && /needs\.observe\.outputs\.unread != ''/.test(job(yml, 'observed')) && /exit 1/.test(job(yml, 'observed')))
+// The two gate steps, read as the conditions GitHub evaluates. Exactly one fails for anything that is not a pass.
+const gate = (name) => {
+  const at = judge.indexOf(`- name: ${name}\n`)
+  const text = at === -1 ? '' : judge.slice(at, judge.indexOf('\n        run:', at))
+  const condition = text.slice(text.indexOf('if:') + 3).replace('>-', '').replace(/\s+/g, ' ').trim()
+  return { body: at === -1 ? '' : judge.slice(at).split('\n\n')[0], fires: (verdict, measured) => Boolean(condition) && Function('steps', `return (${condition})`)({ scope: { outputs: { touched: 'true' } }, run: { outputs: { verdict, measured } } }) }
+}
+const verdictStep = JSON.parse(readFileSync(join(HARNESS, 'config/harness-jobs.json'), 'utf8')).jobs.find((row) => row.id === 'central-judge').verdict_step_name
+const blocked = gate(verdictStep), unread = gate('Fail on an unmeasured verdict')
+test('a measured block fails the step the watchdog reads by name, and only that one', blocked.fires('1', 'true') && !unread.fires('1', 'true') && /\n          exit 1$/.test(blocked.body.trimEnd()))
+test('the judge fails on every run it could not measure, on the other step', [['2', ''], ['1', ''], ['1', 'false'], ['137', ''], ['137', 'true']].every(([v, m]) => unread.fires(v, m) && !blocked.fires(v, m)) && /\n          exit 1$/.test(unread.body.trimEnd()))
+test('a pass and an unarmed panel fail neither step', [['0', 'true'], ['unarmed', '']].every(([v, m]) => !unread.fires(v, m) && !blocked.fires(v, m)))
+test('a block with an unread bench is never recorded as measured', /"\$MEASURED" != "true" \]; then VERDICT=unread/.test(judge) && /unread\) state=error; desc="unmeasured/.test(judge))
 test('the judge records a harness/judge status', /context="harness\/judge"/.test(judge) && /statuses: write/.test(judge))
 test('a judge status reads measured only on exit 0', /0\) state=success; desc="measured/.test(judge) && !/\*\) state=success/.test(judge))
 test('the observer suite runs on every push', /node scripts\/test-observe\.mjs/.test(surfaces))
@@ -58,7 +71,7 @@ test('the model may only read and write under changes/', /--allowedTools "Read,G
 test('the model step never sees the fleet token', draftStep.length > 0 && !/FLEET_TOKEN/.test(draftStep))
 test('only the guarded opening step holds the fleet token', propose.split('\n').filter((l) => /FLEET_TOKEN/.test(l)).length === 1 && /open-changes\.mjs/.test(propose))
 test('housekeeping runs nightly and decides the digest', /node scripts\/steward-housekeeping\.mjs/.test(housekeeping) && /state\/digest/.test(housekeeping))
-for (const t of ['test-change-guard', 'test-digest', 'test-kept-branches', 'test-codex-thread-copies', 'test-process-review', 'test-redact', 'test-session-miner', 'test-intake-observations', 'test-register-release', 'test-machine-heartbeat']) test(`${t} runs on every push`, new RegExp(`node scripts/${t}\\.mjs`).test(surfaces))
+for (const t of ['test-change-guard', 'test-digest', 'test-kept-branches', 'test-codex-thread-copies', 'test-process-review', 'test-redact', 'test-session-miner', 'test-intake-observations', 'test-register-release', 'test-machine-heartbeat', 'test-recall', 'test-session-sample', 'test-loops-state']) test(`${t} runs on every push`, new RegExp(`node scripts/${t}\\.mjs`).test(surfaces))
 test('the observer counts the overdue skill reviews', /node scripts\/skill-reviews\.mjs --bump --write/.test(observe))
 test('the observer commits the skill review dates it moved', /git add [^\n]*state\/skill-registry\.yaml/.test(observe) && /git status --porcelain -- [^\n]*state\/skill-registry\.yaml/.test(observe))
 test('the observer reads full history for the review rulings', /fetch-depth: 0/.test(observe))

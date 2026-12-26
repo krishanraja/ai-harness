@@ -1,6 +1,6 @@
 # The test card
 
-One card per alarmed venture per week. It is written before the test runs, so the result cannot be argued into a win afterwards.
+One card per alarmed venture per week. It is written before the test runs, so the result cannot be argued into a win afterwards. The test itself runs for seven days. The review date is never before the seven days are up. It may fall later, up to 14 days after the sheet is made, only so that a slow count can land; that never makes the test longer.
 
 ## Fields
 
@@ -14,7 +14,7 @@ One card per alarmed venture per week. It is written before the test runs, so th
 | `prediction` | floor, expected and stretch for the primary metric, with floor at or below expected at or below stretch |
 | `stop_rule` | the observation that ends the test early, such as the guardrail falling past its band |
 | `kill_rule` | the result on the review date that archives the idea for good and stops it coming back |
-| `review_date` | 1 to 14 days after the sheet is made |
+| `review_date` | 7 to 14 days after the sheet is made |
 | `touches_offer` | true when the test changes a price, a discount or a code |
 | `owner` | who carries out each act it needs; any send, post or spend stays Krish's or the engine's go-live step |
 

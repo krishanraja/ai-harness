@@ -31,6 +31,10 @@ import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync, statSy
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
+import { reviewedReports } from './lib/canary-evidence.mjs'
+import { historicalPositive } from './lib/canary-sheet.mjs'
+import { assessHeartbeat } from './lib/heartbeat-evidence.mjs'
+import { readReceipt } from './lib/deployment-evidence.mjs'
 import { deadZones, readLedger } from './brain-usage.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -290,12 +294,15 @@ for (const [id, s] of Object.entries(surfaces)) {
 // where no positive passed, because a skill that cannot fire also cannot fire
 // wrongly. So a skill's coverage counts only surfaces where a POSITIVE canary
 // fired. That is why the count below is not simply "did we run something".
-const canaryDir = join(HARNESS, 'state/canaries')
-const canaryReports = existsSync(canaryDir)
-  ? readdirSync(canaryDir).filter((f) => f.endsWith('.json')).map((f) => {
-      try { return { file: f, ...JSON.parse(readFileSync(join(canaryDir, f), 'utf8')) } } catch { return null }
-    }).filter(Boolean)
-  : []
+const { reports: canaryReports, current: clientChecks } = reviewedReports(HARNESS)
+for (const [surface, check] of clientChecks) {
+  if (check.verdict === 'failed' || check.verdict === 'invalid') {
+    F('canary-' + check.verdict, surface, (check.failing[0] || check.problems[0]) + ` Release ${approved}.`,
+      'Preserve the report. Check the failed case and its controls on this client. Review node scripts/render-current-state.mjs --status.')
+  } else if (check.verdict !== 'passed') {
+    N(`${surface} is ${check.verdict} on ${approved}. Unmeasured routing cannot count as a pass.`)
+  }
+}
 
 // The suite files are the authority for which canary id belongs to which
 // skill. Built from the tree rather than parsed out of the id, so a renamed
@@ -338,7 +345,7 @@ for (const r of canaryReports) {
       if (existing) existing.canaries++
       else unreachableOn.set(key, { skill: meta.skill, surface: r.surface, release: r.release, stamp: evidenceStamp(r), canaries: 1 })
     }
-    if (!meta.positive || res.outcome !== 'fired') continue
+    if (!meta.positive || res.outcome !== 'fired' || (r.release !== approved && !historicalPositive(res))) continue
     if (!provenOn.has(meta.skill)) provenOn.set(meta.skill, new Set())
     provenOn.get(meta.skill).add(r.surface)
     const surfaceKey = `${meta.skill}\0${r.surface}`
@@ -445,7 +452,11 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
   if (!existsSync(hbPath)) {
     F('heartbeat', 'all clocks', 'state/heartbeats.json does not exist, so no scheduled job has ever reported in.', 'Run the observer. Until a heartbeat exists, nothing can tell a healthy system from a dead one.')
   } else {
-    const hb = JSON.parse(readFileSync(hbPath, 'utf8'))
+    const receipt = readReceipt(hbPath)
+    if (!receipt.record || typeof receipt.record !== 'object' || Array.isArray(receipt.record)) {
+      F('heartbeat', 'all clocks', 'The heartbeat file is unreadable or malformed.', 'Keep the file and recover the last valid receipt.')
+    }
+    const hb = receipt.record && typeof receipt.record === 'object' && !Array.isArray(receipt.record) ? receipt.record : {}
     for (const [who, spec] of Object.entries(EXPECTED_CLOCKS)) {
       if (who in hb) continue
       const waited = Math.round((Date.now() - new Date(spec.declared)) / 86400000)
@@ -464,7 +475,13 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
         F('heartbeat', who, `${who} has an entry in state/heartbeats.json with no last_run.`, 'Fix the writer, or remove the entry so it stops looking like a live clock.')
         continue
       }
-      const age = Math.round((Date.now() - new Date(beat.last_run)) / 3600000)
+      const limit = EXPECTED_CLOCKS[who]?.stale_hours || 48
+      const reading = assessHeartbeat(beat, { now: new Date(), maxAgeSeconds: limit * 3600, requireStatus: who.startsWith('harness-sync-') })
+      if (['invalid', 'future'].includes(reading.status)) {
+        F('heartbeat', who, `${who} has a ${reading.status === 'future' ? 'future timestamp' : 'malformed receipt'}.`, 'Check the clock and preserve the original.')
+        continue
+      }
+      const age = Math.round(reading.ageSeconds / 3600)
       // A clock declared retiring is not a clock that failed. It is one that is
       // supposed to be going quiet, so silence is the expected reading and the
       // finding inverts: report it if it starts beating again, because that
@@ -472,7 +489,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
       // it in the stale branch would raise the same finding every hour forever,
       // and a permanent finding at a fixed volume is one everybody scrolls past.
       if (beat.retiring) {
-        if (age <= 48) {
+        if (reading.ageSeconds <= 48 * 3600) {
           F('heartbeat', who, `${who} is declared retiring since ${beat.retiring} and beat ${age} hours ago, so something is still running on it.`,
             'Read the retirement map and find out what is still writing. A surface being wound down that reports in is either work nobody moved yet or a job nobody knew about.')
         } else {
@@ -482,8 +499,7 @@ if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger be
       }
       if (beat.status === 'blocked') F('heartbeat', who, `${who} last reported a blocked machine run at ${beat.last_run}.`, 'Read the machine evidence pull request. A current clock proves the task ran; it does not turn a refused install or failed canary into health.')
       // A weekly clock is not stale on day three; each clock may declare its own limit.
-      const limit = EXPECTED_CLOCKS[who]?.stale_hours || 48
-      if (age > limit) F('heartbeat', who, `${who} last ran ${beat.last_run}, ${age} hours ago, past the ${limit} hour limit.`, 'Check the workflow. A silent clock is the failure mode this watchdog exists for, so treat a stale heartbeat as an outage rather than as noise.')
+      if (reading.status === 'stale') F('heartbeat', who, `${who} last ran ${beat.last_run}, ${age} hours ago, past the ${limit} hour limit.`, 'Check the workflow. A silent clock is the failure mode this watchdog exists for, so treat a stale heartbeat as an outage rather than as noise.')
       else N(`${who} heartbeat is ${age} hours old.`)
     }
   }

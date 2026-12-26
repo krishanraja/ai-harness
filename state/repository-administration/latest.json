@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T05:49:04.221Z",
+  "generated_at": "2026-12-26T05:48:40.873Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "f232b1ed0cf30a727e9dfb4a482db5b122317902",
+      "base": "4f01c659e1b757157e94539412c55266609298a3",
       "brain_revision": "848375e34d49",
-      "before": 517835,
-      "after": 517835,
+      "before": 523518,
+      "after": 523518,
       "files": [],
       "skipped": [],
-      "source_seal": "df2eaf49340ef333ca1a2fd500bf2a6490fdd52cc96915daccc334472296fe64",
+      "source_seal": "79d772a4f2618b5c20f3e65f93af5c5f4dac1f1fb6f23ca5b5a3a22b8311341a",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -24,13 +24,13 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "44b141656781ed0ff3a3081fe49b5346825b3325",
+      "base": "195352ffde6a330b7212ff7c83e1e89e1929529b",
       "brain_revision": "5ca09cc3df52",
-      "before": 34325,
-      "after": 34325,
+      "before": 36129,
+      "after": 36129,
       "files": [],
       "skipped": [],
-      "source_seal": "ff3d6bc2e2fd58fe1fe08d33a7bd219eb577e5f968b04dc9f8278fd595b793f3",
+      "source_seal": "aa31769781bd37c8b0efd5295f18602f56cb75f4fed914a86fd6f9a40df78642",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -41,14 +41,24 @@
       "status": "current"
     },
     {
+      "repository": "heartside",
+      "status": "excluded",
+      "reason": "owner-paused"
+    },
+    {
+      "repository": "growth-heartside",
+      "status": "excluded",
+      "reason": "owner-paused"
+    },
+    {
       "repository": "ai-harness",
-      "base": "ed40250eaecb78c1b00053cfb25f36361cdb0842",
+      "base": "56d5ad8f51e9126fe361599ed80a841df5b8a76d",
       "brain_revision": "155b79828fb7",
-      "before": 34615,
-      "after": 34615,
+      "before": 35315,
+      "after": 35315,
       "files": [],
       "skipped": [],
-      "source_seal": "03b986e14ee13dd56e8aba58d03cbcbda5e6bae3465b9e72af49b6dc09348d6c",
+      "source_seal": "87ce36a787cda06f9b1837b025dcf4d8626e9dddeaa16be55656623b4affe621",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -60,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "555e5e4b5aa381c12211b8777513247b4ab42db6",
+      "base": "c7d72ed35fa1e9aeafb7bd150d38eadbcc4ee91c",
       "brain_revision": "ba41f521a760",
-      "before": 160343,
-      "after": 160343,
+      "before": 170346,
+      "after": 170346,
       "files": [],
       "skipped": [],
-      "source_seal": "a3f5c0a9de353c6c9570aaa91e91775db7bb89c62bf2602a146d1f9df938d877",
+      "source_seal": "3e4f15cacd07ad26cceacb5cee5ff18d5d098d6a2856b4ce02e62422f160490c",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -86,13 +96,13 @@
     },
     {
       "repository": "fractionl-pulse",
-      "base": "9ca69c58e79a04db3cd6c8960eef92248ce1fe09",
+      "base": "da085d8cdfa13eedda3b35fe58d7cc7afe04d769",
       "brain_revision": "c3389b60c708",
-      "before": 33141,
-      "after": 33141,
+      "before": 35048,
+      "after": 35048,
       "files": [],
       "skipped": [],
-      "source_seal": "848cdfbcd1205c1148b1f0a79dc0e405ffd646d1f7c78e2d292170cd67f6b006",
+      "source_seal": "f30aa685dd09b65f0739f38ca885eecb682c68594ee92b2590630a3c59f30566",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -104,13 +114,13 @@
     },
     {
       "repository": "full-time",
-      "base": "bb69bb46c8b203f3bbc61d972b75564a342e9f96",
+      "base": "8d50a83776e681cfd57da6ef2f19123e9b227de0",
       "brain_revision": "cd43facd0779",
-      "before": 42293,
-      "after": 42293,
+      "before": 42690,
+      "after": 42690,
       "files": [],
       "skipped": [],
-      "source_seal": "001d7f01f0cc1edcd19a17e6f0f4fe75ab930ba2a9f15acd97017908edbcb25b",
+      "source_seal": "1f8072297b19e6ee9c3ee20518f538f63813cf08abe628509eed62532e7b0ad8",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -126,31 +136,13 @@
     },
     {
       "repository": "makeyourmindup",
-      "base": "8598d1fdf632102f2199a0868a4b8c2075088a49",
+      "base": "5a6ffeae37d8b1dee0a15cfe900fc0f96b2639b3",
       "brain_revision": "0a88ee6c1f4a",
-      "before": 38988,
-      "after": 38988,
+      "before": 40978,
+      "after": 40978,
       "files": [],
       "skipped": [],
-      "source_seal": "352ea5e1b2f071111e69a63a64cb2967a487cce5a10940d4e52f7b8e7cf0c0eb",
-      "source_check": "current-source-paths-hashes-and-named-commands",
-      "accepted_ids": [
-        "administration.preserve-intent",
-        "administration.verify-owning-system",
-        "administration.experimental-learning",
-        "administration.evidence-and-acceptance"
-      ],
-      "status": "current"
-    },
-    {
-      "repository": "heartside",
-      "base": "168abe7114309aa9eaf8184be546579198fd125d",
-      "brain_revision": "d84cfdfa1507",
-      "before": 33570,
-      "after": 33570,
-      "files": [],
-      "skipped": [],
-      "source_seal": "23da6addd7da9fa79966b39d6971e37bbd7e6197a4f815f30beed5ca79b7460f",
+      "source_seal": "245f32df1c80eb282411d88bbd4f1bba8277d4d0b7144ec70f07d208b5bfd39b",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -162,13 +154,13 @@
     },
     {
       "repository": "legibility",
-      "base": "01319caf0394b70e41063e04e02f8068d7991b38",
+      "base": "e3dd45771d91360943c900c8685a042cc3f20acb",
       "brain_revision": "b059141972f8",
-      "before": 32974,
-      "after": 32974,
+      "before": 39546,
+      "after": 39546,
       "files": [],
       "skipped": [],
-      "source_seal": "e795e09eb08986dac6310f11c19973f885f26007eaa288db2612d35ac4ac586b",
+      "source_seal": "ff9a8cca2ec24f96e4abd76d9a8cf395aa27b3f97386a2876ac33e2ccbf9a639",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -179,17 +171,14 @@
       "status": "current"
     },
     {
-      "repository": "growth-heartside",
-      "base": "e4f4329a45591da10d4eed9df0a691ae3c71be08",
-      "brain_revision": "4ca70efce153",
-      "before": 165505,
-      "after": 165505,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "repository": "content-watcher",
+      "base": "33e978973600be300284f71e165fd4e91b04ebd9",
+      "brain_revision": "2463561c00cb",
+      "before": 34700,
+      "after": 34700,
+      "files": [],
       "skipped": [],
-      "source_seal": "9f3017c642175d597245a138df5305a0ad510ad249211eed76fac11c56426a56",
+      "source_seal": "dd1c95c2e92cf4bab9e63c8dd47269ee3df52358a8aaa73cdf92e40beec480a5",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -197,33 +186,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
-      "pr": 175,
-      "head": "cc8c6af5e12a3c70941a6254d31edb2ecbc58e13",
-      "checks": {
-        "missing": [],
-        "pending": [],
-        "failed": [
-          "self-test:failure",
-          "self-test:failure"
-        ],
-        "statuses": []
-      }
-    },
-    {
-      "repository": "content-watcher",
-      "status": "blocked",
-      "reason": "bootstrap_context_growth:509"
+      "status": "current"
     },
     {
       "repository": "inspirationhouse",
-      "base": "1104d2b5e34b9033b6ebd10fb3537364c9b6d007",
+      "base": "cc063badecf98aeb19dff5fd5494c2143b350990",
       "brain_revision": "72f9a61493dc",
-      "before": 83979,
-      "after": 83979,
+      "before": 87403,
+      "after": 87403,
       "files": [],
       "skipped": [],
-      "source_seal": "985b0a0c2441cbea57bcd71ecfbe777689ab22f6001b27a8a70eec2f9ae0c7c8",
+      "source_seal": "054418663690a51cc4ddb794c4a3194843c570753d9c4f687530a1965fb4b72d",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -235,13 +208,13 @@
     },
     {
       "repository": "krish-clone",
-      "base": "c646ec50a0141478813d084d6e90dd4e1fcbe488",
+      "base": "6d5c0ebe8329f060b208e0314d195e624e74c56a",
       "brain_revision": "c5bc0e51e137",
-      "before": 19385,
-      "after": 19385,
+      "before": 20753,
+      "after": 20753,
       "files": [],
       "skipped": [],
-      "source_seal": "f478fcb4780eddae2db6ba565ca82e7eec0f7d0094d26c39799a10ab538732c1",
+      "source_seal": "873d1b5203bb12d639f385ce0be68fae3a26dd5a222022c61a4774d2f558ceb7",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -253,13 +226,40 @@
     },
     {
       "repository": "krishraja-site",
-      "status": "blocked",
-      "reason": "instruction_import_cycle"
+      "base": "f6d99e894f49153b83387f4a08dc55c2287335b1",
+      "brain_revision": "0946b0ad59b3",
+      "before": 62543,
+      "after": 62543,
+      "files": [],
+      "skipped": [],
+      "source_seal": "5415a8ba0d47c8860c08658e3526dde7990d57e8644f92a27db73b938d056798",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance",
+        "accepted.review.535f8bfdc06c4bb85b08"
+      ],
+      "status": "current"
     },
     {
       "repository": "sendlinks",
-      "status": "blocked",
-      "reason": "bootstrap_context_growth:509"
+      "base": "2b89e10bf7accebb1bed9a8a5a2d4541495c58ca",
+      "brain_revision": "0a6f42c83c55",
+      "before": 27167,
+      "after": 27167,
+      "files": [],
+      "skipped": [],
+      "source_seal": "4e1230b1b927fc0fc3998697cc017f3c019d93918a6d487c976fbe19d80bf1ed",
+      "source_check": "current-source-paths-hashes-and-named-commands",
+      "accepted_ids": [
+        "administration.preserve-intent",
+        "administration.verify-owning-system",
+        "administration.experimental-learning",
+        "administration.evidence-and-acceptance"
+      ],
+      "status": "current"
     }
   ]
 }

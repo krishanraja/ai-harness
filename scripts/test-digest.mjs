@@ -5,7 +5,7 @@
  * when it was measured. No network: the board call is stubbed.
  */
 
-import { buildDigest, boardItem, confirmBoard, writeDigest, pendingDigest, lastSent, deliverPending, verifyPublishedPending } from './digest.mjs'
+import { buildDigest, weeksAsked, boardItem, confirmBoard, writeDigest, pendingDigest, lastSent, deliverPending, verifyPublishedPending } from './digest.mjs'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -26,6 +26,17 @@ const pr = (n, created = '2026-10-12T00:00:00Z') => ({ number: n, title: `Change
 test('a week with nothing ready and nothing blocked is silent', buildDigest({ today: '2026-10-14', policy }) === null)
 const one = buildDigest({ ready: [pr(130)], today: '2026-10-14', policy })
 test('one ready change produces one decision', one && one.decisions.length === 1 && one.decisions[0].pr === 130)
+const correctionLine = (overrides = {}) => buildDigest({
+  ready: [pr(130)], today: '2026-10-14', policy,
+  scoreboard: { week: '2026-W41', computed: '2026-10-11', correction_coverage: { status: 'measured', through: '2026-10-04' }, repeated_correction_rate: 0, ...overrides },
+}).md.split('\n').find((line) => line.includes('Repeated corrections'))
+test('a covered zero reaches the digest with its actual cutoff', /0%.*2026-10-04/.test(correctionLine()))
+test('an unsupported, stale, future or malformed rate stays unmeasured in the digest', [
+  { correction_coverage: undefined }, { correction_coverage: { status: 'unmeasured' } },
+  { correction_coverage: { status: 'measured', through: '2026-10-11' } },
+  { computed: '2026-10-04', week: '2026-W40' }, { computed: '2026-10-15', week: '2026-W42' },
+  { repeated_correction_rate: -1 }, { repeated_correction_rate: null }, { repeated_correction_rate: 'PRIVATE_SENTINEL' },
+].every((overrides) => /not measured/.test(correctionLine(overrides)) && !/PRIVATE_SENTINEL/.test(correctionLine(overrides))))
 test('a second run in the same ISO week is silent', buildDigest({ ready: [pr(130)], today: '2026-10-16', policy, lastSent: { week: one.week } }) === null)
 test('the next week speaks again', buildDigest({ ready: [pr(130)], today: '2026-10-20', policy, lastSent: { week: one.week } }) !== null)
 const many = buildDigest({ ready: [pr(1, '2026-10-13T00:00:00Z'), pr(2, '2026-10-10T00:00:00Z'), pr(3), pr(4), pr(5)], today: '2026-10-14', policy })
@@ -95,6 +106,23 @@ try {
   test('workflow commits pending state before the only delivery step', workflow.indexOf('name: Commit the digest') < workflow.indexOf('node scripts/digest.mjs --deliver-pending'))
   test('housekeeping has no immediate delivery path', !readFileSync('scripts/steward-housekeeping.mjs', 'utf8').includes('deliverPending'))
 } finally { rmSync(digestRoot, { recursive: true, force: true }) }
+
+// an ask nobody answers
+const pcAsk = { kind: 'machine', title: 'Your PC cannot install the latest release', detail: 'Paste this line.' }
+const keyAsk = { kind: 'credential', title: 'Replace the judge panel key', detail: 'Replace it.' }
+const pullsAsk = { kind: 'waiting', title: '4 pull requests wait on you', detail: 'x#1' }
+const week = (...asks) => ['# Harness digest', '', ...asks.map((a, i) => `${i + 1}. **${a.title}.** ${a.detail}`)].join('\n')
+test('weeks asked counts this digest and stops at the first one without the ask', weeksAsked(pcAsk.title, [week(pcAsk), week(keyAsk, pcAsk), week(keyAsk), week(pcAsk)]) === 3 && weeksAsked(pcAsk.title, []) === 1)
+const third = buildDigest({ blockers: [pullsAsk, keyAsk, pcAsk], today: '2026-10-19', policy, past: [week(pcAsk), week(pcAsk)] })
+test('one action asked three weeks running leads the digest, with the weeks and the command', third.decisions[0].title === pcAsk.title && /^1\. \*\*Your PC cannot install the latest release\.\*\* Do this one first: it has been asked 3 weeks running\. Paste this line\.$/m.test(third.md))
+test('the board title says how long it has waited', third.title === 'Harness: your pc cannot install the latest release, asked 3 weeks running')
+test('everything else keeps its order', third.decisions.slice(1).map((d) => d.title).join('|') === `${pullsAsk.title}|${keyAsk.title}`)
+const second = buildDigest({ blockers: [pullsAsk, pcAsk], today: '2026-10-19', policy, past: [week(pcAsk)] })
+test('two weeks is not yet a lead', second.decisions[0].title === pullsAsk.title && !second.md.includes('weeks running'))
+const list = buildDigest({ blockers: [pullsAsk], today: '2026-10-19', policy, past: [week(pullsAsk), week(pullsAsk), week(pullsAsk)] })
+test('a list of different things is never called one repeated ask', !list.md.includes('weeks running'))
+test('the longest wait leads when two have waited', buildDigest({ blockers: [keyAsk, pcAsk], today: '2026-10-19', policy, past: [week(keyAsk, pcAsk), week(keyAsk, pcAsk), week(pcAsk)] }).decisions[0].title === pcAsk.title)
+test('housekeeping hands the digest its own history', readFileSync('scripts/steward-housekeeping.mjs', 'utf8').includes('past: pastDigests()'))
 
 // housekeeping
 const today = '2026-10-20'
