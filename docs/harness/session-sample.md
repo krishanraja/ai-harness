@@ -64,7 +64,7 @@ Leave `corrections` out for `--plan`, and for any session that was not read. An 
 
 ## The prompt of the weekly session
 
-A scheduled task gives a cloud session this prompt. A new session may have no tool that lists sessions, as the [older miner](cloud-session-miner.md) found, so step 1 stops when the tool is missing. In that case the task has to wake a session that was opened by hand.
+A scheduled task named "Weekly count of unrecorded corrections" wakes one standing cloud session, which opens this page and follows the prompt below. The task has to wake a session that already exists. On 26 December 2026 the first run started a new session each time, and that session had none of the five tools the prompt needs, as the [older miner](cloud-session-miner.md) had also found. It stopped at step 1 and said that nothing was read. A session started by another session does have the tools, so the task now wakes one of those. If that session is ever archived, start another, check that it lists the five tools, and point a new task at it.
 
 > You are the weekly count of corrections nobody recorded, for the public repository krishanraja/ai-harness. When Krish corrects an AI tool, the tool should record a short lesson. Your job is to read a small sample of his work sessions from the past week, find the corrections he gave, and count those that no tool recorded. The terms are in contract/closing-the-loops.md, section 3, and the guide is docs/harness/session-sample.md. Read both first.
 >

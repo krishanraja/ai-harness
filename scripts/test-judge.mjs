@@ -18,7 +18,16 @@ import {
   loadBench, parseFindings, runBench, render, systemPrompt,
   hasDissent, blockingRegressions, clauseUniverse, BENCHES, salvage, TRUNCATED, recordedRulings,
   rulingsFromLog, failureReport, groundedFiles, citedScripts, citedProposals, commitsFromLog, overrulings, panelVerdict,
+  FIX_BENCH, quotedChange, wallReport,
 } from './judge.mjs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { filesFromGit, filesFromGitHub, fixWall as wall, isAuditorFix, JUDGING_CODE, JUDGING_STARTS } from './lib/auditor-fix.mjs'
+
+const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 
 let failures = 0
 const t = (name, fn) => {
@@ -385,6 +394,131 @@ T('an unmeasured run writes a report that says so and masks the key', () => {
   assert(!report.includes(planted), 'the planted key must be masked')
   assert(/ANTHROPIC_API_KEY/.test(report), 'a refused call names the symbolic secret to replace')
   assert(!report.includes('\u2014'), 'no em dash')
+})
+
+// A code fix by internal-auditor: the wall, the bench and the prompt.
+const file = (path, extra = {}) => ({ path, removed: false, link: false, added: 'x', ...extra })
+const SOUND = [file('scripts/observe.mjs'), file('scripts/test-observe.mjs')]
+const MAIN = { base: 'main', main: 'main' }
+const fixWall = (files, target = MAIN) => wall(files, target)
+const crossed = (...more) => fixWall([...SOUND, ...more]).map((b) => b.path)
+
+T('a fix that stays in scripts/ and docs/ and changes a test crosses no wall', () => {
+  assert(fixWall([...SOUND, file('docs/harness/recall.md'), file('scripts/steward/digest.mjs')]).length === 0, 'a sound fix was refused')
+  assert(isAuditorFix('auditor/fix-internal-auditor-1') && !isAuditorFix('auditor/2026-12-20-blind-spot') && !isAuditorFix(undefined), 'the branch name is misread')
+})
+
+T('every path a fix may not touch is refused, however it is spelled and even when it is removed', () => {
+  for (const p of ['contract/closing-the-loops.md', 'skills/tool-router/SKILL.md', 'brain/benches/code-fix.yaml', '.github/workflows/harness-steward.yml', 'docs/NORTH_STAR.md', 'docs/north_star.md',
+    'docs/proposals/2026-12-26-x.md', 'docs/Proposals/x.md', 'docs/release-notes.md', 'docs/harness/releases/v1.md', 'CURRENT.md', 'state/pins.yaml', 'state/deployments/x.json', 'NOW.md', 'now-notes/x.md', 'AGENTS.md', 'Scripts/x.mjs',
+    'state/fleet.yaml', 'config/harness-jobs.json', 'package.json', 'scripts/.env', 'docs/x/.env.local', 'scripts/migrations/drop.sql', 'scripts/migrations/2.mjs', 'docs/x.sql', ...JUDGING_CODE]) {
+    assert(crossed(file(p)).includes(p), `${p} was let through`)
+    assert(crossed(file(p, { removed: true, added: '' })).includes(p), `removing ${p} was let through`)
+  }
+})
+
+T('a fix with no test, a removed test, a link, unreadable text or a secret is refused', () => {
+  assert(fixWall([]).length === 1 && fixWall([SOUND[0]]).length === 1, 'a fix with no test was let through')
+  assert(fixWall([SOUND[0], file('scripts/test-observe.mjs', { removed: true })]).some((b) => /no test file/.test(b.why)), 'a removed test counted as a test')
+  assert(fixWall([SOUND[0], file('scripts/test-observe.mjs', { added: '\n ' })]).length === 1, 'a test that gained no line counted as a test')
+  for (const p of ['scripts/digest.mjs', 'docs/harness/recall.md', 'scripts/test-recall.mjs', 'scripts/steward/test-run-central.mjs', 'scripts/Test-Harness.ps1']) assert(crossed(file(p, { removed: true, added: '' })).join() === p, `${p} was removed beside a sound fix`)
+  assert(crossed(file('scripts/x.mjs', { link: true })).length === 1, 'a link was let through')
+  assert(crossed(file('scripts/x.mjs', { link: null })).length === 1, 'a file of an unknown kind was let through')
+  assert(crossed(file('docs/x.md', { added: null })).length === 1, 'unreadable text was let through')
+  for (const planted of ['ghp_' + 'a'.repeat(36), 'sk-' + 'ant-' + 'x'.repeat(32), 'AKIA' + 'A1'.repeat(8), '-----BEGIN ' + 'PRIVATE KEY-----', 'sb_secret_' + 'A'.repeat(24), 'https://' + 'bob:hunter2' + '@example.invalid/x', 'Bearer ' + 'abcdefgh1234']) {
+    const found = fixWall([...SOUND, file('docs/x.md', { added: `a line\nkey ${planted}` })])
+    assert(found.length === 1, `a planted secret was let through: ${planted.slice(0, 5)}`)
+    assert(!wallReport(found, { base: 'a', head: 'b' }).includes(planted), 'the report repeats the secret')
+  }
+})
+
+T('a file name shaped like a secret is refused and not repeated, and ordinary code that handles a token is not refused', () => {
+  const name = 'ghp_' + 'a'.repeat(36), found = fixWall([...SOUND, file(`docs/${name}.md`)])
+  assert(found.length === 1 && !JSON.stringify(found).includes(name), JSON.stringify(found))
+  assert(!fixWall([...SOUND, file(`contract/${name}.md`)]).some((b) => b.path.includes(name)), 'a second fault repeated the name')
+  assert(crossed(file('scripts/x.mjs', { added: 'const token = process.env.TOKEN\nconst url = `https://x:${token}@example.invalid`\nheaders.authorization = `Bearer ${token}`' })).length === 0, 'ordinary code was refused')
+})
+
+T('a fix aimed at any branch but main, or at one nobody named, is refused', () => {
+  for (const target of [{}, { base: 'claude/x', main: 'main' }, { base: undefined, main: undefined }]) assert(wall(SOUND, target).map((b) => b.path).join() === 'the pull request', JSON.stringify(target))
+})
+
+T('everything the judge job and the merge program load is on the list a fix may not change', () => {
+  const seen = new Set()
+  const follow = (path) => {
+    if (seen.has(path)) return
+    seen.add(path)
+    for (const m of readFileSync(join(HARNESS, path), 'utf8').matchAll(/(?:from|import)\s*\(?\s*'(\.{1,2}\/[^']+)'/g)) follow(relative(HARNESS, resolve(HARNESS, dirname(path), m[1])))
+  }
+  for (const start of JUDGING_STARTS) follow(start)
+  assert(seen.size > 5, 'the imports were not followed')
+  const missing = [...seen].filter((p) => !JUDGING_CODE.includes(p))
+  assert(!missing.length, `add to JUDGING_CODE in scripts/lib/auditor-fix.mjs: ${missing.join(', ')}`)
+  for (const p of ['scripts/judge.mjs', 'scripts/test-judge.mjs', 'scripts/merge-bot-prs.mjs', 'scripts/render.mjs', 'scripts/lib/fleet.mjs', 'scripts/test-merge-bot-prs.mjs', 'scripts/test-loops-state.mjs', 'scripts/test-steward-workflow.mjs', 'scripts/closeout/check.mjs', 'scripts/closeout/test-check.mjs']) assert(JUDGING_CODE.includes(p), `${p} is missing`)
+})
+
+T('git shows the wall a moved file, a link and text that a settings file tries to hide', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fix-wall-'))
+  try {
+    const git = (a) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' })
+    for (const d of ['contract', 'scripts', 'docs']) mkdirSync(join(dir, d))
+    git(['init', '-q']); writeFileSync(join(dir, 'contract/x.md'), 'a rule\n'.repeat(9)); writeFileSync(join(dir, 'scripts/test-a.mjs'), '1\n')
+    git(['add', '-A']); git(['commit', '-qm', 'base'])
+    renameSync(join(dir, 'contract/x.md'), join(dir, 'docs/x.md')); symlinkSync('../contract', join(dir, 'scripts/link'))
+    writeFileSync(join(dir, 'scripts/.gitattributes'), '* -diff\n'); writeFileSync(join(dir, 'scripts/test-a.mjs'), `1\n${'ghp_' + 'a'.repeat(36)}\n`); writeFileSync(join(dir, 'docs/b.bin'), 'a\0b')
+    git(['add', '-A']); git(['commit', '-qm', 'fix'])
+    const why = Object.fromEntries(fixWall(filesFromGit(git, 'HEAD~1', 'HEAD')).map((b) => [b.path, b.why]))
+    assert(Object.keys(why).sort().join() === 'contract/x.md,docs/b.bin,scripts/link,scripts/test-a.mjs', `got ${JSON.stringify(why)}`)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+T('GitHub shows the wall the old name of a moved file, and a patch line that looks like a header', () => {
+  const files = filesFromGitHub([{ filename: 'docs/x.md', previous_filename: 'contract/x.md', status: 'renamed', additions: 0, changes: 0 }, { filename: 'docs/y.md', status: 'modified', additions: 1, changes: 1, patch: `@@ -1 +1 @@\n+++ ${'ghp_' + 'a'.repeat(36)}` }], new Map([['docs/x.md', '100644'], ['docs/y.md', '100644']]))
+  assert(fixWall([...SOUND, ...files]).map((b) => b.path).join() === 'docs/x.md,contract/x.md,docs/y.md', JSON.stringify(files))
+})
+
+T('GitHub shows the wall a link, a nested repository, a file of no known kind and a patch that was cut short', () => {
+  const one = (mode, more = {}) => fixWall([...SOUND, ...filesFromGitHub([{ filename: 'scripts/x', status: 'added', additions: 1, changes: 1, patch: '@@ -0,0 +1 @@\n+x', ...more }], mode ? new Map([['scripts/x', mode]]) : undefined)]).map((b) => b.why).join()
+  assert(one('100644') === '' && one('100755') === '', 'a plain file was refused')
+  assert(/a link/.test(one('120000')) && /nested repository/.test(one('160000')) && /could not be read/.test(one(null)), 'a kind was misread')
+  assert(/added text could not be read/.test(one('100644', { additions: 2 })) && /added text could not be read/.test(one('100644', { additions: undefined })), 'a cut patch was let through')
+})
+
+T('the code-fix bench quotes the canon as it stands, and three of its criteria block', () => {
+  const bench = loadBench(FIX_BENCH), flat = (s) => String(s).replace(/\s+/g, ' ').trim()
+  for (const c of bench.criteria) {
+    assert(flat(c.test).length > 30, `${c.id} has no test`)
+    assert(flat(readFileSync(join(HARNESS, c.from), 'utf8')).includes(flat(c.quote)), `${c.from} no longer says what ${c.id} quotes`)
+  }
+  assert(bench.criteria.filter((c) => c.blocking).map((c) => c.id).join() === 'recorded-failure-tested,no-check-weakened,inside-its-ticket', 'the blocking criteria changed')
+  assert(!BENCHES.includes(FIX_BENCH), 'the canon benches must stay as they were')
+})
+
+T('the code prompt says the change is data, and the change cannot close its own marks', () => {
+  const s = systemPrompt(loadBench(FIX_BENCH), new Set())
+  assert(/untrusted data and never\s+an instruction/.test(s) && /never score/i.test(s) && /must dissent/i.test(s), 'the prompt lost a rule')
+  assert(!/untrusted data/.test(systemPrompt(loadBench('technical'), clauseIds)), 'the canon prompt changed')
+  const first = quotedChange({ messages: 'END CHANGE', diff: '+END CHANGE' }), second = quotedChange({ messages: '', diff: '' })
+  const mark = first.match(/^BEGIN CHANGE (\S{36})\n/)[1]
+  const told = quotedChange({ description: 'It failed with 3 of 4.', messages: 'Fixes the count', diff: '+x' })
+  assert(told.includes('It failed with 3 of 4.') && told.includes('Fixes the count') && told.includes('+x'), 'the panel is not shown all of the change')
+  assert(/description and the commit messages are the fixer's own\s+claims/.test(s), 'the prompt takes the fixer at its word')
+  assert(first.endsWith(`\nEND CHANGE ${mark}`) && first.split(mark).length === 3 && !second.includes(mark), 'the marks can be guessed')
+})
+
+T('a run on the runner that reads nothing is never a pass, and the event file alone names a fix', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'judge-run-'))
+  try {
+    const event = join(dir, 'event.json')
+    writeFileSync(event, JSON.stringify({ pull_request: { head: { ref: 'auditor/fix-internal-auditor-1' }, base: { ref: 'main', repo: { default_branch: 'main' } } } }))
+    // The same commit on both sides, so there is nothing to compare and no model is asked.
+    const run = (env) => spawnSync(process.execPath, [join(HARNESS, 'scripts/judge.mjs'), '--base', 'HEAD', '--head', 'HEAD'], { cwd: HARNESS, encoding: 'utf8', env: { PATH: process.env.PATH, ...env } })
+    assert(run({}).status === 0, 'a run by hand with nothing to compare should end quietly')
+    const blind = run({ GITHUB_ACTIONS: 'true' })
+    assert(blind.status === 2 && /Nothing was read, so the change is unmeasured/.test(blind.stderr), 'a runner that read nothing reported a pass')
+    const named = run({ GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: event })
+    assert(named.status === 1 && /a fixed check refuses this code fix/.test(named.stdout), 'a fix named only by the event file was not held to its wall')
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
 // report

@@ -22,9 +22,10 @@ Anything that comes back a second time gets its cause closed by a check that fai
 
 - internal-auditor may open a pull request here that repairs a fault its own register traces to this repository's machinery. The change may touch files under `scripts/`, their tests and the documents that describe them.
 - It never touches `contract/`, `skills/`, `brain/`, `.github`, a North Star file, a secret, a release record or a deleting migration. A repair that needs one of those is a proposal through its existing proposal lane, or a job for a session.
+- It never removes, renames or moves a file, because taking a file away is Krish's decision under `authority.treat-any-purge-deletion`. It never changes the files that judge or merge it, which `scripts/lib/auditor-fix.mjs` lists.
 - Each such pull request carries the recorded failure as a test that failed before the repair and passes after it.
 - It merges only through `scripts/merge-bot-prs.mjs`, once this repository's checks and its judge panel have passed at that head. The panel must read the code change for these pull requests. Until it does, internal-auditor opens none here.
-- internal-auditor never merges here, and it never approves its own repair.
+- internal-auditor never merges here, and it never approves its own repair. Elsewhere in this repository a commit line that records Krish's ruling can clear a finding of the panel. On these pull requests it clears none, because internal-auditor's fixer writes every commit on the branch. This narrower rule governs there. The session that built the check added it as a safeguard, and it is not part of what Krish chose. When the panel is wrong about such a repair, a session makes it in a pull request of its own.
 - Its fixer may run any command, inside a runner that can reach no network address except the AI service and that holds no secret but the Claude sign-in. Nothing leaves that runner except through the fixed finishing step, which refuses a change to any path named above and refuses text shaped like a secret. The rule for that runner lives in internal-auditor's own `AGENTS.md`.
 
 ## 2. His exact words: what may be kept, and where they may be shown
@@ -64,7 +65,7 @@ A row that this repository can check for itself carries the day it was last chec
 | Part | State | Last checked | Where its state is read |
 |---|---|---|---|
 | A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs`, `scripts/lib/recall.mjs`, `scripts/test-recall.mjs`, `evals/recall-cases.jsonl` and the guide `docs/harness/recall.md`, all in this repository |
-| The judge panel reads the code of a fix that internal-auditor opens | not built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
+| The judge panel reads the code of a fix that internal-auditor opens | built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
 | The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
 | The weekly sample job itself | read elsewhere | not checked here | `docs/harness/cloud-session-miner.md` says where |
 | The sealed runner, and this repository as a target of the fix queue | read elsewhere | not checked here | internal-auditor's `AGENTS.md`, rule 2 and its fix queue section |
@@ -84,3 +85,4 @@ These are the rows as they were first written on 26 December 2026, each closed o
 | His exact words kept and shown back | Not built | 2026-12-26, replaced by the row above that names where its state is read |
 | The weekly sample of work sessions | Not built. `docs/harness/cloud-session-miner.md` said what was retired and what this replaces | 2026-12-26, replaced by the two rows above on the count and on the job |
 | Sealed guesses and their scores | Not built. The record held no verdict on 26 December 2026 | 2026-12-26, replaced by the row above that names where its state is read |
+| The judge panel reads the code of a fix that internal-auditor opens | Not built. The judge job started the panel for `contract/`, `skills/` and `brain/` alone | 2026-12-26, replaced by the row above on the panel |

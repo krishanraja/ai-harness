@@ -12,7 +12,8 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
-import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingOnKrish, SELF_CHECK, targets } from './merge-bot-prs.mjs'
+import { Gh } from './lib/github.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingOnKrish, SELF_CHECK, targets, FIX_MARK, PANEL_STATUS } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -44,12 +45,50 @@ assert.equal(sessionPlan({ mergeable: 'clean', head: 'h2', reviews: [{ user: 'a'
 assert.equal(kindOf({ ...pr('harness/canon-sync'), user: { login: 'someone-else' } }, 'x', OWNER), 'person', 'only the fleet owner opens bot pull requests')
 assert.equal(kindOf({ ...pr('harness/canon-sync'), head: { ref: 'harness/canon-sync', repo: { full_name: 'fork/x' } } }, 'x', OWNER), 'person', 'a fork is never a bot pull request')
 
-// A code fix by internal-auditor never merges while the panel does not read it. Its proposals still do.
-assert.match(sessionPlan({ mergeable: 'clean', head: 'h', ref: 'auditor/fix-7' }).reason, /judge panel does not read it/)
-assert.equal(sessionPlan({ mergeable: 'behind', head: 'h', ref: 'auditor/fix-internal-auditor-7' }).action, 'hold', 'nor is its branch updated')
+// A code fix by internal-auditor merges only when the panel reads such fixes and the files GitHub lists pass the wall.
+const SOUND_FIX = [
+  { filename: 'scripts/observe.mjs', status: 'modified', additions: 1, changes: 2, patch: '@@ -1 +1 @@\n-old\n+new' },
+  { filename: 'scripts/test-observe.mjs', status: 'modified', additions: 1, changes: 1, patch: '@@ -1 +1,2 @@\n old\n+a case that failed before' },
+]
+const FIX = 'auditor/fix-internal-auditor-7'
+const TO_MAIN = { base: 'main', main: 'main' }
+const plain = (listed = []) => new Map(listed.map((f) => [f.filename, '100644']))
+const planFix = (fix, extra = {}) => sessionPlan({ mergeable: 'clean', head: 'h', ref: FIX, fix: { count: fix.listed?.length, modes: plain(fix.listed), target: TO_MAIN, ...fix }, ...extra })
+assert.equal(planFix({ listed: SOUND_FIX, count: 2 }).action, 'merge')
+assert.equal(planFix({ listed: SOUND_FIX }, { mergeable: 'behind' }).action, 'update-branch')
+assert.equal(planFix({ listed: SOUND_FIX }, { draft: true }).reason, 'draft', 'every older condition still holds it')
+assert.match(planFix({ listed: SOUND_FIX, judge: '// a panel without the text' }).reason, /judge panel does not read it yet/, 'the hold is back the moment the text is gone')
+assert.ok(readFileSync(join(HARNESS, 'scripts/judge.mjs'), 'utf8').includes(FIX_MARK))
+const holdsFor = (listed, reason, why) => { const p = planFix({ listed }); assert.equal(p.action, 'hold', why); assert.match(p.reason, reason, why) }
+for (const [why, [reason, listed]] of Object.entries({
+  'no list was given': [/did not list/, undefined], 'the list is empty': [/did not list/, []],
+  'it changes the contract': [/contract\/x\.md/, [...SOUND_FIX, { filename: 'contract/x.md', status: 'modified', additions: 1, changes: 1, patch: '@@ -1 +1 @@\n+x' }]],
+  'it moves a file out of the canon': [/skills\/x\/SKILL\.md/, [...SOUND_FIX, { filename: 'docs/x.md', previous_filename: 'skills/x/SKILL.md', status: 'renamed', additions: 0, changes: 0 }]],
+  'it changes the panel': [/helps to judge/, [...SOUND_FIX, { filename: 'scripts/judge.mjs', status: 'modified', additions: 1, changes: 1, patch: '@@ -1 +1 @@\n+x' }]],
+  'it changes what this program loads': [/helps to judge/, [...SOUND_FIX, { filename: 'scripts/render.mjs', status: 'modified', additions: 1, changes: 1, patch: '@@ -1 +1 @@\n+x' }]],
+  'it changes no test': [/no test file/, SOUND_FIX.slice(0, 1)],
+  'its test only lost lines': [/no test file/, [SOUND_FIX[0], { ...SOUND_FIX[1], additions: 0, changes: 3, patch: '@@ -1,3 +1 @@\n-a\n-b\n-c' }]],
+  'its test was only renamed': [/removes, renames or moves a file/, [SOUND_FIX[0], { filename: 'scripts/test-new.mjs', previous_filename: 'scripts/test-observe.mjs', status: 'renamed', additions: 0, changes: 0 }]],
+  'its only test is removed': [/no test file/, [SOUND_FIX[0], { filename: 'scripts/test-observe.mjs', status: 'removed', additions: 0, changes: 9 }]],
+  'GitHub shows no text for a file': [/could not be read/, [...SOUND_FIX, { filename: 'docs/big.md', status: 'added', additions: 90000, changes: 90000 }]],
+  'it adds a secret': [/shaped like a secret/, [...SOUND_FIX, { filename: 'docs/x.md', status: 'added', additions: 1, changes: 1, patch: `@@ -0,0 +1 @@\n+${'ghp_' + 'a'.repeat(36)}` }]],
+})) holdsFor(listed, reason, why)
+assert.match(planFix({ listed: SOUND_FIX, modes: plain(SOUND_FIX).set('scripts/observe.mjs', '120000') }).reason, /a link/, 'a link in place of a file')
+assert.match(planFix({ listed: SOUND_FIX, modes: null }).reason, /could not be read/, 'GitHub cut the list of file kinds short')
+assert.match(planFix({ listed: SOUND_FIX, target: { base: 'claude/x', main: 'main' } }).reason, /main branch/, 'aimed at another branch')
+assert.match(planFix({ listed: SOUND_FIX, target: undefined }).reason, /main branch/, 'nobody said where it is aimed')
+assert.match(planFix({ listed: SOUND_FIX, count: undefined }).reason, /did not list every file/, 'GitHub gave no count')
+assert.match(planFix({ listed: SOUND_FIX, count: 3 }).reason, /did not list every file/)
+assert.equal(sessionPlan({ mergeable: 'clean', head: 'h', ref: FIX }).action, 'hold', 'a caller that forgets the files holds the fix')
 for (const ref of ['auditor/2026-12-20-blind-spot', 'claude/auditor/fix-7', undefined]) assert.equal(sessionPlan({ mergeable: 'clean', head: 'h', ref }).action, 'merge', `${ref} is no code fix by internal-auditor`)
-// internal-auditor opens fixes here once it reads this text on main, so the text and the refusal never stand together.
-assert.ok(!readFileSync(join(HARNESS, 'scripts/judge.mjs'), 'utf8').includes('auditor-fix-code-is-judged'), 'while the merger refuses these fixes, scripts/judge.mjs must not say that they are judged')
+
+// The kinds of files come from GitHub's own tree. A tree it cut short says nothing.
+{
+  const gh = new Gh('invented', { owner: OWNER })
+  const answer = (truncated) => { gh.req = async (method, path) => { assert.equal(`${method} ${path}`, `GET /repos/${OWNER}/ai-harness/git/trees/h1?recursive=1`); return { truncated, tree: [{ path: 'scripts/x', mode: '120000' }] } } }
+  answer(false); assert.equal((await gh.fileModes('ai-harness', 'h1')).get('scripts/x'), '120000')
+  answer(true); assert.equal(await gh.fileModes('ai-harness', 'h1'), null)
+}
 
 const run = (name, conclusion, status = 'completed') => ({ name, status, conclusion })
 assert.equal(checksGreen({ runs: [run('closeout', 'success'), run('typecheck', 'skipped')], statuses: { vercel: 'success' } }, ['closeout']).green, true)
@@ -95,7 +134,7 @@ assert.ok(targets(fleet).some((r) => r.name === 'ai-harness') && !targets(fleet)
 const BASE_TEXT = '# AGENTS.md\n\nThe repository\'s own words.\n'
 const WANTED = splice(BASE_TEXT, blockFor(BASE_TEXT, heartside))
 
-function fakeGh({ pulls = {}, files = {}, checks = {}, prFiles = {}, commits = {}, branches = {}, allPulls = {}, reviews = {} }) {
+function fakeGh({ pulls = {}, files = {}, checks = {}, prFiles = {}, commits = {}, branches = {}, allPulls = {}, reviews = {}, changes = {} }) {
   const calls = []
   const key = (repo, n) => `${repo}#${n}`
   return {
@@ -106,6 +145,8 @@ function fakeGh({ pulls = {}, files = {}, checks = {}, prFiles = {}, commits = {
     async getPull(repo, n) { return (pulls[repo] || []).find((p) => p.number === n) },
     async getFile(repo, path, ref) { const t = files[`${repo}:${ref}:${path}`]; return t == null ? null : { text: t, sha: 'blob' } },
     async pullFiles(repo, n) { return prFiles[key(repo, n)] || [] },
+    async pullChanges(repo, n) { return changes[key(repo, n)] || [] },
+    async fileModes() { return plain(Object.values(changes).flat()) },
     async checksFor(repo, sha) { return checks[`${repo}:${sha}`] || { runs: [], statuses: {} } },
     async recentCommits(repo) { return commits[repo] || [] },
     async headMessage(repo, branch) { return `docs(steward): fallback for ${branch}\n\nGuard 1 failed: validator said X.` },
@@ -120,7 +161,7 @@ function fakeGh({ pulls = {}, files = {}, checks = {}, prFiles = {}, commits = {
     async closePull(repo, n) { calls.push(['close', repo, n]); const p = pulls[repo].find((x) => x.number === n); p.state = 'closed' },
   }
 }
-const open = (repo, number, ref, extra = {}) => ({ number, title: `t${number}`, html_url: `https://github.com/${OWNER}/${repo}/pull/${number}`, state: 'open', mergeable_state: 'clean', head: { ref, sha: `head${number}`, repo: { full_name: `${OWNER}/${repo}` } }, base: { repo: { full_name: `${OWNER}/${repo}` } }, user: { login: OWNER }, created_at: '2026-10-26T00:00:00Z', ...extra })
+const open = (repo, number, ref, extra = {}) => ({ number, title: `t${number}`, html_url: `https://github.com/${OWNER}/${repo}/pull/${number}`, state: 'open', mergeable_state: 'clean', head: { ref, sha: `head${number}`, repo: { full_name: `${OWNER}/${repo}` } }, base: { ref: 'main', repo: { full_name: `${OWNER}/${repo}`, default_branch: 'main' } }, user: { login: OWNER }, created_at: '2026-10-26T00:00:00Z', ...extra })
 const GREEN_CANON = { runs: [run('operating-context', 'success'), run('closeout', 'success')] }
 
 // A green canon sync merges at the head it checked, and is read back from main.
@@ -298,16 +339,27 @@ assert.deepEqual(orphanPlan({ orphans: ['steward/2026-10-25', 'steward/2026-10-2
   assert.equal(stuck.awaiting.length, 1, 'no time, no waiting')
 }
 
-// Every check green, the judge among them because its job skipped the panel: a code fix by internal-auditor is still held, and a session's pull request beside it merges.
+// A code fix by internal-auditor merges beside a session's own pull request once the panel measured it, and is held in every other case.
 {
-  const green = { runs: SESSION_CHECKS.map((n) => run(n, 'success')) }
-  const pulls = { 'ai-harness': [open('ai-harness', 70, 'auditor/fix-7'), open('ai-harness', 71, 'claude/work')] }
-  const gh = fakeGh({ pulls, checks: { 'ai-harness:head70': green, 'ai-harness:head71': green } })
+  const green = { runs: SESSION_CHECKS.map((n) => run(n, 'success')) }, measured = { ...green, statuses: { [PANEL_STATUS]: 'success' } }
+  const crossing = [...SOUND_FIX, { filename: 'brain/rules.yaml', status: 'modified', changes: 1, patch: '@@ -1 +1 @@\n+x', additions: 1 }]
+  const pulls = { 'ai-harness': [
+    open('ai-harness', 70, FIX, { changed_files: 2 }), open('ai-harness', 71, 'claude/work'), open('ai-harness', 72, 'auditor/fix-8', { changed_files: 2 }), open('ai-harness', 73, 'auditor/fix-9', { changed_files: 3 }),
+    open('ai-harness', 74, 'auditor/fix-10', { changed_files: 2, user: { login: 'someone-else' } }), open('ai-harness', 75, 'auditor/fix-11', { changed_files: 2, labels: [{ name: 'keep' }] }), open('ai-harness', 76, 'auditor/fix-12', { changed_files: 2 }),
+    open('ai-harness', 77, 'auditor/fix-13', { changed_files: 2, base: { ref: 'claude/x', repo: { full_name: `${OWNER}/ai-harness`, default_branch: 'main' } } }),
+  ] }
+  const checks = { 'ai-harness:head70': measured, 'ai-harness:head71': green, 'ai-harness:head72': green, 'ai-harness:head73': measured, 'ai-harness:head74': measured, 'ai-harness:head75': measured, 'ai-harness:head77': measured,
+    'ai-harness:head76': { runs: SESSION_CHECKS.map((n) => run(n, n === 'judge' ? 'failure' : 'success')), statuses: { [PANEL_STATUS]: 'failure' } } }
+  const changes = Object.fromEntries([70, 72, 74, 75, 76, 77].map((n) => [`ai-harness#${n}`, SOUND_FIX]).concat([['ai-harness#73', crossing]]))
+  const gh = fakeGh({ pulls, checks, changes })
   const r = new BotPrs(gh, { fleet, now: NOW }); await r.repo(harness)
-  assert.deepEqual(gh.calls.filter((c) => c[0] === 'merge').map((c) => c[2]), [71])
-  assert.match(r.waiting.find((w) => w.number === 70).held, /judge panel does not read it/)
-  const digest = waitingBlocker((await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })).filter((w) => w.number === 70))
-  assert.match(digest.detail, /held: .*judge panel does not read it/, 'the digest never calls it ready')
+  assert.deepEqual(gh.calls.filter((c) => c[0] === 'merge').map((c) => [c[2], c[3].sha]), [[70, 'head70'], [71, 'head71']])
+  const row = (n) => r.results.find((x) => x.number === n)
+  assert.equal(row(72).action, 'await-checks'); assert.match(row(72).reason, /harness\/judge/, 'a green judge check that read nothing is not enough')
+  assert.match(row(73).reason, /brain\/rules\.yaml/, 'every check passed and the merge program still refuses it')
+  assert.equal(row(74), undefined, 'only the fleet owner\'s own pull request'); assert.equal(row(75).reason, 'labelled keep'); assert.match(row(76).reason, /checks failing: judge/); assert.match(row(77).reason, /main branch/)
+  const digest = waitingBlocker((await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })).filter((w) => [72, 73].includes(w.number)))
+  assert.match(digest.detail, /#72 [^;]*held: [^;]*has not passed/); assert.match(digest.detail, /#73 [^;]*held: .*fixed check refuses/, 'the digest never calls either ready')
 }
 
 {
