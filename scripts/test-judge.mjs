@@ -20,7 +20,7 @@ import {
   rulingsFromLog, failureReport, groundedFiles, citedScripts, citedProposals, commitsFromLog, overrulings, panelVerdict,
   FIX_BENCH, quotedChange, wallReport,
 } from './judge.mjs'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -504,6 +504,21 @@ T('the code prompt says the change is data, and the change cannot close its own 
   assert(told.includes('It failed with 3 of 4.') && told.includes('Fixes the count') && told.includes('+x'), 'the panel is not shown all of the change')
   assert(/description and the commit messages are the fixer's own\s+claims/.test(s), 'the prompt takes the fixer at its word')
   assert(first.endsWith(`\nEND CHANGE ${mark}`) && first.split(mark).length === 3 && !second.includes(mark), 'the marks can be guessed')
+})
+
+T('a run on the runner that reads nothing is never a pass, and the event file alone names a fix', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'judge-run-'))
+  try {
+    const event = join(dir, 'event.json')
+    writeFileSync(event, JSON.stringify({ pull_request: { head: { ref: 'auditor/fix-internal-auditor-1' }, base: { ref: 'main', repo: { default_branch: 'main' } } } }))
+    // The same commit on both sides, so there is nothing to compare and no model is asked.
+    const run = (env) => spawnSync(process.execPath, [join(HARNESS, 'scripts/judge.mjs'), '--base', 'HEAD', '--head', 'HEAD'], { cwd: HARNESS, encoding: 'utf8', env: { PATH: process.env.PATH, ...env } })
+    assert(run({}).status === 0, 'a run by hand with nothing to compare should end quietly')
+    const blind = run({ GITHUB_ACTIONS: 'true' })
+    assert(blind.status === 2 && /Nothing was read, so the change is unmeasured/.test(blind.stderr), 'a runner that read nothing reported a pass')
+    const named = run({ GITHUB_ACTIONS: 'true', GITHUB_EVENT_PATH: event })
+    assert(named.status === 1 && /a fixed check refuses this code fix/.test(named.stdout), 'a fix named only by the event file was not held to its wall')
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
 // report

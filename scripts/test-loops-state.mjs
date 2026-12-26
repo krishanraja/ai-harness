@@ -207,7 +207,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     'the wall itself': [/The wall does not block/, (swap) => swap('scripts/lib/auditor-fix.mjs', 'const fault = pathFault(f.path)', 'const fault = null')],
     'the reading of what main already holds': [/taken for part of the fix/, (swap) => swap('scripts/judge.mjs', "const from = merged ? ", 'const from = false ? ')],
     'the code-fix bench': [/does not read the code/, (swap, dir) => rmSync(join(dir, 'brain/benches/code-fix.yaml'))],
-    'the reading of the code': [/does not read the code/, (swap) => swap('scripts/judge.mjs', 'const fix = isAuditorFix(process.env.GITHUB_HEAD_REF)', 'const fix = false')],
+    'the reading of the code': [/does not read the code/, (swap) => swap('scripts/judge.mjs', 'const fix = [process.env.GITHUB_HEAD_REF, eventPull()?.head?.ref].some(isAuditorFix)', 'const fix = false')],
     'the condition in the merge program': [/does not hold a fix/, (swap) => swap('scripts/merge-bot-prs.mjs', "if (fixed) return { action: 'hold', reason: fixed }", '')],
     'the wait for the panel\'s own status': [/does not wait for the status/, (swap) => swap('scripts/merge-bot-prs.mjs', 'required, isAuditorFix(pr.head.ref) ? [PANEL_STATUS] : [])', 'required, [])')],
     'the owner condition': [/not the fleet owner's/, (swap) => swap('scripts/merge-bot-prs.mjs', ' && pr.user?.login === owner', '')],

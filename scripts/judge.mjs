@@ -130,6 +130,9 @@ export function diffFor(base, head) {
   return result
 }
 
+/** The pull request GitHub's own event file describes, or null outside a runner. A second place to learn the branch, beside GITHUB_HEAD_REF. */
+const eventPull = (env = process.env) => (env.GITHUB_EVENT_PATH ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')).pull_request : null)
+
 /**
  * A code fix by internal-auditor, as the panel reads it: every changed file
  * and the branch it aims at for the wall, and the whole change with its commit
@@ -153,7 +156,7 @@ export function readFix(base, head, env = process.env) {
   // and a commit that reached main since would look like part of the fix.
   const merged = /^refs\/pull\/\d+\/merge$/u.test(env.GITHUB_REF || '')
   const from = merged ? git(['rev-parse', `${head}^1`]).trim() : git(['merge-base', base, head]).trim()
-  const pull = env.GITHUB_EVENT_PATH ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')).pull_request : null
+  const pull = eventPull(env)
   return {
     target: { base: pull?.base?.ref, main: pull?.base?.repo?.default_branch },
     description: String(pull?.body || '').trim(),
@@ -592,7 +595,7 @@ const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(imp
 if (isMain) {
   const base = flag('--base') || 'main'
   const head = flag('--head') || 'HEAD'
-  const fix = isAuditorFix(process.env.GITHUB_HEAD_REF) ? readFix(base, head) : null
+  const fix = [process.env.GITHUB_HEAD_REF, eventPull()?.head?.ref].some(isAuditorFix) ? readFix(base, head) : null
   if (fix) {
     const breaches = fixWall(fix.files, fix.target)
     if (breaches.length) {
@@ -608,6 +611,12 @@ if (isMain) {
   const diff = fix ? quotedChange(fix) : flag('--diff-file') ? readFileSync(flag('--diff-file'), 'utf8') : diffFor(base, head)
 
   if (!diff.trim()) {
+    // The judge job runs this only after its first step found something to judge, so on the runner "nothing here" means
+    // that this file and that step disagree. A pass would then say that a change was read when none was.
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      console.error(`The judge job found something to judge between ${base} and ${head}, and this panel found nothing to read. Nothing was read, so the change is unmeasured.`)
+      process.exit(2)
+    }
     console.log(`No change to ${WATCHED.join(', ')} between ${base} and ${head}. The panel has nothing to compare and does not invent something to say.`)
     process.exit(0)
   }
