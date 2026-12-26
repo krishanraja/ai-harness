@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- Two shared rules added on 26 December can now be found from the older text beside them: the opening line of every growth engine report points to the rule about old readings, and the tool-router skill page points to the list of outside tools already reviewed. (2026-12-26)
 - A dated list of the outside tools already reviewed now exists, with each verdict and where the review lives, and the routing text every session loads first points to it. (2026-12-26)
 - Krish ruled on 26 December 2026 that a new capability or invention he asks for is built at full size. Another session merged the main line the same day ("Never tell him to stop building"). This change adds what that one did not reach: the smallest-move rule in the principles skill and in strategy-brief no longer sizes what he asks for, and his profile says how Rule 6 reads beside it, with three new test cases. No approval rule changed. (2026-12-26)
 - Krish chose on 26 December 2026 to wait before admitting the revenue desk skill, which finds where a venture's money is stuck, until its first fourteen-day test has been scored. Until then it stays a switched-off candidate, and no growth engine may use it. (2026-12-26)
@@ -62,7 +63,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Add the same pointer to the tool-router skill's own page once the rule record that two other open changes are editing is free.
+- Next (2026-12-26): Control Center adds the forecast and old-reading fields to its engine protocol, so that the growth engines can build them.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
