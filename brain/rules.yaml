@@ -3860,11 +3860,18 @@ skill_sections:
   - id: krish-principles.3-commercial-doctrine-how
     file: skills/krish-principles/SKILL.md
     heading: "3. Commercial doctrine: how to value things"
-    text_sha: "6228563bce0b"
+    text_sha: "3ace6509e9ad"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "2E390E5727A5139F243FBD7601FE36832D3812A10ED193566B24B475EC689C55"
+    history:
+      - text_sha: "6228563bce0b"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: krish-principles.4-cross-cutting-values
     file: skills/krish-principles/SKILL.md
@@ -4515,11 +4522,18 @@ skill_sections:
   - id: strategy-brief.strategy-quality-rules
     file: skills/strategy-brief/SKILL.md
     heading: "Strategy quality rules"
-    text_sha: "5bbe1d398827"
+    text_sha: "5ae0d26f4238"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "2E390E5727A5139F243FBD7601FE36832D3812A10ED193566B24B475EC689C55"
+    history:
+      - text_sha: "5bbe1d398827"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: strategy-brief.routing-rules-for-common
     file: skills/strategy-brief/SKILL.md
