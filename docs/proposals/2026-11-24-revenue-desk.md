@@ -85,10 +85,10 @@ Run in a cloud session with fresh Sonnet agents. Each executor saw only the skil
 ## What still stands between this and production
 
 1. **One full day-14 cycle has not been scored.** On 26 December the strategist held no approved play, so no test has run and nothing can be scored. The gate is not met, and this evaluation does not replace it.
-2. **Krish has not named this skill for admission.** The growth engines build plan lists it, but none of the four choices he made that day mentions it, and a plan's row is not a named admission.
+2. **Krish chose to wait for that test.** On 26 December he was asked whether to admit the skill before its first test is scored, with a recommendation to wait. He answered: "Complete it all per your recommendation" (Ruling, Krish, 2026-12-26).
 3. The governed release follows both.
 
-Either the first cycle is scored, or Krish says in his own words that he admits the skill before it. Until then `get_skill` keeps refusing the name, and any growth engine that asks for it must treat the desk as unavailable.
+So the next step is a scored first test, and then his admission. Until then `get_skill` keeps refusing the name, and any growth engine that asks for it must treat the desk as unavailable.
 
 ## Admission ask
 

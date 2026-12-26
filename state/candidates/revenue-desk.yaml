@@ -31,7 +31,7 @@ admission_gates:
   - gate: one-scored-day-14-cycle
     status: "not met: on 2026-12-26 the strategist held no approved play, so there is no test to score"
   - gate: named-human-admission
-    status: "not met: Krish has not named this skill for admission"
+    status: "not met: asked on 2026-12-26 whether to admit it before its first test is scored, Krish chose to wait for the test"
   - gate: governed-release-and-install-approval
     status: "not met: follows admission"
 open_findings:
