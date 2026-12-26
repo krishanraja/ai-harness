@@ -48,7 +48,7 @@ import { parseYaml } from './lib/yaml.mjs'
 import { appendUsage, ruleIds } from './brain-usage.mjs'
 import { boundedInference } from './lib/inference-mode.mjs'
 import { requestMessages } from './harness-api.mjs'
-import { fileAt, parseRows, readingOf, rulingLines } from './lib/ruling-check.mjs'
+import { readingOf, readingsAt, rulingLines } from './lib/ruling-check.mjs'
 import { randomUUID } from 'node:crypto'
 import { filesFromGit, fixWall, isAuditorFix } from './lib/auditor-fix.mjs'
 
@@ -425,7 +425,7 @@ const sentence = (clause) => `${clause[0].toUpperCase()}${clause.slice(1)}.`
 const listed = (lines) => distinct(lines).map((l) => `- ${l.line}\n  - ${sentence(l.clause)}`).join('\n')
 
 /** What the report says about rulings: which stand, what is known about each, and what still blocks. */
-export function overrulingReport({ covered, uncovered }) {
+export function overrulingReport({ covered, uncovered, ignored = 0 }) {
   let out = ''
   if (covered.length) {
     out += `\n## Recorded Krish override\n\n${listed(covered.flatMap((c) => c.lines))}\n\nIt overrules ${covered.map((c) => `\`${c.finding.criterion_id}\` on \`${c.finding.clause}\``).join(', ')}, because a commit carrying it changed the file each cites. The findings remain visible as review evidence.\n`
@@ -436,6 +436,9 @@ export function overrulingReport({ covered, uncovered }) {
   }
   if (uncovered.length) {
     out += `\n## Not overruled\n\n${uncovered.map((u) => `- \`${u.finding.criterion_id}\` on \`${u.finding.clause}\`: ${u.refused.length ? `every ruling on a commit that changed \`${u.file}\` was checked and not found in the session it came from.` : `no commit carrying a ruling, other than a merge, changed \`${u.file}\`.`}`).join('\n')}\n\nThese still block. Fix them, or overrule each with a ruling on a commit that changes its file.\n`
+  }
+  if (out && ignored) {
+    out += `\n${ignored === 1 ? 'One reading' : `${ignored} readings`} in the record of checked ruling lines ${ignored === 1 ? 'says' : 'say'} something else about a line than git does, and ${ignored === 1 ? 'counts' : 'count'} for nothing here.\n`
   }
   return out
 }
@@ -657,7 +660,7 @@ if (isMain) {
   // Read from the base and never from the change under review, so a change cannot
   // vouch for its own ruling lines. Read before the paid calls: rows that cannot
   // be read stop the run, and a stopped run is unmeasured.
-  const attestations = parseRows(fileAt(base, (...a) => execFileSync('git', a, { cwd: HARNESS, encoding: 'utf8' })))
+  const attestations = readingsAt(base, (...a) => execFileSync('git', a, { cwd: HARNESS, encoding: 'utf8', maxBuffer: 1 << 28 }))
   const diffFiles = fix ? fix.files.map((f) => f.path) : groundedFiles(diff)
   const clauseIds = fix ? new Set() : clauseUniverse()
   const results = []
@@ -674,9 +677,9 @@ if (isMain) {
   const blocked = blockingRegressions(results.flatMap((r) => r.findings))
   // A fix never approves itself: every commit on its branch is the fixer's, so no ruling in one is looked for.
   const commitLog = fix ? '' : execFileSync('git', ['log', `--format=${COMMIT_LOG_FORMAT}`, '--name-only', `${base}..${head}`], { cwd: HARNESS, encoding: 'utf8' })
-  const { covered, uncovered } = overrulings(blocked, commitsFromLog(commitLog), ruleFiles(), attestations)
+  const { covered, uncovered } = overrulings(blocked, commitsFromLog(commitLog), ruleFiles(), attestations.rows)
   let report = render(results, { base, head, fix: !!fix })
-  report += overrulingReport({ covered, uncovered: fix ? [] : uncovered })
+  report += overrulingReport({ covered, uncovered: fix ? [] : uncovered, ignored: attestations.ignored })
   const out = flag('--out')
   if (out) { mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, report + '\n') }
   process.stdout.write(report + '\n')
