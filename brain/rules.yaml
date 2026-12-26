@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 156 rules across the two contracts and the canon block.
+# 157 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -563,12 +563,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "e47495aab79b"
+    text_sha: "05502ec65619"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
-      sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -664,6 +664,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
           sha256: "B17D93EA20C1859C8ACFA081BD92354603810622E8046E3764496A10F144E002"
+      - text_sha: "e47495aab79b"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
+          sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -697,6 +703,15 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
           sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
+    status: live
+  - id: authority.one-approval-may-cover
+    file: contract/krish-operating-contract.md
+    text_sha: "7dd0bdeccfc9"
+    first_seen: "2026-12-26"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -1292,17 +1307,23 @@ contract_rules:
     status: live
   - id: collision-rules.krish-content-marketer-owns
     file: contract/skill-routing-contract.md
-    text_sha: "297454629939"
+    text_sha: "79bde8bd309c"
     first_seen: "2026-09-07"
     source:
-      kind: ruling
-      ref: "ff0dd2b07775"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "529c21b0521c"
         valid_until: "2026-11-14"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "297454629939"
+        valid_until: "2026-12-26"
+        source:
+          kind: ruling
+          ref: "ff0dd2b07775"
     status: live
   - id: collision-rules.decision-ledger-stores-finalized
     file: contract/skill-routing-contract.md
@@ -1570,12 +1591,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "7a4a70a92c1f"
+    text_sha: "6d2b5e73915c"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
-      sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1600,6 +1621,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
           sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
+      - text_sha: "7a4a70a92c1f"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
+          sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
