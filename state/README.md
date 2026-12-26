@@ -11,6 +11,7 @@ Machine-owned evidence and the few truth files the harness reads. Prose that exp
 | `heartbeats.json` | The latest heartbeat from each machine job. |
 | `pins.yaml` | Files one repository owns and others carry a copy of. |
 | `ventures.json` | The venture map, rendered from `fleet.yaml`. Do not edit by hand. |
+| `ruling-attestations.jsonl` | One row for each time a ruling line was checked against the session it came from ([guide](../docs/harness/ruling-check.md)). Rows are only added. |
 | `scoreboard.jsonl` | The weekly learning scoreboard, one line a week. |
 | `decision-ledger-config.yaml` | The decision ledger's store and schema. |
 | `credential-exposure-2026-09-12.md` | An open gate: `scripts/render-current-state.mjs` reads its status into `CURRENT.md`. It moves to `history/` once closed. |

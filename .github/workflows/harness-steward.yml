@@ -247,6 +247,21 @@ jobs:
       # zero that never means that nothing was read.
       - name: The weekly session sample keeps its terms
         run: node scripts/test-session-sample.mjs
+
+      # The ruling lines on commits, checked against the session each came from:
+      # none of his words, no session marks its own line, an empty record reads
+      # as not checked, and a line that was not found overrules nothing.
+      - name: The check on ruling lines keeps its terms
+        run: node scripts/test-ruling-check.mjs
+
+      # The merge is compared with its base, so a change cannot remove a reading
+      # it dislikes, or bring a ruling line and its own proof together.
+      - name: The record of checked ruling lines only ever gains rows
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --no-tags --depth=2 origin "$GITHUB_SHA" || true
+          node scripts/ruling-check.mjs --check --base HEAD^1 --head HEAD
+
       # The table of what is built in contract/closing-the-loops.md. It fails
       # when a row says a part is not built after the part exists, or the
       # other way round, and when a first row is removed from its history.

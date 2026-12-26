@@ -66,7 +66,8 @@ A row that this repository can check for itself carries the day it was last chec
 |---|---|---|---|
 | A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs`, `scripts/lib/recall.mjs`, `scripts/test-recall.mjs`, `evals/recall-cases.jsonl` and the guide `docs/harness/recall.md`, all in this repository |
 | The judge panel reads the code of a fix that internal-auditor opens | built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
-| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
+| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/lib/inside-repository.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
+| The check of a ruling line against the session it came from | built | 2026-12-26 | `scripts/ruling-check.mjs`, `scripts/lib/ruling-check.mjs`, `scripts/lib/inside-repository.mjs`, `scripts/test-ruling-check.mjs`, the record `state/ruling-attestations.jsonl` and the guide `docs/harness/ruling-check.md`, all in this repository. The guide says where to read whether any line has been checked |
 | The weekly sample job itself | read elsewhere | not checked here | `docs/harness/cloud-session-miner.md` says where |
 | The sealed runner, and this repository as a target of the fix queue | read elsewhere | not checked here | internal-auditor's `AGENTS.md`, rule 2 and its fix queue section |
 | His exact words kept and shown back | read elsewhere | not checked here | Control Center's own documents |
