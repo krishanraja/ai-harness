@@ -44,7 +44,7 @@ For read-only measurement of public engagement (reactions, likes, replies, archi
 
 Some connectors cannot do every write their service offers. `references/connector-write-limits.md` holds the limits last seen and the safe pattern for each: Claude Design System artifacts, Google Drive and Canva. Read it before planning a write through one of them.
 
-Before you evaluate, install or recommend an outside tool, plugin, skill pack or public code project, look in `references/reviewed-tools.md`: it lists the ones already reviewed, with the version each review read.
+An outside tool, plugin, skill pack or public code project may already have been reviewed. Before you evaluate or recommend one, look in `references/reviewed-tools.md`, which lists each review and the version it read. A review there is never permission. The operating contract's rule still comes first: treat it as code, and review its provenance and the authority it asks for before enabling it. Nothing is installed, bought or run on the strength of that list.
 
 Attempt an already connected, capable native MCP first. Use the secure cloud API gateway when it supplies a required operation, evidence, parameters, scale or control that the MCP lacks. Supabase, Vercel, GitHub and n8n are common cases; they are not exceptions to identity or approval checks. Do not make a redundant or paid MCP call merely to prove it lacks an operation already absent from its schema. Do not bypass the gateway by asking the model to retrieve provider keys.
 
