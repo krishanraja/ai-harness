@@ -4685,7 +4685,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-26-rule-pointers.md"
-      sha256: "FF825EC136479F4B9E258EB819B8A9652609AC096E558BD4BD691D7CAE4F7889"
+      sha256: "F2DB332473F81ED7BF6DCF0C5326912445E48276EBABAF408A9FF5845D7542AD"
     history:
       - text_sha: "cfd698d645c3"
         valid_until: "2026-10-29"

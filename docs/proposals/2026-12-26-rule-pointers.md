@@ -4,7 +4,9 @@ Status: proposed text, admitted when this change merges after the judge panel pa
 
 ## Who asked
 
-On 26 December 2026 Krish asked for both rules that the pointers lead to: "Yes, add the forecast and out-of-date warning", and, for the list of outside tools already reviewed, "Complete it all per your recommendation". He did not ask for these pointers by name. The first settles the judge panel's own finding on pull request 445. The session coordinating the growth engines build plan asked for both as the follow-up.
+On 26 December 2026 Krish asked for both rules that the pointers lead to: "Yes, add the forecast and out-of-date warning" (`docs/proposals/2026-12-26-growth-loop-pieces.md`), and, for the list of outside tools already reviewed, "Complete it all per your recommendation" (`docs/proposals/2026-12-26-reviewed-tools-register.md`).
+
+The judge panel and the session coordinating the growth engines build plan then asked for these pointers, and the panel rightly held them until a person did. So this session described both to him and asked, "Should I add the two notes?", with a recommendation of yes. He answered: "Add the two notes" (Ruling, Krish, 2026-12-26). The wording is the session's.
 
 ## The problem
 
