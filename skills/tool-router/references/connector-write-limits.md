@@ -28,3 +28,19 @@ This file records what each connector cannot do, and how to shape a change so Kr
   - a backup copy before each change;
   - wait for the owner's yes after each template before the next;
   - never put the owner's name, a retired claim or a sister brand on a design.
+
+## What this file said before 26 December 2026
+
+Each line below was this file's statement from 18 November 2026 until the re-check of 26 December 2026, when the live tool schema showed otherwise. They are kept so the earlier claim, and the day it stopped being the file's word, stay readable.
+
+| Connector | Said until 26 December 2026 | Why it was replaced |
+|---|---|---|
+| Design System | A `.d.ts` file is not a served type, and a prepared change gives it `contentType` `text/plain`. | `publish_files` has no `contentType` field, and the format now lists `.d.ts` files as ordinary files. |
+| Design System | A retired component's old paths are set to `null`, which deletes them. | True only in Claude's built-in Artifact tool. In `publish_files` they go in `remove`. |
+| Design System | A stored file's size comes from the upload result. | `upload_asset` returns an id and a link only. `list_assets` returns `size_bytes`. |
+| Google Drive | The connector can create files and change metadata, but cannot rewrite a file's contents. | Still true of the Drive connector. The Docs, Sheets and Slides connectors can edit a native Google file in place. |
+| Google Drive | The old file's description is set to "Superseded on <date> by <new name>". | Drive may refuse a change to a file this connector did not make, so `canEdit` is read first. |
+| Google Drive | `create_file` accepts `sha256:<hex>:<absolute path>` for text and binary files. | The reference goes in `base64Content` with `contentMimeType`, and plain text becomes a Google Doc unless conversion is switched off. |
+| Canva | Brand kit edits, font changes and page deletions are not possible through the connector. | Font changes and page deletion are now offered. Brand kit edits are still not. |
+| Canva | For all three, write a prompt for a session on his computer. | That route now applies to brand kit edits only. |
+
