@@ -28,6 +28,12 @@ Read `docs/harness/repository-administration.md` for the repository learning loo
 source coverage, deployment ownership and rollback. Runtime agents receive compact
 accepted views, not these raw evidence ledgers.
 
+One narrower thing is allowed beside that (Ruling, Krish, 2026-12-26;
+`contract/closing-the-loops.md`, section 2): a search may show a session what he
+has already said, as a dated row of evidence that says whether it is his words or
+an assistant's summary of him. Such a row binds nothing. It is never an accepted
+requirement, and it never stands in for a rule.
+
 ## Why usage.jsonl exists
 
 `rules.yaml` answers where a rule came from. It cannot answer whether anything
