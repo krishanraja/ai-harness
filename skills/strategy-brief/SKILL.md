@@ -57,7 +57,7 @@ VERIFICATION
 ## Strategy quality rules
 
 - Optimize for the user's outcome, not the number of agent actions completed.
-- Prefer the smallest move that preserves reversibility and generates information.
+- Prefer the smallest move that preserves reversibility and generates information. This chooses between routes to the same outcome. It never makes a capability or an innovation Krish asked for smaller: route all of it, in stages (Ruling, Krish, 2026-12-26; krish-principles, "Build what he asks for at full size").
 - Do not hide a real strategic choice inside implementation detail.
 - Do not ask Krish for information available from files, live systems, or safe read-only inspection.
 - Do ask when only Krish can supply a preference, judgment, lived experience, relationship constraint, or acceptable trade-off that changes the result.

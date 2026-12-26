@@ -3762,12 +3762,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "23fbbc0055d5"
+    text_sha: "b6a13fa3cf43"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
-      sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "FFB42E46418AF20CD33F0CBDFE101CAB057A9445B62101F55CA2E43CECB12C56"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3789,6 +3789,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-04-powershell-only.md"
+      - text_sha: "23fbbc0055d5"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
+          sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
     status: live
   - id: krish-principles.stability-tags
     file: skills/krish-principles/SKILL.md
@@ -3820,11 +3826,18 @@ skill_sections:
   - id: krish-principles.3-commercial-doctrine-how
     file: skills/krish-principles/SKILL.md
     heading: "3. Commercial doctrine: how to value things"
-    text_sha: "6228563bce0b"
+    text_sha: "ab9d569df1aa"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "FFB42E46418AF20CD33F0CBDFE101CAB057A9445B62101F55CA2E43CECB12C56"
+    history:
+      - text_sha: "6228563bce0b"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: krish-principles.4-cross-cutting-values
     file: skills/krish-principles/SKILL.md
@@ -4469,11 +4482,18 @@ skill_sections:
   - id: strategy-brief.strategy-quality-rules
     file: skills/strategy-brief/SKILL.md
     heading: "Strategy quality rules"
-    text_sha: "5bbe1d398827"
+    text_sha: "445056cf546e"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "FFB42E46418AF20CD33F0CBDFE101CAB057A9445B62101F55CA2E43CECB12C56"
+    history:
+      - text_sha: "5bbe1d398827"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: strategy-brief.routing-rules-for-common
     file: skills/strategy-brief/SKILL.md

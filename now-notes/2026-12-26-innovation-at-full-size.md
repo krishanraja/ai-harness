@@ -1,0 +1,4 @@
+Status: Krish ruled on 26 December 2026 that a new capability or invention he asks for is built at full size. The rules about building in private, the smallest move and distribution can no longer be used to shrink, delay or refuse that work. The rule is in krish-principles, in his profile beside the eight decision rules, and in strategy-brief, with three new test cases. No approval rule changed.
+Next: Give every growth engine the three abilities he asked for on 26 December 2026 (a browser built for AI agents, replies to email handled, a wider choice of AI models), at full size, starting in Control Center.
+North Star check (2026-12-26): holds.
+Changed: A session planned those three abilities as small on purpose, citing the rule about building crowding out selling, and he corrected it (Ruling, Krish, 2026-12-26: "Don't make it small on purpose.").
