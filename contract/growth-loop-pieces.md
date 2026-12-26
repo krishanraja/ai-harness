@@ -2,7 +2,7 @@
 
 A growth engine is a repository whose job is to move one product's number. The rules every engine follows are in `contract/north-star-metric.md`, under Engines. Rule 8 there points here. This file holds the detail of two pieces those rules need and did not have: a forecast beside the number, and an alarm when a reading is old.
 
-They come from row AH2 of the growth engines build plan of 26 December 2026. Krish asked for that plan and chose how it is carried out; the session that wrote the plan proposed these two pieces, and he has not ruled on their wording. The record is `docs/proposals/2026-12-26-growth-loop-pieces.md`.
+They come from row AH2 of the growth engines build plan of 26 December 2026. The session that wrote the plan proposed both, and Krish asked for them that day: "Yes, add the forecast and out-of-date warning" (Ruling, Krish, 2026-12-26). The detailed wording is the session's. The record is `docs/proposals/2026-12-26-growth-loop-pieces.md`.
 
 This file says what each piece must do and never do. The names of the fields, their schema and the protocol version live in Control Center's engine protocol, which each engine carries as `docs/control-center/ENGINE-PROTOCOL.md`. Where the two disagree about a field, the protocol wins.
 
@@ -19,7 +19,7 @@ A reading says where a number is. It does not say whether the present way of wor
 
 - An input that was not read makes the answer unknown. It is never filled with an average, a guess or a zero.
 - A private figure is given as a share of the target and never in full in a public repository.
-- "No" does not change the target, the date or the North Star, which only Krish changes. It is the reason for the week's proposal to be a new route and not more of the same.
+- "No" does not change the target, the date or the North Star, which only Krish changes. It is the reason for the week's proposal to be a new route and not more of the same. It adds no ask: the engine still makes that one weekly proposal, inside rule 4's limit of one ask on his list at a time.
 - A forecast is never reported as a result. When the week ends, what happened is written beside what was forecast, so the forecasts themselves can be judged.
 
 ## 2. An alarm when a reading is old

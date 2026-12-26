@@ -4,7 +4,9 @@ Status: proposed text for all growth engines, admitted when this change merges a
 
 ## Who asked
 
-On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." He was asking for a plan. The planning session wrote it and proposed this as row AH2. He then chose how the plan is carried out, including "All at once" for its order. So the plan is his request, and this item is the planning session's proposal inside it: he has not asked for it by name or ruled on its wording.
+On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." The planning session wrote that plan and proposed these two pieces in it, as row AH2.
+
+The same day this session asked him directly, "Should every growth engine report a weekly forecast and an out-of-date warning?", and recommended yes. He answered: "Yes, add the forecast and out-of-date warning" (Ruling, Krish, 2026-12-26). So he has asked for both pieces. The detailed wording is the session's.
 
 ## The problem
 
@@ -35,4 +37,4 @@ The first version also held the plan's third piece, one approval for a day's exa
 
 ## Rollback
 
-Remove rule 8 and delete `contract/growth-loop-pieces.md` in one pull request. This proposal stays as the record.
+In one pull request, mark rule 8 as withdrawn with the date and the reason, and put the same note at the top of `contract/growth-loop-pieces.md`. Neither is deleted, so a reader can still see what was asked of the engines and until when.
