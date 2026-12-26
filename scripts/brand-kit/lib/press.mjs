@@ -1,0 +1,117 @@
+// The one browser: prints pages to PDF, saves pictures at their exact size, and measures every page before it ships.
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+/** Playwright from BRAND_KIT_PLAYWRIGHT (a node_modules folder), or from a checkout beside this one that already has it. */
+function playwright(roots) {
+  const from = [process.env.BRAND_KIT_PLAYWRIGHT, ...roots.flatMap((r) => (existsSync(r) ? readdirSync(r).map((d) => join(r, d, 'node_modules')) : []))].filter(Boolean)
+  for (const dir of from) for (const name of ['playwright-core', 'playwright']) if (existsSync(join(dir, name, 'package.json'))) return createRequire(join(dir, 'x.js'))(name)
+  throw new Error('no Playwright found: set BRAND_KIT_PLAYWRIGHT to a node_modules folder that has it')
+}
+
+export class Press {
+  constructor(work, roots) { Object.assign(this, { work, roots, n: 0 }) }
+
+  async open() {
+    if (this.browser) return
+    const { chromium } = playwright(this.roots)
+    const env = process.env.PLAYWRIGHT_CHROMIUM_PATH, near = process.env.PLAYWRIGHT_BROWSERS_PATH && join(process.env.PLAYWRIGHT_BROWSERS_PATH, 'chromium')
+    let own; try { own = chromium.executablePath() } catch { /* none downloaded */ }
+    this.browser = await chromium.launch({ executablePath: [env, own, near].find((p) => p && existsSync(p)) })
+    mkdirSync(this.work, { recursive: true })
+  }
+
+  async page(html, width, height) {
+    await this.open()
+    const file = join(this.work, `${++this.n}.html`)
+    writeFileSync(file, html)
+    const page = await this.browser.newPage({ viewport: { width: Math.ceil(width), height: Math.ceil(height) }, reducedMotion: 'reduce' })
+    const lost = []
+    page.on('requestfailed', (r) => lost.push(r.url())); page.on('request', (r) => { if (/^https?:/.test(r.url())) lost.push(r.url()) })
+    await page.goto(pathToFileURL(file).href)
+    await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => { throw new Error(`${i.src} did not load`) }))) })
+    if (lost.length) throw new Error(`a page asked for ${lost[0]}, which is not in the kit`)
+    return page
+  }
+
+  /** opts: rules (what audit checks) and must (exact words the finished PDF has to show). */
+  async pdf(html, width, height, { rules, must = [], sheets, date }) {
+    const page = await this.page(html, width, height)
+    try {
+      const faults = await page.evaluate(audit, { ...rules, must })
+      if (faults.length) throw new Error(`${faults.length} fault${faults.length > 1 ? 's' : ''} on the page:\n    ${faults.slice(0, 20).join('\n    ')}`)
+      let out = await page.pdf({ width: `${width}px`, height: `${height}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
+      const stamp = `D:${date.replace(/-/g, '')}000000+00'00'`
+      out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
+      const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
+      if (sheets && printed !== sheets) throw new Error(`printed ${printed} pages and should be ${sheets}: something runs past its page`)
+      return out
+    } finally { await page.close() }
+  }
+
+  async shot(html, width, height, { clear = false, type = 'png', quality, rules } = {}) {
+    const page = await this.page(html, width, height)
+    try {
+      if (rules) {
+        const faults = await page.evaluate(audit, { ...rules, must: [] })
+        if (faults.length) throw new Error(faults.slice(0, 20).join('\n    '))
+      }
+      return await page.screenshot({ type, ...(quality ? { quality } : {}), omitBackground: clear, clip: { x: 0, y: 0, width, height } })
+    } finally { await page.close() }
+  }
+
+  async close() { await this.browser?.close(); this.browser = null }
+}
+
+/** Runs inside the page. Returns what is wrong with it, in words. */
+function audit({ faces = [], least = 13, must = [] }) {
+  const faults = [], seen = new Set()
+  const say = (what, el) => { const line = `${what}${el ? `: "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)}"` : ''}`; if (!seen.has(line)) { seen.add(line); faults.push(line) } }
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const rgba = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); const d = ctx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }
+  const light = (c) => { const [r, g, b] = c.map((v) => { const n = v / 255; return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+  const pages = [...document.querySelectorAll('.page')]
+  pages.forEach((page, i) => {
+    const box = page.getBoundingClientRect()
+    const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      const el = node.parentElement
+      if (!node.data.trim() || el.closest('style, script, svg, [hidden]')) continue
+      const css = getComputedStyle(el), size = parseFloat(css.fontSize), where = `page ${i + 1}`
+      const range = document.createRange(); range.selectNodeContents(node)
+      for (const r of range.getClientRects()) if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1)) { say(`${where}, words run off the page`, el); break }
+      const face = css.fontFamily.split(',')[0].replace(/["']/g, '').trim()
+      const own = faces.filter((f) => f.family === face), heavy = Number(css.fontWeight)
+      if (faces.length && !own.length) say(`${where}, set in ${face}, which is not this brand's font`, el)
+      else if (own.length && !own.some((f) => heavy >= f.low && heavy <= f.high && f.style === (css.fontStyle === 'italic' ? 'italic' : 'normal'))) say(`${where}, asks for ${face} at ${heavy}${css.fontStyle === 'italic' ? ' italic' : ''}, which the kit has no file for, so the browser would fake it`, el)
+      if (size < least) say(`${where}, ${size}px is under ${least}px`, el)
+      if (css.textTransform === 'uppercase' && size < 20) say(`${where}, tiny capital label`, el)
+      if (/[\u2013\u2014]/.test(node.data)) say(`${where}, a dash that should be a comma, a colon or a full stop`, el)
+      let under = null
+      for (let a = el; a && !under; a = a.parentElement) { const s = getComputedStyle(a); if (s.backgroundImage !== 'none' || a.dataset.over) break; const c = rgba(s.backgroundColor); if (c[3] > 0.99) under = c }
+      if (under) {
+        const c = rgba(css.color), top = c.slice(0, 3).map((v, k) => v * c[3] + under[k] * (1 - c[3])), [x, y] = [light(top), light(under)]
+        const ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), need = size >= 24 || (size >= 18.6 && Number(css.fontWeight) >= 700) ? 3 : 4.5
+        if (ratio < need - 0.005) say(`${where}, text is ${ratio.toFixed(2)}:1 on its ground and needs ${need}:1`, el)
+      }
+    }
+    for (const el of page.querySelectorAll('*')) if (!el.closest('svg') && ['hidden', 'clip'].includes(getComputedStyle(el).overflow) && el !== page && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && el.textContent.trim()) say(`page ${i + 1}, words are cut off`, el)
+  })
+  // One short word left alone under a full line.
+  for (const el of document.querySelectorAll('.page :is(h1,h2,h3,h4,p,li,td,figcaption,div,span,b)')) {
+    if (el.children.length || !el.textContent.trim() || el.closest('svg')) continue
+    const range = document.createRange(); range.selectNodeContents(el)
+    const lines = new Map()
+    for (const r of range.getClientRects()) { const k = Math.round(r.top), was = lines.get(k); lines.set(k, was ? [Math.min(was[0], r.left), Math.max(was[1], r.right)] : [r.left, r.right]) }
+    const wide = [...lines.values()].map(([a, b]) => b - a)
+    if (wide.length > 1 && wide.at(-1) < Math.max(...wide) * 0.18) say('one short word is left alone on its last line (try text-wrap: balance)', el)
+  }
+  for (const img of document.images) if (!img.hasAttribute('alt')) say(`${img.src.split('/').pop()} has no description`)
+  for (const f of document.fonts) if (f.status === 'error') say(`the font ${f.family} did not load`)
+  const flat = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').toLowerCase()
+  const all = flat(document.body.textContent)
+  for (const m of must) if (!all.includes(flat(m))) say(`never says "${m}"`)
+  return faults
+}

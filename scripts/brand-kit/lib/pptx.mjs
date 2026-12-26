@@ -1,0 +1,94 @@
+// Writes a small, honest PowerPoint file: real text boxes in the brand's own font and colours that anyone can edit.
+import { crc32, deflateRawSync } from 'node:zlib'
+
+/** A zip with fixed dates, so the same kit gives the same bytes. */
+export function zip(files) {
+  const local = [], central = []
+  let at = 0
+  for (const [name, body] of files) {
+    const raw = Buffer.from(body), packed = deflateRawSync(raw, { level: 9 }), n = Buffer.from(name)
+    const head = Buffer.alloc(26)
+    head.writeUInt16LE(20, 0); head.writeUInt16LE(0x0800, 2); head.writeUInt16LE(8, 4); head.writeUInt16LE(0x21, 8)
+    head.writeUInt32LE(crc32(raw), 10); head.writeUInt32LE(packed.length, 14); head.writeUInt32LE(raw.length, 18); head.writeUInt16LE(n.length, 22)
+    const tail = Buffer.alloc(14); tail.writeUInt32LE(at, 10)
+    local.push(Buffer.from('PK\x03\x04', 'latin1'), head, n, packed)
+    central.push(Buffer.from('PK\x01\x02\x14\x00', 'latin1'), head, tail, n)
+    at += 30 + n.length + packed.length
+  }
+  const list = Buffer.concat(central), end = Buffer.alloc(22)
+  end.write('PK\x05\x06', 'latin1'); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10); end.writeUInt32LE(list.length, 12); end.writeUInt32LE(at, 16)
+  return Buffer.concat([...local, list, end])
+}
+
+const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"'
+const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+const emu = (px) => Math.round(px * 9525)
+const ink = (h) => `<a:solidFill><a:srgbClr val="${h.slice(1, 7).toUpperCase()}"/></a:solidFill>`
+const rels = (list) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`
+const place = (b) => `<a:xfrm><a:off x="${emu(b.x)}" y="${emu(b.y)}"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></a:xfrm>`
+const TREE = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'
+const ALIGN = { left: 'l', center: 'ctr', right: 'r' }, ANCHOR = { top: 't', middle: 'ctr', bottom: 'b' }
+
+function words(b) {
+  const run = (t) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}" b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(b.face.name)}"/><a:ea typeface="${x(b.face.name)}"/><a:cs typeface="${x(b.face.name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
+  return b.text.split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${run(line)}</a:p>`).join('')
+}
+
+/**
+ * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], colours: [12 hex], faces: { headline, text } }
+ * A box is { x, y, w, h } with one of: fill (a flat shape), text (with size, colour, face, line, align, anchor, title) or picture (bytes, alt).
+ */
+export function pptx(doc) {
+  const media = new Map(), files = []
+  const slides = doc.slides.map((s, i) => {
+    const links = [['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml']]
+    const shapes = s.boxes.map((b, j) => {
+      const id = j + 2, name = x(b.name ?? (b.text ? 'Text' : b.picture ? 'Picture' : 'Shape'))
+      if (b.picture) {
+        const key = b.picture.toString('base64', 0, 60) + b.picture.length
+        if (!media.has(key)) media.set(key, { name: `image${media.size + 1}.png`, bytes: b.picture })
+        const rid = `rId${links.length + 1}`
+        links.push([rid, 'image', `../media/${media.get(key).name}`])
+        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`
+      }
+      const box = b.text !== undefined
+      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${b.fill ? ink(b.fill) : '<a:noFill/>'}<a:ln><a:noFill/></a:ln></p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
+    }).join('')
+    files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`])
+    files.push([`ppt/slides/_rels/slide${i + 1}.xml.rels`, rels(links)])
+    return i + 1
+  })
+  const type = (path, kind) => `<Override PartName="${path}" ContentType="application/vnd.openxmlformats-officedocument.${kind}+xml"/>`
+  const [dk1, lt1, dk2, lt2, ...accents] = doc.colours.map((c) => c.slice(1, 7).toUpperCase())
+  const slot = (n, v) => `<a:${n}><a:srgbClr val="${v}"/></a:${n}>`
+  const face = (n, f) => `<a:${n}><a:latin typeface="${x(f)}"/><a:ea typeface=""/><a:cs typeface=""/></a:${n}>`
+  const plain = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>', line = `<a:ln w="9525">${plain}</a:ln>`, none = '<a:effectStyle><a:effectLst/></a:effectStyle>'
+  const titlePh = `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${place({ x: doc.width * 0.06, y: doc.height * 0.08, w: doc.width * 0.88, h: doc.height * 0.2 })}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB"/><a:t>Title</a:t></a:r></a:p></p:txBody></p:sp>`
+  const level = (n, f) => `<a:lvl1pPr algn="l"><a:buNone/><a:defRPr sz="${n}"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+${f}-lt"/></a:defRPr></a:lvl1pPr>`
+  const base = [
+    ['[Content_Types].xml', `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>${type('/ppt/presentation.xml', 'presentationml.presentation.main')}${type('/ppt/slideMasters/slideMaster1.xml', 'presentationml.slideMaster')}${type('/ppt/slideLayouts/slideLayout1.xml', 'presentationml.slideLayout')}${type('/ppt/theme/theme1.xml', 'theme')}${slides.map((n) => type(`/ppt/slides/slide${n}.xml`, 'presentationml.slide')).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ['_rels/.rels', `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+    ['docProps/core.xml', `${HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(doc.title)}</dc:title></cp:coreProperties>`],
+    ['ppt/presentation.xml', `${HEAD}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((n) => `<p:sldId id="${255 + n}" r:id="rId${n + 2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${emu(doc.width)}" cy="${emu(doc.height)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
+    ['ppt/_rels/presentation.xml.rels', rels([['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml'], ['rId2', 'theme', 'theme/theme1.xml'], ...slides.map((n) => [`rId${n + 2}`, 'slide', `slides/slide${n}.xml`])])],
+    ['ppt/theme/theme1.xml', `${HEAD}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="${x(doc.title)}"><a:themeElements><a:clrScheme name="${x(doc.title)}">${slot('dk1', dk1)}${slot('lt1', lt1)}${slot('dk2', dk2)}${slot('lt2', lt2)}${accents.slice(0, 6).map((c, i) => slot(`accent${i + 1}`, c)).join('')}${slot('hlink', accents[6])}${slot('folHlink', accents[7])}</a:clrScheme><a:fontScheme name="${x(doc.title)}">${face('majorFont', doc.faces.headline)}${face('minorFont', doc.faces.text)}</a:fontScheme><a:fmtScheme name="Flat"><a:fillStyleLst>${plain.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${line.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${none.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${plain.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`],
+    ['ppt/slideMasters/slideMaster1.xml', `${HEAD}<p:sldMaster ${NS}><p:cSld><p:bg><p:bgPr><a:solidFill><a:schemeClr val="bg1"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${titlePh}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle>${level(4400, 'mj')}</p:titleStyle><p:bodyStyle>${level(2000, 'mn')}</p:bodyStyle><p:otherStyle>${level(1800, 'mn')}</p:otherStyle></p:txStyles></p:sldMaster>`],
+    ['ppt/slideMasters/_rels/slideMaster1.xml.rels', rels([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ['rId2', 'theme', '../theme/theme1.xml']])],
+    ['ppt/slideLayouts/slideLayout1.xml', `${HEAD}<p:sldLayout ${NS} type="titleOnly" preserve="1"><p:cSld name="Title and free space"><p:spTree>${TREE}${titlePh}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`],
+    ['ppt/slideLayouts/_rels/slideLayout1.xml.rels', rels([['rId1', 'slideMaster', '../slideMasters/slideMaster1.xml']])],
+  ]
+  return zip([...base, ...files, ...[...media.values()].map((m) => [`ppt/media/${m.name}`, m.bytes])])
+}
+
+/** The same slides as pages, for the PDF preview: one description, so the two cannot drift. */
+export function slidePages(doc, esc, url) {
+  return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.map((b) => {
+    const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;`
+    if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
+    if (b.text === undefined) return `<div style="${at}background:${b.fill}"></div>`
+    const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
+    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';color:${b.colour}">${b.text.split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
+  }).join('')}</section>`)
+}

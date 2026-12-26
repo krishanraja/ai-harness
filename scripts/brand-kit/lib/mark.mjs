@@ -1,0 +1,113 @@
+// Turns the brand's own drawing of a mark into fixed-colour SVG files. It repaints shapes and never moves, traces or redraws one.
+import { hex, parseColour } from './colour.mjs'
+import { outline } from './font.mjs'
+import { rulesOf } from './css.mjs'
+
+const PAINTED = ['fill', 'stroke', 'stop-color']
+const esc = (s) => String(s).replace(/&(?!\w+;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+
+/** The drawing as one <svg>, from wherever the recipe says it lives. */
+export async function drawing(from, sources) {
+  if (from.svg) return clean(await sources.text(from.svg))
+  if (from.markup) return clean(await sources.value(from.markup))
+  if (from.letters) {
+    const { bytes } = await sources.file(from.font)
+    const spacing = from.spacing ? parseFloat(await sources.value(from.spacing)) : 0
+    let word
+    try { word = outline(bytes, from.letters, spacing) } catch (e) { throw new Error(`the font for "${from.letters}" ${e.message}`) }
+    const [x, y, r, b] = word.box
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x, y, r - x, b - y].map((n) => +n.toFixed(2)).join(' ')}"><path fill="currentColor" d="${word.d}"/></svg>`
+  }
+  if (from.shapes) {
+    let out = ''
+    for (const { tag, each, ...attrs } of from.shapes) {
+      const read = {}
+      for (const [k, v] of Object.entries(attrs)) read[k] = typeof v === 'object' ? await sources.value(v) : v
+      const lists = Object.values(read).filter(Array.isArray)
+      for (let i = 0; i < (lists[0]?.length ?? 1); i++) out += `<${tag} ${Object.entries(read).map(([k, v]) => `${k}="${esc(Array.isArray(v) ? v[i] : v)}"`).join(' ')}/>`
+    }
+    return clean(`<svg viewBox="${await sources.value(from.viewBox)}">${out}</svg>`)
+  }
+  throw new Error('"from" must name an svg, markup, letters or shapes')
+}
+
+const KEBAB = { fillRule: 'fill-rule', clipRule: 'clip-rule', strokeWidth: 'stroke-width', strokeLinecap: 'stroke-linecap', strokeLinejoin: 'stroke-linejoin', strokeMiterlimit: 'stroke-miterlimit', stopColor: 'stop-color', clipPath: 'clip-path', fillOpacity: 'fill-opacity', strokeOpacity: 'stroke-opacity' }
+const DROPPED = /^(class|className|style|role|aria-[\w-]+|focusable|data-[\w-]+|xmlns(:\w+)?|id)$/
+
+/** Takes the page's own wiring off a drawing (classes, screen-reader notes, a stylesheet) and leaves its shapes and paints. */
+function clean(src) {
+  let s = src.replace(/<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!DOCTYPE[^>]*>|\{\/\*[\s\S]*?\*\/\}/g, '').replace(/<(title|desc|metadata)\b[\s\S]*?<\/\1>/g, '')
+  const sheet = []
+  s = s.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/g, (_, css) => { sheet.push(...rulesOf(css).filter((r) => r.path.length === 1 && !r.path[0].startsWith('@'))); return '' })
+  const bad = /<(text|image|foreignObject|script|use|animate\w*|filter|iframe)\b/i.exec(s)
+  if (bad) throw new Error(`the drawing holds a <${bad[1]}>: letters must already be outlines and a mark is shapes only`)
+  if ((s.match(/<svg\b/g) ?? []).length !== 1) throw new Error('the drawing must be one <svg>')
+  s = s.replace(/<([a-zA-Z]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|\{[^{}]*\}))?|\s*\{\.\.\.\w+\})*)\s*(\/?)>/g, (_, tag, raw, end) => {
+    const at = {}
+    for (const [, k, a, b, c] of raw.matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'|\{([^{}]*)\}))?/g)) at[KEBAB[k] ?? k] = a ?? b ?? (c === undefined ? true : /^\s*["'`]?[-\w.#% ,]+["'`]?\s*$/.test(c) ? c.trim().replace(/^["'`]|["'`]$/g, '') : { code: c })
+    for (const { path: [sel], decls } of sheet) if (sel.split(', ').some((x) => x === tag || x === `#${at.id}` || String(at.class ?? '').split(/\s+/).some((c) => x === `.${c}`))) for (const [k, v] of decls) at[k] = v
+    for (const [, k, v] of String(typeof at.style === 'string' ? at.style : '').matchAll(/([a-z-]+)\s*:\s*([^;]+)/g)) at[k] = v.trim()
+    const keep = Object.entries(at).filter(([k]) => (k === 'id' ? /Gradient|clipPath|mask/.test(tag) : !DROPPED.test(k)))
+    for (const [k, v] of keep) if (typeof v === 'object') throw new Error(`${k}={${v.code}} is worked out in code: name the finished drawing or give its shapes`)
+    if (tag === 'svg' && !at.viewBox) throw new Error('the drawing has no viewBox')
+    // The page's own size goes from the <svg> alone: on a <rect> width and height are the drawing.
+    if (tag === 'svg') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${at.viewBox.trim().split(/[\s,]+/).join(' ')}"${keep.filter(([k]) => !['viewBox', 'width', 'height'].includes(k)).map(([k, v]) => ` ${k}="${v}"`).join('')}>`
+    return `<${tag}${keep.map(([k, v]) => ` ${k}="${v}"`).join('')}${end}>`
+  })
+  if (/\{|\}/.test(s)) throw new Error('part of the drawing is worked out in code: name the finished drawing or give its shapes')
+  if (/(href|src)=/.test(s) || /url\((?!#)/.test(s)) throw new Error('the drawing points at another file')
+  return s.replace(/>\s+</g, '><').trim()
+}
+
+const known = (p) => { const c = parseColour(p); return c ? hex(c) : p }
+/** The paints a drawing uses, "default" standing for a shape that names none (SVG draws it black). */
+export function paintsOf(svg, vars = {}) {
+  const found = new Set()
+  repaint(svg, (p, kind) => { if (kind !== 'stop-color') found.add(p); return p }, vars)
+  return [...found]
+}
+
+function repaint(svg, change, vars) {
+  const lift = (p) => { const m = /^var\((--[\w-]+)\s*(?:,\s*([\s\S]+))?\)$/.exec(p); return known(m ? (vars[m[1]] ?? m[2] ?? p) : p) }
+  let out = svg.replace(new RegExp(`\\b(${PAINTED.join('|')})="([^"]*)"`, 'g'), (_, k, v) => (/^(none|transparent)$/.test(v) ? `${k}="none"` : `${k}="${change(lift(v), k)}"`))
+  // A shape with no fill of its own, and none on anything around it, is drawn black.
+  const around = []
+  let bare = false
+  for (const [, close, tag, attrs, alone] of out.matchAll(/<(\/?)([a-zA-Z]+)\b([^>]*?)(\/?)>/g)) {
+    if (close) { around.pop(); continue }
+    const filled = /\sfill=/.test(attrs) || around.at(-1) || /^(defs|clipPath|mask|linearGradient|radialGradient)$/.test(tag)
+    if (/^(path|rect|circle|ellipse|polygon|polyline)$/.test(tag) && !filled) bare = true
+    if (!alone) around.push(filled)
+  }
+  if (bare) { const p = change('default', 'fill'); out = out.replace('<svg ', `<svg fill="${p === 'default' ? '#000000' : p}" `) }
+  return out
+}
+
+/**
+ * One fixed-colour version. paint is "as drawn", or a map from a paint in the drawing ("*" for the rest) to a colour:
+ * black, white, none or one of the brand's tokens (colour(name) gives its hex).
+ */
+export function variant(svg, paint, colour, title, vars = {}) {
+  const named = (to) => (to === 'none' ? 'none' : to === 'black' ? '#000000' : to === 'white' ? '#ffffff' : colour(to))
+  const map = new Map(paint === 'as drawn' ? [] : Object.entries(paint).map(([k, v]) => [known(k), v]))
+  const vals = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, colour(v)]))
+  const seen = new Set(), shapes = new Set()
+  let out = repaint(svg, (p, kind) => {
+    seen.add(p)
+    if (kind !== 'stop-color') shapes.add(p)
+    const to = map.get(p) ?? map.get('*')
+    if (to !== undefined) return named(to)
+    if (p === 'default') return '#000000'
+    if (/^#|^url\(#/.test(p)) return p
+    throw new Error(`the drawing uses the paint "${p}" and the recipe does not say what it becomes`)
+  }, vals)
+  const lost = [...map.keys()].filter((k) => k !== '*' && !seen.has(k))
+  if (lost.length) throw new Error(`the drawing has no paint "${lost[0]}"; it uses ${[...seen].join(', ')}`)
+  const used = [...shapes]
+  if (map.size === 1 && map.has('*') && used.length > 1) throw new Error(`the drawing uses ${used.length} paints (${used.join(', ')}): painting them all one colour could hide its shape, so name each one ("none" leaves a shape out)`)
+  if (!/url\(#/.test(out)) out = out.replace(/<defs>[\s\S]*?<\/defs>/g, '')
+  const left = /var\(|currentColor|\{/.exec(out)
+  if (left) throw new Error(`"${left[0]}" is still in the finished file, so its colour could change with the page`)
+  return out.replace('<svg ', `<svg role="img" aria-label="${esc(title)}" `) + '\n'
+}
+export const boxOf = (svg) => /viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number)

@@ -37,6 +37,7 @@ Current documents, by what you need:
 | To raise the quality of any part | [Quality manual](docs/QUALITY_MANUAL.md): read it before you start |
 | The rules every session follows | [Operating contract](contract/krish-operating-contract.md), [routing contract](contract/skill-routing-contract.md), [North Star metric](contract/north-star-metric.md), [channel tasks](contract/channel-tasks.md) |
 | To add or change a skill | [Quality standard](contract/active-skill-quality-standard.md), [canary contract](contract/canary-contract.md), [eval cases](evals/README.md), [skill optimiser](docs/harness/skill-optimiser.md), [experience quality](contract/experience-quality-contract.md), [harness theory](contract/references/harness-theory.md) |
+| To make or refresh a brand's library and Claude design system | [Brand kits](scripts/brand-kit/README.md) |
 | To release, install or recover | [Operator guide](docs/harness/MACHINE-JOB.md), [release design](architecture/CROSS_CLIENT_RELEASE_SYSTEM.md), [account setup](adapters/cloud/account-setup.md) |
 | To follow what is learned | [Capture](docs/harness/capture-connectors.md), [event envelope](architecture/HARNESS_EVENT_ENVELOPE.md), [the brain](brain/README.md), [search past rulings](docs/harness/recall.md), [the weekly session sample](docs/harness/session-sample.md), [auditor blind spots](docs/harness/auditor-blind-spots.md) |
 | To work on the fleet's documents and guides | [Steward runbook](docs/steward/RUNBOOK.md), [NOW.md schema](docs/steward/SCHEMA.md), [repository administration](docs/harness/repository-administration.md), [measurements](docs/harness/repository-measurements.md), [operating guide](docs/HARNESS_CONTEXT.md) (generated) |
@@ -58,6 +59,7 @@ Records, kept and not current: `docs/proposals/` (one file per change, with its 
 - `config/`: settings for the scheduled harness jobs, notifications, inference and session extraction.
 - `docs/`: the North Star, the history log, proposals behind each change, steward runbooks and harness explainers.
 - `now-notes/`: session closeout notes, folded into `NOW.md` on main.
+- `scripts/brand-kit/` and `brand-kits/`: one builder and one recipe a brand, which make its Drive library and its Claude design system files from its own repository.
 - `architecture/`: the governed GitHub-to-client release, rollback, freshness, and learning design.
 
 Dynamic operational facts are retrieved from their live sources. They are not copied into skill bodies merely to make the harness feel complete.

@@ -1,0 +1,137 @@
+{
+  "$note": "An invented brand. It proves the builder and is never uploaded anywhere. The test puts source/ in a repository of its own and writes that commit in below.",
+  "brand": "saltmarsh-ferry",
+  "name": "Saltmarsh Ferry",
+  "layout": "layout.mjs",
+  "repo": { "name": "example/saltmarsh-ferry", "commit": "0000000000000000000000000000000000000000" },
+  "is": { "in": "docs/brand.md", "text": "Saltmarsh Ferry is an invented rowing ferry that crosses one tidal creek, six times a day." },
+  "look": { "status": "approved" },
+  "owner": "Invented for the brand-kit tests. Free to use.",
+  "words": {
+    "who": [{ "in": "docs/brand.md", "text": "It is for walkers who reach the creek on foot and want to know if the boat is running." }],
+    "voice": [
+      { "in": "docs/brand.md", "text": "Say the time of the next boat before anything else." },
+      { "in": "docs/brand.md", "text": "Write tides as a person would say them: \"high water at ten past four\"." },
+      { "in": "docs/brand.md", "text": "Call it \"the boat\"." }
+    ],
+    "logo": [{ "in": "docs/brand.md", "text": "Never put the flag inside a circle." }],
+    "layout": [
+      { "in": "docs/brand.md", "text": "Every edge is square, and every block sits on the 8px step." },
+      { "in": "docs/brand.md", "text": "The time of the next boat is always the largest thing on the page." },
+      { "in": "docs/brand.md", "text": "Cut a block on the flag's own diagonal, corner to corner. Use one cut to a page." }
+    ],
+    "pictures": [{ "in": "docs/brand.md", "text": "Show the water with nobody in it, from the height of someone sitting in the boat." }],
+    "motion": [{ "in": "docs/brand.md", "text": "Nothing moves except the time of the next boat, and it changes without a fade." }],
+    "components": [
+      { "in": "docs/brand.md", "text": "The crossing board lists the day's six boats, one to a row." },
+      { "in": "docs/brand.md", "text": "The one button buys a crossing. A page has one." }
+    ],
+    "do": [
+      { "in": "docs/brand.md", "text": "Put yellow behind ink, as the buoys are painted." },
+      { "in": "docs/brand.md", "text": "Leave the largest part of a page empty, like the creek." },
+      { "by": "kit", "text": "Print the flag in one colour when yellow is not on the press." }
+    ],
+    "never": [
+      { "in": "docs/brand.md", "text": "Never set words in yellow on fog." },
+      { "in": "docs/brand.md", "text": "Never put the flag inside a circle." },
+      { "in": "docs/brand.md", "text": "Never show a boat that is not ours." }
+    ]
+  },
+  "colour": {
+    "themes": [
+      { "id": "day", "name": "Day", "from": { "css": "src/site.css", "scope": ":root" } },
+      { "id": "night", "name": "Night", "from": { "css": "src/site.css", "scope": "[data-board='night']", "with": [":root"] } }
+    ],
+    "tokens": [
+      { "name": "fog", "usage": "The page itself, and nearly all of it." },
+      { "name": "ink", "usage": "Words, and the lower half of the flag.", "on": ["fog"] },
+      { "name": "slack", "usage": "Notes under a time: tides, landings, prices.", "on": ["fog"] },
+      { "name": "tideline", "usage": "The rule between two boats on the board." },
+      { "name": "buoy", "usage": "The upper half of the flag, and one block to a page." },
+      { "name": "deck", "alias": "buoy", "usage": "The one button that buys a crossing." },
+      { "name": "on-deck", "usage": "Words on yellow, day and night.", "on": ["deck", "buoy"] },
+      { "name": "distress", "usage": "The boat is not running. Nothing else is ever red.", "on": ["fog"] },
+      { "name": "deep", "usage": "Water in a drawing. Never a ground for the page." }
+    ]
+  },
+  "jobs": { "ground": "fog", "text": "ink", "quiet text": "slack", "line": "tideline", "main action": "deck", "text on the main action": "on-deck", "warning": "distress" },
+  "type": {
+    "families": [
+      {
+        "key": "headline", "name": "Headlines and times", "family": "Suez One", "stack": { "css": "src/site.css", "var": "--headline" },
+        "styles": [
+          { "name": "next-boat", "from": { "css": "src/site.css", "scope": "h1", "at": [1440, 900] }, "usage": "The time of the next boat, once on a page.", "sample": { "in": "docs/brand.md", "text": "high water at ten past four" } },
+          { "name": "heading", "from": { "css": "src/site.css", "scope": "h2" }, "usage": "The top of a section.", "sample": { "in": "docs/brand.md", "text": "The crossing board" } },
+          { "name": "board-time", "from": { "css": "src/site.css", "scope": ".time" }, "usage": "A time on the crossing board.", "sample": { "in": "docs/brand.md", "text": "ten past four" } }
+        ]
+      },
+      {
+        "key": "body", "name": "Everything else", "family": "Actor", "stack": { "css": "src/site.css", "var": "--body" },
+        "styles": [{ "name": "reading", "from": { "css": "src/site.css", "scope": "p" }, "usage": "Every sentence longer than a time.", "sample": { "in": "docs/brand.md", "text": "The one button buys a crossing. A page has one." } }]
+      }
+    ]
+  },
+  "spacing": [
+    { "name": "step", "usage": "Every gap is a whole number of these." },
+    { "name": "berth", "value": { "css": "src/site.css", "var": "--berth", "at": [1440, 900] }, "usage": "The margin of a page on a computer." }
+  ],
+  "radius": [{ "name": "square", "usage": "Every corner." }],
+  "fonts": [
+    { "family": "Suez One", "weight": "400", "desktop": "fonts/SuezOne-Regular.ttf", "web": "fonts/SuezOne-Regular.woff2", "licence": { "kind": "OFL-1.1", "file": "fonts/OFL-SuezOne.txt" } },
+    { "family": "Actor", "weight": "400", "desktop": "fonts/Actor-Regular.ttf", "web": "fonts/Actor-Regular.woff2", "licence": { "kind": "OFL-1.1", "file": "fonts/OFL-Actor.txt" } }
+  ],
+  "marks": [
+    {
+      "thing": "flag", "title": "The flag", "kind": "icon",
+      "from": { "markup": { "code": "src/Mark.tsx", "match": "(<svg[\\s\\S]*?</svg>)" } },
+      "clearSpace": { "in": "docs/brand.md", "text": "Keep a clear space of one quarter of the flag's width on every side." },
+      "smallest": { "in": "docs/brand.md", "text": "Never set the flag under 16px, or the name under 96px wide." },
+      "variants": {
+        "on-dark": { "on": { "token": "fog", "theme": "night" }, "paint": { "currentColor": "ink" }, "usedIn": { "in": "src/Mark.tsx", "has": "NIGHT_MARK = '#e8eef0'" } },
+        "on-light": { "on": "fog", "paint": { "currentColor": "ink" }, "usedIn": { "in": "src/site.css", "has": "--ink: #14202b" } },
+        "black": { "paint": { "#f5b800": "black", "currentColor": "black" } },
+        "white": { "paint": { "#f5b800": "white", "currentColor": "white" } }
+      }
+    },
+    {
+      "thing": "wordmark", "title": "The name", "kind": "wide",
+      "from": { "letters": "Saltmarsh Ferry", "font": "fonts/SuezOne-Regular.ttf", "spacing": { "css": "src/site.css", "scope": "h1", "prop": "letter-spacing" } },
+      "clearSpace": { "by": "kit", "text": "Keep a clear space as tall as the capital S around the name." },
+      "smallest": { "in": "docs/brand.md", "text": "Never set the flag under 16px, or the name under 96px wide." },
+      "variants": {
+        "on-dark": { "on": { "token": "fog", "theme": "night" }, "paint": { "currentColor": "ink" }, "usedIn": { "in": "src/site.css", "has": "--ink: #e8eef0" } },
+        "on-light": { "on": "fog", "paint": { "currentColor": "ink" }, "usedIn": { "in": "src/site.css", "has": "--ink: #14202b" } },
+        "on-colour-buoy": { "on": "buoy", "paint": { "currentColor": "on-deck" }, "usedIn": { "in": "src/site.css", "has": "--on-deck: #14202b" } },
+        "black": {}, "white": {}
+      }
+    }
+  ],
+  "icons": [
+    { "file": "public/favicon.svg" }, { "file": "public/favicon.ico" }, { "file": "public/favicon-16x16.png" }, { "file": "public/favicon-32x32.png" },
+    { "file": "public/apple-touch-icon.png" }, { "file": "public/icon-192.png" }, { "file": "public/icon-512.png" }, { "file": "public/icon-maskable-512.png" }
+  ],
+  "channel": [
+    { "name": "share-card-1200x630", "file": "public/share-card.png", "where": "The picture beside a shared link", "status": "live" },
+    { "name": "profile-picture-1080", "where": "The profile picture on every network" },
+    { "name": "x-header-1500x500", "where": "The header on X" },
+    { "name": "youtube-banner-2560x1440", "where": "The banner on YouTube" }
+  ],
+  "bios": [{ "where": "X", "limit": 160, "in": "src/profile.json", "text": "One creek. Six boats a day. Bring a coat." }],
+  "imagery": [
+    {
+      "name": "creek-at-slack-water", "file": "pictures/creek-at-slack-water.jpg", "maker": "Drawn in code for this test", "licence": "Free to use", "people": "none",
+      "where": "Anywhere", "alt": "A low sun over flat water, with a dark far bank."
+    }
+  ],
+  "leftOut": [{ "what": "The harbour postcard", "why": "Nobody knows who took it." }],
+  "templates": [
+    { "name": "deck", "title": "A short deck" },
+    { "name": "social-post-1080x1080", "title": "A square post" }
+  ],
+  "email": [
+    { "name": "signature", "title": "The email signature", "live": false },
+    { "name": "email-banner-1040x160", "title": "The banner under the signature", "live": false }
+  ],
+  "none": { "Music": "the brand has no licensed music" },
+  "retired": ["The anchor on a rope, used for one summer."]
+}

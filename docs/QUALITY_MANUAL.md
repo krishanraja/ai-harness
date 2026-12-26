@@ -94,6 +94,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Raise it.** For each new pattern, add one line it must catch and one ordinary line it must leave alone to `evals/voice/test-kill-list.mjs`, before the pattern. Next: rerun the ten pieces after a voice change and record the score.
 - **Stop when.** A rule needs judgement to apply. Leave it in the skill as advice.
 
+### The brand kits
+
+- **Bar.** Every brand has one library and one Claude design system, made from its own live files, and nobody could take one brand's pages for another's.
+- **Good.** The invented ferry in `scripts/brand-kit/fixture`: its colours, marks and type are read from a stylesheet, a component and a font file, and the test plants 23 faults that each stop the build.
+- **Bad.** 26 December, while the builder was being written: it dropped the width and height of the bars in Legibility's mark, and every test passed, because the invented mark had no bars. A run over real marks found it, and the test now has one.
+- **Check.** Blocks the merge: `node scripts/test-brand-kit.mjs`. It reads the source files, plants the faults, and holds every recipe in `brand-kits/` to its own headline font and its own pages. It opens no browser. With `--browser` added, which nobody runs but a person, it makes the whole kit twice and compares the bytes. Neither can say whether a brand book is any good.
+- **Judge.** A reader who did not build the kit, looking at every page at full size. Then Krish.
+- **Last result.** 26 December: both commands pass on the invented brand. No real brand has been built with it yet.
+- **Raise it.** When a real brand's file is read wrongly, put a line like it in the test before the fix. Next: build one brand whole and give it to a second reader.
+- **Stop when.** A brand needs something no other brand has. Put it in that brand's layout file, not in the builder.
+
 ### Capture and weekly proposals
 
 - **Bar.** Every correction Krish gives reaches `state/observations/` once and redacted. The session miner reads them from his AI conversations on his PC; commits and the clients' own reports bring the rest. A [weekly sample](harness/session-sample.md) of cloud work sessions is the check on capture: it counts the corrections that no record holds. A repeated one becomes a change he can merge.

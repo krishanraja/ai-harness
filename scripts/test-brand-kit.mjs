@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+/**
+ * The brand-kit builder, proved on an invented brand (scripts/brand-kit/fixture) that is never uploaded.
+ *
+ *   node scripts/test-brand-kit.mjs                 everything that needs no browser: what CI runs
+ *   node scripts/test-brand-kit.mjs --browser       the same, then the whole kit, pictures and PDFs included
+ *   node scripts/test-brand-kit.mjs --browser --keep <folder>    leaves that kit there to look at
+ */
+import { execFileSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { build, check, index, KIT } from './brand-kit/build.mjs'
+import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
+import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
+import { outline, readFont, ruling } from './brand-kit/lib/font.mjs'
+import { drawing, variant } from './brand-kit/lib/mark.mjs'
+import { sizeOf } from './brand-kit/lib/picture.mjs'
+import { sha256 } from './brand-kit/lib/source.mjs'
+import { HEADINGS } from './brand-kit/lib/words.mjs'
+
+const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
+const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
+let passed = 0, failed = 0
+const test = (name, ok, got) => { if (ok) passed++; else failed++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${name}${ok || got === undefined ? '' : `\n      got ${String(got).slice(0, 600)}`}`) }
+const throws = (fn) => { try { fn(); return '' } catch (e) { return e.message } }
+
+// ---- reading values -------------------------------------------------------------------------------------------------
+const is = (css) => { const c = parseColour(css); return c && hex(c) }
+test('colours: hex, short hex, rgb, hsl, oklch and bare channels', [['#FFF', '#ffffff'], ['rgb(20 32 43)', '#14202b'], ['20 32 43', '#14202b'], ['hsl(0 100% 50%)', '#ff0000'], ['152.7 31.4% 6.9%', '#0c1712'], ['oklch(1 0 0)', '#ffffff'], ['oklch(0.51 0.145 42)', '#a74210'], ['rgb(0 0 0 / 50%)', '#00000080']].every(([a, b]) => is(a) === b), [is('152.7 31.4% 6.9%'), is('oklch(0.51 0.145 42)')])
+test('colours: what a design system cannot hold is refused', [is('color-mix(in srgb, red, blue)'), is('var(--x)'), is('rebeccapurple')].every((x) => x === null))
+test('contrast: black on white is 21, and see-through text is laid on its ground first', contrast(parseColour('#000'), parseColour('#fff')).toFixed(1) === '21.0' && contrast(parseColour('rgb(0 0 0 / .5)'), parseColour('#fff')) < 4.5)
+const css = rulesOf(`/* --a: no */ :root{--a:1px;--b:var(--a);--c:var(--gone, 3px);--l:var(--m);--m:var(--l)} @media (max-width: 9px){:root{--a:2px}} .x, .y{color:red;background:url("a;b}c.png")} :root{--a:4px}`)
+const root = scopeOf(css, ':root')
+test('css: the last rule wins, a media rule stays apart, comments and quotes are not read', root.get('--a') === '4px' && scopeOf(css, '@media (max-width: 9px) >> :root').get('--a') === '2px' && scopeOf(css, '.y').get('color') === 'red' && scopeOf(css, '.z') === null)
+test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) === '4px' && resolveVars('var(--c)', [root]) === '3px')
+test('css: a var() that leads nowhere, or in a circle, is refused', /not set/.test(throws(() => resolveVars('var(--q)', [root]))) && /back at itself/.test(throws(() => resolveVars('var(--l)', [root]))))
+test('lengths: clamp and calc are worked out at the size the recipe names', lengthOf('clamp(44px, 6vw, 88px)', [1440, 900]) === '86.4px' && lengthOf('calc(1rem + 2 * 4px)', [1, 1]) === '24px' && /depends on the screen/.test(throws(() => lengthOf('6vw'))))
+
+// ---- fonts and marks -------------------------------------------------------------------------------------------------
+const file = (p) => readFileSync(join(FIXTURE, 'source', p))
+test('fonts: the name comes from the file itself, in a TTF and in a WOFF2', ['fonts/SuezOne-Regular.ttf', 'fonts/SuezOne-Regular.woff2'].every((p) => { const f = readFont(file(p)); return f.family === 'Suez One' && f.weight === 400 }))
+const LIST = JSON.parse(readFileSync(join(HERE, '../skills/krish-design/references/fonts.json'), 'utf8'))
+test('fonts: every font Krish ruled out is caught, however it is spelled', LIST.banned.every((f) => ruling(f) === 'banned' && ruling(f.replace(/ /g, '')) === 'banned') && LIST.never.every((f) => ruling(f) === 'never'))
+test('fonts: the ones he only watches are allowed', LIST.watch.every((f) => ruling(f) === null), LIST.watch.filter((f) => ruling(f)))
+const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
+test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
+const svgOf = (s) => drawing({ svg: 'x' }, { text: async () => s })
+const two = await svgOf('<svg viewBox="0 0 9 9"><style>.a{fill:#ff0000}@media(prefers-color-scheme:dark){.a{fill:#fff}}</style><path class="a" d="M0 0H4V9Z"/><path d="M5 0H9V9Z" fill="var(--ink,#00f)"/></svg>')
+const brand = (n) => ({ ink: '#14202b' })[n] ?? (() => { throw new Error(`names the colour "${n}"`) })()
+test('marks: a stylesheet and var() become fixed colours, and the shapes do not move', (() => { const v = variant(two, 'as drawn', brand, 'T'); return v.includes('fill="#ff0000"') && v.includes('fill="#0000ff"') && !/style|class|var\(/.test(v) && v.includes('M0 0H4V9Z') })())
+const bars = await drawing({ markup: 'x' }, { value: async () => '<svg viewBox="0 0 34 56" width="34" height="56" fill="currentColor" aria-hidden className={className}><rect x="3" y="14" width="6" height="32" /></svg>' })
+test('marks: a shape keeps every measure it was drawn with', bars === '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 56" fill="currentColor"><rect x="3" y="14" width="6" height="32"/></svg>', bars)
+const fade = await svgOf('<svg viewBox="0 0 9 9"><defs><linearGradient id="g"><stop stop-color="#fff"/><stop style="stop-color:var(--m,#7fe3b4)"/></linearGradient></defs><g fill="url(#g)"><path d="M0 0H4V9Z"/></g></svg>')
+test('marks: a fade is one paint, kept as drawn or replaced whole', variant(fade, 'as drawn', brand, 'T').includes('stop-color="#7fe3b4"') && variant(fade, { '*': 'black' }, brand, 'T').includes('<g fill="#000000"><path') && !/defs|url/.test(variant(fade, { '*': 'black' }, brand, 'T')), variant(fade, 'as drawn', brand, 'T'))
+test('marks: two paints are never flattened into one without saying so', /could hide its shape/.test(throws(() => variant(two, { '*': 'black' }, brand, 'T'))))
+test('marks: a paint the drawing does not have, or a colour the brand does not have, is refused', /no paint "#123456"/.test(throws(() => variant(two, { '#123456': 'black', '*': 'black' }, brand, 'T'))) && /names the colour/.test(throws(() => variant(two, { '#ff0000': 'rust' }, brand, 'T'))))
+for (const [what, s] of [['live text', '<text>Hi</text>'], ['a picture inside', '<image href="a.png"/>'], ['shapes worked out in code', '{list.map(draw)}']]) test(`marks: ${what} is refused`, await svgOf(`<svg viewBox="0 0 1 1">${s}</svg>`).then(() => false, () => true))
+test('pictures: size is read from the file', (() => { const p = sizeOf(file('public/share-card.png')), j = sizeOf(file('pictures/creek-at-slack-water.jpg')), i = sizeOf(file('public/favicon.ico')); return p.width === 1200 && p.height === 630 && j.width === 1800 && i.sizes.join() === '16,32,48' })())
+
+// ---- the invented brand, in a repository of its own --------------------------------------------------------------------
+const work = mkdtempSync(join(tmpdir(), 'brand-kit-test-')), repo = join(work, 'repos/saltmarsh-ferry'), brandDir = join(work, 'brand')
+const git = (...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', ...a], { stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim()
+const commit = () => { git('add', '-A'); git('commit', '-qm', 'x'); const c = git('rev-parse', 'HEAD'); git('update-ref', 'refs/remotes/origin/main', c); return c }
+try {
+  mkdirSync(repo, { recursive: true })
+  cpSync(join(FIXTURE, 'source'), repo, { recursive: true })
+  cpSync(join(FIXTURE, 'layout.mjs'), join(brandDir, 'layout.mjs'))
+  git('init', '-q')
+  const first = commit(), recipe = () => { const r = JSON.parse(readFileSync(join(FIXTURE, 'saltmarsh-ferry.json'), 'utf8')); r.repo.commit = first; return r }
+  const at = join(brandDir, 'recipe.json'), opts = { repos: [join(work, 'repos')], drop: join(work, 'drop'), date: '2026-12-26' }
+  const run = (r, more) => { writeFileSync(at, JSON.stringify(r)); return build(at, { ...opts, out: join(work, 'out'), browser: false, ...more }) }
+
+  const made = await run(recipe()), read = (p) => readFileSync(join(made.home, p), 'utf8'), kit = (p) => read(`${KIT}/${p}`)
+  const tokens = JSON.parse(kit('colours/tokens.json')), manifest = JSON.parse(kit('manifest.json'))
+  const token = (n) => tokens.color.tokens.find((t) => t.name === n)
+  test('kit: values are the source\'s own, in every theme', token('ink').value.day === '#14202b' && token('ink').value.night === '#e8eef0' && token('fog').value.day === 'oklch(0.945 0.008 225)' && token('tideline').value.day === 'rgb(178 192 200)' && token('buoy').value === '#f5b800', JSON.stringify(tokens.color.tokens))
+  test('kit: an alias stays an alias', token('deck').value === '{buoy}' && kit('colours/tokens.css').includes('--deck: var(--buoy);'))
+  test('kit: token families are lists, as the design system type reads them', Array.isArray(tokens.color.tokens) && Array.isArray(tokens.spacing.tokens) && tokens.type.groups[0].styles[0].fontSize === '86.4px' && !tokens.shadow, JSON.stringify(tokens.type.groups))
+  test('kit: tokens.json says where it came from', tokens.meta.source === 'example/saltmarsh-ferry' && tokens.meta.commit === first && tokens.meta.paths.includes('src/site.css'))
+  test('kit: Drive and Claude carry the same tokens.json', sha256(kit('colours/tokens.json')) === sha256(read('system/project/tokens.json')))
+  const onDisk = readdirSync(join(made.home, KIT), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).length
+  test('kit: every file is in the manifest with its role, sha256, source, licence and status', manifest.files.length === onDisk - 1 && manifest.files.every((f) => f.role && /^[0-9a-f]{64}$/.test(f.sha256) && f.source && f.licence && f.status), `${manifest.files.length} of ${onDisk}`)
+  test('kit: names follow the standard', ['00 START HERE.md', 'logos/saltmarsh-ferry-flag-on-dark.svg', 'logos/saltmarsh-ferry-wordmark-white.svg', 'fonts/OFL-SuezOne.txt', 'fonts/web/Actor-Regular.woff2', 'Channel art/MANIFEST.sha256', 'Imagery/RIGHTS.csv'].every((p) => existsSync(join(made.home, KIT, p))))
+  test('kit: START HERE keeps its fixed order', (() => { const h = [...kit('00 START HERE.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]); return h.join('|') === 'What Saltmarsh Ferry is|Is this look live|Which file for which job|Colours and type in five lines|Never|What does not exist, and why|The Claude design system|Where this comes from|What is retired' })())
+  test('kit: START HERE says what is missing and what was left out', kit('00 START HERE.md').includes('Music: the brand has no licensed music') && kit('00 START HERE.md').includes('Left out: The harbour postcard. Nobody knows who took it.'))
+  test('kit: a rule the kit wrote is marked as such', manifest.rules.some((r) => r.setBy) && manifest.rules.some((r) => r.from === 'docs/brand.md'))
+  test('kit: the night mark is fixed and drawn from the same shapes', kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('#e8eef0') && kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('M0 0H58L0 58Z'))
+  test('system: the README has the eleven headings in order, and no title', [...read('system/project/README.md').matchAll(/^#+ (.+)$/gm)].map((m) => m[1]).join('|') === HEADINGS.join('|'))
+  const uploads = JSON.parse(read('system/uploads.json'))
+  test('system: every picture to upload is the kit\'s own bytes', uploads.length > 10 && uploads.every((u) => manifest.files.some((f) => f.sha256 === u.sha256) && sha256(readFileSync(join(made.home, 'system', u.file))) === u.sha256))
+  const again = await run(recipe())
+  const sys = join(again.home, 'system')
+  test('system: the index is refused while a picture has no upload id', /have no upload id yet/.test(throws(() => index(sys))))
+  writeFileSync(join(sys, 'uploads.json'), JSON.stringify(uploads.map((u, i) => ({ ...u, blob: `made-up-${i}` }))))
+  writeFileSync(join(work, 'live.json'), JSON.stringify({ v: 3, layout: 'files', convertedFrom: { v: 2 }, namespace: 'Boat', groups: ['Logos', 'Old'], assetGroups: { Logos: { files: { gone: {} } }, Old: { name: 'Old', files: {} } }, sections: { a: 'b' } }))
+  const fresh = index(sys), onto = index(sys, { onto: join(work, 'live.json') })
+  test('system: the index names every upload, in the standard\'s order', fresh.groups.join('|') === 'Logos|Icons|Channel art|Imagery' && fresh.createdOnFiles && Object.values(fresh.assetGroups).flatMap((g) => Object.values(g.files)).length === uploads.length, fresh.groups.join('|'))
+  test('system: a live index keeps its birth mark, its name for code and its other groups', onto.convertedFrom && !onto.createdOnFiles && onto.namespace === 'Boat' && onto.sections.a === 'b' && onto.groups.at(-1) === 'Old' && !onto.assetGroups.Logos.files.gone)
+  test('kit: the same recipe gives the same bytes', again.files.every((f, i) => f.sha256 === made.files[i].sha256))
+
+  // ---- each fault, planted, stops the kit and says what is wrong --------------------------------------------------------
+  const before = sha256(kit('manifest.json'))
+  const refuses = async (name, change, words) => {
+    const r = recipe(); change(r)
+    const got = await run(r).then(() => 'it was built', (e) => e.message)
+    test(`refuses ${name}`, words.test(got), got)
+  }
+  const paint = (r, n) => r.colour.tokens.find((t) => t.name === n)
+  await refuses('a missing file', (r) => { r.icons[0].file = 'public/gone.svg' }, /has no file public\/gone\.svg/)
+  await refuses('a value typed into the recipe', (r) => { paint(r, 'ink').value = '#14202b' }, /typed into the recipe/)
+  await refuses('a colour the stylesheet does not set', (r) => { paint(r, 'ink').var = '--inkk' }, /sets no --inkk/)
+  await refuses('an alias that does not resolve', (r) => { paint(r, 'deck').alias = 'gone' }, /points at "gone"/)
+  await refuses('an alias in a circle', (r) => { paint(r, 'buoy').alias = 'deck' }, /back at itself/)
+  await refuses('an alias that is another colour', (r) => { paint(r, 'deck').alias = 'deep' }, /meant to be the same as deep/)
+  await refuses('text under 4.5:1 on its stated ground', (r) => { paint(r, 'buoy').on = ['fog'] }, /buoy on fog: text is 1\.\d+:1 in Day; it needs 4\.5:1/)
+  await refuses('a job in a theme where it cannot be read', (r) => { r.jobs['text on the main action'] = 'ink' }, /ink on deck: text is .* in Night/)
+  await refuses('a font with no licence', (r) => { delete r.fonts[0].licence }, /Suez One 400: has no licence file/)
+  await refuses('a licence file that is something else', (r) => { r.fonts[0].licence.file = 'docs/brand.md' }, /not OFL-1\.1/)
+  await refuses('a font file that is another font', (r) => { r.fonts[0].web = 'fonts/Actor-Regular.woff2' }, /says it is "Actor"/)
+  await refuses('a font weight the file does not have', (r) => { r.fonts[0].weight = '700' }, /is weight 400/)
+  await refuses('a picture with no rights line', (r) => { delete r.imagery[0].licence }, /has no "licence"/)
+  await refuses('a person in a picture that is not public', (r) => { r.imagery[0].people = 'One rower' }, /must name the live page/)
+  await refuses('a mark recoloured with no proof the brand does it', (r) => { delete r.marks[0].variants['on-dark'].usedIn }, /is a recolouring/)
+  await refuses('a mark that would not show on its ground', (r) => { r.marks[1].variants['on-dark'].paint.currentColor = 'on-deck' }, /would hardly show/)
+  await refuses('a quote the document does not say', (r) => { r.words.never[0].text = 'Never set words in green on fog.' }, /does not say/)
+  await refuses('a gap with no reason', (r) => { r.none = {} }, /there is no Music/)
+  await refuses('a reason for something that is there', (r) => { r.none.Imagery = 'x' }, /does not lack/)
+  await refuses('a share card of the wrong size', (r) => { r.channel[0].name = 'share-card-1200x628' }, /is 1200 by 630/)
+  await refuses('a word this tool does not know', (r) => { r.colours = {} }, /means nothing to this tool/)
+  await refuses('a page from the web with no fingerprint', (r) => { mkdirSync(join(work, 'drop'), { recursive: true }); writeFileSync(join(work, 'drop/a.svg'), '<svg viewBox="0 0 1 1"/>'); r.icons.push({ name: 'a.svg', file: { drop: 'a.svg' } }) }, /needs its sha256/)
+  // The banned font is a real one in every way but its name, which is rewritten here so no banned file is kept in this repository.
+  const swap = Buffer.from(file('fonts/SuezOne-Regular.ttf')), from = Buffer.from('Suez One', 'utf16le').swap16(), to = Buffer.from('Poppins ', 'utf16le').swap16() // font-rule: names only
+  for (let i = swap.indexOf(from); i >= 0; i = swap.indexOf(from, i)) to.copy(swap, i)
+  for (let i = swap.indexOf('Suez One', 0, 'latin1'); i >= 0; i = swap.indexOf('Suez One', i, 'latin1')) swap.write('Poppins ', i, 'latin1') // font-rule: names only
+  writeFileSync(join(work, 'drop/SuezOne-Regular.ttf'), swap)
+  await refuses('a banned font under an innocent file name', (r) => { r.fonts[0].desktop = { drop: 'SuezOne-Regular.ttf', sha256: sha256(swap) } }, /which Krish has ruled out/)
+  test('a refused kit leaves the last good one alone', sha256(kit('manifest.json')) === before)
+
+  // ---- the look moves ---------------------------------------------------------------------------------------------------
+  writeFileSync(at, JSON.stringify(recipe()))
+  test('check: quiet while the live look is the kit\'s look', (await check(at, opts)).changed.length === 0)
+  writeFileSync(join(repo, 'src/site.css'), readFileSync(join(repo, 'src/site.css'), 'utf8').replace('--buoy: #f5b800', '--buoy: #f5a000'))
+  commit()
+  const moved = await check(at, opts)
+  test('check: names the value that changed', moved.changed.length === 1 && /buoy value: was #f5b800, is #f5a000/.test(moved.changed[0]) && moved.moved.length === 1, JSON.stringify(moved))
+
+  if (BROWSER) {
+    writeFileSync(at, JSON.stringify(recipe()))
+    const full = await run(recipe(), { browser: true, out: KEEP || join(work, 'full') }), f = (p) => full.files.find((x) => x.path === p)
+    test('whole kit: the PDFs and pictures are there at their true size', ['brand-book.pdf', 'colours/palette.pdf', 'logos/saltmarsh-ferry-logos-print.pdf', 'Templates/saltmarsh-ferry-deck.pptx', 'Channel art/how-they-crop.jpg'].every(f) && f('logos/saltmarsh-ferry-flag-on-dark-1024.png').width === 1024 && f('logos/saltmarsh-ferry-wordmark-black-2400w.png').width === 2400 && f('Email/saltmarsh-ferry-email-banner-1040x160.png').height === 160)
+    const same = await run(recipe(), { browser: true, out: join(work, 'full2') })
+    const differ = full.files.filter((x, i) => x.sha256 !== same.files[i].sha256).map((x) => x.path)
+    test('whole kit: made twice, it is the same', differ.length === 0, differ.join(', '))
+    const spoil = async (name, change, words) => { writeFileSync(join(brandDir, 'layout.mjs'), change(readFileSync(join(FIXTURE, 'layout.mjs'), 'utf8'))); const got = await run(recipe(), { browser: true, out: join(work, 'bad') }).then(() => 'it was built', (e) => e.message); test(`the page check refuses ${name}`, words.test(got), got) }
+    await spoil('words that run off the page', (s) => s.replace('.list{position:absolute;left:56px', '.list{position:absolute;left:800px'), /run off the page/)
+    await spoil('text nobody can read', (s) => s.replace('.quiet{color:var(--slack)}', '.quiet{color:var(--tideline)}'), /needs 4\.5:1/)
+    await spoil('a font from outside the brand', (s) => s.replace('font:400 34px/38px var(--font-headline)}', 'font:400 34px/38px Georgia}'), /not this brand's font/)
+    await spoil('a weight the browser would have to fake', (s) => s.replace('.rules p{', '.rules p{font-weight:700;'), /would fake it/)
+    await spoil('a page that leaves out a rule', (s) => s.replace('k.words.never.map', 'k.words.never.slice(1).map'), /never says/)
+  }
+} finally { rmSync(work, { recursive: true, force: true }) }
+
+// ---- the real recipes -----------------------------------------------------------------------------------------------------
+const BOOKS = join(HERE, '../brand-kits'), recipes = existsSync(BOOKS) ? readdirSync(BOOKS).filter((f) => f.endsWith('.json')).map((f) => ({ f, r: JSON.parse(readFileSync(join(BOOKS, f), 'utf8')) })) : []
+const faces = new Map(), layouts = new Map(), pieces = new Map()
+for (const { f, r } of recipes) {
+  test(`${f}: named for its brand, and its layout is beside it`, f === `${r.brand}.json` && existsSync(join(BOOKS, r.layout)))
+  const lead = r.type.families[0].family
+  test(`${f}: no other brand has its headline font`, !faces.has(lead), faces.get(lead)); faces.set(lead, f)
+  test(`${f}: no other brand uses its layout`, !layouts.has(r.layout), layouts.get(r.layout)); layouts.set(r.layout, f)
+  const lines = new Set(readFileSync(join(BOOKS, r.layout), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.length > 30))
+  for (const [other, theirs] of pieces) { const same = [...lines].filter((l) => theirs.has(l)).length / Math.min(lines.size, theirs.size); test(`${f}: its pages are not ${other}'s with new colours`, same < 0.35, `${Math.round(same * 100)}% of the lines are the same`) }
+  pieces.set(f, lines)
+}
+
+console.log(`\n${passed} passed, ${failed} failed`)
+process.exitCode = failed ? 1 : 0

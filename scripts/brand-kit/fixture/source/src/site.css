@@ -1,0 +1,33 @@
+/* Saltmarsh Ferry, an invented brand for the brand-kit tests. */
+:root {
+  --fog: oklch(0.945 0.008 225);
+  --ink: #14202b;
+  --slack: hsl(207 22% 33%);
+  --tideline: 178 192 200;
+  --buoy: #f5b800;
+  --distress: #a8261b;
+  --deep: #1d4f66;
+  --deck: var(--buoy);
+  --on-deck: #14202b;
+
+  --step: 8px;
+  --berth: clamp(24px, 4vw, 56px);
+  --square: 0px;
+
+  --headline: "Suez One", Georgia, serif;
+  --body: "Actor", "Trebuchet MS", sans-serif;
+}
+
+/* After dark the crossing board turns over. */
+[data-board='night'] {
+  --fog: #0f1a23;
+  --ink: #e8eef0;
+  --slack: #a9b9c2;
+  --tideline: 58 76 90;
+  --distress: #ff9d8c;
+}
+
+h1 { font-family: var(--headline); font-size: clamp(44px, 6vw, 88px); line-height: .98; font-weight: 400; letter-spacing: -.01em; }
+h2 { font-family: var(--headline); font-size: 34px; line-height: 38px; font-weight: 400; }
+p { font-size: 18px; line-height: 1.5; font-weight: normal; }
+.time { font-family: var(--headline); font-size: 28px; line-height: 32px; font-weight: 400; }
