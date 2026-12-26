@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 157 rules across the two contracts and the canon block.
+# 158 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -742,6 +742,15 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-03-ghostwriter.md"
+    status: live
+  - id: authority.three-standing-terms-from
+    file: contract/krish-operating-contract.md
+    text_sha: "edf70bc38a56"
+    first_seen: "2026-12-26"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-closing-the-loops.md"
+      sha256: "1BA42C9D147F69A5451EEFE7ECE7ECFA0F5A3D4322F93E27DAA9B2A580DDC4A8"
     status: live
   - id: authority.treat-approval-as-a
     file: contract/krish-operating-contract.md
@@ -1915,7 +1924,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 274 chapters across the installed skills.
+# 273 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4662,18 +4671,11 @@ skill_sections:
   - id: tool-router.trigger-and-role
     file: skills/tool-router/SKILL.md
     heading: "Trigger and role"
-    text_sha: "c0f07670620e"
+    text_sha: "fc9bcfd9a766"
     first_seen: "2026-10-29"
     source:
-      kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
-    history:
-      - text_sha: "fc9bcfd9a766"
-        valid_until: "2026-12-26"
-        source:
-          kind: ruling
-          ref: "666252d3b25f"
+      kind: ruling
+      ref: "666252d3b25f"
     status: live
   - id: tool-router.discover-what-this-session
     file: skills/tool-router/SKILL.md
@@ -4684,25 +4686,15 @@ skill_sections:
       kind: ruling
       ref: "666252d3b25f"
     status: live
-  - id: tool-router.compose-when-something-is
-    file: skills/tool-router/SKILL.md
-    heading: "Compose when something is made or delivered"
-    text_sha: "14fbafef94f0"
-    first_seen: "2026-12-26"
-    source:
-      kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
-    status: live
   - id: tool-router.match-value-to-the
     file: skills/tool-router/SKILL.md
     heading: "Match value to the task"
-    text_sha: "f7936f4aeb7c"
+    text_sha: "a2c0776aad87"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
+      ref: "docs/proposals/2026-12-26-rule-pointers.md"
+      sha256: "F2DB332473F81ED7BF6DCF0C5326912445E48276EBABAF408A9FF5845D7542AD"
     history:
       - text_sha: "cfd698d645c3"
         valid_until: "2026-10-29"

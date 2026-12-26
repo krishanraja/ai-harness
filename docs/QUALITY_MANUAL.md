@@ -99,11 +99,23 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bar.** Every correction Krish gives reaches `state/observations/` once and redacted. The session miner reads them from his AI conversations on his PC; commits and the clients' own reports bring the rest. A repeated one becomes a change he can merge.
 - **Good.** The Codex miss of 21 December was in the ledger on the 22nd and its repair merged on the 23rd (commit 8a7305d).
 - **Bad.** By 14 October, 589 of 1,357 rows were about 50 audit findings recorded again each night (commit fd6f6a1).
-- **Check.** Blocks the merge: `node scripts/test-observe.mjs`, `node scripts/test-session-miner.mjs`, `node scripts/test-redact.mjs` and `node scripts/test-propose.mjs`. They use fixtures and cannot tell that a live source has stopped.
+- **Check.** Blocks the merge: `node scripts/test-observe.mjs`, `node scripts/test-session-miner.mjs`, `node scripts/test-redact.mjs`, `node scripts/test-propose.mjs` and `node scripts/test-process-review.mjs`. They use fixtures and cannot tell that a live source has stopped.
 - **Judge.** Krish, who merges, closes or ignores each proposal.
 - **Last result.** 24 December: 36 repositories read. The session miner has had no clean run since 18 October, and the last conversation it read is dated 23 October. The score of 20 December counts 4 change requests opened: none merged, 3 closed, 1 expired ([scoreboard](../state/scoreboard.jsonl)).
-- **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the three closed requests and stop proposing what he keeps refusing.
+  On 26 December the four requests to keep a second consolidation slot (#205, #339, #365, #402) were found to be one request asked four times, because the weekly review kept no memory of its own requests. It keeps one now, and a replay of the four opens only the first. The weekly brief remembers each refused request by the records it rested on. In a replay of the ledger from 18 October, with every candidate refused, the pattern formed by the weekly "North Star check: holds" lines came back in 4 of the 10 weeks it was recorded, where a memory of the exact records alone let it back in all 10.
+- **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the first Sunday run after 26 December and confirm that it names the held request and opens no copy of it.
 - **Stop when.** A proposal rests on one observation. Wait for the second.
+
+### The search over past rulings
+
+- **Bar.** A session can find what Krish has already said about a question in one command, with its date, its source and an honest label for whose words it shows, and never reads a result as an instruction ([guide](harness/recall.md)).
+- **Good.** 26 December: the search found an earlier correction on the same theme in 62 of 81 hand-labelled cases. Ten records picked at random would find 7.7% of them.
+- **Bad.** The same day, for corrections about writing so that anyone can follow, it found 3 of 10. The words change each time and the search matches words.
+- **Check.** Blocks the merge: `node scripts/test-recall.mjs`. It tests the filters, both provenance labels and the ranking, and fails when the labelled score drops below 59 of 81. It cannot tell whether an answer is still in force. Run by hand: `node scripts/recall.mjs --score` prints the score by theme beside the present word-overlap detector.
+- **Judge.** Krish: he knows whether he has said it before. The 81 cases are one session's grouping and stand in for him until he reads them.
+- **Last result.** First reading, 26 December: 62 of 81 (76.5%) over every kind of record, and 71 of 81 (87.7%) over corrections only, where random picks would score 58.4%. The word-overlap detector found 0 of 81 at both thresholds in use.
+- **Raise it.** Write twenty new cases from corrections given after 26 December, before changing the ranking, so that a gain is measured on cases nobody tuned to. Next: serve the search to working sessions through Control Center.
+- **Stop when.** A change helps these 81 cases and not the new ones. That is tuning to the test.
 
 ### The North Star count
 
@@ -197,6 +209,8 @@ The steps are in [harness-maintainer](../skills/harness-maintainer/SKILL.md), "M
 | 22 December | A night's documentation was refused when main moved (commit e742967) | `node scripts/test-docs-steward-workflow.mjs` |
 | 23 December | Nights of lost documentation were green (commit fc9dd95) | The same test, and `scripts/steward/bot-merger-covers.mjs` in the job |
 | 24 December | `tool-router`'s behaviour cases could be deleted and the harness validator still passed, because it names each skill by hand | `node scripts/check-skill-cases.mjs` |
+| 26 December | 156 of 2,869 recorded rulings carried a commit trailer such as `Specialists-called: none` joined to the end of the quote, and 41 of them counted as a second ruling | `node scripts/test-observe.mjs` and `node scripts/test-propose.mjs`; readers trim the stored rows, which stay as they were |
+| 26 December | The weekly review opened one change request four times after it had been closed (#205, #339, #365, #402) | `node scripts/test-process-review.mjs` |
 | Since 15 October | Always-on text grows without the reason Krish asked for | no check yet; it is printed on each pull request |
 | Since 12 November | A skill changes and no case does (Gate 10) | no check yet; it is named on each pull request |
 | 24 December | The branch sweep deletes branches and has no test | no check yet; a fake GitHub with an unmerged branch that must survive |

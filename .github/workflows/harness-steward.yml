@@ -236,6 +236,12 @@ jobs:
       - name: The weekly brief stays short and the scoreboard counts honestly
         run: node scripts/test-propose.mjs
 
+      # The search over what Krish has already ruled. The suite also scores it
+      # on a hand-labelled set and fails if it stops finding what it found on
+      # 26 December 2026.
+      - name: The search over past rulings still finds them and labels whose words they are
+        run: node scripts/test-recall.mjs
+
       # The deterministic gate between the model's drafts and a branch. Each
       # refusal it promises is a case: rulings, URLs, em dashes, hidden text,
       # loop-governing skills, adapters, new files, unjustified always-on growth.

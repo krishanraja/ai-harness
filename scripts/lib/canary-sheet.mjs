@@ -209,6 +209,9 @@ function pick(skill, bank) {
 const releaseOrder = new Intl.Collator('en', { numeric: true })
 export const isRelease = (id) => typeof id === 'string' && /^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id)
 export const safeId = (id) => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(id)
+// A case id may also hold capitals: tool-router's cases are TP01, TC01, TN01,
+// and their ids are frozen in published releases, so they cannot be renamed.
+export const safeCaseId = (id) => typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/.test(id)
 
 // Historical reachability informs rotation only. It never certifies a
 // current release. Skip ambiguous clients, dates, ids and unsupported reads.
