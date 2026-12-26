@@ -1,38 +1,38 @@
-# Three pieces every growth engine carries, 2026-12-26
+# A forecast and an old-reading alarm for every growth engine, 2026-12-26
 
 Status: proposed text for all growth engines, admitted when this change merges after the judge panel passes it. Control Center and each engine then build it in their own repositories.
 
+## Who asked
+
+Krish, on 26 December 2026, after reading an audit of the growth engines: "Build the full plan for everything, all of it." The growth engines build plan that followed lists this as row AH2 for this repository. The words of the contract are the session's, not his.
+
 ## The problem
 
-Growth engines find work, prepare it and report a number. The build plan of 26 December 2026 found three parts of that loop missing:
+The build plan found two parts missing from how the engines report:
 
-- **Approval is slower than the work.** Each exact item needs its own yes, so prepared work waits. Krish ruled on 26 December 2026 that one yes may release a day's exact batch.
 - **Reports say where the number is, not whether the plan can reach the target.** An engine can repeat a route for weeks that could never have been enough.
 - **An old reading looks like a new one.** The age is recorded and easily missed.
 
 ## What changes
 
-`contract/growth-loop-pieces.md` is a new file. It says what each of the three pieces must do, what it must never do, and how it is proved. The field names and the version stay in Control Center's engine protocol, so neither place holds a copy of the other's facts.
+`contract/growth-loop-pieces.md` is a new file. It says what each piece must do, what it must never do, and how it is proved. The age limit stays in `contract/north-star-metric.md`, and the field names and the version stay in Control Center's engine protocol, so each fact has one home.
 
 ## Which part of the North Star it moves
 
-The harness's number is corrections Krish had to give twice in a week. This serves it indirectly: without it, every engine would interpret the same ruling for itself, and he could have to correct the same misreading more than once. Its larger effect is on the engines' own numbers.
-
-## Terms that are not his words
-
-He chose the batch, the three kinds of item, the receipt for each, and that his network stays in his hands. The rest is design, and he may overrule any of it: the yes is tied to exact content, an item is released once, an uncertain send is not retried, a yes ends with its day, and an unread network status is refused.
-
-The last one is stricter than a rule Mindmake's growth engine holds from 28 October 2026. That engine lets Jonny pitch a show's own booking address when no network list names it, even if the status is unread. Inside a batch the stricter rule applies. A pitch to such an address can still go to Krish as its own single approval, as it does now.
+The harness's number is corrections Krish had to give twice in a week. This serves it indirectly: one text for every engine means he does not correct the same misreading in several places. Its larger effect is on the engines' own numbers.
 
 ## What it does not change
 
-No engine sends anything because of this file. No North Star, target, spending limit or hold changes. An engine on hold may carry the code and stays silent.
+No approval rule, North Star, target, spending limit or hold changes, and no engine sends anything because of this file.
+
+## What moved out after the judge panel's first review
+
+The first version also held the plan's third piece, one approval for a day's exact batch. The panel blocked it, rightly: it rested on a ruling that no contract carried yet, so two readings of the approval rule would have stood side by side. That piece now travels with the ruling itself, in pull request 444.
 
 ## Still to do
 
-- `contract/north-star-metric.md`, Engines section, should point here. Pull request 442 is changing that file now, so the pointer waits for it.
-- The canon text for the ruling itself is in pull request 444.
+`contract/north-star-metric.md`, Engines section, should point here. Pull request 442 is changing that file now, so the pointer waits for it.
 
 ## Rollback
 
-Delete `contract/growth-loop-pieces.md`. Nothing else in this repository depends on it.
+Delete `contract/growth-loop-pieces.md`.
