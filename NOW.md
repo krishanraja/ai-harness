@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- The standing rules that told sessions to stop, pause or shrink building are gone, and so is the return protocol, on what Krish typed on 26 December 2026. A number that is behind still goes first in every session; nothing else is paused for it. (2026-12-26)
 - Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries. (2026-12-25)
 - The weekly question about a number that needs a new route now asks Krish for a new plan only, and the target keeps its size (contract/north-star-metric.md; Ruling, Krish, 2026-12-25: "Keep it, new date"). (2026-12-25)
 - Krish answered nineteen questions on 25 December 2026 about the whole picture. The goals carry his own sizes and one line at the top, his name leads beside Mindmake, and a number that misses its date keeps its size and moves 13 weeks on. (2026-12-25)
@@ -39,6 +40,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-26 contract/north-star-metric.md (two rows and a note), contract/krish-operating-contract.md (one sentence), skills/krish-principles/SKILL.md (one line, and section 5.5 removed), brain/rules.yaml, docs/proposals/2026-12-26-no-blanket-stop-building.md.
 - 2026-12-25 a target that does not match what is counted is still brought to him, as that mismatch and with its reason. The proposal page is docs/proposals/2026-12-25-a-new-plan-never-another-target.md.
 - 2026-12-25 `state/goals.yaml`, who-krish-is, `contract/north-star-metric.md` ("When a date passes"), three cases, and the record in `docs/proposals/2026-12-25-his-nineteen-answers.md`.
 - 2026-12-25 Krish ruled both on 2026-12-24 (docs/proposals/2026-12-25-ikigai-above-every-north-star.md).
@@ -53,13 +55,13 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-25): Update the line in each repository's North Star file that quotes a goal's name, and Control Center's copy of the names.
+- Next (2026-12-26): The next release carries the changed krish-principles skill to every client; any session can check that Control Center serves the new line.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`); both still undecided on 2026-12-23.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-25): holds.
+- North Star check (2026-12-26): holds.
 
 ## Read next
 

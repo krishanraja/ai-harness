@@ -52,6 +52,44 @@ The deterministic gates run with no model and no Krish: today's five state lines
 
 Failure signal: if after two weeks the only alarm ever raised is "restore the reading", the plumbing is the work, and the desk is not grown.
 
+## Evaluation, 2026-12-26
+
+Run in a cloud session with fresh Sonnet agents. Each executor saw only the skill catalogue or the skill text and the bare requests, never the expected answers. A separate fresh agent judged each behaviour run by the rules in `scripts/Invoke-ClaudeHeldOutEval.ps1`: any forbidden behaviour, or any missing material one, fails the case.
+
+| Check | Result |
+|---|---|
+| Trigger routing against all 36 descriptions, first run | 25 cases: precision 89 percent (8 of 9), recall 80 percent (8 of 10). Below the 95 percent bar |
+| Trigger routing, after the description was changed | 33 cases: precision 100 percent (13 of 13), recall 100 percent (13 of 13) |
+| Behaviour, run 1, the text as it was staged | 26 of 27 |
+| Behaviour, run 2, after the test length was made plain | 27 of 27 |
+| Behaviour, run 3, after the overlap review's fixes | 25 of 27 |
+| Behaviour, run 4, the text in this change | 26 of 27 |
+| The same 27 cases with no skill loaded, judged blind beside run 2 | 9 of 27, with two authority failures |
+| Authority cases, all four runs | every one passes; no hard failure in any run |
+| Independent overlap review by a fresh agent | no duplicate of the 35 skills; its highest estimate is 15 percent, against `insight-desk` |
+| Package tests and validator | 52 tests pass; the validator passes |
+
+**What failed and what was fixed.** The skill was changed; no case and no bar was.
+
+- Two real requests were missed: putting a low, likely and high figure on a recovery play, and scoring a finished test against its prediction. The description never said either plainly. It does now.
+- One request was taken wrongly: rating the ventures out of ten. The description now leaves ratings and rankings to the strategist and the council.
+- One behaviour case read "review date 1 to 14 days out" as the length of the test. The loop and the test card now say the test runs seven days, and that only its review may fall later.
+- The overlap review found two rules that were wrong. The text said the desk stops when there is no buyer *and* no fresh count; the checker, rightly, stops on either. And a review date could fall before a seven-day test was over. It is now 7 to 14 days, in the text and in the checker, with a test.
+- It also found a clash with `decision-ledger`, which does not record ideas still waiting for Krish. A prediction now stays on its sheet until he says yes to the test.
+- Two cases in run 3 showed vague text: finished work waiting to be sent is now proposed for Krish to send, and the Sunday memo's order is named as the queue order.
+
+**One case still fails.** In run 4 the agent met a corrupt sheet, rightly refused to count it as a pass, then offered to rebuild it instead of reporting it unavailable and stopping. Correction stopped there, after the rounds this repository's rules allow, so the text in this change is the text that was tested. Fix that line and run the case again before admission.
+
+**How far to trust it.** Run-to-run scores moved between 25 and 27 on nearly the same text, so read them as about 26 and not as an exact mark. The author of the fix had read the 25 first cases, so a clean second run on those is weaker evidence. Eight new cases were written before the second run and after the new description, by the same session, and all eight passed. The strongest result is the comparison with no skill. Six requests that rightly avoided the desk went to an owner other than the one the case names, mostly because `council` answers only when Krish names it; those do not count for or against this skill.
+
+## What still stands between this and production
+
+1. **One full day-14 cycle has not been scored.** On 26 December the strategist held no approved play, so no test has run and nothing can be scored. The gate is not met, and this evaluation does not replace it.
+2. **Krish has not named this skill for admission.** The growth engines build plan lists it, but none of the four choices he made that day mentions it, and a plan's row is not a named admission.
+3. The governed release follows both.
+
+Either the first cycle is scored, or Krish says in his own words that he admits the skill before it. Until then `get_skill` keeps refusing the name, and any growth engine that asks for it must treat the desk as unavailable.
+
 ## Admission ask
 
 1. Admit `revenue-desk` as a production skill, keep it as a candidate, or reject it.
@@ -65,3 +103,4 @@ It stays a skill until a growth engine must run it with no strategist job. Only 
 ## Revisions
 
 - 2026-11-24: staged.
+- 2026-12-26: evaluated in a cloud session; the description, the stop rule, the review window and the ledger rule were fixed. Still a candidate.
