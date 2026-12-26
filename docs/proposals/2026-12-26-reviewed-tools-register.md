@@ -42,6 +42,10 @@ No tool is installed, removed, bought or run. By his ruling of 15 November 2026 
 
 There is no new duty for sessions that review nothing. A session that does review a tool adds one row in a pull request, which the usual checks and the judge panel read before it reaches main.
 
+## Follow-up on the same day
+
+The `tool-router` skill page now names the list, in its chapter "Match value to the task", as it already does for its other two reference pages. Until then only the account routing text named it, so a session that opened the skill directly was not told. The rule itself does not change.
+
 ## Rollback
 
-In one pull request, remove the sentence in the routing text and the two cases, and write at the top of the reference file that the list is withdrawn, with the date and the reason. The rows stay, so nobody loses the way to a review that was done.
+In one pull request, remove the sentence in the routing text, the sentence in the skill page and the two cases, and write at the top of the reference file that the list is withdrawn, with the date and the reason. The rows stay, so nobody loses the way to a review that was done.

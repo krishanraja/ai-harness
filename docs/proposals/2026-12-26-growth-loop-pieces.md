@@ -33,7 +33,7 @@ The first version also held the plan's third piece, one approval for a day's exa
 
 ## How it joins the existing rules
 
-`contract/north-star-metric.md`, Engines section, gains rule 8, which points to the new file. Rule 1 there already says that every report opens with one line about the gap. An earlier draft of this change also claimed the opening of the report, so the two would have disagreed. Now there is one opening line, and when the reading is old it starts with the age. Rules 1 and 7 stay as they are.
+`contract/north-star-metric.md`, Engines section, gains rule 8, which points to the new file. Rule 1 there already says that every report opens with one line about the gap. An earlier draft of this change also claimed the opening of the report, so the two would have disagreed. Now there is one opening line, and when the reading is old it starts with the age. Rule 7 stays as it is. Rule 1 keeps its line and, since the follow-up on the same day, says that rule 8 adds the age to it when the reading is old: the judge panel had found that a reader who stopped at rule 1 would miss it.
 
 ## Rollback
 
