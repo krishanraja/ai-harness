@@ -22,6 +22,7 @@ The number is corrections Krish had to give twice in a week. It is not measured 
 ## What changes
 
 - `contract/krish-operating-contract.md`, Authority: one new rule that says what a batch is, what one yes releases, and what it never covers.
+- `contract/growth-batch-approval.md`, new: how an engine and Control Center must carry the rule out, and the tests that prove it.
 - `contract/templates/canon-block.md`, Authority: one sentence, so every repository that carries the canon has it at its next sync.
 - `contract/skill-routing-contract.md`: the rule on cold email now says a send is released by his yes to that message or to the batch that holds it. No skill sends to a provider, as before.
 
@@ -35,7 +36,7 @@ The number is corrections Krish had to give twice in a week. It is not measured 
 
 ## My reading, not his words
 
-Three terms come from the plan's design and not from the option he chose: an item changed after his yes goes back to him, each item is released once, and an added item is not covered. They follow from the word "exact". If he reads it differently, his reading wins.
+These terms come from the plan's design and not from the option he chose: an item changed after his yes goes back to him, each item is released once, an added item is not covered, an uncertain send is not tried again, a yes ends with its day, and an unread network status is refused. The first three follow from the word "exact". The others are the careful reading. If he reads it differently, his reading wins.
 
 ## Rollback
 
