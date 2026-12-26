@@ -54,8 +54,6 @@ const NEVER = [
 ]
 
 export const TEST_FILE = /^scripts\/(?:[A-Za-z0-9_-]+\/)*test-[A-Za-z0-9_-]+\.mjs$/
-/** Every test a fix may not take away, the PowerShell release tests among them. */
-const ANY_TEST = /^scripts\/(?:.*\/)?test-[^/]+\.(?:mjs|ps1)$/i
 
 /**
  * Text shaped like a secret: the public repository's own list, the release
@@ -109,7 +107,8 @@ export function fixWall(files, target = {}) {
     if (fault) refuse(fault)
     if (f.link) refuse('a link or a nested repository stands in place of a file')
     if (f.removed) {
-      if (!fault && ANY_TEST.test(f.path)) refuse('a fix never removes, renames or moves a test')
+      // Taking a file away is Krish's decision (the contract's rule authority.treat-any-purge-deletion). A moved file is one taken away.
+      if (!fault) refuse('a fix never removes, renames or moves a file')
       continue
     }
     if (f.link === null) refuse('whether it is a file or a link could not be read')

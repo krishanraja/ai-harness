@@ -68,7 +68,7 @@ for (const [why, [reason, listed]] of Object.entries({
   'it changes what this program loads': [/helps to judge/, [...SOUND_FIX, { filename: 'scripts/render.mjs', status: 'modified', additions: 1, changes: 1, patch: '@@ -1 +1 @@\n+x' }]],
   'it changes no test': [/no test file/, SOUND_FIX.slice(0, 1)],
   'its test only lost lines': [/no test file/, [SOUND_FIX[0], { ...SOUND_FIX[1], additions: 0, changes: 3, patch: '@@ -1,3 +1 @@\n-a\n-b\n-c' }]],
-  'its test was only renamed': [/removes, renames or moves a test/, [SOUND_FIX[0], { filename: 'scripts/test-new.mjs', previous_filename: 'scripts/test-observe.mjs', status: 'renamed', additions: 0, changes: 0 }]],
+  'its test was only renamed': [/removes, renames or moves a file/, [SOUND_FIX[0], { filename: 'scripts/test-new.mjs', previous_filename: 'scripts/test-observe.mjs', status: 'renamed', additions: 0, changes: 0 }]],
   'its only test is removed': [/no test file/, [SOUND_FIX[0], { filename: 'scripts/test-observe.mjs', status: 'removed', additions: 0, changes: 9 }]],
   'GitHub shows no text for a file': [/could not be read/, [...SOUND_FIX, { filename: 'docs/big.md', status: 'added', additions: 90000, changes: 90000 }]],
   'it adds a secret': [/shaped like a secret/, [...SOUND_FIX, { filename: 'docs/x.md', status: 'added', additions: 1, changes: 1, patch: `@@ -0,0 +1 @@\n+${'ghp_' + 'a'.repeat(36)}` }]],

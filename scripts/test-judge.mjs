@@ -421,7 +421,7 @@ T('a fix with no test, a removed test, a link, unreadable text or a secret is re
   assert(fixWall([]).length === 1 && fixWall([SOUND[0]]).length === 1, 'a fix with no test was let through')
   assert(fixWall([SOUND[0], file('scripts/test-observe.mjs', { removed: true })]).some((b) => /no test file/.test(b.why)), 'a removed test counted as a test')
   assert(fixWall([SOUND[0], file('scripts/test-observe.mjs', { added: '\n ' })]).length === 1, 'a test that gained no line counted as a test')
-  for (const p of ['scripts/test-recall.mjs', 'scripts/steward/test-run-central.mjs', 'scripts/Test-Harness.ps1']) assert(crossed(file(p, { removed: true, added: '' })).join() === p, `${p} was removed beside a sound fix`)
+  for (const p of ['scripts/digest.mjs', 'docs/harness/recall.md', 'scripts/test-recall.mjs', 'scripts/steward/test-run-central.mjs', 'scripts/Test-Harness.ps1']) assert(crossed(file(p, { removed: true, added: '' })).join() === p, `${p} was removed beside a sound fix`)
   assert(crossed(file('scripts/x.mjs', { link: true })).length === 1, 'a link was let through')
   assert(crossed(file('scripts/x.mjs', { link: null })).length === 1, 'a file of an unknown kind was let through')
   assert(crossed(file('docs/x.md', { added: null })).length === 1, 'unreadable text was let through')

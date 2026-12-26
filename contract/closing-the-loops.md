@@ -22,9 +22,10 @@ Anything that comes back a second time gets its cause closed by a check that fai
 
 - internal-auditor may open a pull request here that repairs a fault its own register traces to this repository's machinery. The change may touch files under `scripts/`, their tests and the documents that describe them.
 - It never touches `contract/`, `skills/`, `brain/`, `.github`, a North Star file, a secret, a release record or a deleting migration. A repair that needs one of those is a proposal through its existing proposal lane, or a job for a session.
+- It never removes, renames or moves a file, because taking a file away is Krish's decision under `authority.treat-any-purge-deletion`. It never changes the files that judge or merge it, which `scripts/lib/auditor-fix.mjs` lists.
 - Each such pull request carries the recorded failure as a test that failed before the repair and passes after it.
 - It merges only through `scripts/merge-bot-prs.mjs`, once this repository's checks and its judge panel have passed at that head. The panel must read the code change for these pull requests. Until it does, internal-auditor opens none here.
-- internal-auditor never merges here, and it never approves its own repair.
+- internal-auditor never merges here, and it never approves its own repair. Elsewhere in this repository a commit line that records Krish's ruling can clear a finding of the panel. On these pull requests it clears none, because internal-auditor's fixer writes every commit on the branch. This narrower rule governs there. When the panel is wrong about such a repair, a session makes it in a pull request of its own.
 - Its fixer may run any command, inside a runner that can reach no network address except the AI service and that holds no secret but the Claude sign-in. Nothing leaves that runner except through the fixed finishing step, which refuses a change to any path named above and refuses text shaped like a secret. The rule for that runner lives in internal-auditor's own `AGENTS.md`.
 
 ## 2. His exact words: what may be kept, and where they may be shown
