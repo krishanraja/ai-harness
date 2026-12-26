@@ -1,5 +1,13 @@
 # Cloud session miner
 
+**Narrowed on 2026-12-26.** Asked whether a weekly cloud job may read a sample of
+his work sessions to count corrections nobody recorded, Krish chose "Yes to both"
+(Ruling, Krish, 2026-12-26; `docs/proposals/2026-12-26-closing-the-loops.md`). Live
+capture through the connector stays the route, as below. What changes is that a
+reader is allowed again, as a weekly check on capture and never as the route itself.
+Its terms are in `contract/closing-the-loops.md`, section 3. That job is not built:
+the miner described on this page stays retired, and nothing here runs.
+
 **Retired on 2026-11-13.** Asked whether to set up a weekly Claude scheduled
 task in each of his two Claude accounts or to rule them not required, Krish
 answered: "readers not required". Ruling (Krish, 2026-11-13): the two
