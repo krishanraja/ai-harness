@@ -104,6 +104,15 @@ test('every neighbour the auditor found named by no router is named at its momen
   }
 })
 
+test('a session that cannot report says so, and the routing lists only tools that can connect', () => {
+  // 2026-12-26: one connected tool had never filed a report, and its own note of 11 December says the report tools were not exposed to it; nothing told it to say so.
+  assert.match(routing, /If a report is due and report_activity is not among this connection's tools, say so in one line at the end of your reply/)
+  assert.match(routing, /carry on with the work; never skip a report in silence/)
+  // Ruling (Krish, 2026-12-26): Muse cannot be connected as it does not yet allow custom MCP.
+  assert.doesNotMatch(routing, /\bMuse\b/)
+  assert.match(routing, /Gemini and Antigravity/)
+})
+
 test('the served routing names every production skill, so the pointer never has to', () => {
   const registry = read('state/skill-registry.yaml')
   const block = registry.match(/^production_active:\n((?:  - .+\n)+)/m)
