@@ -5,7 +5,8 @@
 // or with an object:  /compose {"outcome": "...", "venture": "mindmake"}
 // Seen on 2026-12-26: a cloud session with two repositories attached did not find it by name.
 // Started by its file path there, the file loaded and returned its missing-outcome message.
-// No run with an outcome has been made yet, so the first real run is also its first test.
+// A first run with a real outcome was started on 26 December 2026. Its result is not recorded
+// here yet, so treat the script as tried once and not yet proven.
 //
 // It reads and proposes only, and that rests on the rules given to each agent: the agents
 // can reach every connected tool. The session that runs it shows him the plan and files
@@ -54,7 +55,7 @@ const STEP = {
     takes: { type: 'string' },
     gives: { type: 'string' },
     cost: { type: 'string', description: 'From a free estimate or a measured unit cost, with its read date, or "not read"' },
-    needs_his_yes: { type: 'string', description: 'Empty unless this step sends, posts, publishes, uses his cloned voice or face, makes a page public, changes a permission, or spends outside an allocation he approved that week or a standing ruling that names the tool. A subscription with credits left is not an approval' },
+    needs_his_yes: { type: 'string', description: 'Empty unless this step sends, posts, publishes, uses his cloned voice or face, makes a page public, changes a permission, or spends anything. Which of these is already covered is decided by the operating contract, never by this plan. A subscription with credits left is not an approval' },
     proven: { type: 'string', enum: ['confirmed_in_schema', 'unproven_handoff', 'not_checked'] },
   },
   required: ['n', 'place', 'does', 'tool', 'operation', 'takes', 'gives', 'proven'],
