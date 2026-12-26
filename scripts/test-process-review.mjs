@@ -8,9 +8,9 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { conditions, decided, diagnose, heldLine, ownRequests, review, setPolicyValue, typeOfBranch, writePackage, REOPEN_AT } from './process-review.mjs'
-import { renderBody } from './open-changes.mjs'
-import { candidateOf, heldCandidates } from './lib/change-memory.mjs'
+import { conditions, decided, diagnose, heldLine, ownRequests, review, setPolicyValue, typeOfBranch, writePackage } from './process-review.mjs'
+import { basisOf, renderBody } from './open-changes.mjs'
+import { REOPEN_AT, changeHistory, holding, requestOf } from './lib/change-memory.mjs'
 import { checkPackage } from './change-guard.mjs'
 import { loadBudget } from './context-budget.mjs'
 import { parseYaml } from './lib/yaml.mjs'
@@ -104,11 +104,19 @@ const named = request(500, '2026-11-02', '2026-11-02T01:01:32Z', '2026-11-14T10:
 test('a request with its id on record is held even when its week cannot be measured again', diagnose({ policy, today: '2026-12-01', scoreboard: board.slice(4, 6), proposals: named }) === null)
 test('the outcomes the retirement rule counts are unchanged', decided(real).map((p) => `${p.pr}:${p.event}:${p.type}`).join() === '145:expired:consolidation,205:closed:process,339:closed:process,365:closed:process')
 
+const unknownHeld = review({ policy, today: '2026-12-01', scoreboard: [{ week: '2026-W47', computed: '2026-11-22', always_on_delta: 9e9 }, { week: '2026-W48', computed: '2026-11-29', always_on_delta: 1 }], proposals: named }).held[0]
+test('a held request whose earlier size is unknown never promises to come back', /pull request 500 is not on record, so this review will not ask again by itself/.test(heldLine(unknownHeld)) && !/may be asked again/.test(heldLine(unknownHeld)))
+test('a request that recorded its measurement is judged on it, with no week to measure again', diagnose({ policy, today: '2026-12-01', scoreboard: board.slice(4, 6), proposals: named.map((p) => ({ ...p, measured: 12000 })) })?.key === 'always-on-drift' && diagnose({ policy, today: '2026-12-01', scoreboard: board.slice(4, 6), proposals: named.map((p) => ({ ...p, measured: 13000 })) }) === null)
+
 // What the opener writes is what the memory reads.
-const body = renderBody({ title: 'A title', candidate_id: 'process:always-on-drift', type: 'process', why: 'Why.' }, { files: [], delta: 0, evalLines: 0 }, { date: today, expiryDays: 14, proposalPath: 'docs/proposals/x.md' })
-test('the candidate id survives from the opened pull request to the log', candidateOf(body) === 'process:always-on-drift' && candidateOf('no such line') === null && candidateOf(null) === null)
-const asked = (event) => [{ kind: 'change', pr: 9, event: 'opened', branch: 'harness/change-2026-11-01-pattern-x', at: '2026-11-01T00:00:00Z', candidate: 'pattern:0123456789' }, ...(event ? [{ kind: 'change', pr: 9, event, branch: 'harness/change-2026-11-01-pattern-x', at: '2026-11-15T00:00:00Z' }] : [])]
-test('a drafted candidate is held while open, closed or expired, and freed by a merge', [null, 'closed', 'expired'].every((e) => heldCandidates(asked(e)).has('pattern:0123456789')) && heldCandidates(asked('merged')).size === 0)
+const bodyFor = (change, candidates) => renderBody({ title: 'A title', why: 'Why.', ...change }, { files: [], delta: 0, evalLines: 0 }, { date: today, expiryDays: 14, proposalPath: 'docs/proposals/x.md', basis: basisOf(change, candidates) })
+const own = requestOf(bodyFor({ candidate_id: 'process:always-on-drift', type: 'process', evidence_ids: ['scoreboard-2026-W43'], measured: 16103 }))
+test('the id, evidence and measurement survive from the opened pull request to the log', JSON.stringify(own) === JSON.stringify({ candidate: 'process:always-on-drift', evidence: ['scoreboard-2026-W43'], measured: 16103 }))
+const cited = { candidate_id: 'friction:0123456789', type: 'friction', evidence_ids: ['a1'] }
+test('a drafted request is remembered by all the evidence in the brief, not the part the model cited', requestOf(bodyFor(cited, [{ id: 'friction:0123456789', evidence_keys: ['a1', 'b2'], measured: 2 }])).evidence.join() === 'a1,b2' && requestOf(bodyFor(cited, [])).evidence.join() === 'a1')
+test('a body with no candidate, or with text where an id belongs, adds nothing to the log', ['no such line', null].every((b) => !Object.keys(requestOf(b)).length) && !('evidence' in requestOf('- Candidate: `friction:0123456789` (friction)\n- Evidence ids: `some words here`, ``\n- Measurement: many')))
+const steps = (...events) => changeHistory(events.map((event, i) => ({ kind: 'change', pr: 9, event, branch: 'harness/change-2026-11-01-pattern-x', at: `2026-11-0${i + 1}T00:00:00Z` })))
+test('a request is held while open, closed or expired, whatever the order of its rows, and freed by a merge', [['opened'], ['opened', 'closed'], ['opened', 'expired'], ['expired', 'opened']].every((e) => holding(steps(...e), () => true).length === 1) && steps('expired', 'opened')[0].event === 'expired' && holding(steps('opened', 'merged'), () => true).length === 0)
 
 const edited = setPolicyValue(text, 'thresholds.ordinary', 4)
 test('setPolicyValue changes one line and keeps every other byte', edited.split('\n').filter((l, i) => l !== text.split('\n')[i]).length === 1 && parseYaml(edited).thresholds.ordinary === 4)

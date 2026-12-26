@@ -38,16 +38,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadPolicy } from './propose.mjs'
-import { changeHistory, holding } from './lib/change-memory.mjs'
+import { REOPEN_AT, changeHistory, holding } from './lib/change-memory.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const num = (v, d) => (v === undefined || v === null || v === '' ? d : Number(v))
 const jsonl = (p) => (existsSync(p) ? readFileSync(p, 'utf8').split('\n').filter((l) => l.trim()).flatMap((l) => { try { return [JSON.parse(l)] } catch { return [] } }) : [])
 const TYPES = ['ineffective-change', 'inbound-edit', 'ruling-cluster', 'correction-cluster', 'standing-condition', 'canary-failure', 'consolidation', 'friction', 'pattern', 'process']
 const NEVER_RETIRE = new Set(['process', 'ineffective-change'])
-// Another week of the same condition is the evidence already refused. Twice the
-// measurement is a different fact, and worth one more question.
-export const REOPEN_AT = 2
 
 /** The candidate type a change-request branch was opened for. */
 export function typeOfBranch(branch) {
@@ -133,10 +130,11 @@ export function conditions({ scoreboard = [], proposals = [], policy, today }) {
 
 /**
  * This review's own past requests, each with its meaning and the measurement it
- * rested on. Requests opened before the log kept the candidate id are read by
- * running the same rules over what was known on the day they opened, which is
- * why no old row has to be edited. A meaning that cannot be recovered is left
- * out: it can never hold another request back.
+ * rested on. Requests opened before the log kept these are read by running the
+ * same rules over what was known on the day they opened, which is why no old
+ * row has to be edited. A meaning that cannot be recovered is left out: it can
+ * never hold another request back. A measurement that cannot be is null, and
+ * its request is held, because nothing can show that today is stronger.
  */
 export function ownRequests({ scoreboard = [], proposals = [], policy }) {
   return changeHistory(proposals).filter((e) => typeOfBranch(e.branch) === 'process').flatMap((e) => {
@@ -149,8 +147,7 @@ export function ownRequests({ scoreboard = [], proposals = [], policy }) {
     const recorded = e.candidate?.replace(/^process:/, '')
     const then = recorded ? known.find((c) => c.key === recorded) : known[0]
     const key = recorded || then?.key
-    // Named but not measurable again: hold it whatever is measured now.
-    return key ? [{ ...e, key, measured: then ? then.measured : Infinity }] : []
+    return key ? [{ ...e, key, measured: e.measured ?? then?.measured ?? null }] : []
   })
 }
 
@@ -162,8 +159,9 @@ export function review(input) {
     const by = holding(past, (e) => e.key === c.key)
     // An open request waits for its answer. A stronger case does not open a second one beside it.
     const open = by.some((e) => e.event === 'opened')
-    if (!by.length || (!open && c.measured >= REOPEN_AT * Math.max(...by.map((e) => e.measured)))) return { propose: c, held }
-    held.push({ ...c, by: by.map((e) => ({ pr: e.pr, event: e.event })) })
+    const known = by.every((e) => e.measured !== null)
+    if (!by.length || (!open && known && c.measured >= REOPEN_AT * Math.max(...by.map((e) => e.measured)))) return { propose: c, held }
+    held.push({ ...c, by: by.map((e) => ({ pr: e.pr, event: e.event, measured: e.measured })) })
   }
   return { propose: null, held }
 }
@@ -171,7 +169,10 @@ export function review(input) {
 /** One held request in a sentence: what was asked, what became of it, and what would reopen it. */
 export function heldLine({ title, by }) {
   const outcomes = by.map((b) => `Pull request ${b.pr} ${b.event === 'opened' ? 'is still open' : b.event === 'expired' ? 'expired without merging' : 'was closed without merging'}`).join('; ')
-  const next = by.some((b) => b.event === 'opened') ? 'It waits for the open one to be decided.' : `It may be asked again when the measurement behind it is at least ${REOPEN_AT} times what it was.`
+  const unknown = by.filter((b) => b.measured === null).map((b) => b.pr)
+  const next = by.some((b) => b.event === 'opened') ? 'It waits for the open one to be decided.'
+    : unknown.length ? `How large the condition was at pull request ${unknown.join(' and ')} is not on record, so this review will not ask again by itself.`
+    : `It may be asked again when the measurement behind it is at least ${REOPEN_AT} times what it was.`
   return `"${title}" is not proposed again. ${outcomes}. ${next}`
 }
 
@@ -188,7 +189,7 @@ export function writePackage(diag, { root = HARNESS, dir, today }) {
   const to = Array.isArray(diag.edit.to) ? `[${diag.edit.to.join(', ')}]` : diag.edit.to
   writeFileSync(join(pkg, 'change.json'), JSON.stringify({
     slug, type: 'process', candidate_id: `process:${diag.key}`,
-    title: diag.title,
+    title: diag.title, measured: diag.measured,
     why: `${diag.why} The change: ${diag.edit.path} from ${from} to ${to} in contract/learning-policy.yaml.`,
     evidence_ids: diag.evidence,
     alternative_explanations: 'A short run of weeks can be noise: one busy or quiet week moves these numbers. The scoreboard keeps measuring after the change, and the same review can move the value back.',

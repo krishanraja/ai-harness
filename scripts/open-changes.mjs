@@ -32,6 +32,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkPackage } from './change-guard.mjs'
 import { loadPolicy } from './propose.mjs'
+import { requestLines } from './lib/change-memory.mjs'
 import { Gh } from './lib/github.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -83,7 +84,18 @@ export function renderProposal(change, guard, { date }) {
   ].join('\n')
 }
 
-export function renderBody(change, guard, { date, expiryDays, proposalPath }) {
+/**
+ * What the request rests on, for the log to remember. The brief's own list is
+ * used where it has one: the model may cite only some of the records, and the
+ * rest would then look like new evidence a week later.
+ */
+export function basisOf(change, candidates = []) {
+  if (change.type === 'process') return { evidence: change.evidence_ids, measured: change.measured }
+  const c = candidates.find((x) => x.id === change.candidate_id)
+  return c ? { evidence: c.evidence_keys, measured: c.measured } : { evidence: change.evidence_ids }
+}
+
+export function renderBody(change, guard, { date, expiryDays, proposalPath, basis }) {
   return [
     `**${change.title}**`,
     '',
@@ -95,6 +107,7 @@ export function renderBody(change, guard, { date, expiryDays, proposalPath }) {
       `Always-on context: ${guard.delta > 0 ? '+' : ''}${guard.delta} characters`,
       `Eval cases added: ${guard.evalLines}`,
       `Evidence, alternatives, rollback: \`${proposalPath}\``,
+      ...requestLines(basis),
     ]),
     '',
     change.why,
@@ -132,6 +145,8 @@ if (isMain) {
   const token = process.env.FLEET_TOKEN
   if (!dryRun && !local && !token) { console.error('::error::FLEET_TOKEN is not set; a change request cannot be pushed or opened without it.'); process.exit(1) }
   const gh = dryRun || local ? null : new Gh(token)
+  const briefPath = join(HARNESS, 'candidates.json')
+  const candidates = existsSync(briefPath) ? JSON.parse(readFileSync(briefPath, 'utf8')).candidates : []
   const summary = []
   let opened = 0
   for (const pkg of packages(dir)) {
@@ -170,7 +185,7 @@ if (isMain) {
       sh('git', ['push', '--quiet', remote, `HEAD:refs/heads/${branch}`])
       const pr = await gh.openPull('ai-harness', {
         title: `Change request: ${change.title}`.slice(0, 120), head: branch, base: 'main', draft: true,
-        body: renderBody(change, guard, { date, expiryDays, proposalPath }),
+        body: renderBody(change, guard, { date, expiryDays, proposalPath, basis: basisOf(change, candidates) }),
       })
       summary.push(`opened #${pr.number} ${branch}`)
       opened++

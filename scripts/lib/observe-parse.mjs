@@ -19,7 +19,7 @@
  */
 
 import { createHash } from 'node:crypto'
-import { candidateOf } from './change-memory.mjs'
+import { requestOf } from './change-memory.mjs'
 
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex')
 
@@ -260,11 +260,10 @@ export function proposalRows(pulls, knownIds) {
     const hours = pr.created_at && (pr.merged_at || pr.closed_at)
       ? Math.round((Date.parse(pr.merged_at || pr.closed_at) - Date.parse(pr.created_at)) / 36e5)
       : null
-    // What a change request meant, so the learner can tell a repeat from a new one.
-    const candidate = kind === 'change' ? candidateOf(pr.body) : null
     rows.push({
       id: rowId, at, event: state, kind, pr: pr.number, branch: head,
-      ...(candidate ? { candidate } : {}),
+      // What it meant and what it rested on, so the learner can tell a repeat from a new one.
+      ...(kind === 'change' ? requestOf(pr.body) : {}),
       ...(kind === 'proposals' ? { proposal: `docs/proposals/${tag}.md` } : {}),
       ...(hours !== null ? { hours_to_decision: hours } : {}),
       note: 'Recorded by scripts/observe.mjs.',

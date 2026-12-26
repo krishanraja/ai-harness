@@ -177,8 +177,8 @@ const rows = proposalRows(pulls, new Set())
 test('proposal rows cover proposals and change requests only', rows.length === 3)
 test('a merged change records hours to decision', rows.find((r) => r.pr === 130)?.hours_to_decision === 30)
 test('an unmerged change closed as superseded reads as expired', rows.find((r) => r.pr === 131)?.event === 'expired')
-const withBody = proposalRows([{ number: 402, head: { ref: 'harness/change-2026-12-21-process-process-2026-12-21' }, created_at: '2026-12-21T00:00:00Z', body: '**A title**\n\n- Candidate: `process:always-on-drift` (process)\n' }], new Set())
-test('a change request is logged with the candidate it answered', withBody[0]?.candidate === 'process:always-on-drift' && rows.every((r) => !('candidate' in r)))
+const withBody = proposalRows([{ number: 402, head: { ref: 'harness/change-2026-12-21-process-process-2026-12-21' }, created_at: '2026-12-21T00:00:00Z', body: '**A title**\n\n- Candidate: `process:always-on-drift` (process)\n- Evidence ids: `scoreboard-2026-W49`, `scoreboard-2026-W51`\n- Measurement: 12700\n' }], new Set())
+test('a change request is logged with the candidate it answered and what it rested on', withBody[0]?.candidate === 'process:always-on-drift' && withBody[0].evidence.length === 2 && withBody[0].measured === 12700 && rows.every((r) => !('candidate' in r)))
 test('proposal rows are idempotent', proposalRows(pulls, new Set(rows.map((r) => r.id))).length === 0)
 
 // an unread repository
