@@ -2,7 +2,7 @@
 import { join, resolve, relative } from 'node:path'
 import { lstatSync, realpathSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
-import { HARNESS, registry, safeId, isRelease, canarySheet, suites, triggerRecords } from './canary-sheet.mjs'
+import { HARNESS, registry, safeId, safeCaseId, isRelease, canarySheet, suites, triggerRecords } from './canary-sheet.mjs'
 import { allowedOwners, assessCanary, readSurfaceCanary, recordFields } from './canary-evidence.mjs'
 import { HOST_CLOCK, REPORTED, readReceipt, assessDeployment, skillsAggregate } from './deployment-evidence.mjs'
 import { assessHeartbeat, validUtcTime, utcAfter } from './heartbeat-evidence.mjs'
@@ -22,7 +22,7 @@ export function focusCase(sheet, caseId) {
   const active = sheet.cases.find((c) => c.id === caseId)
   const candidates = triggerRecords.filter((c) => c.id === caseId)
   const c = active || (candidates.length === 1 ? candidates[0] : null)
-  if (!c || !safeId(caseId)) throw Object.assign(new Error('Unknown or ambiguous case id.'), { code: 'UNKNOWN_CASE' })
+  if (!c || !safeCaseId(caseId)) throw Object.assign(new Error('Unknown or ambiguous case id.'), { code: 'UNKNOWN_CASE' })
   const expected = allowedOwners(c)
   const declared = candidates.find((item) => item.skill === c.skill)
   return {

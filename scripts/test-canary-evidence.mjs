@@ -52,6 +52,11 @@ for (const [key, owner, trigger, neighbor] of [
 assert.equal(JSON.stringify(sheet), beforeFocus)
 assert.equal(focusCase(sheet, neg).kind, 'negative')
 assert.throws(() => focusCase(sheet, '005'), { code: 'UNKNOWN_CASE' })
+// v2026.12.26.4 put tool-router on the sheet, and its capital ids were refused.
+assert.equal(focusCase({ cases: [] }, 'TP01').skill, 'tool-router')
+for (const bad of ['<b>TP01</b>', 'TP01 x', 'TP01|x', '-TP01', 'T'.repeat(101)]) {
+  assert.throws(() => focusCase({ cases: [{ ...sheet.cases[0], id: bad }] }, bad), { code: 'UNKNOWN_CASE' })
+}
 const unrelated = { issues: [], clients: [{ route: 'failed', name: 'Codex', details: [
   { id, failed: false }, { id: 'strategy-trigger-001', failed: true },
 ] }] }
