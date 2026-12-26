@@ -1,12 +1,12 @@
 # Closing the loops: what his rulings of 26 December 2026 allow
 
-The rule itself is one line in `contract/krish-operating-contract.md`, under Authority (`authority.three-standing-terms-from`). This file holds the terms. They come from four choices Krish made on 26 December 2026 (`docs/proposals/2026-12-26-closing-the-loops.md`). A session wrote the options and he chose them.
+The rule itself is one line in `contract/krish-operating-contract.md`, under Authority (`authority.three-standing-terms-from`). This file holds the terms. They come from four choices Krish made on 26 December 2026 (`docs/proposals/2026-12-26-closing-the-loops.md`). A session wrote the options and he chose them. Section 5 rests on a later choice of the same day, which it names.
 
 **These terms are limits.** Each one says what a part may do once it exists. A term permits nothing until the part that enforces it is built and its own tests pass, and until then the older rule holds. The table at the foot says where each part stands.
 
 **The approval wall stands.** `authority.never-publish-post-send` and `authority.treat-approval-as-a` apply to everything in this file. Every send, post, publication, payment, deletion and change of permission still needs his yes. Sections 1 and 2 each describe one narrow exception that he approved by ruling on 26 December 2026, and each says exactly what it covers.
 
-## The rule behind all four
+## The rule behind all of them
 
 Anything that comes back a second time gets its cause closed by a check that failed before the repair and passes after it. The project that made the repair never marks its own work.
 
@@ -54,6 +54,16 @@ Anything that comes back a second time gets its cause closed by a check that fai
 - Such a proposal is the only thing these terms may add to his list, and one at a time.
 - A guess never chooses what he is shown, never ranks work and never answers for him.
 
+## 5. Checking a line that claims his ruling
+
+**What he chose.** On the evening of 26 December 2026 he was asked what a session should do when the judge panel blocks something he has already chosen, and he picked the option "Record it, then build the check". It is the second row of the table under "What he chose" in `docs/proposals/2026-12-26-closing-the-loops-amended.md`, where it also stands as a ruling line. The first record of that day was written before he was asked and does not hold it.
+
+**What the session that built the check decided.** The check serves `authority.treat-approval-as-a` and replaces nothing in it: his approval is what he typed or chose, and a ruling line on a commit is only a session's record of it.
+
+- A line that no session has checked still clears a finding of the judge panel, as before, and the panel's report says that it is unchecked.
+- A line that a different session checked against the session it came from, without finding the words, records no approval. It clears nothing from then on.
+- A session never checks a line it wrote. What is recorded is the verdict and never his words.
+
 ## What none of this changes
 
 No North Star, target or date changes. The taste rules stay as they are: his approved taste shapes how work is made and is not used to choose a subject.
@@ -66,7 +76,8 @@ A row that this repository can check for itself carries the day it was last chec
 |---|---|---|---|
 | A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs`, `scripts/lib/recall.mjs`, `scripts/test-recall.mjs`, `evals/recall-cases.jsonl` and the guide `docs/harness/recall.md`, all in this repository |
 | The judge panel reads the code of a fix that internal-auditor opens | built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
-| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
+| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/lib/inside-repository.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
+| The check of a ruling line against the session it came from | built | 2026-12-26 | `scripts/ruling-check.mjs`, `scripts/lib/ruling-check.mjs`, `scripts/lib/inside-repository.mjs`, `scripts/test-ruling-check.mjs`, the record `state/ruling-attestations.jsonl` and the guide `docs/harness/ruling-check.md`, all in this repository. The guide says where to read whether any line has been checked |
 | The weekly sample job itself | read elsewhere | not checked here | `docs/harness/cloud-session-miner.md` says where |
 | The sealed runner, and this repository as a target of the fix queue | read elsewhere | not checked here | internal-auditor's `AGENTS.md`, rule 2 and its fix queue section |
 | His exact words kept and shown back | read elsewhere | not checked here | Control Center's own documents |

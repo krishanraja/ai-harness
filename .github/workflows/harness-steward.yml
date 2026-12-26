@@ -73,6 +73,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+        # The whole history: a reading of a ruling line is held against the commit
+        # the line came from, however old it is.
+        with:
+          fetch-depth: 0
 
       # The docs steward's fleet manifest is docs/steward/fleet.json in this
       # repository (moved from control-center on 2026-10-15, when it went
@@ -247,6 +251,20 @@ jobs:
       # zero that never means that nothing was read.
       - name: The weekly session sample keeps its terms
         run: node scripts/test-session-sample.mjs
+
+      # The ruling lines on commits, checked against the session each came from:
+      # none of his words, no session marks its own line, an empty record reads
+      # as not checked, and a line that was not found overrules nothing.
+      - name: The check on ruling lines keeps its terms
+        run: node scripts/test-ruling-check.mjs
+
+      # The merge is compared with its base, so a change cannot remove a reading
+      # it dislikes, bring a ruling line and its own proof together, or add a
+      # reading that names another writer or commit than git does.
+      - name: The record of checked ruling lines only gains rows that git agrees with
+        if: github.event_name == 'pull_request'
+        run: node scripts/ruling-check.mjs --check --base HEAD^1 --head HEAD
+
       # The table of what is built in contract/closing-the-loops.md. It fails
       # when a row says a part is not built after the part exists, or the
       # other way round, and when a first row is removed from its history.
