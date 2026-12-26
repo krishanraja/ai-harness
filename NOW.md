@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- Krish ruled on 26 December 2026 that one approval of a day's exact batch releases every post, pitch from Jonny's box and cold email in it, each with a receipt, and never one to anyone inside his own network. The rule is in the operating contract, the routing contract and the paragraph every repository carries. (2026-12-26)
 - The revenue desk skill, which finds where a venture's money is stuck, has been tested and corrected but is still a candidate, so get_skill does not serve it. It chose the right requests in all 33 routing cases and passed 26 of 27 behaviour cases, against 9 of 27 with no skill. (2026-12-26)
 - The standing rules that told sessions to stop, pause or shrink building are gone, and so is the return protocol, on what Krish typed on 26 December 2026. A number that is behind still goes first in every session; nothing else is paused for it. (2026-12-26)
 - Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries. (2026-12-25)
@@ -56,7 +57,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish either names the skill for admission before its first two-week test has been scored, or waits for that score.
+- Next (2026-12-26): Control Center builds the route that enforces every term of the rule; until it exists, nothing may be sent as a batch.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
