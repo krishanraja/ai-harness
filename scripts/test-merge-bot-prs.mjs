@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
-import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, SELF_CHECK, targets } from './merge-bot-prs.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingOnKrish, SELF_CHECK, targets } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -43,6 +43,13 @@ assert.equal(sessionPlan({ mergeable: 'clean', head: 'h2', reviews: [{ user: 'a'
 assert.equal(sessionPlan({ mergeable: 'clean', head: 'h2', reviews: [{ user: 'a', state: 'CHANGES_REQUESTED', commit_id: 'h2' }, { user: 'a', state: 'COMMENTED', commit_id: 'h2' }] }).action, 'hold', 'a comment does not withdraw an ask')
 assert.equal(kindOf({ ...pr('harness/canon-sync'), user: { login: 'someone-else' } }, 'x', OWNER), 'person', 'only the fleet owner opens bot pull requests')
 assert.equal(kindOf({ ...pr('harness/canon-sync'), head: { ref: 'harness/canon-sync', repo: { full_name: 'fork/x' } } }, 'x', OWNER), 'person', 'a fork is never a bot pull request')
+
+// A code fix by internal-auditor never merges while the panel does not read it. Its proposals still do.
+assert.match(sessionPlan({ mergeable: 'clean', head: 'h', ref: 'auditor/fix-7' }).reason, /judge panel does not read it/)
+assert.equal(sessionPlan({ mergeable: 'behind', head: 'h', ref: 'auditor/fix-internal-auditor-7' }).action, 'hold', 'nor is its branch updated')
+for (const ref of ['auditor/2026-12-20-blind-spot', 'claude/auditor/fix-7', undefined]) assert.equal(sessionPlan({ mergeable: 'clean', head: 'h', ref }).action, 'merge', `${ref} is no code fix by internal-auditor`)
+// internal-auditor opens fixes here once it reads this text on main, so the text and the refusal never stand together.
+assert.ok(!readFileSync(join(HARNESS, 'scripts/judge.mjs'), 'utf8').includes('auditor-fix-code-is-judged'), 'while the merger refuses these fixes, scripts/judge.mjs must not say that they are judged')
 
 const run = (name, conclusion, status = 'completed') => ({ name, status, conclusion })
 assert.equal(checksGreen({ runs: [run('closeout', 'success'), run('typecheck', 'skipped')], statuses: { vercel: 'success' } }, ['closeout']).green, true)
@@ -289,6 +296,18 @@ assert.deepEqual(orphanPlan({ orphans: ['steward/2026-10-25', 'steward/2026-10-2
   await stuck.repo(heartside)
   await stuck.drain(0)
   assert.equal(stuck.awaiting.length, 1, 'no time, no waiting')
+}
+
+// Every check green, the judge among them because its job skipped the panel: a code fix by internal-auditor is still held, and a session's pull request beside it merges.
+{
+  const green = { runs: SESSION_CHECKS.map((n) => run(n, 'success')) }
+  const pulls = { 'ai-harness': [open('ai-harness', 70, 'auditor/fix-7'), open('ai-harness', 71, 'claude/work')] }
+  const gh = fakeGh({ pulls, checks: { 'ai-harness:head70': green, 'ai-harness:head71': green } })
+  const r = new BotPrs(gh, { fleet, now: NOW }); await r.repo(harness)
+  assert.deepEqual(gh.calls.filter((c) => c[0] === 'merge').map((c) => c[2]), [71])
+  assert.match(r.waiting.find((w) => w.number === 70).held, /judge panel does not read it/)
+  const digest = waitingBlocker((await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })).filter((w) => w.number === 70))
+  assert.match(digest.detail, /held: .*judge panel does not read it/, 'the digest never calls it ready')
 }
 
 {
