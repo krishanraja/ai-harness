@@ -64,7 +64,7 @@ A row that this repository can check for itself carries the day it was last chec
 | Part | State | Last checked | Where its state is read |
 |---|---|---|---|
 | A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs`, `scripts/lib/recall.mjs`, `scripts/test-recall.mjs`, `evals/recall-cases.jsonl` and the guide `docs/harness/recall.md`, all in this repository |
-| The judge panel reads the code of a fix that internal-auditor opens | not built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
+| The judge panel reads the code of a fix that internal-auditor opens | built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
 | The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
 | The weekly sample job itself | read elsewhere | not checked here | `docs/harness/cloud-session-miner.md` says where |
 | The sealed runner, and this repository as a target of the fix queue | read elsewhere | not checked here | internal-auditor's `AGENTS.md`, rule 2 and its fix queue section |
@@ -84,3 +84,4 @@ These are the rows as they were first written on 26 December 2026, each closed o
 | His exact words kept and shown back | Not built | 2026-12-26, replaced by the row above that names where its state is read |
 | The weekly sample of work sessions | Not built. `docs/harness/cloud-session-miner.md` said what was retired and what this replaces | 2026-12-26, replaced by the two rows above on the count and on the job |
 | Sealed guesses and their scores | Not built. The record held no verdict on 26 December 2026 | 2026-12-26, replaced by the row above that names where its state is read |
+| The judge panel reads the code of a fix that internal-auditor opens | Not built. The judge job started the panel for `contract/`, `skills/` and `brain/` alone | 2026-12-26, replaced by the row above on the panel |

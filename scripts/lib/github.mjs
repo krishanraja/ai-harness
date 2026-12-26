@@ -183,15 +183,20 @@ export class Gh {
     return this.req('GET', `/repos/${this.owner}/${repo}/pulls/${number}`)
   }
 
-  /** The paths a pull request changes, paged. */
-  async pullFiles(repo, number) {
+  /** The files a pull request changes, paged, as GitHub returns them: name, old name, status and patch. */
+  async pullChanges(repo, number) {
     const out = []
     for (let page = 1; page <= 30; page++) {
       const r = await this.req('GET', `/repos/${this.owner}/${repo}/pulls/${number}/files?per_page=100&page=${page}`)
-      out.push(...r.map((f) => f.filename))
+      out.push(...r)
       if (r.length < 100) break
     }
     return out
+  }
+
+  /** The paths a pull request changes. */
+  async pullFiles(repo, number) {
+    return (await this.pullChanges(repo, number)).map((f) => f.filename)
   }
 
   /** The full message of a branch's head commit. */

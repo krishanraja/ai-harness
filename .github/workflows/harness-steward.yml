@@ -813,10 +813,14 @@ jobs:
 
       - name: Does this change touch the canon
         id: scope
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           set -euo pipefail
           BASE="${{ github.event.pull_request.base.sha || 'HEAD~1' }}"
-          if git diff --quiet "$BASE"...HEAD -- contract/ skills/ brain/; then
+          # A code fix by internal-auditor is always judged. An outsider can choose a branch name, so it is only ever
+          # read from the environment.
+          if [[ "${HEAD_REF:-}" != auditor/fix-* ]] && git diff --quiet "$BASE"...HEAD -- contract/ skills/ brain/; then
             echo "touched=false" >> "$GITHUB_OUTPUT"
             echo "No change to contract/, skills/ or brain/. The panel has nothing to compare." >> "$GITHUB_STEP_SUMMARY"
           else

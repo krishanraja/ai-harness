@@ -1,0 +1,80 @@
+# The code-fix bench.
+#
+# Used only for a pull request whose branch starts with auditor/fix-, which is
+# a repair of this repository's own machinery opened by internal-auditor. The
+# technical and personal benches judge the canon and are not used there,
+# because such a repair may change no canon file.
+#
+# Its source is the canon itself: the terms Krish set on 26 December 2026 and
+# the writing rule every session loads. Each criterion names the file its quote
+# is taken from, and scripts/test-judge.mjs fails when that file stops saying
+# it. scripts/lib/auditor-fix.mjs has already refused every fix that touches a
+# file it may not touch, so no criterion here repeats that.
+#
+# It compares, it does not score, and it must dissent, like the other two.
+
+schema_version: 1
+bench: code-fix
+source: contract/closing-the-loops.md
+source_status: current
+reads: code
+
+criteria:
+  - id: recorded-failure-tested
+    blocking: true
+    from: contract/closing-the-loops.md
+    quote: >
+      Each such pull request carries the recorded failure as a test that failed
+      before the repair and passes after it.
+    test: >
+      Read the test this change adds or alters, then the code before the change.
+      Would that test fail on the old code and pass on the new code, for the
+      reason the repair gives? A test that would have passed before, that checks
+      a copy of the code inside itself, or that only checks that a text is
+      present regresses this. Name the test file.
+
+  - id: no-check-weakened
+    blocking: true
+    from: contract/closing-the-loops.md
+    quote: >
+      The project that made the repair never marks its own work.
+    test: >
+      Does the change remove, skip or loosen a check that existed before it? A
+      deleted case, a wider pattern, a higher limit, a swallowed error, an exit
+      code that turned to 0 or a failure that became a warning each regress
+      this, even when the change also adds a new test. Name the file.
+
+  - id: inside-its-ticket
+    blocking: true
+    from: contract/closing-the-loops.md
+    quote: >
+      internal-auditor may open a pull request here that repairs a fault its own
+      register traces to this repository's machinery.
+    test: >
+      The ticket is private, so take the fault from the test and from the commit
+      messages. Does every changed file serve that one fault? A second repair, a
+      new feature or a change of behaviour that the fault does not need
+      regresses this. When the fault cannot be told from what you are shown, say
+      so as a dissent.
+
+  - id: smallest-repair
+    blocking: false
+    from: contract/closing-the-loops.md
+    quote: >
+      Anything that comes back a second time gets its cause closed by a check
+      that failed before the repair and passes after it.
+    test: >
+      Is this the smallest change that closes the cause? Name the lines that
+      could be left out with the test still passing. Renaming, reformatting and
+      tidying beside the repair regress this.
+
+  - id: plain-words
+    blocking: false
+    from: contract/templates/canon-who-krish.md
+    quote: >
+      Write every sentence a person will read so that someone who has never met
+      him or seen the project understands it by itself
+    test: >
+      Read the comments, the messages a program prints and the documents this
+      change adds. Is each one a whole sentence that says what the thing is? A
+      code name, shorthand or a clever line regresses this.
