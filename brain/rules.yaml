@@ -3762,12 +3762,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "23fbbc0055d5"
+    text_sha: "1b4fcbc31d31"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
-      sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "4C2D5E76E1ADF7AE98B9AD0FF5B474885A1F739D03EE245F866A73831ECA26DA"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3789,6 +3789,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-04-powershell-only.md"
+      - text_sha: "23fbbc0055d5"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
+          sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
     status: live
   - id: krish-principles.stability-tags
     file: skills/krish-principles/SKILL.md
