@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- Krish chose on 26 December 2026 to wait before admitting the revenue desk skill, which finds where a venture's money is stuck, until its first fourteen-day test has been scored. Until then it stays a switched-off candidate, and no growth engine may use it. (2026-12-26)
 - The contracts now say what every growth engine must do in two places: put a forecast beside its number, and start its opening line with the age when the reading is old. No engine uses them yet. (2026-12-26)
 - Krish ruled on 26 December 2026 that one approval of a day's exact batch releases every post, pitch from Jonny's box and cold email in it, each with a receipt, and never one to anyone inside his own network. The rule is in the operating contract, the routing contract and the paragraph every repository carries. (2026-12-26)
 - The revenue desk skill, which finds where a venture's money is stuck, has been tested and corrected but is still a candidate, so get_skill does not serve it. It chose the right requests in all 33 routing cases and passed 26 of 27 behaviour cases, against 9 of 27 with no skill. (2026-12-26)
@@ -58,7 +59,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Control Center adds the fields for both to its engine protocol, so that the engines can build them.
+- Next (2026-12-26): Score the revenue desk skill's first fourteen-day test once the strategist holds an approved play, then ask Krish whether to admit it.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
