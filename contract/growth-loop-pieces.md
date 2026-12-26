@@ -24,9 +24,15 @@ A reading says where a number is. It does not say whether the present way of wor
 
 ## 2. An alarm when a reading is old
 
-A number read last week looks the same on a page as one read this morning. The urgency table in `contract/north-star-metric.md` sets the age at which a reading counts as old. This section sets only what an engine does then.
+A number read last week looks the same on a page as one read this morning. This section sets when an engine must say so, and what it does then.
 
-- The report still opens with the one line that rule 1 of the Engines section asks for. That line now starts with the age: "This reading is 8 days old: X of Y, U4, short by Z."
+- **The limit is 7 days**, the same age as in the urgency table of `contract/north-star-metric.md`. An engine may set a shorter one.
+- **An engine whose number takes longer than a week to measure or to settle may set a longer limit**, as Control Center's protocol allows. It writes that limit and the reason in its own repository. An engine that measures once a fortnight uses 15 days, the age at which the protocol calls a fortnightly engine late.
+- **A longer limit changes only this alarm.** The urgency table still counts a reading more than 7 days old as U4, for every engine.
+
+When a reading is past its limit:
+
+- The report still opens with the one line that rule 1 of the Engines section asks for. That line now starts with the age: "This reading is 8 days old: X of Y, U4, short by Z" (for an engine with the 7-day limit).
 - It then names the source that stopped, who can restore it, and the one step that does.
 - The old number may still be shown, with its date. It is never shown as today's, never used to say that a week was won or lost, and never the basis of a forecast.
 - Re-reading the number is the engine's first job that day, and its other work carries on after it. It reaches Krish only when the step that restores it is his alone.
