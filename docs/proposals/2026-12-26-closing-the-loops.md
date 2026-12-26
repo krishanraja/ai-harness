@@ -85,30 +85,6 @@ Nothing else changes here in this pull request. The search itself (`scripts/reca
 - That a venture's sessions never see what he said for another venture, and that nothing is kept from a personal project's lane, follow the walls his taste rules and activity rules already keep. He was asked about private and family sessions only.
 - That words count as his only when he typed them or chose them is the session's term. It comes from the study's finding that any session can write a line that claims to be his ruling.
 
-## After the judge panel's two readings
-
-The judge panel read these terms twice on 26 December 2026. The first version merged because its commit carried his ruling lines. A first rewording was then blocked and withdrawn. This is what each reading said and what the terms say now.
-
-| What the panel said | Which reading | What the terms say now |
-|---|---|---|
-| The contract line repeated the approval wall in other words | First | The line points at the walls of its own section and does not reword them |
-| Taking the wall sentence away weakened it at the place where an exception is described | Second | `contract/closing-the-loops.md` names the two wall rules by their ids near its head and says they apply to everything in it |
-| The table of what was built was a snapshot that would be read as current long after it was wrong | First | The table is back, each row with the day it was last checked, and `scripts/test-loops-state.mjs` fails when a row this repository can check stops being true |
-| Removing the table erased history, and hid what was not built | Second | The first rows are kept under History, each with the day it stopped being true |
-| The rule was recorded as live while its text said nothing was live | First | The text says the terms are limits, and that each permits nothing until its part is built |
-| internal-auditor's pull requests merging here opposed two live rules without naming them | Second | Section 1 names `authority.never-publish-post-send`, which already approves that class of merge in advance, and says `authority.drafts-may-be-created` is untouched |
-| Keeping his exact words is a write to an outside system that the wall covers | Both | Section 2 says so, and describes it as one narrow exception he approved, with what it covers and what it does not |
-| The goal of one venture does not belong in a contract every venture reads | Second | The goal is named in this record and not in the contract file |
-| internal-auditor was let in before the panel reads code | First | The contract says it opens no pull request here until the panel reads the code change for those pull requests |
-| Every new loop still ends on him | First | A proposal to move a kind of decision up the ladder is the only thing these terms may add to his list, one at a time |
-
-It serves his goal "Mindmake runs from day to day without him". On 25 December 2026 he chose four jobs to come off him once an AI passes a test on each, and one of them is running his AI system. The seven parts are that test. This is his own system doing its own work, and nothing here is offered for sale.
-
-Two things stay open and are his to decide.
-
-- The panel's own criterion on approval fails any exception to the wall whatever its reason, and is meant to be cleared only by his ruling on the commit. His four choices were recorded once, on the commit that first wrote these terms, and this correction carries no ruling line of its own. If the panel blocks it on that criterion, the block is reported to him and the session does not overrule it. The panel cannot check today that a ruling line holds words he chose. Section 2 sets the term that would let it check, and part 3 of the plan builds it.
-- The panel's criterion on unasked building still asks for a paying leader's request in writing, where he asked for this himself. Whether a recorded request of his own counts as the asker is a question for him, and this change does not alter the criterion.
-
 ## Rollback
 
 Revert the commit. The ruling of 13 November 2026 then reads as before, internal-auditor's lanes stay as they are, and nothing built under these terms may run until he rules again.

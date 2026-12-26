@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * The table "Where each part stands" in contract/closing-the-loops.md is held
+ * The table "Where each term stands" in contract/closing-the-loops.md is held
  * to what this repository can see for itself. A row that says a part is not
  * built fails here once the part exists, and a row that says it is built fails
  * when it does not. A row this repository cannot check must say where its
- * state is read. The first rows of 26 December 2026 must stay in the history,
+ * state is read and must claim no date. The first rows of 26 December 2026 must stay in the history,
  * each with the day it stopped being true. No network and no model.
  */
 
@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const FILE = 'contract/closing-the-loops.md'
 export const STATES = ['built', 'not built', 'read elsewhere']
+export const NOT_CHECKED = 'not checked here'
 
 /** What this repository can check for itself: the start of a row's first cell, and whether the part exists. */
 export const CHECKS = [
@@ -38,11 +39,13 @@ const rowsUnder = (text, heading) => {
 /** Every fault in the table, as plain sentences. An empty list means the table is true as far as this repository can tell. */
 export function faults(text, root = HARNESS) {
   const out = []
-  const rows = rowsUnder(text, '## Where each part stands')
-  if (!rows || !rows.length) return ['The table "Where each part stands" is missing or empty.']
+  const rows = rowsUnder(text, '## Where each term stands')
+  if (!rows || !rows.length) return ['The table "Where each term stands" is missing or empty.']
   for (const [part, state, checked, where] of rows) {
     if (!STATES.includes(state)) out.push(`"${part}" has the state "${state}", which is none of: ${STATES.join(', ')}.`)
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(checked || '')) out.push(`"${part}" does not say the day it was last checked.`)
+    // A row this repository cannot check must not claim a date: a date nobody re-checks is read as current for ever.
+    if (state === 'read elsewhere') { if (checked !== NOT_CHECKED) out.push(`"${part}" is read elsewhere, so its date must say "${NOT_CHECKED}".`) }
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(checked || '')) out.push(`"${part}" does not say the day it was last checked.`)
     if (!where) out.push(`"${part}" does not say where its state is read.`)
   }
   for (const check of CHECKS) {
@@ -73,9 +76,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const flip = (t, part) => t.split('\n').map((l) => (l.startsWith(`| ${part}`) ? (l.includes('| not built |') ? l.replace('| not built |', '| built |') : l.replace('| built |', '| not built |')) : l)).join('\n')
   for (const check of CHECKS) test(`a wrong state for "${check.part}" is found`, faults(flip(text, check.part)).some((f) => f.includes(check.part)))
   test('a row with no date is found', faults(text.replace(/\| built \| \d{4}-\d{2}-\d{2} \|/, '| built | soon |')).some((f) => f.includes('last checked')))
+  test('a date claimed for a row this repository cannot check is found', faults(text.replace('| read elsewhere | not checked here |', '| read elsewhere | 2026-12-26 |')).some((f) => f.includes('read elsewhere, so its date')))
   test('a state that is not one of the three is found', faults(text.replace('| read elsewhere |', '| probably |')).some((f) => f.includes('none of')))
   test('a first row removed from the history is found', faults(text.split('\n').filter((l) => !l.startsWith('| The sealed runner | Not built')).join('\n')).some((f) => f.includes('lost the first row')))
-  test('a missing table is found', faults(text.replace('## Where each part stands', '## Somewhere else')).length > 0)
+  test('a missing table is found', faults(text.replace('## Where each term stands', '## Somewhere else')).length > 0)
   console.log(failed ? `LOOPS STATE FAILED: ${failed} of ${passed + failed}` : 'LOOPS STATE OK')
   process.exit(failed ? 1 : 0)
 }
