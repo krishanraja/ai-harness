@@ -2,6 +2,8 @@
 
 Status: proposed text for all growth engines, admitted when this change merges after the judge panel passes it. Control Center and each engine then build it in their own repositories.
 
+Superseded in part on 26 December 2026: this page describes the age limit as more than 7 days for every engine. `docs/proposals/2026-12-26-old-reading-limit.md` now governs that limit. Everything else here stands.
+
 ## Who asked
 
 On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." The planning session wrote that plan and proposed these two pieces in it, as row AH2.

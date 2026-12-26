@@ -26,9 +26,9 @@ A reading says where a number is. It does not say whether the present way of wor
 
 A number read last week looks the same on a page as one read this morning. This section sets when an engine must say so, and what it does then.
 
-- **The limit is 7 days**, the same age as in the urgency table of `contract/north-star-metric.md`. An engine may set a shorter one.
-- **An engine whose number takes longer than a week to measure or to settle may set a longer limit**, as Control Center's protocol allows. It writes that limit and the reason in its own repository. An engine that measures once a fortnight uses 15 days, the age at which the protocol calls a fortnightly engine late.
-- **A longer limit changes only this alarm.** The urgency table still counts a reading more than 7 days old as U4, for every engine.
+- **The limit is the age at which the urgency table in `contract/north-star-metric.md` calls a reading old.** An engine may set a shorter one.
+- **An engine whose number takes longer than a week to measure or to settle may set a longer limit**, as Control Center's protocol allows (version 1.62.0, read on 26 December 2026). It writes that limit and the reason in its own repository. An engine that measures once a fortnight uses 15 days, the age at which that version calls a fortnightly engine late.
+- **A longer limit changes only this alarm.** The urgency table applies unchanged to every engine.
 
 When a reading is past its limit:
 
