@@ -67,13 +67,13 @@ export function splitToolTag(quote) {
   return m ? { tool: m[1], text: String(quote).slice(m[0].length) } : { tool: null, text: String(quote) }
 }
 
-/** Ledger rows and decisions as one list of searchable records, oldest first. Pure. */
-export function documents(rows, decisions = []) {
+/** Ledger rows and decisions as one list of searchable records, oldest first. `classes` are the kinds of ledger row to include. Pure. */
+export function documents(rows, decisions = [], classes = CLASSES) {
   const docs = []
   const rulings = new Map()
   for (const r of rows) {
     // The taste ledger's weekly rows are counts under a slug, with no words of his in them.
-    if (!CLASSES.includes(r.class) || String(r.evidence || '').startsWith(TASTE_PREFIX)) continue
+    if (!classes.includes(r.class) || String(r.evidence || '').startsWith(TASTE_PREFIX)) continue
     const parts = r.class === 'ruling' ? splitLegacyQuote(r.quote) : [{ quote: r.quote, dated: null }]
     for (const part of parts) {
       const { tool, text } = splitToolTag(part.quote)
@@ -101,10 +101,10 @@ export function documents(rows, decisions = []) {
   return docs.sort((a, b) => a.dated.localeCompare(b.dated))
 }
 
-export function loadDocuments(root) {
+export function loadDocuments(root, classes = CLASSES) {
   const path = join(root, 'brain/decisions.jsonl')
   const decisions = existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)) : []
-  return documents(loadLedger(root), decisions)
+  return documents(loadLedger(root), decisions, classes)
 }
 
 /** The repository a filter means, under the name the records use, or null when no record names it. */

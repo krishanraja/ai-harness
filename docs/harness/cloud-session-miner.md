@@ -5,8 +5,18 @@ his work sessions to count corrections nobody recorded, Krish chose "Yes to both
 (Ruling, Krish, 2026-12-26; `docs/proposals/2026-12-26-closing-the-loops.md`). Live
 capture through the connector stays the route, as below. What changes is that a
 reader is allowed again, as a weekly check on capture and never as the route itself.
-Its terms are in `contract/closing-the-loops.md`, section 3. That job is not built:
-the miner described on this page stays retired, and nothing here runs.
+Its terms are in `contract/closing-the-loops.md`, section 3, and the part that keeps
+them is `scripts/session-sample.mjs` ([guide](session-sample.md)). It is a different
+job from the miner described on this page, which stays retired.
+
+**Where the state of the weekly count is read.** This page does not say whether the
+job runs, because a sentence here would go on saying it after it stopped being true.
+Read it in the Claude account the job belongs to: list that account's scheduled tasks
+(`list_triggers`) and look for "Weekly count of unrecorded corrections". If no such
+task is listed, no job runs. If one is, its `last_run` says when it last fired and
+names the session, and the last reply in that session holds the numbers. A run
+marked as succeeded can mean only that the session was woken, so the reply is the
+proof.
 
 **Retired on 2026-11-13.** Asked whether to set up a weekly Claude scheduled
 task in each of his two Claude accounts or to rule them not required, Krish

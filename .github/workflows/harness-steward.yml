@@ -242,6 +242,17 @@ jobs:
       - name: The search over past rulings still finds them and labels whose words they are
         run: node scripts/test-recall.mjs
 
+      # The weekly count of corrections nobody recorded: only work sessions,
+      # none of his exact words, nothing written inside a repository, and a
+      # zero that never means that nothing was read.
+      - name: The weekly session sample keeps its terms
+        run: node scripts/test-session-sample.mjs
+      # The table of what is built in contract/closing-the-loops.md. It fails
+      # when a row says a part is not built after the part exists, or the
+      # other way round, and when a first row is removed from its history.
+      - name: The table of what is built under the terms of 26 December still tells the truth
+        run: node scripts/test-loops-state.mjs
+
       # The deterministic gate between the model's drafts and a branch. Each
       # refusal it promises is a case: rulings, URLs, em dashes, hidden text,
       # loop-governing skills, adapters, new files, unjustified always-on growth.

@@ -57,7 +57,8 @@
  * the head it checked when it is not a draft, has no conflict, no review
  * asks for changes on that head, no hold label (keep, do-not-merge or wip,
  * which stop every kind above too), and every check finished green with
- * closeout, the validation build and the judge panel among them. GitHub
+ * closeout, the validation build and the judge panel among them. A code fix
+ * by internal-auditor is the exception and is held (see unreadFix). GitHub
  * writes the squash body from the commits, so each Ruling line survives.
  *
  * Every other open pull request is listed, with its age and state, as what
@@ -93,6 +94,16 @@ export const SESSION_CHECKS = ['closeout', 'validate-and-repeat-build', 'judge']
 // A label a person puts on to hold a pull request. The operating contract says a held one never merges itself, and
 // internal-auditor's central merger reads the same three.
 export const HOLD_LABELS = ['keep', 'do-not-merge', 'wip']
+/**
+ * Why a code fix by internal-auditor is never merged yet, or null for any other
+ * branch. The terms (contract/closing-the-loops.md, section 1) let one merge
+ * only when the panel has read the code. The judge job starts the panel for
+ * contract/, skills/ and brain/ alone, so on such a fix the `judge` check is
+ * green with nothing read. This comes out in the change that makes the panel
+ * read these fixes. Its proposals use other branch names and are not affected.
+ */
+export const AUDITOR_FIX = 'auditor/fix-'
+export const unreadFix = (ref) => (String(ref || '').startsWith(AUDITOR_FIX) ? 'a code fix by internal-auditor, and the judge panel does not read it yet' : null)
 export const heldBy = (pr) => (pr.labels || []).map((l) => String(l.name || '').toLowerCase()).find((l) => HOLD_LABELS.includes(l)) || null
 
 /** Which lifecycle a pull request belongs to. Pure. */
@@ -156,7 +167,8 @@ export function machinePlan({ files, mergeable, newer }) {
  * asking for changes holds it only while it stands on the current head: a
  * judge panel review on an earlier head was answered by the push after it.
  */
-export function sessionPlan({ draft, mergeable, reviews = [], head }) {
+export function sessionPlan({ draft, mergeable, reviews = [], head, ref }) {
+  if (unreadFix(ref)) return { action: 'hold', reason: unreadFix(ref) }
   if (draft) return { action: 'hold', reason: 'draft' }
   const latest = new Map()
   for (const r of reviews) if (r.state !== 'COMMENTED') latest.set(r.user, r)
@@ -266,6 +278,7 @@ export class BotPrs {
       repo, number: pr.number, title: pr.title, url: pr.html_url, kind,
       age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft,
       mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: state.pending.length > 0,
+      ...(kind === 'session' && unreadFix(pr.head.ref) ? { held: unreadFix(pr.head.ref) } : {}),
     })
   }
 
@@ -322,7 +335,7 @@ export class BotPrs {
 
   async session(repo, listed) {
     const pr = await this.gh.getPull(repo, listed.number)
-    const plan = sessionPlan({ draft: !!pr.draft, mergeable: pr.mergeable_state, reviews: await this.gh.pullReviews(repo, pr.number), head: pr.head.sha })
+    const plan = sessionPlan({ draft: !!pr.draft, mergeable: pr.mergeable_state, reviews: await this.gh.pullReviews(repo, pr.number), head: pr.head.sha, ref: pr.head.ref })
     if (plan.action === 'hold') { this.waiting.push({ repo, number: pr.number, title: pr.title, url: pr.html_url, kind: 'session', age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft, mergeable: pr.mergeable_state || 'unknown', failing: [], pending: false, held: plan.reason }); return this.record(repo, pr, 'session', plan) }
     if (plan.action === 'update-branch') {
       await this.gh.updateBranch(repo, pr.number, pr.head.sha)

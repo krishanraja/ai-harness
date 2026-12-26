@@ -487,6 +487,8 @@ surface_contracts:
 #   rename   an approved new name, applied by its own pull request (Krish, 2026-11-24)
 #   figures  private where the repository's money never appears outside its owner: the one home of
 #            that list, read by the strategist (src/scope.ts) and the revenue desk's validate_sheet.py
+#   personal_lane  true where Control Center lists the repository as one of Krish's personal projects, whatever
+#            its scope: the weekly session sample never reads its sessions (docs/harness/session-sample.md)
 registry:
   - name: ai-harness
     scope: in
@@ -798,6 +800,7 @@ registry:
     role: Private finances.
   - name: music-watcher
     scope: in
+    personal_lane: true
     layer: service
     moments_exempt: >-
       Rule 8 protects music, so it is on no moment line; call it only when Krish brings his own music.
