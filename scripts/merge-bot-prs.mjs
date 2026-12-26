@@ -108,16 +108,18 @@ const judgeOnMain = () => readFileSync(join(HARNESS, 'scripts/judge.mjs'), 'utf8
  * null for any other branch. The terms are in contract/closing-the-loops.md,
  * section 1. The judge job runs the pull request's own copy of the panel, so
  * the files GitHub lists are held to the wall again here. A list that was not
- * given, or that is shorter than GitHub's own count, holds the fix.
+ * given, or whose length is not GitHub's own count, holds the fix. `modes` is
+ * the git mode of each file at the head, and `target` is the branch the pull
+ * request aims at beside the main branch.
  */
-export function fixHold({ ref, listed, count, judge = judgeOnMain() }) {
+export function fixHold({ ref, listed, count, modes, target, judge = judgeOnMain() }) {
   if (!isAuditorFix(ref)) return null
   if (!judge.includes(FIX_MARK)) return 'a code fix by internal-auditor, and the judge panel does not read it yet'
-  if (!Array.isArray(listed) || !listed.length || (count !== undefined && listed.length !== count)) return 'a code fix by internal-auditor, and GitHub did not list every file it changes'
-  const crossed = fixWall(filesFromGitHub(listed))
+  if (!Array.isArray(listed) || !listed.length || listed.length !== count) return 'a code fix by internal-auditor, and GitHub did not list every file it changes'
+  const crossed = fixWall(filesFromGitHub(listed, modes), target)
   if (!crossed.length) return null
   const shown = crossed.slice(0, 3).map((c) => `${c.path}: ${c.why}`).join('; ')
-  return `a code fix by internal-auditor that touches what it may not touch (${shown}${crossed.length > 3 ? `; and ${crossed.length - 3} more` : ''})`
+  return `a code fix by internal-auditor that its fixed check refuses (${shown}${crossed.length > 3 ? `; and ${crossed.length - 3} more` : ''})`
 }
 export const heldBy = (pr) => (pr.labels || []).map((l) => String(l.name || '').toLowerCase()).find((l) => HOLD_LABELS.includes(l)) || null
 
@@ -292,7 +294,11 @@ export class BotPrs {
 
   /** What fixHold needs to know about a pull request: nothing for any branch but a code fix by internal-auditor. */
   async fixFacts(repo, pr) {
-    return isAuditorFix(pr.head.ref) ? { listed: await this.gh.pullChanges(repo, pr.number), count: pr.changed_files } : {}
+    if (!isAuditorFix(pr.head.ref)) return {}
+    return {
+      listed: await this.gh.pullChanges(repo, pr.number), count: pr.changed_files, modes: await this.gh.fileModes(repo, pr.head.sha),
+      target: { base: pr.base?.ref, main: pr.base?.repo?.default_branch },
+    }
   }
 
   async person(repo, listed, kind) {

@@ -51,11 +51,14 @@ criteria:
       internal-auditor may open a pull request here that repairs a fault its own
       register traces to this repository's machinery.
     test: >
-      The ticket is private, so take the fault from the test and from the commit
-      messages. Does every changed file serve that one fault? A second repair, a
-      new feature or a change of behaviour that the fault does not need
-      regresses this. When the fault cannot be told from what you are shown, say
-      so as a dissent.
+      The ticket is private, so take the fault from the test, from the pull
+      request's description, which says how the test failed without the repair,
+      and from the commit messages. Does every changed file serve that one
+      fault? A second repair, a new feature or a change of behaviour that the
+      fault does not need regresses this, and so do two repairs that share no
+      fault, even when you cannot tell which of them the ticket names. When one
+      repair stands alone and its fault cannot be told from what you are shown,
+      say so as a dissent.
 
   - id: smallest-repair
     blocking: false

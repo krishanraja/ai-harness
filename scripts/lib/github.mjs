@@ -194,6 +194,12 @@ export class Gh {
     return out
   }
 
+  /** Every path at one commit with its git mode, which tells a file from a link. Null when GitHub cut the list short. */
+  async fileModes(repo, sha) {
+    const tree = await this.req('GET', `/repos/${this.owner}/${repo}/git/trees/${sha}?recursive=1`)
+    return tree.truncated !== false ? null : new Map(tree.tree.map((e) => [e.path, e.mode]))
+  }
+
   /** The paths a pull request changes. */
   async pullFiles(repo, number) {
     return (await this.pullChanges(repo, number)).map((f) => f.filename)
