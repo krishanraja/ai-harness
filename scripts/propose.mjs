@@ -20,6 +20,8 @@
  *     stale period, never nightly.
  *   - One slot is always kept for consolidation, so the brain gets leaner as
  *     well as smarter.
+ *   - A candidate whose change request is open, or was closed without merging,
+ *     is not offered again on the same evidence.
  *   - The top candidates are shown in full; everything else is a count.
  *
  * Every number comes from contract/learning-policy.yaml.
@@ -33,7 +35,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { evidenceJson } from './lib/evidence-json.mjs'
-import { rulingKey, splitLegacyQuote, normaliseSubject } from './lib/observe-parse.mjs'
+import { rulingKey, splitLegacyQuote, normaliseSubject, stripGluedTrailers } from './lib/observe-parse.mjs'
+import { heldCandidates } from './lib/change-memory.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const sha = (s) => createHash('sha256').update(String(s), 'utf8').digest('hex')
@@ -59,11 +62,19 @@ export function loadLedger(root = HARNESS, { onMalformed } = {}) {
   return rows
 }
 
+/** The log of steward pull requests, which says what has already been asked. */
+export function loadProposals(root = HARNESS) {
+  const path = join(root, 'brain/proposals.jsonl')
+  if (!existsSync(path)) return []
+  return readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).flatMap((l) => { try { return [JSON.parse(l)] } catch { return [] } })
+}
+
 const when = (r) => r.seen_at || r.dated || ''
 
 /**
- * Rulings deduped by text and split where old rows joined two. A ruling already
- * seen before the window never re-qualifies on cadence.
+ * Rulings deduped by text, split where old rows joined two and trimmed where a
+ * commit trailer was joined on. A ruling already seen before the window never
+ * re-qualifies on cadence.
  */
 export function normaliseRulings(windowRows, priorRows) {
   const priorKeys = new Set()
@@ -76,7 +87,7 @@ export function normaliseRulings(windowRows, priorRows) {
   const seen = new Set()
   for (const r of windowRows) {
     if (r.class !== 'ruling') continue
-    const parts = r.ruling_key ? [{ quote: r.quote, dated: r.dated }] : splitLegacyQuote(r.quote).map((p, i) => ({ quote: p.quote, dated: i === 0 ? r.dated : (p.dated || r.dated) }))
+    const parts = r.ruling_key ? [{ quote: stripGluedTrailers(r.quote), dated: r.dated }] : splitLegacyQuote(r.quote).map((p, i) => ({ quote: p.quote, dated: i === 0 ? r.dated : (p.dated || r.dated) }))
     for (const p of parts) {
       const key = rulingKey(p.quote, p.dated)
       if (priorKeys.has(key) || seen.has(key)) continue
@@ -293,7 +304,7 @@ export function tasteKey(r) {
 }
 export const isTasteReading = (r) => /^inbox:taste-ledger:\d{4}-\d{2}-\d{2}:reading$/.test(String(r?.evidence || ''))
 
-export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, all = false, ctx = scopeContext(root, rows) }) {
+export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, all = false, ctx = scopeContext(root, rows), proposals = loadProposals(root) }) {
   const inWindow = (r) => all || when(r) >= cutoff
   const windowRows = rows.filter((r) => inWindow(r) && !isTasteReading(r))
   const priorRows = all ? [] : rows.filter((r) => !inWindow(r))
@@ -346,6 +357,11 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
     c.id = `${c.type}:${sha(c.evidence.map((e) => `${e.id}:${sha(e.quote)}`).sort().join(',')).slice(0, 10)}`
     c.priority = PRIORITY[c.type] || 9
   }
+  const heldIds = heldCandidates(proposals)
+  let held = 0
+  for (const list of [candidates, consolidation]) {
+    for (let i = list.length - 1; i >= 0; i--) if (heldIds.has(list[i].id)) { list.splice(i, 1); held++ }
+  }
   candidates.sort((a, b) => a.priority - b.priority || b.evidence.length - a.evidence.length)
   const top = num(policy.brief_top, 6)
   const keepConsolidation = policy.consolidation?.always_slot !== false ? Math.min(consolidation.length, num(policy.consolidation?.slots, 1)) : 0
@@ -353,11 +369,11 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
   const rest = [...candidates.slice(top - keepConsolidation), ...consolidation.slice(keepConsolidation)]
   const restCounts = {}
   for (const c of rest) restCounts[c.type] = (restCounts[c.type] || 0) + 1
-  return { windowRows, chosen, restCounts, local, below, carried, standing, repositoryCandidates }
+  return { windowRows, chosen, restCounts, local, below, carried, held, standing, repositoryCandidates }
 }
 
 // brief
-export function renderBrief({ chosen, restCounts, local, below, carried = 0, windowRows }, { today, cutoff, all, intent = [] }) {
+export function renderBrief({ chosen, restCounts, local, below, carried = 0, held = 0, windowRows }, { today, cutoff, all, intent = [] }) {
   const out = []
   const p = (s = '') => out.push(s)
   p(`# Weekly proposal brief, ${today}`)
@@ -393,10 +409,11 @@ export function renderBrief({ chosen, restCounts, local, below, carried = 0, win
   const counts = Object.entries(restCounts)
   const localCounts = Object.entries(local)
   const belowCounts = Object.entries(below)
-  if (counts.length || localCounts.length || belowCounts.length || carried) {
+  if (counts.length || localCounts.length || belowCounts.length || carried || held) {
     p('## Counted, not shown')
     p()
     if (carried) p(`- Rulings already carried by the ai-harness commit that made them: ${carried}.`)
+    if (held) p(`- Already asked in a change request that is open or was closed without merging, on the same evidence: ${held}.`)
     if (counts.length) p(`- Also eligible, outside the top: ${counts.map(([k, v]) => `${v} ${k}`).join(', ')}.`)
     if (localCounts.length) p(`- Rulings that stayed local to their product: ${localCounts.map(([k, v]) => `${k} ${v}`).join(', ')}.`)
     if (belowCounts.length) p(`- Below the bar: ${belowCounts.map(([k, v]) => `${v} ${k}`).join(', ')}.`)
@@ -426,7 +443,7 @@ if (isMain) {
   const jsonPath = flag('--json')
   if (jsonPath) {
     mkdirSync(dirname(resolve(jsonPath)), { recursive: true })
-    writeFileSync(jsonPath, JSON.stringify({ generated: today, window: { from: all ? null : cutoff, to: today }, intent, candidates: result.chosen, repository_candidates: result.repositoryCandidates, counted: result.restCounts, local: result.local, below: result.below, carried: result.carried }, null, 2) + '\n')
+    writeFileSync(jsonPath, JSON.stringify({ generated: today, window: { from: all ? null : cutoff, to: today }, intent, candidates: result.chosen, repository_candidates: result.repositoryCandidates, counted: result.restCounts, local: result.local, below: result.below, carried: result.carried, held: result.held }, null, 2) + '\n')
   }
   process.stdout.write(text)
   console.log(`\nSummary: ${result.windowRows.length} observations, ${result.chosen.length} shown, ${Object.values(result.restCounts).reduce((a, b) => a + b, 0)} more eligible, ${Object.values(result.local).reduce((a, b) => a + b, 0)} local rulings.`)

@@ -8,7 +8,7 @@ import { copyFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildCandidates, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
+import { buildCandidates, normaliseRulings, renderBrief, eligibility, classifyScope, loadPolicy, cluster, words, tasteKey } from './propose.mjs'
 import { repeatedCorrectionRate, changeOutcomes, isoWeek, appendPlan, computeScoreboard } from './scoreboard.mjs'
 import { testLearningEvidence } from './test-learning-evidence.mjs'
 
@@ -68,9 +68,22 @@ const scoped=buildCandidates({root,policy,today:'2026-10-14',cutoff:'2026-10-07'
 test('lexically similar scoped episodes remain separate repository candidates with conditions',scoped.repositoryCandidates.length===2&&scoped.repositoryCandidates.every(c=>c.evidence.length===1&&c.evidence[0].episode.conditions.length===1)&&!scoped.chosen.some(c=>c.evidence.some(e=>e.id.startsWith('episode-'))))
 test('an unattributed episode cannot become a global proposal',scoped.below['unknown-scope']===1)
 const ids = result.chosen.map((c) => c.type)
+// The same evidence, after Krish left its change request unmerged.
+const refusedId = result.chosen.find((c) => c.type === 'ruling-cluster').id
+const answered = (event) => [{ kind: 'change', pr: 7, branch: 'harness/change-2026-10-13-ruling-cluster-x', event: 'opened', at: '2026-10-13T00:00:00Z', candidate: refusedId }, { kind: 'change', pr: 7, branch: 'harness/change-2026-10-13-ruling-cluster-x', event, at: '2026-10-13T12:00:00Z' }]
+writeFileSync(join(root, 'brain/proposals.jsonl'), answered('expired').map((r) => JSON.stringify(r)).join('\n') + '\n')
+const afterNo = buildCandidates({ root, rows, policy, today: '2026-10-14', cutoff: '2026-10-07' })
+test('a candidate refused on this evidence is counted and not offered again', afterNo.held === 1 && !afterNo.chosen.some((c) => c.id === refusedId) && /closed without merging, on the same evidence: 1\./.test(renderBrief(afterNo, { today: '2026-10-14', cutoff: '2026-10-07' })))
+const moreRows = [...rows, row({ source: 'commit', repo: 'control-center', class: 'ruling', dated: '2026-10-12', quote: 'once he has given the goal, agents do every reversible step without asking him again, in any repository.' })]
+const afterNew = buildCandidates({ root, rows: moreRows, policy, today: '2026-10-14', cutoff: '2026-10-07' })
+test('the same candidate with one more ruling behind it is offered', afterNew.held === 0 && afterNew.chosen.some((c) => /reversible step/.test(c.evidence[0].quote)))
+writeFileSync(join(root, 'brain/proposals.jsonl'), '')
 const agent = result.chosen.filter((c) => c.type === 'ruling-cluster' && /reversible step/.test(c.evidence[0].quote))
 test('a cross-cutting agent ruling is a candidate, once', agent.length === 1)
 test('a one-product ruling stays local and is only counted', result.local['content-engine'] >= 1 && !result.chosen.some((c) => /Wednesday board/.test(c.evidence[0].quote)))
+const twinQuote = 'every skill keeps one behaviour case for each correction he has given it.'
+const glued = normaliseRulings([row({ class: 'ruling', ruling_key: 'aaaaaaaaaaaaaaaa', quote: `${twinQuote} Specialists-called: none` }), row({ class: 'ruling', ruling_key: 'bbbbbbbbbbbbbbbb', quote: `${twinQuote} Red-first: not needed, documentation only.` })], [])
+test('one ruling stored under two trailers is counted once, in its own words', glued.length === 1 && glued[0].quote === twinQuote)
 test('a short task approval never reaches the canon', !result.chosen.some((c) => /merge everything/.test(c.evidence[0].quote)))
 test('a ruling already made in an ai-harness commit is carried, not re-proposed', result.carried >= 1 && !result.chosen.some((c) => /mindmake repository/.test(c.evidence[0].quote)))
 test('a high-severity single lesson qualifies under the override', result.chosen.some((c) => c.type === 'pattern'))

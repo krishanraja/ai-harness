@@ -99,10 +99,11 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bar.** Every correction Krish gives reaches `state/observations/` once and redacted. The session miner reads them from his AI conversations on his PC; commits and the clients' own reports bring the rest. A repeated one becomes a change he can merge.
 - **Good.** The Codex miss of 21 December was in the ledger on the 22nd and its repair merged on the 23rd (commit 8a7305d).
 - **Bad.** By 14 October, 589 of 1,357 rows were about 50 audit findings recorded again each night (commit fd6f6a1).
-- **Check.** Blocks the merge: `node scripts/test-observe.mjs`, `node scripts/test-session-miner.mjs`, `node scripts/test-redact.mjs` and `node scripts/test-propose.mjs`. They use fixtures and cannot tell that a live source has stopped.
+- **Check.** Blocks the merge: `node scripts/test-observe.mjs`, `node scripts/test-session-miner.mjs`, `node scripts/test-redact.mjs`, `node scripts/test-propose.mjs` and `node scripts/test-process-review.mjs`. They use fixtures and cannot tell that a live source has stopped.
 - **Judge.** Krish, who merges, closes or ignores each proposal.
 - **Last result.** 24 December: 36 repositories read. The session miner has had no clean run since 18 October, and the last conversation it read is dated 23 October. The score of 20 December counts 4 change requests opened: none merged, 3 closed, 1 expired ([scoreboard](../state/scoreboard.jsonl)).
-- **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the three closed requests and stop proposing what he keeps refusing.
+  On 26 December the four requests to keep a second consolidation slot (#205, #339, #365, #402) were found to be one request asked four times, because the weekly review kept no memory of its own requests. It keeps one now, and a replay of the four opens only the first.
+- **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the first Sunday run after 26 December and confirm that it names the held request and opens no copy of it.
 - **Stop when.** A proposal rests on one observation. Wait for the second.
 
 ### The North Star count
@@ -197,6 +198,8 @@ The steps are in [harness-maintainer](../skills/harness-maintainer/SKILL.md), "M
 | 22 December | A night's documentation was refused when main moved (commit e742967) | `node scripts/test-docs-steward-workflow.mjs` |
 | 23 December | Nights of lost documentation were green (commit fc9dd95) | The same test, and `scripts/steward/bot-merger-covers.mjs` in the job |
 | 24 December | `tool-router`'s behaviour cases could be deleted and the harness validator still passed, because it names each skill by hand | `node scripts/check-skill-cases.mjs` |
+| 26 December | 156 of 2,869 recorded rulings carried a commit trailer such as `Specialists-called: none` joined to the end of the quote, and 41 of them counted as a second ruling | `node scripts/test-observe.mjs` and `node scripts/test-propose.mjs`; readers trim the stored rows, which stay as they were |
+| 26 December | The weekly review opened one change request four times after it had been closed (#205, #339, #365, #402) | `node scripts/test-process-review.mjs` |
 | Since 15 October | Always-on text grows without the reason Krish asked for | no check yet; it is printed on each pull request |
 | Since 12 November | A skill changes and no case does (Gate 10) | no check yet; it is named on each pull request |
 | 24 December | The branch sweep deletes branches and has no test | no check yet; a fake GitHub with an unmerged branch that must survive |
