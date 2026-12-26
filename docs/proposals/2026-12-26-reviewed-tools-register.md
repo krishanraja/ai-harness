@@ -4,7 +4,9 @@ Status: proposed; admitted when this change merges after the judge panel passes 
 
 ## Who asked
 
-On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." He was asking for a plan. The planning session wrote it and proposed this as row AH3. He then chose how the plan is carried out, including "All at once" for its order. So the plan is his request, and this item is the planning session's proposal inside it: he has not asked for it by name or ruled on its wording.
+On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." The planning session proposed this list in that plan, as row AH3.
+
+Later that day this session asked him directly, "Do you want the list of outside tools already reviewed?", and recommended yes. He answered: "Complete it all per your recommendation" (Ruling, Krish, 2026-12-26). So he has asked for the list itself. Its wording is the session's.
 
 ## The problem
 
