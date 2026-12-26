@@ -147,7 +147,10 @@ async function main(argv) {
 
   if (args.seed !== undefined) throw refuse('seed_not_accepted', 'there is no --seed: a case\'s split comes from its own id, so that a case shown to an optimiser once can never turn up in held-out, and so that no one can re-deal after a "not proven"')
   const skill = need(args, 'skill')
-  const taskSet = buildTaskSet(skill, { root: HARNESS })
+  // split may read its cases from another folder (--cases-root), so a test can show the refusal of a thin suite without
+  // depending on which live suite is still thin. Every command that scores or proposes reads this repository only.
+  const casesRoot = command === 'split' && args['cases-root'] !== undefined ? resolve(args['cases-root']) : HARNESS
+  const taskSet = buildTaskSet(skill, { root: casesRoot })
 
   if (command === 'split') {
     const out = resolve(args.out || join(HARNESS, 'work', 'skill-optimiser', skill))

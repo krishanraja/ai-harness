@@ -85,6 +85,13 @@ test('creative work in a cloud session reads the neighbours, taste and divergenc
   assert.match(routing, /Paid divergence and humour calls follow the spend rule/)
 })
 
+test('anything made or delivered in a cloud session composes tools before choosing one', () => {
+  // 2026-12-26: Krish said sessions underuse the connected tools; the catalogue held one single-tool idea per tool and no chain.
+  assert.match(routing, /Before making or delivering anything/)
+  for (const route of ['tool-router', 'references/compositions.md', 'my own material', 'one decision with its price and the first proof it proposes', 'Every step keeps its own approval rule', 'Skip this when I rule out tools']) assert.ok(routing.includes(route), `routing names ${route} for made work`)
+  assert.match(routing, /Every step keeps its own approval rule/)
+})
+
 test('my first-person book and talks go to ghostwriter, with krish-voice validating', () => {
   // 2026-12-03: Krish ruled ghostwriter the writer of his first-person long-form and spoken words, krish-voice the validator.
   for (const route of ['krishanraja/ghostwriter', 'Mindmake keynotes, workshops, sales tracks and webinars', 'krish-voice validates its final prose']) assert.ok(routing.includes(route), `routing names ${route}`)
