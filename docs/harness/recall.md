@@ -13,14 +13,14 @@ node scripts/recall.mjs --score
 
 | Option | What it does |
 |---|---|
-| `--repo` | Only records from that repository, or rulings that repository also recorded. |
+| `--repo` | Only records from that repository, or rulings that repository also recorded. Both `control-center` and `krishanraja/control-center` work. A repository that no record names is an error. |
 | `--since` | Only records dated on or after that day, such as `2026-12-01`. |
 | `--class` | One of `ruling`, `correction`, `preference` or `decision`. |
 | `--limit` | How many results, from 1 to 100. The default is 10. |
 | `--json` | The same answer for a program to read. |
 | `--score` | Runs the labelled test set below instead of a search. |
 
-A mistyped option stops the command with an error. An empty answer means that no record shares a word with the question. It does not prove that he never said it.
+A mistyped option stops the command with an error. An empty answer says which of two things happened: no record shares a word with the question, or the filters removed every record that does, in which case it gives their number. Neither proves that he never said it.
 
 ## What it searches
 
@@ -36,9 +36,9 @@ Every result carries its date, class, repository, record id and source link when
 Each result has one of two provenance labels:
 
 - **"his words in quotes"**: the text holds a quoted passage of his. The rule accepts three places only: the passage opens the record, the words just before it say that he said it, or it closes the record in brackets.
-- **"an assistant's summary of him"**: everything else. This includes a quoted button name or title, and an option he chose whose words a session wrote, where the record says so.
+- **"an assistant's summary of him"**: everything else. This includes a quoted title that the sentence carries on from, an option he chose whose words a session wrote, where the record says so, and every decision. A decision's row keeps his recorded answer but does not say whether he typed it or picked it from options, and several read like options.
 
-The rule prefers the second label when it is unsure, so some records with his real words carry it. Neither label is proof of what he typed: an assistant wrote every record, quotations included. On 26 December 2026 no ordinary correction or preference in the ledger earned the first label; a little over a fifth of the rulings did.
+The rule prefers the second label when it is unsure, so some records with his real words carry it. It can still be fooled the other way: a title of three words or more in brackets at the end of a record, or at the start and followed by a comma, reads like a quotation of him. Neither label is proof of what he typed: an assistant wrote every record, quotations included. On 26 December 2026 no correction, preference or decision on record earned the first label; a little over a fifth of the rulings did.
 
 ## How well it works
 

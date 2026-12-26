@@ -18,7 +18,7 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { CLASSES, NOTE, buildIndex, byOverlap, bySearch, chance, loadDocuments, scoreCases, search } from './lib/recall.mjs'
+import { CLASSES, NOTE, buildIndex, byOverlap, bySearch, chance, loadDocuments, repoNamed, scoreCases, search } from './lib/recall.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const FLAGS = { '--repo': 'repo', '--since': 'since', '--class': 'klass', '--limit': 'limit' }
@@ -45,9 +45,11 @@ export function parseArgs(argv) {
   return options
 }
 
-export function renderText(query, results) {
+/** `outside` is how many records match once the filters are taken away, or null when none were set. */
+export function renderText(query, results, outside = null) {
   const out = [NOTE]
-  if (!results.length) out.push('', `Nothing on record shares a word with "${query}". That does not prove that he never said it.`)
+  if (!results.length && outside) out.push('', `Nothing matches "${query}" within these filters. Without them, ${outside} record${outside === 1 ? ' shares' : 's share'} a word with it, so search again with fewer filters before you decide that he never said it.`)
+  else if (!results.length) out.push('', `Nothing on record shares a word with "${query}". That does not prove that he never said it.`)
   for (const [i, r] of results.entries()) {
     const who = [r.committed_by && `committed by ${r.committed_by}`, r.reported_by && `reported by ${r.reported_by}`].filter(Boolean).join(', ')
     out.push('', `${i + 1}. ${r.dated}, ${r.class}, ${r.repo || 'no repository recorded'}${r.also_in.length ? ` (also in ${r.also_in.join(', ')})` : ''}, record ${r.id}`)
@@ -83,7 +85,14 @@ if (isMain) {
     ]))
   } else {
     const { query, json, ...filters } = options
-    const results = search(buildIndex(docs), query, filters)
-    process.stdout.write(json ? JSON.stringify({ note: NOTE, query, results }, null, 2) + '\n' : renderText(query, results))
+    if (filters.repo) {
+      const repo = repoNamed(docs, filters.repo)
+      if (!repo) { console.error(`No record here names the repository "${filters.repo}". Check the name, or search without --repo.`); process.exit(2) }
+      filters.repo = repo
+    }
+    const index = buildIndex(docs)
+    const results = search(index, query, filters)
+    const outside = !results.length && (filters.repo || filters.since || filters.klass) ? search(index, query, { limit: Infinity }).length : null
+    process.stdout.write(json ? JSON.stringify({ note: NOTE, query, results, ...(outside === null ? {} : { matches_without_filters: outside }) }, null, 2) + '\n' : renderText(query, results, outside))
   }
 }

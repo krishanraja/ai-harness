@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { HIS_WORDS, NOTE, SUMMARY, buildIndex, byOverlap, bySearch, chance, documents, loadDocuments, provenance, scoreCases, search, splitToolTag, terms } from './lib/recall.mjs'
+import { HIS_WORDS, NOTE, SUMMARY, buildIndex, byOverlap, bySearch, chance, documents, loadDocuments, provenance, repoNamed, scoreCases, search, splitToolTag, terms } from './lib/recall.mjs'
 import { parseArgs, renderText } from './recall.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -29,7 +29,7 @@ const his = [
   'the page loads wide ("make the page wider please").', `"${'a long sentence that was cut '.repeat(21).slice(0, 599)}`,
 ]
 const theirs = [
-  'the page is wider on every screen.', '"Recipe library" is the name of the new row.', '"Send me the file" is retired everywhere.',
+  'the page is wider on every screen.', '"Recipe library" is the name of the new row.', '"Our story so far." stays; the ask to rename it is answered with a new row.', '"Tell us your story." is the new heading on the form.', '"Send me the file" is retired everywhere.',
   'an email that opens on the reader ("I saw your post", "Congratulations on it") fails.', 'Krish rejected the "Save on everything today" banner.',
   'he chose "Yes, build all of it (Recommended)"', '"Yes, build all of it", chosen from the session\'s options', '"Yes, build all of it (Recommended)"', 'the row reads "nothing waits on you today".',
 ]
@@ -53,11 +53,16 @@ test('one ruling recorded in two repositories is one result that names both', do
 test('the tool tag says who reported, and is not part of the text', splitToolTag('[codex] The words.').tool === 'codex' && docs.find((d) => d.id === 'c1').text.startsWith('The letter') && splitToolTag('[Krish to set] stays.').tool === null)
 test('short names that carry meaning stay searchable', terms("The AI's PC pages and n8n").join() === 'ai,pc,page,n8n')
 
+test('a decision never earns his label, because its row does not say who wrote the answer', docs.find((d) => d.id === 'd1').provenance === SUMMARY && /Recorded answer: "I read it first"/.test(docs.find((d) => d.id === 'd1').text))
+test('a repository is known by its short or full name, in any case, and an unknown one is not', repoNamed(docs, 'krishanraja/Two') === 'two' && repoNamed(docs, 'one') === 'one' && repoNamed(docs, 'somebody/one') === null && repoNamed(docs, 'three') === null)
+
 // ranking and filters
 const index = buildIndex(docs)
 const ids = (query, options) => search(index, query, options).map((r) => r.id).join()
 test('the record that shares the rarest words comes first', search(index, 'invented numbers in the letter')[0].id === 'c1')
 test('a query that names a tool does not match on the tag', ids('[codex] Saturday') === 'r1')
+const often = buildIndex(documents(['The letter needs a stamp and a second page.', 'The letter came with a letter behind another letter.'].map((quote, i) => row({ id: `k${i}`, class: 'correction', quote }))))
+test('a record that uses the word more often comes first', search(often, 'letter')[0].id === 'k1')
 test('nothing shared gives nothing', ids('quarterly tax return') === '')
 test('each filter narrows the answer', ids('letter', { klass: 'preference' }) === 'p1' && ids('letter', { since: '2026-12-03' }).split(',').sort().join() === 'c1,p1' && ids('letter', { limit: 1 }).split(',').length === 1)
 test('a repository filter finds a ruling that repository also carries', ids('letter', { repo: 'two' }).split(',').sort().join() === 'c1,r1')
@@ -73,6 +78,12 @@ const run = (...args) => spawnSync(process.execPath, [join(HARNESS, 'scripts/rec
 const asJson = run('--json', '--limit', '3', '--class', 'ruling', 'approval before sending')
 const parsed = JSON.parse(asJson.stdout)
 test('the command answers over the real ledger in JSON', asJson.status === 0 && parsed.note === NOTE && parsed.results.length === 3 && parsed.results.every((r) => r.class === 'ruling' && r.id && r.dated && [HIS_WORDS, SUMMARY].includes(r.provenance)))
+const full = run('--json', '--repo', 'krishanraja/control-center', 'approval before sending')
+test('a repository can be named as owner and name', JSON.parse(full.stdout).results.length === 10 && full.stdout === run('--json', '--repo', 'control-center', 'approval before sending').stdout)
+const unknownRepo = run('--repo', 'no-such-place', 'approval')
+test('a repository no record names is refused', unknownRepo.status === 2 && unknownRepo.stdout === '' && /No record here names the repository "no-such-place"/.test(unknownRepo.stderr))
+const tooNarrow = run('--since', '2099-01-01', 'approval')
+test('filters that remove every match are named as the reason', /Nothing matches "approval" within these filters\. Without them, \d+ records share a word/.test(tooNarrow.stdout) && !/Nothing on record/.test(tooNarrow.stdout) && JSON.parse(run('--json', '--since', '2099-01-01', 'approval').stdout).matches_without_filters > 0)
 test('a bad option exits 2 and prints no result', run('--class', 'audit', 'x').status === 2 && run('--class', 'audit', 'x').stdout === '')
 
 // the scorer

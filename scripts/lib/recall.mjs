@@ -49,8 +49,9 @@ export function provenance(text) {
     const after = t.slice(m.index + m[0].length)
     // Two words can be a title, so an opening passage needs three, or to be the
     // whole record. It must also stand alone: in `"AI chief of staff" is retired`
-    // the sentence runs on, and the quoted words are the thing it is about.
-    const alone = /[.!?]$/.test(passage) || /^\s*(?:$|[.,;:!?()]|["\u201cA-Z])/.test(after)
+    // the sentence runs on, and the quoted words are the thing it is about. A
+    // full stop inside the marks does not change that: `"Our story." stays`.
+    const alone = /[.!?]$/.test(passage) ? !/^\s*[a-z]/.test(after) : /^\s*(?:$|[.,;:!?()]|["\u201cA-Z])/.test(after)
     if (!before && (/^[.!?]?$/.test(after) || (count(passage) >= 3 && alone))) return HIS_WORDS
     if (/\($/.test(before) && /^[.!?]?\)[.!?]?$/.test(after) && count(passage) >= 3) return HIS_WORDS
     if (ATTRIBUTED.test(before)) return HIS_WORDS
@@ -92,8 +93,10 @@ export function documents(rows, decisions = []) {
   }
   for (const d of decisions) {
     if (d.event !== 'decided' || !d.krish_wording) continue
-    const text = [d.question || d.proposed_rule, `Krish answered: "${d.krish_wording}"`, d.because].filter(Boolean).join(' ')
-    docs.push({ id: d.id, class: 'decision', repo: 'ai-harness', dated: d.at, text, url: null, committed_by: null, reported_by: null, provenance: provenance(`"${d.krish_wording}"`), also_in: [] })
+    const text = [d.question || d.proposed_rule, `Recorded answer: "${d.krish_wording}"`, d.because].filter(Boolean).join(' ')
+    // The row does not say whether he typed the answer or picked it from options
+    // a session wrote, and some read like options. So it never earns his label.
+    docs.push({ id: d.id, class: 'decision', repo: 'ai-harness', dated: d.at, text, url: null, committed_by: null, reported_by: null, provenance: SUMMARY, also_in: [] })
   }
   return docs.sort((a, b) => a.dated.localeCompare(b.dated))
 }
@@ -102,6 +105,13 @@ export function loadDocuments(root) {
   const path = join(root, 'brain/decisions.jsonl')
   const decisions = existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)) : []
   return documents(loadLedger(root), decisions)
+}
+
+/** The repository a filter means, under the name the records use, or null when no record names it. */
+export function repoNamed(docs, name) {
+  const wanted = String(name).replace(/^krishanraja\//i, '').toLowerCase()
+  for (const d of docs) for (const r of [d.repo, ...d.also_in]) if (r && r.toLowerCase() === wanted) return r
+  return null
 }
 
 // ranking
