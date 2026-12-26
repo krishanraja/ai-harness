@@ -4680,12 +4680,12 @@ skill_sections:
   - id: tool-router.match-value-to-the
     file: skills/tool-router/SKILL.md
     heading: "Match value to the task"
-    text_sha: "d80fd12cc27e"
+    text_sha: "a2c0776aad87"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
-      sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
+      ref: "docs/proposals/2026-12-26-rule-pointers.md"
+      sha256: "F2DB332473F81ED7BF6DCF0C5326912445E48276EBABAF408A9FF5845D7542AD"
     history:
       - text_sha: "cfd698d645c3"
         valid_until: "2026-10-29"
@@ -4709,6 +4709,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-18-growth-push-batch-2.md"
           sha256: "73FF562B2DA636BD8DD3D9AF6EB8EF4DB626EA86F200A89054A53F726E25EF93"
+      - text_sha: "d80fd12cc27e"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
+          sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
     status: live
   - id: tool-router.reach-for-the-selected
     file: skills/tool-router/SKILL.md
