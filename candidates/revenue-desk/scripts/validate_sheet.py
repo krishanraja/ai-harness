@@ -40,7 +40,7 @@ OFFER_RESULTS = ('pass', 'held', 'unavailable', 'not-applicable')
 TRIGGERS = ('none', 'sunday-board', 'newly-blind', 'newly-breached')
 ASKS_PER_VENTURE_A_WEEK = 1
 ASKS_ACROSS_THE_FLEET_A_WEEK = 3
-REVIEW_DAYS = (1, 14)
+REVIEW_DAYS = (7, 14)
 # Repositories whose money never appears outside their owner: the rows of state/fleet.yaml's
 # registry marked `figures: private`, the one home of that list (the strategist reads the same
 # rows). Read from this checkout, or from --registry; never a copy kept here.
@@ -375,7 +375,7 @@ def check_card(sheet, by_id, made_on, private, errors):
     if review and made_on:
         days = (review - made_on).days
         if not REVIEW_DAYS[0] <= days <= REVIEW_DAYS[1]:
-            errors.append(f'test_card.review_date is {days} days out, not 1 to 14 (R11)')
+            errors.append(f'test_card.review_date is {days} days out, not 7 to 14 (R11)')
     elif card.get('review_date'):
         errors.append('test_card.review_date is not a date')
     if not isinstance(card.get('touches_offer'), bool):
