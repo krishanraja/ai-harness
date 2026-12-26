@@ -73,7 +73,8 @@ scope:
 consolidation:
   # Slots kept for consolidation every cycle, when any consolidation candidate exists.
   always_slot: true
-  slots: 1
+  # 1 until 2026-12-26, then 2 (Ruling, Krish, 2026-12-26; docs/proposals/2026-12-21-process-2026-12-21.md).
+  slots: 2
   # Near-duplicate sentences between an always-on file and any skill.
   duplicate_jaccard: 0.6
   duplicate_min_chars: 80

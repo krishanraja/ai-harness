@@ -2,6 +2,8 @@
 
 Status: proposed text, admitted when this change merges after the judge panel passes it.
 
+Superseded in part on 26 December 2026: this page describes the age limit as more than 7 days for every engine. `docs/proposals/2026-12-26-old-reading-limit.md` now governs that limit. Everything else here stands.
+
 ## Who asked
 
 On 26 December 2026 Krish asked for both rules that the pointers lead to: "Yes, add the forecast and out-of-date warning" (`docs/proposals/2026-12-26-growth-loop-pieces.md`), and, for the list of outside tools already reviewed, "Complete it all per your recommendation" (`docs/proposals/2026-12-26-reviewed-tools-register.md`).

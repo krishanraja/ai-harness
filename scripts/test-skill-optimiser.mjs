@@ -17,7 +17,7 @@
  */
 
 import { execFileSync, spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve, win32 } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -81,9 +81,14 @@ test('adding cases to a suite, in any order, moves no existing case to another s
 const grownLive = where(buildSplit([...all, { id: 'voice-behavior-appended-later', category: 'nominal', scenario: 'a later case', must: ['m'] }]))
 test('one case appended to a live suite puts no shown case into held-out', [...split.train, ...split.validation].every((c) => grownLive.get(c.id) !== 'held_out') && split.held_out.every((c) => grownLive.get(c.id) === 'held_out'))
 test('a case is placed by its own id and the one fixed seed', all.every((c) => where(split).get(c.id) === splitOf(c.id)) && SEED === 'harness-skill-optimiser-v1' && manifest.seed === SEED)
-let routerRefusal = null
-try { buildTaskSet('tool-router') } catch (e) { routerRefusal = e }
-test('a suite the judging route cannot read is refused, never padded', routerRefusal instanceof SplitRefused, routerRefusal?.message)
+// A suite in the older shape (input and predeclared_signal, no scenario or must list), kept as a fixture: the live
+// suite that used to be the example, tool-router's, gained judgeable cases on 26 December 2026.
+const olderShapeRoot = tmp('older-shape')
+mkdirSync(join(olderShapeRoot, 'evals'))
+writeFileSync(join(olderShapeRoot, 'evals', 'older-shape-behavior-cases.jsonl'), Array.from({ length: 23 }, (_, i) => JSON.stringify({ id: `OS${String(i + 1).padStart(2, '0')}`, kind: 'behavior-nominal', category: 'nominal', input: 'a situation written before the judging route existed', predeclared_signal: 'what should happen' })).join('\n') + '\n')
+let olderShapeRefusal = null
+try { buildTaskSet('older-shape', { root: olderShapeRoot }) } catch (e) { olderShapeRefusal = e }
+test('a suite the judging route cannot read is refused, never padded', olderShapeRefusal instanceof SplitRefused, olderShapeRefusal?.message)
 test('a broken row stops the build', await throws(() => readCases('{"id":"a","category":"nominal","scenario":"s","must":["m"]}\nnot json\n'), /line 2 is not JSON/))
 test('a repeated id stops the build', await throws(() => readCases('{"id":"a","category":"n","scenario":"s","must":["m"]}\n{"id":"a","category":"n","scenario":"t","must":["m"]}\n'), /duplicate case id/))
 test('a row with no must list is set aside and counted', readCases('{"id":"a","category":"n","scenario":"s"}\n').excluded.length === 1)
@@ -427,7 +432,7 @@ const paidNoCap = cli('run', '--skill', SKILL, '--optimiser', 'mock', '--max-met
 test('the command line refuses the paid scorer without --budget-cap-usd', paidNoCap.status === 2 && /budget-cap-usd/.test(paidNoCap.stderr), paidNoCap.stderr)
 const noCaps = cli('run', '--skill', SKILL, '--optimiser', 'mock', '--scorer', 'frozen', '--recordings', recordingsPath)
 test('the command line refuses a run with no cap on evaluations', noCaps.status === 2 && /max-metric-calls/.test(noCaps.stderr), noCaps.stderr)
-const thin = cli('split', '--skill', 'tool-router', '--out', tmp('cli'))
+const thin = cli('split', '--skill', 'older-shape', '--cases-root', olderShapeRoot, '--out', tmp('cli'))
 test('the command line refuses a thin suite and prints the number it needs', thin.status === 2 && /at least 12/.test(thin.stderr), thin.stderr)
 const seeded = cli('split', '--skill', SKILL, '--seed', 'another', '--out', tmp('cli'))
 test('the command line has no --seed: a split cannot be re-dealt after a run', seeded.status === 2 && /seed_not_accepted/.test(seeded.stderr), seeded.stderr)

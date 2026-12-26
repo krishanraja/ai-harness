@@ -1,6 +1,6 @@
 ---
 name: tool-router
-description: "Choose and use Krish's connected tools for real work. Invoke when a task needs external evidence, website technology or company enrichment, search or scraping, media generation, authenticated service data, or engineering operations, and ideas measurably outside the consensus, or a score of any output against it (divergence-engine); also when asked which available tools could improve an outcome or explicitly asked to use tool-router. Discover specialist value even when the prompt names no provider. Skip greetings, rewriting supplied text, arithmetic, and reasoning that needs no external data or action. This is capability-selection context, not a research, creative, engineering, authentication, or billing owner."
+description: "Choose and use Krish's connected tools for real work. Invoke when a task needs external evidence, website technology or company enrichment, search or scraping, media generation, a deliverable several tools could build together, authenticated service data or engineering operations, and ideas measurably outside the consensus or a score of any output against it (divergence-engine); also when asked which tools could improve an outcome or explicitly asked to use tool-router. Discover specialist value even when no provider is named. Skip greetings, rewriting supplied text, arithmetic, reasoning needing no external data or action, and work where the user rules out tools. This is capability-selection context, not a research, creative, engineering, authentication or billing owner."
 ---
 
 # Tool Router
@@ -11,7 +11,7 @@ Turn an outcome into a capable, available tool route. Help the task owner notice
 
 Use implicitly for the conditions in the description, or explicitly when the user says `tool-router` (including `$tool-router` on clients supporting that syntax). A provider name is not required. Run before selecting an external route; keep the selection brief and let the narrow task owner deliver the work.
 
-Receive the task owner's strategy context from `strategy-brief` for material work. Input: the user's outcome, supplied artifacts, actual tools available in this session, constraints, and existing authorization. Carry material facts, assumptions, source evidence, authority, unresolved questions and the observable success signal into the execution handoff. Output: a selected capability and route, why it adds value, exact operation/input, material cost or access uncertainty, and the next execution or approval action. This can remain internal unless a choice, limitation, or approval matters to the user.
+Receive the task owner's strategy context from `strategy-brief` for material work. Input: the user's outcome, supplied artifacts, actual tools available in this session, constraints, and existing authorization. Carry material facts, assumptions, source evidence, authority, unresolved questions and the observable success signal into the execution handoff. Output: a selected capability and route, or for something made or delivered the chain the compose section returns, with why it adds value, exact operation/input, material cost or access uncertainty, and the next execution or approval action. This can remain internal unless a choice, limitation, or approval matters to the user.
 
 ## Discover what this session can actually do
 
@@ -19,14 +19,28 @@ On the first relevant task, inspect the session's real tool inventory and read C
 
 Read these before falling back to generic web search/fetch or claiming a specialist is unavailable. If Control Center is absent or unavailable, say so only when material, inspect other tools actually connected, and proceed with a capable authorized route. Do not assume a catalog entry is installed, granted, authenticated, healthy, or able to execute. A skill provides instructions; it does not create tool access.
 
-Do not copy a fixed provider list, balance, tariff or secret location into this skill. Use current catalog entries and the actual operation schemas. An operation absent from the execution catalog remains a gap even if the provider appears in a value guide.
+Do not copy a fixed provider list, balance, tariff or secret location into this skill. Use current catalog entries and the actual operation schemas. An operation absent from the execution catalog remains a gap even if the provider appears in a value guide. One dated exception: `references/compositions.md` names operations as leads for chains. It holds no balance, tariff or placement, each name is confirmed in the live schema before use, and after its re-check date it counts as unverified.
+
+## Compose when something is made or delivered
+
+Krish, 2026-12-26: "It should be capable of making better more strategic use of all the ingredients it has at its disposal." When the outcome is something a person will receive, open, watch, hear, attend or use (a film, a page, a deck, an audio piece, a kit, an event), plan the chain first, then select the tools that fill it. A lookup, a single part he asked for on its own (one still image for a slide) or a job he asked to have done quickly keeps the one tool that fits. A finished piece of work gets a chain.
+
+1. **Start from what only he has.** His own recorded words and footage, his approved taste, research and evidence already on file, and the fleet's own record. Read the venture's own state for the material and the neighbours table in `krish-principles` for the machinery. A chain with none of it is something anyone with the same subscriptions could make; say so in the plan.
+2. **Fill five places, each with a real operation:** the source, the makers, the finishing, the check before he sees it, and the delivery with the read that shows afterwards what it did. `references/compositions.md` holds the chain shapes read from the tool schemas, each marked with the date it was run or left unmarked when it has not been, with the rules of assembly and the handoffs nobody has shown working. A shape there or a row in the catalogue is a lead; confirm each operation in the live schema.
+3. **Design it at full size, then name the first proof.** State the version worth making. Then name the smallest real slice that proves the whole chain, what it costs, and what he would look at. The first proof is the first step of the full piece, never a smaller piece offered in its place.
+4. **Keep one chain in one place.** Assemble inside one provider's own machine or flow where the chain can run there, and move only the finished file. Mark a handoff between two providers as unproven until it has been seen working.
+5. **Price it before anything is spent.** Read each provider's free estimate where one exists. Plan the drafts on the cheapest model that answers the open question, and keep the better model for the take he picks. Nothing is generated until its spend is approved.
+6. **Bring him one decision.** The chain reaches Krish as one plan with its price and the first proof it proposes to make: what he will receive, each step that needs his yes named once, and how it will be known to be done. File it once (`register_krish_action`), never one ask per step of the plan. His yes to the plan starts the free and reversible work and nothing else: every later step keeps its own rule (`authority.never-publish-post-send`, and the chargeable-operation steps below). A chain that would open more asks than the work it replaces is redesigned first.
+7. **Save what ran.** After a chain has run, leave it where the next session starts it with one instruction: the provider's own saved app or template where it has one, the date and which handoffs worked in `references/compositions.md` through a pull request, the measured unit costs in Control Center's catalogue, and the piece's venture, outcome, tools and cost on its record. A saved chain carries no approval: every run needs its own.
+
+Composing changes what is proposed, never what is authorised. The outcome is always one he asked for or one a ranked venture's number needs, so composing never invents work. Each step of a chain keeps the operating contract's Authority rules and this skill's own approval steps below, unchanged, and this section adds no way to approve anything. A subscription with credits left is not an approval. The chain supplies tools, order, price and proof; the words, the look and the creative direction stay with their owners. Allocation is still not production: when the venture has its own engine or repository, the chain is the brief handed to that owner.
 
 ## Match value to the task
 
 Translate the outcome into the evidence or artifact required, then compare the few relevant capabilities. For example:
 
 - A website stack question needs specialist technology-detection evidence, including observation dates and current versus historical technologies. Generic page text is supplemental and may miss the requested evidence.
-- A creative video needs a suitable generation or editing capability, not an account-balance call. Compare relevant connected media tools by creative controls, input formats, consistency, output quality, and licensing constraints where relevant. Hand creative direction to its owner.
+- A creative video needs a suitable generation or editing capability, not an account-balance call. Compare relevant connected media tools by creative controls, input formats, consistency, output quality, and licensing constraints where relevant. Hand creative direction to its owner. When the video is itself the deliverable, compose first.
 - Company, brand, contact or market research may benefit from structured enrichment or specialist search. Match coverage and provenance to the claim; one source does not automatically corroborate another.
 - Engineering work may require parameters, batching or an operation missing from the native connector. Establish the exact capability gap before switching routes.
 
@@ -48,7 +62,7 @@ An outside tool, plugin, skill pack or public code project may already have been
 
 Attempt an already connected, capable native MCP first. Use the secure cloud API gateway when it supplies a required operation, evidence, parameters, scale or control that the MCP lacks. Supabase, Vercel, GitHub and n8n are common cases; they are not exceptions to identity or approval checks. Do not make a redundant or paid MCP call merely to prove it lacks an operation already absent from its schema. Do not bypass the gateway by asking the model to retrieve provider keys.
 
-If two routes can both deliver, choose the one with the stronger task fit and verified marginal cost. Briefly explain a meaningful trade-off. Suggest one additional application only when it materially improves the current outcome. Exclude retired or explicitly unwanted routes. A request for quality is not authorization for unbounded spend.
+If two routes can both deliver, choose the one with the stronger task fit and verified marginal cost. Briefly explain a meaningful trade-off. Suggest an additional application when it materially improves the current outcome; for something made or delivered, that suggestion is the composed chain. Exclude retired or explicitly unwanted routes. A request for quality is not authorization for unbounded spend.
 
 ## Reach for the selected capability
 
