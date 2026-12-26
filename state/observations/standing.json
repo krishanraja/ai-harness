@@ -450,5 +450,149 @@
     "subject": "tool-router",
     "first_seen": "2026-12-25",
     "open": true
+  },
+  "unreachable-on-surface:strategy-brief on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "strategy-brief on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:verification-loop on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "verification-loop on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:take-the-brief on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "take-the-brief on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:video-engine on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "video-engine on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:design-intelligence-search on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "design-intelligence-search on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:mindmake-os on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "mindmake-os on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:decision-ledger on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "decision-ledger on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:krish-build on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "krish-build on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-build on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-build on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:apple-design on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "apple-design on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-intake on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-intake on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:krish-design on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "krish-design on claude-code-user",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:strategy-brief on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "strategy-brief on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:verification-loop on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "verification-loop on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:take-the-brief on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "take-the-brief on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:video-engine on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "video-engine on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:design-intelligence-search on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "design-intelligence-search on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:mindmake-os on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "mindmake-os on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:decision-ledger on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "decision-ledger on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:krish-build on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "krish-build on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-build on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-build on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:apple-design on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "apple-design on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-intake on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-intake on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
+  },
+  "unreachable-on-surface:krish-design on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "krish-design on codex-current",
+    "first_seen": "2026-12-26",
+    "open": true
   }
 }
