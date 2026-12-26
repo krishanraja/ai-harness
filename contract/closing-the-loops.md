@@ -56,7 +56,9 @@ Anything that comes back a second time gets its cause closed by a check that fai
 
 ## 5. Checking a line that claims his ruling
 
-On 26 December 2026 Krish chose that a session records his choice word for word on the change it clears, and that the step which checks such a line is built next (`docs/proposals/2026-12-26-closing-the-loops-amended.md`). The check serves `authority.treat-approval-as-a` and replaces nothing in it: his approval is what he typed or chose, and a ruling line on a commit is only a session's record of it.
+**What he chose.** On the evening of 26 December 2026 he was asked what a session should do when the judge panel blocks something he has already chosen, and he picked the option "Record it, then build the check". It is the second row of the table under "What he chose" in `docs/proposals/2026-12-26-closing-the-loops-amended.md`, where it also stands as a ruling line. The first record of that day was written before he was asked and does not hold it.
+
+**What the session that built the check decided.** The check serves `authority.treat-approval-as-a` and replaces nothing in it: his approval is what he typed or chose, and a ruling line on a commit is only a session's record of it.
 
 - A line that no session has checked still clears a finding of the judge panel, as before, and the panel's report says that it is unchecked.
 - A line that a different session checked against the session it came from, without finding the words, records no approval. It clears nothing from then on.

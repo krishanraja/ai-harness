@@ -43,7 +43,7 @@ The fourth choice changes nothing in this repository yet. The weekly page that s
 
 ## What is still owed
 
-- The step that lets the panel match a ruling line to words he typed or chose. Until it exists, a ruling line is the session's own record of his choice, and the panel cannot check it. It was built later the same day, and the table in `contract/closing-the-loops.md` names its files.
+- The step that lets the panel match a ruling line to words he typed or chose. Until it exists, a ruling line is the session's own record of his choice, and the panel cannot check it.
 - Filing his eight choices of 26 December in his private record in Control Center, which this repository cannot see.
 
 ## Rollback
