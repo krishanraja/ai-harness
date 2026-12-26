@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
  * Count the corrections in a sample of Krish's work sessions that no tool
- * recorded (Ruling, Krish, 2026-12-26). It runs twice in one weekly job: once
- * to say which sessions may be read, and once to count what was found.
+ * recorded. Krish asked for it himself on 26 December 2026: it is the second of
+ * his four choices recorded in docs/proposals/2026-12-26-closing-the-loops.md,
+ * and its terms are section 3 of contract/closing-the-loops.md. It runs twice
+ * in one weekly job: once to say which sessions may be read, and once to count
+ * what was found.
  *
  *   node scripts/session-sample.mjs --plan <file> [--size 20]
  *   node scripts/session-sample.mjs --report <file> [--size 20] [--json] [--out <file>]
