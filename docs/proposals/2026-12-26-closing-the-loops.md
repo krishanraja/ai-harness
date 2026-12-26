@@ -48,11 +48,9 @@ One rule governs them: anything that comes back a second time gets its cause clo
 
 All three. The number, corrections Krish had to give twice in a week, is not measured at the moment, and the study found that its detector cannot see a repeat that is worded differently. Parts 2 and 3 are how a correction is proven learned and found again. Parts 1, 5 and 7 are how the fleet's daily work is checked without him. Part 7's public page serves the third line, the public reference.
 
-It serves his goal "Mindmake runs from day to day without him". On 25 December 2026 he chose four jobs to come off him once an AI passes a test on each, and one of them is running his AI system. The seven parts are that test. This is his own system doing its own work. It is not the operating system offered as a product, which stays parked until a paying leader asks for it.
-
 ## What changes in this repository now
 
-- `contract/closing-the-loops.md`, new: the terms of the three standing choices, each with the home where the state of its part is read.
+- `contract/closing-the-loops.md`, new: the terms of the three standing choices, and a table of what is built and what is not.
 - `contract/krish-operating-contract.md`, Authority: one new rule that points at that file.
 - `docs/harness/cloud-session-miner.md`: says which part of the ruling of 13 November 2026 stands and which part is replaced.
 - `brain/README.md`: says that a search result is dated evidence and never an accepted requirement.
@@ -86,25 +84,6 @@ Nothing else changes here in this pull request. The search itself (`scripts/reca
 - "A sealed machine that reaches only the AI service" is read as: no other network address, no secret but the Claude sign-in, and nothing leaves except through the fixed finishing step.
 - That a venture's sessions never see what he said for another venture, and that nothing is kept from a personal project's lane, follow the walls his taste rules and activity rules already keep. He was asked about private and family sessions only.
 - That words count as his only when he typed them or chose them is the session's term. It comes from the study's finding that any session can write a line that claims to be his ruling.
-
-## After the panel's first review
-
-The judge panel read the first version of this change on 26 December 2026 and raised six blocking points. The change merged because its commit carried his ruling lines. The points were then taken on their merits, and this is what happened to each.
-
-| The panel's point | What was done |
-|---|---|
-| The new contract line repeated the wall against sending, posting and spending in other words | Removed. The line now says only that the terms are limits and permit nothing until their part exists |
-| The table of what was built was a dated snapshot that would be read as current long after it was wrong | Removed. Each section of `contract/closing-the-loops.md` now names the home where the state of its part is read |
-| The rule was recorded as live while its text said nothing was live | The text now says what is true: the terms are in force now as limits, and each permits nothing until its part is built |
-| The ruling of 13 November 2026 still read as current in its own home | It was changed in the same pull request, in `docs/harness/cloud-session-miner.md`. The panel reads the contract, the skills and the brain folder, with the proposals and scripts they cite, so it did not see that file |
-| internal-auditor was let in to this repository before the panel reads code | The contract now says so as a condition: until the panel reads the code change for those pull requests, internal-auditor opens none here |
-| Keeping his exact words is a write to an outside system that the wall sentence did not cover | Section 2 now says what kind of write it is: a record in his own Control Center, which he approved, on the footing of a report to his taste ledger, and only from work sessions |
-| A pull request opened by a machine that merges without his press is a publication | It stands on his rulings of 18 and 23 November 2026, under which internal-auditor's proposals already merge here once judged, and on his fourth choice above, which extends that to code. The section now says so |
-| The change was a written plan with nothing built | True of the first version. This follow-up ships with the first parts that work: the search over what he has ruled, with its first measured score, and two repairs to the record |
-| No goal or job was named, and no leader asked for it | The goal and the job are now named above. He asked the question himself, and by his ruling of 26 December 2026 a capability he asks for is built in full |
-| Every new loop still ends on him | A proposal to move a kind of decision up the ladder is now the only thing these terms may put on his list, one at a time |
-
-One point the panel made deserves to stay in view. Its six blocking findings were cleared by ruling lines that the session under review wrote into its own commit. The lines are true: he made these four choices in an interactive batch. The panel could not have known that. Section 2 of the contract sets the term that would let it check, and part 3 of the plan builds it.
 
 ## Rollback
 
