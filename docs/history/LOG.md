@@ -7,6 +7,18 @@ moved. Nothing here is ever rewritten.
 
 ## 2026-12-23
 
+- rolled from NOW.md: The Codex post-fix route now calls for verification-loop. On v2026.12.12.2 it matched once in three attempts. A fresh client result is still needed. The miner remains blocked and the week of 14 December is unmeasured. (2026-12-23)
+
+- rolled from NOW.md: the banned font list and its exception test are in krish-design, and any repository can call one shared check that fails a pull request adding a banned font. (2026-12-23)
+
+- rolled from NOW.md: Krish accepted legibility-worker by name on 2026-12-23, so it is in the canon sync and the docs steward list. It stays out of the repository administration publisher, which he was not asked about. (2026-12-23)
+
+- rolled from NOW.md: The docs steward's validator now reports `NOW.md`'s length as `wc -l` counts it, the only counter the steward has. It used to say one more, so on 17, 18, 19 and 20 December the steward cut mindmake's page to a measured 200, was refused for "201 lines", and the night's work was lost. What passes is unchanged: 199 lines at most. Runbook Step 6 now lists the four things that have refused a night, for the steward to check before it commits, and a fallback branch's message lists what the validator found instead of only "validator failed". Repositories pinned to an older workflow get the fuller message with their next pin; the rest holds everywhere from tonight. (2026-12-23)
+
+- rolled from NOW.md: A docs steward night that lands nowhere is red. When its work goes to a `steward/YYYY-MM-DD` branch, no pull request can be opened and the bot merger does not work in that repository, the publish job fails and names the branch (`scripts/steward/bot-merger-covers.mjs` reads `state/fleet.yaml`, as the merger does). That is true of mindmake, fractionl-circle, contentarchives and the retired mm-ctrl. From 10 to 23 December mindmake's documentation missed main on 11 of 14 nights and contentarchives' on 13, every run green. The three that still run nightly call the workflow at `@main`, so it holds from tonight. (2026-12-23)
+
+- rolled from NOW.md: The nightly docs steward is now told which closeout notes wait in a repository, and how to fold them where no fold script runs. mindmake has none: its run of 23 December moved seven notes to its history without the banner the validator needs, so the night's work went to the fallback. The same work with the banner added passes the strict validator. Tonight's mindmake run is the live proof: it should land on main. The caller template's pin moves to #424, whose replay step ran cleanly in the six repositories that used it on 23 December. main had not moved in any of them, so the replay itself is still proven by its test alone. (2026-12-23)
+
 - rolled from NOW.md: ai-observatory is in the canon sync and the docs steward list, on the same terms as ghostwriter, and stays out of the repository administration publisher until Krish accepts it there by name. (2026-12-21)
 
 - rolled from NOW.md: Added `.claude/hooks/harness-command-guard.mjs`, a log-only PreToolUse guard on Bash with five rails (fetch-to-exec, raw-disk-op, catastrophic-delete, force-push-main, send-endpoint), wired into ai-harness's own settings, with tests in `scripts/guard/test-command-guard.mjs` run by docs-steward-checks. Proposal: docs/proposals/2026-12-21-command-guard.md. (2026-12-21)
@@ -135,6 +147,20 @@ moved. Nothing here is ever rewritten.
 
 - rolled from NOW.md (where it is right now, replaced by a summary bullet): The operating contract's Authority section now says cancelling, downgrading or pausing a subscription, freezing or changing a card, and changing a plan, seat count or spending limit at a vendor are Krish's actions; agents recommend and prepare them and never take them, even where a connected tool offers the operation (Ruling, Krish, 2026-12-06; decision 5 of control-center's tool spend memo). Proposal: docs/proposals/2026-12-06-subscription-changes-are-krish.md; provenance in brain/rules.yaml. (2026-12-06)
 
+## 2026-12-12
+
+- rolled from NOW.md: activity reports now cover work or a personal project only; a private session reports nothing (#387, #388), narrowing the contract's exemption. (2026-12-12)
+
+- rolled from NOW.md: the canon block was synced to v2026.12.11.3 (#386) and the activity-kinds proposal and its contract revision were filed (#387, #388). (2026-12-12)
+
+## 2026-12-11
+
+- rolled from NOW.md: asks for Krish now live in one ledger with a proof of done, so the same ask is not given twice from different chats. (2026-12-11)
+
+## 2026-12-10
+
+- rolled from NOW.md: contract/templates/canon-block.md, contract/skill-routing-contract.md, skills/krish-voice/SKILL.md, skills/krish-voice/references/kill-list.json, state/fleet.yaml, skills/krish-principles/references/capabilities.md, brain/rules.yaml, docs/proposals/2026-12-10-voice-at-the-right-moment.md. (2026-12-10)
+
 ## 2026-12-09
 
 - stamped: `NOW.md` audit findings fixed (`recent_too_many`, `where_too_many`, `old_dated_claims`); head moved to 413cb9e.
@@ -166,6 +192,18 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: 2026-11-24 Krish ruled that everything should happen automatically.
 
 - rolled from NOW.md: 2026-11-24 Krish asked that every repository report folder changes to filearchives.
+
+## 2026-12-08
+
+- rolled from NOW.md: the canon block was synced to v2026.12.07.2 (#370) and operating knowledge was reviewed for content-engine (#366); the digest of 2026-12-07 to 2026-12-09 shows no change to the registry's skills. (2026-12-08)
+
+## 2026-12-07
+
+- rolled from NOW.md: scripts/harness-watchdog.mjs, scripts/test-harness-watchdog.mjs and .github/workflows/harness-watchdog.yml (WATCHDOG_UNKNOWN: warn; Krish changes that one line to fail if unknown should fail); docs/proposals/2026-12-07-watchdog-fails-only-on-what-it-saw.md. (2026-12-07)
+
+- rolled from NOW.md: contract/templates/canon-block.md, contract/krish-operating-contract.md, brain/rules.yaml, docs/proposals/2026-11-23-auditor-fixes-auto-merge.md, docs/proposals/2026-11-24-auditor-merges-the-fleet.md, docs/proposals/2026-12-07-merge-rule-tidy-ups.md. (2026-12-07)
+
+- rolled from NOW.md: Ruling (Krish, 2026-12-07): every pull request in every session across every repository merges automatically; docs/proposals/2026-12-07-every-pull-request-merges-itself.md. (2026-12-07)
 
 ## 2026-12-05
 
