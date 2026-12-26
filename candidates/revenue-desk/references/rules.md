@@ -44,7 +44,7 @@ A cannot-be-true verdict carries a recalibration proposal for Krish and changes 
 
 ### `R11` One test, one variable, a stop and a kill
 
-A test card has one variable, a primary and a guardrail metric, a prediction running floor, expected, stretch, a stop rule, a kill rule and a review date 1 to 14 days out. Check: sheet; code `ledgerErrors`.
+A test card has one variable, a primary and a guardrail metric, a prediction running floor, expected, stretch, a stop rule, a kill rule and a review date 7 to 14 days out, so a seven-day test is never read before it ends. Check: sheet; code `ledgerErrors`, which allows 1 to 14 days because it also checks plays that are not tests.
 
 ### `R12` An offer test passes the offer terms and carries dissent
 
