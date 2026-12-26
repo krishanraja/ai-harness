@@ -116,6 +116,7 @@ A growth engine is a repository whose job is to move one product's number. These
 5. **Check in while a plan is open.** At least every other day while a plan is open, the engine proposes a `check_in` against that plan, measured where it can be. A repository's own rule may ask for more often, never less.
 6. **Learn from both sides.** Wins (bookings, replies, sales, good meetings) and declines both feed the next run's ranking. An engine that learns only from its declines learns only to shrink.
 7. **Close the loop every week.** Once a week each engine shows Krish what worked and what did not, with why, as a `check_in` ("On track?"): the posts or actions that earned the most and least genuine interest, like with like, and paid results split from organic and judged by the number, never by reach. What the engine's own rules already allow it to change (a mix weight inside its bounds, a concept's rank) changes automatically from that read; anything wider is a proposal (Ruling, Krish, 2026-11-15).
+8. **Forecast, and say when a reading is old.** Each objective carries a forecast beside its number, and a reading old enough to be U4 says its age at the start of rule 1's line. How each works and how it is proved is in `contract/growth-loop-pieces.md`; an engine uses each once Control Center's live protocol offers it and its own tests pass. This adds to rules 1 and 7 and replaces neither (Ruling, Krish, 2026-12-26; docs/proposals/2026-12-26-growth-loop-pieces.md).
 
 ### Control Center as line manager
 

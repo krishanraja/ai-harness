@@ -25,6 +25,11 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- Krish ruled on 26 December 2026 that a new capability or invention he asks for is built at full size. Another session merged the main line the same day ("Never tell him to stop building"). This change adds what that one did not reach: the smallest-move rule in the principles skill and in strategy-brief no longer sizes what he asks for, and his profile says how Rule 6 reads beside it, with three new test cases. No approval rule changed. (2026-12-26)
+- Krish chose on 26 December 2026 to wait before admitting the revenue desk skill, which finds where a venture's money is stuck, until its first fourteen-day test has been scored. Until then it stays a switched-off candidate, and no growth engine may use it. (2026-12-26)
+- The contracts now say what every growth engine must do in two places: put a forecast beside its number, and start its opening line with the age when the reading is old. No engine uses them yet. (2026-12-26)
+- Krish ruled on 26 December 2026 that one approval of a day's exact batch releases every post, pitch from Jonny's box and cold email in it, each with a receipt, and never one to anyone inside his own network. The rule is in the operating contract, the routing contract and the paragraph every repository carries. (2026-12-26)
+- The revenue desk skill, which finds where a venture's money is stuck, has been tested and corrected but is still a candidate, so get_skill does not serve it. It chose the right requests in all 33 routing cases and passed 26 of 27 behaviour cases, against 9 of 27 with no skill. (2026-12-26)
 - The standing rules that told sessions to stop, pause or shrink building are gone, and so is the return protocol, on what Krish typed on 26 December 2026. A number that is behind still goes first in every session; nothing else is paused for it. (2026-12-26)
 - Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries. (2026-12-25)
 - The weekly question about a number that needs a new route now asks Krish for a new plan only, and the target keeps its size (contract/north-star-metric.md; Ruling, Krish, 2026-12-25: "Keep it, new date"). (2026-12-25)
@@ -40,6 +45,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-26 A session planned those three abilities as small on purpose, citing the smallest-move rule and Rule 6, and he corrected it (Ruling, Krish, 2026-12-26: "Don't make it small on purpose."). He gave the same correction to a second session that day.
 - 2026-12-26 contract/north-star-metric.md (two rows and a note), contract/krish-operating-contract.md (one sentence), skills/krish-principles/SKILL.md (one line, and section 5.5 removed), brain/rules.yaml, docs/proposals/2026-12-26-no-blanket-stop-building.md.
 - 2026-12-25 a target that does not match what is counted is still brought to him, as that mismatch and with its reason. The proposal page is docs/proposals/2026-12-25-a-new-plan-never-another-target.md.
 - 2026-12-25 `state/goals.yaml`, who-krish-is, `contract/north-star-metric.md` ("When a date passes"), three cases, and the record in `docs/proposals/2026-12-25-his-nineteen-answers.md`.
@@ -55,7 +61,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): The next release carries the changed krish-principles skill to every client; any session can check that Control Center serves the new line.
+- Next (2026-12-26): Give every growth engine the three abilities he asked for on 26 December 2026 (a browser built for AI agents, replies to email handled, a wider choice of AI models), at full size, from the plan in Control Center's docs/plans/engine-abilities.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).

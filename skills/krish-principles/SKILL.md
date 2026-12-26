@@ -139,7 +139,7 @@ The buyer changes the framing. An expensed buyer (a business paying for an emplo
 The work already produces the raw material: build logs, fleet reports, real numbers, real failures. Publishing it is near-zero marginal cost and impossible to fake. Prefer content strategies that run on exhaust over strategies that require net-new production.
 
 **Smallest move that compounds.** [LOAD-BEARING]
-Prefer small shippable artifacts with asymmetric upside over grand designs. Keep the immediate artifact simple. Turn it into a template, skill, or reusable engine only when recurrence, coordination cost, or evidence of reuse earns that extra structure; otherwise ship the simple one-off. When Krish is spinning, cut the problem to the smallest executable action.
+Prefer small shippable artifacts with asymmetric upside over grand designs. Keep the immediate artifact simple. Turn it into a template, skill, or reusable engine only when recurrence, coordination cost, or evidence of reuse earns that extra structure; otherwise ship the simple one-off. When Krish is spinning, cut the problem to the smallest executable action. This rule chooses a next step when nothing was asked for. It never sizes a capability or an innovation he asked for, which is built whole (Ruling, Krish, 2026-12-26; "Never tell him to stop building").
 
 **One flag per pitch.** [LOAD-BEARING]
 Name a villain or a felt gap, not a job function. Never pitch two businesses in one answer; pick the flag for the audience. A pitch that needs a second sentence to land has not found its flag yet.
