@@ -745,12 +745,19 @@ contract_rules:
     status: live
   - id: authority.three-standing-terms-from
     file: contract/krish-operating-contract.md
-    text_sha: "edf70bc38a56"
+    text_sha: "7a9df61b0e7f"
     first_seen: "2026-12-26"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-26-closing-the-loops.md"
-      sha256: "1BA42C9D147F69A5451EEFE7ECE7ECFA0F5A3D4322F93E27DAA9B2A580DDC4A8"
+      sha256: "A39B5AC501665416BC2FC18012B40D0CE04810009C87EC60A65FBC97C26ACCC5"
+    history:
+      - text_sha: "edf70bc38a56"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-closing-the-loops.md"
+          sha256: "1BA42C9D147F69A5451EEFE7ECE7ECFA0F5A3D4322F93E27DAA9B2A580DDC4A8"
     status: live
   - id: authority.treat-approval-as-a
     file: contract/krish-operating-contract.md
