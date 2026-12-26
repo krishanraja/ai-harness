@@ -108,7 +108,7 @@ Rollback is reverting this pull request. The old text is back at the next read f
 
 ## Always-on text
 
-`krish-principles/SKILL.md`, `who-krish-is.md` and `strategy-brief/SKILL.md` are loaded by every session (`contract/context-budget.yaml`). On top of main this adds 1,903 characters: 202 in the principles skill, 228 in strategy-brief and 1,473 in the profile. The always-on total is 184,798 with this change. Nothing was removed to pay for it, which the policy asks for first, so the commit body carries the `Growth justified:` line.
+`krish-principles/SKILL.md`, `who-krish-is.md` and `strategy-brief/SKILL.md` are loaded by every session (`contract/context-budget.yaml`). On top of main this adds 1,903 characters: 202 in the principles skill, 228 in strategy-brief and 1,473 in the profile. The always-on total was 186,509 with this change when main was last merged in, at 19:00 UTC on 26 December; main itself had grown since the first count. Nothing was removed to pay for it, which the policy asks for first, so the commit body carries the `Growth justified:` line.
 
 ## Verification
 
