@@ -1,5 +1,6 @@
 """Offline tests for the revenue sheet validator. Standard library only; every fixture is synthetic."""
 import copy
+import datetime
 import json
 import pathlib
 import subprocess
@@ -154,7 +155,13 @@ class SheetTests(unittest.TestCase):
         self.assertHeld(lambda s: s['test_card'].update(variable='the subject line and the send time'), 'one variable')
 
     def test_review_date_too_far_is_held(self):
-        self.assertHeld(lambda s: s['test_card'].update(review_date='2027-01-30'), 'not 1 to 14')
+        self.assertHeld(lambda s: s['test_card'].update(review_date='2027-01-30'), 'not 7 to 14')
+
+    def test_review_before_the_seven_days_are_up_is_held(self):
+        def early(s):
+            made = datetime.date.fromisoformat(s['made_on'])
+            s['test_card'].update(review_date=(made + datetime.timedelta(days=6)).isoformat())
+        self.assertHeld(early, '6 days out, not 7 to 14')
 
     def test_prediction_out_of_order_is_held(self):
         self.assertHeld(lambda s: s['test_card']['prediction'].update(floor=90), 'floor <= expected <= stretch')

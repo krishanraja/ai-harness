@@ -132,11 +132,18 @@ contract_rules:
     status: live
   - id: north-star.prefer-the-work-that
     file: contract/krish-operating-contract.md
-    text_sha: "8f481a00f830"
+    text_sha: "c3ffbe0d2e85"
     first_seen: "2026-10-18"
     source:
-      kind: ruling
-      ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
+    history:
+      - text_sha: "8f481a00f830"
+        valid_until: "2026-12-26"
+        source:
+          kind: ruling
+          ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
     status: live
   - id: north-star.only-krish-changes-a
     file: contract/krish-operating-contract.md
@@ -3762,12 +3769,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "23fbbc0055d5"
+    text_sha: "b5ed3d4cbf22"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
-      sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3789,6 +3796,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-04-powershell-only.md"
+      - text_sha: "23fbbc0055d5"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
+          sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
     status: live
   - id: krish-principles.stability-tags
     file: skills/krish-principles/SKILL.md
@@ -3838,17 +3851,23 @@ skill_sections:
   - id: krish-principles.5-decision-artifacts-the
     file: skills/krish-principles/SKILL.md
     heading: "5. Decision artifacts: the formats calls come out in"
-    text_sha: "286da9e4137c"
+    text_sha: "12344bbf94a2"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-divergent-thinker.md"
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
     history:
       - text_sha: "4213e789b186"
         valid_until: "2026-11-18"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "286da9e4137c"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-divergent-thinker.md"
     status: contested
     contested_by: assumption-ledger
   - id: krish-principles.6-epistemics-in-practice
