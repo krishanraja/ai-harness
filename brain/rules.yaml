@@ -1881,7 +1881,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 273 chapters across the installed skills.
+# 274 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4602,11 +4602,18 @@ skill_sections:
   - id: tool-router.trigger-and-role
     file: skills/tool-router/SKILL.md
     heading: "Trigger and role"
-    text_sha: "fc9bcfd9a766"
+    text_sha: "c0f07670620e"
     first_seen: "2026-10-29"
     source:
-      kind: ruling
-      ref: "666252d3b25f"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
+    history:
+      - text_sha: "fc9bcfd9a766"
+        valid_until: "2026-12-26"
+        source:
+          kind: ruling
+          ref: "666252d3b25f"
     status: live
   - id: tool-router.discover-what-this-session
     file: skills/tool-router/SKILL.md
@@ -4617,15 +4624,25 @@ skill_sections:
       kind: ruling
       ref: "666252d3b25f"
     status: live
+  - id: tool-router.compose-when-something-is
+    file: skills/tool-router/SKILL.md
+    heading: "Compose when something is made or delivered"
+    text_sha: "14fbafef94f0"
+    first_seen: "2026-12-26"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
+    status: live
   - id: tool-router.match-value-to-the
     file: skills/tool-router/SKILL.md
     heading: "Match value to the task"
-    text_sha: "d80fd12cc27e"
+    text_sha: "f7936f4aeb7c"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
-      sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
+      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
     history:
       - text_sha: "cfd698d645c3"
         valid_until: "2026-10-29"
@@ -4649,6 +4666,12 @@ skill_sections:
           kind: proposal
           ref: "docs/proposals/2026-11-18-growth-push-batch-2.md"
           sha256: "73FF562B2DA636BD8DD3D9AF6EB8EF4DB626EA86F200A89054A53F726E25EF93"
+      - text_sha: "d80fd12cc27e"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-growth-push-batch-3.md"
+          sha256: "81C29DF1BBABFF6F853A299C8D2C6E57D34CBCD10F0C1460967D40CFB7CA63EF"
     status: live
   - id: tool-router.reach-for-the-selected
     file: skills/tool-router/SKILL.md
