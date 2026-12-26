@@ -961,7 +961,14 @@ jobs:
 
       - name: Fail on a measured blocking regression
         if: steps.scope.outputs.touched == 'true' && steps.run.outputs.verdict == '1' && steps.run.outputs.measured == 'true'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           echo "::error::The judge panel found a blocking regression. Read the review on this pull request."
-          echo "Overrule it with a 'Ruling (Krish, YYYY-MM-DD):' line in the body of a commit, not a merge, that changes the file the finding cites."
+          # Every commit on a fix by internal-auditor is written by its fixer, so no ruling line counts there.
+          if [[ "${HEAD_REF:-}" == auditor/fix-* ]]; then
+            echo "No ruling line clears a finding on a fix by internal-auditor. If the finding is wrong, a session makes the repair in a pull request of its own."
+          else
+            echo "Overrule it with a 'Ruling (Krish, YYYY-MM-DD):' line in the body of a commit, not a merge, that changes the file the finding cites."
+          fi
           exit 1

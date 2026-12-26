@@ -491,7 +491,7 @@ export async function runBench(name, { diff, diffFiles, clauseIds, ask }) {
 }
 
 /** Said in place of the way to overrule a finding, on a code fix by internal-auditor. */
-const NO_RULING = "No ruling line in a commit clears a finding on a code fix by internal-auditor, whatever the last step of this job prints, because every commit on its branch is written by the fixer. Repair the fix, or make the change in a session's own pull request."
+const NO_RULING = "No ruling line in a commit clears a finding on a code fix by internal-auditor, because every commit on its branch is written by the fixer. Repair the fix, or make the change in a session's own pull request."
 
 // reporting
 export function render(results, { base, head, fix = false }) {

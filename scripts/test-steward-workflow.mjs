@@ -50,7 +50,8 @@ test('a repository the observer could not read turns the run red, after the ledg
 // The two gate steps, read as the conditions GitHub evaluates. Exactly one fails for anything that is not a pass.
 const gate = (name) => {
   const at = judge.indexOf(`- name: ${name}\n`)
-  const text = at === -1 ? '' : judge.slice(at, judge.indexOf('\n        run:', at))
+  // The condition ends where the step's next key begins.
+  const text = at === -1 ? '' : judge.slice(at, judge.indexOf('\n        run:', at)).split('\n        env:')[0]
   const condition = text.slice(text.indexOf('if:') + 3).replace('>-', '').replace(/\s+/g, ' ').trim()
   return { body: at === -1 ? '' : judge.slice(at).split('\n\n')[0], fires: (verdict, measured) => Boolean(condition) && Function('steps', `return (${condition})`)({ scope: { outputs: { touched: 'true' } }, run: { outputs: { verdict, measured } } }) }
 }
@@ -76,6 +77,13 @@ const touched = (file, ref) => {
 test('a canon change is judged on any branch, and a change to scripts alone is not', touched('contract/x.md', 'claude/work') && touched('contract/x.md', '') && !touched('scripts/x.mjs', 'claude/work') && !touched('scripts/x.mjs', 'claude/auditor/fix-1'))
 test('a code fix by internal-auditor is judged whatever it changes', touched('scripts/x.mjs', 'auditor/fix-internal-auditor-1'))
 test('the branch name reaches the scope step as an environment value', /\n        env:\n          HEAD_REF: \$\{\{ github\.head_ref \}\}\n        run:/.test(scope))
+// The last step's advice, run as the runner runs it. A fix's commits are all written by the fixer, so no ruling line counts there.
+const advice = (ref) => {
+  const step = judge.slice(judge.indexOf('- name: Fail on a measured blocking regression\n'))
+  const script = step.slice(step.indexOf('        run: |\n') + 15).split('\n').map((l) => l.slice(10)).join('\n')
+  try { execFileSync('bash', ['-e', '-c', script], { env: { PATH: process.env.PATH, HEAD_REF: ref } }); return '' } catch (e) { return String(e.stdout) }
+}
+test('a blocked change is told how a ruling clears it, and a blocked code fix that none can', /Overrule it with/.test(advice('claude/work')) && /No ruling line clears/.test(advice('auditor/fix-internal-auditor-1')) && !/Overrule it with/.test(advice('auditor/fix-internal-auditor-1')))
 const named = yml.split('\n').filter((l) => /\$\{\{[^}]*(?:head_ref|head\.ref|ref_name)/.test(l))
 test('no script holds a branch name as an expression, only an environment line does', named.length > 0 && named.every((l) => /^ {10}[A-Z_]+: \$\{\{ [a-z_.]+ \}\}$/.test(l)))
 test('the judge records a harness/judge status', /context="harness\/judge"/.test(judge) && /statuses: write/.test(judge))
