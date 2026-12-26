@@ -1,0 +1,4 @@
+Status: A command, `node scripts/recall.mjs`, now searches what Krish has already ruled, corrected and decided. In 62 of 81 hand-labelled cases it found an earlier correction on the same theme, where the present word matching found none. The ledger no longer counts one ruling twice when a commit trailer is joined to it, and the weekly review no longer reopens a change request that was closed without merging.
+Next: Serve this search to working sessions through the Control Center connector, and check it by asking one question there and reading back a dated ruling.
+North Star check (2026-12-26): holds.
+Changed: The weekly review had opened one change request four times since 2 November because it kept no memory of its own requests, and the word matching that counts repeated corrections found none of the 81 labelled repeats.

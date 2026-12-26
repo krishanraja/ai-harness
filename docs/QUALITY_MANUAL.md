@@ -106,6 +106,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Raise it.** Get the miner reading: run `node scripts/inspect-miner.mjs`, then [recover the missing weeks](harness/MACHINE-JOB.md#recover-a-missing-week) on the PC. Next: read the first Sunday run after 26 December and confirm that it names the held request and opens no copy of it.
 - **Stop when.** A proposal rests on one observation. Wait for the second.
 
+### The search over past rulings
+
+- **Bar.** A session can find what Krish has already said about a question in one command, with its date, its source and an honest label for whose words it shows, and never reads a result as an instruction ([guide](harness/recall.md)).
+- **Good.** 26 December: the search found an earlier correction on the same theme in 62 of 81 hand-labelled cases. Ten records picked at random would find 7.7% of them.
+- **Bad.** The same day, for corrections about writing so that anyone can follow, it found 3 of 10. The words change each time and the search matches words.
+- **Check.** Blocks the merge: `node scripts/test-recall.mjs`. It tests the filters, both provenance labels and the ranking, and fails when the labelled score drops below 59 of 81. It cannot tell whether an answer is still in force. Run by hand: `node scripts/recall.mjs --score` prints the score by theme beside the present word-overlap detector.
+- **Judge.** Krish: he knows whether he has said it before. The 81 cases are one session's grouping and stand in for him until he reads them.
+- **Last result.** First reading, 26 December: 62 of 81 (76.5%) over every kind of record, and 71 of 81 (87.7%) over corrections only, where random picks would score 58.4%. The word-overlap detector found 0 of 81 at both thresholds in use.
+- **Raise it.** Write twenty new cases from corrections given after 26 December, before changing the ranking, so that a gain is measured on cases nobody tuned to. Next: serve the search to working sessions through Control Center.
+- **Stop when.** A change helps these 81 cases and not the new ones. That is tuning to the test.
+
 ### The North Star count
 
 - **Bar.** A number every week from every source, or a plain "not measured" with the reason. A missing source never counts as zero.
