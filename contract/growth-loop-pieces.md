@@ -2,7 +2,7 @@
 
 A growth engine is a repository whose job is to move one product's number. The rules every engine follows are in `contract/north-star-metric.md`, under Engines. This file adds two pieces those rules need and did not have: a forecast beside the number, and an alarm when a reading is old.
 
-Krish asked for them on 26 December 2026, in his words "Build the full plan for everything, all of it." The growth engines build plan he was answering names both, as its row AH2. The record is `docs/proposals/2026-12-26-growth-loop-pieces.md`.
+They come from row AH2 of the growth engines build plan of 26 December 2026. Krish asked for that plan and chose how it is carried out; the session that wrote the plan proposed these two pieces, and he has not ruled on their wording. The record is `docs/proposals/2026-12-26-growth-loop-pieces.md`.
 
 This file says what each piece must do and never do. The names of the fields, their schema and the protocol version live in Control Center's engine protocol, which each engine carries as `docs/control-center/ENGINE-PROTOCOL.md`. Where the two disagree about a field, the protocol wins.
 
