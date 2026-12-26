@@ -8,7 +8,15 @@ On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build 
 
 ## The problem
 
-Three growth engines each reviewed the same public advertising project on 15 November 2026. On 26 December a planning session read the project again from the start, at its version 3.0.0, because nothing told it that three reviews existed. It reached the same verdict. That reading is on a page private to Krish, so the list does not cite it.
+Three growth engines each reviewed the same public advertising project on 15 November 2026. On 26 December a planning session read the project again from the start, at its version 3.0.0, because nothing told it that three reviews existed. It reached the same verdict. It is recorded below.
+
+## The reading of 26 December
+
+The full page is private to Krish, so what a later session needs from it is written here. The session read the project's code at version 3.0.0, dated 2 December 2026, and did not run it.
+
+- **What had changed since October:** the project's own code, and no longer a model's judgement, now works out the results for two ad platforms, from files exported from an advert account. The other platforms get written notes and no score. The project has a new name.
+- **What had not:** installing it would add 34 skills and a separate Python runtime to an engine, and nothing in it reads an organic or a boosted post.
+- **Verdict:** still do not install it.
 
 ## What changes
 
