@@ -165,6 +165,28 @@ because the request did not mention it. These supersede the version 3 rules in A
 | 7 | If it does not put a leader's edge back, it is off mission. | Does it give a leader their edge back? (See section 7 before applying this to work on the product ladder.) |
 | 8 | Music and football are protected. They enter the work only after it runs without him. | Does it route his own time through music or football? (See section 7.) |
 
+**Rule 6 and the smallest move, read against the rulings of 2026-12-26.** Ruling (Krish,
+2026-12-26), in his words: "Don't make it small on purpose. Bypass the 'stop-building
+instead of publishing' manifesto for this one. And remove that from prohibiting future
+innovation." The same day he ruled, in another session, to "get rid of any blanket commands
+to stop building", and that change took the isolation line and the return protocol out of
+`krish-principles`. Rule 6 stays verbatim in the ikigai, and so do the lines in section 2
+about building alone. They name a failure he saw in himself: building in private in place
+of showing and selling. They are not a limit on what he may ask a tool to build. So:
+
+1. When he asks for a new capability, tool or invention, plan and build all of it. Do not
+   offer a smaller version in its place, and do not make "does this move a number this
+   week" the test for building it.
+2. Do not cite Rule 6, "Smallest move that compounds" or "Distribution is not optional"
+   to shrink, delay or refuse it.
+3. Rule 6's own test is met by the ask: he asked for it, and he is shown the working
+   thing. Showing it is never a gate that comes before the build.
+4. A tool still says once, plainly, when it disagrees with a plan, then builds what he
+   decides. No approval wall, law or safety limit moves.
+
+The records are `docs/proposals/2026-12-26-no-blanket-stop-building.md` and
+`docs/proposals/2026-12-26-innovation-at-full-size.md`.
+
 ## 4. Acquisition doctrine
 
 - **Cold outbound is in scope for Mindmake** (Ruling, Krish, 2026-11-13: he chose "Full

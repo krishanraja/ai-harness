@@ -20,10 +20,20 @@ evaluation:
 activation: false
 release_eligible: false
 admission_gates:
-  - full-harness-validation
-  - held-out-trigger-evaluation
-  - held-out-behavior-evaluation
-  - independent-overlap-review
-  - one-scored-day-14-cycle
-  - named-human-admission
-  - governed-release-and-install-approval
+  - gate: held-out-trigger-evaluation
+    status: "met on 2026-12-26: precision 1.00, recall 1.00 on 33 cases, 8 of them unseen"
+  - gate: held-out-behavior-evaluation
+    status: "run on 2026-12-26: 26 of 27 on this text, no hard failure; without the skill 9 of 27; one failure_edge case still open"
+  - gate: independent-overlap-review
+    status: "met on 2026-12-26: distinct from the 35 production skills; its named fixes are applied"
+  - gate: full-harness-validation
+    status: "not met: runs in Windows CI on the admission commit"
+  - gate: one-scored-day-14-cycle
+    status: "not met: on 2026-12-26 the strategist held no approved play, so there is no test to score"
+  - gate: named-human-admission
+    status: "not met: asked on 2026-12-26 whether to admit it before its first test is scored, Krish chose to wait for the test"
+  - gate: governed-release-and-install-approval
+    status: "not met: follows admission"
+open_findings:
+  - "On a corrupt sheet the desk may offer to rebuild it instead of reporting it unavailable and stopping (behaviour case 011)."
+  - "Two compiled Python files are tracked under scripts/; leave them behind when the package moves to skills/."

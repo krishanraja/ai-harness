@@ -21,7 +21,7 @@
 
 schema_version: 1
 
-# 156 rules across the two contracts and the canon block.
+# 157 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -132,11 +132,18 @@ contract_rules:
     status: live
   - id: north-star.prefer-the-work-that
     file: contract/krish-operating-contract.md
-    text_sha: "8f481a00f830"
+    text_sha: "c3ffbe0d2e85"
     first_seen: "2026-10-18"
     source:
-      kind: ruling
-      ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
+    history:
+      - text_sha: "8f481a00f830"
+        valid_until: "2026-12-26"
+        source:
+          kind: ruling
+          ref: "Ruling (Krish, 2026-10-18): every repository anchors to a North Star"
     status: live
   - id: north-star.only-krish-changes-a
     file: contract/krish-operating-contract.md
@@ -556,12 +563,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "e47495aab79b"
+    text_sha: "05502ec65619"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
-      sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -657,6 +664,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-activity-receipts-amended.md"
           sha256: "B17D93EA20C1859C8ACFA081BD92354603810622E8046E3764496A10F144E002"
+      - text_sha: "e47495aab79b"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
+          sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -690,6 +703,15 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
           sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
+    status: live
+  - id: authority.one-approval-may-cover
+    file: contract/krish-operating-contract.md
+    text_sha: "7dd0bdeccfc9"
+    first_seen: "2026-12-26"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -1285,17 +1307,23 @@ contract_rules:
     status: live
   - id: collision-rules.krish-content-marketer-owns
     file: contract/skill-routing-contract.md
-    text_sha: "297454629939"
+    text_sha: "79bde8bd309c"
     first_seen: "2026-09-07"
     source:
-      kind: ruling
-      ref: "ff0dd2b07775"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "529c21b0521c"
         valid_until: "2026-11-14"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "297454629939"
+        valid_until: "2026-12-26"
+        source:
+          kind: ruling
+          ref: "ff0dd2b07775"
     status: live
   - id: collision-rules.decision-ledger-stores-finalized
     file: contract/skill-routing-contract.md
@@ -1563,12 +1591,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "7a4a70a92c1f"
+    text_sha: "6d2b5e73915c"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
-      sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
+      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1593,6 +1621,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-07-every-pull-request-merges-itself.md"
           sha256: "95AC29C76A066065A7EC9B5CFB93D97257A050716C9F9181782463CB513F12A8"
+      - text_sha: "7a4a70a92c1f"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
+          sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
@@ -3762,12 +3796,12 @@ skill_sections:
   - id: krish-principles.working-with-krish
     file: skills/krish-principles/SKILL.md
     heading: "Working with Krish"
-    text_sha: "23fbbc0055d5"
+    text_sha: "b5ed3d4cbf22"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
-      sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
     history:
       - text_sha: "8f9d085a1d04"
         valid_until: "2026-10-29"
@@ -3789,6 +3823,12 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-04-powershell-only.md"
+      - text_sha: "23fbbc0055d5"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-25-anyone-can-understand-it.md"
+          sha256: "A5D3F5C0D1C9D19AB85F95282C553700C80EF4FE03CE4076C305B453C09523E3"
     status: live
   - id: krish-principles.stability-tags
     file: skills/krish-principles/SKILL.md
@@ -3820,11 +3860,18 @@ skill_sections:
   - id: krish-principles.3-commercial-doctrine-how
     file: skills/krish-principles/SKILL.md
     heading: "3. Commercial doctrine: how to value things"
-    text_sha: "6228563bce0b"
+    text_sha: "3ace6509e9ad"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "2E390E5727A5139F243FBD7601FE36832D3812A10ED193566B24B475EC689C55"
+    history:
+      - text_sha: "6228563bce0b"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: krish-principles.4-cross-cutting-values
     file: skills/krish-principles/SKILL.md
@@ -3838,17 +3885,23 @@ skill_sections:
   - id: krish-principles.5-decision-artifacts-the
     file: skills/krish-principles/SKILL.md
     heading: "5. Decision artifacts: the formats calls come out in"
-    text_sha: "286da9e4137c"
+    text_sha: "12344bbf94a2"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-divergent-thinker.md"
+      ref: "docs/proposals/2026-12-26-no-blanket-stop-building.md"
+      sha256: "7DB739F4636DFDF1295FC1E1A2535FCBD577A69BB9FD36548A6C1704077ACCEB"
     history:
       - text_sha: "4213e789b186"
         valid_until: "2026-11-18"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "286da9e4137c"
+        valid_until: "2026-12-26"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-divergent-thinker.md"
     status: contested
     contested_by: assumption-ledger
   - id: krish-principles.6-epistemics-in-practice
@@ -4469,11 +4522,18 @@ skill_sections:
   - id: strategy-brief.strategy-quality-rules
     file: skills/strategy-brief/SKILL.md
     heading: "Strategy quality rules"
-    text_sha: "5bbe1d398827"
+    text_sha: "5ae0d26f4238"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-26-innovation-at-full-size.md"
+      sha256: "2E390E5727A5139F243FBD7601FE36832D3812A10ED193566B24B475EC689C55"
+    history:
+      - text_sha: "5bbe1d398827"
+        valid_until: "2026-12-26"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: strategy-brief.routing-rules-for-common
     file: skills/strategy-brief/SKILL.md
@@ -4607,7 +4667,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
+      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
     history:
       - text_sha: "fc9bcfd9a766"
         valid_until: "2026-12-26"
@@ -4632,7 +4692,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
+      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
     status: live
   - id: tool-router.match-value-to-the
     file: skills/tool-router/SKILL.md
@@ -4642,7 +4702,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "4EC06F411C151996268B11AFA8AA2855257A4545ED083919FF7DC9C4732C20B7"
+      sha256: "6FFEA7B83BB05E4E550C0812B0B321134E2DE0999189A42758275D7FCE627F54"
     history:
       - text_sha: "cfd698d645c3"
         valid_until: "2026-10-29"

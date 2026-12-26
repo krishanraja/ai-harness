@@ -1,6 +1,6 @@
 ---
 name: revenue-desk
-description: Find where a growth engine's money is stuck and whether this week's target can be reached at all, as one counted revenue sheet with labelled assumptions and at most one 7-day test. Use when the strategist's U5 watch or Sunday board runs the desk, when a growth engine's adapter (config/revenue-desk.json) is read, or when Krish asks where a venture's money is stuck or whether its number can be hit. Not for which venture or play to back (strategist's own judgement, council), conversion copy (krish-content-marketer, krish-voice, ad-copywriter), new ideas or angles (insight-desk), outside research (evidence-research) or recording a decision (decision-ledger). It reads, computes and proposes; it never sends, posts or spends.
+description: Find where a growth engine's money is stuck and whether this week's target can be reached at all, as one counted revenue sheet with labelled assumptions and at most one 7-day test. Use when the strategist's U5 watch or Sunday board runs the desk, when a growth engine's adapter (config/revenue-desk.json) is read, when Krish asks where a venture's money is stuck or whether its number can be hit, when a recovery play or test needs its floor, expected and stretch figures and a review date, or when a finished test is scored against its prediction with the bias. Not for which venture or play to back, or any rating or ranking of ventures (strategist's own judgement, council), conversion copy (krish-content-marketer, krish-voice, ad-copywriter), new ideas or angles (insight-desk), outside research (evidence-research) or recording a decision (decision-ledger). It reads, computes and proposes; it never sends, posts or spends.
 ---
 
 # Revenue desk
@@ -16,12 +16,13 @@ It reads, computes and proposes. It never sends, posts, schedules, spends, chang
 - The strategist's daily U5 watch and its Sunday board run it over every growth engine that has an adapter.
 - Krish asks where a venture's money is stuck, or whether its number can be hit this week.
 - A recovery play needs its prediction (floor, expected, stretch, review date) before it reaches his list.
+- A test reached its review date and its actual is scored against its prediction.
 
 ## When it does not run
 
 | The request | Route instead |
 |---|---|
-| Which venture to back, which play wins, a portfolio call | strategist's own judgement; `council` when Krish asks or the board convenes it |
+| Which venture to back, which play wins, a portfolio call, or a rating of the ventures against each other | strategist's own judgement; `council` when Krish asks or the board convenes it |
 | An email, caption, offer line or landing copy | `krish-content-marketer`, then `krish-voice`; `ad-copywriter` for a venture's own account |
 | New ideas or angles behind a number | `insight-desk` |
 | Market, competitor or outside research | `evidence-research` |
@@ -34,7 +35,7 @@ The deterministic parts run in `krishanraja/strategist`, `src/revenue.ts`, with 
 
 - `blindOf`: a reading that is missing, never measured, undated or older than 7 days is blind, with its reason;
 - `deltaOf`: a change labelled better or worse by the number's own direction;
-- `fixFirst`: the queue, furthest past this week's line first, scaled by urgency and the rung on the priority ladder;
+- `fixFirst`: the queue order, which the Sunday board memo follows: furthest past this week's line first, scaled by urgency and the rung on the priority ladder;
 - `grounded`: figures with no source or no date are held, and a private repository's money stays the word private;
 - `reachCheck`: floor, expected and stretch against this week's rung, refused without the assumption block;
 - `capAsks`: at most one ask per venture a week and three across the fleet, none while one is open;
@@ -61,7 +62,7 @@ Ten steps; `references/loop.md` holds each one in full.
 
 1. **Read** each adapter and each live count, with its date.
 2. **Blind veto.** A blind step is recorded with its reason, never as zero. A venture with a blind step never reads on track or clear, and the fix goes to the repository that owns the reading.
-3. **Stage check.** With no buyer seen and no counted step, the only output is "measure first" and the loop stops (`references/stage-check.md`).
+3. **Stage check.** With no buyer seen, or no fresh counted step, the only output is "measure first" and the loop stops (`references/stage-check.md`).
 4. **Money path and constraint.** Find the first step where the count collapses, slice it before averaging, and name it.
 5. **Reach check** with the required assumption block: floor, expected, stretch and a verdict of reachable, gap or cannot-be-true.
 6. **Stage rules**, only those the stage check allows.
