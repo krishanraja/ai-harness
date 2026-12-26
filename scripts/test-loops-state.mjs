@@ -19,9 +19,9 @@ export const NOT_CHECKED = 'not checked here'
 
 /** What this repository can check for itself: the start of a row's first cell, and whether the part exists. */
 export const CHECKS = [
-  { part: 'A search over the public record', built: (root) => existsSync(join(root, 'scripts/recall.mjs')) && existsSync(join(root, 'scripts/test-recall.mjs')) },
+  { part: 'A search over the public record', files: ['scripts/recall.mjs', 'scripts/lib/recall.mjs', 'scripts/test-recall.mjs', 'evals/recall-cases.jsonl', 'docs/harness/recall.md'] },
   { part: 'The judge panel reads the code of a fix', built: (root) => readFileSync(join(root, 'scripts/judge.mjs'), 'utf8').includes('auditor-fix-code-is-judged') },
-  { part: 'The count that holds the weekly sample', built: (root) => existsSync(join(root, 'scripts/session-sample.mjs')) },
+  { part: 'The count that holds the weekly sample', files: ['scripts/session-sample.mjs', 'scripts/lib/session-sample.mjs', 'scripts/test-session-sample.mjs', 'docs/harness/session-sample.md'] },
 ]
 
 /** The first rows, by the words each began with. They may be closed and never removed. */
@@ -51,7 +51,9 @@ export function faults(text, root = HARNESS) {
   for (const check of CHECKS) {
     const row = rows.find(([part]) => part.startsWith(check.part))
     if (!row) { out.push(`No row starts with "${check.part}".`); continue }
-    const is = check.built(root) ? 'built' : 'not built'
+    // A part made of several files is built only when every one of them is there, and its row must name each one.
+    const is = (check.files ? check.files.every((f) => existsSync(join(root, f))) : check.built(root)) ? 'built' : 'not built'
+    for (const f of check.files || []) if (is === 'built' && !row[3].includes('`' + f + '`')) out.push(`"${row[0]}" is built from ${f}, and its row does not name that file.`)
     if (row[1] !== is) out.push(`"${row[0]}" says "${row[1]}", and this repository shows it is ${is}. Change the row, set its date, and move the old line to the history.`)
   }
   const history = rowsUnder(text, '### History')
@@ -75,6 +77,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   // The check can fail: each planted fault below must be found.
   const flip = (t, part) => t.split('\n').map((l) => (l.startsWith(`| ${part}`) ? (l.includes('| not built |') ? l.replace('| not built |', '| built |') : l.replace('| built |', '| not built |')) : l)).join('\n')
   for (const check of CHECKS) test(`a wrong state for "${check.part}" is found`, faults(flip(text, check.part)).some((f) => f.includes(check.part)))
+  test('a built part whose row leaves out one of its files is found', faults(text.replace('`scripts/lib/session-sample.mjs`, ', '')).some((f) => f.includes('does not name that file')))
+  test('the conflict with the other project\'s own rule stays named', /never a target of its fix queue/.test(text) && /governs until/.test(text))
   test('a row with no date is found', faults(text.replace(/\| built \| \d{4}-\d{2}-\d{2} \|/, '| built | soon |')).some((f) => f.includes('last checked')))
   test('a date claimed for a row this repository cannot check is found', faults(text.replace('| read elsewhere | not checked here |', '| read elsewhere | 2026-12-26 |')).some((f) => f.includes('read elsewhere, so its date')))
   test('a state that is not one of the three is found', faults(text.replace('| read elsewhere |', '| probably |')).some((f) => f.includes('none of')))

@@ -56,13 +56,15 @@ A row that this repository can check for itself carries the day it was last chec
 
 | Part | State | Last checked | Where its state is read |
 |---|---|---|---|
-| A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs` in this repository |
+| A search over the public record of what he has ruled | built | 2026-12-26 | `scripts/recall.mjs`, `scripts/lib/recall.mjs`, `scripts/test-recall.mjs`, `evals/recall-cases.jsonl` and the guide `docs/harness/recall.md`, all in this repository |
 | The judge panel reads the code of a fix that internal-auditor opens | not built | 2026-12-26 | The text `auditor-fix-code-is-judged` in `scripts/judge.mjs` in this repository |
-| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs` in this repository, with its guide `docs/harness/session-sample.md` |
+| The count that holds the weekly sample to its terms | built | 2026-12-26 | `scripts/session-sample.mjs`, `scripts/lib/session-sample.mjs`, `scripts/test-session-sample.mjs` and the guide `docs/harness/session-sample.md`, all in this repository |
 | The weekly sample job itself | read elsewhere | not checked here | `docs/harness/cloud-session-miner.md` says where |
 | The sealed runner, and this repository as a target of the fix queue | read elsewhere | not checked here | internal-auditor's `AGENTS.md`, rule 2 and its fix queue section |
 | His exact words kept and shown back | read elsewhere | not checked here | Control Center's own documents |
 | Sealed guesses and their scores | read elsewhere | not checked here | Control Center's own documents |
+
+One conflict is named here so that it is not lost. When these terms were written, internal-auditor's own rules said that this repository is never a target of its fix queue. That prohibition governs until internal-auditor's rules change, and until then nothing in section 1 is in force.
 
 ### History
 

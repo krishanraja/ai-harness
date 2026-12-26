@@ -19,6 +19,11 @@ It changes only the table at the foot of `contract/closing-the-loops.md`, and ad
 - The first rows of 26 December are kept under History, each with the day it stopped being true.
 - The first record is not edited. This file is the record of what changed.
 
+- A part made of several files counts as built only when every one of them is there, and its row names each one.
+- The one conflict the first table named is kept in words under the table: internal-auditor's own rules said this repository is never a target of its fix queue, and that prohibition governs until those rules change.
+
+It serves the job Krish chose on 25 December 2026 to come off him once an AI passes a test on it: running his AI system. A table that says what exists, and fails a test when it is wrong, is part of that test.
+
 ## What it does not do, and what is his to decide
 
 The wording of the two exceptions he approved on 26 December 2026 is left as it merged: what internal-auditor may repair here, and keeping his exact typed words in his own Control Center. A clearer wording was written. It names the existing rules the exceptions stand on and says exactly what each covers. The panel's approval criterion fails any text that describes an exception to the wall, and is meant to be cleared only by his ruling on the commit. The session that wrote the clearer wording did not clear it with a ruling line of its own. Two questions go to him:
