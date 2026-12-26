@@ -15,7 +15,7 @@ The build plan found two parts missing from how the engines report:
 
 ## What changes
 
-`contract/growth-loop-pieces.md` is a new file. It says what each piece must do, what it must never do, and how it is proved. The age limit stays in `contract/north-star-metric.md`, and the field names and the version stay in Control Center's engine protocol, so each fact has one home.
+`contract/growth-loop-pieces.md` is a new file, and rule 8 of the Engines section points to it. It says what each piece must do, what it must never do, and how it is proved. The age limit stays in `contract/north-star-metric.md`, and the field names and the version stay in Control Center's engine protocol, so each fact has one home.
 
 ## Which part of the North Star it moves
 
@@ -29,10 +29,10 @@ No approval rule, North Star, target, spending limit or hold changes, and no eng
 
 The first version also held the plan's third piece, one approval for a day's exact batch. The panel blocked it, rightly: it rested on a ruling that no contract carried yet, so two readings of the approval rule would have stood side by side. That piece now travels with the ruling itself, in pull request 444.
 
-## Still to do
+## How it joins the existing rules
 
-`contract/north-star-metric.md`, Engines section, should point here. Pull request 442 is changing that file now, so the pointer waits for it.
+`contract/north-star-metric.md`, Engines section, gains rule 8, which points to the new file. Rule 1 there already says that every report opens with one line about the gap. An earlier draft of this change also claimed the opening of the report, so the two would have disagreed. Now there is one opening line, and when the reading is old it starts with the age. Rules 1 and 7 stay as they are.
 
 ## Rollback
 
-Delete `contract/growth-loop-pieces.md`.
+Remove rule 8 and delete `contract/growth-loop-pieces.md` in one pull request. This proposal stays as the record.

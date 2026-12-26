@@ -1,6 +1,6 @@
 # Pieces every growth engine carries
 
-A growth engine is a repository whose job is to move one product's number. The rules every engine follows are in `contract/north-star-metric.md`, under Engines. This file adds two pieces those rules need and did not have: a forecast beside the number, and an alarm when a reading is old.
+A growth engine is a repository whose job is to move one product's number. The rules every engine follows are in `contract/north-star-metric.md`, under Engines. Rule 8 there points here. This file holds the detail of two pieces those rules need and did not have: a forecast beside the number, and an alarm when a reading is old.
 
 They come from row AH2 of the growth engines build plan of 26 December 2026. Krish asked for that plan and chose how it is carried out; the session that wrote the plan proposed these two pieces, and he has not ruled on their wording. The record is `docs/proposals/2026-12-26-growth-loop-pieces.md`.
 
@@ -26,10 +26,10 @@ A reading says where a number is. It does not say whether the present way of wor
 
 A number read last week looks the same on a page as one read this morning. The urgency table in `contract/north-star-metric.md` sets the age at which a reading counts as old. This section sets only what an engine does then.
 
-- The report opens with the age, before the number: "This reading is 8 days old."
+- The report still opens with the one line that rule 1 of the Engines section asks for. That line now starts with the age: "This reading is 8 days old: X of Y, U4, short by Z."
 - It then names the source that stopped, who can restore it, and the one step that does.
 - The old number may still be shown, with its date. It is never shown as today's, never used to say that a week was won or lost, and never the basis of a forecast.
-- Re-reading the number is the engine's first job that day. It reaches Krish only when the step that restores it is his alone.
+- Re-reading the number is the engine's first job that day, and its other work carries on after it. It reaches Krish only when the step that restores it is his alone.
 - A reading that was never taken is a different fault. It says "not measured yet", not an age.
 
 ## How each piece is proved
@@ -40,5 +40,5 @@ Passing tests show that an engine may use a piece. They do not show that it help
 |---|---|
 | Forecast | One input missing gives "unknown", and no number is made up |
 | Forecast | The week's result is written beside the forecast it answers |
-| Old reading | A reading one day past the limit puts its age first in the report; one exactly at the limit does not |
+| Old reading | A reading one day past the limit puts its age at the start of the opening line; one exactly at the limit does not |
 | Old reading | A number never read says "not measured yet" and gives no age |
