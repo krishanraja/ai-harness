@@ -4,7 +4,7 @@ Status: proposed; admitted when this change merges after the judge panel passes 
 
 ## Who asked
 
-Krish, on 26 December 2026, after reading an audit of the growth engines: "Build the full plan for everything, all of it." The growth engines build plan that followed lists this as row AH3 for this repository. The words of the list are the session's, not his.
+On 26 December 2026 Krish read an audit of the growth engines and wrote: "Build the full plan for everything, all of it." He was asking for a plan. The planning session wrote it and proposed this as row AH3. He then chose how the plan is carried out, including "All at once" for its order. So the plan is his request, and this item is the planning session's proposal inside it: he has not asked for it by name or ruled on its wording.
 
 ## The problem
 

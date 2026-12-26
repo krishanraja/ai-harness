@@ -4,7 +4,7 @@ Read this before you evaluate, install or recommend an outside tool, plugin, ski
 
 A verdict is about the version that was read. It never proves what the tool is today, so check the current version before you say it changed or did not. A listed verdict is not permission to install, buy or run anything.
 
-The review is the record; this list only finds it. If the two disagree, the review is right and the row is corrected. The tool's full name, the evidence and each repository's own reasons are in the review. No row says what was learned from a tool. Who asked for the list, and why it is written this way, is in `docs/proposals/2026-12-26-reviewed-tools-register.md`.
+The review is the record; this list only finds it. If the two disagree, the review is right and the row is corrected. The tool's full name, the evidence and each repository's own reasons are in the review. No row says what was learned from a tool. Where the list came from, and why it is written this way, is in `docs/proposals/2026-12-26-reviewed-tools-register.md`.
 
 | The tool, by what it does | Reviewed | Version read | Verdict | Where the review is |
 |---|---|---|---|---|
