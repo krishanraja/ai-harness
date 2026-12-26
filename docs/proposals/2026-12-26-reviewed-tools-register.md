@@ -44,4 +44,4 @@ There is no new duty for sessions that review nothing. A session that does revie
 
 ## Rollback
 
-Delete the reference file, the sentence and the two cases.
+In one pull request, remove the sentence in the routing text and the two cases, and write at the top of the reference file that the list is withdrawn, with the date and the reason. The rows stay, so nobody loses the way to a review that was done.
