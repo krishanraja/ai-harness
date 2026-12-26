@@ -14,7 +14,7 @@ The rule itself is in `contract/krish-operating-contract.md`, under Authority: w
 - **Only these three kinds, from these boxes.** Posts on the venture's own channels, pitches from Jonny's mailbox, and cold emails. Never his own mailbox. Never a reply to a person, a comment, a boost, a payment, a deletion or a change of permission. Each of those keeps its own approval.
 - **It ends with the day.** A yes covers that batch only. It gives no standing permission, and items not released by the end of the day it names expire.
 
-One of these is stricter than a rule Mindmake's growth engine has held since 28 October 2026. That engine lets Jonny pitch a show's own booking address that no network list names, even when the status is unread. Inside a batch such an item is refused. It may still go to Krish as its own single approval, as it does now.
+Where an engine's own rule is looser than one of these, the stricter one holds inside a batch. An item refused for that reason may still go to Krish as its own single approval.
 
 ## How it is proved
 

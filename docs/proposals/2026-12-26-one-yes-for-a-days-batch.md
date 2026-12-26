@@ -26,6 +26,15 @@ The number is corrections Krish had to give twice in a week. It is not measured 
 - `contract/templates/canon-block.md`, Authority: one sentence, so every repository that carries the canon has it at its next sync.
 - `contract/skill-routing-contract.md`: the rule on cold email now says a send is released by his yes to that message or to the batch that holds it. No skill sends to a provider, as before.
 
+## The older rules it meets, and which one governs
+
+| Older rule | Where it lives | What happens to it |
+|---|---|---|
+| Krish approves the exact finished action, and only then may Control Center carry it out (Ruling, 2026-10-22) | `krishanraja/growth-mindmake` `docs/RULINGS.md`, "Approved execution" | Narrowed, not removed. For posts, pitches from Jonny's box and cold emails, the exact thing he approves may now be one exact list. It governs everything else unchanged. It also governs these three until the route in `contract/growth-batch-approval.md` exists and that repository records this ruling beside it |
+| Anyone inside his network is emailed only by him (Ruling, 2026-10-28) | the same file | Stands in full. Its one exception, that Jonny may pitch a show's own booking address when no network list names it, does not apply inside a batch: an unread network status is refused there. Such a pitch may still go to him as its own single approval |
+
+Both were read in that repository on 26 December 2026, at commit `893a7af`.
+
 ## What it does not change
 
 - Every send, post and publication still needs his yes. One yes may now cover an exact list he has seen, instead of one item.
