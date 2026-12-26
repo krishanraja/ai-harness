@@ -13,9 +13,13 @@
  *     re-recorded every night: 589 rows for about 50 findings.
  *   - The reconcile report was parsed with a pattern it never writes, so no
  *     inbound canon edit ever reached the ledger.
+ *   - The list of commit trailers missed the ones this fleet writes every day,
+ *     so "Specialists-called: none" was joined onto the ruling above it. The
+ *     same ruling under two trailers then had two keys and was stored twice.
  */
 
 import { createHash } from 'node:crypto'
+import { requestOf } from './change-memory.mjs'
 
 const sha = (s) => createHash('sha256').update(s, 'utf8').digest('hex')
 
@@ -30,7 +34,37 @@ export const RULING_ALT = /^[ \t]*(?:-[ \t]*)?(?:\*\*)?Krish,[ \t]*(\d{4}-\d{2}-
 // A line that starts a new ruling ends the one before it. No g flag: test() on a
 // global regex is stateful.
 const RULING_START = /^[ \t]*(?:-[ \t]*)?(?:\*\*)?(?:Ruling[ \t]*\(|Krish,[ \t]*\d{4}-\d{2}-\d{2})/i
-const TRAILER = /^(Co-Authored-By|Claude-Session|Signed-off-by|Reviewed-by|Harness-Steward)\s*:/i
+
+// A trailer is a machine-readable line at the foot of a commit. Most have the
+// shape git itself uses, words joined by hyphens and then a colon, so one rule
+// covers those the fleet has not invented yet. Three kinds need more care:
+//   - names known here end a ruling wherever they start a line;
+//   - an unknown name of that shape ends it only after a finished sentence, so
+//     a ruling wrapped just before "Follow-up:" keeps its own words;
+//   - "Learning:", "Failure:" and "Move:" are ordinary English too, so they
+//     count only when a single identifier is all that follows.
+const KNOWN_TRAILER = '(?:Co-Authored-By|Claude-Session|Signed-off-by|Reviewed-by|Harness-Steward|Specialists-called|Red-first|Growth justified)[ \\t]*:|Closeout:[ \\t]*(?:not needed|now-notes/)'
+const IDENTIFIER = '(?:Learning|Failure|Move):[ \\t]+[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)+'
+const TRAILER = new RegExp(`^(?:${KNOWN_TRAILER}|${IDENTIFIER}[ \\t]*$)`, 'i')
+const TRAILER_SHAPE = /^[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+:(?:\s|$)/
+const SENTENCE_END = /[.!?]["'\u2019\u201d)\]*]*$/
+
+/** Whether a line is a commit trailer, given the ruling text gathered before it. */
+export const isTrailerLine = (line, before = '') => TRAILER.test(line) || (TRAILER_SHAPE.test(line) && SENTENCE_END.test(before))
+
+const GLUED = new RegExp(`\\s(?:${KNOWN_TRAILER}|${IDENTIFIER}(?=\\s*$|\\s+(?:${KNOWN_TRAILER}|${IDENTIFIER})))`)
+
+/**
+ * A quote stored before the trailer list was complete, without the trailers
+ * joined to its end. The ledger is append-only, so readers repair the text as
+ * they read it. A stored quote has lost its line breaks, so only the known
+ * names count here, in the exact case the fleet writes them.
+ */
+export function stripGluedTrailers(quote) {
+  const text = String(quote)
+  const at = text.search(GLUED)
+  return at > 0 ? text.slice(0, at).trim() : text
+}
 
 /**
  * Commit bodies are hard-wrapped, so a ruling of any substance runs across
@@ -45,7 +79,7 @@ export function unwrap(message, matchIndex, firstLine) {
     if (!t) break
     if (/^[-*]\s/.test(t)) break
     if (/^#{1,6}\s/.test(t)) break
-    if (TRAILER.test(t)) break
+    if (isTrailerLine(t, out[out.length - 1])) break
     if (RULING_START.test(t)) break
     out.push(t)
   }
@@ -73,7 +107,7 @@ const normalise = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').tri
 /** The same decision, however many commits quote it. */
 export const rulingKey = (quote, dated) => sha(`${dated || ''}\u0000${normalise(quote)}`).slice(0, 16)
 
-/** Old rows joined consecutive rulings; split them so both halves count as seen. */
+/** Old rows joined consecutive rulings, and trailers after them; split and trim them so each ruling counts as seen. */
 export function splitLegacyQuote(quote) {
   // A joined quote was cut at 600 characters, sometimes inside the second
   // ruling's own marker: drop a trailing fragment that never got its date.
@@ -81,7 +115,7 @@ export function splitLegacyQuote(quote) {
     .split(/\s(?=(?:\*\*)?Ruling[ \t]*\((?:Krish,?[ \t]*)?\d{4}-\d{2}-\d{2}\))/i)
     .map((part) => {
       const m = part.match(/^(?:\*\*)?Ruling[ \t]*\((?:Krish,?[ \t]*)?(\d{4}-\d{2}-\d{2})\)(?:\*\*)?[ \t]*:[ \t]*(.+)$/i)
-      return m ? { dated: m[1], quote: m[2].trim() } : { dated: null, quote: part.trim() }
+      return m ? { dated: m[1], quote: stripGluedTrailers(m[2].trim()) } : { dated: null, quote: stripGluedTrailers(part.trim()) }
     })
     .filter((p) => p.quote)
 }
@@ -228,6 +262,8 @@ export function proposalRows(pulls, knownIds) {
       : null
     rows.push({
       id: rowId, at, event: state, kind, pr: pr.number, branch: head,
+      // What it meant and what it rested on, so the learner can tell a repeat from a new one.
+      ...(kind === 'change' ? requestOf(pr.body) : {}),
       ...(kind === 'proposals' ? { proposal: `docs/proposals/${tag}.md` } : {}),
       ...(hours !== null ? { hours_to_decision: hours } : {}),
       note: 'Recorded by scripts/observe.mjs.',

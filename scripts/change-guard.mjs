@@ -25,6 +25,7 @@
  *   validation                the case or check that shows it worked
  *   rollback                  the exact way back
  *   growth_justified          optional: why always-on growth earns its place
+ *   measured                  optional: the size of the condition, written by scripts/process-review.mjs
  *   supersedes                optional: { "<old rule id>": "<new rule id>" }
  *
  * What the guard refuses is listed in checkPackage below. The budget numbers

@@ -13,6 +13,7 @@ The case files are kept. They were not the problem.
 | `*-trigger-cases.jsonl` | 33 | 774 | The corpus `scripts/canaries.mjs` selects canaries from, and the blind trigger suite of a held-out run. |
 | `*-behavior-cases.jsonl` | 33 | 919 | What a skill should do once loaded, judged blind by `scripts/Invoke-ClaudeHeldOutEval.ps1` when a change or an admission needs it. Budgeted and run on demand, never on a schedule. |
 | `skill-routing-cases.jsonl`, `global-chain-cases.jsonl` | 2 | | Routing and chain cases `scripts/Test-Harness.ps1` validates. |
+| `recall-cases.jsonl` | 1 | 81 | Corrections grouped by theme. `scripts/test-recall.mjs` scores the search over past rulings on them; no skill is judged by them. |
 | `candidates/` | 6 | | Suites for candidate skills under evaluation; they move up into `evals/` when the skill is admitted. |
 
 Counted on 2026-11-29. The trigger cases are a careful written record of what should and should

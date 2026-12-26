@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   observationId, extractRulings, rulingKey, seenRulingKeys, parseAuditReport, standingKey,
-  parseReconcileReport, bootstrapStanding, updateStanding, proposalRows, waitingQuotes,
+  parseReconcileReport, bootstrapStanding, updateStanding, proposalRows, waitingQuotes, stripGluedTrailers,
 } from './lib/observe-parse.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -71,6 +71,33 @@ test('a Ruling line followed by a "Krish, DATE:" line splits', extractRulings(mi
 
 const trailer = 'Ruling (Krish, 2026-10-14): merge-ready change requests.\nCo-Authored-By: A <a@example.invalid>\n'
 test('a trailer stops the unwrap', extractRulings(trailer)[0]?.quote === 'merge-ready change requests.')
+
+// The shapes the fleet really writes on the line under a ruling. Each one was
+// joined onto a quote in the ledger before 26 December 2026.
+const under = (line, text = 'no invented figures in a cut') => extractRulings(`Subject\n\nRuling (Krish, 2026-12-01): ${text}\n${line}\n`)[0]?.quote
+const fleetTrailers = [
+  'Specialists-called: none', 'Specialists-called: software-qa, reviewer', 'Red-first: not needed, documentation only.',
+  'Red-first: the failing self-test on main is the red.', 'Learning: series-close-is-the-sting', 'Failure: off-day-tag-on-a-post',
+  'Closeout: not needed, records only.', 'Closeout: now-notes/2026-11-18-carousel-body-font.md', 'Growth justified: one date stamp.',
+  'Move: mv_2026-12-01-ship-week', 'Claude-Session: https://example.invalid/session', 'Co-authored-by: A <a@example.invalid>',
+]
+test('every trailer the fleet writes ends the ruling above it', fleetTrailers.every((t) => under(t) === 'no invented figures in a cut'))
+test('a trailer nobody has listed ends a finished ruling', under('Cost-checked: yes', 'no invented figures in a cut.') === 'no invented figures in a cut.' && under('Cost-checked: yes', 'he said "never again"') === 'he said "never again" Cost-checked: yes' && under('Cost-checked: yes', 'he said "never again."') === 'he said "never again."')
+const colons = [
+  ['the note must open with the words', 'Follow-up: and then the name.'], ['four posts a week, one each for', 'Friday: his answer, the arc and the picture.'],
+  ['keep both lines.', 'Learning: the show teaches one idea an episode.'], ['two rules.', 'Move: the opener goes first.'], ['Full Time: the plan,', 'Spotify: the show.'],
+]
+test('a ruling that properly contains a colon keeps all of its words', colons.every(([text, next]) => under(next, text) === `${text} ${next}`))
+
+// The same ruling under two trailers was stored twice, because each trailer
+// changed its key. Readers count such rows as one; the rows are never edited.
+const glued = (quote) => ({ class: 'ruling', dated: '2026-12-01', quote, ruling_key: rulingKey(quote, '2026-12-01') })
+const said = 'The closing card is the plain one, on every cut.'
+const twins = [glued(`${said} Learning: series-close-is-the-sting`), glued(`${said} Failure: title-card-split-logo Closeout: not needed, records only.`), glued(said)]
+test('the three stored forms of one ruling had three keys', new Set(twins.map((r) => r.ruling_key)).size === 3)
+test('a reader takes the trailers off a stored quote', twins.every((r) => stripGluedTrailers(r.quote) === said))
+test('a stored quote with an ordinary colon is left alone', ['Full Time: the plan. Learning: state-of-the-art tools only.', 'Two rows. Failure: the page was blank.', 'Rule: Friday: his answer.'].every((q) => stripGluedTrailers(q) === q))
+test('a glued row stops the clean ruling being recorded again', seenRulingKeys([twins[0]]).has(rulingKey(said, '2026-12-01')))
 
 const a = extractRulings('x\n\nRuling (Krish, 2026-10-06): Hunter is active.\n')[0]
 const b = extractRulings('y\n\n- Ruling (Krish, 2026-10-06): Hunter is  active\n')[0]
@@ -150,6 +177,8 @@ const rows = proposalRows(pulls, new Set())
 test('proposal rows cover proposals and change requests only', rows.length === 3)
 test('a merged change records hours to decision', rows.find((r) => r.pr === 130)?.hours_to_decision === 30)
 test('an unmerged change closed as superseded reads as expired', rows.find((r) => r.pr === 131)?.event === 'expired')
+const withBody = proposalRows([{ number: 402, head: { ref: 'harness/change-2026-12-21-process-process-2026-12-21' }, created_at: '2026-12-21T00:00:00Z', body: '**A title**\n\n- Candidate: `process:always-on-drift` (process)\n- Evidence ids: `scoreboard-2026-W49`, `scoreboard-2026-W51`\n- Measurement: 12700\n' }], new Set())
+test('a change request is logged with the candidate it answered and what it rested on', withBody[0]?.candidate === 'process:always-on-drift' && withBody[0].evidence.length === 2 && withBody[0].measured === 12700 && rows.every((r) => !('candidate' in r)))
 test('proposal rows are idempotent', proposalRows(pulls, new Set(rows.map((r) => r.id))).length === 0)
 
 // an unread repository
