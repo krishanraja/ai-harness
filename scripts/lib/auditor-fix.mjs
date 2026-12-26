@@ -28,12 +28,14 @@ export const isAuditorFix = (ref) => String(ref || '').startsWith(AUDITOR_FIX)
 export const JUDGING_STARTS = [
   'scripts/judge.mjs', 'scripts/test-judge.mjs', 'scripts/merge-bot-prs.mjs', 'scripts/test-merge-bot-prs.mjs',
   'scripts/test-loops-state.mjs', 'scripts/test-steward-workflow.mjs', 'scripts/closeout/check.mjs', 'scripts/closeout/test-check.mjs',
+  'scripts/test-ruling-check.mjs',
 ]
 export const JUDGING_CODE = [
   ...JUDGING_STARTS,
   'scripts/lib/auditor-fix.mjs', 'scripts/lib/yaml.mjs', 'scripts/lib/inference-mode.mjs',
   'scripts/lib/evidence-json.mjs', 'scripts/lib/redact.mjs', 'scripts/brain-usage.mjs', 'scripts/harness-api.mjs', 'scripts/check-public-leaks.mjs',
   'scripts/lib/github.mjs', 'scripts/render.mjs', 'scripts/lib/fleet.mjs',
+  'scripts/ruling-check.mjs', 'scripts/lib/ruling-check.mjs', 'scripts/lib/inside-repository.mjs', 'scripts/lib/observe-parse.mjs', 'scripts/lib/change-memory.mjs',
 ]
 
 /**
