@@ -19,7 +19,7 @@ Read `references/reconciliation-and-release-evidence.md` when the task inventori
 
 - Production routing exposes only skills that pass every applicable quality gate.
 - Bulk libraries, marketplace downloads, research files, and superseded copies remain searchable corpus or quarantine, never active by default.
-- A new need starts with discovery: determine whether an existing skill needs a chapter, a reference, a routing fix, or an eval before proposing a new skill. Before writing either, look at what others have published on the same problem, through `tool-router` ("Search public skills when nothing here fits"): its weekly list is made from the recorded problems. It installs nothing.
+- A new need starts with discovery: determine whether an existing skill needs a chapter, a reference, a routing fix, or an eval before proposing a new skill.
 - Add a new skill only when the capability has a distinct trigger, workflow, owner, verification method, and less than 20% overlap with the retained set.
 
 ## Maintenance workflow

@@ -16,7 +16,7 @@ The four descriptions are the session's words, sent to him on 26 December. His y
 | `skill-search.mjs read` | "It reads the best matches in full, including any scripts." | Krish, 27 December |
 | Steps 6 and 7, and `state/skill-search/reviews.jsonl` | "It proposes the useful parts as a change to one of your own skills, and records the review so nobody repeats it." | Krish, 27 December |
 | `scripts/skill-search-weekly.mjs`, its topics and its workflow | "Once a week, the same search runs against the problems your sessions have recorded." | Krish, 27 December |
-| One sentence in `harness-maintainer`, one in the cloud routing text, one clause in the description of `tool-router` | Not described to him. They are how a session comes to the search and to the weekly list. Without them the list would have no reader | The session. They add no rule beyond the four parts above |
+| One clause in the description of `tool-router` | Not described to him in those words. It is part of adding a step to that skill: a session chooses a skill by its description, so a step that the description leaves out is never reached | Krish, 27 December, as part of the step in `tool-router` |
 | An entry in the list of watched jobs, a part in the quality manual, a check in the steward's workflow, two entries in the list of rule files | Not described to him. This repository's standing rules ask for them when a job, a part or a rule is added | This repository's own rules |
 
 ## Which part of the North Star it moves
@@ -36,10 +36,8 @@ When none of his skills covered a job, a session wrote from nothing. When a skil
 | `skills/tool-router/scripts/skill-search.mjs` | Nothing | Three commands. `find` sends 2 to 6 plain words to one public directory. `read` prints every file of one public skill at one commit, from its public repository. `leads` prints the week's list |
 | `scripts/skill-search-weekly.mjs`, `config/skill-search.json`, `scripts/open-skill-search.mjs`, `.github/workflows/harness-skill-search.yml` | Nothing | Every Sunday at 20:23 UTC: count the recorded problems of 28 days by topic, search for the twelve most frequent, and open one pull request with `state/skill-search/latest.json` and `latest.md` |
 | `state/skill-search/reviews.jsonl` | Nothing | One line for each public skill that was read: what it does, the commit, the licence, what was read and what was not, what it asks for, and a verdict |
-| `skills/tool-router/references/reviewed-tools.md` | Four rows | Five. The new row is the installer he sent the screenshot of. One sentence says where the verdicts on single skills are |
-| `skills/harness-maintainer/SKILL.md` | A new need starts with discovery inside the harness | The same, and then a look at what others have published, through `tool-router` |
-| `adapters/cloud/account-routing.md` | Names the list of reviewed tools | Also says that `tool-router` searches public skills and installs none |
-| Cases | `tool-router` 40 and 25, `harness-maintainer` 24 | 43 and 27, and 25 |
+| `skills/tool-router/references/reviewed-tools.md` | Nothing on single skills | One paragraph that says where the verdict on a public skill is kept. The table is unchanged |
+| Cases | `tool-router` 40 and 25 | 43 and 27 |
 
 ## What holds the walls
 
@@ -60,7 +58,7 @@ By his ruling of 15 November 2026 the system makes no mention of an outside infl
 
 ## Who reads the list
 
-A session that is about to change one of his skills, sent there by `harness-maintainer` and by the first written step. Krish does not have to open it, and nothing in this change adds a step that only he can do. `leads` says so first when the list is more than nine days old, so an old list is not taken for this week's.
+A session that has loaded `tool-router` and is about to change one of his skills or to write something new, by the first written step. Krish does not have to open it, and nothing in this change adds a step that only he can do. `leads` says so first when the list is more than nine days old, so an old list is not taken for this week's.
 
 ## The record of each review
 
@@ -68,7 +66,7 @@ These are the three lines of `state/skill-search/reviews.jsonl`, in a table.
 
 | Read on | Skill, at its commit | Licence | Read, and not read | What it asks for | Verdict |
 |---|---|---|---|---|---|
-| 7 August 2026 | `ui-ux-pro-max` of `nextlevelbuilder/ui-ux-pro-max-skill`, `abb7f2fd5a08` | MIT | The whole of it, in `state/history/import-review-ui-ux-pro-max-2026-08-07.md` | To be used for all design work, and to write its own files into projects | Only its pinned local search is used, through `design-intelligence-search`. Do not install the rest |
+| 7 August 2026 | `ui-ux-pro-max` of `nextlevelbuilder/ui-ux-pro-max-skill`, `abb7f2fd5a08` | MIT | The whole of it, in `state/history/import-review-ui-ux-pro-max-2026-08-07.md` | To be used for all design work, and to write its own files into projects | Points to its row in `references/reviewed-tools.md`, where the verdict already was |
 | 27 December 2026 | `find-skills` of `vercel-labs/skills`, `cf40f6eb937e` | MIT | Its one page, in full, and the search code of the command line tool it calls. Not read: the rest of that tool, which installs, updates and removes skills | Permission to run an outside package that writes skills into the assistant's own folders, and reports use to its maker unless that is switched off | Do not install it: it brings in skills as they are, and here a skill is reviewed and written new |
 | 27 December 2026 | `verification-before-completion` of `obra/superpowers`, `522986dabe61` | MIT | All of it: one page and the licence. The other skills of the same repository were not opened | Nothing: it holds no program and wants no key | Do not install it: `verification-loop` already holds nearly all of it, with the checks for each kind of work |
 
@@ -88,7 +86,7 @@ On 27 December 2026, in a cloud session, after Krish allowed that one site in th
 
 ## What a reviewer should see
 
-1. `harness-maintainer` and the routing text change by one sentence each, and he was not told of them beforehand. The table above says why they are here. They can be removed without breaking the rest.
+1. An earlier version of this change also put one sentence in `harness-maintainer` and one in the routing text that every session reads first. Krish had not been told of either. The panel said so on 27 December, and both are taken out: his yes was for a step in `tool-router`. They are put to him as a question of their own. Until he answers, only a session that has loaded `tool-router` is told about the search.
 2. The first version of this change let the weekly job commit its list straight to `main`. The panel refused that on 27 December, and it was right. The list now comes by pull request, which is why `scripts/open-skill-search.mjs` exists and why one job uses the fleet key that the other harness jobs use.
 3. The always-on text grows by one clause in the description of `tool-router`.
 
