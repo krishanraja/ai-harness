@@ -1,9 +1,11 @@
 # Provenance for every rule in the canon.
 #
 # Written by scripts/brain-rules.mjs, checked by scripts/validate-surfaces.mjs.
-# One entry per top-level rule in the two contracts, and one per chapter of
-# every skill. Skill reference files (skills/*/references/) sit outside this
-# index; their rulings live in the commit bodies that change them.
+# One entry per top-level rule in the two contracts, one per chapter of every
+# skill, and one per rule file a skill keeps beside its SKILL.md (RULE_FILES in
+# that script: the compose command's own files, since 27 December 2026). Every
+# other reference file sits outside this index; its rulings live in the commit
+# bodies that change it.
 # text_sha is the sha256 of the rule text (first 12 hex), so an
 # edit without a new source is arithmetic to detect rather than a judgement.
 #
@@ -1931,7 +1933,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 274 chapters across the installed skills.
+# 278 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4694,28 +4696,41 @@ skill_sections:
   - id: tool-router.discover-what-this-session
     file: skills/tool-router/SKILL.md
     heading: "Discover what this session can actually do"
-    text_sha: "0bf45204ef9b"
+    text_sha: "f9c84ce4947f"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     history:
       - text_sha: "1ad60f33b624"
         valid_until: "2026-12-26"
         source:
           kind: ruling
           ref: "666252d3b25f"
+      - text_sha: "0bf45204ef9b"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+          sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
     status: live
   - id: tool-router.compose-when-something-is
     file: skills/tool-router/SKILL.md
     heading: "Compose when something is made or delivered"
-    text_sha: "abe655fc1ea9"
+    text_sha: "f09f6265df40"
     first_seen: "2026-12-26"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
+    history:
+      - text_sha: "abe655fc1ea9"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+          sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
     status: live
   - id: tool-router.match-value-to-the
     file: skills/tool-router/SKILL.md
@@ -4788,6 +4803,53 @@ skill_sections:
     source:
       kind: ruling
       ref: "666252d3b25f"
+    status: live
+  - id: tool-router.references-compositions-md-rules
+    file: skills/tool-router/references/compositions.md
+    heading: "references/compositions.md, Rules of assembly"
+    text_sha: "3626b41c03e9"
+    first_seen: "2026-12-26"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
+    history:
+      - text_sha: "dbd373234f6b"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+          sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
+    status: live
+  - id: tool-router.references-compose-run-md
+    file: skills/tool-router/references/compose-run.md
+    heading: "references/compose-run.md"
+    text_sha: "38eb3c611474"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
+    status: live
+  - id: tool-router.scripts-compose-reader-md
+    file: skills/tool-router/scripts/compose-reader.md
+    heading: "scripts/compose-reader.md"
+    text_sha: "98b56182e259"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
+    status: live
+  - id: tool-router.scripts-compose-guard-mjs
+    file: skills/tool-router/scripts/compose-guard.mjs
+    heading: "scripts/compose-guard.mjs"
+    text_sha: "0420525dcac0"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     status: live
   - id: tools-access.non-negotiable-rules
     file: skills/tools-access/SKILL.md
