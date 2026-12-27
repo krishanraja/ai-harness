@@ -570,7 +570,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-      sha256: "858A935AAE0D229570EBB15FDBC2F351542E580E39F45832E2452CD8F958EF67"
+      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -728,7 +728,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-      sha256: "858A935AAE0D229570EBB15FDBC2F351542E580E39F45832E2452CD8F958EF67"
+      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -800,24 +800,18 @@ contract_rules:
     status: live
   - id: cloud-tool-access-in-every-session.preparing-a-chargeable-operation
     file: contract/krish-operating-contract.md
-    text_sha: "bf93ff437468"
+    text_sha: "531a6ba1e78d"
     first_seen: "2026-10-19"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-      sha256: "858A935AAE0D229570EBB15FDBC2F351542E580E39F45832E2452CD8F958EF67"
+      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     history:
       - text_sha: "09f30d056e16"
         valid_until: "2026-12-03"
         source:
           kind: ruling
           ref: "d350c56e6c2ca2a18fe92bf718de6ccdd9170007"
-      - text_sha: "531a6ba1e78d"
-        valid_until: "2026-12-27"
-        source:
-          kind: proposal
-          ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
-          sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     status: live
   - id: cloud-tool-access-in-every-session.attempt-an-already-connected
     file: contract/krish-operating-contract.md
@@ -1634,8 +1628,8 @@ contract_rules:
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-      sha256: "858A935AAE0D229570EBB15FDBC2F351542E580E39F45832E2452CD8F958EF67"
+      ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
+      sha256: "7C3E22C8C327E4450B0237F5C38452C7C26BB5A1333E0E3C4DD38EEE4C59B6AD"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1677,7 +1671,7 @@ contract_rules:
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-          sha256: "858A935AAE0D229570EBB15FDBC2F351542E580E39F45832E2452CD8F958EF67"
+          sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
