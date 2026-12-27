@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { build, check, index, KIT, prove, safeBox } from './brand-kit/build.mjs'
 import { components, page, readable, setOf } from './brand-kit/components.mjs'
 import { code128 } from './brand-kit/lib/barcode.mjs'
-import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
+import { bytes, contrast, hex, parseColour, tenth } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf, stepsOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
@@ -24,7 +24,10 @@ import { hiddenNotes, sizeOf, withoutNotes } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
 import { signed, trimmed } from './brand-kit/lib/press.mjs'
-import { curly, HEADINGS, listed, straight, untidy } from './brand-kit/lib/words.mjs'
+import { called, heard, said, typed } from './brand-kit/lib/room.mjs'
+import { added, change, pieces as piecesOf, tagged, tagOf, unzip } from './brand-kit/lib/slides.mjs'
+import { slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
+import { curly, HEADINGS, introduced, listed, straight, untidy } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -42,6 +45,8 @@ const test = (name, ok, got) => { if (ok) passed++; else failed++; console.log(`
   test('barcode: ten bars of white stand on each side', bars[0][0] === 10 && wide - bars.at(-1)[0] - bars.at(-1)[1] === 10, wide)
   test('barcode: letters it cannot hold stop the build', /cannot be a barcode/.test(await code128({ ...from, text: 'caf\u00e9' }, sources).catch((e) => e.message)))
 }
+// What PowerPoint is told a brand's colours are, for the small decks below.
+const OFFICE = { text: '#101010', ground: '#ffffff', text2: '#333333', ground2: '#eeeeee', link: '#101010', visited: '#333333', accents: ['#101010', '#a02020', '#208040', '#2040a0', '#a08020', '#702080'] }
 const throws = (fn) => { try { fn(); return '' } catch (e) { return e.message } }
 
 // ---- reading values -------------------------------------------------------------------------------------------------
@@ -49,12 +54,18 @@ const is = (css) => { const c = parseColour(css); return c && hex(c) }
 test('colours: hex, short hex, rgb, hsl, oklch and bare channels', [['#FFF', '#ffffff'], ['rgb(20 32 43)', '#14202b'], ['20 32 43', '#14202b'], ['hsl(0 100% 50%)', '#ff0000'], ['152.7 31.4% 6.9%', '#0c1712'], ['oklch(1 0 0)', '#ffffff'], ['oklch(0.51 0.145 42)', '#a74210'], ['rgb(0 0 0 / 50%)', '#00000080']].every(([a, b]) => is(a) === b), [is('152.7 31.4% 6.9%'), is('oklch(0.51 0.145 42)')])
 test('colours: what a design system cannot hold is refused', [is('color-mix(in srgb, red, blue)'), is('var(--x)'), is('rebeccapurple')].every((x) => x === null))
 test('contrast: black on white is 21, and see-through text is laid on its ground first', contrast(parseColour('#000'), parseColour('#fff')).toFixed(1) === '21.0' && contrast(parseColour('rgb(0 0 0 / .5)'), parseColour('#fff')) < 4.5)
+test('contrast: a figure is never rounded up over the line it has to pass', tenth(4.47) === 4.4 && tenth(4.5) === 4.5 && tenth(2.96) === 2.9 && tenth(5.26) === 5.3)
 const css = rulesOf(`/* --a: no */ :root{--a:1px;--b:var(--a);--c:var(--gone, 3px);--l:var(--m);--m:var(--l)} @media (max-width: 9px){:root{--a:2px}} .x, .y{color:red;background:url("a;b}c.png")} :root{--a:4px}`)
 const root = scopeOf(css, ':root')
 test('css: the last rule wins, a media rule stays apart, comments and quotes are not read', root.get('--a') === '4px' && scopeOf(css, '@media (max-width: 9px) >> :root').get('--a') === '2px' && scopeOf(css, '.y').get('color') === 'red' && scopeOf(css, '.z') === null)
 test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) === '4px' && resolveVars('var(--c)', [root]) === '3px')
 test('words: what nobody may read in a finished kit is caught, and plain words and code are not', ['The deck, to change its words, to edit.', 'It opens in PowerPoint.', 'Use {{token ink}}.', 'It is undefined wide.', '[object Object]'].every((t) => untidy(t).length === 1) && ['Made for PowerPoint, and so far tested only in LibreOffice.', 'band={{ low: 42 }}', '`undefined` means none.', 'Until Krish says yes.'].every((t) => !untidy(t).length))
-test('words: a version for guests names nobody inside and no private place', ['Ask Krish.', 'See github.com/a/b.', 'https://drive.google.com/x', 'a'.repeat(40)].every((t) => untidy(t, true).length === 1 && !untidy(t).length))
+test('words: no kit names a repository, a commit or a file of the code, whoever it is for', ['See github.com/a/b.', 'a'.repeat(40), 'It is in src/app/page.tsx.'].every((t) => untidy(t).length === 1 && untidy(t, true).length === 1))
+test('words: a version for guests also names nobody inside and no private place', ['Ask Krish.', 'https://drive.google.com/x'].every((t) => untidy(t, true).length === 1 && !untidy(t).length))
+{
+  const r = { name: 'Ferry' }, first = (t) => { const p = introduced([t], r); return [p].flat()[0] }
+  test('words: the owner is introduced the first time he is named, and once', first('Ask Krish. Krish says when.') === 'Ask Krish Raja, who owns Ferry. Krish says when.' && first("It needs Krish\u2019s yes.") === 'It needs a yes from Krish Raja, who owns Ferry.' && first('Krish Raja, who owns Ferry, chose it. Krish drew it.') === 'Krish Raja, who owns Ferry, chose it. Krish drew it.', [first('Ask Krish. Krish says when.'), first("It needs Krish\u2019s yes.")])
+}
 {
   const part = (name, data) => { const b = Buffer.alloc(12 + data.length); b.writeUInt32BE(data.length, 0); b.write(name, 4, 'latin1'); data.copy(b, 8); return b }
   const head = Buffer.alloc(13); head.writeUInt32BE(4, 0); head.writeUInt32BE(4, 4); head.set([8, 2, 0, 0, 0], 8)
@@ -89,14 +100,14 @@ test('fonts: a cut named for its optical size is still that family, and another 
 const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
 test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
 test('slides: a shape keeps its own outline and words their own spacing, in PowerPoint and in the preview', (() => {
-  const doc = { title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 }, letters: -0.02, gap: 0.08 }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 }, letters: -0.02, gap: 0.08 }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
   const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
   rmSync(dir, { recursive: true })
   return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
 })())
 test('slides: characters that a second font stands in for are set in it, and the rest are not', (() => {
-  const doc = { title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
   const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
   rmSync(dir, { recursive: true })
@@ -106,19 +117,31 @@ test('slides: characters that a second font stands in for are set in it, and the
 test('type: a font that only stands in for a few characters says which, so it cannot set the height of every line', rangeOf('()') === 'U+28-29' && rangeOf('a(1)0') === 'U+28-29, U+30-31, U+61')
 test('slides: boxes that share a group become one named group, every id is its own, and a deck with no groups has none', (() => {
   const bar = (n, group) => ({ x: 10 + n * 10, y: 20, w: 10, h: 30, fill: '#101010', group, name: `Bar ${n}` }), dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx')
-  const read = (boxes) => { writeFileSync(at, pptx({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes }] })); return execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }) }
+  const read = (boxes) => { writeFileSync(at, pptx({ title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes }] })); return execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }) }
   const two = read([bar(0, 'White bars'), bar(1, 'White bars'), bar(2), bar(3, 'Sky bars')]), none = read([bar(0), bar(1)]); rmSync(dir, { recursive: true })
   const ids = [...two.matchAll(/<p:cNvPr id="(\d+)"/g)].map((m) => m[1])
   return (two.match(/<p:grpSp>/g) ?? []).length === 2 && /name="White bars"\/>.*?<a:off x="95250" y="190500"\/><a:ext cx="190500" cy="285750"\/><a:chOff x="95250" y="190500"\/>.*?name="Bar 0".*?name="Bar 1".*?<\/p:grpSp><p:sp>.*?name="Bar 2"/.test(two) && new Set(ids).size === ids.length && !/<p:grpSp>/.test(none)
 })())
 test('slides: notes reach PowerPoint, every part a file names is in it, and a deck with no notes has no notes pages', (() => {
-  const deck = (notes) => ({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [], notes }, { ground: '#ffffff', boxes: [] }] })
+  const deck = (notes) => ({ title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [], notes }, { ground: '#ffffff', boxes: [] }] })
   const dir = mkdtempSync(join(tmpdir(), 'notes-')), at = join(dir, 'a.pptx')
   const read = (doc) => { writeFileSync(at, pptx(doc)); return JSON.parse(execFileSync('python3', ['-c', 'import sys,zipfile,re,json,posixpath as p\nz=zipfile.ZipFile(sys.argv[1]);n=set(z.namelist());bad=[]\nfor r in n:\n  if r.endswith(".rels"):\n    home=p.dirname(p.dirname(r))\n    bad+=[t for t in re.findall("Target=\\"([^\\"]+)",z.read(r).decode()) if p.normpath(p.join(home,t)) not in n]\nprint(json.dumps({"bad":bad,"notes":[z.read(x).decode() for x in sorted(n) if re.match("ppt/notesSlides/n",x)]}))', at], { encoding: 'utf8' })) }
   const a = read(deck('Swap the picture & go')), b = read(deck())
   rmSync(dir, { recursive: true })
   return !a.bad.length && !b.bad.length && a.notes.length === 1 && a.notes[0].includes('<a:t>Swap the picture &amp; go</a:t>') && !b.notes.length
 })())
+{
+  const at = (text, room, more = {}) => ({ x: 0, y: 0, w: 10, h: 10, size: 20, face: { family: 'A', weight: 400 }, text, room, ...more })
+  const slide = { boxes: [at('The point of\nthe whole deck', { rows: 3, letters: 17 }), at('The first thing', { rows: 1, letters: 25 }, { y: 50 }), at('The second thing', { rows: 1, letters: 25 }, { y: 90 }), at('One plain sentence that says why.', { rows: 2, letters: 84, flows: true }, { x: 5, y: 120 })] }
+  const back = heard(`Swap the picture. ${said(slide)}`)
+  test('lengths: what a note says about each place is read back exactly', JSON.stringify(back) === JSON.stringify([{ name: called(slide.boxes[0].text), count: 1, rows: 3, letters: 17, flows: false }, { name: 'The first thing', count: 2, rows: 1, letters: 25, flows: false }, { name: called(slide.boxes[3].text), count: 1, rows: 2, letters: 84, flows: true }]) && heard('Swap the picture.') === null, JSON.stringify(back))
+  test('lengths: a figure, a grouped piece, a line marked still and the words the brand keeps are not places to type in', typed({ boxes: [at('42'), at('One bar', null, { group: 'Bars' }), at('Safe area', null, { still: true }), at('Ferry'), at('Your words')] }, ['^Ferry$']).map((b) => b.text).join() === 'Your words')
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 } }, { x: 5, y: 30, w: 50, h: 20, fill: '#a02020', name: 'Home half' }] }] }
+  const files = unzip(Buffer.from(pptx(doc))), [words, half] = piecesOf(files.get('ppt/slides/slide1.xml').toString('utf8')), typedIn = piecesOf(change(words.raw, { text: 'New & old\ntwo', size: 30 }))[0], filled = piecesOf(change(half.raw, { fill: '2040A0', dx: 10 }))[0]
+  test('slides: a finished file is read back, and words, sizes, colours and places are changed as a person would', words.text === 'one two' && half.name === 'Home half' && half.fill === 'A02020' && typedIn.text === 'New & old\ntwo' && / sz="3000"/.test(typedIn.raw) && filled.fill === '2040A0' && filled.x === 15 && tagOf(/val="([0-9A-F]{6})"/.exec(tagged(words.raw, 7))[1]) === 7, JSON.stringify([words.text, half, typedIn.text, filled.fill, filled.x]))
+  const theme = files.get('ppt/theme/theme1.xml').toString('utf8')
+  test('slides: the first colours and the first font PowerPoint offers are the brand\'s, for a new shape and new words too', OFFICE.accents.every((c, i) => theme.includes(`<a:accent${i + 1}><a:srgbClr val="${c.slice(1).toUpperCase()}"/>`)) && theme.includes('<a:latin typeface="A"/>') && /schemeClr val="accent1"|srgbClr val="101010"/.test(added(0, 0, 9, 9)))
+}
 test('letters: the space between words can be widened, and nothing else moves', (() => { const f = file('fonts/SuezOne-Regular.ttf'), [a, b] = [0, 0.1].map((w) => outline(f, 'A B', 0, w)); return Math.round(b.width - a.width) === Math.round(a.unit * 0.1) && a.box[0] === b.box[0] })())
 const svgOf = (s) => drawing({ svg: 'x' }, { text: async () => s })
 const two = await svgOf('<svg viewBox="0 0 9 9"><style>.a{fill:#ff0000}@media(prefers-color-scheme:dark){.a{fill:#fff}}</style><path class="a" d="M0 0H4V9Z"/><path d="M5 0H9V9Z" fill="var(--ink,#00f)"/></svg>')
@@ -158,14 +181,15 @@ try {
   test('kit: values are the source\'s own, in every theme', token('ink').value.day === '#14202b' && token('ink').value.night === '#e8eef0' && token('fog').value.day === 'oklch(0.945 0.008 225)' && token('tideline').value.day === 'rgb(178 192 200)' && token('buoy').value === '#f5b800', JSON.stringify(tokens.color.tokens))
   test('kit: an alias stays an alias', token('deck').value === '{buoy}' && kit('colours/tokens.css').includes('--deck: var(--buoy);'))
   test('kit: token families are lists, as the design system type reads them', Array.isArray(tokens.color.tokens) && Array.isArray(tokens.spacing.tokens) && tokens.type.groups[0].styles[0].fontSize === '86.4px' && !tokens.shadow, JSON.stringify(tokens.type.groups))
-  test('kit: tokens.json says where it came from', tokens.meta.source === 'example/saltmarsh-ferry' && tokens.meta.commit === first && tokens.meta.paths.includes('src/site.css'))
+  const inside = JSON.parse(read('made-from.json')), shared = [KIT, 'system'].flatMap((d) => readdirSync(join(made.home, d), { recursive: true, withFileTypes: true }).filter((x) => x.isFile() && /\.(md|txt|csv|json|css|html|js)$/.test(x.name)).map((x) => join(x.parentPath, x.name)))
+  test('kit: where it came from is in one file for the maker, and in nothing that is shared', inside.sources[0].commit === first && inside.paths.includes('src/site.css') && !shared.some((f) => /made-from/.test(f) || readFileSync(f, 'utf8').includes(first) || readFileSync(f, 'utf8').includes('example/saltmarsh-ferry')), shared.filter((f) => readFileSync(f, 'utf8').includes(first) || readFileSync(f, 'utf8').includes('example/saltmarsh-ferry')))
   test('kit: Drive and Claude carry the same tokens.json', sha256(kit('colours/tokens.json')) === sha256(read('system/project/tokens.json')))
   const onDisk = readdirSync(join(made.home, KIT), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).length
-  test('kit: every file is in the manifest with its role, sha256, source, licence and status', manifest.files.length === onDisk - 1 && manifest.files.every((f) => f.role && /^[0-9a-f]{64}$/.test(f.sha256) && f.source && f.licence && f.status), `${manifest.files.length} of ${onDisk}`)
+  test('kit: every file is in the manifest with its role, sha256, licence and status, and its source is kept for the maker', manifest.files.length === onDisk - 1 && manifest.files.every((f) => f.role && /^[0-9a-f]{64}$/.test(f.sha256) && !f.source && f.licence && f.status) && manifest.files.every((f) => inside.files[f.path]), `${manifest.files.length} of ${onDisk}`)
   test('kit: names follow the standard', ['00 START HERE.md', 'logos/saltmarsh-ferry-flag-on-dark.svg', 'logos/saltmarsh-ferry-wordmark-white.svg', 'fonts/OFL-SuezOne.txt', 'fonts/web/Actor-Regular.woff2', 'Channel art/MANIFEST.sha256', 'Imagery/RIGHTS.csv'].every((p) => existsSync(join(made.home, KIT, p))))
-  test('kit: START HERE keeps its fixed order', (() => { const h = [...kit('00 START HERE.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]); return h.join('|') === 'What Saltmarsh Ferry is|Is this look live|Which file for which job|Colours and type in five lines|Never|What does not exist, and why|The Claude design system|Where this comes from|What is retired' })())
+  test('kit: START HERE keeps its fixed order', (() => { const h = [...kit('00 START HERE.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]); return h.join('|') === 'What Saltmarsh Ferry is|Is this look live|Which file for which job|Colours and type in five lines|Never|What does not exist, and why|The Claude design system|To change something|What is retired' })())
   test('kit: START HERE says what is missing and what was left out', kit('00 START HERE.md').includes('Music: the brand has no licensed music') && kit('00 START HERE.md').includes('Left out: The harbour postcard. Nobody knows who took it.'))
-  test('kit: a rule the kit wrote is marked as such', manifest.rules.some((r) => r.setBy) && manifest.rules.some((r) => r.from === 'docs/brand.md'))
+  test('kit: a rule the kit wrote is marked as such', inside.rules.some((r) => r.setBy) && inside.rules.some((r) => r.from === 'docs/brand.md') && !manifest.rules.some((r) => r.from))
   test('kit: a colour kept to one page is in the palette and the README, and never in the tokens', kit('colours/palette.txt').includes('Regatta day, kept apart') && kit('colours/palette.txt').includes('#8A2F5A') && !kit('colours/tokens.json').includes('8a2f5a'))
   test('kit: the night mark is fixed and drawn from the same shapes', kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('#e8eef0') && kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('M0 0H58L0 58Z'))
   const style = (n) => tokens.type.groups.flatMap((g) => g.styles).find((x) => x.name === n)
@@ -177,10 +201,10 @@ try {
   test('kit: every role in the manifest names one file', new Set(manifest.files.map((f) => f.role)).size === manifest.files.length)
   test('kit: every font path in tokens.json leads to a file', tokens.type.fonts.every((f) => manifest.files.some((x) => x.path === f.file)))
   test('kit: START HERE gives each job its colours', /\| The board at night \| #0f1a23 `fog` \| #e8eef0 `ink` \|/.test(kit('00 START HERE.md')))
-  test('kit: notes for the maker are in the manifest and not in START HERE', manifest.notes.length === 1 && !kit('00 START HERE.md').includes('one day a year') && !/[0-9a-f]{40}/.test(kit('00 START HERE.md')))
+  test('kit: notes for the maker are in the file for the maker and not in the kit', inside.notes.length === 1 && !manifest.notes && !kit('00 START HERE.md').includes('one day a year') && !/[0-9a-f]{40}/.test(kit('00 START HERE.md')))
   test('kit: every quote mark a person reads is curly', ['00 START HERE.md', 'Channel art/bios-and-descriptions.txt', 'colours/palette.txt'].every((f) => !/["']/.test(kit(f).replace(/`[^`]*`/g, ''))) && curly(`"It's here," he said, 'now'.`) === '\u201cIt\u2019s here,\u201d he said, \u2018now\u2019.')
   const long = kit('00 START HERE.md').length, brief = await run({ ...recipe(), wholeSizes: true, start: [{ job: 'The logo', text: '`logos/saltmarsh-ferry-wordmark-white.svg`.' }] }), said = readFileSync(join(brief.home, KIT, '00 START HERE.md'), 'utf8')
-  test('kit: a recipe that names the jobs gets one page, in whole pixels, with its commit, and the exact sizes stay in the tokens', said.includes('- **The logo.** `logos/saltmarsh-ferry-wordmark-white.svg`.') && said.length < long && !/\d\.\d+px/.test(said) && said.includes(first.slice(0, 7)) && readFileSync(join(brief.home, KIT, 'colours/tokens.json'), 'utf8').includes('"86.4px"'), said)
+  test('kit: a recipe that names the jobs gets one page, in whole pixels, with no commit, and the exact sizes stay in the tokens', said.includes('- **The logo.** `logos/saltmarsh-ferry-wordmark-white.svg`.') && said.length < long && !/\d\.\d+px/.test(said) && !said.includes(first.slice(0, 7)) && readFileSync(join(brief.home, KIT, 'colours/tokens.json'), 'utf8').includes('"86.4px"'), said)
   test('kit: a job whose file is not in the kit stops the build', /nothing\.svg/.test(await run({ ...recipe(), start: [{ job: 'The logo', text: '`logos/nothing.svg`.' }] }).then(() => '', (e) => e.message)))
   await run(recipe())
   const pdf = (w, h) => { const objects = [`1 0 obj\n<</Type /Page\n/MediaBox [0 0 ${w} ${h}]>>\nendobj\n`, '2 0 obj\n<<>>\nendobj\n'], at = [9, 9 + objects[0].length]; return `%PDF-1.4\n${objects.join('')}\nxref\n0 3\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size 3>>\nstartxref\n${9 + objects.join('').length + 1}\n%%EOF\n` }
@@ -207,15 +231,24 @@ try {
   // The component pages: a small set for the ferry, filled in from the kit, and each fault that stops it.
   const set = join(brandDir, 'components/saltmarsh-ferry'), kept = (f, text) => { mkdirSync(dirname(join(set, f)), { recursive: true }); writeFileSync(join(set, f), text) }
   const lettered = uploads.findIndex((u) => u.group === 'Logos'), called = `${uploads[lettered].group}/${uploads[lettered].name}`
-  kept('set.json', JSON.stringify({ namespace: 'Boat', libraries: [{ name: 'react', version: '18' }], readme: ['- Load `components/bundle.css`.'], site: { skip: 'print', parts: [{ note: 'Headings. src/site.css', from: [{ css: 'src/site.css', want: '^h1$' }] }] } }))
-  kept('page.css', 'p{margin:0}\n'); kept('bundle.css', '/* {{commit}} */\n{{site}}\n'); kept('index.d.ts', '{{types Sign}}'); kept('Sign/README.md', '# Sign\n'); kept('Sign/Sign.d.ts', 'import * as React from "react";\nexport function Sign(): void;\n')
+  kept('set.json', JSON.stringify({ namespace: 'Boat', libraries: [{ name: 'react', version: '18' }], readme: ['- Load `components/bundle.css`.'], site: { skip: 'print', parts: [{ note: 'Headings.', from: [{ css: 'src/site.css', want: '^h1$' }] }] } }))
+  kept('page.css', 'p{margin:0}\n'); kept('bundle.css', '/* The boat */\n{{site}}\n'); kept('index.d.ts', '{{types Sign}}'); kept('Sign/README.md', '# Sign\n'); kept('Sign/Sign.d.ts', 'import * as React from "react";\nexport function Sign(): void;\n')
   const sign = `<!-- @dsCard height=9 -->\n<style>\nb{color:{{token ink night}}}\n</style>\n<img src="{{file ${called}}}" alt=""><i>{{aside Regatta day: Bunting}}</i>\n`
   kept('Sign/preview.html', sign)
   const draw = () => components(at, { out: dirname(again.home), repos: opts.repos }), page1 = join(sys, 'project/components/Sign/preview.html')
   await draw(); await draw()
   const shown = readFileSync(page1, 'utf8')
   test('components: a page is filled in from the kit and set in its frame', shown.includes(`<title>Sign</title><style>\np{margin:0}\nb{color:${tokens.color.tokens.find((t) => t.name === 'ink').value.night}}</style>`) && shown.includes(`src="/_blob/made-up-${lettered}"`) && shown.includes('<i>#8a2f5a</i>') && shown.endsWith('</body></html>\n'), shown)
-  test('components: the site\'s own rules and the types of each piece are gathered', /Headings\. src\/site\.css \*\/\nh1\{font-family/.test(readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')) && readFileSync(join(sys, 'project/components/index.d.ts'), 'utf8') === 'export function Sign(): void;\n')
+  test('components: the site\'s own rules and the types of each piece are gathered', /Headings\. \*\/\nh1\{font-family/.test(readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')) && readFileSync(join(sys, 'project/components/index.d.ts'), 'utf8') === 'export function Sign(): void;\n')
+  {
+    const rules = readFileSync(join(set, 'set.json'), 'utf8'), plain = readFileSync(join(set, 'bundle.css'), 'utf8')
+    kept('set.json', rules.replace('"site":{', '"site":{"within":".wrap",')); kept('bundle.css', `${plain}.wrap .go{color:red}\n.wrap button.go:hover{color:blue}\n.wrap{margin:0}\n`); await draw()
+    const alone = readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')
+    test('components: a rule that needed the site\'s own wrapper draws the piece on a page that has none, and weighs the same', alone.includes('.go.go{color:red}') && alone.includes('button.go.go:hover{color:blue}') && alone.includes('.wrap{margin:0}') && !/\.wrap \S/.test(alone), alone)
+    kept('bundle.css', `${plain}.go{background:url(/_blob/x)}\n`); const got = await draw().then(() => 'it was written', (e) => e.message)
+    test('components: a stylesheet that asks Claude for a picture is refused, because it breaks on every other page', /asks Claude for a picture/.test(got), got)
+    kept('set.json', rules); kept('bundle.css', plain); await draw()
+  }
   test('components: how to load them is said once, before the rules on what never to do', readFileSync(join(sys, 'project/README.md'), 'utf8').split('Load `components/bundle.css`').length === 2 && /bundle\.css`\.\n\n## Never/.test(readFileSync(join(sys, 'project/README.md'), 'utf8')))
   test('components: the index says what they are loaded with', index(sys).namespace === 'Boat' && index(sys).libraries[0].name === 'react')
   for (const [name, bad, words] of [['a picture the kit does not have', '{{file Logos/none.svg}}', /no picture "Logos\/none\.svg"/], ['a token it does not have', '{{token ink dusk}}', /no token "ink dusk"/], ['a colour the recipe does not have', '{{aside Regatta day: Rope}}', /no colour "Regatta day: Rope"/]]) {
@@ -252,6 +285,7 @@ try {
   await refuses('a mark recoloured with no proof the brand does it', (r) => { delete r.marks[0].variants['on-dark'].usedIn }, /is a recolouring/)
   await refuses('a mark that would not show on its ground', (r) => { r.marks[1].variants['on-dark'].paint.currentColor = 'on-deck' }, /would hardly show/)
   await refuses('a quote the document does not say', (r) => { r.words.never[0].text = 'Never set words in green on fog.' }, /does not say/)
+  await refuses('a banner that promises room for words past its safe area', (r) => { r.channel[2].wordsTo = [1499, 'The picture stands there.'] }, /past the safe area/)
   await refuses('a gap with no reason', (r) => { r.none = {} }, /there is no Music/)
   await refuses('a reason for something that is there', (r) => { r.none.Imagery = 'x' }, /does not lack/)
   await refuses('a share card of the wrong size', (r) => { r.channel[0].name = 'share-card-1200x628' }, /is 1200 by 630/)
@@ -313,6 +347,17 @@ try {
     const full = await run(recipe(), { browser: true, out: KEEP || join(work, 'full') }), f = (p) => full.files.find((x) => x.path === p)
     test('whole kit: the PDFs and pictures are there at their true size', ['brand-book.pdf', 'colours/palette.pdf', 'logos/saltmarsh-ferry-logos-print.pdf', 'Templates/saltmarsh-ferry-deck.pptx', 'Channel art/how-they-crop.jpg'].every(f) && f('logos/saltmarsh-ferry-flag-on-dark-1024.png').width === 1024 && f('logos/saltmarsh-ferry-wordmark-black-2400w.png').width === 2400 && f('Email/saltmarsh-ferry-email-banner-1040x160.png').height === 160)
     test('whole kit: START HERE lists what is proposed and says not to publish it', /Do not publish these until Krish says yes\.\*\* These \d+ files are proposed:/.test(readFileSync(join(KEEP || join(work, 'full'), 'saltmarsh-ferry', KIT, '00 START HERE.md'), 'utf8')))
+    // Somebody uses it: every template filled with other words, then the same with one length made a lie.
+    const home = join(KEEP || join(work, 'full'), 'saltmarsh-ferry'), quiet = () => {}, spec = { first: ['14202B', 'F5B800'] }
+    const use = (x = home) => useSlides(x, { spec, log: quiet }), whole = await use()
+    test('used: every place in every template holds the words its note calls safe', whole.length === 0, whole.join('\n'))
+    const plain = join(work, 'plain'), pageOf = (html) => useWeb(plain, { spec: { pages: { 'a page': html } }, log: quiet })
+    mkdirSync(join(plain, 'system/project/components'), { recursive: true }); writeFileSync(join(plain, 'system/components.json'), '{"namespace":"Boat"}'); writeFileSync(join(plain, 'system/project/tokens.css'), '')
+    const good = '<div style="padding:24px;background:#fff;color:#111"><h1 style="margin:0 0 32px;font:700 60px/1 serif">Any page</h1><p style="margin:0">One plain sentence.</p></div>', clean = await pageOf(good)
+    test('used: a page with nothing wrong passes at every size', clean.length === 0, clean.join('\n'))
+    for (const [name, change, words] of [['a headline whose tails run into the words under it', (h) => h.replace('margin:0 0 32px', 'margin:0'), /touches|stand over/], ['words that are wider than a phone', (h) => h.replace('One plain', '<span style="white-space:nowrap">One plain long line that nobody can read on a phone at all</span> plain'), /outside the window/], ['words nobody can read on their ground', (h) => h.replace('color:#111', 'color:#eee'), /to 1 on its ground/], ['a figure that runs into a drawing beside it', (h) => h.replace('One plain', '<span style="display:inline-block;width:20px;white-space:nowrap">1,000,000</span><i style="display:inline-block;width:40px;height:20px;background:#a02020"></i> plain'), /runs over a drawing/], ['a picture that is not in the folder', (h) => h.replace('One plain', '<img src="/gone.png" alt=""> plain'), /not in the folder|did not load/]]) {
+      const got = (await pageOf(change(good))).join('\n'); test(`used: finds ${name}`, words.test(got), got || 'nothing')
+    }
     const same = await run(recipe(), { browser: true, out: join(work, 'full2') })
     const differ = full.files.filter((x, i) => x.sha256 !== same.files[i].sha256).map((x) => x.path)
     test('whole kit: made twice, it is the same', differ.length === 0, differ.join(', '))

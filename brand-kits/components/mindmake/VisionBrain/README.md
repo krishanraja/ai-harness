@@ -23,5 +23,5 @@ A common font used in an uncommon way, where the lettering performs the idea.
 - The test: set the same words in the font’s normal cut. If nothing is lost, it is the default use and it fails.
 
 - Use this only on that page and on what announces it. Nothing links to it yet, and search engines are asked to leave it out.
-- The lettering is a picture of the live page as the lens passes. The page itself moves, from `public/brain-rooms/vision-room.js`.
+- The lettering is a picture of the live page as the lens passes. The page itself moves.
 - The files are the four `vision-brain` pictures in Imagery and the `vision-brain` share card.

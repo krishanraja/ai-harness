@@ -5,7 +5,7 @@
   "layout": "full-time.layout.mjs",
   "repo": {
     "name": "krishanraja/full-time",
-    "commit": "a28a52a1bd6b710b80e479ebccbbb3bc341f9442"
+    "commit": "5f2a29c425a22ea66ece1b7d6c095bf91f37014e"
   },
   "is": {
     "text": "Full Time makes AI Pundit football shows from checked match data. Pick one of six AI Pundits and play a complete show about one real match.",
@@ -16,8 +16,8 @@
   },
   "look": {
     "status": "live",
-    "line": "It is the look of fulltime.fm since 26 December 2026. The logo is new: the side-eye football, chosen on 27 December 2026, which the website takes in its next release. The social pictures with it were approved by Krish on 27 December 2026.",
-    "guests": "It is the look of fulltime.fm since 26 December 2026. The logo is new: the side-eye football, chosen on 27 December 2026, which the website takes in its next release. The social pictures with it are approved."
+    "line": "It has been the look of fulltime.fm since 26 December 2026. The logo, the side-eye football, has been on the site since 27 December 2026. Krish approved the social pictures with it on the same day.",
+    "guests": "It has been the look of fulltime.fm since 26 December 2026. The logo, the side-eye football, has been on the site since 27 December 2026. The social pictures with it are approved."
   },
   "owner": "Mindmaker LLC and Mindmaker Ltd",
   "windows": {
@@ -1712,13 +1712,13 @@
             "sha256": "7b9e56c811dc8e27a5f0d89d2bdce9e7259e49dd3af8156134944bb0d772bf85",
             "origin": "The website’s own mark and wordmark pictures (src/assets/full-time-icon-and-favicon.png and full-time-wordmark-trim.png), at the sizes and gap the header sets, with the capitals level with the middle of the ball, by make-art.mjs. Nothing is redrawn or enlarged"
           },
-          "status": "approved"
+          "status": "live"
         }
       },
       "rights": {
         "people": "nobody",
-        "maker": "The mark was drawn for Full Time. The name was given by Krish, and its file names no maker",
-        "licence": "Used by Mindmaker LLC and Mindmaker Ltd for Full Time. The mark is an original drawing, made on 27 December 2026",
+        "maker": "The mark was drawn for Full Time. The FULL_TIME lettering: Maker unconfirmed.",
+        "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering: Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else",
         "where": "Wherever Full Time is named"
       },
       "noVector": "the mark is a vector, and the name beside it exists only as a picture. It is never traced or enlarged"
@@ -1745,7 +1745,7 @@
         "on-dark": {
           "on": "ground",
           "paint": "as drawn",
-          "status": "approved"
+          "status": "live"
         },
         "on-light": {
           "on": "ink",
@@ -1763,9 +1763,10 @@
       "rights": {
         "people": "nobody",
         "maker": "Drawn for Full Time",
-        "licence": "An original drawing, made for Full Time on 27 December 2026. Free to use for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. For Full Time’s own work",
         "where": "Wherever Full Time is named"
-      }
+      },
+      "larger": 2000
     },
     {
       "thing": "mark-disc",
@@ -1824,7 +1825,7 @@
       "rights": {
         "people": "nobody",
         "maker": "Drawn for Full Time",
-        "licence": "An original drawing, made for Full Time on 27 December 2026. Free to use for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. For Full Time’s own work",
         "where": "Wherever Full Time is named"
       }
     },
@@ -1846,7 +1847,8 @@
       "variants": {
         "on-dark": {
           "on": "ground",
-          "png": "src/assets/full-time-wordmark-trim.png"
+          "png": "src/assets/full-time-wordmark-trim.png",
+          "status": "live"
         },
         "white": {
           "png": {
@@ -1866,11 +1868,12 @@
         }
       },
       "rights": {
-        "maker": "Given by Krish for Full Time. The file names no template and no maker",
-        "licence": "Used by Mindmaker LLC and Mindmaker Ltd for Full Time",
+        "maker": "Maker unconfirmed.",
+        "licence": "Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else",
         "where": "Wherever Full Time is named",
         "people": "nobody"
-      }
+      },
+      "note": "Each picture has 47 empty pixels above the letters and 113 below. When you centre the name, move it down by one part in 13 of the picture’s height."
     }
   ],
   "icons": [
@@ -1880,7 +1883,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "file": "public/favicon.ico",
@@ -1888,7 +1891,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "size": 16,
@@ -1897,7 +1900,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "size": 32,
@@ -1906,7 +1909,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "file": "public/apple-touch-icon.png",
@@ -1914,7 +1917,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "file": "public/icon-192.png",
@@ -1922,7 +1925,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "file": "public/icon-512.png",
@@ -1930,7 +1933,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     },
     {
       "file": "public/icon-maskable-512.png",
@@ -1938,7 +1941,7 @@
       "maker": "Made by the website’s own script from the master drawing of the mark",
       "licence": "Made for Full Time. Free to use for Full Time",
       "people": "nobody",
-      "status": "approved"
+      "status": "live"
     }
   ],
   "channel": [
@@ -1946,9 +1949,9 @@
       "name": "share-card-1200x630",
       "file": "public/og-card.png",
       "where": "The picture beside a shared link to fulltime.fm",
-      "status": "approved",
+      "status": "live",
       "maker": "Full Time’s own drawing code",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -1961,7 +1964,7 @@
       "where": "The first frame of a vertical clip by The Reporter",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -1974,7 +1977,7 @@
       "where": "The first frame of a vertical clip by The Gaffer",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -1987,7 +1990,7 @@
       "where": "The first frame of a vertical clip by The Numbers Guy",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2000,7 +2003,7 @@
       "where": "The first frame of a vertical clip by The Romantic",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2013,7 +2016,7 @@
       "where": "The first frame of a vertical clip by The Doomer",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2026,7 +2029,7 @@
       "where": "The first frame of a vertical clip by The Wind-Up",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2039,7 +2042,7 @@
       "where": "The first frame of a clip in which two AI Pundits disagree",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2052,7 +2055,7 @@
       "where": "The middle of a vertical clip, while the voice speaks",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2065,7 +2068,7 @@
       "where": "The last frame of a vertical clip",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2078,7 +2081,7 @@
       "where": "It marks the parts of a vertical clip that an app covers",
       "status": "guide",
       "maker": "Full Time’s own drawing code",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2091,7 +2094,7 @@
       "where": "A tall post on the morning after a match",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2104,7 +2107,7 @@
       "where": "A tall post that sets one AI Pundit against another",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2117,7 +2120,7 @@
       "where": "The picture beside a shared link in a social post",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2130,16 +2133,29 @@
       "where": "A YouTube thumbnail",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
       "name": "podcast-cover-2000",
       "file": "public/podcast-cover.png",
       "where": "The cover of the podcast feed. It has no transparency, so no app can show it on white",
-      "status": "approved",
+      "status": "live",
       "maker": "The website’s own script",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody"
+    },
+    {
+      "name": "podcast-cover-3000",
+      "file": {
+        "drop": "podcast-cover-3000.png",
+        "sha256": "cd6c35ee4b446bf4c7208c4d43570601ebf07510b280bb0523117b9d05ae4a49",
+        "origin": "The website’s podcast cover at 3000 pixels, by the same rule: the mark from its vector, and the name’s picture under its true size, by make-art.mjs"
+      },
+      "where": "The same cover at the largest size Apple Podcasts takes",
+      "status": "approved",
+      "maker": "The website’s own rule, drawn larger",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
       "people": "nobody"
     },
     {
@@ -2156,7 +2172,11 @@
     },
     {
       "name": "linkedin-company-banner-1512x256",
-      "where": "The top of a LinkedIn company page. LinkedIn’s own help page asks for 1512 by 256 pixels, checked on 27 December 2026"
+      "where": "The top of a LinkedIn company page. LinkedIn’s own help page asks for 1512 by 256 pixels, checked on 27 December 2026",
+      "wordsTo": [
+        1040,
+        "The six covers begin after that."
+      ]
     }
   ],
   "bios": [
@@ -2375,6 +2395,28 @@
       "webWidth": 720
     }
   ],
+  "office": {
+    "text": "ink",
+    "ground": "ground",
+    "text2": "ink-2",
+    "ground2": "raise",
+    "link": "ink",
+    "visited": "ink",
+    "accents": [
+      "paper-reporter",
+      "paper-gaffer",
+      "paper-numbers-guy",
+      "paper-romantic",
+      "paper-doomer",
+      "paper-wind-up"
+    ],
+    "keep": [
+      "^The$",
+      "^AI Pundit$",
+      "^Free pilot beta at fulltime\\.fm$",
+      "^Full Time is a Mindmaker"
+    ]
+  },
   "templates": [
     {
       "name": "deck",
@@ -2425,7 +2467,7 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On a paper or a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`."
+      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On a paper or a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`. The FULL_TIME lettering: Maker unconfirmed. Settle who drew it before it is registered as a trademark or licensed to anyone else."
     },
     {
       "job": "A space too small for the logo",
@@ -2449,11 +2491,11 @@
     },
     {
       "job": "A picture beside a shared link",
-      "text": "`Channel art/share-card-1200x630.png`, which the website sends from its next release. For a new one, edit `Templates/full-time-share-card-1200x630.pptx` (proposed)."
+      "text": "`Channel art/share-card-1200x630.png` is the one fulltime.fm sends. For a new one, edit `Templates/full-time-share-card-1200x630.pptx` (proposed)."
     },
     {
       "job": "A profile or the podcast",
-      "text": "`Channel art/podcast-cover-2000.png`, approved. `Channel art/profile-picture-1080.png` and the banners beside it are proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
+      "text": "`Channel art/podcast-cover-2000.png` is the podcast’s cover on the site. `Channel art/podcast-cover-3000.png` is the same cover, larger. `Channel art/profile-picture-1080.png` and the banners beside it are proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
     },
     {
       "job": "The words that invite people",
@@ -2530,13 +2572,19 @@
     ]
   },
   "laidOut": {
-    "maker": "Laid out by the brand-kit builder from Full Time’s own drawings",
-    "licence": "Laid out for Full Time. No photograph, no image model, no club badge. Free to use for Full Time"
+    "maker": "Laid out for Full Time by the brand-kit builder",
+    "licence": "Laid out for Full Time’s own site and posts. No photograph, no image model, no club badge. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+    "print": { "maker": "Laid out by the brand-kit builder. The mark was drawn for Full Time. The FULL_TIME lettering: Maker unconfirmed.", "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering: Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else" }
   },
   "notes": [
     "The website adds a light grain over each cover on screen. The cover files here are flat.",
     "The club colours are public facts about the clubs, kept in the product’s own list. The board darkens some of them so that a name on them can be read.",
-    "The mark and its disc are vectors, taken from the website’s own master drawing. The name exists only as a picture."
+    "The mark and its disc are vectors, taken from the website’s own master drawing. The name exists only as a picture.",
+    "The approved social pictures are finished, and no word in them is changed. They differ from the website in two small ways. They write a score with a longer dash, where the website uses a hyphen. They write two clubs in full, Manchester City and Nottingham Forest, where the website writes Man City and Nott’m Forest. In anything new, write it as the website does.",
+    "The line on the clip guide that says “platform UI” means the buttons and captions an app lays over a clip.",
+    "On a phone the heading “This match’s AI Pundit” is 23.8 pixels and not 27, because the website makes that longer line smaller until it fits."
   ],
-  "guests": true
+  "guests": true,
+  "logoNote": "The mark is an original drawing, made for Full Time on 27 December 2026. Full Time uses the lettering of its name on its own site and posts.",
+  "rightsLine": "for Full Time’s own work only. Anybody else needs a yes from Mindmaker LLC and Mindmaker Ltd. The FULL_TIME lettering: Maker unconfirmed. Who drew it should be settled before it is registered as a trademark or licensed to anyone else."
 }

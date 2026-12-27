@@ -38,6 +38,9 @@ export class Press {
     return page
   }
 
+  /** Asks a page one question: "fn" runs in it with "arg". */
+  async ask(html, fn, arg) { const page = await this.page(html, 1200, 800); try { return await page.evaluate(fn, arg) } finally { await page.close() } }
+
   /** opts: rules (what audit checks) and must (exact words the finished PDF has to show). */
   async pdf(html, width, height, { rules, must = [], sheets, date }) {
     const page = await this.page(html, width, height)
@@ -145,7 +148,7 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
       if (/["']/.test(node.data) && !el.closest('pre')) say(`${where}, a straight quote`, el)
       if (/[\u2013\u2014]/.test(node.data)) say(`${where}, a dash that should be a comma, a colon or a full stop`, el)
       let under = null
-      for (let a = el; a && !under; a = a.parentElement) { const s = getComputedStyle(a); if (s.backgroundImage !== 'none' || a.dataset.over) break; const c = rgba(s.backgroundColor); if (c[3] > 0.99) under = c }
+      for (let a = el; a && !under; a = a.parentElement) { if (a.dataset.on) { under = rgba(a.dataset.on); break } const s = getComputedStyle(a); if (s.backgroundImage !== 'none' || a.dataset.over) break; const c = rgba(s.backgroundColor); if (c[3] > 0.99) under = c }
       if (under) {
         const c = rgba(css.color), top = c.slice(0, 3).map((v, k) => v * c[3] + under[k] * (1 - c[3])), [x, y] = [light(top), light(under)]
         const ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), need = size >= 24 || (size >= 18.6 && Number(css.fontWeight) >= 700) ? 3 : 4.5

@@ -94,6 +94,7 @@
     "line": "It is the look of mindmake.co. The Creative Brain and Vision Brain pages are live too, at mindmake.co/creative and mindmake.co/visionary, but nothing links to them and search engines are asked to leave them out."
   },
   "owner": "Mindmake's own, for any mind/make work",
+  "rightsLine": "for mind/make’s own work only. Anybody else needs a yes from Krish Raja, who owns mind/make.",
   "claude": "https://claude.ai/artifact/3MTKQMRx4RVgf81NWJRVFx",
   "words": {
     "who": [
@@ -2616,7 +2617,7 @@
       "file": "public/social/home.jpg",
       "where": "A shared link to the homepage",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2624,7 +2625,7 @@
       "file": "public/social/ai-brain.jpg",
       "where": "A shared link to the AI brain page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2632,7 +2633,7 @@
       "file": "public/social/about.jpg",
       "where": "A shared link to the about page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2640,7 +2641,7 @@
       "file": "public/social/blog.jpg",
       "where": "A shared link to the ideas page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2648,7 +2649,7 @@
       "file": "public/social/contact.jpg",
       "where": "A shared link to the contact page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2656,7 +2657,7 @@
       "file": "public/social/faq.jpg",
       "where": "A shared link to the questions page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2664,7 +2665,7 @@
       "file": "public/social/new-age-leadership.jpg",
       "where": "A shared link to the leadership page",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -2672,7 +2673,7 @@
       "file": "public/social/2-minute-ai-upgrade-toolkit.jpg",
       "where": "A shared link to the 2-minute toolkit",
       "status": "live",
-      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. The repository does not record who made that film",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
       "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
     },
     {
@@ -3219,7 +3220,7 @@
     },
     {
       "what": "Photographs of Krish",
-      "why": "The repository does not record who took them. One also shows another person."
+      "why": "Who took them is not recorded. One also shows another person."
     },
     {
       "what": "The logos of companies whose people attended",
@@ -3227,7 +3228,7 @@
     },
     {
       "what": "The share cards for each idea and each answer",
-      "why": "There are 26 and they change with the writing. They are in public/social in the repository."
+      "why": "There are 26 and they change with the writing. They are in the website’s own files."
     },
     {
       "what": "A second cut of the Creative Brain lettering in a book face",
@@ -3240,6 +3241,7 @@
       "manifestOnly": true
     }
   ],
+  "office": {"text": "hs-cream", "ground": "hs-ink", "text2": "hs-mint", "ground2": "hs-sheet", "link": "hs-mint", "visited": "hs-cream", "accents": ["hs-mint", "hs-paper", "hs-mint-d", "hs-sheet-green", "hs-cream", "hs-paper-ink"], "words": "serif", "keep": ["^mindmake\\.co$", "^The logo covers this", "^The profile picture covers"]},
   "templates": [
     {
       "name": "deck",

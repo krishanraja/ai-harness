@@ -1,5 +1,5 @@
 // The brand's colours, type and sizes, read from its own source files and written as the design system type reads them.
-import { bytes as toBytes, contrast, hex, over, parseColour } from './colour.mjs'
+import { bytes as toBytes, contrast, hex, over, parseColour, tenth } from './colour.mjs'
 import { lengthOf, resolveVars, stepsOf } from './css.mjs'
 import { usesIn } from '../../fonts/font-rule.mjs'
 import { curly } from './words.mjs'
@@ -142,7 +142,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       const under = colour(ground, id)
       const ratio = contrast(colour(text, id), under.a < 1 && typeof jobs.ground === 'string' ? over(under, colour(jobs.ground, id)) : under)
       if (ratio < need) throw new Error(`${need === 3 ? 'it' : 'text'} is ${ratio.toFixed(2)}:1 in ${name}; it needs ${need}:1`)
-      measured.push({ text, ground, theme: name, ratio: Math.floor(ratio * 10) / 10 })
+      measured.push({ text, ground, theme: name, ratio: tenth(ratio) })
     }
   })
 
@@ -249,7 +249,6 @@ export async function readTokens(recipe, sources, fonts, attempt) {
   const web = fonts.filter((f) => f.web)
   const json = () => ({
     name: recipe.name,
-    ...(recipe.guests ? {} : { meta: { source: sources.repos[''].name, commit: sources.repos[''].commit, ...(Object.keys(sources.repos).length > 1 ? { also: Object.entries(sources.repos).filter(([k]) => k).map(([, r]) => r) } : {}), paths: [...sources.used.values()].filter(({ path }) => /\.(css|tsx?|jsx?|mjs|py|json)$/.test(path)).map(({ key, path }) => (key ? `${sources.repos[key].name}:${path}` : path)).sort() } }),
     color: { themes: themes.map(({ id, name }) => ({ id, name })), tokens: listed.map((t) => ({ name: t.name, value: shown(t), usage: curly(t.usage) })) },
     type: { fonts: web.map((f) => ({ family: f.as ?? f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style, ...(f.only ? { unicodeRange: rangeOf(f.only) } : {}) })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => ({ ...s, name: called(s.name) })) })) },
     ...lists,
@@ -274,7 +273,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     out.push(block(':root', [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).map((t) => `${cssName(t.name)}: ${(!still && grows.get(t.name)?.css) || t.value};`)), ...Object.entries(types.families).map(([k, v]) => `--font-${k}: ${v};`)]))
     for (const g of types.groups) for (const s of g.styles) out.push(block(cls(s.name), [`font-family: ${s.fontStretch ? `"${recipe.type.families.find((f) => f.key === g.family).wide}", ` : ''}var(--font-${g.family});`, ...(s.fontStretch ? [`font-stretch: ${s.fontStretch};`] : []), `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
     if (phone) {
-      const own = [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `${cssName(t.name)}: var(${cssName(`${t.name}-phone`)});`))]
+      const own = [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `${cssName(t.name)}: var(${cssName(`${t.name}-phone`)});`)), ...Object.entries(phone.css ?? {}).map(([n, v]) => `${cssName(n)}: ${v};`)]
       const inner = [...(own.length ? [block(':root', own)] : []), ...types.groups.flatMap((g) => g.styles.filter((s) => phones.get(s.name)).map((s) => { const p = phones.get(s.name); return block(cls(s.name), [`font-size: ${sizeOf(`${s.name}-phone`, p)};`, `line-height: ${p.lineHeight};`, ...(p.fontWeight !== s.fontWeight ? [`font-weight: ${p.fontWeight};`] : []), ...(p.letterSpacing && p.letterSpacing !== s.letterSpacing ? [`letter-spacing: ${p.letterSpacing};`] : []), ...(p.wordSpacing && p.wordSpacing !== s.wordSpacing ? [`word-spacing: ${p.wordSpacing};`] : [])]) }))]
       // Between the two, each size steps where the site steps it.
       if (!still) for (const g of types.groups) for (const s of g.styles) for (const [from, to, step] of bands(steps.get(s.name))) {
@@ -286,6 +285,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       if (!still && second) { const at = new Map()
         for (const k of ['spacing', 'radius']) for (const t of lists[k]?.tokens ?? []) for (const [from, to, step] of bands(steps.get(t.name))) if (inPixels(step.css) !== inPixels(t.value) && step.css !== grows.get(t.name)?.css) { const range = `(min-width: ${from}px)${to ? ` and (max-width: ${to}px)` : ''}`; at.set(range, [...at.get(range) ?? [], `${cssName(t.name)}: ${step.css};`]) }
         for (const [range, lines] of at) out.push(`@media ${range} {\n${block(':root', lines).replace(/^/gm, '  ')}\n}`) }
+      if (!still && recipe.lowWindow) out.push(`/* ${recipe.lowWindow.text} */\n@media (min-width: ${recipe.lowWindow.from}px) and (max-height: ${recipe.lowWindow.height}px) {\n${Object.entries(recipe.lowWindow.sizes).filter(([, v]) => !v.onlyThere).map(([n, v]) => block(cls(n), [`font-size: ${v.size};`])).join('\n').replace(/^/gm, '  ')}\n}`)
       if (inner.length) out.push(`@media (max-width: ${phone.below}) {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
     }
     for (const f of web) out.push(block('@font-face', [`font-family: "${f.as ?? f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, ...(f.web.axes.wdth ? [`font-stretch: ${f.web.axes.wdth.map((n) => `${n}%`).join(' ')};`] : []), `font-style: ${f.style};`, ...(f.only ? [`unicode-range: ${rangeOf(f.only)};`] : []), 'font-display: swap;']))
@@ -304,5 +304,11 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       }),
     }))
   }
+  // A site can set some sizes smaller in a low window. The recipe names each rule, and the rule has to be in the site's own sheet as given.
+  const low = recipe.lowWindow ?? null
+  if (low) for (const [name, { rule, size }] of Object.entries(low.sizes)) await attempt(`the low window's "${name}"`, async () => {
+    const text = (await sources.text(low.css)).replace(/\s+/g, ' '), at = text.indexOf(`(min-width: ${low.from}px) and (max-height: ${low.height}px) {`), found = at >= 0 && text.slice(at, at + 1600).match(new RegExp(`${rule.replace(/[.]/g, '\\.')} \\{[^}]*font-size: ([^;}]+)`))
+    if (found?.[1].trim() !== size) throw new Error(`is ${found?.[1] ?? 'not there'} on the site, and the recipe says ${size}`)
+  })
   return { json, css, colour, hexOf: (n, th) => hex(colour(n, th)), jobs, swatches, themes, measured, lists, types, phone, phones, grows, usages, steps, called }
 }

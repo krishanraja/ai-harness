@@ -15,9 +15,17 @@
 .h-ask { font-size: 60px; line-height: .9; }
 .home--d .h-ask { font-size: clamp(64px, 6.4vw, 92px); }
 
+/* ---- What stands under a headline stays clear of its last line, whatever size it is. Inside a band or the portrait the room is set there. ---- */
+.kr-headline:not(:last-child) { margin-bottom: clamp(24px, 2.8vw, 40px); }
+:is(.h-sec-head, .kr-words) > .kr-headline { margin-bottom: 0; }
+
+/* ---- A figure too long for its column takes a second line and never runs into its bars. ---- */
+.h-rc .h-fig.long { white-space: normal; text-wrap: balance; line-height: 1.08; }
+
 /* ---- The enquiry panel, standing in the page. ---- */
 .kr-panel { margin: 0; max-width: 100%; max-height: none; overflow: visible; }
 .kr-panel h2 { letter-spacing: -.008em; }
+.kr-panel > .mr-panel > * + :is(label, .h-btn, form) { margin-top: 18px; }
 
 /* ---- The portrait and its cut. .1817 is the tangent of 10.3 degrees. ---- */
 .kr-photo { container-type: size; position: relative; height: 100%; }
@@ -26,7 +34,7 @@
 .kr-slash > .kr-photo { height: 300px; }
 .kr-words { padding: 18px var(--gutter) 26px; }
 .kr-words .h-h1 { max-width: 5em; }
-.kr-words p { margin-top: 16px; font-size: 19px; font-weight: 600; line-height: 1.36; }
+.kr-words p { margin-top: 22px; font-size: 19px; font-weight: 600; line-height: 1.36; }
 .kr-words .h-btn { margin-top: 18px; }
 @media (min-width: 768px) and (max-width: 959px) { .kr-slash > .kr-photo { height: 52vw; } .kr-slash > .kr-photo > img { object-position: 50% 13%; } .home.home--d .kr-words .h-h1 { font-size: 76px; } .kr-words { padding-block: 28px 40px; } }
 @media (min-width: 960px) {

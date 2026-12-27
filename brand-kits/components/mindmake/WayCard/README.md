@@ -7,7 +7,7 @@ A pale card for something a reader gains. The front says what they can do. The b
 - There are nine, and their pictures are the nine `morning` files in Imagery. The lower half of each picture is calm so words can sit on it.
 - The small lines on each card are 13px, in sentence case. The live site still needs the same change.
 - Only use the stories that are on the live site. Never write a result that did not happen.
-- On the site the card also leans towards the pointer and catches the light. The script for that is `src/lib/tiltCard.ts`.
+- On the site the card also leans towards the pointer and catches the light. That movement is the website’s own and is not in this piece.
 - Its corners are 18px (`--vs-tilt-card-radius`). The dark `TrapCard` is the one with 6px corners.
 - It sits on the green sheet, over a `Rail`.
 

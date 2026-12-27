@@ -14,19 +14,19 @@
     "skip": "print|scripting",
     "parts": [
       {
-        "note": "The sheet: type, links and the keyboard ring. src/pulse-look.css",
+        "note": "The sheet: type, links and the keyboard ring.",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-root", "drop": "pulse-overlay|pl-[a-z]+[^ ]* .*pl-root" }]
       },
       {
-        "note": "Buttons, links, notices and the levels. src/pulse-look.css",
+        "note": "Buttons, links, notices and the levels.",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(btn|arr|icon|more|none|shape|date|bandmark|warning|clear|ask-field)\\b", "drop": "pl-(index|root|offer|lost|legal|lv|index|brand|product|cite|row|asof|facts|provenance|main|pinned|thumb|ask-form|login|top)\\b|hidden" }]
       },
       {
-        "note": "The scale, and everything drawn on it. src/pulse-look.css",
+        "note": "The scale, and everything drawn on it.",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.(has-zones|pl-(plot|plot-today|plot-votes|plot-days|plot-key|row|g|c|field|sheet|band|grid|needle|needle-line|average|ruler|zones|nums|ticks|reading|num|bracket|mark|mark-dot|mark-diamond|mark-tick|mark-bar|mark-note|whisker|facts|facts-pair|level|fig|range|asof|row-ruler|row-strip|row-pillar|row-vote|row-day|row-cap|pillar-name|weight|weight-track|val|n|note|key|key-dot|key-band|key-vote|key-hollow|daykey|days|gap-note))\\b", "drop": "pl-(index|root|offer|lost|legal|main|pinned|warning|login|stopped|plot-rolenum|plot-roles|plot-market|plot-weeks|plot-sources|plot-signals|row-role|row-market|row-week|row-avg|row-source|row-signal|row-group|sheet-plain|weeks|weeks-room|signals-room|rolefig|level-small|sigcols|link|note-link|note-in|level-long|keys|key-prior|key-latest)\\b|pulse-source|insight" }]
       },
       {
-        "note": "The citation. src/pulse-look.css",
+        "note": "The citation.",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(cite|cite-in|cite-text|cite-link|cite-date|manual-cite)\\b", "drop": "pl-(index|root|warning)\\b" }]
       }
     ]

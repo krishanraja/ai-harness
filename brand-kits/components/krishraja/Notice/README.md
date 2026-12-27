@@ -8,6 +8,7 @@ What a form says back: it worked, it did not, or what to do next.
 <Notice kind="note">Press Send in your email app to finish.</Notice>
 ```
 
+- Only `done` has a `title`. `problem` and `note` are one sentence with no heading.
 - Say what happened in one plain sentence, then give the way forward as a link.
 - Use `problem` only when something was not sent. It is the one place `error` is used, in words on `white`.
 - Keep what the person typed when a send fails.

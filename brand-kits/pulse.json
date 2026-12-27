@@ -22,12 +22,26 @@
   "wholeSizes": true,
   "classPrefix": "pulse-",
   "edition": 2,
+  "lowWindow": {
+    "from": 1024,
+    "height": 800,
+    "css": "src/pulse-look.css",
+    "text": "On the index page, in a window 800 pixels tall or less, such as a laptop at 1280 by 720, the site makes these smaller: reading 208px, index-title from 40px to 56px and on one line, level 48px, citation 19px, lead 16px.",
+    "sizes": {
+      "reading": { "rule": ".pl-index .pl-num", "size": "13rem" },
+      "index-title": { "rule": ".pl-index .pl-lede h1", "size": "clamp(2.5rem, 4.1vw, 3.5rem)" },
+      "level": { "rule": ".pl-index .pl-level", "size": "3rem" },
+      "citation": { "rule": ".pl-index .pl-cite-text", "size": "1.1875rem" },
+      "lead": { "rule": ".pl-index .pl-lede-deck", "size": "1rem", "onlyThere": true }
+    }
+  },
   "phone": {
     "at": [
       390,
       844
     ],
-    "below": "1023.98px"
+    "below": "1023.98px",
+    "css": { "names": "100%", "gap": "0px" }
   },
   "words": {
     "who": [
@@ -501,7 +515,8 @@
         "words": "paper",
         "action": "paper",
         "actionWords": "ink",
-        "ring": "paper"
+        "ring": "paper",
+        "rule": { "text": "none on a page. On a card or a slide, one line of `paper` above the address" }
       },
       {
         "job": "A box where people type",
@@ -982,7 +997,7 @@
     },
     {
       "name": "names",
-      "usage": "The left column, for names and figures.",
+      "usage": "The left column, for names and figures. On a phone it is the full width, so let what stands beside it wrap underneath.",
       "value": {
         "css": "src/pulse-look.css",
         "scope": ":root",
@@ -992,7 +1007,7 @@
     },
     {
       "name": "gap",
-      "usage": "The space between the names and the chart. Only from 1024 pixels wide.",
+      "usage": "The space between the names and the chart. Only from 1024 pixels wide. On a phone it is 0.",
       "value": {
         "css": "src/pulse-look.css",
         "scope": ":root",
@@ -1533,6 +1548,7 @@
       "text": "Pulse publishes the Fractional Working Index, a daily reading of US fractional leadership on one scale from 0 to 100. It draws on hiring activity, executive availability and market interest. Every reading comes with its date, its band and the inputs that voted. It is a private composite published by Fractionl. It is not an official index and it is not a forecast. Pulse is a Mindmaker LLC company."
     }
   ],
+  "office": {"text": "ink", "ground": "paper", "text2": "ink-soft", "ground2": "field", "link": "ink", "visited": "ink-soft", "accents": ["ink", "ink-soft", "band-flat", "tone", "grid-flat", "field"], "keep": ["^Pulse by Fractionl$", "^pulse\\.fractionl\\.ai$", "^Pulse is a Mindmaker", "as of"]},
   "templates": [
     {
       "name": "reading-card-1080x1350",
@@ -1604,7 +1620,7 @@
     },
     {
       "job": "A post with a reading",
-      "text": "`Templates/pulse-reading-card-1080x1350.pptx` and `Templates/pulse-citation-card-1080x1080.pptx` (proposed). They hold the real reading of 27 December 2026. Before you post, replace the number, the level, the band and the date with the ones on pulse.fractionl.ai that day."
+      "text": "`Templates/pulse-reading-card-1080x1350.pptx` and `Templates/pulse-citation-card-1080x1080.pptx` (proposed). They hold the real reading of 27 December 2026. Before you post, change every part to the reading of that day. The note under the slide lists them, the ten ticks included, and says where each one is on pulse.fractionl.ai."
     },
     {
       "job": "A post with one sentence",

@@ -3,7 +3,7 @@
 import { Barcode } from "@/components/site/Barcode";
 import { Mark } from "@/components/site/Mark";
 
-const WORD = "{{file Logos/legibility-wordmark-on-light-1715w.png}}";
+const WORD = "{{data Logos/legibility-wordmark-on-light-574w.png}}";
 const join = (...names) => names.filter(Boolean).join(" ");
 const Plus = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="square" aria-hidden><path d="M5 12h14M12 5v14" /></svg>
@@ -26,14 +26,18 @@ export function Band({ ground = "white", ruled = false, children, className, ...
 
 export function Headline({ children, size = "band", as, className, ...rest }) {
   const Tag = as || (size === "opening" ? "h1" : size === "small" ? "h3" : "h2");
-  const text = <Tag className={join(size === "band" && "headline-band", className)} {...rest}>{children}</Tag>;
-  return size === "opening" ? <div className="check-intro" style={{ paddingBlock: 0 }}>{text}</div> : text;
+  const text = <Tag className={join(size !== "opening" && "lg-headline", size === "band" && "headline-band", className)} {...rest}>{children}</Tag>;
+  return size === "opening" ? <div className="lg-headline check-intro" style={{ paddingBlock: 0 }}>{text}</div> : text;
 }
+
+// How wide each letter of the giant figure is, as a share of its size, so a long figure can be drawn smaller and never runs under the words.
+const WIDE = { 0: 0.787, 1: 0.536, 2: 0.641, 3: 0.645, 4: 0.746, 5: 0.651, 6: 0.736, 7: 0.612, 8: 0.787, 9: 0.736, ".": 0.348, ",": 0.348, "%": 1.26, $: 0.689 };
+const fit = (value) => Math.min(1, 1.74 / ([...String(value)].reduce((sum, c) => sum + (WIDE[c] ?? 0.9) - 0.05, 0.05)));
 
 export function Figure({ value, title, children }) {
   return (
     <div className="method">
-      <div aria-hidden className="method-fig">{value}</div>
+      <div aria-hidden className="method-fig">{fit(value) < 1 ? <span style={{ display: "block", fontSize: `${fit(value).toFixed(3)}em` }}>{value}</span> : value}</div>
       <div className="method-side"><h2>{title}</h2>{children}</div>
     </div>
   );

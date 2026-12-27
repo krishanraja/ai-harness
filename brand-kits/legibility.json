@@ -893,7 +893,7 @@
             }
           }
         ],
-        "onTheWeb": "On a website use the ready-made class, such as `band-headline`, or the `Headline` component. They load the site’s own font file at weight 850. `--font-headline` is the fallback: a fixed cut at weight 800, so a line set with it by hand comes out about 1% narrower."
+        "onTheWeb": "On a website use the ready-made class, such as `lg-band-headline`, or the `Headline` component. They load the site’s own font file at weight 850. `--font-headline` is the fallback: a fixed cut at weight 800, so a line set with it by hand comes out about 1% narrower."
       },
       {
         "key": "text",
@@ -1213,6 +1213,20 @@
       }
     },
     {
+      "name": "headline-space",
+      "usage": "The space under a headline, before what follows it.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 701px) >> .method-side h2",
+        "prop": "margin-bottom"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".method-side h2",
+        "prop": "margin-bottom"
+      }
+    },
+    {
       "name": "column-gap",
       "usage": "The space between two columns.",
       "value": {
@@ -1511,7 +1525,7 @@
           "proposed": true
         }
       },
-      "note": "Each file has 35 empty pixels at its right end and none at its left. When you centre the logo, move it to the right by one part in 120 of its width."
+      "note": "Each file has 34 empty pixels at its right end and none at its left. When you centre the logo, move it to the right by one part in 125 of its width."
     },
     {
       "thing": "mark",
@@ -1916,6 +1930,7 @@
       "text": "Legibility checks what a machine can read on a website. The free check looks at one homepage before its scripts run, shows the evidence and says what to change. Developers can look up a product by address, barcode or name and get its facts with a score that says how sure the match is. Legibility is a Mindmaker LLC company."
     }
   ],
+  "office": {"text": "ink", "ground": "white", "text2": "stone", "ground2": "surface", "link": "ink", "visited": "stone", "accents": ["gold", "ink", "stone", "hairline", "surface", "white"], "keep": ["^legibility\\.io$", "^Legibility is a Mindmaker"]},
   "templates": [
     {
       "name": "deck",
@@ -1996,7 +2011,7 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/legibility-lockup-on-light-2132w.png` on white or gold, `logos/legibility-lockup-on-dark-2132w.png` on ink (proposed). Until the white logo is approved, end a dark slide with a gold foot and put the ink mark and legibility.io in it, as slide 3 of the deck does. A gold slide ends with an ink foot and the white mark, which needs the same yes. The mark for a gold foot is `logos/legibility-mark-on-colour-gold.svg`."
+      "text": "`logos/legibility-lockup-on-light-2132w.png` on white or gold, `logos/legibility-lockup-on-dark-2132w.png` on ink (proposed). Until the white logo is approved, end a dark slide with a gold foot, as slide 3 of the deck does. Its ink mark is `logos/legibility-mark-on-colour-gold.svg`. A gold slide ends with an ink foot. Its white mark is `logos/legibility-mark-on-dark.svg`, which needs the same yes."
     },
     {
       "job": "A space too small for the logo",

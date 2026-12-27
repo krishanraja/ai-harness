@@ -5,6 +5,8 @@ This tool reads one brand's own source files and makes two things from them in o
 - the brand's library, `1 Brand kit (permanent)`, ready to go into its folder in Google Drive;
 - the files for its Claude design system, under `system/`.
 
+Beside them it writes `made-from.json`, for the maker only: the repositories, the commits, where each value and file came from and the notes. Never put it in Drive or in the Claude system. Nothing else the tool writes names a repository, a commit or a file of the website's code, because a kit's CSS and tokens go out with every page made from them. The build stops at a line that does.
+
 Both carry the same `tokens.json`, byte for byte. The tool writes to a local folder and uploads nothing.
 
 ```
@@ -12,6 +14,7 @@ node scripts/brand-kit/build.mjs brand-kits/<brand>.json --out <folder>
 node scripts/brand-kit/build.mjs check brand-kits/<brand>.json
 node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder>
 node scripts/brand-kit/build.mjs index <folder>/<brand>/system
+node scripts/brand-kit/used.mjs <folder>/<brand>
 node scripts/test-brand-kit.mjs
 ```
 
@@ -55,7 +58,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `rights`, on a picture | `"not confirmed"` when nobody has recorded who made it. The picture then stays out of the kit, and START HERE says so in the words of its `called`. A layout finds it in `k.held`, with its size and no file. To ship it as it is, add `"allowed": { "words": "<Krish's exact words>", "on": "2026-12-27" }`. The kit then says the rights are not confirmed beside the picture, in START HERE and on the line of every file that shows it |
    | `waits`, on a biography | A line printed above it, for words that must not be used yet: what is wrong with them and what to use instead |
    | `classPrefix` | `"kr-"` puts that in front of every type class, so adding `tokens.css` to a website cannot restyle the site's own `.row` or `.button`. The kit and the Claude system use the same names |
-   | `guests` | `true` when people outside the company read the kit or its Claude system. It then names nobody inside, no repository, no commit and no private folder, and the build stops at a line that does |
+   | `guests` | `true` when people outside the company read the kit or its Claude system. It then names nobody inside and no private folder, and the build stops at a line that does |
    | `clean`, on a picture | `true` takes out the hidden notes a drawing or photo program left in a PNG or a JPEG, with every pixel as it was. Without it such a picture stops the build |
    | `rights`, on a mark | `{ "maker", "licence", "people" }` when the mark is not wholly the brand's own drawing, such as one that began as a template. It goes in `RIGHTS.csv` and the manifest |
    | `shows`, in a style's `sample` | What a person reads there, when the words in the source hold code. A sample that shows code stops the build |
@@ -72,12 +75,18 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `windows` | For a size the tool cannot follow through the window widths, what to say about it in the size table, by the name of the style |
    | `noVector`, on a mark | What to say when no vector of it exists, if the usual line is not true of this brand |
-   | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `manifest.json` only |
+   | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `made-from.json` only |
    | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Films from before the redesign", "drop": ["moved.png"] } }`. They go last |
-   | `start` | The jobs people do most, each `{ "job": "A deck", "text": "`Templates/ferry-deck.pptx`." }`, with every file name in backticks. START HERE is then one page: these jobs, the main colours, the fonts, what is missing and the commit. Every other file is explained in `00 WHICH FILE GOES WHERE.txt`. The build stops at a name that is not in the kit |
+   | `start` | The jobs people do most, each `{ "job": "A deck", "text": "`Templates/ferry-deck.pptx`." }`, with every file name in backticks. START HERE is then one page: these jobs, the main colours, the fonts and what is missing. Every other file is explained in `00 WHICH FILE GOES WHERE.txt`. The build stops at a name that is not in the kit |
    | `edition` | `2` for a kit made from 27 December 2026 on. The guide to every file is then `01 WHICH FILE GOES WHERE.txt`, beside START HERE, and has a section for the pictures. The phone sizes say their job in words, `tokens.css` carries the spaces and corners that step or grow with the window, and a sheet that is only for looking at has the status `guide` |
    | `kinds` | With `edition` 2, one line for each kind of picture in `Imagery/`: `{ "note": "<one sentence for all of them>", "list": [{ "starts": "cover", "job": "Beside a name." }] }`. `starts` is how the names begin. The build stops at a picture no line covers |
-   | `laidOut` | `{ "maker": ..., "licence": ... }` for the pictures this builder lays out from the brand's own drawings, so `RIGHTS.csv` does not say the brand's site made them |
+   | `laidOut` | `{ "maker": ..., "licence": ... }` for the pictures this builder lays out from the brand's own drawings, so `RIGHTS.csv` does not say the brand's site made them. `print` gives the sheet of logos for a printer a maker and a licence of its own, for a brand where one mark's maker is not known |
+| `rightsLine` | The rights sentence on the picture pages of the Claude system, when the usual one is not true of this brand |
+| `owns` | What Krish owns, for the sentence that introduces him the first time a page names him: "Krish Raja, who owns <this>". The brand's name if it is not given, and `false` where he is the brand |
+| `office` | What PowerPoint is told the brand's colours are: `text`, `ground`, `text2`, `ground2`, `link`, `visited` and six `accents`, each a token's name, the most used first. A new shape takes the first accent and a new text box takes the brand's font. `keep` lists the words on a template that nobody changes, as patterns, and `words` names the type family for new text |
+| `lowWindow` | For a site that makes type smaller in a low window: the height it starts at, the sizes, and the sentence that says so |
+| `larger`, on a mark | One more PNG, this many pixels wide, such as `2000` |
+| `wordsTo`, on a channel picture | `[1040, "<why>"]` when words have to stop before the safe area does. The build stops when it is past the safe area |
    | `large`, on a colour | The grounds where the colour is only for words of 24 pixels or more, measured at 3:1. The palette then says large words and small words apart |
    | `{ "text": ... }`, in a job in `uses` | A cell whose answer is not one colour, such as a match that takes its two clubs' colours |
    | `window`, beside `at` on a size | For a size measured against a box: `at` is the box, and `window` is the window that gives the box that size, which is what a reader is told |
@@ -99,7 +108,7 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `k.bands(name)` gives the widths where a size steps, as `[from, to, step]`. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
 | `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. It takes a name from Imagery or from Channel art. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
-| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. Boxes in a row that share a `group` name become one named group. A slide's `notes` become its speaker notes |
+| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. Boxes in a row that share a `group` name become one named group. A slide's `notes` become its speaker notes, and the builder adds to them how many letters each place on that slide holds, which it measures. `aside` marks a line that is only for whoever edits the slide, and `still` a line that is not to be typed over |
 | `email` | HTML for each email piece |
 
 ## The component pages
@@ -132,17 +141,31 @@ Nothing that can be read is typed. Write these in any of the files:
 | `{{aside Creative Brain: Cream}}` | a colour from the recipe's `asides` |
 | `{{site}}` | the site's own rules that `set.json` names, by selector, with the ones inside `@media`, `@supports`, `@container` and `@layer` |
 | `{{types Brand Header}}` | the types of those pieces, in that order |
-| `{{commit}}` | the commit the recipe reads |
+| `{{data Logos/mindmake-mark-black.svg}}` | the picture itself, written into the code, up to 40,000 bytes. `bundle.js` and `bundle.css` take their pictures this way, because an uploaded address only works inside Claude. The run stops at a bundle that asks Claude for a picture |
 
 A picture, token or colour the kit does not have stops the run, and the last good pages stay as they were.
 
-Then open them all, at the width of a computer and of a phone, and every piece on every ground:
+Then open them all, at five widths from 1440 down to a phone, and every piece on every ground:
 
 ```
 node scripts/brand-kit/preview.mjs <folder>/<brand>/system --set brand-kits/components/<brand>/set.json --shots <folder>
 ```
 
-It fails words, a button's edge or a keyboard ring that cannot be seen on a ground, words outside the window and anything that does not load. A preview shows a piece where it looks right. This looks where it might not. It needs a `BRAND_KIT_MODULES` folder that has react 18.
+It fails words, a button's edge or a keyboard ring that cannot be seen on a ground, words outside the window or over other words, and anything that does not load. A preview shows a piece where it looks right. This looks where it might not, and opens each fold to look at what is inside it. It needs a `BRAND_KIT_MODULES` folder that has react 18.
+
+A rule of the site that needs the site's own wrapper around the piece leaves a plain browser button on any other page. `"within": ".mm-site"` beside the site's rules in `set.json` makes each one stand by itself, with the same weight.
+
+## Somebody uses it
+
+A template looks right with its own words. Run this on the finished kit before anybody else opens it:
+
+```
+node scripts/brand-kit/used.mjs <folder>/<brand> [--shots <folder>] [--only slides|web]
+```
+
+It fills every place on every slide to the length its own note calls safe, and then with one short word, changes the match, the reading or the name the way the note says and no more, and adds a new shape and a new text box. LibreOffice draws each one with the kit's own fonts. Then it builds the web pieces, with other words, into a plain page outside Claude at six sizes of window. It fails on words over words or over a drawing, words off the slide, its margins or a banner's safe area, a colour or a word left behind, a place with no stated length, a change the note never says to make, a font or a first colour that is not the brand's, words nobody can read on their ground, a headline that touches what is under it, and a file that is not in the folder. It needs `soffice`, `pdftohtml` and the two folders above, and CI does not have them, so run it yourself and say that you did.
+
+What each brand's own people change is in `brand-kits/used/<brand>.mjs`: `slides` for the longest names and the figures from 0 to 1,000, `web` for the pieces, `pages` for a page made from `tokens.css` alone, and `known` for a fault the live site has too, with the reason it is kept. Look at the pictures as well. The check knows what was asked of it and nothing more.
 
 ## What stops a build
 

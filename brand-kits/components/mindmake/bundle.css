@@ -1,6 +1,6 @@
 /* mind/make: the site's own rules, for the components in this system.
    Colours, type, spacing and corners come from tokens.css. The rules below "The site's own code" are copied
-   from krishanraja/mindmake at {{commit}}, file by file, and are not hand-written here. One thing is changed on the way: a label the
+   from the live website by a script, and are not hand-written here. One thing is changed on the way: a label the
    site sets under 13px, in capitals or spaced out is 13px in sentence case here. The live site still needs the same change. */
 
 /* Fallback faces shaped like the real ones, so nothing jumps while a font loads. */
@@ -11,6 +11,11 @@
 /* The site calls two fonts by these names. */
 @font-face{font-family:"Newsreader Variable";src:url("../fonts/web/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo Variable";src:url("../fonts/web/archivo-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* What the site's own reset gives every page, so a piece keeps its size and its letters on a page that has none. Any rule of the page wins over the type. */
+*,*::before,*::after{box-sizing:border-box}
+:where(body){font:400 17px/1.5 var(--font-serif)}
+:where([class^="mm-"],[class^="hs-"],[class^="route-"]):focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
 
 /* The site's older names, kept so work made with them still draws. New work uses the names in tokens.json. */
 :root, [data-theme="ink"], .mm-on-ink {
@@ -213,7 +218,7 @@ button.mm-text-link{border:0;padding:0;background-color:transparent;cursor:point
 --mm-ink:#f2f1ea;--mm-ink2:#fbfaf5;--mm-ink3:#fbfaf5;--mm-tx:#131c17;--mm-tx2:#4a554e;--mm-mut:#7c857a;--mm-line:#dedcd0;--mm-hair:#dedcd0;
 --mm-mint:#2f6f51;--mm-mint-dim:{{token mm-mint-dim}};--mm-mint-wash:#e4efe8;--mm-amber-text:#9a5a1c;background:var(--mm-bg);color:var(--mm-fg)}
 
-/* Base + class layer, lifted from src/styles/mindmake.css and mindmake-instruments.css. */
+/* Base + class layer, as the site has it. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mm-site{min-width:320px;background:var(--mm-bg);color:var(--mm-fg);font-family:var(--mm-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .mm-site *,.mm-site *::before,.mm-site *::after{box-sizing:border-box}
@@ -298,9 +303,9 @@ a{color:var(--mm-mint)}a:hover{color:var(--mm-mint-hover)}
 
 /* ===== The site's own code ===== */
 {{site}}
-/* The margin and the space of a section, from src/styles/journey.css: 63.36px and 45px at 1440 by 900, 20px at the sides of a phone,
+/* The margin and the space of a section, as the site sets them: 63.36px and 45px at 1440 by 900, 20px at the sides of a phone,
    and a wider margin once the window passes 1440px. */
-.mm-site,.mm-homepage-release{--journey-edge:max(clamp(20px,4.4vw,72px),calc((100vw - 1440px)/2));--journey-space:clamp(32px,5vh,64px);--mm-edge:var(--journey-edge);--mm-gutter:clamp(20px,4vw,64px);--mm-header-inline:var(--journey-edge)}
+:root,.mm-site,.mm-homepage-release{--journey-edge:max(clamp(20px,4.4vw,72px),calc((100vw - 1440px)/2));--journey-space:clamp(32px,5vh,64px);--mm-edge:var(--journey-edge);--mm-gutter:clamp(20px,4vw,64px);--mm-header-inline:var(--journey-edge)}
 .mm-site .mm-container{width:auto;max-width:none;margin-inline:var(--journey-edge);padding-inline:0}
 .mm-site .mm-header > .mm-container{width:100%;margin-inline:0;padding-inline:var(--journey-edge)}
 .mm-homepage-release .hs-section.hs-section{--hs-edge:var(--journey-edge);padding-block:var(--journey-space)}

@@ -24,9 +24,9 @@ Object.assign(__ds_scope, { PRIMARY_ROUTES, START_LABEL });
 try { (() => {
 const h = React.createElement;
 
-const LOGO = { dark: "{{file Logos/mindmake-logo-on-dark.svg}}", light: "{{file Logos/mindmake-logo-on-light.svg}}", black: "{{file Logos/mindmake-logo-black.svg}}", white: "{{file Logos/mindmake-logo-white.svg}}" };
-const MARK = { dark: "{{file Logos/mindmake-mark-on-light.svg}}", light: "{{file Logos/mindmake-mark-on-light.svg}}", black: "{{file Logos/mindmake-mark-black.svg}}", white: "{{file Logos/mindmake-mark-white.svg}}" };
-const NAME = "{{file Logos/mindmake-wordmark-on-dark.svg}}";
+const LOGO = { dark: "{{data Logos/mindmake-logo-on-dark.svg}}", light: "{{data Logos/mindmake-logo-on-light.svg}}", black: "{{data Logos/mindmake-logo-black.svg}}", white: "{{data Logos/mindmake-logo-white.svg}}" };
+const MARK = { dark: "{{data Logos/mindmake-mark-on-light.svg}}", light: "{{data Logos/mindmake-mark-on-light.svg}}", black: "{{data Logos/mindmake-mark-black.svg}}", white: "{{data Logos/mindmake-mark-white.svg}}" };
+const NAME = "{{data Logos/mindmake-wordmark-on-dark.svg}}";
 function Brand({ href = "/", ground = "dark", height = 26, markOnly = false, compact, style, ...rest }) {
   const files = markOnly ? MARK : LOGO;
   return h("a", { className: "mm-brand", href, "aria-label": "Mindmake home", style: { minHeight: 44, ...style }, ...rest },

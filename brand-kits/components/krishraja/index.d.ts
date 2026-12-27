@@ -81,7 +81,9 @@ export interface FieldProps extends React.InputHTMLAttributes<HTMLInputElement> 
   lines?: number;
 }
 export function Field(props: FieldProps): JSX.Element;
-export interface NoticeProps { kind: "done" | "problem" | "note"; title?: string; children?: React.ReactNode }
+export interface NoticeProps { kind: "done" | "problem" | "note"; 
+  /** Only for done, where it is the heading. problem and note have none. */
+  title?: string; children?: React.ReactNode }
 export function Notice(props: NoticeProps): JSX.Element;
 
 export interface SlashPortraitProps {

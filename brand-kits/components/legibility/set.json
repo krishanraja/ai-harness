@@ -13,31 +13,31 @@
     "skip": "scripting|animation-timeline",
     "parts": [
       {
-        "note": "Headings, reading and links. src/styles.css",
+        "note": "Headings, reading and links.",
         "from": [{ "css": "src/styles.css", "want": "^(h1|h2|h3|p|li|dt|dd|td|figcaption|time|b|strong|code|kbd|samp|pre|a|::selection|\\*)$" }]
       },
       {
-        "note": "Bands, headlines and the page's edges. src/styles.css",
+        "note": "Bands, headlines and the page's edges.",
         "from": [{ "css": "src/styles.css", "want": "\\.(wrap|band|band-ink|band-gold|band-rule|headline-band|headline-row|lede|small-print|label-line)\\b", "drop": "where|docs-layout|focus-visible|^\\.band-ink a$" }]
       },
       {
-        "note": "The barcode. src/styles.css",
+        "note": "The barcode.",
         "from": [{ "css": "src/styles.css", "want": "\\.barcode(-letters|-hero|-result)?\\b" }]
       },
       {
-        "note": "The header and the footer. src/styles.css",
+        "note": "The header and the footer.",
         "from": [{ "css": "src/styles.css", "want": "\\.(site-(bar|brand|nav|account|account-outline|footer)|public-header-(shell|desktop)|footer-(grid|brand|list))\\b", "drop": "account-bar|account-shell|#site-menu|site-bar-account" }]
       },
       {
-        "note": "The check: the field joined to its button, and the result. src/styles.css",
+        "note": "The check: the field joined to its button, and the result.",
         "from": [{ "css": "src/styles.css", "want": "\\.(check-label|check-joined|check-intro|hero-two|result-card|result-meta)\\b", "drop": "noscript|hero-result" }]
       },
       {
-        "note": "The very large figure, the plans, the questions and the lists. src/styles.css",
+        "note": "The very large figure, the plans, the questions and the lists.",
         "from": [{ "css": "src/styles.css", "want": "\\.(method|method-fig|method-side|method-rest|plan-(rows|intro|row|price|action|blocks)|faq-list|disclosure|figure|rows|facts|code-block|command|api-command)\\b" }]
       },
       {
-        "note": "The keyboard ring. src/styles.css",
+        "note": "The keyboard ring.",
         "from": [{ "css": "src/styles.css", "want": "^(:focus-visible|\\.band-ink :focus-visible|button:enabled|summary)$" }]
       }
     ]

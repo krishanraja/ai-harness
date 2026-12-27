@@ -80,13 +80,14 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
 
   const say = {
     file: async (name) => { if (!pictures.has(name)) throw new Error(`the kit has no picture "${name}"`); if (!pictures.get(name)) throw new Error(`${name} has no upload id yet`); return `/_blob/${pictures.get(name)}` },
+    // The picture itself, for code that people take to their own pages. An address in Claude's store works only inside Claude.
+    data: async (name) => { const u = uploads.find((x) => `${x.group}/${x.name}` === name); if (!u) throw new Error(`the kit has no picture "${name}"`); if (u.size > 40_000) throw new Error(`${name} is ${u.size} bytes, too large to carry inside the code`); return `data:${u.type};base64,${readFileSync(join(system, u.file)).toString('base64')}` },
     token: async (words) => { const [name, theme] = words.split(' '), t = tokens.get(name), v = typeof t === 'object' ? t[theme] : theme ? undefined : t; if (v === undefined) throw new Error(`the kit has no token "${words}"`); return v },
     aside: async (words) => {
       const [where, name] = words.split(': '), c = recipe.asides?.find((a) => a.name === where)?.colours.find((x) => x.name === name)
       if (!c) throw new Error(`the recipe has no colour "${words}" in its asides`)
       return hex(parseColour(await source.value(c.value)))
     },
-    commit: async () => recipe.repo.commit.slice(0, 8),
     types: async (names) => names.split(' ').map((n) => own(`${n}/${n}.d.ts`).replace(/^import [^\n]*\n/, '')).join('\n'),
     site: async () => {
       const { skip, parts, least } = settings.site, list = []
@@ -101,7 +102,7 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
   }
   const fill = async (f, text) => {
     let done = '', at = 0
-    for (const m of text.matchAll(/\{\{(file|token|aside|types|site|commit)(?: ([^{}]*))?\}\}/g)) {
+    for (const m of text.matchAll(/\{\{(file|data|token|aside|types|site)(?: ([^{}]*))?\}\}/g)) {
       try { done += text.slice(at, m.index) + await say[m[1]](m[2]) } catch (e) { throw new Error(`${f}: ${e.message}`) }
       at = m.index + m[0].length
     }
@@ -122,9 +123,16 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
       return createRequire(join(has, 'x.js'))(name)
     }
     const { default: bundle } = await import(pathToFileURL(join(dir, 'bundle.mjs')).href)
-    for (const [f, text] of Object.entries(await bundle({ dir, source, tokens, need, own, file: say.file }))) made.set(`components/${f}`, text)
+    for (const [f, text] of Object.entries(await bundle({ dir, source, tokens, need, own, data: say.data }))) made.set(`components/${f}`, text.replace(/^[ \t]*\/\/ [\w@./-]+\.(tsx?|jsx?|mjs|css)\n/gm, ''))
   }
-  const wrong = [...made].filter(([f]) => /\.(md|html|css|ts)$/.test(f)).flatMap(([f, text]) => untidy(text, recipe.guests).map((why) => `${f} ${why}`))
+  // A site's rule that needs the site's own wrapper around the piece draws a plain browser button without it. "within" names the wrapper: the rule
+  // then counts the piece's own class twice, which weighs the same and needs nothing around it.
+  if (settings.site?.within) {
+    const f = 'components/bundle.css', wrap = settings.site.within.replace(/[.]/g, '\\.')
+    made.set(f, made.get(f).replace(new RegExp(`${wrap} (?:> )?((?:button|a)?)(\\.[\\w-]+)`, 'g'), '$1$2$2'))
+  }
+  for (const [f, text] of made) if (/bundle\.(js|css)$/.test(f) && text.includes('/_blob/')) throw new Error(`${f} asks Claude for a picture, so it breaks on any page outside Claude: use {{data group/name}}`)
+  const wrong = [...made].filter(([f]) => /\.(md|html|css|ts|js)$/.test(f)).flatMap(([f, text]) => untidy(f.endsWith('.js') ? text.replace(/\bundefined\b|\bNaN\b/g, '') : text, recipe.guests).map((why) => `${f} ${why}`))
   if (wrong.length) throw new Error(`the component pages do not hold:\n  ${wrong.join('\n  ')}`)
   for (const [f, text] of made) if (/<\/script|<!--/.test(f.endsWith('.js') ? text : '')) throw new Error(`${f} would end the page it is loaded into`)
 

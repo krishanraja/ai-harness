@@ -13,4 +13,5 @@ A figure, a row of bars that counts it, and the sentence that proves it.
 - The bars are `sky`, lean by the same 10.3 degrees as the cut, and mean nothing by themselves. A screen reader skips them and hears the figure.
 - With two numbers, the first row of bars is `white` and the second is `sky`.
 - Write a range with an arrow. It is shown as the word “to”.
+- A figure of up to 21 letters, spaces included, stays on one line. A longer one takes a second line.
 - Use only figures already on krishraja.com. Never invent one, and never name the client.

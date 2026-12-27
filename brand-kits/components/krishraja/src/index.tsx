@@ -49,7 +49,7 @@ export function Headline({ text, size = 'section', as, still, className = '' }: 
     watch.observe(title);
     return () => watch.disconnect();
   }, [still]);
-  return <div ref={box}>{still ? <Tag className={'h-disp ' + cls}>{text}</Tag> : <BlockTitle as={Tag} text={text} className={'h-disp ' + cls} />}</div>;
+  return <div ref={box} className="kr-headline">{still ? <Tag className={'h-disp ' + cls}>{text}</Tag> : <BlockTitle as={Tag} text={text} className={'h-disp ' + cls} />}</div>;
 }
 
 type Ground = 'white' | 'sky' | 'ink' | 'mist';

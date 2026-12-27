@@ -14,4 +14,5 @@ What one check found: the address, the finding, then the evidence.
 - The barcode is the address that was checked. It hides itself where it would be too narrow to scan, and the address stays in words.
 - Pass `next` for what to do when the read was stopped.
 - Say “this homepage”. A result never speaks for a whole shop.
-- Put it across the full width under the form. Never put a second card inside it.
+- Put it under the form, on a line of its own. It is two thirds of the page wide in a large window, and the full width on a phone. Never put a second card inside it.
+- JSON-LD is a block of facts about the page, written in its code for machines. `method` is the check’s own short name for how it read them, here `jsonld`.

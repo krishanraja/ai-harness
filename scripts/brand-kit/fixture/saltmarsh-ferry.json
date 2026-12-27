@@ -63,6 +63,7 @@
       { "job": "The board at night", "ground": "fog", "words": "ink", "line": "tideline", "theme": "night" }
     ]
   },
+  "office": { "text": "ink", "ground": "fog", "text2": "slack", "ground2": "buoy", "link": "ink", "visited": "slack", "accents": ["ink", "buoy", "slack", "tideline", "deep", "distress"] },
   "phone": { "at": [390, 844], "below": "700px" },
   "notes": ["The regatta colour is used on one day a year."],
   "jobs": { "ground": "fog", "text": "ink", "quiet text": "slack", "line": "tideline", "main action": "deck", "text on the main action": "on-deck", "warning": "distress" },

@@ -1,5 +1,6 @@
 // Writes a small, honest PowerPoint file: real text boxes in the brand's own font and colours that anyone can edit.
 import { crc32, deflateRawSync } from 'node:zlib'
+import { contrast, parseColour } from './colour.mjs'
 import { curly } from './words.mjs'
 
 /** A zip with fixed dates, so the same kit gives the same bytes. */
@@ -30,6 +31,14 @@ const jpeg = (b) => b[0] === 0xff && b[1] === 0xd8
 /** A fade across a shape: stops of [how far across, colour, how solid], from left to right. */
 const fade = (stops) => `<a:gradFill rotWithShape="1"><a:gsLst>${stops.map(([at, c, a = 1]) => `<a:gs pos="${Math.round(at * 100000)}"><a:srgbClr val="${c.slice(1, 7).toUpperCase()}"><a:alpha val="${Math.round(a * 100000)}"/></a:srgbClr></a:gs>`).join('')}</a:gsLst><a:lin ang="0" scaled="0"/></a:gradFill>`
 const ink = (h) => `<a:solidFill><a:srgbClr val="${h.slice(1, 7).toUpperCase()}"/></a:solidFill>`
+const ratio = (a, b) => contrast(parseColour(a.slice(0, 7)), parseColour(b.slice(0, 7)))
+/** The colours a new piece starts with on this slide: words turn round where they would be lost on its ground, and so does the first accent. */
+const mapped = (ground, { text, ground: page, accents }) => {
+  const turn = ratio(text, ground) < 4.5 && ratio(page, ground) > ratio(text, ground), next = accents.findIndex((c) => ratio(c, ground) >= 1.3), swap = next > 0
+  if (!turn && !swap) return '<a:masterClrMapping/>'
+  const [t, g] = turn ? ['lt', 'dk'] : ['dk', 'lt'], at = (n) => (swap && n === 1 ? next + 1 : swap && n === next + 1 ? 1 : n)
+  return `<a:overrideClrMapping bg1="${g}1" tx1="${t}1" bg2="${g}2" tx2="${t}2" ${[1, 2, 3, 4, 5, 6].map((n) => `accent${n}="accent${at(n)}"`).join(' ')} hlink="hlink" folHlink="folHlink"/>`
+}
 const rels = (list) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`
 const place = (b) => `<a:xfrm><a:off x="${emu(b.x)}" y="${emu(b.y)}"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></a:xfrm>`
 const TREE = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>'
@@ -50,10 +59,14 @@ const outline = (b) => { if (!b.points) return `<a:prstGeom prst="${b.round ? 'e
   return `<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="${emu(b.w)}" h="${emu(b.h)}"><a:moveTo>${at(first)}</a:moveTo>${rest.map((p) => `<a:lnTo>${at(p)}</a:lnTo>`).join('')}<a:close/></a:path></a:pathLst></a:custGeom>` }
 
 /**
- * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], colours: [12 hex], faces: { headline, text } }
+ * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], office: { text, ground, text2, ground2, accents: [6], link, visited }, faces: { headline, text } }
+ * "office" is what PowerPoint offers for anything a person adds: the first colours in its picker, the fill of a new shape and the colour of a new text box.
+ * Words on a coloured shape say "on", the colour beneath them. It is for the preview's own checks and is never drawn: a text box with a fill of its own keeps
+ * that colour when somebody recolours the shape under it. "fill" is for a box that is its own ground.
  * A box is { x, y, w, h } with one of: fill (a flat shape), fade (a shape that thins out), guide (a dashed outline with a note), text (with size, colour,
  * face, line, align, anchor, title, and letters and gap: how much wider to set the letters and the spaces, in em) or picture (bytes, alt, and crop: how much to trim off the left, top, right and bottom, as shares of the picture).
  * Boxes that follow each other and share a "group" name become one group in PowerPoint, so they move and scale as one piece.
+ * "aside" stands a piece beside the slide, ready to be moved onto it. It is in the file and in no picture of it. "still" marks words that are part of a set, such as a date: the note says how to change them, and gives no length.
  * "points" gives a fill or a picture an outline of its own instead of a rectangle: [[x, y], ...] in pixels from the box's top left corner.
  */
 export function pptx(doc) {
@@ -83,18 +96,21 @@ export function pptx(doc) {
       const all = s.boxes.slice(j, n), l = Math.min(...all.map((b) => b.x)), t = Math.min(...all.map((b) => b.y)), at = `x="${emu(l)}" y="${emu(t)}"`, size = `cx="${emu(Math.max(...all.map((b) => b.x + b.w)) - l)}" cy="${emu(Math.max(...all.map((b) => b.y + b.h)) - t)}"`
       return `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="${++last}" name="${x(g)}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off ${at}/><a:ext ${size}/><a:chOff ${at}/><a:chExt ${size}/></a:xfrm></p:grpSpPr>${drawn.slice(j, n).join('')}</p:grpSp>`
     }).join('')
-    files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`])
+    files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr>${mapped(s.ground, doc.office)}</p:clrMapOvr></p:sld>`])
     if (s.notes) {
       noted.push(i + 1)
       links.push([`rId${links.length + 1}`, 'notesSlide', `../notesSlides/notesSlide${i + 1}.xml`])
-      files.push([`ppt/notesSlides/notesSlide${i + 1}.xml`, `${HEAD}<p:notes ${NS}><p:cSld><p:spTree>${TREE}${picturePh}${notesPh(`<a:p><a:r><a:rPr lang="en-GB"/><a:t>${x(curly(s.notes))}</a:t></a:r></a:p>`)}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`])
+      files.push([`ppt/notesSlides/notesSlide${i + 1}.xml`, `${HEAD}<p:notes ${NS}><p:cSld><p:spTree>${TREE}${picturePh}${notesPh(curly(s.notes).split('\n').filter(Boolean).map((t) => `<a:p><a:r><a:rPr lang="en-GB"/><a:t>${x(t)}</a:t></a:r></a:p>`).join(''))}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`])
       files.push([`ppt/notesSlides/_rels/notesSlide${i + 1}.xml.rels`, rels([['rId1', 'notesMaster', '../notesMasters/notesMaster1.xml'], ['rId2', 'slide', `../slides/slide${i + 1}.xml`]])])
     }
     files.push([`ppt/slides/_rels/slide${i + 1}.xml.rels`, rels(links)])
     return i + 1
   })
   const type = (path, kind) => `<Override PartName="${path}" ContentType="application/vnd.openxmlformats-officedocument.${kind}+xml"/>`
-  const [dk1, lt1, dk2, lt2, ...accents] = doc.colours.map((c) => c.slice(1, 7).toUpperCase())
+  const { office } = doc, [dk1, lt1, dk2, lt2, hlink, folHlink, ...accents] = [office.text, office.ground, office.text2, office.ground2, office.link, office.visited, ...office.accents].map((c) => c.slice(1, 7).toUpperCase())
+  // The words in a new shape take whichever of the two reads better on the first accent.
+  const inShape = ratio(office.text, office.accents[0]) >= ratio(office.ground, office.accents[0]) ? 'dk1' : 'lt1', use = (n, i) => `<a:${n}Ref idx="${i}"><a:schemeClr val="accent1"/></a:${n}Ref>`
+  const shapes = `<a:objectDefaults><a:spDef><a:spPr/><a:bodyPr/><a:lstStyle/><a:style>${use('ln', 0)}${use('fill', 1)}${use('effect', 0)}<a:fontRef idx="minor"><a:schemeClr val="${inShape}"/></a:fontRef></a:style></a:spDef></a:objectDefaults>`
   const slot = (n, v) => `<a:${n}><a:srgbClr val="${v}"/></a:${n}>`
   const face = (n, f) => `<a:${n}><a:latin typeface="${x(f)}"/><a:ea typeface=""/><a:cs typeface=""/></a:${n}>`
   const plain = '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>', line = `<a:ln w="9525">${plain}</a:ln>`, none = '<a:effectStyle><a:effectLst/></a:effectStyle>'
@@ -104,9 +120,9 @@ export function pptx(doc) {
     ['[Content_Types].xml', `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/>${type('/ppt/presentation.xml', 'presentationml.presentation.main')}${type('/ppt/slideMasters/slideMaster1.xml', 'presentationml.slideMaster')}${type('/ppt/slideLayouts/slideLayout1.xml', 'presentationml.slideLayout')}${type('/ppt/theme/theme1.xml', 'theme')}${slides.map((n) => type(`/ppt/slides/slide${n}.xml`, 'presentationml.slide')).join('')}${noted.length ? type('/ppt/notesMasters/notesMaster1.xml', 'presentationml.notesMaster') + type('/ppt/theme/theme2.xml', 'theme') + noted.map((n) => type(`/ppt/notesSlides/notesSlide${n}.xml`, 'presentationml.notesSlide')).join('') : ''}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
     ['_rels/.rels', `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
     ['docProps/core.xml', `${HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(doc.title)}</dc:title></cp:coreProperties>`],
-    ['ppt/presentation.xml', `${HEAD}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>${noted.length ? `<p:notesMasterIdLst><p:notesMasterId r:id="rId${slides.length + 3}"/></p:notesMasterIdLst>` : ''}<p:sldIdLst>${slides.map((n) => `<p:sldId id="${255 + n}" r:id="rId${n + 2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${emu(doc.width)}" cy="${emu(doc.height)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
+    ['ppt/presentation.xml', `${HEAD}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>${noted.length ? `<p:notesMasterIdLst><p:notesMasterId r:id="rId${slides.length + 3}"/></p:notesMasterIdLst>` : ''}<p:sldIdLst>${slides.map((n) => `<p:sldId id="${255 + n}" r:id="rId${n + 2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${emu(doc.width)}" cy="${emu(doc.height)}"/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle>${level(1800, 'mn')}</p:defaultTextStyle></p:presentation>`],
     ['ppt/_rels/presentation.xml.rels', rels([['rId1', 'slideMaster', 'slideMasters/slideMaster1.xml'], ['rId2', 'theme', 'theme/theme1.xml'], ...slides.map((n) => [`rId${n + 2}`, 'slide', `slides/slide${n}.xml`]), ...(noted.length ? [[`rId${slides.length + 3}`, 'notesMaster', 'notesMasters/notesMaster1.xml']] : [])])],
-    ['ppt/theme/theme1.xml', `${HEAD}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="${x(doc.title)}"><a:themeElements><a:clrScheme name="${x(doc.title)}">${slot('dk1', dk1)}${slot('lt1', lt1)}${slot('dk2', dk2)}${slot('lt2', lt2)}${accents.slice(0, 6).map((c, i) => slot(`accent${i + 1}`, c)).join('')}${slot('hlink', accents[6])}${slot('folHlink', accents[7])}</a:clrScheme><a:fontScheme name="${x(doc.title)}">${face('majorFont', doc.faces.headline)}${face('minorFont', doc.faces.text)}</a:fontScheme><a:fmtScheme name="Flat"><a:fillStyleLst>${plain.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${line.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${none.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${plain.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`],
+    ['ppt/theme/theme1.xml', `${HEAD}<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="${x(doc.title)}"><a:themeElements><a:clrScheme name="${x(doc.title)}">${slot('dk1', dk1)}${slot('lt1', lt1)}${slot('dk2', dk2)}${slot('lt2', lt2)}${accents.slice(0, 6).map((c, i) => slot(`accent${i + 1}`, c)).join('')}${slot('hlink', hlink)}${slot('folHlink', folHlink)}</a:clrScheme><a:fontScheme name="${x(doc.title)}">${face('majorFont', doc.faces.headline)}${face('minorFont', doc.faces.text)}</a:fontScheme><a:fmtScheme name="Flat"><a:fillStyleLst>${plain.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${line.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${none.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${plain.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements>${shapes}</a:theme>`],
     ['ppt/slideMasters/slideMaster1.xml', `${HEAD}<p:sldMaster ${NS}><p:cSld><p:bg><p:bgPr><a:solidFill><a:schemeClr val="bg1"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${titlePh}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle>${level(4400, 'mj')}</p:titleStyle><p:bodyStyle>${level(2000, 'mn')}</p:bodyStyle><p:otherStyle>${level(1800, 'mn')}</p:otherStyle></p:txStyles></p:sldMaster>`],
     ['ppt/slideMasters/_rels/slideMaster1.xml.rels', rels([['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml'], ['rId2', 'theme', '../theme/theme1.xml']])],
     ['ppt/slideLayouts/slideLayout1.xml', `${HEAD}<p:sldLayout ${NS} type="titleOnly" preserve="1"><p:cSld name="Title and free space"><p:spTree>${TREE}${titlePh}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`],
@@ -122,12 +138,12 @@ export function pptx(doc) {
 
 /** The same slides as pages, for the PDF preview: one description, so the two cannot drift. */
 export function slidePages(doc, esc, url) {
-  return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.map((b) => {
+  return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.filter((b) => !b.aside).map((b) => {
     const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${b.points ? `clip-path:polygon(${b.points.map(([x, y]) => `${x}px ${y}px`).join(',')});` : ''}`
     if (b.crop) { const [l, t, r, d] = b.crop, W = b.w / (1 - l - r), H = b.h / (1 - t - d); return `<div style="${at}overflow:hidden"><img style="position:absolute;left:${-l * W}px;top:${-t * H}px;width:${W}px;height:${H}px" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}"></div>` }
     if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
     if (b.text === undefined) return `<div style="${at}${b.fade ? `background:linear-gradient(90deg,${b.fade.map(([p, c, a = 1]) => `${c.slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')} ${p * 100}%`).join(',')})` : b.fill ? `background:${b.fill}` : ''}${b.guide ? `;border:2px dashed ${b.guide}` : ''}${b.round ? ';border-radius:50%' : ''}"></div>`
     const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
-    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
+    return `<div${b.on ? ` data-on="${b.on}"` : ''} style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
   }).join('')}</section>`)
 }

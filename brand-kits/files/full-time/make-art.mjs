@@ -99,6 +99,12 @@ await shot('wordmark-black-1940w.png', `<img src="${uri(white)}" style="position
 const one = 430 / 25
 await shot('lockup-green-2731w.png', `<img src="${uri(mark)}" style="position:absolute;left:0;top:0;width:${36 * one}px"><img src="${uri(letters)}" style="position:absolute;left:${46 * one}px;top:${Math.round(18 * one - (48 + 264) / 2)}px">`, 2731, 619, 1)
 
+// The podcast cover half as large again, by the website's own rule in scripts/generate-brand-images.mjs: the mark from its vector, and the wordmark picture still under its true size.
+const sharp = createRequire(join(repo, 'package.json'))('sharp')
+const ball = await sharp(await sharp(join(repo, 'src/assets/full-time-mark.svg'), { density: 216 }).resize(3000, 3000).png().toBuffer()).trim().resize({ width: 1800 }).png().toBuffer()
+const word = await sharp(letters).trim().resize({ width: 1800 }).png().toBuffer()
+await sharp({ create: { width: 3000, height: 3000, channels: 3, background: '#15110d' } }).composite([{ input: ball, left: 600, top: 368 }, { input: word, left: 600, top: 2378 }]).removeAlpha().png({ compressionLevel: 9 }).toFile(join(HERE, 'podcast-cover-3000.png'))
+
 // The approved social pictures, copied from the growth engine’s own render of its kit.
 const NAMES = { 'take-first-zen': 'clip-opening-reporter-1080x1920', 'take-first-gaffer': 'clip-opening-gaffer-1080x1920', 'take-first-stats': 'clip-opening-numbers-guy-1080x1920', 'take-first-romantic': 'clip-opening-romantic-1080x1920', 'take-first-doomer': 'clip-opening-doomer-1080x1920', 'take-first-banter': 'clip-opening-wind-up-1080x1920', 'take-first-variant-cut': 'clip-opening-two-pundits-1080x1920', 'take-mid': 'clip-middle-1080x1920', 'take-first-safe': 'clip-safe-area-1080x1920', 'end-card': 'end-card-1080x1920', morning: 'morning-card-1080x1350', row: 'pundit-v-pundit-1080x1350', share: 'social-share-card-1200x630', thumb: 'thumbnail-1280x720' }
 if (frames) for (const f of readdirSync(frames)) { const id = /social-kit-(.+)_v3\.png$/.exec(f)?.[1]; if (NAMES[id]) cpSync(join(frames, f), join(HERE, `${NAMES[id]}.png`)) }

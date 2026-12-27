@@ -11,11 +11,12 @@
     }
   ],
   "site": {
+    "within": ".mm-site",
     "skip": "supports|scripting|orientation|min-width: 26|print|max-height",
     "least": 13,
     "parts": [
       {
-        "note": "Buttons, links, masthead, footer, notice and form. src/styles/mindmake.css",
+        "note": "Buttons, links, masthead, footer, notice and form.",
         "from": [
           {
             "css": "src/styles/mindmake.css",
@@ -25,7 +26,7 @@
         ]
       },
       {
-        "note": "The question row. src/styles/journey.css",
+        "note": "The question row.",
         "from": [
           {
             "css": "src/styles/journey.css",
@@ -34,7 +35,7 @@
         ]
       },
       {
-        "note": "Sheets, traps, ways and the rail. src/components/homepage-release/homepageSections.css",
+        "note": "Sheets, traps, ways and the rail.",
         "from": [
           {
             "css": "src/components/homepage-release/homepageSections.css",
@@ -44,13 +45,13 @@
         ]
       },
       {
-        "note": "The size of a headline on a sheet. src/styles/journey.css",
+        "note": "The size of a headline on a sheet.",
         "rules": [
           ".mm-homepage-release .hs-section .hs-title{font:300 var(--journey-heading)/1.02 var(--mm-serif);letter-spacing:-.045em;text-wrap:balance}"
         ]
       },
       {
-        "note": "The pen stroke. src/components/homepage-release/integration.css",
+        "note": "The pen stroke.",
         "from": [
           {
             "css": "src/components/homepage-release/integration.css",
@@ -60,7 +61,7 @@
         ]
       },
       {
-        "note": "The door. src/components/homepage-release/component-styles.css, homepageSections.css and integration.css",
+        "note": "The door.",
         "from": [
           {
             "css": "src/components/homepage-release/component-styles.css",
@@ -79,7 +80,7 @@
         ]
       },
       {
-        "note": "The card that turns. src/styles/vs-tilt-card.css",
+        "note": "The card that turns.",
         "from": [
           {
             "css": "src/styles/vs-tilt-card.css",

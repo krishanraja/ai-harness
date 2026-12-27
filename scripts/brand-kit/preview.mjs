@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Opens every component page of a finished system in a browser, at the width of a computer and of a phone, and looks for faults.
+ * Opens every component page of a finished system in a browser, at five widths from a computer to a phone, and looks for faults.
  *
  *   node scripts/brand-kit/preview.mjs <folder>/<brand>/system [--set brand-kits/components/<brand>/set.json] [--shots <folder>] [--only Button,Link]
  *
@@ -18,15 +18,16 @@ import { fileURLToPath } from 'node:url'
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' }
 
 /** Runs inside the page: what cannot be read, what stands outside the window, and what is too small to press. */
-function look({ pieces }) {
+export function look({ pieces }) {
   const light = (c) => { const [r, g, b] = c.map((x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
   const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   const over = (paint, under) => { cv.fillStyle = `rgb(${under})`; cv.fillRect(0, 0, 1, 1); cv.fillStyle = paint; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3) }
   const ratio = (a, b) => { const [x, y] = [light(a), light(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
   /** The colour under an element, or under a place in it that may stand outside an older box. Null where a picture or a drawing stands under it and nobody can say. */
   const ground = (el, at) => { const stack = []; for (let x = el; x; x = x.parentElement) { if (at) { const q = x.getBoundingClientRect(), mx = (at.left + at.right) / 2, my = (at.top + at.bottom) / 2; if (x !== document.body && x !== document.documentElement && (mx < q.left || mx > q.right || my < q.top || my > q.bottom)) continue } const s = getComputedStyle(x); if (s.backgroundImage !== 'none') return null; if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') { stack.unshift(s.backgroundColor); if (over(s.backgroundColor, [0, 0, 0]).join() === over(s.backgroundColor, [255, 255, 255]).join()) break } } return stack.reduce((u, c) => over(c, u), [255, 255, 255]) }
-  const bad = [], walk = document.createTreeWalker(document.body, 4), hidden = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return !r.width || !r.height || s.visibility === 'hidden' || Number(s.opacity) === 0 || s.clip === 'rect(0px, 0px, 0px, 0px)' || (r.width < 2 && r.height < 2) }
+  const bad = [], walk = document.createTreeWalker(document.body, 4), hidden = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return !el.checkVisibility() || !r.width || !r.height || s.visibility === 'hidden' || Number(s.opacity) === 0 || s.clip === 'rect(0px, 0px, 0px, 0px)' || (r.width < 2 && r.height < 2) }
   const read = (what, el, paint, size, weight, at) => { const g = ground(el, at); if (!g) return; const r = ratio(over(paint, g), g), need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5; if (r < need) bad.push(`${what} is ${r.toFixed(2)} to 1 on its ground and needs ${need}`) }
+  const lines = []
   while (walk.nextNode()) {
     const t = walk.currentNode, el = t.parentElement
     if (!t.data.trim() || ['SCRIPT', 'STYLE'].includes(el.tagName) || el.closest('svg') || hidden(el)) continue
@@ -34,7 +35,9 @@ function look({ pieces }) {
     if (!el.closest(':disabled,[aria-disabled=true]')) read(words, el, s.color, parseFloat(s.fontSize), Number(s.fontWeight), r)
     let clip = false; for (let x = el; x; x = x.parentElement) if (['hidden', 'clip', 'auto', 'scroll'].includes(getComputedStyle(x).overflowX)) clip = true
     if (!clip && (r.right > innerWidth + 1 || r.left < -1)) bad.push(`${words} stands outside the window`)
+    if (!clip) for (const q of box.getClientRects()) { const size = parseFloat(s.fontSize), cut = Math.max(0, (q.height - size) / 2) + size * 0.14; if (q.width > 2) lines.push({ el, words, left: q.left, right: q.right, top: q.top + cut, bottom: q.bottom - cut }) }
   }
+  for (const [i, a] of lines.entries()) for (const b of lines.slice(i + 1)) if (a.el !== b.el && !a.el.contains(b.el) && !b.el.contains(a.el) && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) bad.push(`${a.words} and ${b.words} stand over each other`)
   for (const el of document.querySelectorAll('input,textarea')) if (!hidden(el)) { const s = getComputedStyle(el); read(`what is typed in ${el.name || 'a field'}`, el, s.color, parseFloat(s.fontSize), Number(s.fontWeight)); if (el.placeholder) read('a field’s example', el, getComputedStyle(el, '::placeholder').color, parseFloat(s.fontSize), 400) }
   // The ground page sets no typeface of its own, as a page somebody starts from nothing would not. A piece has to bring the brand's.
   const own = new Set([...document.fonts].map((f) => f.family.replace(/["']/g, '')))
@@ -57,7 +60,7 @@ function look({ pieces }) {
   return { height: Math.ceil(document.body.getBoundingClientRect().height), wide: document.documentElement.scrollWidth, bad: [...new Set(bad)] }
 }
 
-export async function previews(system, { set, shots, only, widths = [1440, 390], log = () => {} } = {}) {
+export async function previews(system, { set, shots, only, widths = [1440, 1024, 960, 768, 390], log = () => {} } = {}) {
   const { chromium } = createRequire(join(resolve(process.env.BRAND_KIT_PLAYWRIGHT ?? 'node_modules'), 'x.js'))('playwright')
   const need = createRequire(join(resolve(process.env.BRAND_KIT_MODULES ?? 'node_modules'), 'x.js')), umd = (n, f) => join(need.resolve(`${n}/package.json`), '..', 'umd', f)
   const project = join(system, 'project'), uploads = JSON.parse(readFileSync(join(system, 'uploads.json'), 'utf8')), pictures = new Map(uploads.map((u) => [u.blob, join(system, u.file)])), { namespace } = JSON.parse(readFileSync(join(system, 'components.json'), 'utf8'))
@@ -85,6 +88,12 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
     await page.goto(`http://127.0.0.1:${server.address().port}${path}`, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(120)
     if (shots) { mkdirSync(shots, { recursive: true }); await page.screenshot({ path: join(shots, `${name}-${width}.png`), fullPage: name !== 'Cover' }) }
     const { height: tall, wide, bad } = await page.evaluate(look, { pieces })
+    // Words folded away are skipped above, so each fold is opened by itself, the way a reader does, and looked at again.
+    for (let i = 0, n = await page.locator('details').count(); i < n; i++) {
+      await page.evaluate((k) => [...document.querySelectorAll('details')].forEach((d, j) => { d.open = j === k }), i)
+      for (const b of (await page.evaluate(look, { pieces: false })).bad) if (!bad.includes(b)) bad.push(b)
+      if (shots && i === n - 1) await page.screenshot({ path: join(shots, `${name}-${width}-open.png`), fullPage: true })
+    }
     if (name !== 'Cover' && wide > width + 1) bad.push(`is ${wide} wide in a window ${width} wide`)
     for (const b of [...bad, ...wrong]) faults.push(`${name} at ${width}: ${b}`)
     await page.context().close()
@@ -96,7 +105,7 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
       const card = /@dsCard[^>]*?\bheight="?(\d+)/.exec(readFileSync(join(project, 'components', n, 'preview.html'), 'utf8'))?.[1], own = Number(/@dsCard[^>]*?\bwidth="?(\d+)/.exec(readFileSync(join(project, 'components', n, 'preview.html'), 'utf8'))?.[1] ?? widths[0])
       if (n === 'Cover') { await visit(n, `/components/${n}/preview.html`, 960, 288); continue }
       heights[n] = { card: Number(card) || null, is: await visit(n, `/components/${n}/preview.html`, own, 600) }
-      await visit(n, `/components/${n}/preview.html`, widths.at(-1), 700)
+      for (const w of widths.slice(1)) await visit(n, `/components/${n}/preview.html`, w, 700)
     }
     if (grounds && !only) await visit('grounds', '/grounds.html', widths[0], 900, true)
     // The page that shows a card opens it at its own height and grows it if it has to, so a difference here is worth a look and is no fault.

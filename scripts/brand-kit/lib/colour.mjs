@@ -61,6 +61,9 @@ export const bytes = ({ rgb }) => rgb.map(byte)
 /** What a see-through colour looks like on a solid one. */
 export const over = (top, under) => ({ rgb: top.rgb.map((c, i) => c * top.a + under.rgb[i] * (1 - top.a)), a: 1 })
 const luminance = ({ rgb }) => { const [r, g, b] = rgb.map((c) => toLinear(byte(c) / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+/** A contrast figure to one decimal place. It is rounded, but never up to a limit the colours do not reach. */
+export const tenth = (r) => { const n = Math.round(r * 10) / 10; return [3, 4.5, 7].some((l) => r < l && n >= l) ? Math.floor(r * 10) / 10 : n }
+
 /** WCAG contrast of text on a solid ground. See-through text is laid on the ground first. */
 export function contrast(text, ground) {
   const [x, y] = [luminance(over(text, ground)), luminance(ground)]

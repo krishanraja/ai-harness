@@ -1,6 +1,6 @@
 /* Legibility: the website's own rules, for the pieces in this system.
    Colours, sizes and spaces are in tokens.css. Everything under "The site's own code" is copied by a script from
-   krishanraja/legibility at {{commit}}, src/styles.css, and is not written by hand here. */
+   the live website, and is not written by hand here. */
 
 /* The website's file holds every weight and every width in one, so its headlines are the same typeface at 125% width. */
 @font-face{font-family:"Encode Sans Variable";src:url("../fonts/web/encode-sans-latin-standard-normal.woff2") format("woff2");font-weight:100 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
@@ -8,7 +8,7 @@
 
 /* Names the site's rules use, each pointing at a token. */
 :root{
-  --background:var(--white);--foreground:var(--ink);--signal:var(--ink);
+  --color-hairline:var(--hairline);--background:var(--white);--foreground:var(--ink);--signal:var(--ink);
   --font-display:"Encode Sans Variable",var(--font-headline);--font-sans:"Encode Sans Variable",var(--font-text);--font-mono:"Sometype Mono Variable",var(--font-code);
 }
 
@@ -26,7 +26,7 @@
 /* The site's own code. */
 {{site}}
 
-/* The website writes these with its framework's short class names, so they are spelled out here. src/components/ui/button.tsx, input.tsx and CheckEvidence.tsx */
+/* The website writes these with its framework's short class names, so they are spelled out here. */
 .lg-button{display:inline-flex;max-width:100%;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);background:var(--ink);color:var(--white);font-size:1rem;font-weight:750;line-height:1;text-align:center;text-decoration:none;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s}
 .lg-button:hover,.lg-button.is-pointed{background:var(--white);color:var(--ink)}
 .lg-button--large{min-height:3.5rem;padding:17px 1.5rem 18px;font-size:1.1875rem}
@@ -45,6 +45,9 @@
 .result-card h2{margin-top:1rem}.result-card>p{margin-top:1rem;max-width:38em}
 .lg-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;border-top:3px solid var(--ink);padding-top:1rem;font-size:1rem}
 .lg-evidence>:first-child{grid-column:1/-1}.lg-evidence dt,.facts dt{font-weight:650}.lg-evidence dd{margin-top:.25rem}
+/* The space the site leaves under a headline. A rule of your own wins over it. */
+:where(.lg-headline:not(:last-child)){margin-bottom:max(var(--headline-space),.36em)}
+:where(.lg-headline.check-intro:not(:last-child)){margin-bottom:max(var(--headline-space),min(2.6vw,48px))}
 .lg-ring{outline:3px solid var(--ink);outline-offset:3px}.band-ink .lg-ring{outline-color:var(--gold)}
 .plan-row li+li{margin-top:0}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

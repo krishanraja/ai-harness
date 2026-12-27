@@ -1653,6 +1653,8 @@
       "why": "Those are private. Krish chooses which may leave his own folder."
     }
   ],
+  "office": {"text": "ink", "ground": "white", "text2": "quiet", "ground2": "mist", "link": "ink", "visited": "quiet", "accents": ["sky", "ink", "quiet", "mist", "ink-hover", "white"], "words": "body", "keep": ["^Krish(\\n| )Raja$", "^krish@mindmake\\.co$", "^krishraja\\.com"]},
+  "owns": false,
   "templates": [
     {
       "name": "speaker-deck",
@@ -1701,11 +1703,11 @@
     "Music": "the brand has no licensed music"
   },
   "retired": [
-    "The look before 25 December 2026, and the dark palette that is still in src/index.css. Nothing on the site uses it.",
+    "The look before 25 December 2026, and the dark palette that is still in the website’s code. Nothing on the site uses it.",
     "“Operator-advisor”, and the two older descriptions listed in POSITIONING.md."
   ],
   "notes": [
-    "The three photographs on the site have no photographer named anywhere in its repository, and nothing Krish has written says who took them. They were in the kit until 27 December 2026. To bring one back, give it \"allowed\", with his exact words and the day.",
+    "The three photographs on the site have no photographer named anywhere in the website’s files, and nothing Krish has written says who took them. They were in the kit until 27 December 2026. To bring one back, give it \"allowed\", with his exact words and the day.",
     "The share card and the icons use a Bitmoji. Snap’s terms cover it, and nobody has checked them for paid speaking work.",
     "The site has a 2px keyboard ring on the homepage and a 3px one on the profile pages. This kit gives 3px.",
     "The business biography is the site’s own words, kept as they are until Krish answers the question in 00 START HERE.md.",
