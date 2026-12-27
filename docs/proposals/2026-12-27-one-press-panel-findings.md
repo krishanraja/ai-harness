@@ -29,7 +29,7 @@ It moves no number. It keeps true what a session in any repository reads about s
 
 ## Sources for the first proposal
 
-The panel found three statements there with no source. They are given here, and that file is left as it was merged.
+The panel found three statements there with no source. They are given here. That file gained one dated note that points to this one, and the rest of it is as it was merged. The rule index keeps the fingerprint of the merged text, as it does for earlier proposals that were replaced in part.
 
 - "62 of 66 such requests had expired unanswered": Control Center's table of prepared paid requests (`api_gateway_plans`), read again on 27 December 2026. 66 requests were made between 19 October and the question, 62 expired with no answer, 3 were completed and 1 failed.
 - "his ruling of 29 October 2026": read on 27 December in growth-mindmake `docs/RULINGS.md` at commit `dd2b1fb`, "Prepaid credits are spent to the share", and in `state/observations/2026-10.jsonl`, row `e19aeae7f0bb6d82`.

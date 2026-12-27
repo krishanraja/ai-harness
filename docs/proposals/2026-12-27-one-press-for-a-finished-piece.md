@@ -2,6 +2,8 @@
 
 Status: ruled. On 26 December 2026 Krish answered two questions from the session that was improving how his system uses his tools, by choosing one option in each. This file records what he chose, how far each choice reaches, and what the canon now says. The options were written by that session; he chose them and did not write them.
 
+Superseded in part on 27 December 2026: the shared block (`contract/templates/canon-block.md`) no longer states this permission. It only says that the rule is in the operating contract. `docs/proposals/2026-12-27-one-press-panel-findings.md` now governs that sentence, and gives the sources for the figures and dates below. The rule in the operating contract is unchanged.
+
 A finished piece is one thing a person can open or use, made with several of his connected tools. Control Center offers him one when a product's main number is behind.
 
 ## What he chose
