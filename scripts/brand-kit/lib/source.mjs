@@ -10,7 +10,7 @@ import { lengthOf, resolveVars, rulesOf, scopeOf } from './css.mjs'
 export const sha256 = (b) => createHash('sha256').update(b).digest('hex')
 
 /** The words of a line without its markup, so a quote can be found whatever wraps it. */
-export const plain = (s) => s.replace(/\n\s*(>|\/\/|\*(?!\*)|#(?=\s))\s?/g, ' ').replace(/&(amp|quot|apos|nbsp|rsquo|lsquo|ldquo|rdquo|#39|#x27);/g, (_, e) => ({ amp: '&', quot: '"', ldquo: '"', rdquo: '"', nbsp: ' ' }[e] ?? "'"))
+export const plain = (s) => s.replace(/\{["'](?:\\u00a0| )["']\}/g, ' ').replace(/\n\s*(>|\/\/|\*(?!\*)|#(?=\s))\s?/g, ' ').replace(/&(amp|quot|apos|nbsp|rsquo|lsquo|ldquo|rdquo|#39|#x27);/g, (_, e) => ({ amp: '&', quot: '"', ldquo: '"', rdquo: '"', nbsp: ' ' }[e] ?? "'"))
   .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\\(['"])/g, '$1').replace(/[*`]/g, '').replace(/<\/?[a-z][^<>]*>/gi, ' ').replace(/\s+/g, ' ').trim()
 
 /** One file out of an npm package's .tgz. */

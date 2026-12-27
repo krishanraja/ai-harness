@@ -35,7 +35,8 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    Add `"at": [1440, 900]` to a size that depends on the screen, and `"repo"` to read from a second repository listed in `"repos"`.
 4. Point at each file the same way. A plain path is read from the repository. `{ "npm": "<package>@<version>", "path": ... }`, `{ "url": ... }` and `{ "drop": "<file>" }` need the file's `sha256`. `drop` files live in `brand-kits/files/<brand>/`, committed with the recipe, so anyone can build the kit again. `--drop` points at another folder while you are still choosing them.
    Colours that belong to one page or one piece go in `"asides"`, each with a name and where it may be used. They are shown in the palette, the README and the book, and never join the tokens.
-5. Say what each mark is drawn from (`svg`, `markup` inside a component, `shapes` held in code, `letters` set in the brand's own font, or a `row` of those side by side at the widths and gap the brand's page sets) and what each version becomes. A version that is not black, white or as drawn has to name where the brand already uses it, or be marked `"proposed": true`. A mark that exists only as a picture gives a `png` for each version. Its `kind` sets the PNG sizes: `icon` and `square` for a mark, `wide` for a logo or a name, `symbol` for one of a set of small drawings, which needs one size only.
+5. Say what each mark is drawn from (`svg`, `markup` inside a component, `shapes` held in code, `letters` set in the brand's own font, a `barcode`, or a `row` of those side by side at the widths and gap the brand's page sets) and what each version becomes. A version that is not black, white or as drawn has to name where the brand already uses it, or be marked `"proposed": true`. A mark that exists only as a picture gives a `png` for each version, or a list of them, the one to use first. Its `kind` sets the PNG sizes: `icon` and `square` for a mark, `wide` for a logo or a name, `symbol` for one of a set of small drawings, which needs one size only. `"widths": [2376, 1188]` on a mark sets other PNG widths. `"only": "<why>"` is for a mark that may be drawn one way, so the kit gives that reason once and does not ask for the other versions, and a second drawing of the same mark says `"only": true`.
+   A barcode is `{ "barcode": { "text", "patterns", "stop", "start", "quiet", "tall" } }`, where the four in the middle say where the brand's own code keeps the bar widths. It must keep ten bars of white on each side. Read every export back with a scanner before you ship it.
 6. Quote the voice, the rules and the biographies from the brand's own documents as `{ "in": "<document>", "text": "<exact words>" }`. The tool checks that the document says them. A rule you had to write yourself is `{ "by": "kit", "text": ... }`, and the kit says so.
    When the document already holds the rule in words an outsider would not follow, write it plainly and point at the document: `{ "text": "<plain words>", "says": { "in": "<document>", "text": "<exact words>" } }`. A number inside a rule is read like any other value: `"text": "Never under {width}px wide.", "values": { "width": { ... } }`.
 7. Give every gap a reason in `"none"`. The tool lists what the standard expects and stops at a gap with no reason.
@@ -54,6 +55,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `classPrefix` | `"kr-"` puts that in front of every type class in the kit's own `tokens.css`, so adding it to a website cannot restyle the site's own `.row` or `.button`. The Claude system's copy keeps the plain names, because the page compiles those itself |
    | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
    | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |
+   | `wide`, on a type family | For a headline set at another width of a variable font. `family` is then the font that is wide by itself, for design tools, and `wide` names the family whose web file has the width axis. Each style reads its `fontStretch` from the site. `tokens.css` sets both |
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `manifest.json` only |
@@ -94,7 +96,7 @@ node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder> [--
 | `<Name>/preview.html` | Its `@dsCard` line, its own styles between `<style>` and `</style>`, and its body. The rest of the page is added. A page that has to be whole, such as the cover, starts with `<!DOCTYPE` after the card line and is copied as it is |
 | `<Name>/<Name>.d.ts`, `index.d.ts` | What a piece can be given |
 | `page.css` | The styles that every preview starts with |
-| `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It needs esbuild and postcss, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
+| `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It is given `file`, which turns a picture's name into its address. It needs esbuild, and postcss if it reads a stylesheet, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
 | `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy. `"least": 13` beside those rules sets any smaller label at 13px, takes it out of capitals and closes wide letter spacing, for a brand whose own rule is ahead of its live site |
 | `project/` | Pages that belong elsewhere in the system |
 
@@ -105,7 +107,7 @@ Nothing that can be read is typed. Write these in any of the files:
 | `{{file Logos/mindmake-logo-on-dark.svg}}` | the address of that uploaded picture |
 | `{{token mm-bg paper}}` | a token's value, in one theme when it has several |
 | `{{aside Creative Brain: Cream}}` | a colour from the recipe's `asides` |
-| `{{site}}` | the site's own rules that `set.json` names, by selector |
+| `{{site}}` | the site's own rules that `set.json` names, by selector, with the ones inside `@media`, `@supports`, `@container` and `@layer` |
 | `{{types Brand Header}}` | the types of those pieces, in that order |
 | `{{commit}}` | the commit the recipe reads |
 
@@ -113,7 +115,7 @@ A picture, token or colour the kit does not have stops the run, and the last goo
 
 ## What stops a build
 
-A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
+A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left, except inside `<pre>`, where a command is kept as typed. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
 
 A font that is ruled out for design and still needed for print goes in with `"printOnly": "<why>"`, into `fonts/print only/`, and never into the tokens. Fonts on the "never" list cannot go in at all.
 

@@ -84,7 +84,9 @@ async function readFonts(recipe, sources, attempt) {
       try { is = readFont(bytes) } catch (e) { throw new Error(`${what} file ${e.message}`) }
       const rule = ruling(is.family) ?? ruling(is.menuFamily)
       if (rule && !(rule === 'banned' && printOnly)) throw new Error(`${what} file is ${is.family}, which Krish has ruled out`)
-      if (!sameFamily(is.family, f.family) && !sameFamily(is.menuFamily, f.family)) throw new Error(`${what} file says it is "${is.family}"`)
+      // A file that holds every width goes by the name of the width it opens at, such as "Encode Sans Condensed".
+      const named = is.axes.wdth ? is.family.replace(/ (Extra ?Condensed|Semi ?Condensed|Condensed|Semi ?Expanded|Expanded)$/, '') : is.family
+      if (!sameFamily(named, f.family) && !sameFamily(is.menuFamily, f.family)) throw new Error(`${what} file says it is "${is.family}"`)
       if (is.style !== style) throw new Error(`${what} file is ${is.style}`)
       const [low, high = low] = f.weight.split(' ').map(Number)
       if (is.axes.wght ? low < is.axes.wght[0] || high > is.axes.wght[1] : low !== high || is.weight !== low) throw new Error(`${what} file is weight ${is.axes.wght?.join(' to ') ?? is.weight}`)
@@ -116,9 +118,10 @@ async function readMarks(recipe, sources, tokens, attempt) {
       if (!v.on && /^on-/.test(ground)) throw new Error('needs "on", the brand colour it sits on')
       const status = v.proposed ? 'proposed' : m.status ?? recipe.look.status
       if (v.png) {
-        const { bytes, from } = await sources.file(v.png), is = sizeOf(bytes)
-        if (is.type !== 'image/png') throw new Error('is not a PNG')
-        return void variants.push({ ground, under, status, raster: { bytes, from, ...is } })
+        // A mark with no vector may come in more than one true size. The first is the one people are sent to.
+        const rasters = []
+        for (const ref of [v.png].flat()) { const { bytes, from } = await sources.file(ref), is = sizeOf(bytes); if (is.type !== 'image/png') throw new Error('is not a PNG'); rasters.push({ bytes, from, ...is }) }
+        return void variants.push({ ground, under, status, raster: rasters[0], rasters })
       }
       let from, svg
       if (v.svg) { ({ from } = await sources.file(v.svg)); svg = variant(await drawing({ svg: v.svg }, sources), paint && !['black', 'white'].includes(ground) ? paint : v.paint ?? 'as drawn', (n) => tokens.hexOf(n, v.on?.theme), m.title) } else {
@@ -139,7 +142,7 @@ async function readMarks(recipe, sources, tokens, attempt) {
   })
   return out
 }
-const where = (f) => { if (f.row) return where(f.row.of[0].from); const r = f.svg ?? f.markup ?? f.font ?? f.shapes?.map((s) => Object.values(s).flatMap((v) => [v, ...Object.values(v?.values ?? {})]).find((v) => v?.code)).find(Boolean) ?? f.viewBox; return typeof r === 'string' ? r : r.path ?? r.code ?? r.url ?? r.npm ?? r.drop }
+const where = (f) => { if (f.row) return where(f.row.of[0].from); const r = f.svg ?? f.barcode?.patterns ?? f.markup ?? f.font ?? f.shapes?.map((s) => Object.values(s).flatMap((v) => [v, ...Object.values(v?.values ?? {})]).find((v) => v?.code)).find(Boolean) ?? f.viewBox; return typeof r === 'string' ? r : r.path ?? r.code ?? r.url ?? r.npm ?? r.drop }
 
 /** Files a recipe needs that no repository or package serves, such as a fixed cut of a variable font, are kept beside the recipes. */
 const kept = (recipePath, recipe) => join(dirname(resolve(recipePath)), 'files', recipe.brand)
@@ -259,7 +262,9 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const missing = [], reasons = new Map(Object.entries(recipe.none))
   const lacks = (key, what = key) => { if (reasons.has(key)) { missing.push([what, reasons.get(key)]); reasons.delete(key) } else problems.push(`there is no ${key}: add it, or say why in "none"`) }
   for (const m of marks) {
-    for (const g of ['on-dark', 'on-light', 'black', 'white']) if (!m.variants.some((v) => v.ground === g)) lacks(`${m.thing} ${g}`, `${m.title}, ${g.replace('-', ' ')}`)
+    // A mark that may be drawn one way only, such as a barcode, says so once and not once for each ground. A second drawing of the same mark says "only": true.
+    if (m.only) { if (m.only !== true) missing.push([`${m.title} in any other colours`, m.only]) }
+    else for (const g of ['on-dark', 'on-light', 'black', 'white']) if (!m.variants.some((v) => v.ground === g)) lacks(`${m.thing} ${g}`, `${m.title}, ${g.replace('-', ' ')}`)
     if (m.variants.some((v) => v.raster)) missing.push([`${m.title} as a vector`, 'no vector exists. The largest true picture is here, and it is never traced or enlarged'])
   }
   for (const n of Object.keys(ICONS)) if (!icons.some((i) => i.name === n) && !reasons.has('icons')) lacks(n)
@@ -343,10 +348,12 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       for (const v of mark.variants) {
         const stem = `${recipe.brand}-${mark.thing}-${v.ground}`, role = `logo.${mark.thing}.${v.ground}`, about = { status: v.status, from: v.from ?? v.raster?.from }
         const is = { ground: v.ground, title: mark.title, under: hex(v.under), status: v.status, png: [] }
-        if (v.raster) { is.png.push(`${stem}-${v.raster.width}w.png`); add(`logos/${is.png[0]}`, v.raster.bytes, { ...about, role: `${role}.png-${v.raster.width}` }); Object.assign(is, { width: v.raster.width, height: v.raster.height }) } else {
+        if (v.raster) {
+          for (const p of v.rasters) { is.png.push(`${stem}-${p.width}w.png`); add(`logos/${is.png.at(-1)}`, p.bytes, { ...about, from: p.from, role: `${role}.png-${p.width}` }) }
+          Object.assign(is, { width: v.raster.width, height: v.raster.height }) } else {
           is.svg = `${stem}.svg`; is.width = v.box[2]; is.height = v.box[3]
           add(`logos/${is.svg}`, v.svg, { ...about, role: `${role}.svg` })
-          if (browser) for (const [w, h] of KINDS[mark.kind]) {
+          if (browser) for (const [w, h] of mark.widths?.map((n) => [n, null]) ?? KINDS[mark.kind]) {
             const height = h ?? Math.round((w * v.box[3]) / v.box[2]), name = `${stem}-${h ? w : `${w}w`}.png`
             add(`logos/${name}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${height}px;object-fit:contain}</style><img alt="" src="${url(`logos/${is.svg}`)}">`, w, height, { clear: true }), { ...about, role: `${role}.png-${w}` })
             is.png.push(name)
@@ -393,7 +400,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         const [deck, holds] = await watched(() => layout.slides[t.name](k)), heads = recipe.type.families
         about.holds = holds
         const shade = [...['text', 'ground', 'quiet text', 'line', 'main action', 'text on the main action', 'warning'].map((j) => k.jobs[j]).filter((x) => typeof x === 'string').map((x) => k.hex(x)), ...m.swatches.map((s) => s.themes[0].hex)].filter((c, i, a) => a.indexOf(c) === i)
-        Object.assign(deck, { title: t.called ?? `${recipe.name}: ${t.title}`, colours: Array.from({ length: 12 }, (_, i) => shade[i % shade.length]), faces: { headline: heads[0].family, text: heads.at(-1).family } })
+        Object.assign(deck, { title: t.called ?? `${recipe.name}: ${t.title}`, colours: Array.from({ length: 12 }, (_, i) => shade[i % shade.length]), faces: { headline: heads[0].family, text: (heads.find((f) => f.key === 'text') ?? heads.at(-1)).family } })
         add(`Templates/${t.file}`, pptx(deck), about)
         k.templates.push(Object.defineProperty({ ...t, ready: undefined, sheet: undefined }, 'slides', { enumerable: true, get: () => { for (const n of holds) seen.add(n); return deck } }))
         const pics = new Map(), pages = slidePages(deck, esc, (b) => { const n = sha256(b).slice(0, 16); if (!pics.has(n)) { const at = join(stage, 'work', `${n}.${sizeOf(b).type === 'image/jpeg' ? 'jpg' : 'png'}`); put(at, b); pics.set(n, pathToFileURL(at).href) } return pics.get(n) })
@@ -487,7 +494,7 @@ function cropSheet(list, k, extra) {
     return `<div class="art" style="width:${width}px;height:${Math.round(h * s)}px"><img src="${c.url}" alt="" style="position:absolute;left:${-x * s}px;top:${-y * s}px;width:${c.width * s}px;height:${c.height * s}px">${over}${r.bar ? `<i style="left:0;top:0;width:100%;height:${r.bar * s}px;background:rgba(20,20,20,.45)"></i>` : ''}</div>`
   }
   const rows = list.map((c) => { const r = cropOf(c.name), at = r.circle ? 300 : wide; return { c, r, big: view(c, r, at), tiny: r.circle ? view(c, r, 96) : r.phone ? view(c, r.phone, small) : '', height: Math.max(170, Math.round((r.circle ? 1 : c.height / c.width) * at)) } })
-  const text = k.families.at(-1).key, read = k.families[0].key, ground = typeof k.jobs.ground === 'string' ? k.hex(k.jobs.ground) : '#ffffff', ink = k.hex(k.jobs.text)
+  const text = (k.families.find((f) => f.key === 'text') ?? k.families.at(-1)).key, read = k.families[0].key, ground = typeof k.jobs.ground === 'string' ? k.hex(k.jobs.ground) : '#ffffff', ink = k.hex(k.jobs.text)
   const head = 92, foot = 96, height = pad * 2 + head + foot + rows.reduce((n, r) => n + r.height + gap + 1, 0)
   const row = ({ c, r, big, tiny, height: h }) => `<div class="row" style="height:${h + gap + 1}px"><div class="say"><b>${esc(c.file)}</b><span>${esc(r.says)}</span>${r.phone ? `<span>${esc(r.phone.says)}</span>` : r.circle ? '<span>On the right, the size it has beside a post.</span>' : ''}</div><div>${big}</div><div>${tiny}</div></div>`
   return { width: W, height, body: `<div class="page crop"><div class="row head" style="height:${head}px"><div>What each network hides</div><div>On a computer</div><div>On a phone</div></div>${rows.map(row).join('')}<p>LinkedIn and X do not publish exact figures, so what they cover is the nearest we know. Look at your own page on a computer and on a phone before you tell anyone it is ready.</p></div>`, css: `.page{position:relative;width:${W}px;height:${height}px;overflow:hidden}.crop{background:${ground};color:${ink};font:400 20px/28px var(--font-${read});padding:${pad}px}.crop .row{display:grid;grid-template-columns:${says}px ${wide}px ${small}px;column-gap:${gap}px;align-items:start;border-top:1px solid currentColor;padding-top:${gap / 2}px}.crop .head{border:0;padding:0;font-size:30px;line-height:36px}.crop .art{position:relative;overflow:hidden}.crop i{position:absolute;display:block}.crop .say b{display:block;font:400 17px/24px var(--font-${text});overflow-wrap:anywhere;margin-bottom:10px}.crop .say span{display:block;margin-bottom:6px;text-wrap:pretty}.crop p{border-top:1px solid currentColor;padding-top:24px;width:1100px;text-wrap:pretty}${extra}` }

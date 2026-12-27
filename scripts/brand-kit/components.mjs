@@ -121,7 +121,7 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
       return createRequire(join(has, 'x.js'))(name)
     }
     const { default: bundle } = await import(pathToFileURL(join(dir, 'bundle.mjs')).href)
-    for (const [f, text] of Object.entries(await bundle({ dir, source, tokens, need, own }))) made.set(`components/${f}`, text)
+    for (const [f, text] of Object.entries(await bundle({ dir, source, tokens, need, own, file: say.file }))) made.set(`components/${f}`, text)
   }
   for (const [f, text] of made) if (/<\/script|<!--/.test(f.endsWith('.js') ? text : '')) throw new Error(`${f} would end the page it is loaded into`)
 

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Signature" height=358 subtitle="It scans, and it reads legibility.io" -->
+<style>
+.b{border-bottom:3px solid var(--ink)}.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:28px 40px 36px}.g .barcode{height:96px}.g p{margin-top:14px}
+@media(max-width:800px){.g{grid-template-columns:1fr;padding:24px 18px;gap:28px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "b" }, h(L.Barcode, { text: "legibility.io", letters: true, className: "barcode-hero" }), h("div", { style: { height: 24 } })),
+  h("div", { className: "g" }, h("div", null, h(L.Barcode, { text: "legibility.io" }), h("p", null, "Without the letters, where the address is already written beside it.")), h("div", null, h("p", { style: { marginTop: 0 } }, "It is a real barcode. Point a phone at this page and it reads legibility.io."), h("p", null, "Keep it ink on white, with its white margin, and scan it again after you change its size.")))));
+</script>

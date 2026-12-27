@@ -1,0 +1,11 @@
+<!-- @dsCard group="Signature" height=591 subtitle="A real check of legibility.io" -->
+<style>
+.pad{max-width:920px}.result-card{margin-top:0}.barcode-result{height:6rem;margin-bottom:1rem}
+.result-card+.result-card{margin-top:28px}@media(max-width:420px){.barcode-result{height:0;margin:0}}
+</style>
+<div class="pad"><div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment, null,
+  h(L.ResultCard, { host: "legibility.io", checked: "2026-12-27 10:28 UTC", headline: "We found structured data on this homepage.", guidance: "This check covers one homepage before scripts run. Individual product prices, availability and AI citations remain unverified.", evidence: "2 JSON-LD blocks", verdict: "Markup found", method: "jsonld" })));
+</script></div>

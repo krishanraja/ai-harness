@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=257 subtitle="Always underlined, gold only on ink" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr 1fr}.b{padding:32px 28px}.b p+p{margin-top:18px}.lg-ring{display:inline-block;margin-top:10px;line-height:1.3}
+@media(max-width:800px){.g{grid-template-columns:1fr}.b{padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h("div", { className: "b" }, h("p", null, "The weekly index covers twenty retail and news homepages. ", h(L.Link, null, "View the latest check"), "."), h("p", null, "By keyboard", h("br"), h(L.Link, { className: "lg-ring" }, "The index"))),
+  h("div", { className: "b band-ink" }, h("p", null, "Each result includes the evidence we have. ", h(L.Link, null, "See what each finding means"), "."), h("p", null, "By keyboard", h("br"), h(L.Link, { className: "lg-ring" }, "Read the docs"))),
+  h("div", { className: "b band-gold" }, h("p", null, "Paid overages are measured. ", h(L.Link, null, "How rate limits work"), "."), h("p", null, "By keyboard", h("br"), h(L.Link, { className: "lg-ring" }, "Pricing")))));
+</script>

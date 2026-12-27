@@ -1,0 +1,12 @@
+<!-- @dsCard group="Signature" height=852 subtitle="One block for every 1,000 trusted reads" -->
+<style>
+.band{padding-block:40px 24px}.plan-rows{margin-top:28px}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h(L.Band, { ground: "gold" }, h(L.Headline, null, "Product API plans."), h(L.Plans, null,
+  h(L.Plan, { name: "Free", price: "$0", thousands: 1, includes: ["1,000 trusted reads a month"], action: "Create a free account" }),
+  h(L.Plan, { name: "Starter", price: "$29", thousands: 5, includes: ["5,000 trusted reads a month"], action: "Review Starter", variant: "ink" }),
+  h(L.Plan, { name: "Growth", price: "$199", thousands: 50, includes: ["50,000 trusted reads a month"], action: "Review Growth" }))));
+</script>

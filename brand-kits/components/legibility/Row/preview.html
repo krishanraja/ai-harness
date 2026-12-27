@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=343 subtitle="A thick line opens the list, thin lines part it" -->
+<style>
+.pad{max-width:900px}
+</style>
+<div class="pad"><div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h(L.Rows, null,
+  h(L.Row, { title: "A restriction interrupted the read", href: "#", aside: "Access" }, "The checker cannot judge what was behind the restriction."),
+  h(L.Row, { title: "The response contained very little text", href: "#", aside: "Content" }, "The checker counted fewer than 500 characters of text before scripts ran."),
+  h(L.Row, { title: "The markup didn’t pass this check", href: "#", aside: "Markup" }, "See which fields the checker could use before adding a second copy of your data.")));
+</script></div>

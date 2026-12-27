@@ -1,0 +1,11 @@
+<!-- @dsCard group="Content" height=354 subtitle="Sometype Mono, white on ink" -->
+<style>
+.b{padding:32px 40px}@media(max-width:700px){.b{padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "b band-ink" }, h(L.CodeBlock, { large: true, label: "Command to read a product" }, "curl -X POST https://legibility.io/api/v1/read_product \\\n  -H \"authorization: Bearer $LEGIBILITY_API_KEY\" \\\n  -d '{\"gtin\":\"8076800195057\"}'")),
+  h("div", { className: "b" }, h("p", { style: { marginBottom: 14, maxWidth: "43.5rem" } }, "Inside a page of documentation it is a block of its own."), h(L.CodeBlock, { label: "Example" }, "{\n  \"gtin\": \"8076800195057\"\n}"))));
+</script>

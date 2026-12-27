@@ -1,0 +1,12 @@
+<!-- @dsCard group="Signature" height=661 subtitle="A page is a stack of these" -->
+<style>
+.band{padding-block:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-top:20px;align-items:baseline}.two>*+*{margin-top:0}@media(max-width:700px){.two{grid-template-columns:1fr}.band{padding-block:28px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h(L.Band, null, h(L.Headline, null, "What the reader saw"), h("div", { className: "two" }, h("p", { className: "lede" }, "A shop can look complete in a browser while a crawler misses the details."), h("p", null, "White, for reading. The headline comes first, then the reason on the left and the thing to do on the right."))),
+  h(L.Band, { ground: "ink" }, h(L.Headline, null, "How the reading is judged."), h("div", { className: "two" }, h("p", { className: "lede" }, "The product API needs a score of at least 0.7 for a trusted read."), h("p", null, "Ink, for evidence. ", h(L.Link, null, "See what each finding means"), "."))),
+  h(L.Band, { ground: "gold" }, h(L.Headline, null, "Product API plans."), h("div", { className: "two" }, h("p", { className: "lede" }, "Developers can look up individual products by URL, barcode or name."), h("div", null, h(L.Button, { label: "Create a free account" }))))));
+</script>

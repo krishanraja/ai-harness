@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, check, index, KIT, prove } from './brand-kit/build.mjs'
 import { components, page, readable, setOf } from './brand-kit/components.mjs'
+import { code128 } from './brand-kit/lib/barcode.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
@@ -28,6 +29,18 @@ const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'bran
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
 let passed = 0, failed = 0
 const test = (name, ok, got) => { if (ok) passed++; else failed++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${name}${ok || got === undefined ? '' : `\n      got ${String(got).slice(0, 600)}`}`) }
+
+// ---- a barcode, read back bar by bar ---------------------------------------------------------------------------------------
+{
+  const table = '212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232'.match(/.{6}/g), values = { patterns: table, stop: '2331112', start: '104', quiet: '10' }
+  const sources = { value: async (ref) => values[ref.code ?? ref] }, from = { text: 'ferry.example', patterns: { code: 'patterns' }, stop: 'stop', start: 'start', quiet: 'quiet', tall: 60 }
+  const svg = await code128(from, sources), bars = [...svg.matchAll(/<rect x="(\d+)" y="0" width="(\d)"/g)].map((m) => [Number(m[1]), Number(m[2])]), wide = Number(/viewBox="0 0 (\d+)/.exec(svg)[1])
+  const runs = bars.flatMap(([x, w], i) => (i + 1 < bars.length ? [w, bars[i + 1][0] - x - w] : [w])).join(''), read = runs.slice(0, -7).match(/.{6}/g).map((r) => table.indexOf(r))
+  const text = read.slice(1, -1), sum = text.reduce((n, v, i) => n + v * (i + 1), read[0]) % 103
+  test('barcode: the bars spell the address, with the right check number', read[0] === 104 && text.map((v) => String.fromCharCode(v + 32)).join('') === from.text && sum === read.at(-1) && runs.endsWith('2331112'), read.join(' '))
+  test('barcode: ten bars of white stand on each side', bars[0][0] === 10 && wide - bars.at(-1)[0] - bars.at(-1)[1] === 10, wide)
+  test('barcode: letters it cannot hold stop the build', /cannot be a barcode/.test(await code128({ ...from, text: 'caf\u00e9' }, sources).catch((e) => e.message)))
+}
 const throws = (fn) => { try { fn(); return '' } catch (e) { return e.message } }
 
 // ---- reading values -------------------------------------------------------------------------------------------------

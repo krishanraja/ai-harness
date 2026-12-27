@@ -1,6 +1,7 @@
 // Turns the brand's own drawing of a mark into fixed-colour SVG files. It repaints shapes and never moves, traces or redraws one.
 import { hex, parseColour } from './colour.mjs'
 import { outline } from './font.mjs'
+import { code128 } from './barcode.mjs'
 import { rulesOf } from './css.mjs'
 
 const PAINTED = ['fill', 'stroke', 'stop-color']
@@ -28,8 +29,9 @@ export async function drawing(from, sources) {
     }
     return clean(`<svg viewBox="${from.viewBox.fill ? await filled(from.viewBox, sources) : await sources.value(from.viewBox)}">${out}</svg>`)
   }
+  if (from.barcode) return code128(from.barcode, sources)
   if (from.row) return row(from.row, sources)
-  throw new Error('"from" must name an svg, markup, letters, shapes or row')
+  throw new Error('"from" must name an svg, markup, letters, shapes, barcode or row')
 }
 
 /** Plain numbers with one or more read from the source: "{cut},0 1000,0" with "values": { "cut": { "code": ..., "match": ..., "times": 1000 } }. */

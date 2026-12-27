@@ -1,0 +1,14 @@
+<!-- @dsCard group="Signature" height=858 subtitle="The field and its button share one frame" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;padding:32px 40px}.g>div>p{margin-bottom:12px}.phone{max-width:354px}
+@media(max-width:1040px){.g{grid-template-columns:1fr}}@media(max-width:700px){.g{padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h("div", null, h("p", { className: "label-line" }, "At rest"), h(L.CheckForm, null, h("p", { className: "small-print" }, "LegibilityBot respects robots.txt. We save your result only when you ask."))),
+  h("div", null, h("p", { className: "label-line" }, "While it reads"), h(L.CheckForm, { busy: true, defaultValue: "legibility.io" })),
+  h("div", null, h("p", { className: "label-line" }, "When something is wrong"), h(L.CheckForm, { defaultValue: "legibility.io", error: "We could not check that homepage. Try again." })),
+  h("div", { className: "phone" }, h("p", { className: "label-line" }, "In a narrow space it stacks"), h(L.CheckForm, null))));
+</script>

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Forms" height=172 subtitle="What happened, then what to do" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;padding:32px 40px;align-items:start}@media(max-width:700px){.g{grid-template-columns:1fr;padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h(L.Notice, { title: "Your check is saved." }, h("p", null, "We could not confirm the email. Your check is in your history.")),
+  h(L.Notice, { tone: "error", title: "We could not check that homepage." }, h("p", null, "Try again before changing your site."))));
+</script>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Type" height=524 subtitle="Heavy, wide and set close, in ink" -->
+<style>
+.b{padding:32px 40px}.b+.b{border-top:3px solid var(--ink)}.g{display:grid;grid-template-columns:1fr 1fr;gap:40px}.b .small-print{margin-top:14px}
+@media(max-width:700px){.b{padding:24px 18px}.g{grid-template-columns:1fr;gap:24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "b" }, h(L.Headline, { size: "opening" }, "See what a crawler can read on your\u00a0homepage."), h("p", { className: "small-print" }, "Opening. The first line of the homepage, under the barcode.")),
+  h("div", { className: "b" }, h(L.Headline, null, "Product API plans."), h("p", { className: "small-print" }, "Band headline. Three or four words at the top of a band.")),
+  h("div", { className: "b g" },
+    h("div", null, h(L.Headline, { size: "section" }, "What to do next"), h("p", { className: "small-print" }, "Section. The heading of a part of a page.")),
+    h("div", null, h(L.Headline, { size: "small" }, "What a match tells you"), h("p", { className: "small-print" }, "Small heading. A heading inside a section.")))));
+</script>

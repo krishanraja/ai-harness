@@ -110,6 +110,8 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     if (!fonts.some((x) => x.web && (x.family === lead || x.family === f.family))) throw new Error(`starts with "${lead}", and the recipe brings no web font file for it`)
     // A site may load its font under a name of its own. The file in the kit goes by its real name, so that leads.
     types.families[f.key] = fonts.some((x) => x.web && x.family === lead) ? stack : `"${f.family}", ${stack}`
+    // A design system has no field for the width of the letters, so a family set wide names two files: the one that is wide by itself, and "wide", the one with a width axis that the site uses.
+    if (f.wide && !fonts.some((x) => x.web?.axes.wdth && x.family === f.wide)) throw new Error(`"wide" names ${f.wide}, and the recipe brings no web file of it with a width axis`)
     const styles = []
     for (const s of f.styles ?? []) await attempt(`type style ${s.name}`, async () => {
       if (!NAME.test(s.name) || types.groups.some((g) => g.styles.some((x) => x.name === s.name))) throw new Error('is not a usable name, or is named twice')
@@ -128,12 +130,14 @@ export async function readTokens(recipe, sources, fonts, attempt) {
         const spacing = await read('letterSpacing', 'letter-spacing')
         if (!/^\d+( \d+)?$/.test(weight)) throw new Error(`has the weight "${weight}"`)
         if (!/(px|rem|em|%)$/.test(height) && !(Number(height) > 0 && Number(height) < 10)) throw new Error(`has the line height "${height}"`)
-        return { fontSize: size, lineHeight: /[a-z%]$/.test(height) ? height : Number(height), fontWeight: /^\d+$/.test(weight) ? Number(weight) : weight, ...(spacing && spacing !== 'normal' ? { letterSpacing: zero(spacing) } : {}), ...(gap && gap !== 'normal' && parseFloat(gap) ? { wordSpacing: zero(gap) } : {}) }
+        const wide = f.wide ? String(await read('fontStretch', 'font-stretch', true)) : null
+        if (wide && !/^\d+(\.\d+)?%$/.test(wide)) throw new Error(`has the width "${wide}", and it has to be a percentage`)
+        return { fontSize: size, lineHeight: /[a-z%]$/.test(height) ? height : Number(height), fontWeight: /^\d+$/.test(weight) ? Number(weight) : weight, ...(spacing && spacing !== 'normal' ? { letterSpacing: zero(spacing) } : {}), ...(gap && gap !== 'normal' && parseFloat(gap) ? { wordSpacing: zero(gap) } : {}), ...(wide ? { fontStretch: wide } : {}) }
       }
       if (!s.usage || !s.sample) throw new Error('needs a usage line and a sample in the brand\'s own words')
       await sources.proves(s.sample)
       const wide = await measure({}, null), sample = curly(s.sample.text)
-      const facts = (name, is) => { const g = grows.get(name); return `${g ? ` This is its size in a window ${g.at.join(' by ')}. It is ${g.css}${g.least ? `, so never under ${g.least} or over ${g.most}` : ''}.` : ''}${is.wordSpacing ? ` The space between words is ${is.wordSpacing} wider than the font sets it.` : ''}` }
+      const facts = (name, is) => { const g = grows.get(name); return `${g ? ` This is its size in a window ${g.at.join(' by ')}. It is ${g.css}${g.least ? `, so never under ${g.least} or over ${g.most}` : ''}.` : ''}${is.wordSpacing ? ` The space between words is ${is.wordSpacing} wider than the font sets it.` : ''}${is.fontStretch ? ` Its letters are ${is.fontStretch} wide.` : ''}` }
       usages.set(s.name, curly(s.usage))
       styles.push({ name: s.name, ...wide, sample, usage: curly(s.usage + facts(s.name, wide)) })
       if (!phone) return
@@ -171,7 +175,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     name: recipe.name,
     meta: { source: sources.repos[''].name, commit: sources.repos[''].commit, ...(Object.keys(sources.repos).length > 1 ? { also: Object.entries(sources.repos).filter(([k]) => k).map(([, r]) => r) } : {}), paths: [...sources.used.values()].filter(({ path }) => /\.(css|tsx?|jsx?|mjs|py|json)$/.test(path)).map(({ key, path }) => (key ? `${sources.repos[key].name}:${path}` : path)).sort() },
     color: { themes: themes.map(({ id, name }) => ({ id, name })), tokens: listed.map((t) => ({ name: t.name, value: shown(t), usage: curly(t.usage) })) },
-    type: { fonts: web.map((f) => ({ family: f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style })), ...types },
+    type: { fonts: web.map((f) => ({ family: f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => s) })) },
     ...lists,
   })
 
@@ -191,13 +195,13 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       if (own.length) out.push(block(`[data-theme="${id}"]`, own))
     }
     out.push(block(':root', [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)), ...Object.entries(types.families).map(([k, v]) => `--font-${k}: ${v};`)]))
-    for (const g of types.groups) for (const s of g.styles) out.push(block(cls(s.name), [`font-family: var(--font-${g.family});`, `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
+    for (const g of types.groups) for (const s of g.styles) out.push(block(cls(s.name), [`font-family: ${s.fontStretch ? `"${recipe.type.families.find((f) => f.key === g.family).wide}", ` : ''}var(--font-${g.family});`, ...(s.fontStretch ? [`font-stretch: ${s.fontStretch};`] : []), `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
     if (phone) {
       const own = [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `${cssName(t.name)}: var(${cssName(`${t.name}-phone`)});`))]
       const inner = [...(own.length ? [block(':root', own)] : []), ...types.groups.flatMap((g) => g.styles.filter((s) => phones.get(s.name)).map((s) => { const p = phones.get(s.name); return block(cls(s.name), [`font-size: ${sizeOf(`${s.name}-phone`, p)};`, `line-height: ${p.lineHeight};`, ...(p.fontWeight !== s.fontWeight ? [`font-weight: ${p.fontWeight};`] : []), ...(p.letterSpacing && p.letterSpacing !== s.letterSpacing ? [`letter-spacing: ${p.letterSpacing};`] : []), ...(p.wordSpacing && p.wordSpacing !== s.wordSpacing ? [`word-spacing: ${p.wordSpacing};`] : [])]) }))]
       if (inner.length) out.push(`@media (max-width: ${phone.below}) {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
     }
-    for (const f of web) out.push(block('@font-face', [`font-family: "${f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, `font-style: ${f.style};`, 'font-display: swap;']))
+    for (const f of web) out.push(block('@font-face', [`font-family: "${f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, ...(f.web.axes.wdth ? [`font-stretch: ${f.web.axes.wdth.map((n) => `${n}%`).join(' ')};`] : []), `font-style: ${f.style};`, 'font-display: swap;']))
     return `${out.join('\n\n')}\n`
   }
 

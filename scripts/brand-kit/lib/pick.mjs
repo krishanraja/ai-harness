@@ -39,7 +39,7 @@ export function pick(css, { want, drop, skip }) {
   const walk = (source) => {
     const out = []
     for (const [head, body] of blocks(source)) {
-      if (/^@(media|supports)/.test(head)) {
+      if (/^@layer /.test(head)) { const inside = walk(body); if (inside) out.push(inside) } else if (/^@(media|supports|container)/.test(head)) {
         const inside = skipped?.test(head) ? '' : walk(body)
         if (inside) out.push(`${head}{${inside}}`)
       } else if (head.startsWith('@keyframes')) { if (wanted.test(head)) out.push(`${head}{${tight(body).trim()}}`) } else if (!head.startsWith('@')) {

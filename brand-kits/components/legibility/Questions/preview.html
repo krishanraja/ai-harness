@@ -1,0 +1,13 @@
+<!-- @dsCard group="Content" height=408 subtitle="A thick line opens each one" -->
+<style>
+.pad{padding-top:16px}
+</style>
+<div class="pad"><div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h(L.Questions, { items: [
+  { q: "What does the check cover?", a: "LegibilityBot requests your homepage and looks for markup in the HTML before scripts run." },
+  { q: "Does the homepage check respect robots.txt?", a: "Yes. We stop if the rules prohibit access or if we cannot verify them. We check the destination again after a redirect.", open: true },
+  { q: "Is there an API?", a: "Yes. Developers can look up individual products over REST or MCP." },
+  { q: "Will an AI assistant recommend my products?", a: "This check cannot predict that. A homepage can contain useful information about your business while individual product pages lack prices or stock details. Check those pages separately." }] }));
+</script></div>

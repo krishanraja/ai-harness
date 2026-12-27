@@ -1,0 +1,2016 @@
+{
+  "$note": "legibility.io, the black, white and gold look approved on 25 December 2026.",
+  "brand": "legibility",
+  "name": "Legibility",
+  "layout": "legibility.layout.mjs",
+  "repo": {
+    "name": "krishanraja/legibility",
+    "commit": "be0b65f7c3a89d0eea185e1e26f2399117dc42d2"
+  },
+  "is": {
+    "text": "Legibility checks what a machine can read on a website, and gives developers product facts with a score that says how sure it is.",
+    "says": {
+      "in": "README.md",
+      "text": "Legibility checks the structured markup in the first HTML a homepage sends."
+    }
+  },
+  "look": {
+    "status": "live",
+    "line": "It is the look of legibility.io. The four sign-in emails are the exception. Their new versions are ready in this kit, and the ones people receive today still have the old cream look."
+  },
+  "owner": "Mindmaker LLC",
+  "claude": "https://claude.ai/artifact/Q2P5zf1aQrwTdCeG86h27S",
+  "drive": "https://drive.google.com/drive/folders/1UdaAwXP4Dn41tKiCxUkL0_Yk_SL6Eg4U",
+  "oldGroups": {
+    "App icons": {
+      "drop": [
+        "favicon.svg",
+        "favicon-32x32.png",
+        "favicon-16x16.png",
+        "apple-touch-icon.png",
+        "icon-192.png",
+        "icon-512.png",
+        "icon-maskable-512.png"
+      ]
+    },
+    "Social": {
+      "drop": [
+        "og.png",
+        "og-answers.png"
+      ]
+    }
+  },
+  "wholeSizes": true,
+  "classPrefix": "lg-",
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "700px"
+  },
+  "words": {
+    "who": [
+      {
+        "text": "For the person who looks after a shop’s website and wants to know what a machine can read on it.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "The homepage is for a catalogue owner."
+        }
+      },
+      {
+        "text": "Also for developers who want a program to look up a product and get facts they can check.",
+        "says": {
+          "in": "src/routes/index.tsx",
+          "text": "Developers can look up individual products by URL, barcode or name."
+        }
+      }
+    ],
+    "voice": [
+      {
+        "text": "Write short, plain statements. Say what is true and stop.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Plain, editorial, declarative. Short sentences."
+        }
+      },
+      {
+        "text": "Say what was seen first, and what it may mean second.",
+        "says": {
+          "in": "src/content/reasons.ts",
+          "text": "State what the reader saw before offering a possible explanation."
+        }
+      },
+      {
+        "text": "Give the limit beside the claim. For example: “A match can still carry the wrong price.”",
+        "says": {
+          "in": "src/routes/index.tsx",
+          "text": "A match can still carry the wrong price."
+        }
+      },
+      {
+        "text": "A result is about one homepage. Never stretch it to the whole shop.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "A finding concerns the homepage only."
+        }
+      },
+      {
+        "text": "Use a full stop, a comma, brackets or a middle dot (·). Never use a long dash.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Use a period, a comma, parentheses, or a middle dot (·)."
+        }
+      },
+      {
+        "text": "Use British spelling: catalogue, organisation, colour.",
+        "says": {
+          "in": "src/lib/api/readability.ts",
+          "text": "Add or repair the JSON-LD for the organisation or page it describes."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Write the company as Legibility, with a capital. The address, legibility.io, and the letters of the logo are lower case."
+      }
+    ],
+    "logo": [
+      {
+        "text": "The logo is the mark, three bars standing on a base, with the word “legibility” beside it.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "the mark, three bars on a base with square ends"
+        }
+      },
+      {
+        "text": "Choose the file made for your ground. Never recolour a logo file.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Never recolour a logo file in CSS: draw a new file instead."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The mark may stand alone where the name is already in words nearby, and in a space too small for the word."
+      },
+      {
+        "text": "In the header of a web page the mark is 44 pixels tall, and 34 on a phone. In the footer it is 92.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "The header draws it 44px tall (34px on a phone), the footer 92px."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "On a slide 1280 wide, the mark is 46 tall at the left of the gold foot, with legibility.io beside it. The share card is built the same way."
+      }
+    ],
+    "barcode": [
+      {
+        "text": "It is a real barcode. Point a phone at it and it reads legibility.io.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "It is a real symbol: a scanner reads the text back."
+        }
+      },
+      {
+        "text": "Show it only for an address the piece is about. This file says legibility.io, so it belongs at the top of Legibility’s own pages, slides and cards.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Draw one only for an address the page is really about."
+        }
+      },
+      {
+        "text": "It is ink on white, always. Never recolour, animate, crop or cover it, and never turn it light on dark.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Bars are ink on white, always. Never recolour, animate, crop or overlap it, and never invert it for an ink band."
+        }
+      },
+      {
+        "text": "It may be made wider or lower to fit, because every bar changes together.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "It stretches to its box, and every bar stretches with it."
+        }
+      },
+      {
+        "text": "Scan it again after you change its size.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "After any change to its size or its container, decode it from a screenshot again."
+        }
+      }
+    ],
+    "colour": [
+      {
+        "text": "Gold is a ground under ink words, or words on ink. On white it is only 1.88 to 1, so it is never words or a thin line there.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "gold is never text or a thin line on white"
+        }
+      },
+      {
+        "text": "On gold every word is ink. On ink the words are white and the links are gold. Stone grey is for white only.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "On a gold band every word is ink. On an ink band text is white and links are gold."
+        }
+      }
+    ],
+    "type": [
+      {
+        "text": "Headlines are heavy, wide and set close. Everything else is the same typeface at its normal width.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Headlines are heavy and wide."
+        }
+      },
+      {
+        "text": "Sometype Mono is for code: a command, a key, a file name. Never for a label.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "for code only: a command, a key, a reason code, an identifier. Never a label."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The website sets headlines at weight 850, which only its own web font can do. In PowerPoint, Canva and Figma use Encode Sans Expanded ExtraBold, which is weight 800. The difference is very small."
+      }
+    ],
+    "layout": [
+      {
+        "text": "A page is a stack of bands that run the full width, in white, ink or gold.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "A page is a stack of full-width bands in white, ink or gold."
+        }
+      },
+      {
+        "text": "Corners are square. Lines that hold a page together are ink and 3 pixels thick.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Corners are square. Structure is drawn with 3px ink rules"
+        }
+      },
+      {
+        "text": "The headline comes first, then the reason on the left and the thing to do on the right.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "The reason sits on the left and the form on the right"
+        }
+      },
+      {
+        "text": "A column for reading is 696 pixels wide, about 75 letters to a line.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "is 43.5rem, about 75 characters"
+        }
+      }
+    ],
+    "pictures": [
+      {
+        "by": "kit",
+        "text": "There are no photographs and no illustrations. The barcode, one very large figure and rows of blocks do that work."
+      },
+      {
+        "text": "Blocks count something real. In the price list, one block is one thousand trusted reads.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "one ink block for every thousand trusted reads a plan includes"
+        }
+      },
+      {
+        "text": "Every figure must come from the product. Never round one up or invent one.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Every sample and every hero value must be reproducible against the live API."
+        }
+      }
+    ],
+    "motion": [
+      {
+        "by": "kit",
+        "text": "The site hardly moves. A button swaps its two colours when you point at it, and the plus beside a question turns into a cross."
+      },
+      {
+        "text": "The barcode never moves.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Never recolour, animate, crop or overlap it"
+        }
+      },
+      {
+        "text": "For anyone who has asked their device for less movement, all of it stops.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "@media (prefers-reduced-motion: reduce)"
+        }
+      }
+    ],
+    "components": [
+      {
+        "text": "A button is square, with a 3 pixel ink border. Pointed at, it swaps its fill and its words.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "square, 3px ink border, weight 750. Hover swaps fill and text."
+        }
+      },
+      {
+        "text": "Gold is for the one main action on a page. Every other button is ink or an outline.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "is for the one main action of a page"
+        }
+      },
+      {
+        "text": "A field and its button share one frame, side by side where they fit and stacked where they do not.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "The field and its action share one frame: side by side when the labels fit, stacked when they do not."
+        }
+      },
+      {
+        "text": "The keyboard ring is 3 pixels thick and stands 3 pixels away: ink on white and gold, gold on ink.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Keyboard focus is a 3px outline, ink on white and on gold, gold on an ink band."
+        }
+      },
+      {
+        "text": "A button that cannot be pressed turns flat grey with readable words. It is never a faded copy.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "never a faded copy of itself"
+        }
+      }
+    ],
+    "do": [
+      {
+        "by": "kit",
+        "text": "Start with the barcode or with one line of type. Never with both a picture and a line."
+      },
+      {
+        "by": "kit",
+        "text": "Choose the band first: white to read, ink to prove, gold to ask or to price."
+      },
+      {
+        "by": "kit",
+        "text": "Let one thing on a page be very large."
+      },
+      {
+        "by": "kit",
+        "text": "Line everything up on one left edge."
+      },
+      {
+        "by": "kit",
+        "text": "Say what you saw, then what to do about it."
+      },
+      {
+        "by": "kit",
+        "text": "Scan the barcode again after every change of size."
+      }
+    ],
+    "never": [
+      {
+        "text": "Rounded corners, shadows, gradients or glass.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "gradients, glass or shadows"
+        }
+      },
+      {
+        "text": "A small label in spaced capitals above a heading.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "small spaced-out capital labels above a heading"
+        }
+      },
+      {
+        "text": "A headline with half of it in italics or in a second colour.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "a headline with half of it in italic or a second colour"
+        }
+      },
+      {
+        "text": "Gold words on white, or grey words on gold or ink.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "gold is never text or a thin line on white, and grey is never used on gold or on ink"
+        }
+      },
+      {
+        "text": "A barcode that is recoloured, cropped, covered or moving.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "Never recolour, animate, crop or overlap it"
+        }
+      },
+      {
+        "text": "A customer, a logo or a figure that is not real.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "use a real customer logo or nothing"
+        }
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "site",
+        "name": "Site",
+        "from": {
+          "css": "src/styles.css",
+          "scope": ":root"
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "ink",
+        "usage": "Words, thick lines and buttons, and the ground of a band that proves something.",
+        "on": [
+          "white",
+          "gold",
+          "surface"
+        ]
+      },
+      {
+        "name": "white",
+        "usage": "The ground for reading, and words on ink.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--background"
+        },
+        "on": [
+          "ink",
+          "destructive"
+        ]
+      },
+      {
+        "name": "gold",
+        "usage": "The ground of a band that asks or gives a price, and of the one main button. On ink it is also a link, the keyboard ring and the giant figure. Never words or a thin line on white.",
+        "on": [
+          "ink"
+        ]
+      },
+      {
+        "name": "stone",
+        "usage": "Quieter words on white, such as a hint. Never on gold or ink.",
+        "on": [
+          "white",
+          "surface"
+        ]
+      },
+      {
+        "name": "surface",
+        "usage": "A quiet panel, code inside a sentence, and a button that cannot be pressed."
+      },
+      {
+        "name": "hairline",
+        "usage": "The 1 pixel line between two rows of a list or table. Every other line is ink."
+      },
+      {
+        "name": "destructive",
+        "usage": "An error or a refusal, on white.",
+        "on": [
+          "white"
+        ]
+      }
+    ]
+  },
+  "jobs": {
+    "ground": "white",
+    "text": "ink",
+    "quiet text": "stone",
+    "line": "hairline",
+    "main action": "gold",
+    "text on the main action": "ink",
+    "warning": "destructive"
+  },
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "Choose the band first. The rest follows from it."
+    },
+    "columns": {
+      "action": "Main button, inside a 3px ink border",
+      "link": "Link",
+      "ring": "Keyboard ring",
+      "rule": "Thick line",
+      "thin": "Thin line"
+    },
+    "jobs": [
+      {
+        "job": "White, to read",
+        "ground": "white",
+        "words": "ink",
+        "action": "gold",
+        "link": "ink",
+        "ring": "ink",
+        "rule": "ink 3px",
+        "thin": "hairline 1px"
+      },
+      {
+        "job": "Ink, to prove something",
+        "ground": "ink",
+        "words": "white",
+        "action": "gold",
+        "link": "gold",
+        "ring": "gold",
+        "rule": "white 3px"
+      },
+      {
+        "job": "Gold, to ask or to give a price",
+        "ground": "gold",
+        "words": "ink",
+        "action": "ink",
+        "link": "ink",
+        "ring": "ink",
+        "rule": "ink 3px"
+      }
+    ],
+    "then": "The keyboard ring is 3px thick and stands 3px away."
+  },
+  "type": {
+    "families": [
+      {
+        "key": "headline",
+        "name": "Headlines and figures",
+        "family": "Encode Sans Expanded",
+        "wide": "Encode Sans",
+        "stack": {
+          "css": "src/styles.css",
+          "scope": "@theme inline",
+          "var": "--font-display"
+        },
+        "usage": "Heavy, wide and set close. Never in italics, and never for a sentence of reading.",
+        "styles": [
+          {
+            "name": "band-headline",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 1200px) >> .headline-band",
+              "prop": "font-size"
+            },
+            "usage": "The one large line at the top of a gold or a white band. Keep it to three or four words.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "Product API plans."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".headline-band",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".headline-band",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "opening",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 1001px) >> .check-intro h1",
+              "prop": "font-size"
+            },
+            "usage": "The line that opens the homepage, under the barcode. One sentence, on two lines.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "See what a crawler can read on your homepage."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 1001px) >> .check-intro h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@media (max-width: 700px) >> h1",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "src/styles.css",
+                "scope": ".check-intro h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "page-title",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-size"
+            },
+            "usage": "The title of every other page.",
+            "sample": {
+              "in": "src/content/hubs.ts",
+              "text": "What stopped the read?"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@media (max-width: 700px) >> h1",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "section",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "h2",
+              "prop": "font-size"
+            },
+            "usage": "The heading of a section.",
+            "sample": {
+              "in": "src/routes/why.$reason.tsx",
+              "text": "The other findings"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@media (max-width: 700px) >> h2",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "question",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 1200px) >> .faq-list h3",
+              "prop": "font-size"
+            },
+            "usage": "A question in a list of questions.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "What does the check cover?"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".faq-list h3",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".faq-list h3",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "small-heading",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "h3",
+              "prop": "font-size"
+            },
+            "usage": "A heading inside a section.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "What a match tells you"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "h3",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@media (max-width: 700px) >> h3",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "price",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 701px) >> .figure",
+              "prop": "font-size"
+            },
+            "usage": "A price or a measured count.",
+            "sample": {
+              "in": "src/data/plans.json",
+              "text": "$29"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".figure",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".figure",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".figure",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "giant-figure",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 64rem) >> .method-fig",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "One figure that is the point of its band. Gold, on ink only, and once on a page.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "0.7"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".method-fig",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".method-fig",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".method-fig",
+              "prop": "letter-spacing"
+            },
+            "fontStretch": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "font-stretch"
+            },
+            "wordSpacing": {
+              "css": "src/styles.css",
+              "scope": "h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".method-fig",
+                "prop": "font-size"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "key": "text",
+        "name": "Everything else",
+        "family": "Encode Sans",
+        "stack": {
+          "css": "src/styles.css",
+          "scope": "@theme inline",
+          "var": "--font-sans"
+        },
+        "usage": "The same typeface at its normal width, for reading, buttons and labels.",
+        "styles": [
+          {
+            "name": "statement",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 701px) >> .api-lede",
+              "prop": "font-size"
+            },
+            "usage": "One or two sentences that carry a band by themselves.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "Read product data over REST or MCP. The response includes the method, observation time and extraction cost."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".api-lede",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".api-lede",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".api-lede",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".api-lede",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "lead",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 701px) >> .lede",
+              "prop": "font-size"
+            },
+            "usage": "The reason under a headline.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "A shop can look complete in a browser while a crawler misses the details."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".lede",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".lede",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".lede",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "reading",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-size"
+            },
+            "usage": "Everything that is read.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "An interrupted request or an unavailable robots.txt file can prevent a check. Try again before changing your site."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@media (max-width: 700px) >> body",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "field-label",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".check-label label",
+              "prop": "font-size"
+            },
+            "usage": "The name of a form field. It stays above the field while someone types.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "Your domain"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".check-label",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".check-label label",
+              "prop": "font-weight"
+            }
+          },
+          {
+            "name": "button",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@container check (min-width: 26rem) >> .check-joined button",
+              "prop": "font-size"
+            },
+            "usage": "The words on a button.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "Check homepage"
+            },
+            "lineHeight": {
+              "stated": "1",
+              "in": "src/routes/index.tsx",
+              "text": "1"
+            },
+            "fontWeight": {
+              "code": "src/components/ui/button.tsx",
+              "match": "font-\\[(750)\\]"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".check-joined button",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "label-line",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".label-line",
+              "prop": "font-size"
+            },
+            "usage": "A date, a count or a result beside a heading.",
+            "sample": {
+              "in": "src/lib/api/cohort.ts",
+              "text": "Markup found"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".label-line",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".label-line",
+              "prop": "font-weight"
+            }
+          },
+          {
+            "name": "small-print",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".small-print",
+              "prop": "font-size"
+            },
+            "usage": "Terms and notes. The smallest text on a page.",
+            "sample": {
+              "in": "src/routes/index.tsx",
+              "text": "LegibilityBot respects robots.txt. We save your result only when you ask."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".small-print",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            }
+          }
+        ]
+      },
+      {
+        "key": "code",
+        "name": "Code",
+        "family": "Sometype Mono",
+        "stack": {
+          "css": "src/styles.css",
+          "scope": "@theme inline",
+          "var": "--font-mono"
+        },
+        "usage": "For commands, keys and file names only.",
+        "styles": [
+          {
+            "name": "command",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 701px) >> .api-command",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "A command shown large, on ink.",
+            "sample": {
+              "in": "src/config/product.ts",
+              "text": "curl -X POST"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".api-command",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".api-command",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": ".api-command",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".api-command",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "code-block",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".code-block",
+              "prop": "font-size"
+            },
+            "usage": "A block of code in the documentation, on ink.",
+            "sample": {
+              "in": "src/config/product.ts",
+              "text": "LEGIBILITY_API_KEY"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".code-block",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": ".code-block",
+              "prop": "font-weight"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "page-margin",
+      "usage": "The space at the left and right of every band.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 701px) >> .wrap",
+        "prop": "padding-inline"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".wrap",
+        "prop": "padding-inline"
+      }
+    },
+    {
+      "name": "band-space",
+      "usage": "The space above and below what a band holds.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 701px) >> .band",
+        "prop": "padding-block"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".band",
+        "prop": "padding-block"
+      }
+    },
+    {
+      "name": "column-gap",
+      "usage": "The space between two columns.",
+      "value": {
+        "code": "src/styles.css",
+        "match": "gap: 1\\.75rem (3\\.5rem);"
+      }
+    },
+    {
+      "name": "page-width",
+      "usage": "The widest a page gets. On a wider screen the colour of a band still runs to the edge.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ".wrap",
+        "prop": "max-width"
+      }
+    },
+    {
+      "name": "reading-width",
+      "usage": "The widest a column of reading gets, about 75 letters to a line.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ".reading > :not(h1)",
+        "prop": "max-width"
+      }
+    },
+    {
+      "name": "thick-line",
+      "usage": "Every line that holds a page together, and the border of a button, a field and a frame.",
+      "value": {
+        "code": "src/styles.css",
+        "match": "\\.band-rule \\{\\s*border-top: (3px) solid"
+      }
+    },
+    {
+      "name": "field-height",
+      "usage": "The height of a field and of the button joined to it.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ".check-joined input",
+        "prop": "min-height"
+      }
+    },
+    {
+      "name": "tap",
+      "usage": "The least height of anything a finger presses.",
+      "value": {
+        "code": "src/styles.css",
+        "match": "\\.api-links a \\{[^}]*min-height: ([\\d.]+rem)"
+      }
+    },
+    {
+      "name": "block",
+      "usage": "The height of one block in a row that counts. The gap between blocks is 5px.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@container plans (min-width: 75rem) >> .plan-blocks i",
+        "prop": "height"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".plan-blocks i",
+        "prop": "height"
+      }
+    }
+  ],
+  "radius": [
+    {
+      "name": "corner",
+      "usage": "Every corner of everything is square.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ":root",
+        "var": "--radius"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Encode Sans Expanded",
+      "weight": "800",
+      "desktop": {
+        "drop": "EncodeSansExpanded-ExtraBold.ttf",
+        "sha256": "123230d356a1ef919bd57906f7ce3f3776bd87d08a61228e064e83f1c9f5e819",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKe7HhROjLsZBWTSrQGOHkZtWP7FJCt2c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      },
+      "web": {
+        "drop": "EncodeSansExpanded-ExtraBold.ttf",
+        "sha256": "123230d356a1ef919bd57906f7ce3f3776bd87d08a61228e064e83f1c9f5e819",
+        "origin": "The same file as the one to install, so that a design tool and a browser show the same headline"
+      }
+    },
+    {
+      "family": "Encode Sans Expanded",
+      "weight": "900",
+      "desktop": {
+        "drop": "EncodeSansExpanded-Black.ttf",
+        "sha256": "183f882da87991a3e4322a1a0fdffac44065f5a3af404f245d0cc0b5838ac6e6",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKe7HhROjLsZBWTSrQGMjkZtWP7FJCt2c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Encode Sans",
+      "weight": "400",
+      "desktop": {
+        "drop": "EncodeSans-Regular.ttf",
+        "sha256": "042f89aeec8d6535b26df82f8ba315d48c48b28e6043459a10f95cb5960d79a5",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKSbHhROjLsZBWTSrQGGHjZtWP7FJCt2c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Encode Sans",
+      "weight": "600",
+      "desktop": {
+        "drop": "EncodeSans-SemiBold.ttf",
+        "sha256": "959c5f135b1518785d7dfeb29024a980b3759862c4f7705be13ad291021ce3da",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKSbHhROjLsZBWTSrQGL_kZtWP7FJCt2c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Encode Sans",
+      "weight": "700",
+      "desktop": {
+        "drop": "EncodeSans-Bold.ttf",
+        "sha256": "baaefd71e48367e7f2f07b2f0746487641dc2397eed0dbedc5fd7590aa670a46",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKSbHhROjLsZBWTSrQGIbkZtWP7FJCt2c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Encode Sans",
+      "weight": "100 900",
+      "web": {
+        "npm": "@fontsource-variable/encode-sans@5.3.1",
+        "path": "files/encode-sans-latin-standard-normal.woff2",
+        "sha256": "43966cc67e7eeafa98ad472d0be2763c7a20f1c50ebd2f9a79ceec6ea4b29b48"
+      },
+      "noDesktop": "the ready-made files are the ones to install",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-EncodeSans.txt",
+          "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/encodesans/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Sometype Mono",
+      "weight": "400",
+      "desktop": {
+        "drop": "SometypeMono-Regular.ttf",
+        "sha256": "c4feb46689d5743cd3845ea545e50b63055fb304be15a337754b46945ba58e41",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/sometypemono/v4/70lGu745KGk_R3uxyq0WrROhAJiJsJ_eTWllpTAMGE9agQBbs7uG.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SometypeMono.txt",
+          "sha256": "495a16e8214dd38dec1b569224d3a740c8f646336877794c492638e3172e8e9c",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sometypemono/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Sometype Mono",
+      "weight": "500",
+      "desktop": {
+        "drop": "SometypeMono-Medium.ttf",
+        "sha256": "266be5d00b0477cc919275cad16b576e145d27f8dbed41fad663771f76e4eb3c",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/sometypemono/v4/70lGu745KGk_R3uxyq0WrROhAJiJsJ_eTWllpTA-GE9agQBbs7uG.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SometypeMono.txt",
+          "sha256": "495a16e8214dd38dec1b569224d3a740c8f646336877794c492638e3172e8e9c",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sometypemono/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Sometype Mono",
+      "weight": "400 700",
+      "web": {
+        "npm": "@fontsource-variable/sometype-mono@5.3.1",
+        "path": "files/sometype-mono-latin-wght-normal.woff2",
+        "sha256": "11564202ca0e283ed9af35f71caead725b4d3f7c90620c008e9198657665ce10"
+      },
+      "noDesktop": "the ready-made files are the ones to install",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SometypeMono.txt",
+          "sha256": "495a16e8214dd38dec1b569224d3a740c8f646336877794c492638e3172e8e9c",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sometypemono/OFL.txt"
+        }
+      }
+    }
+  ],
+  "marks": [
+    {
+      "thing": "lockup",
+      "title": "The logo",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo as wide as the base of the mark."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the logo narrower than 160 pixels on a screen or 35 millimetres in print. Below that, use the mark."
+      },
+      "variants": {
+        "on-light": {
+          "on": "white",
+          "png": {
+            "drop": "lockup-ink-2132w.png",
+            "sha256": "d0653e732dab7e8e12335512b1f7992d4672665fe3d096409eb56b3909a02fdc",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file. The mark is drawn from src/components/site/Mark.tsx, at the sizes the footer uses"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "png": {
+            "drop": "lockup-white-2132w.png",
+            "sha256": "7d999205105d3f897ee98cd0daeeff24b0a26270459a118711d0f35942a3ef00",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file. The mark is drawn from src/components/site/Mark.tsx, at the sizes the footer uses"
+          },
+          "proposed": true
+        },
+        "black": {
+          "png": {
+            "drop": "lockup-black-2132w.png",
+            "sha256": "7430fbb9e6cafa1581bcb02885c090fe917056febaee01e13c258ca0ff9fdbe8",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file. The mark is drawn from src/components/site/Mark.tsx, at the sizes the footer uses"
+          },
+          "proposed": true
+        },
+        "white": {
+          "png": {
+            "drop": "lockup-white-2132w.png",
+            "sha256": "7d999205105d3f897ee98cd0daeeff24b0a26270459a118711d0f35942a3ef00",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file. The mark is drawn from src/components/site/Mark.tsx, at the sizes the footer uses"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "mark",
+      "title": "The mark",
+      "kind": "icon",
+      "from": {
+        "viewBox": {
+          "code": "src/components/site/Mark.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "rect",
+            "fill": "currentColor",
+            "x": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"(\\d+)\" y=\"14\" width=\"6\" height=\"32\""
+            },
+            "y": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"3\" y=\"(\\d+)\" width=\"6\" height=\"32\""
+            },
+            "width": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"3\" y=\"14\" width=\"(\\d+)\" height=\"32\""
+            },
+            "height": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"3\" y=\"14\" width=\"6\" height=\"(\\d+)\""
+            }
+          },
+          {
+            "tag": "rect",
+            "fill": "currentColor",
+            "x": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"(\\d+)\" y=\"0\" width=\"6\" height=\"46\""
+            },
+            "y": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"14\" y=\"(\\d+)\" width=\"6\" height=\"46\""
+            },
+            "width": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"14\" y=\"0\" width=\"(\\d+)\" height=\"46\""
+            },
+            "height": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"14\" y=\"0\" width=\"6\" height=\"(\\d+)\""
+            }
+          },
+          {
+            "tag": "rect",
+            "fill": "currentColor",
+            "x": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"(\\d+)\" y=\"8\" width=\"6\" height=\"38\""
+            },
+            "y": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"25\" y=\"(\\d+)\" width=\"6\" height=\"38\""
+            },
+            "width": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"25\" y=\"8\" width=\"(\\d+)\" height=\"38\""
+            },
+            "height": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"25\" y=\"8\" width=\"6\" height=\"(\\d+)\""
+            }
+          },
+          {
+            "tag": "rect",
+            "fill": "currentColor",
+            "x": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"(\\d+)\" y=\"50\" width=\"34\" height=\"6\""
+            },
+            "y": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"0\" y=\"(\\d+)\" width=\"34\" height=\"6\""
+            },
+            "width": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"0\" y=\"50\" width=\"(\\d+)\" height=\"6\""
+            },
+            "height": {
+              "code": "src/components/site/Mark.tsx",
+              "match": "<rect x=\"0\" y=\"50\" width=\"34\" height=\"(\\d+)\""
+            }
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark as wide as two of its bars."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Draw the mark at least 24 pixels tall. For a browser tab use the icon files, which are drawn to stay sharp at 16."
+      },
+      "variants": {
+        "on-light": {
+          "on": "white",
+          "paint": {
+            "currentColor": "ink"
+          },
+          "usedIn": {
+            "in": "src/components/site/SiteFooter.tsx",
+            "has": "<Mark"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "paint": {
+            "currentColor": "white"
+          },
+          "proposed": true
+        },
+        "on-colour-gold": {
+          "on": "gold",
+          "paint": {
+            "currentColor": "ink"
+          },
+          "usedIn": {
+            "in": "scripts/build-brand-assets.ts",
+            "has": "GOLD"
+          }
+        },
+        "black": {
+          "proposed": true
+        },
+        "white": {
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "wordmark",
+      "title": "The wordmark",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the wordmark as tall as its letter e."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the wordmark narrower than 120 pixels on a screen or 25 millimetres in print."
+      },
+      "variants": {
+        "on-light": {
+          "on": "white",
+          "png": [
+            {
+              "drop": "wordmark-ink-1715w.png",
+              "sha256": "9a5d722b12b50c4be7b81fb87c9fcb33802911e5fe2a3e4169395ac4d9440652",
+              "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file"
+            },
+            "src/assets/legibility-wordmark-black.png"
+          ]
+        },
+        "on-dark": {
+          "on": "ink",
+          "png": {
+            "drop": "wordmark-white-1715w.png",
+            "sha256": "029328129fab2562bc50bf1337eb483d9ecdeaa0fefaa625ca701277ef5993dd",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file"
+          },
+          "proposed": true
+        },
+        "black": {
+          "png": {
+            "drop": "wordmark-black-1715w.png",
+            "sha256": "898b1e3ed4e732fff75f177246f59e71cbc1fed6fefbc5b7cbd6bfd69a82694a",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file"
+          },
+          "proposed": true
+        },
+        "white": {
+          "png": {
+            "drop": "wordmark-white-1715w.png",
+            "sha256": "029328129fab2562bc50bf1337eb483d9ecdeaa0fefaa625ca701277ef5993dd",
+            "origin": "The alpha channel of the wordmark master, src/assets/legibility-wordmark-new.png.png, filled with one colour and not resized, by make-wordmarks.py beside this file"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "barcode",
+      "title": "The barcode",
+      "kind": "wide",
+      "widths": [
+        2376,
+        1188
+      ],
+      "only": "it is ink on white, always. In other colours, or turned light on dark, a scanner may not read it",
+      "from": {
+        "barcode": {
+          "text": "legibility.io",
+          "patterns": {
+            "code": "src/lib/code128.ts",
+            "match": "\"([1-4]{6})\""
+          },
+          "stop": {
+            "code": "src/lib/code128.ts",
+            "match": "\"(2331112)\""
+          },
+          "start": {
+            "code": "src/lib/code128.ts",
+            "match": "START_B = (104)"
+          },
+          "quiet": {
+            "code": "src/components/site/Barcode.tsx",
+            "match": "QUIET = (\\d+);"
+          },
+          "tall": 38
+        }
+      },
+      "clearSpace": {
+        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
+        }
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+      },
+      "variants": {
+        "on-light": {
+          "on": "white",
+          "paint": {
+            "currentColor": "ink"
+          },
+          "usedIn": {
+            "in": "src/components/site/Barcode.tsx",
+            "has": "fill=\"#0B0B0B\""
+          }
+        }
+      }
+    },
+    {
+      "thing": "barcode-letters",
+      "title": "The barcode with its address",
+      "kind": "wide",
+      "widths": [
+        2376,
+        1188
+      ],
+      "only": true,
+      "from": {
+        "barcode": {
+          "text": "legibility.io",
+          "patterns": {
+            "code": "src/lib/code128.ts",
+            "match": "\"([1-4]{6})\""
+          },
+          "stop": {
+            "code": "src/lib/code128.ts",
+            "match": "\"(2331112)\""
+          },
+          "start": {
+            "code": "src/lib/code128.ts",
+            "match": "START_B = (104)"
+          },
+          "quiet": {
+            "code": "src/components/site/Barcode.tsx",
+            "match": "QUIET = (\\d+);"
+          },
+          "tall": 38,
+          "letters": {
+            "font": {
+              "drop": "EncodeSans-SemiBold.ttf",
+              "sha256": "959c5f135b1518785d7dfeb29024a980b3759862c4f7705be13ad291021ce3da",
+              "origin": "The ready-made file Google Fonts gives out"
+            },
+            "size": 6,
+            "gap": 2
+          }
+        }
+      },
+      "clearSpace": {
+        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "says": {
+          "in": "docs-internal/design.md",
+          "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
+        }
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+      },
+      "variants": {
+        "on-light": {
+          "on": "white",
+          "paint": {
+            "currentColor": "ink"
+          },
+          "usedIn": {
+            "in": "src/routes/index.tsx",
+            "has": "letters"
+          }
+        }
+      }
+    }
+  ],
+  "smallest": {
+    "by": "kit",
+    "text": "One rule for small sizes: the logo down to 160 pixels wide, the mark down to 24 pixels tall, and the icon files below that."
+  },
+  "icons": [
+    {
+      "file": "public/favicon.svg",
+      "use": "A browser tab"
+    },
+    {
+      "file": "public/favicon.ico",
+      "use": "A browser tab, on older browsers"
+    },
+    {
+      "file": "public/favicon-16x16.png",
+      "use": "The code of a website"
+    },
+    {
+      "file": "public/favicon-32x32.png",
+      "use": "The code of a website"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "use": "The home screen of an iPhone or iPad"
+    },
+    {
+      "file": "public/icon-192.png",
+      "use": "The home screen of an Android phone"
+    },
+    {
+      "file": "public/icon-512.png",
+      "use": "An app store or a large tile"
+    },
+    {
+      "file": "public/icon-maskable-512.png",
+      "use": "Android, where the phone cuts the shape"
+    }
+  ],
+  "channel": [
+    {
+      "name": "share-card-1200x630",
+      "file": "public/og.png",
+      "where": "The picture beside a shared link to legibility.io",
+      "status": "live"
+    },
+    {
+      "name": "share-card-answers-1200x630",
+      "file": "public/og-answers.png",
+      "where": "The picture beside a shared link to the answers pages",
+      "status": "live"
+    },
+    {
+      "name": "profile-picture-1080",
+      "where": "The profile picture on any network, once Legibility has an account there"
+    },
+    {
+      "name": "linkedin-company-banner-1128x191",
+      "where": "The top of a LinkedIn company page, once Legibility has one"
+    },
+    {
+      "name": "x-header-1500x500",
+      "where": "The top of an X profile, once Legibility has one"
+    },
+    {
+      "name": "github-card-1280x640",
+      "where": "The picture beside a shared link to the code on GitHub"
+    }
+  ],
+  "bios": [
+    {
+      "where": "The line under the name, on any profile",
+      "limit": 120,
+      "in": "src/components/site/SiteFooter.tsx",
+      "text": "Whether a machine can read a website, and why when it cannot."
+    },
+    {
+      "where": "X, GitHub and any short description",
+      "limit": 160,
+      "by": "kit",
+      "text": "Can a machine read your website? Check what a crawler can read on your homepage, see the evidence and find out what to change. Free, at legibility.io"
+    },
+    {
+      "where": "LinkedIn, and the foot of a press note",
+      "by": "kit",
+      "text": "Legibility checks what a machine can read on a website. The free check looks at one homepage before its scripts run, shows the evidence and says what to change. Developers can look up a product by address, barcode or name and get its facts with a score that says how sure the match is. Legibility is a Mindmaker LLC company."
+    }
+  ],
+  "templates": [
+    {
+      "name": "deck",
+      "title": "A short deck, in seven slides",
+      "called": "Legibility: a short deck"
+    },
+    {
+      "name": "one-pager",
+      "title": "One page about the homepage check and the product data",
+      "called": "Legibility: one page"
+    },
+    {
+      "name": "result-card-1080x1080",
+      "title": "A square post that shows the result of one check",
+      "called": "Legibility: the result of one check"
+    },
+    {
+      "name": "finding-card-1080x1350",
+      "title": "A tall post that explains one finding",
+      "called": "Legibility: one finding explained"
+    }
+  ],
+  "email": [
+    {
+      "name": "sign-in",
+      "title": "The sign-in link email. Subject: Your Legibility sign-in link",
+      "file": "supabase/templates/magic-link.html",
+      "live": false,
+      "status": "approved"
+    },
+    {
+      "name": "confirm-account",
+      "title": "The email that confirms a new account. Subject: Confirm your Legibility account",
+      "file": "supabase/templates/confirmation.html",
+      "live": false,
+      "status": "approved"
+    },
+    {
+      "name": "reset-access",
+      "title": "The email that resets access. Subject: Reset your Legibility access",
+      "file": "supabase/templates/recovery.html",
+      "live": false,
+      "status": "approved"
+    },
+    {
+      "name": "change-address",
+      "title": "The email that confirms a new address. Subject: Confirm your new Legibility email",
+      "file": "supabase/templates/email-change.html",
+      "live": false,
+      "status": "approved"
+    },
+    {
+      "name": "email-logo-413x112",
+      "title": "The logo at the top of an email. The new emails load it from legibility.io, so nobody has to attach it",
+      "file": "public/email/legibility-logo-black.png",
+      "live": true
+    }
+  ],
+  "none": {
+    "Imagery": "the brand uses no photographs and no illustrations",
+    "Music": "the brand has no music"
+  },
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/legibility-lockup-on-light-2132w.png` on white or gold, `logos/legibility-lockup-on-dark-2132w.png` on ink (proposed)."
+    },
+    {
+      "job": "A space too small for the logo",
+      "text": "`logos/legibility-mark-on-light.svg`, or `icons/icon-192.png` for a tile."
+    },
+    {
+      "job": "The barcode",
+      "text": "`logos/legibility-barcode-letters-on-light.svg`, or the PNG beside it for PowerPoint and Canva. It reads legibility.io. Scan it again after you change its size."
+    },
+    {
+      "job": "A deck, or one page to send",
+      "text": "`Templates/legibility-deck.pptx` and `Templates/legibility-one-pager.pptx` (proposed)."
+    },
+    {
+      "job": "A post",
+      "text": "`Templates/legibility-result-card-1080x1080.pptx` for the result of a check and `Templates/legibility-finding-card-1080x1350.pptx` to explain a finding (proposed)."
+    },
+    {
+      "job": "A profile",
+      "text": "`Channel art/`. The profile pictures and banners are proposed. The words are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "The sign-in emails",
+      "text": "`Email/`. They are not live yet. Changing the live ones needs Krish’s yes."
+    },
+    {
+      "job": "Colours and sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` for code."
+    }
+  ],
+  "questions": [
+    "May the proposed files listed above be used? The white logos are new. The old library had only black ones for this look.",
+    "May the four hosted sign-in emails be switched to the new files in `Email/`? People still receive the old cream ones."
+  ],
+  "retired": [
+    "The cream, navy and serif look called Editorial Warm, and everything in the folder `00_Brand-Assets`. Its email files are the exception: they are what people receive until the hosted emails are switched."
+  ],
+  "leftOut": [
+    {
+      "what": "The logos of the shops in the weekly index",
+      "why": "They belong to those shops.",
+      "manifestOnly": true
+    }
+  ],
+  "notes": [
+    "Encode Sans is a reserved font name. No file in this kit was cut or converted from it: the desktop files are the ones Google Fonts gives out, and the web file is the one the site uses.",
+    "The website sets headlines at weight 850 and width 125%, which only its web file can do. The ready-made wide file is weight 800."
+  ]
+}

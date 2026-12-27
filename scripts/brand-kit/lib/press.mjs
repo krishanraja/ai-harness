@@ -89,11 +89,11 @@ export function trimmed(pdf, wide, high) {
   return out.slice(0, table) + out.slice(table).replace(/^(\d{10}) (\d{5}) n/gm, (_, at, gen) => `${String(now(at)).padStart(10, '0')} ${gen} n`).replace(/startxref\n(\d+)/, (_, at) => `startxref\n${now(at)}`)
 }
 
-/** Runs inside the page. Turns every straight quote in the words, block by block, so a quote that opens in one element closes in the next. */
+/** Runs inside the page. Turns every straight quote in the words, but not in a <pre>, where a command must stay as typed, block by block, so a quote that opens in one element closes in the next. */
 function turn(source) {
   const curly = new Function(`return ${source}`)(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), blocks = new Map()
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    if (n.parentElement.closest('style, script')) continue
+    if (n.parentElement.closest('style, script, pre')) continue
     let b = n.parentElement
     while (b.parentElement && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement
     blocks.set(b, [...(blocks.get(b) ?? []), n])
@@ -125,7 +125,7 @@ function audit({ faces = [], least = 13, must = [] }) {
       else if (own.length && !own.some((f) => heavy >= f.low && heavy <= f.high && f.style === (css.fontStyle === 'italic' ? 'italic' : 'normal'))) say(`${where}, asks for ${face} at ${heavy}${css.fontStyle === 'italic' ? ' italic' : ''}, which the kit has no file for, so the browser would fake it`, el)
       if (size < least) say(`${where}, ${size}px is under ${least}px`, el)
       if (css.textTransform === 'uppercase' && size < 20) say(`${where}, tiny capital label`, el)
-      if (/["']/.test(node.data)) say(`${where}, a straight quote`, el)
+      if (/["']/.test(node.data) && !el.closest('pre')) say(`${where}, a straight quote`, el)
       if (/[\u2013\u2014]/.test(node.data)) say(`${where}, a dash that should be a comma, a colon or a full stop`, el)
       let under = null
       for (let a = el; a && !under; a = a.parentElement) { const s = getComputedStyle(a); if (s.backgroundImage !== 'none' || a.dataset.over) break; const c = rgba(s.backgroundColor); if (c[3] > 0.99) under = c }
