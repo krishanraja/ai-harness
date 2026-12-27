@@ -1,4 +1,2 @@
-html,body{margin:0;background:var(--ground);color:var(--ink)}
-body{font:480 18px/1.4 var(--font-text);-webkit-font-smoothing:antialiased}
-p,h1,h2,h3{margin:0}p{text-wrap:pretty}.pad{padding:32px 40px}.q{color:var(--ink-2)}
-@media(max-width:700px){body{font-size:17px}.pad{padding:24px 18px}}
+.pad{padding:32px 40px}.q{color:var(--ink-2)}
+@media(max-width:700px){.pad{padding:24px 18px}}

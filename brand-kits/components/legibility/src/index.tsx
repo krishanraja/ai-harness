@@ -36,7 +36,7 @@ const fit = (value) => Math.min(1, 1.74 / ([...String(value)].reduce((sum, c) =>
 
 export function Figure({ value, title, children }) {
   return (
-    <div className="method">
+    <div className="method lg-piece">
       <div aria-hidden className="method-fig">{fit(value) < 1 ? <span style={{ display: "block", fontSize: `${fit(value).toFixed(3)}em` }}>{value}</span> : value}</div>
       <div className="method-side"><h2>{title}</h2>{children}</div>
     </div>
@@ -46,7 +46,7 @@ export function Figure({ value, title, children }) {
 export function Field({ label, hint, error, id, ...rest }) {
   const own = React.useId(), at = id || own;
   return (
-    <div>
+    <div className="lg-piece">
       <label className="lg-field-label" htmlFor={at}>{label}</label>
       <input id={at} className="lg-field" aria-invalid={error ? true : undefined} aria-describedby={error || hint ? `${at}-note` : undefined} {...rest} />
       {error ? <p id={`${at}-note`} role="alert" className="lg-hint lg-error">{error}</p> : hint ? <p id={`${at}-note`} className="lg-hint">{hint}</p> : null}
@@ -57,7 +57,7 @@ export function Field({ label, hint, error, id, ...rest }) {
 export function CheckForm({ label = "Your domain", hint = "Free. No sign-in needed.", placeholder = "yourbrand.com", action = "Check homepage", working = "Reading…", busy = false, error, defaultValue, onCheck, children }) {
   const at = React.useId();
   return (
-    <div>
+    <div className="lg-piece">
       <div className="check-label"><label htmlFor={at}>{label}</label><span id={`${at}-terms`}>{hint}</span></div>
       <div className="check-joined">
         <form aria-busy={busy} onSubmit={(e) => { e.preventDefault(); if (onCheck) onCheck(new FormData(e.currentTarget).get("address")); }}>
@@ -73,7 +73,7 @@ export function CheckForm({ label = "Your domain", hint = "Free. No sign-in need
 
 export function ResultCard({ host, checked, headline, guidance, evidence, verdict, method, next, barcode = true }) {
   return (
-    <div className="result-card">
+    <div className="result-card lg-piece">
       {barcode ? <Barcode text={host} className="barcode-result" decorative /> : null}
       <div className="result-meta"><span>{host}</span><span>{checked}</span></div>
       <h2>{headline}</h2>
@@ -87,10 +87,10 @@ export function ResultCard({ host, checked, headline, guidance, evidence, verdic
 }
 
 export function Facts({ facts }) {
-  return <dl className="rows facts">{facts.map(([name, what]) => <div key={name}><dt>{name}</dt><dd>{what}</dd></div>)}</dl>;
+  return <dl className="rows facts lg-piece">{facts.map(([name, what]) => <div key={name}><dt>{name}</dt><dd>{what}</dd></div>)}</dl>;
 }
 
-export function Rows({ children }) { return <ul className="rows">{children}</ul>; }
+export function Rows({ children }) { return <ul className="rows lg-piece">{children}</ul>; }
 export function Row({ title, aside, href, children }) {
   return (
     <li>
@@ -103,10 +103,10 @@ export function Row({ title, aside, href, children }) {
 }
 
 export function Questions({ items }) {
-  return <div className="faq-list">{items.map(({ q, a, open }) => <details key={q} open={open}><summary><h3>{q}</h3><Plus /></summary><p>{a}</p></details>)}</div>;
+  return <div className="faq-list lg-piece">{items.map(({ q, a, open }) => <details key={q} open={open}><summary><h3>{q}</h3><Plus /></summary><p>{a}</p></details>)}</div>;
 }
 
-export function Plans({ children }) { return <div className="plan-rows">{children}</div>; }
+export function Plans({ children }) { return <div className="plan-rows lg-piece">{children}</div>; }
 export function Plan({ name, price, includes = [], thousands = 1, action, variant = "outline", onAct }) {
   return (
     <div className="plan-row">
@@ -120,13 +120,13 @@ export function Plan({ name, price, includes = [], thousands = 1, action, varian
 }
 
 export function CodeBlock({ children, label = "Command", large = false }) {
-  return <pre role="group" aria-label={label} tabIndex={0} className={large ? "api-command" : "code-block command"}>{children}</pre>;
+  return <pre role="group" aria-label={label} tabIndex={0} className={large ? "api-command lg-piece" : "code-block command lg-piece"}>{children}</pre>;
 }
 
 export function Notice({ tone = "note", title, children }) {
   const wrong = tone === "error";
   return (
-    <div role={wrong ? "alert" : "status"} style={{ borderTop: `3px solid var(--${wrong ? "destructive" : "ink"})`, paddingTop: "1rem", maxWidth: "43.5rem" }}>
+    <div role={wrong ? "alert" : "status"} className="lg-piece" style={{ borderTop: `3px solid var(--${wrong ? "destructive" : "ink"})`, paddingTop: "1rem", maxWidth: "43.5rem" }}>
       <p className={wrong ? "lg-error" : undefined} style={{ fontWeight: 650 }}>{title}</p>{children ? <div style={{ marginTop: ".375rem" }}>{children}</div> : null}
     </div>
   );

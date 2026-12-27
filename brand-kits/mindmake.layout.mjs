@@ -451,11 +451,11 @@ const YOUR = [2.658, 1.72]
 const bannerSlides = (n) => (k) => {
   const { width, height, cover } = BANNERS[n], b = LINED[n], ink = k.hex('hs-ink'), [lx, ly, size] = b.line, big = height > 300, last = ly + (b.rows.length - 1) * size
   const boxes = [photo(k, 'archive-engine', b.film[0], 0, b.film[1], height, b.film[2], b.film[3]), { x: 0, y: 0, w: width, h: height, name: 'Fade', fade: b.fade.map(([at, a]) => [at, ink, a]) }, { ...logo(k, 'on-dark', ...b.logo), name: 'Logo' },
-    { ...head(k, lx, ly, big ? 560 : 520, b.rows.length * size + 8, b.rows.join('\n').replace(/\*/g, ''), size, 1, 'hs-cream'), letters: -0.045 }, pen(k, lx + YOUR[0] * size, last + size * 0.73, YOUR[1] * size, size * 0.3)]
+    { ...head(k, lx, ly, big ? 560 : 520, b.rows.length * size, b.rows.join('\n').replace(/\*/g, ''), size, 1, 'hs-cream'), letters: -0.045, anchor: 'bottom', rows: b.rows.length }, pen(k, lx + YOUR[0] * size, last + size * 0.73, YOUR[1] * size, size * 0.3)]
   const [x, y, d, round] = cover
   return { width, height, slides: [
-    { ground: ink, boxes },
-    { ground: ink, boxes: [...boxes, { x, y, w: d, h: d, guide: k.hex('hs-mint'), round, name: 'Guide: the profile picture covers this' }, box(k, x + (round ? 90 : 16), y + (big ? 96 : 20), d - (round ? 180 : 32), big ? 100 : 60, big ? 'The profile picture covers\nthis on a phone. Keep words\nand the logo out of it.' : 'The logo covers this.\nKeep words out.', big ? 24 : 18, 1.3, 'hs-cream', serif)] },
+    { ground: ink, notes: 'Keep the same number of lines. Move the pen stroke under the one phrase that matters, or delete it.', boxes },
+    { ground: ink, notes: 'A guide to look at. Save the slide before this one, never this one.', boxes: [...boxes, { x, y, w: d, h: d, guide: k.hex('hs-mint'), round, name: 'Guide: the profile picture covers this' }, box(k, x + (round ? 90 : 16), y + (big ? 96 : 20), d - (round ? 180 : 32), big ? 100 : 60, big ? 'The profile picture covers\nthis on a phone. Keep words\nand the logo out of it.' : 'The logo covers this.\nKeep words out.', big ? 24 : 18, 1.3, 'hs-cream', serif)] },
   ] }
 }
 const slides = {

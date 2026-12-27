@@ -4,9 +4,9 @@ const HEADLINES = ['The person with the treats deserves a gift.', 'Every greetin
 const SECONDS = ['The old him couldn’t come to the phone.', 'Some of us won’t be silenced.', 'He’s going for four.']
 const NOTES = ['I play it cool when you get home for two whole seconds, a personal best. I ride in the car like a very important passenger with no destination.', 'I follow you everywhere.', 'I wait at the door all day because someone has to supervise it. I nap next to you to make sure you’re doing it right.']
 const GONE = [/loves you too/]
-const card = (template, slide, title, two, some, size, small) => HEADLINES.map((t, i) => ({ template, slide, says: `the headline “${t}”`, gone: GONE, do: [
-  { box: title, told: /headline/i, what: 'the headline', to: () => (t.length > 24 ? { text: broken(t), size: t.length > 36 ? size : some } : { text: broken(t) }) },
-  ...(two ? [{ box: two, told: /burgundy line/i, what: 'the burgundy line', to: () => (SECONDS[i % 3].length > 29 ? { text: SECONDS[i % 3], size: small } : { text: SECONDS[i % 3] }) }] : []),
+/** Every headline at the smallest size its note offers, and its burgundy line at the smaller one. */
+const card = (template, slide, title, two, size, small) => HEADLINES.map((t, i) => ({ template, slide, says: `the headline “${t}”`, gone: GONE, do: [
+  { box: title, told: /headline/i, what: 'the headline', to: () => ({ text: broken(t), size }) }, ...(two ? [{ box: two, told: /burgundy line/i, what: 'the burgundy line', to: () => ({ text: SECONDS[i % 3], size: small }) }] : []),
 ] }))
 /** Two lines of about the same length, the way the note asks a person to break them. */
 const broken = (t) => { const w = t.split(' '); let best = [Infinity]; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), d = Math.max(a.length, b.length); if (d < best[0]) best = [d, `${a}\n${b}`] } return best[1] }
@@ -14,12 +14,12 @@ const broken = (t) => { const w = t.split(' '); let best = [Infinity]; for (let 
 export default {
   first: ['9E1A45', '8A4A2B'],
   slides: [
-    ...card('social-card-1080x1350', 1, /^Your dog\nloves/, /^Terrible/, 66, 54, 36),
-    ...HEADLINES.map((t) => ({ template: 'end-card-1080x1920', slide: 1, says: `the headline “${t}”`, gone: [/gift for you/], do: [{ box: /^Your dog’s\ngift/, told: /headline/i, what: 'the headline', to: () => (t.length > 24 ? { text: broken(t), size: t.length > 36 ? 54 : 65 } : { text: broken(t) }) }] })),
-    ...card('deck', 1, /^Your dog\nloves/, /^Terrible/, 69, 57, 31),
-    ...card('one-pager', 1, /^Your dog\nloves/, /^Terrible/, 76, 63, 38),
-    ...card('share-card-1200x630', 1, /^Your dog\nloves/, /^Terrible/, 47, 39, 21),
-    ...card('facebook-cover-1640x856', 1, /^Your dog\nloves/, /^Terrible/, 64, 51, 29),
+    ...card('social-card-1080x1350', 1, /^Your dog\nloves/, /^Terrible/, 44, 38),
+    ...HEADLINES.map((t) => ({ template: 'end-card-1080x1920', slide: 1, says: `the headline “${t}”`, gone: [/gift for you/], do: [{ box: /^Your dog’s\ngift/, told: /headline/i, what: 'the headline', to: () => ({ text: broken(t), size: 44 }) }] })),
+    ...card('deck', 1, /^Your dog\nloves/, /^Terrible/, 46, 34),
+    ...card('one-pager', 1, /^Your dog\nloves/, /^Terrible/, 50, 40),
+    ...card('share-card-1200x630', 1, /^Your dog\nloves/, /^Terrible/, 32, 24),
+    ...card('facebook-cover-1640x856', 1, /^Your dog\nloves/, /^Terrible/, 42, 32),
     ...NOTES.map((t, i) => ({ template: 'deck', slide: 4, says: `the note “${t.slice(0, 24)}”`, gone: [/Maple/], do: [{ box: /^I wait by the door/, told: /note/i, what: 'the note', text: t }, { box: /^Love, Maple/, told: /name/i, what: 'the name', text: `Love, ${['Princess Daisy', 'Bo', 'Sir Barksalot'][i]}` }] })),
   ],
   known: [
@@ -42,6 +42,7 @@ export default {
       { says: 'The chat', of: h('div', pad, h('div', { className: 'hsk-chat' }, h(H.ReplyBubble, null, 'What is Princess Daisy to you?'), h(H.ReplyBubble, { from: 'customer' }, 'There on hard days, and the boss of the house on all the other ones.'), h(H.ReplyBubble, { from: 'customer' }, 'Yes'))) },
       ...heads.map((t) => ({ says: `SocialCard “${t}”`, of: h('div', { style: { width: 320, maxWidth: '100%' } }, h(H.SocialCard, { headline: t, second: 'The old him couldn’t come to the phone.', ...pic })) })),
       ...heads.map((t) => ({ says: `EndCard “${t}”`, of: h('div', { style: { width: 320, maxWidth: '100%' } }, h(H.EndCard, { headline: t, ...pic })) })),
+      { says: 'EndCard once the shop is open', of: h('div', { style: { width: 320, maxWidth: '100%' } }, h(H.EndCard, { headline: heads[2], call: 'Link in bio', ...pic })) },
       { says: 'On burgundy', of: h('div', { className: 'hs-on-stamp' }, h('div', pad, h('div', { className: 'hs-stack' }, h(H.Headline, { second: 'The old him couldn’t come to the phone.' }, heads[1]), h('p', null, 'One photo is enough. ', h(H.Link, { href: '#' }, 'How it works')), h('div', null, h(H.Button, { label: 'Make one for my dog', variant: 'cream' }))))) },
     ]
   },

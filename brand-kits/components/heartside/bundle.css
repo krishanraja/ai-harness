@@ -5,6 +5,7 @@
 .hs-root{--step-edge:{{aside The steps of making a gift: outline}};--step-edge-strong:{{aside The steps of making a gift: outline-strong}};--step-chosen:{{aside The steps of making a gift: accent-tint}};--step-help:{{aside The steps of making a gift: help}};--step-label:{{aside The steps of making a gift: label}};--ring:var(--hs-ink);--ground:var(--hs-cream)}
 
 /* The page: its ground, its words and its size on every screen. */
+:where(body){margin:0;background:var(--hs-cream)}
 .hs-root{background:var(--ground);color:var(--hs-ink);font-family:var(--font-text);font-size:16px;line-height:24px;font-weight:400;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 .hs-root,.hs-root *,.hs-root ::before,.hs-root ::after{box-sizing:border-box}
 .hs-root :where(h1,h2,h3,p,ul,ol,figure){margin:0;padding:0}
@@ -24,18 +25,20 @@
 .hs-side{display:grid;gap:var(--hs-gap-lg);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start}
 
 /* The keyboard ring. */
-.hs-root :where(a,button,input):focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.hs-root :where(a,button,input):focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 
 /* Headline */
 .hsk-head h1,.hsk-head h2,.hsk-head h3{text-wrap:balance}
 .hsk-head__two{margin-top:calc(var(--hs-gap-md) + 4px);color:var(--hs-stamp);text-wrap:balance}
 .hs-on-stamp .hsk-head__two{color:inherit}
+/* What follows a headline starts clear of its tails. In a stack the gap does that already. */
+:where(:not(.hs-stack)) > .hsk-head + :where(*){margin-top:var(--hs-gap-md)}
 /* Under a small headline the second line is never the bigger of the two. */
 .hs-root .hs-gift-name+.hsk-head__two{font-size:20px}
 
 /* Button */
-.hsk-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--hs-gap-sm);max-width:100%;min-height:var(--hs-button);padding:8px 24px;border:0;border-radius:var(--hs-radius-control);background:var(--hs-stamp);color:var(--hs-on-stamp);font-family:var(--font-headline);font-size:18px;font-weight:600;line-height:1.15;letter-spacing:0;text-align:center;text-decoration:none;cursor:pointer}
-.hs-root .hsk-btn.hsk-btn{text-wrap:balance;font-family:var(--font-headline);font-size:18px;font-weight:600;line-height:1.15;letter-spacing:0;color:var(--hs-on-stamp)}
+.hsk-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--hs-gap-sm);max-width:100%;min-height:var(--hs-button);padding:8px 24px;border:0;border-radius:var(--hs-radius-control);background:var(--hs-stamp);color:var(--hs-on-stamp);font-family:var(--font-headline);font-size:18px;font-weight:700;line-height:1.15;letter-spacing:0;text-align:center;text-decoration:none;cursor:pointer}
+.hs-root .hsk-btn.hsk-btn{text-wrap:balance;font-family:var(--font-headline);font-size:18px;font-weight:700;line-height:1.15;letter-spacing:0;color:var(--hs-on-stamp)}
 .hsk-btn:hover,.hsk-btn.is-pointed{background:var(--hs-buy-hover)}
 .hs-root .hsk-btn.hsk-btn--ink{min-height:var(--hs-button-sm);background:transparent;color:var(--hs-ink);box-shadow:inset 0 0 0 1.5px currentColor}
 .hs-root .hsk-btn--ink.hsk-btn:hover,.hs-root .hsk-btn--ink.is-pointed{background:color-mix(in srgb,currentColor 7%,transparent)}
@@ -43,7 +46,7 @@
 .hs-root .hsk-btn.hsk-btn--cream{background:var(--hs-cream);color:var(--hs-ink)}
 .hs-root .hsk-btn--cream.hsk-btn:hover,.hs-root .hsk-btn--cream.is-pointed{background:var(--hs-white)}
 .hs-root .hsk-btn.hsk-btn:disabled{background:var(--hs-disabled);color:var(--hs-body);box-shadow:none;cursor:default}
-.hsk-btn.is-ringed{outline:2px solid var(--ring);outline-offset:3px}
+.hsk-btn.is-ringed{outline:3px solid var(--ring);outline-offset:2px}
 
 /* Link */
 .hsk-link{color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -65,7 +68,7 @@
 .hsk-pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .hsk-pick:hover{border-color:var(--hs-ink)}
 .hsk-pick:has(input:checked){border-color:var(--hs-stamp);background:var(--step-chosen)}
-.hsk-pick:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:3px}
+.hsk-pick:has(input:focus-visible){outline:3px solid var(--ring);outline-offset:2px}
 .hsk-row{justify-content:space-between;gap:16px;min-height:var(--hs-field);padding:12px 16px;border-radius:var(--hs-radius-control);font-size:16px;line-height:22px}
 .hsk-row__dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--step-edge-strong);background:var(--hs-white)}
 .hsk-row input:checked~.hsk-row__dot{border:6px solid var(--hs-stamp)}
@@ -96,7 +99,7 @@
 .hsk-strip{background:var(--hs-stamp);color:var(--hs-on-stamp);min-height:var(--hs-strip);padding:7px 16px 8px;text-align:center;font-size:13px;line-height:1.25;font-weight:500;text-wrap:balance}
 .hsk-strip b{display:block;margin-top:2px;font-size:14px;font-weight:700}
 /* With no offer it is the shop's plain line: cream on night, in the paperwork face. */
-.hsk-strip--plain{padding:8px 16px;background:var(--hs-night);font-family:var(--font-paperwork);font-weight:400;line-height:16px;letter-spacing:0}
+.hsk-strip--plain{padding:8px 16px;background:var(--hs-night);font-family:var(--font-paperwork);font-weight:400;line-height:16px;letter-spacing:0;color:var(--hs-cream)}
 
 /* Mark and Buddy */
 .hs-root .hsk-mark{width:var(--s,132px);height:var(--s,132px);max-width:none;flex:none}

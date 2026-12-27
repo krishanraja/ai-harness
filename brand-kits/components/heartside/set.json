@@ -245,6 +245,14 @@
       {
         "says": "its edge is 1.77 to 1",
         "why": "The new shop draws a field with this thin tan line, and the name set into it says where it is."
+      },
+      {
+        "says": "touches “Terrible at shopping",
+        "why": "On the approved social card the burgundy line stands 8 pixels under the headline at full size, 1080 wide. The piece keeps that."
+      },
+      {
+        "says": "touches “The painting is ready",
+        "why": "On the approved social card the burgundy line stands 8 pixels under the headline at full size, 1080 wide. The piece keeps that."
       }
     ]
   }

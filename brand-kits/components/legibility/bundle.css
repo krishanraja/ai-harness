@@ -12,8 +12,9 @@
   --font-display:"Encode Sans Variable",var(--font-headline);--font-sans:"Encode Sans Variable",var(--font-text);--font-mono:"Sometype Mono Variable",var(--font-code);
 }
 
-/* The brand's own text, for a page that names no typeface of its own. Any rule of the page wins over it. */
-:where(body){font:430 19px/1.45 var(--font-sans)}
+/* The page itself: its colour and its words, 17 pixels up to 700 wide and 19 above. Any rule of your own wins, because these count for nothing. */
+:where(body){margin:0;background:var(--white);color:var(--ink);font:430 19px/1.45 var(--font-sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+@media (max-width:700px){:where(body){font-size:17px}}
 
 /* What the website's framework clears before its own rules start. */
 @layer clear{
@@ -45,6 +46,13 @@
 .result-card h2{margin-top:1rem}.result-card>p{margin-top:1rem;max-width:38em}
 .lg-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;border-top:3px solid var(--ink);padding-top:1rem;font-size:1rem}
 .lg-evidence>:first-child{grid-column:1/-1}.lg-evidence dt,.facts dt{font-weight:650}.lg-evidence dd{margin-top:.25rem}
+/* The space between one piece and the next, and between two paragraphs. A rule of your own wins over it. */
+:where(* + .lg-piece,.lg-piece + *){margin-top:var(--block-space)}
+:where(p + p,p + .lg-button,.lg-error + *){margin-top:.75rem}
+/* The button joined to a field keeps the field’s own height. */
+.check-joined .lg-button--large{padding-block:.5rem}
+/* On a phone a link in the footer is as tall as a finger, as on the site. */
+@media (pointer:coarse),(width <= 48rem){.site-footer li>a{display:inline-block;min-width:min(100%,2.75rem);min-height:2.75rem;padding-block:.5rem}}
 /* The space the site leaves under a headline. A rule of your own wins over it. */
 :where(.lg-headline:not(:last-child)){margin-bottom:max(var(--headline-space),.36em)}
 :where(.lg-headline.check-intro:not(:last-child)){margin-bottom:max(var(--headline-space),min(2.6vw,48px))}

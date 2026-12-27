@@ -12,6 +12,6 @@ Choose the ground first. The words follow from it.
 | Thin line | `hs-line` | none |
 
 - Burgundy is the next step towards the gift, a chosen answer, something missing, and one short message. Nothing else.
-- `hs-blush` is what a customer says. `hs-night` is the shipping strip. Neither is a ground for a page.
+- `hs-blush` is what a customer says in the help chat. `hs-night` is the shipping strip, with `hs-cream` words. Neither is a ground for a page.
 - `hs-chestnut` is Buddy, and a small icon beside a fact.
 - The bright colors come from the paintings. Never add one to the page around them.

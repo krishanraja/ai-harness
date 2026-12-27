@@ -264,8 +264,10 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     const block = (sel, lines) => `${sel} {\n${lines.map((l) => `  ${l}`).join('\n')}\n}`
     // The type compiles this exact first line, dash included.
     const out = [`/* ${title}: generated from tokens.json */`, ...(prefix && note ? [`/* Each type style is a class that starts with ${prefix}, such as .${prefix}${types.groups[0].styles[0].name}, so it cannot restyle a page that is already there. The colours, spaces and fonts are variables on :root. If your page has a variable of the same name, the file loaded last wins. */`] : [])]
+    // A colour that is easily taken for another says so on its own line in the kit's file. A design system writes this file itself, so it has none.
+    const beware = new Map(Object.values(recipe.colour).flatMap((v) => (Array.isArray(v) ? v : [])).filter((c) => c?.beware).map((c) => [c.name, c.beware]))
     const shadow = (lists.shadow?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)
-    out.push(block(`:root, [data-theme="${first}"]`, [...tokens.map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[first] ?? Object.values(t.value)[0])};`), ...shadow]))
+    out.push(block(`:root, [data-theme="${first}"]`, [...tokens.map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[first] ?? Object.values(t.value)[0])};${note && beware.get(t.name) ? ` /* ${beware.get(t.name)} */` : ''}`), ...shadow]))
     for (const { id } of themes.slice(1)) {
       const own = tokens.filter((t) => (typeof t.value === 'string' ? /^\{/.test(t.value) : t.value[id])).map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[id])};`)
       if (own.length) out.push(block(`[data-theme="${id}"]`, own))

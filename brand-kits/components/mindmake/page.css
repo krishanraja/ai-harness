@@ -1,4 +1,2 @@
-html,body{margin:0;background:var(--mm-bg);color:var(--mm-fg);font-family:var(--font-serif);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}p{margin:0}img{display:block}
 .pad{padding:28px 32px}
 .say{font-size:16px;line-height:1.45;color:var(--mm-fg2);text-wrap:pretty}

@@ -1,10 +1,9 @@
 /*
  * krishraja.com as components.
  *
- * Btn, TextLink, BlockTitle, Figure, UnitBars, Ranged and Prose are the site's own files
- * (src/components/home/shared.tsx, src/components/home/BlockTitle.tsx, src/components/Receipts.tsx).
+ * Btn, TextLink, BlockTitle, Figure, UnitBars, Ranged and Prose are the site's own code.
  * The rest is the site's own markup and class names, put in small components so they can be used
- * one at a time. Each says which file its markup is from.
+ * one at a time.
  */
 import * as React from 'react';
 import { Btn, TextLink } from '@/components/home/shared';
@@ -53,7 +52,7 @@ export function Headline({ text, size = 'section', as, still, className = '' }: 
 }
 
 type Ground = 'white' | 'sky' | 'ink' | 'mist';
-/** One band of a page: src/components/home/sections.tsx and src/components/ProofPoints.tsx. */
+/** One band of a page. */
 export function Section({ ground = 'white', title, lead, still, children }: { ground?: Ground; title?: string; lead?: React.ReactNode; still?: boolean; children?: React.ReactNode }) {
   const tone = ground === 'ink' ? ' h-ink h-dark' : ground === 'white' ? '' : ' h-' + ground;
   return (
@@ -67,7 +66,7 @@ export function Section({ ground = 'white', title, lead, still, children }: { gr
 }
 export function InkSection(props: Omit<React.ComponentProps<typeof Section>, 'ground'>) { return <Section {...props} ground="ink" />; }
 
-/** src/components/home/sections.tsx, the filters above the articles. */
+/** The filters above the articles. */
 export function Tabs({ label, options, value, onChange }: { label: string; options: { id: string; label: string }[]; value: string; onChange?: (id: string) => void }) {
   return (
     <div className="h-tabs" role="group" aria-label={label}>
@@ -82,23 +81,23 @@ export function Rows({ kind = 'row', children }: { kind?: 'row' | 'saying' | 'ta
   if (kind === 'talk') return <ol className="h-setlist">{children}</ol>;
   return <ul className={kind === 'saying' ? 'h-says' : 'contact-secondary'}>{children}</ul>;
 }
-/** src/components/Contact.tsx */
+/** The contact row. */
 export function Row({ title, detail, href, external }: { title: string; detail?: string; href: string; external?: boolean }) {
   return <li><a href={href} {...out(external)}><strong>{title}</strong>{detail && <small>{detail}</small>}</a></li>;
 }
-/** src/components/SlideDeck.tsx */
+/** From the slide deck page. */
 export function SayingRow({ talk, line, onOpen }: { talk: string; line: string; onOpen?: () => void }) {
   return <li><button type="button" className="h-say" onClick={onOpen}><span className="t">{talk}</span><span className="l">{line}</span></button></li>;
 }
-/** src/components/home/sections.tsx, the talks on Maven. */
+/** The talks on Maven. */
 export function TalkRow({ title, description, href, date, dateTime }: { title: string; description?: string; href: string; date?: string; dateTime?: string }) {
   return <li><a href={href} {...out(true)}>{date && <time dateTime={dateTime}>{date}</time>}<h3>{title}</h3>{description && <p>{description}</p>}</a></li>;
 }
 
-/** src/components/home/EnquiryDialog.tsx */
+/** The enquiry dialog. */
 type FieldProps = { label: string; lines?: number } & React.InputHTMLAttributes<HTMLInputElement>;
 export function Field({ label, lines, ...rest }: FieldProps) {
-  return <label>{label}{lines ? <textarea rows={lines} {...(rest as object)} /> : <input {...rest} />}</label>;
+  return <label className="kr-field">{label}{lines ? <textarea rows={lines} {...(rest as object)} /> : <input {...rest} />}</label>;
 }
 export function Notice({ kind, title, children }: { kind: 'done' | 'problem' | 'note'; title?: string; children?: React.ReactNode }) {
   if (kind === 'problem') return <p role="alert" className="mr-emailto">{children}</p>;
@@ -121,7 +120,7 @@ export function Panel({ title, lead, children }: { title?: string; lead?: React.
   );
 }
 
-/** src/components/ProofPoints.tsx, with the site's own Figure, UnitBars, Ranged and Prose. */
+/** The proof page, with the site's own Figure, UnitBars, Ranged and Prose. */
 export function Receipt({ figure, units, title, context, children }: { figure: string; units: number[]; title: string; context?: string; children?: string }) {
   return (
     <article className="h-rc">
@@ -132,7 +131,7 @@ export function Receipt({ figure, units, title, context, children }: { figure: s
 }
 
 /**
- * The portrait and its one cut, from src/components/home/PortraitStage.tsx and hero.css. The site
+ * The portrait and its one cut, from the site's first page. The site
  * measures the height in script because its corner also peels back. Without the peel the cut needs
  * no script: the photograph's own box gives the height.
  */

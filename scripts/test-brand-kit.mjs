@@ -24,7 +24,7 @@ import { hiddenNotes, sizeOf, withoutNotes } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
 import { signed, trimmed } from './brand-kit/lib/press.mjs'
-import { called, heard, said, typed } from './brand-kit/lib/room.mjs'
+import { called, heard, said, turns, typed, unmeasured, WIDE } from './brand-kit/lib/room.mjs'
 import { added, change, pieces as piecesOf, tagged, tagOf, unzip } from './brand-kit/lib/slides.mjs'
 import { faultsOf, slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
 import { american, curly, HEADINGS, introduced, listed, straight, untidy } from './brand-kit/lib/words.mjs'
@@ -100,14 +100,14 @@ test('fonts: a cut named for its optical size is still that family, and another 
 const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
 test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
 test('slides: a shape keeps its own outline and words their own spacing, in PowerPoint and in the preview', (() => {
-  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 }, letters: -0.02, gap: 0.08 }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2 }, letters: -0.02, gap: 0.08 }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
   const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
   rmSync(dir, { recursive: true })
   return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
 })())
 test('slides: characters that a second font stands in for are set in it, and the rest are not', (() => {
-  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
   const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
   rmSync(dir, { recursive: true })
@@ -131,14 +131,20 @@ test('slides: notes reach PowerPoint, every part a file names is in it, and a de
   return !a.bad.length && !b.bad.length && a.notes.length === 1 && a.notes[0].includes('<a:t>Swap the picture &amp; go</a:t>') && !b.notes.length
 })())
 {
-  const at = (text, room, more = {}) => ({ x: 0, y: 0, w: 10, h: 10, size: 20, face: { family: 'A', weight: 400 }, text, room, ...more })
-  const slide = { boxes: [at('The point of\nthe whole deck', { rows: 3, letters: 17 }), at('The first thing', { rows: 1, letters: 25 }, { y: 50 }), at('The second thing', { rows: 1, letters: 25 }, { y: 90 }), at('One plain sentence that says why.', { rows: 2, letters: 84, flows: true }, { x: 5, y: 120 })] }
+  const at = (text, room, more = {}) => ({ x: 0, y: 0, w: 10, h: 10, size: 20, face: { family: 'A', weight: 400, tall: 1.2 }, text, room, ...more })
+  const slide = { boxes: [at('The point of\nthe whole deck', { rows: 3, letters: 17, smaller: [{ rows: 4, letters: 22, points: 60 }] }, { name: 'Title' }), at('The first thing', { rows: 1, letters: 25 }, { y: 50 }), at('The second thing', { rows: 1, letters: 25 }, { y: 90 }), at('One plain sentence that says why.', { rows: 2, letters: 84, flows: true }, { x: 5, y: 120 })] }
   const back = heard(`Swap the picture. ${said(slide)}`)
-  test('lengths: what a note says about each place is read back exactly', JSON.stringify(back) === JSON.stringify([{ name: called(slide.boxes[0].text), count: 1, rows: 3, letters: 17, flows: false }, { name: 'The first thing', count: 2, rows: 1, letters: 25, flows: false }, { name: called(slide.boxes[3].text), count: 1, rows: 2, letters: 84, flows: true }]) && heard('Swap the picture.') === null, JSON.stringify(back))
+  test('lengths: what a note says about each place is read back exactly', JSON.stringify(back) === JSON.stringify([{ name: called(slide.boxes[0].text), count: 1, rows: 3, letters: 17, flows: false, smaller: [{ rows: 4, letters: 22, flows: false, points: 60 }] }, { name: 'The first thing', count: 2, rows: 1, letters: 25, flows: false }, { name: called(slide.boxes[3].text), count: 1, rows: 2, letters: 84, flows: true }]) && heard('Swap the picture.') === null, JSON.stringify(back))
+  test('lengths: a limit or a size typed into a note by hand is refused', unmeasured('A headline of up to 24 letters fits') === '24 letters' && unmeasured('Set it to 66 points.') === 'to 66 points' && !unmeasured('Change the two lines.'))
+  test('lengths: the words that measure a place hold many capitals and wide letters', WIDE.every((s) => (s.match(/[WMwm]/g) ?? []).length > 14) && turns(WIDE[0]).every((s) => s.length === WIDE[0].length))
   test('lengths: a figure, a grouped piece, a line marked still and the words the brand keeps are not places to type in', typed({ boxes: [at('42'), at('One bar', null, { group: 'Bars' }), at('Safe area', null, { still: true }), at('Ferry'), at('Your words')] }, ['^Ferry$']).map((b) => b.text).join() === 'Your words')
-  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 } }, { x: 5, y: 30, w: 50, h: 20, fill: '#a02020', name: 'Home half' }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2 } }, { x: 5, y: 30, w: 50, h: 20, fill: '#a02020', name: 'Home half' }] }] }
   const files = unzip(Buffer.from(pptx(doc))), [words, half] = piecesOf(files.get('ppt/slides/slide1.xml').toString('utf8')), typedIn = piecesOf(change(words.raw, { text: 'New & old\ntwo', size: 30 }))[0], filled = piecesOf(change(half.raw, { fill: '2040A0', dx: 10 }))[0]
-  test('slides: a finished file is read back, and words, sizes, colours and places are changed as a person would', words.text === 'one two' && half.name === 'Home half' && half.fill === 'A02020' && typedIn.text === 'New & old\ntwo' && / sz="3000"/.test(typedIn.raw) && filled.fill === '2040A0' && filled.x === 15 && tagOf(/val="([0-9A-F]{6})"/.exec(tagged(words.raw, 7))[1]) === 7, JSON.stringify([words.text, half, typedIn.text, filled.fill, filled.x]))
+  test('slides: a finished file is read back, and words, sizes, colours and places are changed as a person would', words.text === 'one two' && half.name === 'Home half' && half.fill === 'A02020' && typedIn.text === 'New & old\ntwo' && / sz="3000"/.test(typedIn.raw) && filled.fill === '2040A0' && filled.x === 15 && tagOf(/srgbClr val="([0-9A-F]{6})"/.exec(tagged(words.raw, 7))[1]) === 7, JSON.stringify([words.text, half, typedIn.text, filled.fill, filled.x]))
+  const mid = unzip(Buffer.from(pptx({ ...doc, office: { ...OFFICE, text: '#f1e9da', ground: '#1c1611', text2: '#ffffff', ground2: '#261f19' }, slides: [{ ...doc.slides[0], ground: '#9b6269' }] }))).get('ppt/slides/slide1.xml').toString('utf8')
+  test('slides: on a middling colour, where neither of the brand\'s first two colours reads small, new words take the second pair', /tx1="dk2"/.test(mid) && /tx2="dk1"/.test(mid))
+  const tallBox = (more) => { const b = doc.slides[0].boxes[0]; return Number(/<a:ext cx="\d+" cy="(\d+)"/.exec(unzip(Buffer.from(pptx({ ...doc, slides: [{ ground: '#ffffff', boxes: [{ ...b, line: 0.8, ...more }] }] }))).get('ppt/slides/slide1.xml').toString('utf8').split('<p:sp>')[1])[1]) }
+  test('slides: words that stand on a line sink by half the space taken out of a line, so every program sets them on it', tallBox({ anchor: 'bottom' }) - tallBox({}) === Math.round(0.4 * 20 / 2 * 9525), String(tallBox({ anchor: 'bottom' }) - tallBox({})))
   const theme = files.get('ppt/theme/theme1.xml').toString('utf8')
   test('slides: the first colours and the first font PowerPoint offers are the brand\'s, for a new shape and new words too', OFFICE.accents.every((c, i) => theme.includes(`<a:accent${i + 1}><a:srgbClr val="${c.slice(1).toUpperCase()}"/>`)) && theme.includes('<a:latin typeface="A"/>') && /schemeClr val="accent1"|srgbClr val="101010"/.test(added(0, 0, 9, 9)))
 }
@@ -195,6 +201,12 @@ try {
   await run(recipe())
   test('system: a preview with no styles of its own is still a whole page, and says its language', /<html lang="en-US">.*<body>\n<p>Hi<\/p>/s.test(page('Row', '<!-- @dsCard group="Pieces" -->\n<p>Hi</p>', '', 'en-US')))
   const line = { text: 'How it works here', left: 40, top: 40, bottom: 80, colour: '#000001', family: 'Suez One' }, box = [{ text: 'How it works here', x: 40, y: 40, w: 400, h: 40, name: 'Title', kind: 'sp' }, { x: 300, y: 0, w: 300, h: 400, name: 'Photo', kind: 'pic' }], ends = (right, lost) => { const now = [{ mine: [{ ...line, right, lost }], on: new Map() }, { mine: [], on: new Map() }]; return faultsOf({ boxes: box, now, was: now, width: 600, height: 400, brand: ['suezone'], ground: '#ffffff' }).join() }
+  const stood = (over) => { const at = (on) => [{ mine: [{ ...line, right: 200, lost: null }], on }, { mine: [], on: new Map() }]; return faultsOf({ boxes: [box[0], { ...box[1], kind: 'sp', name: 'Pen stroke' }], now: at(new Map([[1, 'some']])), was: at(new Map()), width: 600, height: 400, brand: ['suezone'], ground: '#ffffff', over }).join() }
+  // A picture fills the left of the slide: the words beside it keep the same gap on the right.
+  const besidePhoto = (right) => { const put = (r) => [{ mine: [{ ...line, left: 240, right: r, lost: null }], on: new Map() }, { mine: [], on: new Map() }]; return faultsOf({ boxes: [{ ...box[0], x: 240, w: 320 }, { x: 0, y: 0, w: 200, h: 400, name: 'Photo', kind: 'pic' }], now: put(right), was: put(400), width: 600, height: 400, brand: ['suezone'], ground: '#ffffff' }).join() }
+  test('used: beside a full picture, words may run to the same gap on the right', besidePhoto(558) === '', besidePhoto(558))
+  test('used: beside a full picture, words past that gap are a fault', /15 pixels outside the right margin/.test(besidePhoto(575)), besidePhoto(575))
+  test('used: words may stand on a shape only when the brand names that shape', /runs over a shape, “Pen stroke”/.test(stood([])) && stood(['Pen stroke']) === '')
   test('used: words whose end a later picture covers are caught, and words that stop before it are not', /the end of .How it works here. is hidden/.test(ends(300, 380)) && !/hidden/.test(ends(290, null)), ends(300, 380))
   test('kit: START HERE says what is missing and what was left out', kit('00 START HERE.md').includes('Music: the brand has no licensed music') && kit('00 START HERE.md').includes('Left out: The harbour postcard. Nobody knows who took it.'))
   test('kit: a rule the kit wrote is marked as such', inside.rules.some((r) => r.setBy) && inside.rules.some((r) => r.from === 'docs/brand.md') && !manifest.rules.some((r) => r.from))
@@ -237,6 +249,7 @@ try {
   writeFileSync(join(work, 'stored.json'), JSON.stringify({ assets: [] }))
   test('system: a picture that was never stored stops the index', /not among the stored ones/.test(throws(() => index(sys, { ids: join(work, 'stored.json') }))))
   test('system: a mark called a shape says so in a sentence', /a sentence that people read/.test(await run({ ...recipe(), marks: recipe().marks.map((k) => ({ ...k, shape: true })) }).then(() => '', (e) => e.message)))
+  { const logos = read('system/project/assets/Logos/README.md'); test('system: the page of logos names every logo file that is there to download', uploads.filter((u) => u.group === 'Logos').every((u) => logos.includes(`\`${u.name}\``) || logos.includes(u.name.replace(/-(on|black|white|colour|transparent)\b.*$/, ''))), logos) }
   test('system: the index says the pages come from code', fresh.editing === 'code' && onto.editing === 'code')
   const home = join(sys, '..', '1 Brand kit (permanent)/manifest.json'), was = readFileSync(home, 'utf8')
   writeFileSync(home, JSON.stringify({ ...JSON.parse(was), oldGroups: { Old: { name: 'Old, do not use', drop: ['moved.png'] } } }))
@@ -248,13 +261,13 @@ try {
   const set = join(brandDir, 'components/saltmarsh-ferry'), kept = (f, text) => { mkdirSync(dirname(join(set, f)), { recursive: true }); writeFileSync(join(set, f), text) }
   const lettered = uploads.findIndex((u) => u.group === 'Logos'), called = `${uploads[lettered].group}/${uploads[lettered].name}`
   kept('set.json', JSON.stringify({ namespace: 'Boat', libraries: [{ name: 'react', version: '18' }], readme: ['- Load `components/bundle.css`.'], site: { skip: 'print', parts: [{ note: 'Headings.', from: [{ css: 'src/site.css', want: '^h1$' }] }] } }))
-  kept('page.css', 'p{margin:0}\n'); kept('bundle.css', '/* The boat */\n{{site}}\n'); kept('index.d.ts', '{{types Sign}}'); kept('Sign/README.md', '# Sign\n'); kept('Sign/Sign.d.ts', 'import * as React from "react";\nexport function Sign(): void;\n')
+  kept('page.css', '.pad{margin:0}\n'); kept('bundle.css', '/* The boat */\n{{site}}\n'); kept('index.d.ts', '{{types Sign}}'); kept('Sign/README.md', '# Sign\n'); kept('Sign/Sign.d.ts', 'import * as React from "react";\nexport function Sign(): void;\n')
   const sign = `<!-- @dsCard height=9 -->\n<style>\nb{color:{{token ink night}}}\n</style>\n<img src="{{file ${called}}}" alt=""><i>{{aside Regatta day: Bunting}}</i>\n`
   kept('Sign/preview.html', sign)
   const draw = () => components(at, { out: dirname(again.home), repos: opts.repos }), page1 = join(sys, 'project/components/Sign/preview.html')
   await draw(); await draw()
   const shown = readFileSync(page1, 'utf8')
-  test('components: a page is filled in from the kit and set in its frame', shown.includes(`<title>Sign</title><style>\np{margin:0}\nb{color:${tokens.color.tokens.find((t) => t.name === 'ink').value.night}}</style>`) && shown.includes(`src="/_blob/made-up-${lettered}"`) && shown.includes('<i>#8a2f5a</i>') && shown.endsWith('</body></html>\n'), shown)
+  test('components: a page is filled in from the kit and set in its frame', shown.includes(`<title>Sign</title><style>\n.pad{margin:0}\nb{color:${tokens.color.tokens.find((t) => t.name === 'ink').value.night}}</style>`) && shown.includes(`src="/_blob/made-up-${lettered}"`) && shown.includes('<i>#8a2f5a</i>') && shown.endsWith('</body></html>\n'), shown)
   test('components: the site\'s own rules and the types of each piece are gathered', /Headings\. \*\/\nh1\{font-family/.test(readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')) && readFileSync(join(sys, 'project/components/index.d.ts'), 'utf8') === 'export function Sign(): void;\n')
   {
     const rules = readFileSync(join(set, 'set.json'), 'utf8'), plain = readFileSync(join(set, 'bundle.css'), 'utf8')
@@ -267,6 +280,11 @@ try {
   }
   test('components: how to load them is said once, before the rules on what never to do', readFileSync(join(sys, 'project/README.md'), 'utf8').split('Load `components/bundle.css`').length === 2 && /bundle\.css`\.\n\n## Never/.test(readFileSync(join(sys, 'project/README.md'), 'utf8')))
   test('components: the index says what they are loaded with', index(sys).namespace === 'Boat' && index(sys).libraries[0].name === 'react')
+  {
+    kept('page.css', 'p{margin:0}\n'); const got = await draw().then(() => 'it was written', (e) => e.message)
+    test('components: a rule for a bare tag in the previews\' own file is refused, because nobody else loads that file', /page\.css gives p a rule/.test(got), got)
+    kept('page.css', '.pad{margin:0}\n')
+  }
   for (const [name, bad, words] of [['a picture the kit does not have', '{{file Logos/none.svg}}', /no picture "Logos\/none\.svg"/], ['a token it does not have', '{{token ink dusk}}', /no token "ink dusk"/], ['a colour the recipe does not have', '{{aside Regatta day: Rope}}', /no colour "Regatta day: Rope"/]]) {
     kept('Sign/preview.html', sign + bad)
     const got = await draw().then(() => 'it was written', (e) => e.message)
@@ -371,7 +389,9 @@ try {
     mkdirSync(join(plain, 'system/project/components'), { recursive: true }); writeFileSync(join(plain, 'system/components.json'), '{"namespace":"Boat"}'); writeFileSync(join(plain, 'system/project/tokens.css'), '')
     const good = '<div style="padding:24px;background:#fff;color:#111"><h1 style="margin:0 0 32px;font:700 60px/1 serif">Any page</h1><p style="margin:0">One plain sentence.</p></div>', clean = await pageOf(good)
     test('used: a page with nothing wrong passes at every size', clean.length === 0, clean.join('\n'))
-    for (const [name, change, words] of [['a headline whose tails run into the words under it', (h) => h.replace('margin:0 0 32px', 'margin:0'), /touches|stand over/], ['words that are wider than a phone', (h) => h.replace('One plain', '<span style="white-space:nowrap">One plain long line that nobody can read on a phone at all</span> plain'), /outside the window/], ['words nobody can read on their ground', (h) => h.replace('color:#111', 'color:#eee'), /to 1 on its ground/], ['a figure that runs into a drawing beside it', (h) => h.replace('One plain', '<span style="display:inline-block;width:20px;white-space:nowrap">1,000,000</span><i style="display:inline-block;width:40px;height:20px;background:#a02020"></i> plain'), /runs over a drawing/], ['a picture that is not in the folder', (h) => h.replace('One plain', '<img src="/gone.png" alt=""> plain'), /not in the folder|did not load/]]) {
+    const sheets = (await pageOf(good.replace('</div>', '</div><div style="margin-top:-20px;padding:26px 24px;background:#14202b;color:#fff"><h2 style="margin:0;font:700 28px/1 serif">The next sheet</h2></div>'))).join('\n')
+    test('used: a heading on a sheet that lies over the one before passes', sheets === '', sheets)
+    for (const [name, change, words] of [['a heading that stands against the button over it', (h) => h.replace('</div>', '<a style="display:block;margin:20px 0 0;background:#14202b;color:#fff;height:48px">Go on</a><h2 style="margin:0;font:700 28px/1 serif">The next part</h2></div>'), /touches a line or a box over it/], ['a headline whose tails run into the words under it', (h) => h.replace('margin:0 0 32px', 'margin:0'), /touches|stand over/], ['words that are wider than a phone', (h) => h.replace('One plain', '<span style="white-space:nowrap">One plain long line that nobody can read on a phone at all</span> plain'), /outside the window/], ['words nobody can read on their ground', (h) => h.replace('color:#111', 'color:#eee'), /to 1 on its ground/], ['a figure that runs into a drawing beside it', (h) => h.replace('One plain', '<span style="display:inline-block;width:20px;white-space:nowrap">1,000,000</span><i style="display:inline-block;width:40px;height:20px;background:#a02020"></i> plain'), /runs over a drawing/], ['a picture that is not in the folder', (h) => h.replace('One plain', '<img src="/gone.png" alt=""> plain'), /not in the folder|did not load/]]) {
       const got = (await pageOf(change(good))).join('\n'); test(`used: finds ${name}`, words.test(got), got || 'nothing')
     }
     const same = await run(recipe(), { browser: true, out: join(work, 'full2') })

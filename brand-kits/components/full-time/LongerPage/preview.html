@@ -3,19 +3,17 @@
 /* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
 :root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
 @media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
-.p{max-width:640px;margin:0 auto;padding:40px 0 48px}.p h1{font-size:48px}.p h2{font-size:28px;margin-top:40px}.p p{margin-top:12px;font-size:20px;line-height:1.5}.p .do{margin-top:22px}
-@media(max-width:700px){.p{padding:28px var(--gutter-phone) 32px}.p h1{font-size:34px}.p p{font-size:17px}}
 </style>
 <div id="root"></div>
 <script>
 const h = React.createElement, F = window.FullTime;
-ReactDOM.createRoot(document.getElementById("root")).render(h("article", { className: "p" },
-  h(F.Headline, { as: "h1" }, "One real match. Six AI Pundits."),
+ReactDOM.createRoot(document.getElementById("root")).render(h("article", { className: "ft-article" },
+  h(F.Headline, { size: "article", as: "h1" }, "One real match. Six AI Pundits."),
   h("p", null, "Full Time makes AI Pundit football shows from checked match data. Pick one of six AI Pundits and play a complete show about one real match."),
-  h("div", { className: "do" }, h(F.Button, { label: "Pick your AI Pundit", href: "https://fulltime.fm" })),
-  h(F.Headline, null, "How a show is made"),
+  h(F.Button, { label: "Pick your AI Pundit", href: "https://fulltime.fm" }),
+  h(F.Headline, { size: "section" }, "How a show is made"),
   h("p", null, "Match data is checked before anything is written. Each AI Pundit then writes a complete show from the same checked facts, and a synthetic voice reads it."),
-  h(F.Headline, null, "What it cannot do"),
+  h(F.Headline, { size: "section" }, "What it cannot do"),
   h("p", null, "The data shows what happened, but not always why. Shows are commentary, and a prediction can be wrong. Do not rely on one for betting or for news."),
   h("p", null, h(F.Link, { href: "https://fulltime.fm/answers" }, "Read the answers"))));
 </script>

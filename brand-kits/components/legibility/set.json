@@ -6,7 +6,8 @@
   ],
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Legibility`.",
-    "- `components/bundle.css` also sets plain headings, paragraphs and links the way the website does, so a page made with it starts in the brand’s type.",
+    "- A page is one `Band` under another. Inside a band, pieces that follow each other stand `block-space` apart and paragraphs 12 pixels. Set a margin of your own and yours is used.",
+    "- `components/bundle.css` also sets the page’s ground, and plain headings, paragraphs and links, the way the website does, so a page made with it starts in the brand’s colour and type.",
     "- The `archived/` folder holds the cream look Legibility retired in December 2026. Never use anything in it."
   ],
   "site": {

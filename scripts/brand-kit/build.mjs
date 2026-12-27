@@ -20,11 +20,12 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { bytes as toBytes, contrast, hex, parseColour, tenth } from './lib/colour.mjs'
 import { readFont, ruling, sameFamily } from './lib/font.mjs'
+import { maker, makerOf, needs } from './lib/maker.mjs'
 import { boxOf, drawing, variant } from './lib/mark.mjs'
 import { hiddenNotes, sizeOf, withoutNotes } from './lib/picture.mjs'
 import { pptx, slidePages } from './lib/pptx.mjs'
 import { paper, Press } from './lib/press.mjs'
-import { measure, said as lengths } from './lib/room.mjs'
+import { measure, said as lengths, unmeasured } from './lib/room.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
 import { bands, readTokens } from './lib/tokens.mjs'
 import { FOLDERS, GROUPS, american, bios, csv, curly, guidePath, introduced, listed, paletteText, readme, rounded, startHere, straight, untidy, upTo, whichFile } from './lib/words.mjs'
@@ -39,16 +40,16 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'logoNote', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'lowWindow', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'guests', 'boxes', 'windows', 'edition', 'kinds', 'laidOut', 'office', 'owns', 'rightsLine', 'spelling']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'logoNote', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'lowWindow', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'guests', 'boxes', 'windows', 'edition', 'kinds', 'laidOut', 'office', 'maker', 'owns', 'rightsLine', 'spelling']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
- * YouTube publishes its safe strip. LinkedIn and X publish no exact figures, so theirs are the nearest known and the sheet says so.
+ * YouTube publishes its safe strip. LinkedIn, X and Facebook publish no exact figures for this, so theirs are the nearest known and the sheet says so.
  */
 const CROPS = {
   'profile-picture-1080': { circle: true, says: 'Most networks show the circle and hide the corners.' },
   'youtube-banner-2560x1440': { keep: [0, 508, 2560, 424], says: 'A computer shows this strip. A television shows all of it.', phone: { show: [507, 508, 1546, 424], says: 'A phone shows only the middle of that strip.' } },
-  'facebook-cover-1640x856': { keep: [0, 116, 1640, 624], says: 'A computer trims the top and bottom.', phone: { show: [59, 0, 1522, 856], says: 'A phone trims the sides.' } },
+  'facebook-cover-1640x856': { keep: [0, 116, 1640, 624], says: 'A computer trims the top and bottom.', phone: { keep: [59, 0, 1522, 856], says: 'A phone trims the sides.' } },
   'x-header-1500x500': { hide: [40, 330, 340, 340], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [58, 330, 330, 330], round: true, says: 'On a phone the top edge also sits behind the clock and the back button.', bar: 170 } },
   'linkedin-personal-banner-1584x396': { hide: [48, 180, 400, 400], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [60, 134, 524, 524], round: true, says: 'On a phone the picture is larger and covers more.' } },
   // The size LinkedIn's own help page asks for since 2026: linkedin.com/help/linkedin/answer/a563309, read on 27 December 2026. The same shape as the older 1128 by 191.
@@ -270,12 +271,14 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (t.file) { const a = await sources.file(t.file), b = await sources.file(t.preview); templates.push({ ...t, ready: a, sheet: b, file: `${base}${extname(a.from.path)}`, preview: `${base}-preview.pdf`, status: t.status ?? 'approved' }) } else templates.push({ ...t, file: `${base}.pptx`, preview: `${base}-preview.pdf`, status: t.status ?? 'proposed' })
   })
   if (templates.some((t) => !t.ready)) for (const n of ['text', 'ground', 'text2', 'ground2', 'link', 'visited', 'accents']) if (!recipe.office?.[n] || (n === 'accents' && recipe.office[n].length !== 6)) problems.push(`"office" has no ${n === 'accents' ? 'six "accents"' : `"${n}"`}: it says which of the brand's colours PowerPoint offers for anything a person adds to a template`)
+  const makes = makerOf(recipe.brand)
+  if (Boolean(makes) !== Boolean(recipe.maker?.title)) problems.push(makes ? 'there is a maker page for this brand in brand-kits/makers, and the recipe has no "maker" with a "title"' : 'the recipe has a "maker", and brand-kits/makers has none for this brand')
   const email = []
   for (const e of recipe.email ?? []) await attempt(`email ${e.name}`, async () => {
     if (!e.title || typeof e.live !== 'boolean') throw new Error('needs a title, and "live": true or false')
     const got = e.file && await sources.file(e.file)
     const size = /-(\d+)x(\d+)$/.exec(e.name)
-    email.push({ ...e, got, size: size && { width: Number(size[1]), height: Number(size[2]) }, file: `${recipe.brand}-${e.name}${got ? extname(got.from.path ?? got.from.url ?? got.from.handedOver) : size ? '.png' : '.html'}`, status: e.live ? 'live' : e.status ?? 'proposed' })
+    email.push({ ...e, got, size: size && { width: Number(size[1]), height: Number(size[2]) }, file: `${recipe.brand}-${e.name}${got ? extname(got.from.path ?? got.from.url ?? got.from.handedOver) : size ? '.png' : '.html'}`, status: e.live ? 'live' : e.live === false && e.status === 'approved' ? 'approved, not switched on' : e.status ?? 'proposed' })
   })
   const music = []
   for (const s of recipe.music ?? []) await attempt(`music ${s.name}`, async () => {
@@ -360,7 +363,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       // Office lists a static weight such as Black as a family of its own.
       const named = f.desktop && !f.desktop.axes.wght && f.desktop.menuFamily !== f.family
       const other = fonts.find((x) => x.only && x.instead === family && x.weight === String(weight) && x.style === style)
-      return { family, weight, italic: style === 'italic', name: named ? f.desktop.menuFamily : family, bold: !named && weight >= 600, ...(other ? { swap: { only: other.only, name: other.family, as: other.as } } : {}) }
+      return { family, weight, italic: style === 'italic', tall: (f.desktop ?? f.web).tall, name: named ? f.desktop.menuFamily : family, bold: !named && weight >= 600, ...(other ? { swap: { only: other.only, name: other.family, as: other.as } } : {}) }
     }
     const k = {
       esc, url, face, date, brand: recipe.brand, name: recipe.name, is: recipe.is.text, look: recipe.look, recipe,
@@ -432,6 +435,17 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       // The words people read on a page or a slide are held to the same rules as the words in a file.
       const fit = (pages, what) => { const bad = pages.flatMap((p, i) => untidy(p.replace(/<style[\s\S]*?<\/style>|<[^>]*>/g, ' '), recipe.guests).map((why) => `${what} ${i + 1} ${why}`)); if (bad.length) throw new Error(bad.join('\n    ')) }
       const office = templates.some((t) => !t.ready) && Object.fromEntries(Object.entries(recipe.office).filter(([n]) => !['keep', 'words', '$note'].includes(n)).map(([n, v]) => [n, Array.isArray(v) ? v.map((c) => k.hex(c).slice(0, 7)) : k.hex(v).slice(0, 7)]))
+      // A piece about one match, one reading or one result is drawn by the brand's own code from a few boxes, in a page that needs no internet.
+      if (makes) {
+        const is = await maker({ dir: makes, recipe, source: sources, css: tokens.css(recipe.name, 'fonts/web/'), fonts: fonts.filter((x) => x.web).map((x) => x.web), hex: k.hex, picture: k.picture, need: needs(roots.flatMap((d) => (existsSync(d) ? readdirSync(d).map((x) => join(d, x)) : []))), curly })
+        add(`Templates/${is.file}`, is.html, { role: 'template.maker', status: recipe.maker.status ?? 'proposed' })
+        const at = join(stage, 'work', 'maker.html'), made = new Map()
+        put(at, is.html)
+        for (const p of await press.examples(at)) { const to = join(stage, 'work', `made-${p.id}.png`); put(to, p.png); made.set(p.id, { ...p, bytes: p.png, png: undefined, url: pathToFileURL(to).href }) }
+        /** One real example of each piece the maker page draws, as it saved it. */
+        k.made = (id) => made.get(id) ?? (() => { throw new Error(`the maker page draws no "${id}": it has ${[...made.keys()].join(', ')}`) })()
+        m.maker = { ...recipe.maker, file: is.file, pieces: is.pieces, status: recipe.maker.status ?? 'proposed' }
+      }
       for (const t of templates) {
         const about = { role: `template.${t.name}`, status: t.status, licence: t.licence }
         if (t.ready) { add(`Templates/${t.file}`, t.ready.bytes, { ...about, from: t.ready.from }); add(`Templates/${t.preview}`, t.sheet.bytes, { ...about, role: `${about.role}.preview`, from: t.sheet.from }); continue }
@@ -440,6 +454,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         Object.assign(deck, { title: t.called ?? `${recipe.name}: ${t.title}`, office, faces: { headline: heads[0].family, text: (heads.find((f) => f.key === (recipe.office.words ?? 'text')) ?? heads.at(-1)).family } })
         deck.slides.forEach((s, i) => grounded(s, i + 1))
         await measure(deck, press, (body) => doc('Room', body), recipe.office.keep)
+        deck.slides.forEach((s, i) => { const by = unmeasured(s.notes); if (by) throw new Error(`template ${t.name}: the note of slide ${i + 1} says "${by}", and nobody measured it. Give the box "smaller", a list of sizes in points, and the builder measures each one`) })
         for (const s of deck.slides) s.notes = [s.notes, lengths(s)].filter(Boolean).join('\n')
         add(`Templates/${t.file}`, pptx(deck), about)
         k.templates.push(Object.defineProperty({ ...t, ready: undefined, sheet: undefined }, 'slides', { enumerable: true, get: () => { for (const n of holds) seen.add(n); return deck } }))
@@ -476,7 +491,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     const take = { Logos: { test: (p) => /^logos\/.*\.(svg|png)$/.test(p) && !isShape.test(p) }, Shapes: isShape, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-(web|large)-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
     for (const [group, re] of Object.entries(take)) {
       for (const f of files.filter((x) => re.test(x.path) && !(group === 'Brand book' && x.path.startsWith('Templates/')))) upload(group, basename(f.path), f.path)
-      if (group === 'Templates') for (const t of files.filter((x) => /^Templates\/.*\.pptx$/.test(x.path))) put(join(system, 'project/assets/Templates', basename(t.path)), readFileSync(join(kit, t.path)))
+      if (group === 'Templates') for (const t of files.filter((x) => /^Templates\/.*\.(pptx|html)$/.test(x.path))) put(join(system, 'project/assets/Templates', basename(t.path)), readFileSync(join(kit, t.path)))
       if (uploads.some((u) => u.group === group)) put(join(system, `project/assets/${group}/README.md`), `${introduced(curly(GROUPS[group](m, recipe)), recipe)}\n`)
     }
     put(join(system, 'uploads.json'), `${JSON.stringify(uploads, null, 2)}\n`)
@@ -506,6 +521,9 @@ function rightsRow(f, from, channel, laidOut, who) {
 
 async function attemptPage(what, fn) { try { return await fn() } catch (e) { throw new Error(`${what}: ${e.message}`) } }
 
+/** A page that draws a picture from a few boxes. */
+const DRAWS = /-maker\.html$/
+
 /** Reads the finished folder back from disk and holds it to its own manifest and to the standard. */
 export function prove(kit, system, files, uploads, guests) {
   const walk = (dir, at = '') => readdirSync(join(dir, at), { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(dir, join(at, d.name)) : [join(at, d.name).replace(/\\/g, '/')]))
@@ -514,10 +532,12 @@ export function prove(kit, system, files, uploads, guests) {
     ...there.filter((p) => !known.has(p)).map((p) => `${p} is in the kit and not in its manifest`),
     ...files.filter((f) => !there.includes(f.path) || sha256(readFileSync(join(kit, f.path))) !== f.sha256).map((f) => `${f.path} is not what the manifest says`),
     ...there.filter((p) => p.includes('/') && !FOLDERS.includes(p.split('/')[0])).map((p) => `${p} is in a folder the standard does not have`),
-    ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p) && /[\u2013\u2014]/.test(readFileSync(join(kit, p), 'utf8'))).map((p) => `${p} has a long dash in it`),
-    ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p)).map((p) => [p, straight(p.endsWith('.csv') ? readFileSync(join(kit, p), 'utf8').replace(/(^|,)"|"(?=,|\r?$)/gm, ' ') : readFileSync(join(kit, p), 'utf8'))]).filter(([, q]) => q).map(([p, q]) => `${p} has a straight quote left in it, near ${q}`),
+    ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p) && !DRAWS.test(p) && /[\u2013\u2014]/.test(readFileSync(join(kit, p), 'utf8'))).map((p) => `${p} has a long dash in it`),
+    ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p) && !DRAWS.test(p)).map((p) => [p, straight(p.endsWith('.csv') ? readFileSync(join(kit, p), 'utf8').replace(/(^|,)"|"(?=,|\r?$)/gm, ' ') : readFileSync(join(kit, p), 'utf8'))]).filter(([, q]) => q).map(([p, q]) => `${p} has a straight quote left in it, near ${q}`),
     ...walk(system).filter((p) => /README\.md$/.test(p)).map((p) => [p, straight(readFileSync(join(system, p), 'utf8'))]).filter(([, q]) => q).map(([p, q]) => `the Claude system's ${p} has a straight quote left in it, near ${q}`),
     ...there.filter((p) => /\.(md|txt|csv|json|css)$/.test(p) && !/^(fonts|Email)\//.test(p)).flatMap((p) => untidy(readFileSync(join(kit, p), 'utf8')).map((why) => `${p} ${why}`)),
+    // A maker page is mostly code. Its own test, makers.mjs, reads the words it shows.
+    ...there.filter((p) => DRAWS.test(p)).flatMap((p) => { const text = readFileSync(join(kit, p), 'utf8').replace(/base64,[A-Za-z0-9+/=]+/g, ''); return [...untidy(text.replace(/<script[^>]*id="brand"[\s\S]*?<\/script>|<script type="module"[\s\S]*?<\/script>/g, (code) => code.replace(/\bundefined\b|\bNaN\b/g, ''))).map((why) => `${p} ${why}`), ...(/<(script|link|img|iframe)[^>]+(src|href)=["']?https?:/i.test(text) ? [`${p} loads something from the internet`] : [])] }),
     ...walk(system).filter((p) => /\.(md|json|css)$/.test(p) && /^project\//.test(p)).flatMap((p) => untidy(readFileSync(join(system, p), 'utf8'), guests).map((why) => `the Claude system's ${p} ${why}`)),
     ...JSON.parse(readFileSync(join(kit, 'colours/tokens.json'), 'utf8')).type.fonts.filter((f) => !there.includes(f.file)).map((f) => `tokens.json names ${f.file}, which is not there`),
     ...uploads.filter((u) => !files.some((f) => f.sha256 === u.sha256)).map((u) => `${u.name} is in the Claude system and not in the kit`),
@@ -530,6 +550,9 @@ export function prove(kit, system, files, uploads, guests) {
   if (wrong.length) throw new Error(`the finished kit does not hold:\n  ${wrong.join('\n  ')}`)
 }
 
+/** How sure the sheet is, said about the networks it really shows. */
+const UNSURE = (list) => { const has = (re) => list.some((c) => re.test(c.name)), two = [has(/^linkedin/) && 'LinkedIn', has(/^x-/) && 'X'].filter(Boolean)
+  return [two.length ? `${two.join(' and ')} ${two.length > 1 ? 'do' : 'does'} not publish exact figures, so what ${two.length > 1 ? 'they cover' : 'it covers'} is the nearest we know.` : '', has(/^facebook/) ? 'Facebook’s help page does not settle exactly what it trims from a cover, so those lines are the nearest we know.' : ''].filter(Boolean).join(' ') }
 /** One sheet that shows what each network hides, drawn over the real files: one row to a file, a computer beside a phone. */
 function cropSheet(list, k, extra) {
   const pad = 64, gap = 48, says = 330, wide = 1000, small = 390, W = pad * 2 + says + wide + small + gap * 2
@@ -544,7 +567,7 @@ function cropSheet(list, k, extra) {
   const text = (k.families.find((f) => f.key === 'text') ?? k.families.at(-1)).key, read = k.families[0].key, ground = typeof k.jobs.ground === 'string' ? k.hex(k.jobs.ground) : '#ffffff', ink = k.hex(k.jobs.text)
   const head = 92, foot = 96, height = pad * 2 + head + foot + rows.reduce((n, r) => n + r.height + gap + 1, 0)
   const row = ({ c, r, big, tiny, height: h }) => `<div class="row" style="height:${h + gap + 1}px"><div class="say"><b>${esc(c.file)}</b><span>${esc(r.says)}</span>${r.phone ? `<span>${esc(r.phone.says)}</span>` : r.circle ? '<span>On the right, the size it has beside a post.</span>' : ''}</div><div>${big}</div><div>${tiny}</div></div>`
-  return { width: W, height, body: `<div class="page crop"><div class="row head" style="height:${head}px"><div>What each network hides</div><div>On a computer</div><div>On a phone</div></div>${rows.map(row).join('')}<p>LinkedIn and X do not publish exact figures, so what they cover is the nearest we know. Look at your own page on a computer and on a phone before you tell anyone it is ready.</p></div>`, css: `.page{position:relative;width:${W}px;height:${height}px;overflow:hidden}.crop{background:${ground};color:${ink};font:400 20px/28px var(--font-${read});padding:${pad}px}.crop .row{display:grid;grid-template-columns:${says}px ${wide}px ${small}px;column-gap:${gap}px;align-items:start;border-top:1px solid currentColor;padding-top:${gap / 2}px}.crop .head{border:0;padding:0;font-size:30px;line-height:36px}.crop .art{position:relative;overflow:hidden}.crop i{position:absolute;display:block}.crop .say b{display:block;font:400 17px/24px var(--font-${text});overflow-wrap:anywhere;margin-bottom:10px}.crop .say span{display:block;margin-bottom:6px;text-wrap:pretty}.crop p{border-top:1px solid currentColor;padding-top:24px;width:1100px;text-wrap:pretty}${extra}` }
+  return { width: W, height, body: `<div class="page crop"><div class="row head" style="height:${head}px"><div>What each network hides</div><div>On a computer</div><div>On a phone</div></div>${rows.map(row).join('')}<p>${UNSURE(list)} Look at your own page on a computer and on a phone before you tell anyone it is ready.</p></div>`, css: `.page{position:relative;width:${W}px;height:${height}px;overflow:hidden}.crop{background:${ground};color:${ink};font:400 20px/28px var(--font-${read});padding:${pad}px}.crop .row{display:grid;grid-template-columns:${says}px ${wide}px ${small}px;column-gap:${gap}px;align-items:start;border-top:1px solid currentColor;padding-top:${gap / 2}px}.crop .head{border:0;padding:0;font-size:30px;line-height:36px}.crop .art{position:relative;overflow:hidden}.crop i{position:absolute;display:block}.crop .say b{display:block;font:400 17px/24px var(--font-${text});overflow-wrap:anywhere;margin-bottom:10px}.crop .say span{display:block;margin-bottom:6px;text-wrap:pretty}.crop p{border-top:1px solid currentColor;padding-top:24px;width:1100px;text-wrap:pretty}${extra}` }
 }
 
 /**

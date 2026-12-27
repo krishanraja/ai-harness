@@ -6,6 +6,7 @@
   ],
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.FullTime`.",
+    "- `bundle.css` colours the page and sets its words. A page that scrolls, such as an article, goes inside `<article class=\"ft-article\">`, which brings the width and every space.",
     "- `SplitBoard`, `MatchSeal` and `PunditCover` run the website’s own drawing code, so give them a real match and they draw what the website draws. They leave out the club badges."
   ],
   "site": {

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
-const NAMES = ['Headline', 'Button', 'Link', 'Field', 'Notice', 'Row', 'Scale', 'Reading', 'CitationBand', 'VoteChart', 'SevenDays', 'Badge']
+const NAMES = ['Headline', 'Button', 'Link', 'Field', 'Notice', 'Row', 'Scale', 'Reading', 'CitationBand', 'VoteChart', 'SevenDays', 'Badge', 'Header', 'PhoneBar', 'Footer']
 const SHARED = 'supabase/functions/_shared/'
 const SITE = [
   ...['scale/scale.tsx', 'scale/icons.tsx', 'scale/zones.ts', 'reading/ReadingHero.tsx', 'reading/CitationBand.tsx', 'reading/VoteChart.tsx', 'RecentReadings.tsx', 'Dates.tsx'].map((f) => `src/components/${f}`),
@@ -26,6 +26,8 @@ export default async function bundle({ dir, source, need, own }) {
     put('site/badge.js', badge(await source.text('public/embed.js')))
     put('site/react.js', 'module.exports = window.React\n')
     put('kit/example.json', JSON.stringify(JSON.parse(readFileSync(join(dir, '../../files/pulse/reading-2026-12-27.json'), 'utf8')).data))
+    const word = readFileSync(join(dir, '../../files/pulse/fractionl-wordmark.svg'), 'utf8'), box = /viewBox="([^"]+)"/.exec(word)[1]
+    put('kit/wordmark.json', JSON.stringify({ box, paths: [...word.matchAll(/<path[^>]* d="([^"]+)"/g)].map((m) => m[1]) }))
     const built = await need('esbuild').build({
       entryPoints: [put('kit/index.tsx', own('src/index.tsx'))], absWorkingDir: work, bundle: true, write: false, format: 'iife', globalName: '__pulse',
       target: 'es2020', charset: 'utf8', legalComments: 'none', jsx: 'transform', jsxFactory: 'React.createElement', jsxFragment: 'React.Fragment', tsconfigRaw: '{}',

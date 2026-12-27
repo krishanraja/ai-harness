@@ -76,6 +76,9 @@ const shot = async (name, body, width, height, scale) => {
 }
 const main = MATCHES[0]
 for (const [id, name] of Object.entries(PUNDITS)) await shot(`cover-${name}.png`, cover(id, main), 400, 472, 4)
+// The same six for no match: the colours the product gives clubs it does not know, and no goals, so nothing in them belongs to anybody's result.
+const NEUTRAL = { drop: 'neutral', home: '', away: '', score: [0, 0] }
+for (const [id, name] of Object.entries(PUNDITS)) await shot(`cover-${name}-neutral.png`, cover(id, NEUTRAL), 400, 472, 4)
 for (const m of MATCHES) await shot(`board-${m.key}.png`, board(m, 1200, 675), 1200, 675, 2)
 await shot('board-tall-tottenham-coventry.png', board(main, 540, 675), 540, 675, 3)
 await shot('seal-tottenham-coventry.png', `<div style="--seal:500px;width:500px">${seal(main)}</div>`, 500, 500, 3)

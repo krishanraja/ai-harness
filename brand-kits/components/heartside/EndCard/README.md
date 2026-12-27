@@ -8,5 +8,5 @@ The last picture of an upright film, 1080 by 1920.
 
 - The words stand clear of the buttons and captions the apps lay over a film. Leave the burgundy below them empty.
 - The headline takes two lines, and about 40 letters fit. A longer one gets smaller by itself, and the card carries `data-toolong="yes"` when it cannot.
-- “Link in bio” is the only call on it.
+- It has no closing line while the shop is closed. When the shop opens, put back the approved one: `call="Link in bio"`.
 - It stands still.

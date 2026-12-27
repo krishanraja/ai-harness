@@ -1,3 +1,5 @@
+/* ---- The page itself. Any rule of your own wins, because these count for nothing. ---- */
+:where(body) { margin: 0; background: var(--white); color: var(--ink); font: 500 17px/1.44 var(--font-body); -webkit-font-smoothing: antialiased; }
 /* ---- What the site gets from its base styles, for these components only. ---- */
 :where(.home) :where(*, *::before, *::after) { box-sizing: border-box; }
 :where(.home) :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
@@ -5,6 +7,9 @@
 :where(.home) :where(a) { color: inherit; }
 :where(.home) :where(button, input, textarea) { font: inherit; color: inherit; }
 .whitespace-nowrap { white-space: nowrap; }
+/* ---- The space between one paragraph and the next, and between words and the button under them. ---- */
+:where(.home) :where(p + p) { margin-top: 1em; }
+:where(.home) :where(p + .h-btn) { margin-top: 24px; }
 
 /* ---- The keyboard ring: ink on sky, white and mist, sky on ink.
    The site has 2px on the homepage and 3px on the profile pages. This kit uses 3px everywhere. ---- */
@@ -26,6 +31,11 @@
 .kr-panel { margin: 0; max-width: 100%; max-height: none; overflow: visible; }
 .kr-panel h2 { letter-spacing: -.008em; }
 .kr-panel > .mr-panel > * + :is(label, .h-btn, form) { margin-top: 18px; }
+
+.kr-field { display: grid; gap: 5px; font-size: 17px; font-weight: 700; }
+.home .kr-field > :is(input, textarea) { width: 100%; box-sizing: border-box; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--mist); color: var(--ink); padding: 10px 12px; font: 500 18px/1.44 var(--font-body); }
+.kr-field > textarea { resize: vertical; min-height: 76px; }
+.kr-field > :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---- The portrait and its cut. .1817 is the tangent of 10.3 degrees. ---- */
 .kr-photo { container-type: size; position: relative; height: 100%; }

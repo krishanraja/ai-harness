@@ -1,0 +1,80 @@
+{
+ "note": "What Pulse’s public role report said for the week ending 27 December 2026. Read from it that day. Nothing in it is made up.",
+ "asOf": "2026-12-27",
+ "average": 43.0,
+ "measured": 6,
+ "roles": [
+  {
+   "role": "cfo",
+   "label": "Fractional CFO",
+   "demand": 72.5,
+   "demandDisplay": 73,
+   "observedDays": 7,
+   "observations": 8,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  },
+  {
+   "role": "cmo",
+   "label": "Fractional CMO",
+   "demand": 50.4,
+   "demandDisplay": 50,
+   "observedDays": 7,
+   "observations": 12,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  },
+  {
+   "role": "cto",
+   "label": "Fractional CTO",
+   "demand": 39.5,
+   "demandDisplay": 40,
+   "observedDays": 7,
+   "observations": 9,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  },
+  {
+   "role": "coo",
+   "label": "Fractional COO",
+   "demand": 34.7,
+   "demandDisplay": 35,
+   "observedDays": 7,
+   "observations": 10,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  },
+  {
+   "role": "cro",
+   "label": "Fractional CRO",
+   "demand": 31,
+   "demandDisplay": 31,
+   "observedDays": 5,
+   "observations": 10,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  },
+  {
+   "role": "ceo",
+   "label": "Interim CEO",
+   "demand": 29.9,
+   "demandDisplay": 30,
+   "observedDays": 7,
+   "observations": 12,
+   "sources": [
+    "adzuna",
+    "serpapi_jobs"
+   ]
+  }
+ ]
+}

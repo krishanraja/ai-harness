@@ -1227,6 +1227,15 @@
       }
     },
     {
+      "name": "block-space",
+      "usage": "Between one piece and the next in a band.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ".result-card",
+        "prop": "margin-top"
+      }
+    },
+    {
       "name": "column-gap",
       "usage": "The space between two columns.",
       "value": {
@@ -1279,7 +1288,7 @@
     },
     {
       "name": "block",
-      "usage": "The height of one block in a row that counts. The gap between blocks is 5px.",
+      "usage": "The height of one block in a row that counts. The gap between two blocks is 5px, and 3px on a phone.",
       "value": {
         "css": "src/styles.css",
         "scope": "@container plans (min-width: 75rem) >> .plan-blocks i",
@@ -1747,7 +1756,7 @@
         }
       },
       "clearSpace": {
-        "text": "The barcode: keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
         "says": {
           "in": "docs-internal/design.md",
           "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
@@ -1755,7 +1764,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "The barcode: show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
       },
       "variants": {
         "on-light": {
@@ -1813,7 +1822,7 @@
         }
       },
       "clearSpace": {
-        "text": "The barcode: keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
         "says": {
           "in": "docs-internal/design.md",
           "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
@@ -1821,7 +1830,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "The barcode: show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
       },
       "variants": {
         "on-light": {
@@ -1930,7 +1939,30 @@
       "text": "Legibility checks what a machine can read on a website. The free check looks at one homepage before its scripts run, shows the evidence and says what to change. Developers can look up a product by address, barcode or name and get its facts with a score that says how sure the match is. Legibility is a Mindmaker LLC company."
     }
   ],
-  "office": {"text": "ink", "ground": "white", "text2": "stone", "ground2": "surface", "link": "ink", "visited": "stone", "accents": ["gold", "ink", "stone", "hairline", "surface", "white"], "keep": ["^legibility\\.io$", "^Legibility is a Mindmaker"]},
+  "office": {
+    "text": "ink",
+    "ground": "white",
+    "text2": "stone",
+    "ground2": "surface",
+    "link": "ink",
+    "visited": "stone",
+    "accents": [
+      "gold",
+      "ink",
+      "stone",
+      "hairline",
+      "surface",
+      "white"
+    ],
+    "keep": [
+      "^legibility\\.io$",
+      "^Legibility is a Mindmaker"
+    ]
+  },
+  "maker": {
+    "title": "A picture with a result or a finding",
+    "replaces": ["legibility-result-card-1080x1080.pptx", "legibility-finding-card-1080x1350.pptx"]
+  },
   "templates": [
     {
       "name": "deck",
@@ -1941,16 +1973,6 @@
       "name": "one-pager",
       "title": "One page about the homepage check and the product data",
       "called": "Legibility: one page"
-    },
-    {
-      "name": "result-card-1080x1080",
-      "title": "A square post that shows the result of one check",
-      "called": "Legibility: the result of one check"
-    },
-    {
-      "name": "finding-card-1080x1350",
-      "title": "A tall post that explains one finding",
-      "called": "Legibility: one finding explained"
     },
     {
       "name": "share-card-1200x630",
@@ -2027,7 +2049,7 @@
     },
     {
       "job": "A post",
-      "text": "`Templates/legibility-result-card-1080x1080.pptx` for the result of a check and `Templates/legibility-finding-card-1080x1350.pptx` to explain a finding (proposed)."
+      "text": "Open `Templates/legibility-maker.html` (proposed) in Chrome or Edge. For the result of a check, copy what the check said into the boxes. For a finding, choose which one. It draws the picture, draws the barcode only for the address you typed, tests that the barcode reads, and saves a PNG. It needs no internet."
     },
     {
       "job": "A picture beside a shared link",
@@ -2039,7 +2061,7 @@
     },
     {
       "job": "The sign-in emails",
-      "text": "`Email/`. They are not live yet. Changing the live ones needs Krish’s yes."
+      "text": "`Email/`. They are approved and not switched on: people still receive the old cream ones."
     },
     {
       "job": "Colours and sizes",
@@ -2048,7 +2070,7 @@
   ],
   "questions": [
     "May the proposed files listed above be used? The white logos are new. The old library had only black ones for this look. Slides 5 and 7 of the deck, which are gold, end with an ink foot and the white mark, so a yes to the deck is a yes to the white mark too.",
-    "May the four hosted sign-in emails be switched to the new files in `Email/`? People still receive the old cream ones."
+    "The four sign-in emails in `Email/` are approved and not switched on. Shall they replace the old cream ones people still receive?"
   ],
   "retired": [
     "The cream, navy and serif look called Editorial Warm, and everything in the folder `00_Brand-Assets`. Its email files are the exception: they are what people receive until the hosted emails are switched."

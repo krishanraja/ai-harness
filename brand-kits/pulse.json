@@ -8,7 +8,7 @@
     "commit": "5cc1b98de7509c814eed422fdb4a9d083c424861"
   },
   "is": {
-    "text": "Pulse publishes the Fractional Working Index. It is a daily reading, from 0 to 100, of hiring activity, executive availability and market interest in US fractional leadership.",
+    "text": "Pulse publishes the Fractional Working Index. It is a daily reading, from 0 to 100, of hiring activity, executive availability and market interest in US fractional leadership. Fractional leaders are senior people who work part-time for several companies.",
     "says": {
       "in": "src/components/PulseInstrument.tsx",
       "text": "A daily measure of hiring activity, executive availability and market interest."
@@ -384,7 +384,7 @@
       },
       {
         "by": "kit",
-        "text": "The old Fractionl colours, or the logo files in the folder 00_Brand-Assets."
+        "text": "The old Fractionl colours, or a Pulse logo from before 27 December 2026."
       }
     ]
   },
@@ -1015,6 +1015,45 @@
       }
     },
     {
+      "name": "section-space",
+      "usage": "The space between one section and the next.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ".pl-plot-market",
+        "prop": "margin-top"
+      }
+    },
+    {
+      "name": "heading-space",
+      "usage": "The space above a heading in running text.",
+      "value": {
+        "code": "src/pulse-look.css",
+        "match": "\\.pl-legal h2 \\{[^}]*margin: (\\d+px) 0 8px"
+      }
+    },
+    {
+      "name": "text-space",
+      "usage": "The space between two paragraphs, and between a heading and the words under it.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ".pl-legal :is(p, ul)",
+        "prop": "margin-top"
+      }
+    },
+    {
+      "name": "page-foot",
+      "usage": "The space under the last piece on a page, above the footer.",
+      "value": {
+        "code": "src/pulse-look.css",
+        "match": "\\.pl-main \\{ display: block;[^}]*padding: 0 var\\(--pl-pad\\) (\\d+px)"
+      },
+      "phone": {
+        "css": "src/pulse-look.css",
+        "scope": "@media (max-width: 1023.98px) >> .pl-main",
+        "prop": "padding-bottom"
+      }
+    },
+    {
       "name": "row",
       "usage": "The least height of a row on the chart.",
       "value": {
@@ -1545,21 +1584,12 @@
     {
       "where": "LinkedIn, and the foot of a press note",
       "by": "kit",
-      "text": "Pulse publishes the Fractional Working Index, a daily reading of US fractional leadership on one scale from 0 to 100. It draws on hiring activity, executive availability and market interest. Every reading comes with its date, its band and the inputs that voted. It is a private composite published by Fractionl. It is not an official index and it is not a forecast. Pulse is a Mindmaker LLC company."
+      "text": "Pulse publishes the Fractional Working Index, a daily reading of US fractional leadership on one scale from 0 to 100. Fractional leaders are senior people who work part-time for several companies. The index draws on hiring activity, executive availability and market interest. Every reading comes with its date, its band and the inputs that voted. It is a private composite published by Fractionl. It is not an official index and it is not a forecast. Pulse is a Mindmaker LLC company."
     }
   ],
   "office": {"text": "ink", "ground": "paper", "text2": "ink-soft", "ground2": "field", "link": "ink", "visited": "ink-soft", "accents": ["ink", "ink-soft", "band-flat", "tone", "grid-flat", "field"], "keep": ["^Pulse by Fractionl$", "^pulse\\.fractionl\\.ai$", "^Pulse is a Mindmaker", "as of"]},
+  "maker": { "title": "A picture with a reading, the citation or one role", "replaces": ["pulse-reading-card-1080x1350.pptx", "pulse-citation-card-1080x1080.pptx"] },
   "templates": [
-    {
-      "name": "reading-card-1080x1350",
-      "title": "A tall post that shows one day’s reading",
-      "called": "Pulse: a reading"
-    },
-    {
-      "name": "citation-card-1080x1080",
-      "title": "A square post that shows the citation",
-      "called": "Pulse: a citation"
-    },
     {
       "name": "statement-card-1080x1080",
       "title": "A square post with one sentence",
@@ -1598,13 +1628,13 @@
     "icon-512.png": "the site calls it android-chrome-512x512.png, which is here",
     "icon-maskable-512.png": "the site calls it android-chrome-maskable-512x512.png, which is here",
     "Imagery": "the scale is the picture on every page. There are no photographs or illustrations",
-    "Email": "Pulse sends its readers no email. The two emails in its code are an alert for the team and a brief that has never been switched on",
+    "Email": "Pulse sends its readers no email",
     "Music": "the brand has no music"
   },
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/pulse-logo-on-light.svg` on chart paper, or `logos/pulse-logo-on-light-2400w.png` for PowerPoint and Canva. On ink, `logos/pulse-logo-on-dark.svg` (proposed). On someone else’s white page or slide, use the first. On their dark one, use the last, once it is approved."
+      "text": "On chart paper, and on someone else’s white page: `logos/pulse-logo-on-light.svg`, or `logos/pulse-logo-on-light-2400w.png` for PowerPoint and Canva. On ink, and on someone else’s dark page: `logos/pulse-logo-on-dark.svg` or `logos/pulse-logo-on-dark-2400w.png` (both proposed)."
     },
     {
       "job": "The top of a page",
@@ -1620,7 +1650,7 @@
     },
     {
       "job": "A post with a reading",
-      "text": "`Templates/pulse-reading-card-1080x1350.pptx` and `Templates/pulse-citation-card-1080x1080.pptx` (proposed). They hold the real reading of 27 December 2026. Before you post, change every part to the reading of that day. The note under the slide lists them, the ten ticks included, and says where each one is on pulse.fractionl.ai."
+      "text": "`Templates/pulse-maker.html` (proposed). Open it in Chrome or Edge, copy the figures of the day from pulse.fractionl.ai into the boxes, and save. It draws one day’s reading, a wide picture for a slide, the citation, or how one role compares. It needs no internet, and it refuses figures that cannot be true together."
     },
     {
       "job": "A post with one sentence",

@@ -7,9 +7,10 @@
   --pl-paper:var(--paper);--pl-tone:var(--tone);--pl-ink:var(--ink);--pl-ink-soft:var(--ink-soft);--pl-ink-lift:var(--ink-lift);--pl-red:var(--red);
   --pl-field:var(--field);--pl-rule:var(--rule);--pl-band:var(--band);--pl-select:var(--select);
   --pl-font:var(--font-text);--pl-note:.9375rem;--pl-lead:1.1875rem;
-  --pl-pad:var(--page-side);--pl-gutter:var(--names);--pl-gap:var(--gap);--pl-row:var(--row);
+  --pl-pad:var(--page-side);--pl-gutter:var(--names);--pl-gap:var(--gap);--pl-row:var(--row);--pl-page:var(--page-width);--pl-nav:13px;
 }
-@media (max-width:1279.98px){:root{--pl-gutter:330px;--pl-pad:28px}}
+@media (max-width:1279.98px){:root{--pl-gutter:330px;--pl-pad:28px;--pl-nav:9px}}
+@media (min-width:1024px) and (max-width:1159.98px){:root{--pl-nav:7px}}
 @media (max-width:1023.98px){:root{--pl-pad:var(--page-side-phone);--pl-gutter:100%;--pl-gap:0px;--pl-row:var(--row-phone);--pl-note:.875rem}}
 
 /* What the website's framework clears before its own rules start. */
@@ -23,8 +24,26 @@
 /* The site's own code. */
 {{site}}
 
+/* The page itself: its colour, its words and the space between one piece and the next. Your own margin on a piece wins, because these count for nothing. */
+:where(body){margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-text)}
+:where(.pl-main){padding-top:var(--section-space)}
+:where(.pl-main > * + *){margin-top:var(--section-space)}
+:where(.pl-main > :is(p, ul) + :is(p, ul), .pl-main > :is(h1, h2, h3) + *){margin-top:var(--text-space)}
+:where(.pl-main > p){max-width:42rem}
+/* What follows a headline starts clear of its tails, on any page. */
+:where(.pu-headline + *){margin-top:var(--text-space)}
+:where(.pu-headline-index-title + *,.pu-headline-page-title + *){margin-top:calc(var(--text-space) * 1.75)}
+
 /* Kept for this system. A piece on its own needs no page around it, so these take the space a page gives back out again. */
 .pl-root{display:block;min-height:0;padding-bottom:0}
+/* On a phone the views leave the header for the bar at the thumb. That bar stands over the foot of the page, so the footer leaves room for it. */
+@media (max-width:1023.98px){.pl-top .pl-views{display:none}.pl-foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+/* One row chosen among others, in the site's own colour for it. */
+.pu-chosen{background:var(--select);box-shadow:-12px 0 0 var(--select)}.pu-chosen .pl-n{font-weight:700}
+/* The name of the broken line, under it. The day an input was carried from, clear of the lines behind it. */
+.pu-average .pl-c{min-height:28px}.pu-average span{position:absolute;left:calc(var(--v) * 1%);bottom:4px;transform:translateX(-50%);padding:0 6px;background:var(--paper);white-space:nowrap}
+.pu-average span.is-left{transform:none;left:auto;right:0}.pu-average span.is-right{transform:none;left:0}
+.pl-mark-note{padding:2px 4px;background:var(--paper)}
 .pu-scale.pl-plot{margin-top:0}.pu-scale .pl-field{border-bottom:2px solid var(--ink)}
 .pu-alone .pl-row{grid-template-columns:0 minmax(0,1fr);column-gap:0}
 .pl-btn.is-pointed{background:var(--ink-lift);border-color:var(--ink-lift)}

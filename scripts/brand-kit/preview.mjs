@@ -14,6 +14,7 @@ import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { look as touching } from './used.mjs'
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' }
 
@@ -33,7 +34,8 @@ export function look({ pieces }) {
     if (!t.data.trim() || ['SCRIPT', 'STYLE'].includes(el.tagName) || el.closest('svg') || hidden(el)) continue
     const s = getComputedStyle(el), box = document.createRange(); box.selectNodeContents(t); const r = box.getBoundingClientRect(), words = `“${t.data.trim().slice(0, 30)}”`
     if (!el.closest(':disabled,[aria-disabled=true]')) read(words, el, s.color, parseFloat(s.fontSize), Number(s.fontWeight), r)
-    let clip = false; for (let x = el; x; x = x.parentElement) if (['hidden', 'clip', 'auto', 'scroll'].includes(getComputedStyle(x).overflowX)) clip = true
+    const swipes = [...(function* () { for (let x = el; x; x = x.parentElement) yield x })()].some((x) => /auto|scroll/.test(getComputedStyle(x).overflowX)); let clip = false, cut; for (let x = el; x; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o === 'visible') continue; clip = true; const q = x.getBoundingClientRect(); if (/auto|scroll/.test(o)) break; if (r.right > Math.min(q.right, swipes ? Infinity : innerWidth) + 2 || r.left < q.left - 2) { cut = true; break } }
+    if (cut) bad.push(`${words} is cut off at the side`)
     if (!clip && (r.right > innerWidth + 1 || r.left < -1)) bad.push(`${words} stands outside the window`)
     if (!clip) for (const q of box.getClientRects()) { const size = parseFloat(s.fontSize), cut = Math.max(0, (q.height - size) / 2) + size * 0.14; if (q.width > 2) lines.push({ el, words, left: q.left, right: q.right, top: q.top + cut, bottom: q.bottom - cut }) }
   }
@@ -88,6 +90,7 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
     await page.goto(`http://127.0.0.1:${server.address().port}${path}`, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(120)
     if (shots) { mkdirSync(shots, { recursive: true }); await page.screenshot({ path: join(shots, `${name}-${width}.png`), fullPage: name !== 'Cover' }) }
     const { height: tall, wide, bad } = await page.evaluate(look, { pieces })
+    if (name !== 'grounds') { await page.evaluate(() => { document.body.dataset.case = 'x' }); for (const b of await page.evaluate(touching)) if (/^x: the heading .*touches/.test(b)) bad.push(b.slice(3)) }
     // Words folded away are skipped above, so each fold is opened by itself, the way a reader does, and looked at again.
     for (let i = 0, n = await page.locator('details').count(); i < n; i++) {
       await page.evaluate((k) => [...document.querySelectorAll('details')].forEach((d, j) => { d.open = j === k }), i)

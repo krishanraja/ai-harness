@@ -1,6 +1,6 @@
 // How somebody uses mind/make's kit: the web pieces with other words, on a page of their own. The templates are filled by the lengths in their notes.
 export default {
-  first: ['9FF1C9'], over: ['Fade'],
+  first: ['9FF1C9'], over: ['Fade', 'Pen stroke, move it under the phrase you choose'],
   // The words on the guide slide stand where a network covers the banner, to say so.
   marks: [/covers\s+this/],
   web: (h, M) => {

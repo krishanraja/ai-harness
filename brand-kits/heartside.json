@@ -5,7 +5,7 @@
   "layout": "heartside.layout.mjs",
   "repo": {
     "name": "krishanraja/heartside",
-    "commit": "ff53e41881344ebd2a6bb0b7438cc6a8eca841d2"
+    "commit": "4a2abbdb2532a02948a551d2df9e0ee7321c31a7"
   },
   "repos": {
     "growth": {
@@ -248,10 +248,14 @@
       },
       {
         "by": "kit",
+        "text": "One page differs. On a phone, the shop’s first page sets a white headline low on the painting, with no burgundy line."
+      },
+      {
+        "by": "kit",
         "text": "Let the painting run off the bottom and both sides. Never frame it, tilt it or fade it."
       },
       {
-        "text": "Corners are 6 pixels on anything you press or fill in, and 8 on a card or a picture.",
+        "text": "Corners are 6 pixels on anything you press or fill in, and 8 on a card or a picture. Two things differ: a small choice has 8, and a gift’s card and a note have 6.",
         "says": {
           "in": "shopify/README.md",
           "text": "6px on anything pressed or filled in, 8px on a card or a picture."
@@ -320,7 +324,7 @@
     "components": [
       {
         "by": "kit",
-        "text": "The main button is 54 pixels tall, burgundy, with cream words in Brygada 1918 SemiBold at 18 pixels. Use one on a screen."
+        "text": "The main button is burgundy, with cream words in Brygada 1918 Bold at 18 pixels. It is 54 pixels tall, and 56 on the first page and in the steps of making a gift. Use one on a screen."
       },
       {
         "text": "A second choice beside it is an ink outline with no fill.",
@@ -330,7 +334,7 @@
         }
       },
       {
-        "text": "The ring a keyboard shows is ink, or cream on a dark ground.",
+        "text": "The ring a keyboard shows is 3 pixels thick and 2 pixels away: ink, or cream on a dark ground.",
         "says": {
           "in": "shopify/README.md",
           "text": "Focus rings are ink, or cream on a dark surface."
@@ -689,14 +693,14 @@
         "line": "hs-line"
       },
       {
-        "job": "What a customer says",
+        "job": "What a customer says in the help chat",
         "ground": "hs-blush",
         "words": "hs-ink"
       },
       {
         "job": "The shipping strip",
         "ground": "hs-night",
-        "words": "hs-on-stamp",
+        "words": "hs-cream",
         "ring": "hs-cream"
       }
     ]
@@ -755,7 +759,7 @@
             },
             "letterSpacing": {
               "css": "shopify/assets/hs-journey.css",
-              "scope": ".hsj-h1",
+              "scope": ".hsj h1",
               "prop": "letter-spacing"
             },
             "phone": {
@@ -788,7 +792,7 @@
               "scope": ".hsj-headline",
               "prop": "font-weight"
             },
-            "usage": "The question or the title at the top of any other page.",
+            "usage": "The question or the title in the steps of making a gift.",
             "sample": {
               "in": "shopify/assets/hs-journey.js",
               "text": "Best thing you do together?"
@@ -807,6 +811,94 @@
               "lineHeight": {
                 "css": "shopify/assets/hs-journey.css",
                 "scope": ".hsj-headline",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "product-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "letter-spacing"
+            },
+            "usage": "The name of a gift at the top of its own page.",
+            "sample": {
+              "in": "docs/SELLING.md",
+              "text": "Your Dog's Portrait"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs2.css",
+                "scope": ".hs2-product__info h1",
+                "prop": "font-size",
+                "at": [
+                  390,
+                  844
+                ]
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs2.css",
+                "scope": ".hs2-product__info h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "cart-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": "@media (min-width: 900px) >> .cart-page .cart-title :is(h1, h2)",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".cart-page .cart-title :is(h1, h2)",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "letter-spacing"
+            },
+            "usage": "The title of the cart.",
+            "sample": {
+              "in": "tools/preview/fixtures/helio-cart-empty.html",
+              "text": "Your cart is empty"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-brand.css",
+                "scope": ".cart-page .cart-title :is(h1, h2)",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs-brand.css",
+                "scope": ".cart-page .cart-title :is(h1, h2)",
                 "prop": "line-height"
               }
             }
@@ -885,9 +977,8 @@
               "prop": "line-height"
             },
             "fontWeight": {
-              "css": "shopify/assets/hs-brand.css",
-              "scope": ".hs-btn",
-              "prop": "font-weight"
+              "code": "shopify/assets/hs-brand.css",
+              "match": "a filled button is bold[\\s\\S]*?font-weight: (\\d+);"
             },
             "usage": "The words on the main button.",
             "sample": {
@@ -1168,11 +1259,20 @@
     },
     {
       "name": "hs-button",
-      "usage": "The height of the main button.",
+      "usage": "The height of the main button on a gift’s own page and everywhere else but the steps.",
       "value": {
         "css": "shopify/assets/hs-brand.css",
         "scope": ":root",
         "var": "--hs-button"
+      }
+    },
+    {
+      "name": "hs-button-steps",
+      "usage": "The height of the main button on the first page and in the steps of making a gift.",
+      "value": {
+        "css": "shopify/assets/hs-journey.css",
+        "scope": ".hsj-btn",
+        "prop": "height"
       }
     },
     {
@@ -1224,7 +1324,7 @@
   "radius": [
     {
       "name": "hs-radius-control",
-      "usage": "Anything you press or fill in.",
+      "usage": "Anything you press or fill in, a gift’s card and a note. A small choice is the exception and has 8.",
       "value": {
         "css": "shopify/assets/hs-brand.css",
         "scope": ":root",
@@ -1233,7 +1333,7 @@
     },
     {
       "name": "hs-radius-card",
-      "usage": "A card, or a picture.",
+      "usage": "A panel, a picture and a small choice.",
       "value": {
         "css": "shopify/assets/hs-brand.css",
         "scope": ":root",
@@ -1504,7 +1604,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "Never set the mark smaller than 36 pixels on a screen or 10 millimeters in print. That is its size in the shop’s header on a phone. Below that, use the icon files."
+        "text": "Never set the mark smaller than 36 pixels on a screen or 10 millimeters in print. On a phone, 36 pixels is its size in the shop’s header. Below that, use the icon files."
       },
       "variants": {
         "on-light": {
@@ -1659,7 +1759,7 @@
         "sha256": "61997fdfda8f3203d36dd43d1ee17444deea0f7e938f24f49d941f14f8408b4a",
         "origin": "Drawn by make-cards.py beside this file, which runs Heartside’s own card code, with the words and the painting of the picture approved on 25 December 2026. The words stand clear of the apps’ buttons, as approved on 27 December 2026"
       },
-      "where": "The last picture of an upright film. This is the approved example, with its own words",
+      "where": "The last picture of an upright film. This is the approved example, with its own words. It says “Link in bio”, so keep it for when the shop is open",
       "status": "approved",
       "maker": "Drawn by Heartside’s own card code. The painting in it was made with OpenAI’s image generator, from a Pexels photograph by Oliver Morgan Media",
       "licence": "For Heartside’s own posts. The dog is an example and not a customer’s. The photograph is under the Pexels License",
@@ -1707,10 +1807,19 @@
       "text": "Heartside paints your dog from one photo onto a mug, a blanket or a portrait, as a gift from the dog to the person it loves."
     },
     {
-      "where": "The name on a profile, and its handle on Instagram, Facebook and TikTok",
+      "where": "The name on Instagram, Facebook and Pinterest, and the handle on each. Pinterest has the same logo and is not one of the places Heartside posts. The names were read on 10 November 2026",
       "limit": 80,
-      "by": "kit",
-      "text": "Heartside: Personalized Dog Gifts, @yourdoghasnotes"
+      "repo": "growth",
+      "in": "docs/profile-pages/2026-11-10/REVIEW.md",
+      "text": "Heartside: Personalized Dog Gifts",
+      "shows": "Heartside: Personalized Dog Gifts, @yourdoghasnotes"
+    },
+    {
+      "where": "The name on TikTok, which takes no more than 30 characters. It was read on 10 November 2026. The handle is @yourdoghasnotes there too",
+      "limit": 30,
+      "repo": "growth",
+      "in": "docs/profile-pages/2026-11-10/REVIEW.md",
+      "text": "Heartside: Gifts from your dog"
     }
   ],
   "imagery": [
@@ -2067,7 +2176,7 @@
     },
     {
       "job": "The end of a film",
-      "text": "`Channel art/end-card-1080x1920.png` is the approved example. Its words stand clear of the buttons the apps lay over a film. To make another, edit `Templates/heartside-end-card-1080x1920.pptx` (proposed)."
+      "text": "To make one now, edit `Templates/heartside-end-card-1080x1920.pptx` (proposed). It has no closing line, because the shop is closed. `Channel art/end-card-1080x1920.png` is the approved example, and it says “Link in bio”, so keep it for when the shop is open. The words on both stand clear of the buttons the apps lay over a film."
     },
     {
       "job": "A picture of a gift",
@@ -2079,7 +2188,7 @@
     },
     {
       "job": "The main button",
-      "text": "Burgundy, 54 pixels tall, with 6 pixel corners and cream words in Brygada 1918 SemiBold at 18 pixels. One on a screen."
+      "text": "Burgundy, with 6 pixel corners and cream words in Brygada 1918 Bold at 18 pixels. 54 pixels tall, and 56 on the first page and in the steps of making a gift. One on a screen."
     },
     {
       "job": "A deck, or one page to send",
@@ -2087,11 +2196,11 @@
     },
     {
       "job": "A picture beside a shared link",
-      "text": "`Channel art/share-card-1200x630.png` and `Templates/heartside-share-card-1200x630.pptx` (proposed). They are for when the shop opens in this look."
+      "text": "`Channel art/share-card-1200x630.png` and `Templates/heartside-share-card-1200x630.pptx` (proposed). They are for when the shop opens in this look. Neither shows the shop’s address while the shop is closed."
     },
     {
       "job": "The words that invite people",
-      "text": "“Your dog loves you too.” leads. “Link in bio” stands on the end card. A page of the shop says “Make one for my dog”."
+      "text": "“Your dog loves you too.” leads. While the shop is closed, a post has no closing line. The first page of the shop will say “Design yours in minutes”, and a gift’s own page “Make one for my dog”."
     },
     {
       "job": "Colours and sizes",

@@ -6,7 +6,8 @@
   ],
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Pulse`.",
-    "- Put `class=\"pl-root\"` on the element around the pieces. It sets the type, the words and the keyboard ring the way the website does.",
+    "- Put `class=\"pl-root\"` on the element around the page. It sets the type, the words and the keyboard ring the way the website does. `bundle.css` colours the page and gives it its sides.",
+    "- A whole page is `Header`, then `<main class=\"pl-main\">` with the pieces in it, then `Footer`, and `PhoneBar` last. Inside the main part, pieces that follow each other stand `section-space` apart. Set your own margin and yours is used.",
     "- On a field of `ink`, put `class=\"on-ink\"` on the field. Everything in it that would be ink on ink turns to paper. Leave `Scale`, `Reading`, `VoteChart` and `SevenDays` on `paper`.",
     "- `Pulse.reading20261227` is the reading published on 27 December 2026. Use it to try a layout, and keep its date in view. For anything you publish, use the reading of that day."
   ],
@@ -24,6 +25,10 @@
       {
         "note": "The scale, and everything drawn on it.",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.(has-zones|pl-(plot|plot-today|plot-votes|plot-days|plot-key|row|g|c|field|sheet|band|grid|needle|needle-line|average|ruler|zones|nums|ticks|reading|num|bracket|mark|mark-dot|mark-diamond|mark-tick|mark-bar|mark-note|whisker|facts|facts-pair|level|fig|range|asof|row-ruler|row-strip|row-pillar|row-vote|row-day|row-cap|pillar-name|weight|weight-track|val|n|note|key|key-dot|key-band|key-vote|key-hollow|daykey|days|gap-note))\\b", "drop": "pl-(index|root|offer|lost|legal|main|pinned|warning|login|stopped|plot-rolenum|plot-roles|plot-market|plot-weeks|plot-sources|plot-signals|row-role|row-market|row-week|row-avg|row-source|row-signal|row-group|sheet-plain|weeks|weeks-room|signals-room|rolefig|level-small|sigcols|link|note-link|note-in|level-long|keys|key-prior|key-latest)\\b|pulse-source|insight" }]
+      },
+      {
+        "note": "The page: the header, its menu, the main part, the bar at the thumb and the footer.",
+        "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(top|top-in|brand|wordmark|product|bandmark|views|resources|resources-page|menu|menu-button|main|foot|thumb)\\b", "drop": "pl-(index|warning|frame|offer|legal|login|skip)\\b" }]
       },
       {
         "note": "The citation.",

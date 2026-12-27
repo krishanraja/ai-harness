@@ -33,11 +33,13 @@ const fade = (stops) => `<a:gradFill rotWithShape="1"><a:gsLst>${stops.map(([at,
 const ink = (h) => `<a:solidFill><a:srgbClr val="${h.slice(1, 7).toUpperCase()}"/></a:solidFill>`
 const ratio = (a, b) => contrast(parseColour(a.slice(0, 7)), parseColour(b.slice(0, 7)))
 /** The colours a new piece starts with on this slide: words turn round where they would be lost on its ground, and so does the first accent. */
-const mapped = (ground, { text, ground: page, accents }) => {
+const mapped = (ground, { text, ground: page, text2, ground2, accents }) => {
   const turn = ratio(text, ground) < 4.5 && ratio(page, ground) > ratio(text, ground), next = accents.findIndex((c) => ratio(c, ground) >= 1.3), swap = next > 0
-  if (!turn && !swap) return '<a:masterClrMapping/>'
+  // On a middling colour neither may read at a small size. Then new words take the brand's second pair, where it reads better.
+  const best = Math.max(ratio(text, ground), ratio(page, ground)), spare = [['dk2', text2], ['lt2', ground2]].filter(([, c]) => c).map(([n, c]) => [n, ratio(c, ground)]).sort((a, b) => b[1] - a[1])[0], second = best < 4.5 && spare?.[1] >= 4.5
+  if (!turn && !swap && !second) return '<a:masterClrMapping/>'
   const [t, g] = turn ? ['lt', 'dk'] : ['dk', 'lt'], at = (n) => (swap && n === 1 ? next + 1 : swap && n === next + 1 ? 1 : n)
-  return `<a:overrideClrMapping bg1="${g}1" tx1="${t}1" bg2="${g}2" tx2="${t}2" ${[1, 2, 3, 4, 5, 6].map((n) => `accent${n}="accent${at(n)}"`).join(' ')} hlink="hlink" folHlink="folHlink"/>`
+  return `<a:overrideClrMapping bg1="${g}1" tx1="${second ? spare[0] : `${t}1`}" bg2="${g}2" tx2="${second ? `${t}1` : `${t}2`}" ${[1, 2, 3, 4, 5, 6].map((n) => `accent${n}="accent${at(n)}"`).join(' ')} hlink="hlink" folHlink="folHlink"/>`
 }
 const rels = (list) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`
 const place = (b) => `<a:xfrm><a:off x="${emu(b.x)}" y="${emu(b.y)}"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></a:xfrm>`
@@ -51,12 +53,21 @@ function words(b) {
   const { swap } = b.face, cut = swap && new RegExp(`([${swap.only.replace(/[\]\\^-]/g, '\\$&')}]+)`)
   const run = (t, gap = 0) => (cut && t !== '' && cut.test(t) ? t.split(cut).filter(Boolean).map((s) => one(s, gap, cut.test(s) ? swap.name : b.face.name)).join('') : one(t, gap, b.face.name))
   const one = (t, gap, name) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}"${spaced ? ` spc="${Math.round(((b.letters ?? 0) + gap) * b.size * 75)}"` : ''} b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(name)}"/><a:ea typeface="${x(name)}"/><a:cs typeface="${x(name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
-  return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${runs(line)}</a:p>`).join('')
+  // Line spacing is a share of the font's own line, never a number of points, so it shrinks and grows with the type when somebody changes the size.
+  if (!b.face.tall) throw new Error(`${b.face.family} does not say how tall its own line is, so its line spacing cannot be a share of it`)
+  const share = Math.round(((b.line ?? 1.2) / b.face.tall) * 1000) * 100
+  return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPct val="${share}"/></a:lnSpc><a:buNone/></a:pPr>${runs(line)}</a:p>`).join('')
 }
 
 /** The outline of a box: a rectangle, a circle or its own points. It stays a real shape, so a picture swapped in PowerPoint keeps its edge. */
 const outline = (b) => { if (!b.points) return `<a:prstGeom prst="${b.round ? 'ellipse' : 'rect'}"><a:avLst/></a:prstGeom>`; const at = ([px, py]) => `<a:pt x="${emu(px)}" y="${emu(py)}"/>`, [first, ...rest] = b.points
   return `<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="${emu(b.w)}" h="${emu(b.h)}"><a:moveTo>${at(first)}</a:moveTo>${rest.map((p) => `<a:lnTo>${at(p)}</a:lnTo>`).join('')}<a:close/></a:path></a:pathLst></a:custGeom>` }
+
+/**
+ * A page puts half of the space it takes out of a line above the letters and half below. A slide program takes it all from above, and LibreOffice leaves the
+ * first line whole. So words that stand on something, such as a line under them, are anchored to the bottom, half that space lower: there every program agrees.
+ */
+const sink = (b) => (Math.max(0, b.face.tall - (b.line ?? 1.2)) * b.size) / 2
 
 /**
  * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], office: { text, ground, text2, ground2, accents: [6], link, visited }, faces: { headline, text } }
@@ -86,7 +97,7 @@ export function pptx(doc) {
         return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/>${b.crop ? `<a:srcRect ${["l", "t", "r", "b"].map((e, n) => `${e}="${Math.round(b.crop[n] * 100000)}"`).join(" ")}/>` : ""}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}${outline(b)}</p:spPr></p:pic>`
       }
       const box = b.text !== undefined
-      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}${outline(b)}${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
+      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b.text !== undefined && b.anchor === 'bottom' ? { ...b, h: b.h + sink(b) } : b)}${outline(b)}${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
     })
     let last = s.boxes.length + 1
     const shapes = drawn.map((one, j) => { const g = s.boxes[j].group
@@ -136,14 +147,4 @@ export function pptx(doc) {
   return zip([...base, ...files, ...[...media.values()].map((m) => [`ppt/media/${m.name}`, m.bytes])])
 }
 
-/** The same slides as pages, for the PDF preview: one description, so the two cannot drift. */
-export function slidePages(doc, esc, url) {
-  return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.filter((b) => !b.aside).map((b) => {
-    const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${b.points ? `clip-path:polygon(${b.points.map(([x, y]) => `${x}px ${y}px`).join(',')});` : ''}`
-    if (b.crop) { const [l, t, r, d] = b.crop, W = b.w / (1 - l - r), H = b.h / (1 - t - d); return `<div style="${at}overflow:hidden"><img style="position:absolute;left:${-l * W}px;top:${-t * H}px;width:${W}px;height:${H}px" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}"></div>` }
-    if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
-    if (b.text === undefined) return `<div style="${at}${b.fade ? `background:linear-gradient(90deg,${b.fade.map(([p, c, a = 1]) => `${c.slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')} ${p * 100}%`).join(',')})` : b.fill ? `background:${b.fill}` : ''}${b.guide ? `;border:2px dashed ${b.guide}` : ''}${b.round ? ';border-radius:50%' : ''}"></div>`
-    const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
-    return `<div${b.on ? ` data-on="${b.on}"` : ''} style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
-  }).join('')}</section>`)
-}
+export { slidePages } from './boxes.mjs'

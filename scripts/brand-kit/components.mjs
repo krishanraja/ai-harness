@@ -52,6 +52,21 @@ export function readable(css, least) {
     .replace(/(letter-spacing:\s*)(0?\.\d+)em/g, (all, a, n) => (parseFloat(n) > 0.02 ? `${a}.02em` : all))
 }
 
+/** The website's own rules for the pieces, as the set asks for them. */
+export async function siteRules(settings, source) {
+  const { skip, parts, least } = settings.site, list = []
+  for (const p of parts) {
+    const rules = [...(p.rules ?? [])]
+    for (const r of p.from ?? []) rules.push(pick(await source.text(r.css), { skip, ...r }))
+    if (!rules.length || rules.some((r) => !r)) throw new Error(`"${p.note}" finds no rules in the site's styles`)
+    list.push(`/* ${p.note} */\n${rules.join('\n')}`)
+  }
+  return least ? readable(list.join('\n\n'), least) : list.join('\n\n')
+}
+
+/** What page.css says to a bare element. A person who uses the system never loads that file, so a preview that needs it for its colour, its type or its spaces hides a fault. */
+export const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').split('}').map((r) => r.split('{').at(-2) ?? '').flatMap((sel) => sel.split(',')).map((x) => x.trim()).filter((x) => x && !x.startsWith('@') && /^(\*|:root|[a-z][\w-]*)(?![\w-]*[.#])/.test(x))
+
 /** A preview is its card line, its own styles if it has any, and its body. The rest is the same on every page of the brand. */
 export function page(name, text, base, lang = 'en-GB') {
   const m = /^(<!-- @dsCard [^\n]*-->)\n(?:<!DOCTYPE|<style>\n([\s\S]*?)<\/style>\n([\s\S]*)$)/.exec(text.replace(/^(<!-- @dsCard [^\n]*-->)\n(?=<(?!style>|!DOCTYPE))/, '$1\n<style>\n</style>\n'))
@@ -89,16 +104,7 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
       return hex(parseColour(await source.value(c.value)))
     },
     types: async (names) => names.split(' ').map((n) => own(`${n}/${n}.d.ts`).replace(/^import [^\n]*\n/, '')).join('\n'),
-    site: async () => {
-      const { skip, parts, least } = settings.site, list = []
-      for (const p of parts) {
-        const rules = p.rules ?? []
-        for (const r of p.from ?? []) rules.push(pick(await source.text(r.css), { skip, ...r }))
-        if (!rules.length || rules.some((r) => !r)) throw new Error(`"${p.note}" finds no rules in the site's styles`)
-        list.push(`/* ${p.note} */\n${rules.join('\n')}`)
-      }
-      return least ? readable(list.join('\n\n'), least) : list.join('\n\n')
-    },
+    site: () => siteRules(settings, source),
   }
   const fill = async (f, text) => {
     let done = '', at = 0
@@ -127,6 +133,8 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
   }
   // A site's rule that needs the site's own wrapper around the piece draws a plain browser button without it. "within" names the wrapper: the rule
   // then counts the piece's own class twice, which weighs the same and needs nothing around it.
+  const loose = bare(own('page.css'))
+  if (loose.length) throw new Error(`page.css gives ${loose.join(', ')} a rule. Only the previews load that file, so put the rule in bundle.css, where everybody gets it`)
   if (settings.site?.within) {
     const f = 'components/bundle.css', wrap = settings.site.within.replace(/[.]/g, '\\.')
     made.set(f, made.get(f).replace(new RegExp(`${wrap} (?:> )?((?:button|a)?)(\\.[\\w-]+)`, 'g'), '$1$2$2'))

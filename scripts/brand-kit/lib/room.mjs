@@ -1,15 +1,24 @@
 // How many letters fit in each place on a slide: measured by the builder, said in the slide's own note, and read back from the finished file by used.mjs.
 import { curly } from './words.mjs'
 
-/** Ordinary sentences, some with wide letters and some with narrow ones. A length is safe only when all of them fit. */
+/**
+ * What a length is measured with: ordinary sentences, and two sets of words as wide as real ones come, with many capitals, W and M. A length is safe only
+ * when all of them fit, so the one a note gives holds for any words somebody is likely to write.
+ */
 export const SAMPLES = [
   'Machines now make more of the work we measure and mark. Whoever owns the number must show how it was made, and when. ',
   'The answer you want is often hidden in plain sight today, so ask who wrote it down and what they left out of it. ',
   'Somebody wrote down what happened and when it changed, which means we can compare one month with the month before. ',
   'Which company would you ask before a meeting on Monday? Name the one you know, and then name the one you wish you knew. ',
 ]
+export const WIDE = [
+  'Warm women swim among wild mammoths, whom we meet most mornings when we walk. Mum went home with my own warm wool. ',
+  'Who Made Wembley Warm? Most Women Know Mark Wood, Emma Moore And Max Gomm Of Woking, Who Won More Medals On Mondays. ',
+]
+/** The same words, begun at three places, because somebody's line can begin with any of them. */
+export const turns = (sample) => [0, 1, 2].map((n) => { const at = n && sample.indexOf(' ', Math.round((sample.length * n) / 3)) + 1; return sample.slice(at) + sample.slice(0, at) })
 export const cut = (sample, n) => sample.repeat(Math.ceil(n / sample.length) + 1).slice(0, n).replace(/ $/, 's')
-const START = 'Safe lengths, counting spaces: ', END = ' A longer line may still fit if its letters are narrow, so look at the slide before you save it.'
+const START = 'Safe lengths, counting spaces. Every one was tried with wide letters.', END = 'A longer line may still fit if its letters are narrow, so look at the slide before you save it.'
 
 /** The first words of a box, enough to find it by. */
 export const called = (text) => { const line = curly(text).split('\n').find((l) => l.trim()) ?? '', words = line.split(' '); let out = words.shift(); while (words.length && `${out} ${words[0]}`.length <= 24) out += ` ${words.shift()}`; return out.replace(/[\s,;:.]+$/, '') }
@@ -38,33 +47,44 @@ function fits({ asks, samples }) {
 /** Measures every place for words in a deck and writes it on each box as "room": { rows, letters, flows }. */
 export async function measure(deck, press, page, keep) {
   const asks = [], boxes = []
-  for (const s of deck.slides) for (const b of typed(s, keep)) {
-    const line = b.size * (b.line ?? 1.2), now = b.text.split('\n').length, flows = now === 1 && b.h > line * 1.7
-    const rows = b.rows ?? Math.max(now, Math.floor((tall(b, { ...s, height: deck.height }) + line * 0.2) / line))
-    boxes.push([b, rows, flows && rows > 1])
-    asks.push({ font: `${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}'`, letters: `${(b.letters ?? 0) * b.size}px`, gap: `${(b.gap ?? 0) * b.size}px`, width: b.w * 0.975, rows, flows: flows && rows > 1 })
+  /** One place at one size. The space between letters is a fixed amount in a slide, so it stays what it was when somebody makes the type smaller. */
+  const ask = (b, s, size, smaller) => {
+    const line = size * (b.line ?? 1.2), now = b.text.split('\n').length, flows = now === 1 && b.h > line * 1.7
+    const room = Math.floor((tall(b, { ...s, height: deck.height }) + line * 0.2) / line), rows = smaller ? Math.max(1, room) : b.rows ?? Math.max(now, room)
+    boxes.push([b, rows, flows && rows > 1, smaller && Math.round(size * 0.75)])
+    asks.push({ font: `${b.face.italic ? 'italic ' : ''}${b.face.weight} ${size}px ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}'`, letters: `${(b.letters ?? 0) * b.size}px`, gap: `${(b.gap ?? 0) * b.size}px`, width: b.w * 0.975, rows, flows: flows && rows > 1 })
   }
+  for (const s of deck.slides) for (const b of typed(s, keep)) { ask(b, s, b.size); for (const points of b.smaller ?? []) ask(b, s, points / 0.75, true) }
   if (!asks.length) return
-  const got = await press.ask(page(asks.map((a) => `<p style="font:${a.font.replace(/"/g, '')}">x</p>`).join('')), fits, { asks, samples: SAMPLES })
-  boxes.forEach(([b, rows, flows], i) => { b.room = { rows, letters: got[i], flows } })
+  const got = await press.ask(page(asks.map((a) => `<p style="font:${a.font.replace(/"/g, '')}">x</p>`).join('')), fits, { asks, samples: [...SAMPLES, ...WIDE].flatMap(turns) })
+  boxes.forEach(([b, rows, flows, points], i) => { const is = { rows, letters: got[i], flows, ...(points ? { points } : {}) }; if (points) b.room.smaller.push(is); else b.room = { ...is, smaller: [] } })
 }
 
-/** The lengths of one slide, as its note says them. Places that are alike and stand in one row or one column are said once. */
+const how = ({ rows, letters, flows, points }) => `${points ? `At ${points} points: ` : ''}${flows ? `${letters} letters in all, on up to ${rows} lines` : `${rows} line${rows > 1 ? 's' : ''} of ${letters} letters`}.`
+
+/** The lengths of one slide, as its note says them, a line to a place. Places that are alike and stand in one row or one column are said once. */
 export function said(slide) {
   const groups = []
   for (const b of slide.boxes.filter((x) => x.room)) {
-    const { rows, letters, flows } = b.room, how = flows ? `${letters} letters in all, on up to ${rows} lines` : rows > 1 ? `${rows} lines of ${letters}` : `1 line of ${letters}`
-    const like = groups.find((g) => g.how === how && g.first.size === b.size && g.first.face.family === b.face.family && g.first.face.weight === b.face.weight && g.name !== called(b.text) && (g.first.x === b.x || g.first.y === b.y))
+    const all = [b.room, ...(b.room.smaller ?? [])].map(how).join(' ')
+    const like = groups.find((g) => g.how === all && g.first.size === b.size && g.first.face.family === b.face.family && g.first.face.weight === b.face.weight && g.name !== called(b.text) && (g.first.x === b.x || g.first.y === b.y))
     if (like) like.count++
-    else groups.push({ how, first: b, name: called(b.text), count: 1 })
+    else groups.push({ how: all, first: b, name: called(b.text), count: 1 })
   }
-  const list = groups.map((g) => `“${g.name}”${g.count > 1 ? ` and ${g.count - 1} more like it` : ''}: ${g.how}.`)
-  return list.length ? `${START}${list.join(' ')}${END}` : ''
+  return groups.length ? [START, ...groups.map((g) => `${g.first.name ? `${g.first.name}, now ` : ''}“${g.name}”${g.count > 1 ? `, and ${g.count - 1} more like it` : ''}: ${g.how}`), END].join('\n') : ''
 }
+
+/** A length or a size that somebody typed into a note by hand, which nobody measured. */
+export const unmeasured = (note) => /\b\d+ (letters|characters)\b|\b(to|at) \d+ points\b/i.exec(note ?? '')?.[0]
 
 /** Reads the lengths back out of a note. */
 export function heard(note) {
   const at = note.indexOf(START)
   if (at < 0) return null
-  return [...note.slice(at).matchAll(/“([^”]+)”(?: and (\d+) more like it)?: (?:(\d+) letters in all, on up to (\d+) lines|(\d+) lines? of (\d+))\./g)].map(([, name, more, all, on, rows, each]) => ({ name, count: 1 + Number(more ?? 0), rows: Number(on ?? rows), letters: Number(all ?? each), flows: !!all }))
+  return note.slice(at + START.length).split('\n').flatMap((l) => {
+    const m = /^(?:.+, now )?“([^”]+)”(?:, and (\d+) more like it)?: (.*)$/.exec(l.trim())
+    if (!m) return []
+    const [first, ...smaller] = [...m[3].matchAll(/(?:At (\d+) points: )?(?:(\d+) letters in all, on up to (\d+) lines|(\d+) lines? of (\d+) letters)\./g)].map(([, points, all, on, rows, each]) => ({ rows: Number(on ?? rows), letters: Number(all ?? each), flows: !!all, ...(points ? { points: Number(points) } : {}) }))
+    return [{ name: m[1], count: 1 + Number(m[2] ?? 0), ...first, ...(smaller.length ? { smaller } : {}) }]
+  })
 }

@@ -6,8 +6,13 @@
 @font-face{font-family:"Schibsted Grotesk";src:url("../fonts/web/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 
 *,*::before,*::after{box-sizing:border-box}
-/* The brand's own text, for a page that names no typeface of its own. Any rule of the page wins over it. */
-:where(body){font:480 18px/1.4 var(--font-text)}
+/* The page itself: its colour, its words, and the space between one paragraph and the next. Any rule of your own wins, because these count for nothing. */
+:where(body){margin:0;background:var(--ground);color:var(--ink);font:480 18px/1.4 var(--font-text)}
+@media(max-width:700px){:where(body){font-size:17px}}
+:where(p,h1,h2,h3){margin:0}:where(p){text-wrap:pretty}
+/* A longer page, such as an article: put its pieces inside <article class="ft-article">. */
+:where(.ft-article){max-width:calc(640px + 2 * var(--gutter-phone));margin-inline:auto;padding:40px var(--gutter-phone) 48px;font-size:var(--ft-read);line-height:1.5}
+:where(.ft-article > * + *){margin-top:var(--text-space)}:where(.ft-article > .ft-board + *,.ft-article > * + .ft-board,.ft-article > * + .ft-button){margin-top:22px}
 /* A name the site's rules use for the thin line. */
 :root{--pitch-line:var(--hairline)}
 
@@ -51,9 +56,12 @@ button.ft-link{min-height:44px}
 :is(.ft-play,.ft-button,.ft-link,.ft-skip,.ft-speeds button,.ft-player-head button,.ft-mini-open,.ft-tabs a):focus-visible,.ft-ring{outline:2px solid var(--ink);outline-offset:3px}
 
 /* A headline */
-.ft-headline{margin:0;text-wrap:balance}
+:where(.ft-headline){margin:0}.ft-headline{text-wrap:balance}
 .ft-headline--club{font-size:104px;line-height:.9}.ft-headline--pundit{font-size:var(--ft-pundit)}.ft-headline--page{font-size:var(--ft-page)}.ft-headline--part{font-size:var(--ft-part)}
 @media(max-width:767.98px){.ft-headline--club{font-size:36px}}
+:where(.ft-headline + *){margin-top:var(--text-space)}
+/* On a longer page. A section brings the space above it. */
+.ft-headline--article{font-size:clamp(34px,7vw,48px)}.ft-headline--section{font-size:28px}:where(* + .ft-headline--section){margin-top:var(--section-space)}
 
 /* The six covers and the chosen name */
 .ft-picker{width:100%}

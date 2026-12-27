@@ -7,6 +7,12 @@
     "name": "krishanraja/full-time",
     "commit": "5f2a29c425a22ea66ece1b7d6c095bf91f37014e"
   },
+  "repos": {
+    "growth": {
+      "name": "krishanraja/growth-full-time",
+      "commit": "0b27c70d3d99704ca00be2d0456ca4d78df08378"
+    }
+  },
   "is": {
     "text": "Full Time makes AI Pundit football shows from checked match data. Pick one of six AI Pundits and play a complete show about one real match.",
     "says": {
@@ -98,7 +104,7 @@
         }
       },
       {
-        "text": "Tell people the voice is synthetic and that no broadcast audio is used.",
+        "text": "On the website, tell people the voice is synthetic and that no broadcast audio is used.",
         "says": {
           "in": "src/components/ExpandedPlayer.tsx",
           "text": "Synthetic voice. No broadcast audio."
@@ -177,7 +183,7 @@
       },
       {
         "by": "kit",
-        "text": "For another match, use SplitBoard in the Claude design system. Give it two clubs and the score, and it picks the colours."
+        "text": "For another match, never pick the colours by eye. Use the maker page in the Templates folder, or SplitBoard on a web page. Give it two clubs and the score, and it picks the colours."
       }
     ],
     "board": [
@@ -226,7 +232,7 @@
         }
       },
       {
-        "text": "The drawing changes with every match, because the code reads the clubs and the score.",
+        "text": "The drawing changes with every match, because the code reads the clubs and the score. When there is no match, use the neutral covers, which carry no club’s colour and no goal.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "so a match always looks the same and the next match looks different"
@@ -256,7 +262,7 @@
         }
       },
       {
-        "text": "Aim for a page title with no full stop and no small label above it. A headline that is a sentence, or a pair of short lines, takes a full stop: One real match. Six AI Pundits. Three live pages still differ: “Your teams.”, which also has a label above it, “Sign in by email.” and “Get the launch note.”",
+        "text": "Aim for a page title with no full stop and no small label above it. A headline that is a sentence, or a pair of short lines, takes a full stop: One real match. Six AI Pundits.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "One real match. Six AI Pundits."
@@ -408,7 +414,7 @@
       },
       {
         "by": "kit",
-        "text": "Say that the voice is synthetic wherever a clip can be heard."
+        "text": "Say it is AI on every clip: “AI Pundit” beside the name, and “Made by AI from checked match facts”. A clip or a page that the website makes says more: “Synthetic voice. No broadcast audio.”"
       },
       {
         "by": "kit",
@@ -602,6 +608,7 @@
       },
       {
         "name": "lime",
+        "beware": "The website’s lime. The logo’s green is #6BFF46: use a logo file for it.",
         "usage": "The lime in the website’s code. The logo pictures hold a slightly different one, #6BFF46, and both are correct where they stand. To match the logo, use a logo file and never this value. The one other use is the pause sign and progress line in the social clips.",
         "value": {
           "css": "src/styles.css",
@@ -681,7 +688,7 @@
   "asides": [
     {
       "name": "The clubs’ first colours",
-      "where": "Only for that club, on a split board or in the seal. The board darkens some of these so that a name can be read. The colour it uses is written beside each club. In the Claude design system, SplitBoard draws any two of them. Newcastle starts on its white",
+      "where": "Only for that club, on a split board or in the seal. The board changes some of these so that a name can be read. The colour it uses, and the colour of the name on it, are written beside each club. Both clubs keep these unless they are named together below",
       "colours": [
         {
           "name": "Arsenal",
@@ -813,7 +820,7 @@
         },
         {
           "name": "Newcastle",
-          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "usage": "First colour. The board starts on Newcastle’s white instead: #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Newcastle\"?: \\[\"(#[0-9A-F]{6})\""
@@ -847,11 +854,11 @@
     },
     {
       "name": "The clubs’ second colours",
-      "where": "Only for that club, when its first colour would look like the other club’s",
+      "where": "Only for the away club, and only when the two would look alike. That is 70 of the 380 matches in a season: any two of Arsenal, Bournemouth, Brentford, Liverpool, Man Utd, Nott’m Forest and Sunderland; any two of Brighton, Chelsea, Crystal Palace, Everton and Ipswich; any two of Fulham, Leeds and Newcastle; Coventry and Man City. The home club keeps its first colour. The maker page in Templates makes the choice for you",
       "colours": [
         {
           "name": "Arsenal",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Arsenal\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -859,7 +866,7 @@
         },
         {
           "name": "Aston Villa",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #95BFE5, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Aston Villa\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -867,7 +874,7 @@
         },
         {
           "name": "Bournemouth",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Bournemouth\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -875,7 +882,7 @@
         },
         {
           "name": "Brentford",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Brentford\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -883,7 +890,7 @@
         },
         {
           "name": "Brighton",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Brighton\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -891,7 +898,7 @@
         },
         {
           "name": "Chelsea",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Chelsea\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -899,7 +906,7 @@
         },
         {
           "name": "Coventry",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Coventry\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -907,7 +914,7 @@
         },
         {
           "name": "Crystal Palace",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #BF042A, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Crystal Palace\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -915,7 +922,7 @@
         },
         {
           "name": "Everton",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Everton\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -923,7 +930,7 @@
         },
         {
           "name": "Fulham",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Fulham\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -931,7 +938,7 @@
         },
         {
           "name": "Hull City",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Hull City\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -939,7 +946,7 @@
         },
         {
           "name": "Ipswich",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Ipswich\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -947,7 +954,7 @@
         },
         {
           "name": "Leeds",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #1D428A, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Leeds\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -955,7 +962,7 @@
         },
         {
           "name": "Liverpool",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #00B2A9, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Liverpool\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -963,7 +970,7 @@
         },
         {
           "name": "Man City",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #1C2C5B, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Man City\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -971,7 +978,7 @@
         },
         {
           "name": "Man Utd",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBE122, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Man Utd\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -979,7 +986,7 @@
         },
         {
           "name": "Newcastle",
-          "usage": "Second colour.",
+          "usage": "Second colour. When Newcastle has to change, the board uses its black instead: #0B0908, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Newcastle\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -987,7 +994,7 @@
         },
         {
           "name": "Nott’m Forest",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Nott'm Forest\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -995,7 +1002,7 @@
         },
         {
           "name": "Sunderland",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Sunderland\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -1003,7 +1010,7 @@
         },
         {
           "name": "Tottenham",
-          "usage": "Second colour.",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Tottenham\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
@@ -1526,6 +1533,16 @@
       }
     },
     {
+      "name": "section-space",
+      "usage": "The space above each section of a longer page.",
+      "value": { "code": "src/components/AnswerPages.tsx", "match": "<section className=\"mt-(\\d+)\">\\s*<h2 className=\"serif text-\\[28px\\] text-foreground\">Questions", "times": 4 }
+    },
+    {
+      "name": "text-space",
+      "usage": "The space between two paragraphs, and under a heading.",
+      "value": { "code": "src/components/AnswerPages.tsx", "match": "slice\\(0, 40\\)\\} className=\"mt-(\\d+) text-ink-2", "times": 4 }
+    },
+    {
       "name": "tap",
       "usage": "The least height of anything a finger presses.",
       "value": {
@@ -1717,8 +1734,8 @@
       },
       "rights": {
         "people": "nobody",
-        "maker": "The mark was drawn for Full Time. The FULL_TIME lettering: Maker unconfirmed.",
-        "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering: Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else",
+        "maker": "The mark was drawn for Full Time. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+        "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time, which uses it on its own site and posts",
         "where": "Wherever Full Time is named"
       },
       "noVector": "the mark is a vector, and the name beside it exists only as a picture. It is never traced or enlarged"
@@ -1868,8 +1885,8 @@
         }
       },
       "rights": {
-        "maker": "Maker unconfirmed.",
-        "licence": "Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else",
+        "maker": "Made with ChatGPT for Full Time.",
+        "licence": "Made with ChatGPT for Full Time, which uses it on its own site and posts",
         "where": "Wherever Full Time is named",
         "people": "nobody"
       },
@@ -1951,7 +1968,7 @@
       "where": "The picture beside a shared link to fulltime.fm",
       "status": "live",
       "maker": "Full Time’s own drawing code",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -1963,8 +1980,8 @@
       },
       "where": "The first frame of a vertical clip by The Reporter",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -1976,8 +1993,8 @@
       },
       "where": "The first frame of a vertical clip by The Gaffer",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -1989,8 +2006,8 @@
       },
       "where": "The first frame of a vertical clip by The Numbers Guy",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2002,8 +2019,8 @@
       },
       "where": "The first frame of a vertical clip by The Romantic",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2015,8 +2032,8 @@
       },
       "where": "The first frame of a vertical clip by The Doomer",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2028,8 +2045,8 @@
       },
       "where": "The first frame of a vertical clip by The Wind-Up",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2041,8 +2058,8 @@
       },
       "where": "The first frame of a clip in which two AI Pundits disagree",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2054,8 +2071,8 @@
       },
       "where": "The middle of a vertical clip, while the voice speaks",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2067,8 +2084,8 @@
       },
       "where": "The last frame of a vertical clip",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2081,7 +2098,7 @@
       "where": "It marks the parts of a vertical clip that an app covers",
       "status": "guide",
       "maker": "Full Time’s own drawing code",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2093,8 +2110,8 @@
       },
       "where": "A tall post on the morning after a match",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2106,8 +2123,8 @@
       },
       "where": "A tall post that sets one AI Pundit against another",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2119,8 +2136,8 @@
       },
       "where": "The picture beside a shared link in a social post",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2132,8 +2149,8 @@
       },
       "where": "A YouTube thumbnail",
       "status": "approved",
-      "maker": "Full Time’s own drawing code, for the approved social board",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2142,7 +2159,7 @@
       "where": "The cover of the podcast feed. It has no transparency, so no app can show it on white",
       "status": "live",
       "maker": "The website’s own script",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2155,7 +2172,7 @@
       "where": "The same cover at the largest size Apple Podcasts takes",
       "status": "approved",
       "maker": "The website’s own rule, drawn larger",
-      "licence": "Made for Full Time. No photograph, no image model, no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
       "people": "nobody"
     },
     {
@@ -2393,12 +2410,103 @@
       "where": "A seal for any match, with no score, when the match’s own seal is not to hand",
       "alt": "A round seal with a woven ring in cream and warm grey, and nothing inside it.",
       "webWidth": 720
+    },
+    {
+      "name": "cover-reporter-neutral",
+      "file": {
+        "drop": "cover-reporter-neutral.png",
+        "sha256": "58d4b3a9d5472ebf30adbbd809727f922ba793607fbb659fd57b7ffa3604edcb",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Reporter when there is no match: no club’s colour and no goal in it",
+      "alt": "The Reporter’s cover: a newspaper column in cream, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-gaffer-neutral",
+      "file": {
+        "drop": "cover-gaffer-neutral.png",
+        "sha256": "abd76fd4bd0015e806c51fb5b3a05f1e3eecb5f1c62bae4319eb1618e88a4290",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Gaffer when there is no match: no club’s colour and no goal in it",
+      "alt": "The Gaffer’s cover: a tactics board with one long arrow, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-numbers-guy-neutral",
+      "file": {
+        "drop": "cover-numbers-guy-neutral.png",
+        "sha256": "b756b88bcb5be8b2d0a088cb4836e856acb7d602031394dd96e897e19efe16b0",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Numbers Guy when there is no match: no club’s colour and no goal in it",
+      "alt": "The Numbers Guy’s cover: a bar chart on squared paper, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-romantic-neutral",
+      "file": {
+        "drop": "cover-romantic-neutral.png",
+        "sha256": "84faec26810b4c54963792abe613cb5a83f9d1983d6047b2a60dcc8cbac74f88",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Romantic when there is no match: no club’s colour and no goal in it",
+      "alt": "The Romantic’s cover: a wide curve over fine lines, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-doomer-neutral",
+      "file": {
+        "drop": "cover-doomer-neutral.png",
+        "sha256": "505e8dc6d8e4135eceb13ae54aa7c4d612b58da235dca365f0fa12efa4292549",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Doomer when there is no match: no club’s colour and no goal in it",
+      "alt": "The Doomer’s cover: a line that falls, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-wind-up-neutral",
+      "file": {
+        "drop": "cover-wind-up-neutral.png",
+        "sha256": "b39fdec0fbeb6dd279ce049fb68214469fd3bff9397c395e3d8c933c9ce4d57b",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Wind-Up when there is no match: no club’s colour and no goal in it",
+      "alt": "The Wind-Up’s cover: two curves that nearly meet, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "board-newcastle-crystal-palace-not-played",
+      "file": {
+        "drop": "board-newcastle-crystal-palace-not-played.png",
+        "sha256": "4e5c382e18339d1900dc39e5f19a5a966980d83e702fbe8e23c82a1481ff42af",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board before a match has a score. The seal says v",
+      "alt": "A split board. Newcastle on a warm white, Crystal Palace on blue, and a seal that reads v."
     }
   ],
   "office": {
     "text": "ink",
     "ground": "ground",
-    "text2": "ink-2",
+    "text2": "white",
     "ground2": "raise",
     "link": "ink",
     "visited": "ink",
@@ -2417,26 +2525,20 @@
       "^Full Time is a Mindmaker"
     ]
   },
+  "maker": {
+    "title": "A picture of a match",
+    "replaces": ["full-time-morning-card-1080x1350.pptx", "full-time-clip-opening-1080x1920.pptx"]
+  },
   "templates": [
     {
       "name": "deck",
-      "title": "A short deck, in seven slides",
+      "title": "A short deck. It has one line on one paper six times over, so keep the AI Pundit you want and delete the rest",
       "called": "Full Time: a short deck"
     },
     {
       "name": "one-pager",
       "title": "One page about Full Time",
       "called": "Full Time: one page"
-    },
-    {
-      "name": "morning-card-1080x1350",
-      "title": "The morning card, for the day after a match",
-      "called": "Full Time: the morning card"
-    },
-    {
-      "name": "clip-opening-1080x1920",
-      "title": "The first frame of a vertical clip",
-      "called": "Full Time: a clip opening"
     },
     {
       "name": "share-card-1200x630",
@@ -2467,7 +2569,7 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On a paper or a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`. The FULL_TIME lettering: Maker unconfirmed. Settle who drew it before it is registered as a trademark or licensed to anyone else."
+      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber, the very dark brown of every Full Time page. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On an AI Pundit’s own colour, which this kit calls a paper, or on a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`. The FULL_TIME lettering was made with ChatGPT for Full Time."
     },
     {
       "job": "A space too small for the logo",
@@ -2475,7 +2577,7 @@
     },
     {
       "job": "A social post",
-      "text": "`Channel art/` holds an approved example of every kind. To change the words on one, edit `Templates/full-time-morning-card-1080x1350.pptx` or `Templates/full-time-clip-opening-1080x1920.pptx` (both proposed). For a real post about a match, ask Krish: Full Time’s own tool draws the match, the seal and the cover."
+      "text": "`Channel art/` holds an approved example of every kind. For a post about any match, open `Templates/full-time-maker.html` (proposed) in Chrome or Edge. Choose the two clubs, the score, the day and the AI Pundit, and save the picture. It draws the morning card, the first frame of a clip and the match board in two shapes, and it picks the colours, the cover and the day line itself. It needs no internet."
     },
     {
       "job": "The main action on a page",
@@ -2503,7 +2605,7 @@
     },
     {
       "job": "A match, a seal or a cover",
-      "text": "`Imagery/` has examples from real matches. For another match, use SplitBoard in the Claude design system, linked below. Give it two clubs and the score. The website adds a light grain over each cover on screen. The cover files here are flat."
+      "text": "The seal is the round dial that holds the score. `Imagery/` has boards, seals and covers from real matches, and a neutral seal and six neutral covers for when there is no match. For another match, use `Templates/full-time-maker.html`. On a web page, use SplitBoard in the Claude design system, linked below. The website adds a light grain over each cover on screen. The cover files here are flat."
     },
     {
       "job": "Colours and sizes",
@@ -2547,7 +2649,7 @@
     "list": [
       {
         "starts": "cover",
-        "job": "One AI Pundit’s cover for Tottenham 3, Coventry 1. Use it beside that AI Pundit’s name"
+        "job": "One AI Pundit’s cover for Tottenham 3, Coventry 1. Use it only beside words about that match. For anything else, take the neutral one or draw the match with the maker page"
       },
       {
         "starts": "board",
@@ -2568,13 +2670,44 @@
       {
         "starts": "seal-ring-neutral",
         "job": "The empty seal that suits any match. Type the score on top"
+      },
+      {
+        "starts": "cover-reporter-neutral",
+        "job": "The Reporter when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-gaffer-neutral",
+        "job": "The Gaffer when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-numbers-guy-neutral",
+        "job": "The Numbers Guy when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-romantic-neutral",
+        "job": "The Romantic when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-doomer-neutral",
+        "job": "The Doomer when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-wind-up-neutral",
+        "job": "The Wind-Up when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "board-newcastle-crystal-palace-not-played",
+        "job": "The split board before a match has a score. The seal says v"
       }
     ]
   },
   "laidOut": {
-    "maker": "Laid out for Full Time by the brand-kit builder",
-    "licence": "Laid out for Full Time’s own site and posts. No photograph, no image model, no club badge. Where the FULL_TIME lettering is on it: Maker unconfirmed. Who drew the lettering should be settled before it is registered as a trademark or licensed to anyone else",
-    "print": { "maker": "Laid out by the brand-kit builder. The mark was drawn for Full Time. The FULL_TIME lettering: Maker unconfirmed.", "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering: Maker unconfirmed. Full Time uses it on its own site and posts. Who drew it should be settled before it is registered as a trademark or licensed to anyone else" }
+    "maker": "Laid out for Full Time, with its own marks and pictures",
+    "licence": "Laid out for Full Time’s own site and posts. No photograph and no club badge. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+    "print": {
+      "maker": "Laid out for Full Time. The mark was drawn for Full Time. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+      "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time, which uses it on its own site and posts"
+    }
   },
   "notes": [
     "The website adds a light grain over each cover on screen. The cover files here are flat.",
@@ -2585,6 +2718,6 @@
     "On a phone the heading “This match’s AI Pundit” is 23.8 pixels and not 27, because the website makes that longer line smaller until it fits."
   ],
   "guests": true,
-  "logoNote": "The mark is an original drawing, made for Full Time on 27 December 2026. Full Time uses the lettering of its name on its own site and posts.",
-  "rightsLine": "for Full Time’s own work only. Anybody else needs a yes from Mindmaker LLC and Mindmaker Ltd. The FULL_TIME lettering: Maker unconfirmed. Who drew it should be settled before it is registered as a trademark or licensed to anyone else."
+  "logoNote": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+  "rightsLine": "for Full Time’s own work only. Anybody else needs a yes from Mindmaker LLC and Mindmaker Ltd. The FULL_TIME lettering was made with ChatGPT for Full Time."
 }

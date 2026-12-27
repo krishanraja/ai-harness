@@ -113,6 +113,7 @@ export class Sources {
   /**
    * One value, read from the place the recipe names and never typed into the recipe:
    *   { css, scope, var | prop, with? }   a stylesheet; "with" lists further scopes for var()
+   *   { code, match, times?, .. }        the same, a bare number in steps of so many pixels: Tailwind's mt-10 is 10 with times 4
    *   { code, match, within?, all? }      the one capture of a pattern that matches exactly once (or every one, with all)
    *   { json, key }                       "a.b.0" in a JSON file
    *   { stated, in, text }                a value a document states; the document must hold those exact words
@@ -141,6 +142,7 @@ export class Sources {
       }
       const hits = [...text.matchAll(new RegExp(ref.match, 'g'))].map((m) => m[1])
       if (!hits.length || (hits.length > 1 && !ref.all) || hits.includes(undefined)) throw new Error(`${ref.code}: /${ref.match}/ matched ${hits.length} times and must match once, with one capture`)
+      if (ref.times) { if (hits.length !== 1 || !/^[\d.]+$/.test(hits[0])) throw new Error(`${ref.code}: "times" needs one bare number, and /${ref.match}/ gave ${hits}`); return `${Number(hits[0]) * ref.times}px` }
       out = ref.all ? hits : hits[0]
     } else if (ref.json) {
       out = ref.key.split('.').reduce((o, k) => o?.[k], JSON.parse(await this.text(at(ref.json))))

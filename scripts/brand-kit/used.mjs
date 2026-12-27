@@ -22,7 +22,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { contrast, parseColour } from './lib/colour.mjs'
-import { SAMPLES, called, cut, heard } from './lib/room.mjs'
+import { SAMPLES, WIDE, called, cut, heard, turns } from './lib/room.mjs'
 import { added, alone, change, draw, groundOf, inkOf, linesOf, pieces, pointOf, readSlides, tagOf, tagged } from './lib/slides.mjs'
 
 const KIT = '1 Brand kit (permanent)'
@@ -51,7 +51,9 @@ function seen(boxes, pdf, width) {
 }
 /** Faults of one filled slide, beside the same slide as it comes. "over" in the brand's list names what words may stand on, such as a printed chart. */
 export function faultsOf({ boxes, now, was, width, height, brand, safe, ground, over = [], marks = [] }) {
-  const bad = [], all = was.flatMap((w) => w.mine), left = Math.min(...all.map((l) => l.left), ...boxes.filter((b) => b.kind === 'pic' && b.x > 4 && b.x < width / 2).map((b) => b.x)), right = safe ? width : Math.max(...all.map((l) => l.right), width - left)
+  // Beside a picture that fills the left of the slide, the margin is the gap between that picture and the words, and the right has the same.
+  const beside = Math.max(0, ...boxes.filter((b) => b.kind === 'pic' && b.x <= 4 && b.x + b.w < width / 2 && b.h >= height * 0.95).map((b) => b.x + b.w))
+  const bad = [], all = was.flatMap((w) => w.mine), left = Math.min(...all.map((l) => l.left), ...boxes.filter((b) => b.kind === 'pic' && b.x > 4 && b.x < width / 2).map((b) => b.x)), right = safe ? width : Math.max(...all.map((l) => l.right), width - (left > beside ? left - beside : left))
   const lines = now.flatMap((n, i) => n.mine.filter((l) => !l.hidden).map((l) => ({ ...l, i })))
   for (const [i, b] of boxes.entries()) {
     if (b.text === undefined || b.x >= width || b.x + b.w <= 0 || b.y >= height) continue
@@ -68,7 +70,7 @@ export function faultsOf({ boxes, now, was, width, height, brand, safe, ground, 
       else if (q.right > right + 3) bad.push(`${say(l.text)} ends ${Math.round(q.right - right)} pixels outside the right margin`)
       if (safe && !b.name.startsWith('Guide') && !marks.some((m) => m.test(b.text)) && (q.left < safe[0] - 1 || q.top < safe[1] - 1 || q.right > safe[2] + 1 || q.bottom > safe[3] + 1)) bad.push(`${say(l.text)} leaves the part of the banner that no network covers`)
     }
-    for (const [k, how] of on) { const p = boxes.find((x, j) => key(x, j) === k); if (!before.has(k)) { if (!over.includes(k)) bad.push(`${say(loud)} runs over ${p.group ? `“${p.group}”` : p.kind === 'pic' ? `a picture, “${p.name}”` : `a shape, “${p.name}”`}`) } else if (before.get(k) === 'all' && how === 'some' && !p.group) bad.push(`${say(loud)} spills over the edge of “${p.name}”`) }
+    for (const [k, how] of on) { const p = boxes.find((x, j) => key(x, j) === k); if (!before.has(k)) { if (!over.includes(k) && !over.includes(p.name)) bad.push(`${say(loud)} runs over ${p.group ? `“${p.group}”` : p.kind === 'pic' ? `a picture, “${p.name}”` : `a shape, “${p.name}”`}`) } else if (before.get(k) === 'all' && how === 'some' && !p.group) bad.push(`${say(loud)} spills over the edge of “${p.name}”`) }
     // A text box with a fill of its own keeps it when the shape under it changes colour.
     if (b.fill) { const under = boxes.slice(0, i).findLast((p) => p.fill && p.text === undefined && inside(p, b.x + b.w / 2, b.y + b.h / 2))?.fill ?? (boxes.slice(0, i).some((p) => p.kind === 'pic' && inside(p, b.x + b.w / 2, b.y + b.h / 2)) ? b.fill : ground); if (under !== b.fill && boxes.some((p, j) => j < i && p.text === undefined && inside(p, b.x + b.w / 2, b.y + b.h / 2))) bad.push(`behind ${say(b.text)} is a patch of #${b.fill} on #${under}`) }
   }
@@ -108,7 +110,10 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
             for (const m of more) left.splice(left.indexOf(m), 1)
             for (const m of [first, ...more]) list.push([...m, t])
           }
-          for (const [j, sample] of [SAMPLES[0], SAMPLES[3]].entries()) put(`filled to its safe lengths, words ${j + 1}`, new Map(list.map(([b, i, t]) => [i, { text: t.flows ? cut(sample, t.letters) : Array.from({ length: t.rows }, () => cut(sample, t.letters)).join('\n') }])))
+          // Ordinary words, and then words with many wide letters and capitals, at every size the note offers. Only the size of the letters changes, as it does for a person.
+          const fill = (t, sample) => (t.flows ? cut(sample, t.letters) : Array.from({ length: t.rows }, (_, n) => cut(turns(sample)[n % 3], t.letters)).join('\n'))
+          for (const [j, sample] of [SAMPLES[0], SAMPLES[3], ...WIDE].entries()) put(`filled to its safe lengths, ${['words 1', 'words 2', 'wide words', 'wide capitals'][j]}`, new Map(list.map(([, i, t]) => [i, { text: fill(t, sample) }])), { rows: new Map(list.filter(([, , t]) => !t.flows).map(([, i, t]) => [i, t.rows])) })
+          for (let n = 0; list.some(([, , t]) => t.smaller?.[n]); n++) for (const [what, sample] of [['wide words', WIDE[0]], ['wide capitals', WIDE[1]]]) { const some = list.filter(([, , t]) => t.smaller?.[n]); put(`at the smaller size ${n + 1}, ${what}`, new Map(some.map(([, i, t]) => [i, { text: fill(t.smaller[n], sample), size: t.smaller[n].points }])), { rows: new Map(some.filter(([, , t]) => !t.smaller[n].flows).map(([, i, t]) => [i, t.smaller[n].rows])) }) }
           put('one short word in each place', new Map(list.map(([, i]) => [i, { text: 'Go' }])))
         }
         if (all.findIndex((s) => groundOf(s.xml) === groundOf(xml)) + 1 === n) put('a new shape and a new text box', new Map(), { fresh: true })
@@ -151,6 +156,8 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
         for (const [k, v] of Object.entries(spec.not ?? {})) if (scheme[k] === v.toLowerCase() || (k === 'any' && offered.includes(v.toLowerCase()))) bad.push(`${k === 'folHlink' ? 'a link that has been visited turns' : 'PowerPoint offers'} #${v}, which has another job`)
       } else {
         bad.push(...faultsOf({ boxes, now: as, was: c.files.first[c.n], width: c.width, height: c.height, brand, safe: c.safe, ground: c.ground, over: spec.over, marks: spec.marks }))
+        // A line that breaks where nobody broke it is a promise the note did not keep, even when nothing is overrun.
+        for (const [j, rows] of c.rows ?? []) { const feet = as[j].mine.map((l) => l.bottom).sort((a, b) => a - b), drawn = feet.filter((f, n) => !n || f - feet[n - 1] > boxes[j].size * 0.4).length; if (drawn > rows) bad.push(`${say(boxes[j].text)} was promised ${rows} line${rows > 1 ? 's' : ''} and took more`) }
         const words = as.flatMap((a) => a.mine.map((l) => l.text)).join('\n')
         for (const g of c.gone ?? []) { const m = g.exec(words); if (m) bad.push(`still says “${m[0]}”`) }
         for (const old of c.left ?? []) for (const [j, raw] of c.now.entries()) if (raw?.includes(`val="${old}"`)) bad.push(`#${old} is left behind on ${c.boxes[j].name ? `“${c.boxes[j].name}”` : 'a piece'}`)
@@ -164,8 +171,8 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
 }
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' }
-/** Runs inside the page: words over words, words outside the window or cut off, words against the edge, a lost picture, a borrowed font, and a heading that touches what follows it. */
-function look() {
+/** Runs inside the page: words over words, words outside the window or cut off, words against the edge, a lost picture, a borrowed font, and a heading that touches what stands over or under it. */
+export function look() {
   const pen = document.createElement('canvas').getContext('2d'), bad = [], own = new Set([...document.fonts].map((f) => f.family.replace(/["']/g, '')))
   const hidden = (el) => { if (!el.checkVisibility()) return true; for (let x = el; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05 || s.clip === 'rect(0px, 0px, 0px, 0px)' || s.clipPath === 'inset(50%)') return true } return false }
   for (const box of document.querySelectorAll('[data-case]')) {
@@ -205,7 +212,12 @@ function look() {
     // Below a heading, the first thing that can be seen: words, a line or the edge of a coloured box.
     for (const h of box.querySelectorAll('h1,h2')) { const mine = lines.filter((l) => h.contains(l.el)); if (!mine.length) continue; const foot = Math.max(...mine.map((l) => l.bottom)), left = Math.min(...mine.map((l) => l.left)), right = Math.max(...mine.map((l) => l.right))
       const edges = [...box.querySelectorAll('*')].filter((x) => !h.contains(x) && !x.contains(h) && !hidden(x)).flatMap((x) => { const s = getComputedStyle(x), q = x.getBoundingClientRect(); return (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' && s.borderTopColor !== 'rgba(0, 0, 0, 0)') || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && !x.contains(h)) ? [{ top: q.top, left: q.left, right: q.right, what: 'a line' }] : [] })
-      for (const o of [...lines.filter((l) => !h.contains(l.el)).map((l) => ({ ...l, what: `“${l.text}”` })), ...edges]) if (o.top > foot - 2 && o.top - foot < mine[0].size * 0.09 + 5 && Math.min(o.right, right) - Math.max(o.left, left) > 10) { say(`the heading “${mine[0].text}” touches ${o.what} under it, ${Math.round(o.top - foot)} pixels away`); break } }
+      for (const o of [...lines.filter((l) => !h.contains(l.el)).map((l) => ({ ...l, what: `“${l.text}”` })), ...edges]) if (o.top > foot - 2 && o.top - foot < mine[0].size * 0.09 + 5 && Math.min(o.right, right) - Math.max(o.left, left) > 10) { say(`the heading “${mine[0].text}” touches ${o.what} under it, ${Math.round(o.top - foot)} pixels away`); break }
+      // And over it: the words, the button or the line the page had before the heading began.
+      // An edge that a later sheet lies over cannot be seen, so the heading on that sheet does not touch it.
+      const under = (x) => { for (let y = h.parentElement; y && box.contains(y) && !y.contains(x); y = y.parentElement) if (!/^rgba\(.*, 0(\.\d+)?\)$/.test(getComputedStyle(y).backgroundColor) && y.getBoundingClientRect().top < x.getBoundingClientRect().bottom - 1 && x.compareDocumentPosition(y) & 4) return true; return false }
+      const head = Math.min(...mine.map((l) => l.top)), boxes = [...box.querySelectorAll('*')].filter((x) => !h.contains(x) && !x.contains(h) && !hidden(x) && !under(x)).flatMap((x) => { const s = getComputedStyle(x), q = x.getBoundingClientRect(); return (parseFloat(s.borderBottomWidth) > 0 && s.borderBottomStyle !== 'none' && s.borderBottomColor !== 'rgba(0, 0, 0, 0)') || s.backgroundColor !== 'rgba(0, 0, 0, 0)' ? [{ bottom: q.bottom, left: q.left, right: q.right, what: 'a line or a box' }] : [] })
+      for (const o of [...lines.filter((l) => !h.contains(l.el)).map((l) => ({ ...l, what: `“${l.text}”` })), ...boxes]) if (o.bottom < head + 2 && head - o.bottom < mine[0].size * 0.09 + 6 && Math.min(o.right, right) - Math.max(o.left, left) > 10) { say(`the heading “${mine[0].text}” touches ${o.what} over it, ${Math.round(head - o.bottom)} pixels away`); break } }
     if (box.scrollWidth > innerWidth + 1) say(`is ${box.scrollWidth} wide in a window ${innerWidth} wide`)
   }
   return [...new Set(bad)]

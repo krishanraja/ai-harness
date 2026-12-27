@@ -32,6 +32,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    |---|---|
    | a stylesheet | `{ "css": "src/site.css", "scope": ":root", "var": "--ink" }`, with `"prop"` for an ordinary property and `"with"` for other rules to look in |
    | code | `{ "code": "src/card.ts", "match": "zen: \"(#[0-9a-f]{6})\"" }`, a pattern that matches once |
+   | code, as a bare number in steps | `{ "code": ..., "match": "mt-(\\d+)", "times": 4 }`: Tailwind's `mt-10` is 10 steps of 4 pixels |
    | a JSON file | `{ "json": "brand.json", "key": "colours.ink" }` |
    | only a document | `{ "stated": "#14202b", "in": "docs/brand.md", "text": "Ink is #14202b" }` |
 
@@ -72,6 +73,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |
    | `wide`, on a type family | For a headline set at another width of a variable font. `family` is then the font that is wide by itself, for design tools, and `wide` names the family whose web file has the width axis. Each style reads its `fontStretch` from the site. `tokens.css` sets both |
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
+   | `beware`, on a colour | One line printed beside it in the kit's `tokens.css`, for a colour that is easily taken for another |
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `windows` | For a size the tool cannot follow through the window widths, what to say about it in the size table, by the name of the style |
    | `notALogo`, on a mark | A drawing kept with the logos that is not one, such as a character. It is left off the printer's sheet of logos |
@@ -127,7 +129,7 @@ node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder> [--
 | `<Name>/README.md` | The rules for one piece. Its first line is the name |
 | `<Name>/preview.html` | Its `@dsCard` line, its own styles between `<style>` and `</style>`, and its body. The rest of the page is added. A page that has to be whole, such as the cover, starts with `<!DOCTYPE` after the card line and is copied as it is |
 | `<Name>/<Name>.d.ts`, `index.d.ts` | What a piece can be given |
-| `page.css` | The styles that every preview starts with |
+| `page.css` | Classes that only lay out the previews. A rule for a bare tag such as `p` or `body` stops the run: everybody else loads `bundle.css` alone, so it belongs there |
 | `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It is given `file`, which turns a picture's name into its address. It needs esbuild, and postcss if it reads a stylesheet, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
 | `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy. `"least": 13` beside those rules sets any smaller label at 13px, takes it out of capitals and closes wide letter spacing, for a brand whose own rule is ahead of its live site |
 | `grounds`, in `set.json` | Every ground a piece may stand on, and how each piece is asked for: `{ "on": { "ink": { "class": "band-ink" } }, "pieces": [{ "piece": "Button", "props": { "label": "Go" }, "on": ["ink"] }] }`. `within` names a piece the page is wrapped in, `class` a class on the page, and `known` a fault the live site has too, with why it is kept |
@@ -167,6 +169,22 @@ node scripts/brand-kit/used.mjs <folder>/<brand> [--shots <folder>] [--only slid
 It fills every place on every slide to the length its own note calls safe, and then with one short word, changes the match, the reading or the name the way the note says and no more, and adds a new shape and a new text box. LibreOffice draws each one with the kit's own fonts. Then it builds the web pieces, with other words, into a plain page outside Claude at six sizes of window. It fails on words over words or over a drawing, words off the slide, its margins or a banner's safe area, a colour or a word left behind, a place with no stated length, a change the note never says to make, a font or a first colour that is not the brand's, words nobody can read on their ground, a headline that touches what is under it, and a file that is not in the folder. It needs `soffice`, `pdftohtml` and the two folders above, and CI does not have them, so run it yourself and say that you did.
 
 What each brand's own people change is in `brand-kits/used/<brand>.mjs`: `slides` for the longest names and the figures from 0 to 1,000, `web` for the pieces, `pages` for a page made from `tokens.css` alone, and `known` for a fault the live site has too, with the reason it is kept. Look at the pictures as well. The check knows what was asked of it and nothing more.
+
+## Maker pages
+
+A picture of one match, one reading or one result is never a slide that somebody edits by following a note. That was tried three times, and each time a fact and its drawing came apart. Those pictures are made with a maker page: one file in `Templates/` that opens in Chrome or Edge with no internet, has a few boxes to fill in, draws the finished picture with the brand's own drawing code and fonts, refuses what it cannot draw truthfully and says why, and saves a PNG at the right size.
+
+- The shell every maker shares is `scripts/brand-kit/maker/`. A brand's own part is `brand-kits/makers/<brand>/`: `maker.mjs` says which of the product's code to read and which pieces it draws, `page.mjs` holds the boxes, the drawing and the refusals, and the stylesheet lays the pictures out.
+- Name it in the recipe with `"maker": { "title": ... }`. The build writes `Templates/<brand>-maker.html`, draws each piece's own example, and hands it to the layout as `k.made('<piece>')`, so the slides and the book show what the page really makes. `replaces` lists the older slide files the page took the place of. A design system keeps them stored, so its own list says not to use them.
+- Slides stay for words: decks, one-pagers, banners and statements.
+
+Test it with what the business really produces:
+
+```
+node scripts/brand-kit/makers.mjs <kit>/Templates/<brand>-maker.html --spec brand-kits/used/<brand>.maker.mjs [--only <words>] [--from <n> --to <n>] [--shots <folder>]
+```
+
+`draw` lists cases that must come out, `refuse` lists cases that must not, with the reason a person has to be given, and `seen` looks at each picture. Say in the file where each list came from.
 
 ## What stops a build
 

@@ -1,6 +1,6 @@
 // The pieces of the Pulse design system. The scale and everything drawn on it are the website's own components.
 // Headline, Button, Link, Field and Notice are the website's markup, given a name and props.
-import { useLayoutEffect, useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Field as SiteField, Mark, Row as SiteRow, Ruler, ZoneShape } from '@/components/scale/scale'
 import { Arrow, BandMark } from '@/components/scale/icons'
 import { vars, zoneOf } from '@/components/scale/zones'
@@ -11,6 +11,7 @@ import { readingCopy } from '@/lib/readingCopy'
 import type { FWIData } from '@/lib/types'
 import { render } from '../site/badge.js'
 import example from './example.json'
+import wordmark from './wordmark.json'
 
 export { CitationBand } from '@/components/reading/CitationBand'
 export { Mark, Whisker, ZoneShape } from '@/components/scale/scale'
@@ -64,25 +65,25 @@ export function Scale({ title, level, zones = false, lines = 'fives', band, read
   const scale = (
     <section className={names('pl-plot pu-scale', named ? 'pl-plot-votes' : 'pl-plot-key')}>
       <Ruler zones={zones} current={level} gutter={title && <h2>{title}</h2>} />
-      <SiteField grid={lines} band={band} needle={reading} average={average}>{children ?? <SiteRow />}</SiteField>
+      <SiteField grid={lines} band={band} needle={reading} average={average}>{children ?? <SiteRow />}{average != null && <SiteRow className="pu-average"><span className={average > 92 ? 'is-left' : average < 8 ? 'is-right' : undefined} style={vars({ '--v': average })}>Average {average}</span></SiteRow>}</SiteField>
     </section>
   )
   return named ? scale : <div className="pu-alone">{scale}</div>
 }
 
-type RowProps = { name: string; note?: string; value: number | string | null; at?: number; kind?: 'input' | 'pillar'; weight?: number; carriedFrom?: string }
+type RowProps = { name: string; note?: string; value: number | string | null; at?: number; kind?: 'input' | 'pillar'; weight?: number; carriedFrom?: string; chosen?: boolean }
 /** One line on a Scale: its name, its figure, and its mark at that figure. */
-export function Row({ name, note, value, at, kind = 'input', weight, carriedFrom }: RowProps) {
+export function Row({ name, note, value, at, kind = 'input', weight, carriedFrom, chosen }: RowProps) {
   const v = at ?? (typeof value === 'number' ? value : null), carried = Boolean(carriedFrom)
   if (kind === 'pillar') return (
-    <SiteRow className="pl-row-pillar" gutter={<>
+    <SiteRow className={names('pl-row-pillar', chosen && 'pu-chosen')} gutter={<>
       <span className="pl-pillar-name"><strong>{name}</strong>{note && <small>{note}</small>}</span>
       <span className="pl-weight">{weight != null && <><span className="pl-weight-track" aria-hidden="true"><span style={{ width: `${weight}%` }} /></span><b>{weight}%</b></>}</span>
       <b className="pl-val">{value ?? <span className="pl-none">unavailable</span>}</b>
     </>}>{v != null && <Mark v={v} kind="diamond" />}</SiteRow>
   )
   return (
-    <SiteRow className={names('pl-row-vote', carried && 'is-carried')} gutter={<><span className="pl-n">{name}{note && <small>{note}</small>}</span><b className="pl-val">{value ?? '--'}</b></>}>
+    <SiteRow className={names('pl-row-vote', carried && 'is-carried', chosen && 'pu-chosen')} gutter={<><span className="pl-n">{name}{note && <small>{note}</small>}</span><b className="pl-val">{value ?? '--'}</b></>}>
       {v != null && <Mark v={v} hollow={carried} />}
       {v != null && carried && <span className={names('pl-mark-note', v > 60 && 'is-left')} style={vars({ '--v': v })}>Carried from {carriedFrom}</span>}
     </SiteRow>
@@ -109,4 +110,42 @@ export function Badge({ reading, size = 'line' }: { reading: number | null; size
   const at = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => { if (at.current) render(at.current, { score: { overall: reading } }) }, [reading, size])
   return <div ref={at} data-fwi-badge={size} />
+}
+
+type Entry = { label: string; href?: string; onAct?: () => void }
+const VIEWS: Entry[] = ['Index', 'My role', 'Signals', 'Interpret', 'Sources', 'Ask'].map((label) => ({ label }))
+const LINKS: Entry[] = [{ label: 'Citation guide', href: '/answers/how-to-cite-the-fractional-working-index' }, { label: 'Partner access', href: '/pricing#partner' }, { label: 'Sign in', href: '/login' }]
+const One = ({ label, href, onAct, current }: Entry & { current?: boolean }) => href
+  ? <a href={href} onClick={onAct} aria-current={current ? 'page' : undefined}>{label}</a>
+  : <button type="button" onClick={onAct} aria-current={current ? 'page' : undefined}><span>{label}</span></button>
+
+/** The top of every page: Fractionl, Pulse, the views and the links. On a phone the views stand in PhoneBar and the rest in a menu. */
+export function Header({ views = VIEWS, links = LINKS, current, back }: { views?: Entry[]; links?: Entry[]; current?: string; back?: Entry }) {
+  const [open, setOpen] = useState(false), id = useId()
+  return (
+    <header className="pl-top">
+      <div className="pl-top-in">
+        <div className="pl-brand">
+          <svg className="pl-wordmark" viewBox={wordmark.box} role="img" aria-label="Fractionl" fill="currentColor">{wordmark.paths.map((d) => <path key={d} d={d} />)}</svg>
+          <strong className="pl-product"><BandMark />Pulse</strong>
+        </div>
+        {back ? <nav className="pl-resources pl-resources-page" aria-label="Pulse"><One {...back} /></nav> : <>
+          <nav className="pl-views" aria-label="Views">{views.map((v) => <One key={v.label} {...v} current={v.label === current} />)}</nav>
+          <nav className="pl-resources" aria-label="Resources">{links.map((l) => <One key={l.label} {...l} />)}</nav>
+          <button type="button" className="pl-menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={open ? id : undefined} aria-label={open ? 'Close navigation' : 'Open navigation'}><i aria-hidden="true" /></button>
+        </>}
+      </div>
+      {open && !back && <nav id={id} className="pl-menu" aria-label="More navigation">{[...views.slice(2, -1), ...links].map((l) => <One key={l.label} {...l} />)}</nav>}
+    </header>
+  )
+}
+
+/** The three views at the thumb, on a phone only. */
+export function PhoneBar({ views = [VIEWS[0], VIEWS[1], VIEWS[5]], current }: { views?: Entry[]; current?: string }) {
+  return <nav className="pl-thumb" aria-label="Views at the thumb">{views.slice(0, 3).map((v) => <button key={v.label} type="button" onClick={v.onAct} aria-current={v.label === current ? 'page' : undefined}><span>{v.label}</span></button>)}</nav>
+}
+
+/** The foot of every page: whose Pulse is, and the two legal pages. */
+export function Footer({ links = [{ label: 'Terms', href: '/terms' }, { label: 'Privacy', href: '/privacy' }] }: { links?: Entry[] }) {
+  return <footer className="pl-foot"><p>Pulse is a Mindmaker LLC company. Mindmaker Ltd in the UK.</p><nav aria-label="Legal">{links.map((l) => <One key={l.label} {...l} />)}</nav></footer>
 }

@@ -98,7 +98,8 @@ export function FullPlayer(props: FullPlayerProps): JSX.Element;
 
 /** A name, a score or a heading in the serif. */
 export interface HeadlineProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  size?: "club" | "pundit" | "page" | "part";
+  /** `article` and `section` are for a longer page. They bring their own space above. */
+  size?: "club" | "pundit" | "page" | "part" | "article" | "section";
   as?: "h1" | "h2" | "h3" | "p";
 }
 export function Headline(props: HeadlineProps): JSX.Element;

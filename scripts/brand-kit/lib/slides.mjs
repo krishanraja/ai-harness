@@ -47,11 +47,10 @@ export function retype(raw, text) {
   const run = (p, t) => `<a:r>${p}<a:t>${safe(t)}</a:t></a:r>`, line = (t) => `<a:p>${pPr}${space ? t.split(/( )/).filter(Boolean).map((w) => run(w === ' ' ? space : word, w)).join('') : run(word, t)}</a:p>`
   return raw.slice(0, paras[0].index) + String(text).split('\n').map(line).join('') + raw.slice(paras.at(-1).index + paras.at(-1)[0].length)
 }
-/** Moves, resizes, recolours or takes away. Each is what a hand does in PowerPoint. */
-export function change(raw, { text, size, line, fill, colour, bold, x, y, w, h, dx = 0, dy = 0 }) {
+/** Moves, resizes, recolours or takes away. Each is what a hand does in PowerPoint: a new size changes the size of the letters and nothing else. */
+export function change(raw, { text, size, fill, colour, bold, x, y, w, h, dx = 0, dy = 0 }) {
   let out = text === undefined ? raw : retype(raw, text)
-  if (size) out = out.replace(/ sz="\d+"/g, ` sz="${Math.round(size * 100)}"`).replace(/<a:spcPts val="(\d+)"\/>/g, (_, v) => `<a:spcPts val="${Math.round(Number(v) * (size * 100) / Number(/ sz="(\d+)"/.exec(raw)[1]))}"/>`)
-  if (line) out = out.replace(/<a:spcPts val="\d+"\/>/g, `<a:spcPts val="${Math.round(line * 100)}"/>`)
+  if (size) out = out.replace(/ sz="\d+"/g, ` sz="${Math.round(size * 100)}"`)
   if (colour) out = out.replace(/(<a:rPr[^>]*><a:solidFill><a:srgbClr val=")[0-9A-F]{6}/g, `$1${colour}`)
   if (bold !== undefined) out = out.replace(/(<a:rPr[^>]*) b="[01]"/g, `$1 b="${bold ? 1 : 0}"`)
   if (fill) out = out.replace(/(<p:spPr>[\s\S]*?<a:solidFill><a:srgbClr val=")[0-9A-F]{6}/, `$1${fill}`)

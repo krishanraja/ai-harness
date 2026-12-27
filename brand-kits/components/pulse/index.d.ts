@@ -76,7 +76,7 @@ export interface ScaleProps {
   band?: { low: number; high: number };
   /** Draws an upright line down the sheet. */
   reading?: number;
-  /** Draws a broken upright line down the sheet. */
+  /** Draws a broken upright line down the sheet, with its name and figure under it. */
   average?: number;
   /** False leaves out the column of names, for a scale on its own. */
   names?: boolean;
@@ -96,6 +96,8 @@ export interface RowProps {
   weight?: number;
   /** The day an older figure comes from. Its mark is hollow. */
   carriedFrom?: string;
+  /** Marks the one row a person has chosen, on the colour `select`. */
+  chosen?: boolean;
 }
 export function Row(props: RowProps): JSX.Element;
 
@@ -132,6 +134,23 @@ export interface BadgeProps {
   size?: "line" | "card";
 }
 export function Badge(props: BadgeProps): JSX.Element;
+
+export interface Entry { label: string; href?: string; onAct?: () => void }
+export interface HeaderProps {
+  /** The views, in the site's order. The last one is Ask. */
+  views?: Entry[];
+  links?: Entry[];
+  /** The label of the view that is open. */
+  current?: string;
+  /** For a page outside the index: one way back, in place of the views and links. */
+  back?: Entry;
+}
+export function Header(props: HeaderProps): JSX.Element;
+export interface PhoneBarProps { views?: Entry[]; current?: string }
+/** Shown under 1024 pixels, fixed to the foot of the window. */
+export function PhoneBar(props: PhoneBarProps): JSX.Element;
+export interface FooterProps { links?: Entry[] }
+export function Footer(props: FooterProps): JSX.Element;
 
 /** A mark at its place on a Scale: a dot is a value, a diamond is a pillar, a tick is a vote, a bar is the week before. */
 export function Mark(props: { v: number; kind?: "dot" | "diamond" | "tick" | "bar"; hollow?: boolean; size?: "small" | "large" }): JSX.Element;

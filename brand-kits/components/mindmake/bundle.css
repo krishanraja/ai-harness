@@ -14,7 +14,10 @@
 
 /* What the site's own reset gives every page, so a piece keeps its size and its letters on a page that has none. Any rule of the page wins over the type. */
 *,*::before,*::after{box-sizing:border-box}
-:where(body){font:400 17px/1.5 var(--font-serif)}
+:where(body){margin:0;background:var(--mm-bg);color:var(--mm-fg);font:400 17px/1.5 var(--font-serif);-webkit-font-smoothing:antialiased}
+:where(p,h1,h2,h3,figure,ul,ol){margin:0}:where(img,svg){display:block;max-width:100%}
+/* The space between one paragraph and the next, and between words and the button under them. A rule of your own wins over it. */
+:where(p + p){margin-top:.75em}:where(p + .mm-button,p + .mm-link){margin-top:1.25em}
 :where([class^="mm-"],[class^="hs-"],[class^="route-"]):focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
 
 /* The site's older names, kept so work made with them still draws. New work uses the names in tokens.json. */

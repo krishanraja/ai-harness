@@ -94,7 +94,7 @@ export function SocialCard({ headline, second, picture, alt, className, ...rest 
   const card = useFit(headline, second)
   return <div ref={card} className={names('hsk-card hsk-social', className)} {...rest}><h2 className="hsk-card__title">{headline}</h2>{second && <p className="hsk-card__two">{second}</p>}<Mark /><img className="hsk-card__art" src={picture} alt={alt} /></div>
 }
-export function EndCard({ headline, call = 'Link in bio', picture, alt, className, ...rest }: CardProps & { call?: string }) {
+export function EndCard({ headline, call, picture, alt, className, ...rest }: CardProps & { call?: string }) {
   const card = useFit(headline, undefined, 128, 0.977)
-  return <div ref={card} className={names('hsk-card hsk-end', className)} {...rest}><img className="hsk-card__art" src={picture} alt={alt} /><h2 className="hsk-card__title">{headline}</h2><p className="hsk-card__call">{call}</p><Mark /></div>
+  return <div ref={card} className={names('hsk-card hsk-end', className)} {...rest}><img className="hsk-card__art" src={picture} alt={alt} /><h2 className="hsk-card__title">{headline}</h2>{call ? <p className="hsk-card__call">{call}</p> : null}<Mark /></div>
 }

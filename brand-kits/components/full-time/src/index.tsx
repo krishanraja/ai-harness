@@ -134,7 +134,7 @@ export function FullPlayer({ match, name, date, competition = "Premier League", 
   );
 }
 
-const TITLES = { club: "club-name", pundit: "pundit-name", page: "page-title", part: "heading" };
+const TITLES = { club: "club-name", pundit: "pundit-name", page: "page-title", part: "heading", article: "article", section: "section" };
 export function Headline({ size = "page", as = "h2", className, ...rest }) {
   const T = as;
   return <T className={classes("ft-headline serif", TITLES[size] && `ft-headline--${size}`, className)} {...rest} />;

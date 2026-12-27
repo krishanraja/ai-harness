@@ -74,6 +74,22 @@ export class Press {
     } finally { await page.close() }
   }
 
+  /** Opens a finished maker page as a person would, and saves the real example of each piece it draws. */
+  async examples(file) {
+    await this.open()
+    const page = await this.browser.newPage({ viewport: { width: 1440, height: 1000 } })
+    try {
+      await page.goto(pathToFileURL(file).href); await page.waitForFunction(() => document.documentElement.dataset.ready === 'yes', null, { timeout: 20_000 })
+      const out = []
+      for (const p of await page.evaluate(() => maker.pieces)) {
+        const said = await page.evaluate((id) => maker.set(id, maker.example(id)), p.id), got = said.length ? { bad: said } : await page.evaluate(() => maker.make())
+        if (got.bad) throw new Error(`the maker page does not draw its own example of ${p.id}: ${got.bad.join(' ')}`)
+        out.push({ ...p, alt: await page.evaluate(() => maker.alt()), png: Buffer.from(got.png, 'base64') })
+      }
+      return out
+    } finally { await page.close() }
+  }
+
   async close() { await this.browser?.close(); this.browser = null }
 }
 
