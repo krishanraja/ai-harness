@@ -10,6 +10,12 @@ On 27 December 2026 pull request 465 (commit `07be474`) added a rule to the oper
 
 `contract/templates/canon-block.md`, Authority. The block is copied into every repository, and it had stated the permission itself. What he chose was "a new rule in your contract". The copy into every repository was the session's addition. The sentence now only says where the rule is. It approves nothing, and a session that has not read the rule in the contract asks for each paid step.
 
+## Copies of the earlier sentence
+
+The block reaches other repositories only when the nightly run copies it (`.github/workflows/harness-steward.yml`, 20:40 UTC). The earlier sentence merged at 07:37 UTC on 27 December, after that day's copy. Read at 07:55 UTC the same day, none of the four repositories this session can open had it (ai-harness, control-center, growth-mindmake and growth-makeyourmindup), and a code search over his other repositories found none. The next copy carries the text in this change, so there is no older copy to correct.
+
+Two places did receive it. The rule index keeps it as a closed row, ended on 27 December. Release `harness-v2026.12.27.2` was built from it at 07:41 UTC, and his computer installs only the newest release each night. This change to the block starts a newer release by itself (`.github/workflows/harness-auto-release.yml`).
+
 ## What stays open, for Krish
 
 | Finding | Where it stands |
@@ -17,7 +23,7 @@ On 27 December 2026 pull request 465 (commit `07be474`) added a rule to the oper
 | The rule on preparing a chargeable operation (`cloud-tool-access-in-every-session.preparing-a-chargeable-operation`) still says a fleet model route call is the one exception | Not changed here. Naming a second exception in it widens it, so it waits for his answer to the next row. |
 | One press widens what may be charged without a yes for each step, which the panel's test refuses however well it is guarded | His to say. It is the option he chose, and he chose it before this objection existed. |
 
-Until he answers, the rule in the contract approves nothing in practice: no weekly limit is set and the database change it books through is not applied.
+The session puts both to him in the conversation where he is working with it, together with the correction about the review. If they are still open when that session ends, it files them once on his actions list. Until he answers, the rule in the contract approves nothing in practice: no weekly limit is set and the database change it books through is not applied.
 
 ## Which job it serves
 

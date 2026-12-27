@@ -1629,7 +1629,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
-      sha256: "7732B9D1E849B79C3E17F7A4C7AC2122269620449BB021E2A5519293FABC0EFC"
+      sha256: "0822A33FA457E2AE093E81DC7B4E00A6F704F3C42E9B1B636E136114778D0259"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
