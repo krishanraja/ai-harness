@@ -53,6 +53,7 @@ export class Press {
       let out = await page.pdf({ tagged: true, outline: true, width: `${w}px`, height: `${h}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
       const stamp = `D:${date.replace(/-/g, '')}000000+00'00'`
       out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
+      out = Buffer.from(steady(out.toString('latin1')), 'latin1')
       // The browser signs what it prints. The kit signs it instead, in the same number of bytes, because a PDF finds its parts by counting them.
       out = Buffer.from(trimmed(signed(out.toString('latin1')), width * 0.75, height * 0.75), 'latin1')
       const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
@@ -102,6 +103,9 @@ export function strayFonts(pdf, faces) {
 
 /** A printer's page is a whole number of 1/300 inch, so a page is drawn to the next one up. */
 export const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
+
+/** The browser gives each heading of a table a hidden number for screen readers, counted from wherever it had got to that day. Counted from one instead, in the same order and the same number of bytes, so the same page prints the same file. */
+export const steady = (pdf) => { const ids = [...new Set(pdf.match(/\(node\d+\)/g))].sort(); return pdf.replace(/\(node(\d+)\)/g, (id, n) => `(node${String(ids.indexOf(id) + 1).padStart(n.length, '0')})`) }
 
 /** A PDF that names this tool as its maker, and not the browser that drew it. */
 export const signed = (pdf) => pdf.replace(/\/(Creator|Producer) \(((?:\\.|[^\\)])*)\)/g, (_, what, was) => `/${what} (${'Brand kit'.slice(0, was.length).padEnd(was.length)})`)

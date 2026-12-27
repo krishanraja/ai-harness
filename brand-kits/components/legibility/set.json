@@ -53,10 +53,10 @@
     "pieces": [
       {"piece": "Button", "says": "gold", "props": {"label": "Check homepage", "variant": "gold"}, "on": ["white", "ink"]},
       {"piece": "Button", "says": "gold, as a link", "props": {"label": "Check homepage", "variant": "gold", "href": "https://legibility.io/"}, "on": ["white", "ink"]},
-      {"piece": "Button", "says": "ink", "props": {"label": "Check homepage"}, "on": ["white", "gold"]},
-      {"piece": "Button", "says": "ink, as a link", "props": {"label": "Check homepage", "href": "https://legibility.io/"}, "on": ["white", "gold"]},
-      {"piece": "Button", "says": "outline", "props": {"label": "Copy the command", "variant": "outline"}, "on": ["white"]},
-      {"piece": "Button", "says": "outline, as a link", "props": {"label": "Create a free account", "variant": "outline", "href": "https://legibility.io/"}, "on": ["white"]},
+      {"piece": "Button", "says": "ink", "props": {"label": "Check homepage"}, "on": ["white", "gold", "ink"]},
+      {"piece": "Button", "says": "ink, as a link", "props": {"label": "Check homepage", "href": "https://legibility.io/"}, "on": ["white", "gold", "ink"]},
+      {"piece": "Button", "says": "outline", "props": {"label": "Copy the command", "variant": "outline"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "outline, as a link", "props": {"label": "Create a free account", "variant": "outline", "href": "https://legibility.io/"}, "on": ["white", "ink"]},
       {"piece": "Link", "says": "", "props": {"href": "https://legibility.io/"}, "words": "See the plans"},
       {"piece": "Field", "says": "", "props": {"label": "Homepage address", "placeholder": "https://yourcompany.com", "hint": "We read the public page."}, "on": ["white"]}
     ]

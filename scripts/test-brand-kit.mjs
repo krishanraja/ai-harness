@@ -23,7 +23,7 @@ import { pick } from './brand-kit/lib/pick.mjs'
 import { hiddenNotes, sizeOf, withoutNotes } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
-import { signed, trimmed } from './brand-kit/lib/press.mjs'
+import { signed, steady, trimmed } from './brand-kit/lib/press.mjs'
 import { called, heard, said, turns, typed, unmeasured, WIDE } from './brand-kit/lib/room.mjs'
 import { added, change, pieces as piecesOf, tagged, tagOf, unzip } from './brand-kit/lib/slides.mjs'
 import { faultsOf, nav as useNav, slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
@@ -76,6 +76,8 @@ test('words: a version for guests also names nobody inside and no private place'
 }
 {
   const pdf = '<</Creator (Chromium) /Producer (Skia/PDF m143)>>'
+  const table = (from) => [0, 2, 5].map((n) => `/ID (node${String(from + n).padStart(8, '0')})`).join(' ') + ` /Headers [(node${String(from + 2).padStart(8, '0')})]`
+  test('pdf: the hidden numbers of a table come out the same whatever the browser counted from', steady(table(784)) === steady(table(1706)) && steady(table(784)) === '/ID (node00000001) /ID (node00000002) /ID (node00000003) /Headers [(node00000002)]', steady(table(784)))
   test('pdf: it is signed as a brand kit and keeps its length', signed(pdf).length === pdf.length && /Brand kit/.test(signed(pdf)) && !/Chromium|Skia/.test(signed(pdf)), signed(pdf))
 }
 const nearly = stepsOf(rulesOf('.t{font-size:92px} @media (max-width: 1279.98px){.t{font-size:72px}}'), { over: 701, touches: (x) => x === '.t' }, (look) => look('.t').get('font-size') ?? null)

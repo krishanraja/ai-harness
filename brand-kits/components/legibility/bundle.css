@@ -40,7 +40,10 @@
 .lg-field-label{display:block;margin-bottom:.625rem;font-size:1.1875rem;font-weight:650;line-height:1.4}
 .lg-hint{margin-top:.625rem;font-size:1rem;line-height:1.4}
 .lg-link{font-weight:600;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
-/* The site gives every link on ink this colour. Here a button may be a link, so the rule leaves a button’s own words alone. */
+/* On ink a button keeps its colours and takes a white border, and one with no fill takes white words, as on the site. */
+.band-ink .lg-button:not(.lg-button--gold,:disabled){border-color:var(--white)}
+.band-ink .lg-button--outline:not(:disabled){color:var(--white)}.band-ink .lg-button--outline:is(:hover,.is-pointed):not(:disabled){background:var(--white);color:var(--ink)}
+/* A link on ink is gold. A button may be a link, so the rule leaves a button’s own words alone. */
 .band-ink a:not(.lg-button){color:var(--gold)}
 .lg-error{font-weight:600;color:var(--destructive)}
 .result-card h2{margin-top:1rem}.result-card>p{margin-top:1rem;max-width:38em}

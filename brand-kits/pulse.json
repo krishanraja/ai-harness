@@ -5,7 +5,7 @@
   "layout": "pulse.layout.mjs",
   "repo": {
     "name": "krishanraja/fractionl-pulse",
-    "commit": "5cc1b98de7509c814eed422fdb4a9d083c424861"
+    "commit": "f8f447a69da913466fbe667eb241328fc89f1844"
   },
   "is": {
     "text": "Pulse publishes the Fractional Working Index. It is a daily reading, from 0 to 100, of hiring activity, executive availability and market interest in US fractional leadership. Fractional leaders are senior people who work part-time for several companies.",

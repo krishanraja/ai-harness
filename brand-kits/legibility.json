@@ -5,7 +5,7 @@
   "layout": "legibility.layout.mjs",
   "repo": {
     "name": "krishanraja/legibility",
-    "commit": "be0b65f7c3a89d0eea185e1e26f2399117dc42d2"
+    "commit": "faf2b0b5fb9a8b2cba3a0bdae8d90898983ca065"
   },
   "is": {
     "text": "Legibility checks what a machine can read on a website, and gives developers product facts with a score that says how sure it is.",
@@ -61,7 +61,7 @@
       {
         "text": "Also for developers who want a program to look up a product and get facts they can check.",
         "says": {
-          "in": "src/routes/index.tsx",
+          "in": "src/components/home/HomePage.tsx",
           "text": "Developers can look up individual products by URL, barcode or name."
         }
       }
@@ -84,7 +84,7 @@
       {
         "text": "Give the limit beside the claim. For example: “A match can still carry the wrong price.”",
         "says": {
-          "in": "src/routes/index.tsx",
+          "in": "src/components/home/HomePage.tsx",
           "text": "A match can still carry the wrong price."
         }
       },
@@ -542,7 +542,7 @@
             },
             "usage": "The one large line at the top of a band, in ink on white or gold and in white on ink. Keep it short: three or four words are best.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "Product API plans."
             },
             "lineHeight": {
@@ -587,7 +587,7 @@
             },
             "usage": "The line that opens the homepage, under the barcode. One sentence, on two lines.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "See what a crawler can read on your homepage."
             },
             "lineHeight": {
@@ -727,7 +727,7 @@
             },
             "usage": "A question in a list of questions.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "What does the check cover?"
             },
             "lineHeight": {
@@ -772,7 +772,7 @@
             },
             "usage": "A heading inside a section.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "What a match tells you"
             },
             "lineHeight": {
@@ -861,7 +861,7 @@
             },
             "usage": "One figure that is the point of its band. Gold, on ink only, and once on a page.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "0.7"
             },
             "lineHeight": {
@@ -915,7 +915,7 @@
             },
             "usage": "One or two sentences that carry a band by themselves.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "Read product data over REST or MCP. The response includes the method, observation time and extraction cost."
             },
             "lineHeight": {
@@ -950,7 +950,7 @@
             },
             "usage": "The reason under a headline. Beside the homepage form it is 21px.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "A shop can look complete in a browser while a crawler misses the details."
             },
             "lineHeight": {
@@ -985,7 +985,7 @@
             },
             "usage": "Everything that is read.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "An interrupted request or an unavailable robots.txt file can prevent a check. Try again before changing your site."
             },
             "lineHeight": {
@@ -1015,7 +1015,7 @@
             },
             "usage": "The name of a form field. It stays above the field while someone types.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "Your domain"
             },
             "lineHeight": {
@@ -1038,12 +1038,12 @@
             },
             "usage": "The words on a button.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "Check homepage"
             },
             "lineHeight": {
               "stated": "1",
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "1"
             },
             "fontWeight": {
@@ -1090,7 +1090,7 @@
             },
             "usage": "Terms and notes. The smallest text on a page.",
             "sample": {
-              "in": "src/routes/index.tsx",
+              "in": "src/components/home/HomePage.tsx",
               "text": "LegibilityBot respects robots.txt. We save your result only when you ask."
             },
             "lineHeight": {
@@ -1839,7 +1839,7 @@
             "currentColor": "ink"
           },
           "usedIn": {
-            "in": "src/routes/index.tsx",
+            "in": "src/components/home/HomePage.tsx",
             "has": "letters"
           }
         }

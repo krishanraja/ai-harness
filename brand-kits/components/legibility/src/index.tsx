@@ -140,7 +140,7 @@ const Go = ({ to, className = "", then, children }) => typeof to === "function"
   : <a href={to} className={className || undefined} onClick={then}>{children}</a>;
 
 const SITE = "https://legibility.io";
-export function Header({ links = [["Check a site", `${SITE}/#check`], ["The index", `${SITE}/readability`], ["The findings", `${SITE}/why`], ["Docs", `${SITE}/docs`], ["Pricing", `${SITE}/#pricing`], ["MCP", `${SITE}/docs/mcp`]], action = "Sign in", home = "/", onAct = `${SITE}/dashboard` }) {
+export function Header({ links = [["Check a site", `${SITE}/#check`], ["The index", `${SITE}/readability`], ["The findings", `${SITE}/why`], ["Practice", `${SITE}/practice`], ["Docs", `${SITE}/docs`], ["Pricing", `${SITE}/#pricing`], ["MCP", `${SITE}/docs/mcp`]], action = "Sign in", home = "/", onAct = `${SITE}/dashboard` }) {
   const [menu, setMenu] = React.useState(false), toggle = React.useRef(null), id = React.useId(), close = () => setMenu(false);
   React.useEffect(() => {
     if (!menu) return;
