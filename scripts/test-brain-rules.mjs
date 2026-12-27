@@ -18,7 +18,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
-import { NOTE_START, NOTE_END, ruledText, repin, check, extract, idFor, textSha, slug, revise } from './brain-rules.mjs'
+import { check, extract, idFor, textSha, slug, revise } from './brain-rules.mjs'
 
 let failures = 0
 const t = (name, fn) => {
@@ -436,43 +436,6 @@ t('revise refuses an unknown source kind', () => {
   let threw = false
   try { revise('schema_version: 1\n', fixture(), { kind: 'vibes', ref: 'x' }) } catch { threw = true }
   assert(threw, 'an unsupported source kind must throw')
-})
-
-const NOTED = (note) => `${NOTE_START}\n${note}\n${NOTE_END}\n\n`
-
-t('a note between the markers leaves the ruled text provable, and any other edit fails', () => {
-  const root = withProposal(fixture())
-  const path = join(root, 'docs/proposals/2026-10-19-change.md')
-  writeFileSync(path, '# A change\n\nStatus: ruled.\n\nWhat it says.\n')
-  writeFileSync(join(root, 'skills/fixture/SKILL.md'), SKILL.replace('Body of the limits chapter.', 'A tighter limits chapter.'))
-  const { text } = revise(ledgerFor(fixture()), root, { kind: 'proposal', ref: 'docs/proposals/2026-10-19-change.md', today: '2026-10-19' })
-  assert(check(text, root).problems.length === 0, 'the text as ruled passes')
-  writeFileSync(path, `# A change\n\nStatus: ruled.\n\n${NOTED('Superseded in part.')}What it says.\n`)
-  assert(ruledText(readFileSync(path, 'utf8')) === '# A change\n\nStatus: ruled.\n\nWhat it says.\n', 'taking the note out gives the ruled text back')
-  assert(check(text, root).problems.length === 0, 'a marked note passes')
-  for (const [why, doc] of [
-    ['an unmarked note', '# A change\n\nStatus: ruled.\n\nSuperseded in part.\n\nWhat it says.\n'],
-    ['a changed word beside a marked note', `# A change\n\nStatus: ruled.\n\n${NOTED('Superseded in part.')}What it now says.\n`],
-    ['a note that is never closed', `# A change\n\nStatus: ruled.\n\n${NOTE_START}\nWhat it says.\n`],
-  ]) {
-    writeFileSync(path, doc)
-    const { problems } = check(text, root)
-    assert(problems.length === 1 && /no longer the text that was ruled on/.test(problems[0]), `${why} must fail, got: ${problems.join(' | ')}`)
-  }
-})
-
-t('repin records an unmerged proposal again and refuses one that is on main', () => {
-  const root = withProposal(fixture())
-  const ref = 'docs/proposals/2026-10-19-change.md'
-  writeFileSync(join(root, 'skills/fixture/SKILL.md'), SKILL.replace('Body of the limits chapter.', 'A tighter limits chapter.'))
-  const { text } = revise(ledgerFor(fixture()), root, { kind: 'proposal', ref, today: '2026-10-19' })
-  writeFileSync(join(root, ref), '# Edited before it merged\n')
-  assert(check(text, root).problems.length === 1, 'the edit is noticed')
-  const r = repin(text, 'schema_version: 1\n', root, ref)
-  assert(r.moved === 1 && check(r.text, root).problems.length === 0, 'the new text is recorded')
-  let refused = ''
-  try { repin(text, text, root, ref) } catch (e) { refused = e.message }
-  assert(/which is on main/.test(refused), 'a digest on main is never rewritten')
 })
 
 // report

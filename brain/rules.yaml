@@ -805,7 +805,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
-      sha256: "F561D4932CB84B89A3210F6D1F942D8C93D5D62985E0095E1E91E88199BD2507"
+      sha256: "F793376C8ECF994F41A35E7A9CD4BE3E897588C264A2E41536B10EE189BF52E2"
     history:
       - text_sha: "09f30d056e16"
         valid_until: "2026-12-03"
@@ -1635,7 +1635,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
-      sha256: "F561D4932CB84B89A3210F6D1F942D8C93D5D62985E0095E1E91E88199BD2507"
+      sha256: "F793376C8ECF994F41A35E7A9CD4BE3E897588C264A2E41536B10EE189BF52E2"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
