@@ -2744,6 +2744,7 @@
     {
       "name": "archive-engine",
       "file": "src/assets/films/sep2026/archive-engine-hero-poster-r07.jpg",
+      "clean": true,
       "maker": "Made for mind/make with Higgsfield",
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",

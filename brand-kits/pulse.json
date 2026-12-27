@@ -93,15 +93,12 @@
     ],
     "logo": [
       {
-        "text": "The band mark is a reading and its band. It is drawn the way the site draws them under the big number: a dot on a bar with two ends.",
-        "says": {
-          "in": "docs/DESIGN_SYSTEM.md",
-          "text": "The band mark beside the word Pulse is a reading and its band, drawn as it is under the number."
-        }
+        "by": "kit",
+        "text": "The band mark stands for a reading and its band: the dot is the reading, the bar is the band."
       },
       {
         "by": "kit",
-        "text": "Use the logo, the band mark with the word Pulse, for everything Pulse puts out. Use the version with Fractionl at the top of a page, as the site does."
+        "text": "Use the logo, the band mark with the word Pulse, for everything Pulse puts out. Use the version with Fractionl at the top of a page, as the site does. Use Pulse by Fractionl on a card or a slide that people see away from the site, as the live share card does."
       },
       {
         "by": "kit",
@@ -109,11 +106,15 @@
       },
       {
         "by": "kit",
-        "text": "The small icon in a browser tab is the Fractionl F. It stays the F: the site has no icon with the band mark."
+        "text": "The small icon in a browser tab is the Fractionl F. It is the F today: the site has no icon with the band mark. Use the F in any small square, 24 pixels included."
       },
       {
         "by": "kit",
         "text": "Never move the dot along the bar, change the gap or put the mark after the word."
+      },
+      {
+        "by": "kit",
+        "text": "On someone else’s white page or slide, use the version on light. On their dark one, use the version on ink, once it is approved."
       },
       {
         "by": "kit",
@@ -180,14 +181,14 @@
     ],
     "layout": [
       {
-        "text": "Two columns. Names and figures stand in a 384 pixel column on the left. The chart takes the rest, 24 pixels away.",
+        "text": "Two columns. Names and figures stand on the left, in a column 384 pixels wide, or 330 in a window under 1280. The chart takes the rest, 24 pixels away.",
         "says": {
           "in": "docs/DESIGN_SYSTEM.md",
           "text": "a 384 pixel gutter for names and figures (330 below 1280), then 24 pixels, then the sheet"
         }
       },
       {
-        "text": "A page is at most 1,520 pixels wide, with 40 pixels at each side.",
+        "text": "A page is at most 1,520 pixels wide, with 40 pixels at each side, or 28 in a window under 1280.",
         "says": {
           "in": "docs/DESIGN_SYSTEM.md",
           "text": "At most 1,520 pixels wide with 40 pixels at each side."
@@ -212,6 +213,13 @@
         "says": {
           "in": "docs/DESIGN_SYSTEM.md",
           "text": "is a field of ink across the whole page, directly under the reading"
+        }
+      },
+      {
+        "text": "On a phone, a bar of ink stands at the foot of the screen with three buttons: Index, My role and Ask. The words are paper, bold and 17 pixels. The bar is 58 pixels tall, and a thick paper line over a word shows where you are.",
+        "says": {
+          "in": "src/pulse-look.css",
+          "text": "position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; background: var(--pl-ink); color: var(--pl-paper);"
         }
       }
     ],
@@ -242,7 +250,7 @@
         }
       },
       {
-        "text": "A tick is a vote, a dot is a value, a diamond is a pillar, a bar is the band, and an upright line is the earlier week.",
+        "text": "A tick is a vote, a dot is a value, a diamond is a pillar and a bar is the band. A full-height line is the reading. A short line in a role row is the earlier week.",
         "says": {
           "in": "docs/DESIGN_SYSTEM.md",
           "text": "A tick is a vote, a dot is a value, a diamond is a pillar, a bar is the band, an upright line is the earlier week."
@@ -270,7 +278,7 @@
     "motion": [
       {
         "by": "kit",
-        "text": "Nothing on the chart moves. A button changes colour in 120 milliseconds, and that is all."
+        "text": "Nothing on the chart moves. A button changes colour in 120 milliseconds. The methodology panel slides in from the right in 170 and out in 120, and a small arrow in it turns in 160."
       },
       {
         "text": "For anyone who has asked their device for less movement, that stops too.",
@@ -283,7 +291,7 @@
     "components": [
       {
         "by": "kit",
-        "text": "A button is square, 48 pixels tall, ink with paper words in bold. A second button is an outline. On ink, the button is paper with ink words."
+        "text": "A button is square, 48 pixels tall, ink with paper words in bold. A second button is an outline. On ink, a main button is paper with ink words and a second button is a paper outline."
       },
       {
         "by": "kit",
@@ -297,7 +305,7 @@
         }
       },
       {
-        "text": "Anything a finger presses is at least 44 pixels tall.",
+        "text": "Anything a finger presses is at least 44 pixels tall. The one-line badge is the exception, at 38.",
         "says": {
           "in": "docs/DESIGN_SYSTEM.md",
           "text": "Mobile primary targets are at least 44px high."
@@ -311,7 +319,7 @@
     "do": [
       {
         "by": "kit",
-        "text": "Give every reading its date, its band and its level."
+        "text": "Give every reading its date, its band and its level. The badge is the exception: it is live, and its link leads to the rest."
       },
       {
         "by": "kit",
@@ -327,7 +335,7 @@
       },
       {
         "by": "kit",
-        "text": "Say “US” with every reading. The index covers the United States."
+        "text": "Say “US” with every reading. The index covers the United States. The citation is the exception: it is copied word for word, as the site writes it."
       }
     ],
     "never": [
@@ -340,7 +348,7 @@
       },
       {
         "by": "kit",
-        "text": "A dark version of a page. Ink is for words, marks, buttons and the field behind a citation."
+        "text": "A dark version of a page. Ink is for words, marks, buttons, the field behind a citation and the bar at the foot of a phone."
       },
       {
         "text": "A forecast, a rate or advice made out of the reading.",
@@ -395,7 +403,7 @@
       {
         "name": "ink",
         "var": "--pl-ink",
-        "usage": "Carbon ink. Words, lines, every mark on the chart, buttons, and the field behind the citation.",
+        "usage": "Carbon ink. Words, lines, every mark on the chart, buttons, the field behind the citation and the bar at the foot of a phone.",
         "on": [
           "paper",
           "tone",
@@ -439,7 +447,7 @@
       {
         "name": "band",
         "var": "--pl-band",
-        "usage": "The band of a reading, laid over the chart. It is red at 20%, so the paper tones show through."
+        "usage": "The band of a reading, laid over the chart. It is #b2261e at 20%, so the paper tones show through. That red is a little darker than the one named red, so do not mix the band from it."
       },
       {
         "name": "select",
@@ -467,7 +475,7 @@
   "uses": {
     "rule": {
       "by": "kit",
-      "text": "There is one ground, chart paper, with ink words on it. Turn it round, paper on ink, only behind a citation."
+      "text": "There is one ground, chart paper, with ink words on it. Turn it round, paper on ink, only behind a citation and in the bar at the foot of a phone."
     },
     "columns": {
       "action": "Main button",
@@ -507,12 +515,20 @@
       {
         "job": "Cooling and Growing on the scale",
         "ground": "tone",
-        "words": "ink"
+        "words": {
+          "text": "`ink-soft`, or `ink` in bold for the current level"
+        }
+      },
+      {
+        "job": "The bar at the foot of a phone",
+        "ground": "ink",
+        "words": "paper",
+        "ring": "paper"
       }
     ],
     "then": "Notes and dates are `ink-soft`. The keyboard ring is 3px thick and stands 3px away."
   },
-  "logoNote": "Only the four `-on-light` files are live. The `-on-dark`, `-black` and `-white` files are proposed: wait for Krish’s yes before you publish one.",
+  "logoNote": "Only the five `-on-light` files are live. The `-on-dark`, `-black` and `-white` files are proposed: wait for Krish’s yes before you publish one.",
   "jobs": {
     "ground": "paper",
     "text": "ink",
@@ -584,7 +600,8 @@
             "usage": "The title of the index page, and the largest words on any page.",
             "sample": {
               "in": "src/components/PulseInstrument.tsx",
-              "text": "Fractional <br />Working Index"
+              "text": "Fractional <br />Working Index",
+              "shows": "Fractional Working Index"
             },
             "lineHeight": {
               "css": "src/pulse-look.css",
@@ -678,7 +695,8 @@
             "usage": "The level in one word, with its shape.",
             "sample": {
               "in": "src/components/scale/zones.ts",
-              "text": "name: 'Stable'"
+              "text": "name: 'Stable'",
+              "shows": "Stable"
             },
             "lineHeight": {
               "css": "src/pulse-look.css",
@@ -964,12 +982,13 @@
     },
     {
       "name": "names",
-      "usage": "The left column, for names and figures. Only from 1024 pixels wide.",
+      "usage": "The left column, for names and figures.",
       "value": {
         "css": "src/pulse-look.css",
         "scope": ":root",
         "var": "--pl-gutter"
-      }
+      },
+      "onPhone": "the full width"
     },
     {
       "name": "gap",
@@ -1256,6 +1275,67 @@
       }
     },
     {
+      "thing": "by-fractionl",
+      "title": "Pulse by Fractionl",
+      "label": "Pulse by Fractionl",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around Pulse by Fractionl as tall as the band mark in it."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set Pulse by Fractionl narrower than 160 pixels on a screen or 42 millimetres in print."
+      },
+      "variants": {
+        "on-light": {
+          "on": "paper",
+          "svg": {
+            "drop": "pulse-by-fractionl.svg",
+            "sha256": "e332a8748988bdd760e0bea97f068c6a7e43cc1bcb23af440c55ca9072d5f321",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the words at the top of the live share card: the sizes, the gap and the tracking in scripts/render-og-card.mjs, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "ink"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "svg": {
+            "drop": "pulse-by-fractionl.svg",
+            "sha256": "e332a8748988bdd760e0bea97f068c6a7e43cc1bcb23af440c55ca9072d5f321",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the words at the top of the live share card: the sizes, the gap and the tracking in scripts/render-og-card.mjs, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "paper"
+          },
+          "proposed": true
+        },
+        "black": {
+          "svg": {
+            "drop": "pulse-by-fractionl.svg",
+            "sha256": "e332a8748988bdd760e0bea97f068c6a7e43cc1bcb23af440c55ca9072d5f321",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the words at the top of the live share card: the sizes, the gap and the tracking in scripts/render-og-card.mjs, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "pulse-by-fractionl.svg",
+            "sha256": "e332a8748988bdd760e0bea97f068c6a7e43cc1bcb23af440c55ca9072d5f321",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the words at the top of the live share card: the sizes, the gap and the tracking in scripts/render-og-card.mjs, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "white"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
       "thing": "mark",
       "title": "The band mark",
       "label": "Pulse",
@@ -1486,12 +1566,12 @@
     },
     {
       "name": "linkedin-company-banner-1512x256",
-      "title": "The LinkedIn company banner, to change its words",
+      "title": "The LinkedIn company banner, with words you can change",
       "called": "Pulse: LinkedIn company banner"
     },
     {
       "name": "x-header-1500x500",
-      "title": "The X header, to change its words",
+      "title": "The X header, with words you can change",
       "called": "Pulse: X header"
     }
   ],
@@ -1508,15 +1588,19 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/pulse-logo-on-light.svg` on chart paper, or `logos/pulse-logo-on-light-2400w.png` for PowerPoint and Canva. On ink, `logos/pulse-logo-on-dark.svg` (proposed)."
+      "text": "`logos/pulse-logo-on-light.svg` on chart paper, or `logos/pulse-logo-on-light-2400w.png` for PowerPoint and Canva. On ink, `logos/pulse-logo-on-dark.svg` (proposed). On someone else’s white page or slide, use the first. On their dark one, use the last, once it is approved."
     },
     {
       "job": "The top of a page",
       "text": "`logos/pulse-with-fractionl-on-light.svg`, as in the header of the site."
     },
     {
+      "job": "A card or a slide that people see away from the site",
+      "text": "`logos/pulse-by-fractionl-on-light.svg`: the band mark and the words Pulse by Fractionl, as on the live share card."
+    },
+    {
       "job": "A space too small for the logo",
-      "text": "23 pixels or wider: `logos/pulse-mark-on-light.svg`. Under 23, or in a browser tab: `icons/favicon.svg`, the Fractionl F."
+      "text": "In a line of words, 23 pixels or wider: `logos/pulse-mark-on-light.svg`. In a small square, 24 pixels included, and in a browser tab: `icons/favicon.svg`, the Fractionl F."
     },
     {
       "job": "A post with a reading",

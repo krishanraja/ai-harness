@@ -15,6 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { hex, parseColour } from './lib/colour.mjs'
 import { pick } from './lib/pick.mjs'
 import { Sources } from './lib/source.mjs'
+import { untidy } from './lib/words.mjs'
 
 const HARNESS = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 /** Files that say how the pages are made and are not pages themselves. */
@@ -123,6 +124,8 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
     const { default: bundle } = await import(pathToFileURL(join(dir, 'bundle.mjs')).href)
     for (const [f, text] of Object.entries(await bundle({ dir, source, tokens, need, own, file: say.file }))) made.set(`components/${f}`, text)
   }
+  const wrong = [...made].filter(([f]) => /\.(md|html|css|ts)$/.test(f)).flatMap(([f, text]) => untidy(text, recipe.guests).map((why) => `${f} ${why}`))
+  if (wrong.length) throw new Error(`the component pages do not hold:\n  ${wrong.join('\n  ')}`)
   for (const [f, text] of made) if (/<\/script|<!--/.test(f.endsWith('.js') ? text : '')) throw new Error(`${f} would end the page it is loaded into`)
 
   rmSync(join(system, 'project/components'), { recursive: true, force: true })

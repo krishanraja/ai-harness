@@ -1,13 +1,13 @@
-<!-- @dsCard group="Signature" width="1440" height=362 subtitle="One printed scale from 0 to 100" -->
+<!-- @dsCard group="Signature" width="1440" height=386 subtitle="One printed scale from 0 to 100" -->
 <style>
-.pad{display:grid;gap:44px}.k{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:12px 24px}.k div{display:flex;align-items:center;gap:22px}.k i{position:relative;display:block;width:2px;height:28px;margin-left:8px}.k .pl-mark{left:0}.k .w{width:44px;margin-left:0}.k .w .pl-whisker{left:0;width:100%}@media(max-width:1023.98px){.pad{gap:28px}.k{grid-template-columns:1fr 1fr;justify-content:start}}
+.pad{display:grid;gap:44px}.k{display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;gap:12px 24px}.k div{display:flex;align-items:center;gap:22px}.k i{position:relative;display:block;width:2px;height:28px;margin-left:8px}.k .pl-mark{left:0}.k .f{height:52px;background:var(--ink)}.k .w{width:44px;margin-left:0}.k .w .pl-whisker{left:0;width:100%}@media(max-width:1023.98px){.pad{gap:28px}.k{grid-template-columns:1fr 1fr;justify-content:start}}
 </style>
 <div id="root" class="pl-root"></div>
 <script>
 const h = React.createElement, P = window.Pulse;
-ReactDOM.createRoot(document.getElementById("root")).render((() => { const Key = (mark, words, wide) => h("div", null, h("i", { className: wide ? "w" : undefined }, mark), h("span", null, words)); return h("div", { className: "pad" },
+ReactDOM.createRoot(document.getElementById("root")).render((() => { const Key = (mark, words, cls) => h("div", null, h("i", { className: cls }, mark), h("span", null, words)); return h("div", { className: "pad" },
   h(P.Scale, { zones: true, names: false, lines: "edges" }),
   h("div", { className: "k" },
     Key(h(P.Mark, { v: 0 }), "A value"), Key(h(P.Mark, { v: 0, kind: "diamond" }), "A pillar"), Key(h(P.Mark, { v: 0, kind: "tick" }), "A vote"),
-    Key(h(P.Whisker, { low: 0, high: 100, strong: true }), "The band", true), Key(h(P.Mark, { v: 0, kind: "bar" }), "The week before"), Key(h(P.Mark, { v: 0, hollow: true }), "Carried over"))); })());
+    Key(h(P.Whisker, { low: 0, high: 100, strong: true }), "The band", "w"), Key(null, "The reading", "f"), Key(h(P.Mark, { v: 0, kind: "bar" }), "The earlier week"), Key(h(P.Mark, { v: 0, hollow: true }), "Carried over"))); })());
 </script>

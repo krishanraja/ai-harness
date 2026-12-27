@@ -88,5 +88,20 @@
         ]
       }
     ]
+  },
+  "grounds": {
+    "class": "mm-site",
+    "on": {
+      "ink": {"piece": "Ground", "props": {"tone": "ink"}},
+      "raise": {"piece": "Ground", "props": {"tone": "raise"}},
+      "paper": {"piece": "Ground", "props": {"tone": "paper"}}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "", "props": {}, "words": "Start building your AI brain"},
+      {"piece": "Button", "says": "as a link", "props": {"href": "https://mindmake.co"}, "words": "Start building your AI brain"},
+      {"piece": "Button", "says": "quiet", "props": {"variant": "quiet"}, "words": "Save a copy"},
+      {"piece": "Button", "says": "quiet, as a link", "props": {"variant": "quiet", "href": "https://mindmake.co"}, "words": "Save a copy"},
+      {"piece": "Link", "says": "", "props": {"href": "https://mindmake.co"}, "words": "How it works"}
+    ]
   }
 }

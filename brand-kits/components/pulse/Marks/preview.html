@@ -1,14 +1,15 @@
-<!-- @dsCard group="Brand" height=347 subtitle="The logo, the band mark and the Fractionl wordmark" -->
+<!-- @dsCard group="Brand" height=323 subtitle="The logo, the band mark and the Fractionl wordmark" -->
 <style>
 .b{padding:32px 40px}.b p{margin-top:16px}.ink{background:var(--ink);color:var(--paper)}img{display:block;height:auto;max-width:100%}
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}.top p{margin:0}
-.g{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid var(--ink)}
-@media(max-width:700px){.b{padding:24px 16px}.top,.g{grid-template-columns:1fr}.g .b+.b{border-top:2px solid var(--ink)}}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+@media(max-width:1100px){.g{grid-template-columns:1fr 1fr}}@media(max-width:700px){.b{padding:24px 16px}.top,.g{grid-template-columns:1fr}.g .b+.b{border-top:2px solid var(--ink)}}
 </style>
 <div class="pl-root">
 <div class="b top"><img src="{{file Logos/pulse-logo-on-light.svg}}" alt="Pulse: the band mark and the word" style="width:420px"><p>The logo, for everything Pulse puts out. Never narrower than 80 pixels.</p></div>
 <div class="g">
 <div class="b"><img src="{{file Logos/pulse-with-fractionl-on-light.svg}}" alt="Fractionl, a line, and the Pulse logo" style="width:300px"><p>With Fractionl, at the top of a page. On the site today.</p></div>
-<div class="b"><img src="{{file Logos/pulse-mark-on-light.svg}}" alt="The band mark: a dot on a bar with two ends" style="width:102px"><p>The band mark. A reading and its band, drawn as they stand under the big number.</p></div>
+<div class="b"><img src="{{file Logos/pulse-by-fractionl-on-light.svg}}" alt="The band mark and the words Pulse by Fractionl" style="width:270px"><p>Pulse by Fractionl, on a card or a slide. On the live share card.</p></div>
+<div class="b"><img src="{{file Logos/pulse-mark-on-light.svg}}" alt="The band mark: a dot on a bar with two ends" style="width:102px"><p>The band mark. The dot is the reading, the bar is the band.</p></div>
 <div class="b ink"><img src="{{file Logos/pulse-logo-on-dark.svg}}" alt="The Pulse logo in paper on ink" style="width:220px"><p>Paper on ink. Proposed, not on the site yet.</p></div>
 </div></div>

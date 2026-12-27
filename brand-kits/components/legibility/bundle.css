@@ -12,6 +12,9 @@
   --font-display:"Encode Sans Variable",var(--font-headline);--font-sans:"Encode Sans Variable",var(--font-text);--font-mono:"Sometype Mono Variable",var(--font-code);
 }
 
+/* The brand's own text, for a page that names no typeface of its own. Any rule of the page wins over it. */
+:where(body){font:430 19px/1.45 var(--font-sans)}
+
 /* What the website's framework clears before its own rules start. */
 @layer clear{
   *,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid var(--hairline)}
@@ -36,7 +39,8 @@
 .lg-field-label{display:block;margin-bottom:.625rem;font-size:1.1875rem;font-weight:650;line-height:1.4}
 .lg-hint{margin-top:.625rem;font-size:1rem;line-height:1.4}
 .lg-link{font-weight:600;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
-.band-ink .lg-link{color:var(--gold)}
+/* The site gives every link on ink this colour. Here a button may be a link, so the rule leaves a button’s own words alone. */
+.band-ink a:not(.lg-button){color:var(--gold)}
 .lg-error{font-weight:600;color:var(--destructive)}
 .result-card h2{margin-top:1rem}.result-card>p{margin-top:1rem;max-width:38em}
 .lg-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;border-top:3px solid var(--ink);padding-top:1rem;font-size:1rem}

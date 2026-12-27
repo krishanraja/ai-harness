@@ -5,7 +5,7 @@
   "layout": "full-time.layout.mjs",
   "repo": {
     "name": "krishanraja/full-time",
-    "commit": "ab452af2324ccb27d118b18afa742c924b990a33"
+    "commit": "a28a52a1bd6b710b80e479ebccbbb3bc341f9442"
   },
   "is": {
     "text": "Full Time makes AI Pundit football shows from checked match data. Pick one of six AI Pundits and play a complete show about one real match.",
@@ -16,13 +16,13 @@
   },
   "look": {
     "status": "live",
-    "line": "It is the look of fulltime.fm since 26 December 2026. The social pictures were approved by Krish on 27 December 2026."
+    "line": "It is the look of fulltime.fm since 26 December 2026. The logo is new: the side-eye football, chosen on 27 December 2026, which the website takes in its next release. The social pictures with it were approved by Krish on 27 December 2026.",
+    "guests": "It is the look of fulltime.fm since 26 December 2026. The logo is new: the side-eye football, chosen on 27 December 2026, which the website takes in its next release. The social pictures with it are approved."
   },
   "owner": "Mindmaker LLC and Mindmaker Ltd",
   "windows": {
     "club-name": "grows with the board",
     "claim": "always the same",
-    "link": "always the same",
     "label": "always the same"
   },
   "claude": "https://claude.ai/artifact/4FEBGoE2YzFGNDy41G2rV1",
@@ -114,26 +114,32 @@
         }
       },
       {
-        "text": "Lime belongs to the logo alone. Never use it for a button, a tab, a link or a progress bar. The one exception is the pause sign and progress line in the approved social clips.",
+        "text": "Lime belongs to the logo alone. Never use it for a button, a tab, a link or a progress bar. The one exception is the pause sign and progress line in the social clips.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "not on buttons, tabs, selection, progress or links"
         }
       },
       {
-        "text": "Never recolour, stretch, outline, bevel or animate the logo.",
+        "text": "Never recolour, stretch, outline, bevel or animate the logo. Never give the mark a smile, horns, limbs or a wide-open eye.",
         "says": {
           "in": "docs/01-brand.md",
-          "text": "Do not recolor, stretch, outline, bevel, or animate the logo."
+          "text": "do not recolor, stretch, outline, bevel, or animate the logo."
         }
       },
       {
-        "by": "kit",
-        "text": "Put it on umber. On a light page, set it on an umber panel, because lime on white is too faint to read."
+        "text": "The mark is lime on a dark ground and umber on a light one. Lime on white is too faint to read, so on a light page set the whole logo on an umber panel.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "On a light ground it is umber (#1c1611), never lime, which is close to invisible there."
+        }
       },
       {
-        "by": "kit",
-        "text": "On an AI Pundit’s paper or a club colour, use the white wordmark in place of the lime logo."
+        "text": "On an AI Pundit’s paper or a club’s colour, use the mark on its dark disc, or the white wordmark. Lime alone glares there and the eye is lost.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "use the version on the umber disc, because lime alone glares there and the eye is lost."
+        }
       }
     ],
     "colour": [
@@ -250,7 +256,7 @@
         }
       },
       {
-        "text": "A name or a page title takes no full stop. A headline that is a sentence, or a pair of short lines, does: One real match. Six AI Pundits.",
+        "text": "Aim for a page title with no full stop and no small label above it. A headline that is a sentence, or a pair of short lines, takes a full stop: One real match. Six AI Pundits. Three live pages still differ: “Your teams.”, which also has a label above it, “Sign in by email.” and “Get the launch note.”",
         "says": {
           "in": "docs/01-brand.md",
           "text": "One real match. Six AI Pundits."
@@ -258,7 +264,7 @@
       },
       {
         "by": "kit",
-        "text": "The website sets the serif at weight 760, which only its own web font can do. In PowerPoint, Canva and Figma use Ancizar Serif Bold, which is 700. The approved social pictures use 700 too."
+        "text": "The website sets the serif at weight 760, which only its own web font can do. In PowerPoint, Canva and Figma use Ancizar Serif Bold, which is 700. The social pictures use 700 too."
       }
     ],
     "layout": [
@@ -297,7 +303,7 @@
     ],
     "pictures": [
       {
-        "text": "Every picture is drawn by Full Time’s own code from a real match. There are no photographs.",
+        "text": "Every match picture is drawn by Full Time’s own code. The empty seal is for any match, and the profile art was laid out for this kit. There are no photographs.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "No image model, stock photo, or player likeness is involved."
@@ -358,7 +364,7 @@
         "text": "Every other action is an underlined word, or a square outline when it is one of several choices."
       },
       {
-        "text": "A link is semibold with a 2 pixel underline.",
+        "text": "A link is semibold with a 2 pixel underline, at the size of the reading text around it.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "Links are underlined, 2 pixels."
@@ -415,7 +421,7 @@
         "text": "A club badge, a league logo, a sponsor or a player’s face in anything made from this kit."
       },
       {
-        "text": "Lime outside the logo. The one exception is the pause sign and progress line in the approved social clips.",
+        "text": "Lime outside the logo. The one exception is the pause sign and progress line in the social clips.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "Lime is the logo's green and stays on the brand mark alone"
@@ -596,7 +602,7 @@
       },
       {
         "name": "lime",
-        "usage": "The logo. The one exception is the pause sign and progress line in the approved social clips. The logo files hold #6BFF46, so use a file.",
+        "usage": "The lime in the website’s code. The logo pictures hold a slightly different one, #6BFF46, and both are correct where they stand. To match the logo, use a logo file and never this value. The one other use is the pause sign and progress line in the social clips.",
         "value": {
           "css": "src/styles.css",
           "scope": ":root",
@@ -675,7 +681,7 @@
   "asides": [
     {
       "name": "The clubs’ first colours",
-      "where": "Only for that club, on a split board or in the seal. The board darkens some of these so that a name can be read. The colour it uses is beside each club in palette.txt, in the Drive kit. In the Claude design system, SplitBoard draws any two of them. Newcastle starts on its white",
+      "where": "Only for that club, on a split board or in the seal. The board darkens some of these so that a name can be read. The colour it uses is written beside each club. In the Claude design system, SplitBoard draws any two of them. Newcastle starts on its white",
       "colours": [
         {
           "name": "Arsenal",
@@ -1091,14 +1097,14 @@
               "var": "--club",
               "at": [
                 1440,
-                397.5
+                464.5
               ],
               "window": [
                 1440,
                 900
               ]
             },
-            "usage": "A club at the foot of its half of the board. It grows with the board, so 90 is the size in a window 1440 by 900.",
+            "usage": "A club at the foot of its half of the board. It grows with the board, so 104 is the size in a window 1440 by 900.",
             "sample": {
               "in": "src/lib/premier-league.ts",
               "text": "Tottenham"
@@ -1184,7 +1190,7 @@
                 900
               ]
             },
-            "usage": "The title of a page such as Teams or Settings. The site measures it against the height of the settings area, and any other page against the window.",
+            "usage": "The title of a page. Past matches is 40 to 56. Privacy, Terms and the waitlist are 36 to 48. This is its size on Settings, where it grows with the height of the page.",
             "sample": {
               "in": "src/routes/settings.tsx",
               "text": "Settings"
@@ -1359,13 +1365,14 @@
           {
             "name": "link",
             "fontSize": {
-              "code": "src/routes/waitlist.tsx",
-              "match": "className=\"textlink mt-3 inline-flex min-h-11 items-center text-\\[(15px)\\]\">\\s*Back to Today"
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "prop": "font-size"
             },
-            "usage": "A quiet action, underlined.",
+            "usage": "An underlined action, at the size of the reading text. Settings, the legal pages and the waitlist use 15 pixels.",
             "sample": {
-              "in": "src/routes/waitlist.tsx",
-              "text": "Back to Today"
+              "in": "src/components/TodayShowPlayer.tsx",
+              "text": "Show me why"
             },
             "lineHeight": {
               "css": "src/styles.css",
@@ -1376,6 +1383,13 @@
               "css": "src/styles.css",
               "scope": "@utility textlink",
               "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "prop": "font-size"
+              }
             }
           },
           {
@@ -1695,23 +1709,33 @@
           "on": "ground",
           "png": {
             "drop": "lockup-green-2731w.png",
-            "sha256": "121bed7f2aaa6c32e17e601b8077ea6cc0f1d7d3f5bbb45a1ba632016589be11",
-            "origin": "The site’s own mark and wordmark pictures (src/assets/full-time-icon-and-favicon.png and full-time-wordmark-trim.png), placed as the header places them, by make-art.mjs. Nothing is redrawn or enlarged"
-          }
+            "sha256": "7b9e56c811dc8e27a5f0d89d2bdce9e7259e49dd3af8156134944bb0d772bf85",
+            "origin": "The website’s own mark and wordmark pictures (src/assets/full-time-icon-and-favicon.png and full-time-wordmark-trim.png), at the sizes and gap the header sets, with the capitals level with the middle of the ball, by make-art.mjs. Nothing is redrawn or enlarged"
+          },
+          "status": "approved"
         }
-      }
+      },
+      "rights": {
+        "people": "nobody",
+        "maker": "The mark was drawn for Full Time. The name was given by Krish, and its file names no maker",
+        "licence": "Used by Mindmaker LLC and Mindmaker Ltd for Full Time. The mark is an original drawing, made on 27 December 2026",
+        "where": "Wherever Full Time is named"
+      },
+      "noVector": "the mark is a vector, and the name beside it exists only as a picture. It is never traced or enlarged"
     },
     {
       "thing": "mark",
       "title": "The mark",
-      "noVector": "the full drawing exists only as a picture, and it is never traced or enlarged. The one vector is `icons/favicon.svg`, a simpler drawing on its own dark tile for small sizes",
       "kind": "icon",
+      "from": {
+        "svg": "src/assets/full-time-mark.svg"
+      },
       "clearSpace": {
         "by": "kit",
-        "text": "Keep a clear space around the mark as wide as one of its eyes."
+        "text": "Keep a clear space around the mark of an eighth of its width."
       },
       "smallest": {
-        "text": "Keep the mark at least 24 pixels square. Below that, use the favicon.",
+        "text": "Keep the mark at least 24 pixels square. Below that, use the icon files.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "Keep the mark at least 24 pixels square"
@@ -1720,10 +1744,89 @@
       "variants": {
         "on-dark": {
           "on": "ground",
-          "png": "src/assets/full-time-icon-and-favicon.png"
+          "paint": "as drawn",
+          "status": "approved"
+        },
+        "on-light": {
+          "on": "ink",
+          "paint": {
+            "*": "ground"
+          },
+          "status": "approved",
+          "usedIn": {
+            "in": "docs/01-brand.md",
+            "has": "On a light ground it is umber (#1c1611)"
+          }
         }
       },
-      "note": "The ball inside the mark is see-through, so it takes the colour of whatever is behind it."
+      "note": "It is a football seen square on, with a half-shut eye glancing sideways. The gaps are open, so the ground shows through them.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Drawn for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. Free to use for Full Time",
+        "where": "Wherever Full Time is named"
+      }
+    },
+    {
+      "thing": "mark-disc",
+      "title": "The mark on its dark disc",
+      "kind": "icon",
+      "only": true,
+      "from": {
+        "viewBox": {
+          "code": "src/assets/full-time-mark.svg",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "circle",
+            "cx": 500,
+            "cy": 500,
+            "r": 500,
+            "fill": {
+              "css": "src/styles.css",
+              "scope": ":root",
+              "var": "--ground-2"
+            }
+          },
+          {
+            "tag": "path",
+            "fill": {
+              "code": "src/assets/full-time-mark.svg",
+              "match": " fill=\"(#[0-9A-F]{6})\""
+            },
+            "d": {
+              "code": "src/assets/full-time-mark.svg",
+              "match": " d=\"([^\"]+)\""
+            }
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark of an eighth of its width."
+      },
+      "smallest": {
+        "text": "Keep the mark at least 24 pixels square. Below that, use the icon files.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Keep the mark at least 24 pixels square"
+        }
+      },
+      "variants": {
+        "on-colour": {
+          "on": "paper-reporter",
+          "paint": "as drawn",
+          "status": "approved"
+        }
+      },
+      "note": "For a paper or a club’s colour, where lime alone glares.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Drawn for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. Free to use for Full Time",
+        "where": "Wherever Full Time is named"
+      }
     },
     {
       "thing": "wordmark",
@@ -1761,43 +1864,81 @@
           },
           "proposed": true
         }
+      },
+      "rights": {
+        "maker": "Given by Krish for Full Time. The file names no template and no maker",
+        "licence": "Used by Mindmaker LLC and Mindmaker Ltd for Full Time",
+        "where": "Wherever Full Time is named",
+        "people": "nobody"
       }
     }
   ],
   "icons": [
     {
       "file": "public/favicon.svg",
-      "use": "A browser tab, and any square under 24 pixels"
+      "use": "A browser tab, and any square under 24 pixels",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "file": "public/favicon.ico",
-      "use": "A browser tab, on older browsers"
+      "use": "A browser tab, on older browsers",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "size": 16,
       "file": "public/favicon-16.png",
-      "use": "A browser tab, drawn at 16 pixels"
+      "use": "A browser tab, drawn at 16 pixels",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "size": 32,
       "file": "public/favicon-32.png",
-      "use": "A browser tab on a sharper screen"
+      "use": "A browser tab on a sharper screen",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "file": "public/apple-touch-icon.png",
-      "use": "The home screen of an iPhone or iPad"
+      "use": "The home screen of an iPhone or iPad",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "file": "public/icon-192.png",
-      "use": "The home screen of an Android phone. Its ground is clear"
+      "use": "The home screen of an Android phone. Its ground is clear",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "file": "public/icon-512.png",
-      "use": "A large tile. Its ground is clear"
+      "use": "A large tile. Its ground is clear",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     },
     {
       "file": "public/icon-maskable-512.png",
-      "use": "Android, where the phone cuts the shape"
+      "use": "Android, where the phone cuts the shape",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "approved"
     }
   ],
   "channel": [
@@ -1805,151 +1946,201 @@
       "name": "share-card-1200x630",
       "file": "public/og-card.png",
       "where": "The picture beside a shared link to fulltime.fm",
-      "status": "live"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-reporter-1080x1920",
       "file": {
         "drop": "clip-opening-reporter-1080x1920.png",
-        "sha256": "a42f62a767906bb4a9eed7ffe07da8a1238901dbad02792dac8edba9819179c6",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "2ee95a5ddf143ce8212d916807ddcbe4729c6ca12bf751c5f5a71f8b11490b60",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Reporter",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-gaffer-1080x1920",
       "file": {
         "drop": "clip-opening-gaffer-1080x1920.png",
-        "sha256": "027fb9b57f25a5e62305f5c0df3dcf4d1aa85b6c883e0f83868e1f279261ea83",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "d418f1f3e162b0fb54fc2cf1a05e8ecdbc19a139277299f8bc0578b9a4f4960a",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Gaffer",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-numbers-guy-1080x1920",
       "file": {
         "drop": "clip-opening-numbers-guy-1080x1920.png",
-        "sha256": "ef1c2bfb49a00dccaaf08d012e4c13bf3cd5b3bbc303a158f62e25ae6d420194",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "22ba88bcf5cd43c0d3acdf676f1ced4a96a75c954fe2b2cf2228f7cee9401824",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Numbers Guy",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-romantic-1080x1920",
       "file": {
         "drop": "clip-opening-romantic-1080x1920.png",
-        "sha256": "1c8565d6beb902749a977e5d657671412c65dc99c69c31196bfc352f95365273",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "937936db1ef64aee9be0fa034db20c03877e58346bb936ae6c82c825c2c00c2b",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Romantic",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-doomer-1080x1920",
       "file": {
         "drop": "clip-opening-doomer-1080x1920.png",
-        "sha256": "a47c1809989a541fdd8b1498cdebb3b30898e16bc7e41b621565d7b49d8b6e60",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "e5c5d37364280892f5159d4d544ce049292a5b6bae64d781f19c861800d6674a",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Doomer",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-wind-up-1080x1920",
       "file": {
         "drop": "clip-opening-wind-up-1080x1920.png",
-        "sha256": "c0cc51411dbd7e0a90f02227f5b8b4d99ac0427f9e6949d128c8131ba4f94ae9",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "db8fedde3e679e82a1f39466f30b2f6cc9187674f1c4a38bece93dcc01b6ef66",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a vertical clip by The Wind-Up",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-opening-two-pundits-1080x1920",
       "file": {
         "drop": "clip-opening-two-pundits-1080x1920.png",
-        "sha256": "51e2458c72291da0bc9fca7c5f69ced89782fb6c319ce7c0dd4a884b98726838",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "a2bd124953e91ca1b17bea77a398fc5dab6b26c21b5385ed418edc5b2d68d405",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The first frame of a clip in which two AI Pundits disagree",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-middle-1080x1920",
       "file": {
         "drop": "clip-middle-1080x1920.png",
-        "sha256": "b9c3336b5b9a380ab6aa6bd0e6ef1ec583f898fde3bda8ce68473a085b8eb317",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "896794c69129adde6fcc5a50d33049c135452268d18c5f790846ad2a5bdef85b",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The middle of a vertical clip, while the voice speaks",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "end-card-1080x1920",
       "file": {
         "drop": "end-card-1080x1920.png",
-        "sha256": "2198efb40a532a5f13a4d80bbcf1375451cb835948dd7ef7575daa9615693088",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "b5c45b42bf351ac046ab26477610eb543f5470b45d11a10e5f6ebe1864005730",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The last frame of a vertical clip",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "clip-safe-area-1080x1920",
       "file": {
         "drop": "clip-safe-area-1080x1920.png",
-        "sha256": "e2c69bfa8f661a07cfb115d59c6363a5e516d19b504d97578ebca38e7afed38b",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "7a922711fb16ca4743df00035accc39e8ef3800d9b2fe607616888cd3edd5068",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "It marks the parts of a vertical clip that an app covers",
-      "status": "guide"
+      "status": "guide",
+      "maker": "Full Time’s own drawing code",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "morning-card-1080x1350",
       "file": {
         "drop": "morning-card-1080x1350.png",
-        "sha256": "0abc8b9b1b29a91e7fa243732383982522a7f6d0a057c6ef0d1103813bd6216e",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "526e3542bfe1022e9265d3f7912e73b7e959417e5e7b29652494afd481bbd4e1",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "A tall post on the morning after a match",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "pundit-v-pundit-1080x1350",
       "file": {
         "drop": "pundit-v-pundit-1080x1350.png",
-        "sha256": "e170f293b70d564ed82739f6de710417417b7cda9994d787c9507e5a3021a5a0",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "8746aa225f03df8cda5901e5841c7e6468a0c54e995a3c8127bef0b85bf16d1c",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "A tall post that sets one AI Pundit against another",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "social-share-card-1200x630",
       "file": {
         "drop": "social-share-card-1200x630.png",
-        "sha256": "8d8032331f8d9d2a648f1481eeea4464bf8c06d25cd4e87608013e2ae4b99e52",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "bb0509066f7457304b7a115e13497042abe3391184687259466bfa4defb30794",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "The picture beside a shared link in a social post",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "thumbnail-1280x720",
       "file": {
         "drop": "thumbnail-1280x720.png",
-        "sha256": "a5ba08a9836c573358c6fded5ad8523e6d61a5fb1f6d77eabb5356c8284afd70",
-        "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
+        "sha256": "3f3e57d6b1da6dfbff63c5cacc31d9f4228f4296df9ea0044cefe2e1e71c986c",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
       },
       "where": "A YouTube thumbnail",
-      "status": "approved"
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for the approved social board",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
-      "name": "podcast-cover-3000",
-      "where": "The cover of the podcast feed. The one in use today is the mark with a see-through background, which some apps show on white"
+      "name": "podcast-cover-2000",
+      "file": "public/podcast-cover.png",
+      "where": "The cover of the podcast feed. It has no transparency, so no app can show it on white",
+      "status": "approved",
+      "maker": "The website’s own script",
+      "licence": "Made for Full Time. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody"
     },
     {
       "name": "profile-picture-1080",
@@ -1992,7 +2183,7 @@
       "text": "Pick your AI Pundit. Free pilot beta at fulltime.fm"
     },
     {
-      "where": "Why the approved social posts say “Pick your channel”",
+      "where": "Why the social posts say “Pick your channel”",
       "by": "kit",
       "text": "In a social post each AI Pundit is a numbered channel. CH 1 is The Reporter, CH 2 The Gaffer, CH 3 The Numbers Guy, CH 4 The Romantic, CH 5 The Doomer and CH 6 The Wind-Up."
     }
@@ -2212,22 +2403,21 @@
     },
     {
       "name": "x-header-1500x500",
-      "title": "The X header, to change its words",
+      "title": "The X header, with words you can change",
       "called": "Full Time: X header"
     },
     {
       "name": "linkedin-company-banner-1512x256",
-      "title": "The LinkedIn company banner, to change its words",
+      "title": "The LinkedIn company banner, with words you can change",
       "called": "Full Time: LinkedIn company banner"
     }
   ],
   "none": {
-    "logo on-light": "lime on white is too faint to read, and the ball in the mark nearly disappears. Put the logo on an umber panel",
+    "logo on-light": "lime on white is too faint to read, and the name has not been drawn in umber. Put the logo on an umber panel, or use the mark alone in umber",
     "logo black": "the mark needs its lime. For one colour, use the black wordmark",
     "logo white": "the mark needs its lime. For one colour, use the white wordmark",
-    "mark on-light": "on white the ball nearly disappears. Put the mark on an umber square",
-    "mark black": "nobody has drawn one. Use the black wordmark",
-    "mark white": "nobody has drawn one. Use the white wordmark",
+    "mark black": "the mark comes in lime and in umber only. For one colour, use the black wordmark",
+    "mark white": "the mark comes in lime and in umber only. For one colour, use the white wordmark",
     "wordmark on-light": "lime on white is too faint to read. Use the black wordmark, or an umber panel",
     "Email": "the product’s code holds no email design",
     "Music": "the brand has no music"
@@ -2235,11 +2425,11 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side. On a paper or a club colour, use `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`."
+      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On a paper or a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`."
     },
     {
       "job": "A space too small for the logo",
-      "text": "24 pixels or wider: `logos/full-time-mark-on-dark-2000w.png`. Under 24, or in a browser tab: `icons/favicon.svg`."
+      "text": "24 pixels or wider: `logos/full-time-mark-on-dark.svg`. Under 24, or in a browser tab: `icons/favicon.svg`. At 16 pixels: `icons/favicon-16.png`, a simpler drawing made for that size."
     },
     {
       "job": "A social post",
@@ -2259,15 +2449,15 @@
     },
     {
       "job": "A picture beside a shared link",
-      "text": "`Channel art/share-card-1200x630.png`, live. For a new one, edit `Templates/full-time-share-card-1200x630.pptx` (proposed)."
+      "text": "`Channel art/share-card-1200x630.png`, which the website sends from its next release. For a new one, edit `Templates/full-time-share-card-1200x630.pptx` (proposed)."
     },
     {
       "job": "A profile or the podcast",
-      "text": "`Channel art/podcast-cover-3000.png`, `Channel art/profile-picture-1080.png` and the banners beside them, all proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
+      "text": "`Channel art/podcast-cover-2000.png`, approved. `Channel art/profile-picture-1080.png` and the banners beside it are proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
     },
     {
       "job": "The words that invite people",
-      "text": "“Pick your AI Pundit. Free pilot beta at fulltime.fm”. The approved social posts say “Pick your channel” because each AI Pundit is a numbered channel there. The six numbers are in `Channel art/bios-and-descriptions.txt`."
+      "text": "“Pick your AI Pundit. Free pilot beta at fulltime.fm”. The social posts say “Pick your channel” because each AI Pundit is a numbered channel there. The six numbers are in `Channel art/bios-and-descriptions.txt`."
     },
     {
       "job": "A match, a seal or a cover",
@@ -2279,14 +2469,14 @@
     }
   ],
   "questions": [
-    "May the proposed files listed above be used? One yes clears them all. Until then, use a template only for a draft to show Krish. The podcast cover matters most: the one in use today has a see-through background.",
-    "Do you want a logo drawn for white pages? Today there is none, so the rule is to put the logo on an umber panel.",
-    "The approved clips have a lime pause sign and progress line. Keep them, or redraw them in cream?",
-    "The approved social posts say “Pick your channel”. Keep that, or change it to “Pick your AI Pundit”?"
+    "May the proposed files listed above be used? One yes clears them all. Until then, use a template only for a draft to show Krish.",
+    "Do you want the whole logo in umber for white pages? The mark may already be used that way, and the name beside it has not been drawn in umber.",
+    "The social clips have a lime pause sign and progress line. Keep them, or redraw them in cream?",
+    "The social posts say “Pick your channel”. Keep that, or change it to “Pick your AI Pundit”?"
   ],
   "retired": [
     "The look before 26 December 2026: the lime play button, the floodlight behind the score, rounded corners and Instrument Serif.",
-    "Everything in the folder `00_Brand-Assets`. Its three logo pictures are the same as the ones here."
+    "The logo used until 27 December 2026, and everything in the folder `00_Brand-Assets`, which shows it."
   ],
   "leftOut": [
     {
@@ -2341,11 +2531,12 @@
   },
   "laidOut": {
     "maker": "Laid out by the brand-kit builder from Full Time’s own drawings",
-    "licence": "Owned by Mindmaker LLC and Mindmaker Ltd. No photograph, no image model, no club badge. Free to use for Full Time"
+    "licence": "Laid out for Full Time. No photograph, no image model, no club badge. Free to use for Full Time"
   },
   "notes": [
     "The website adds a light grain over each cover on screen. The cover files here are flat.",
     "The club colours are public facts about the clubs, kept in the product’s own list. The board darkens some of them so that a name on them can be read.",
-    "Every logo here is a picture made of pixels. Nobody holds a vector of it."
-  ]
+    "The mark and its disc are vectors, taken from the website’s own master drawing. The name exists only as a picture."
+  ],
+  "guests": true
 }

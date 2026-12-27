@@ -8,6 +8,7 @@ Choose the band first. Its colour decides every other colour on it.
 | Quiet words | `stone` | `white` | `ink` |
 | Link | `ink`, underlined | `gold`, underlined | `ink`, underlined |
 | Main button | `gold` with `ink` words | `gold` with `ink` words | `ink` with `white` words |
+| Any other action | an `ink` outline button | a `gold` link | an `ink` link |
 | Keyboard ring | `ink` | `gold` | `ink` |
 | Thick line, 3px | `ink` | `white` | `ink` |
 | Thin line, 1px | `hairline` | none | none |

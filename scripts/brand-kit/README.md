@@ -54,7 +54,12 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `use`, on an icon | The job of that one file. An icon made from somebody else's artwork also takes `maker`, `licence`, `people` and `ends`, and gets a line in `RIGHTS.csv` |
    | `rights`, on a picture | `"not confirmed"` when nobody has recorded who made it. The picture then stays out of the kit, and START HERE says so in the words of its `called`. A layout finds it in `k.held`, with its size and no file. To ship it as it is, add `"allowed": { "words": "<Krish's exact words>", "on": "2026-12-27" }`. The kit then says the rights are not confirmed beside the picture, in START HERE and on the line of every file that shows it |
    | `waits`, on a biography | A line printed above it, for words that must not be used yet: what is wrong with them and what to use instead |
-   | `classPrefix` | `"kr-"` puts that in front of every type class in the kit's own `tokens.css`, so adding it to a website cannot restyle the site's own `.row` or `.button`. The Claude system's copy keeps the plain names, because the page compiles those itself |
+   | `classPrefix` | `"kr-"` puts that in front of every type class, so adding `tokens.css` to a website cannot restyle the site's own `.row` or `.button`. The kit and the Claude system use the same names |
+   | `guests` | `true` when people outside the company read the kit or its Claude system. It then names nobody inside, no repository, no commit and no private folder, and the build stops at a line that does |
+   | `clean`, on a picture | `true` takes out the hidden notes a drawing or photo program left in a PNG or a JPEG, with every pixel as it was. Without it such a picture stops the build |
+   | `rights`, on a mark | `{ "maker", "licence", "people" }` when the mark is not wholly the brand's own drawing, such as one that began as a template. It goes in `RIGHTS.csv` and the manifest |
+   | `shows`, in a style's `sample` | What a person reads there, when the words in the source hold code. A sample that shows code stops the build |
+   | `onPhone`, on a space | What to say in the phone column when the answer is not a number, such as `the full width` |
    | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
    | `label`, `note` and `stretches`, on a mark | What a screen reader says for the picture, one more sentence for the guide, and `true` for a drawing that may be made wider or lower, such as a barcode |
    | `only`, `as` and `instead`, on a font | For a site that takes a few characters from a second font because its own draws them badly. `"only": "()"` names the characters, `as` is the name the site loads that font under, and `instead` is the font they stand in for. The templates then set those characters in the second font by themselves, and `tokens.json` and `tokens.css` give that font its range of characters, so that it never sets the height of a line |
@@ -115,6 +120,7 @@ node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder> [--
 | `page.css` | The styles that every preview starts with |
 | `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It is given `file`, which turns a picture's name into its address. It needs esbuild, and postcss if it reads a stylesheet, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
 | `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy. `"least": 13` beside those rules sets any smaller label at 13px, takes it out of capitals and closes wide letter spacing, for a brand whose own rule is ahead of its live site |
+| `grounds`, in `set.json` | Every ground a piece may stand on, and how each piece is asked for: `{ "on": { "ink": { "class": "band-ink" } }, "pieces": [{ "piece": "Button", "props": { "label": "Go" }, "on": ["ink"] }] }`. `within` names a piece the page is wrapped in, `class` a class on the page, and `known` a fault the live site has too, with why it is kept |
 | `project/` | Pages that belong elsewhere in the system |
 
 Nothing that can be read is typed. Write these in any of the files:
@@ -130,9 +136,17 @@ Nothing that can be read is typed. Write these in any of the files:
 
 A picture, token or colour the kit does not have stops the run, and the last good pages stay as they were.
 
+Then open them all, at the width of a computer and of a phone, and every piece on every ground:
+
+```
+node scripts/brand-kit/preview.mjs <folder>/<brand>/system --set brand-kits/components/<brand>/set.json --shots <folder>
+```
+
+It fails words, a button's edge or a keyboard ring that cannot be seen on a ground, words outside the window and anything that does not load. A preview shows a piece where it looks right. This looks where it might not. It needs a `BRAND_KIT_MODULES` folder that has react 18.
+
 ## What stops a build
 
-A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A banner whose words leave the safe area that the kit prints beside it. A straight quote mark: the tool turns every one, and stops if one is left, except inside `<pre>`, where a command is kept as typed. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
+A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. Two pieces of text over each other, or a line drawn through words. A picture that carries hidden notes, inside a slide deck too. Words left behind for the maker, a value nobody filled in, and a claim that a file opens in a program: say what it was made for and what has not been tested. A banner whose words leave the safe area that the kit prints beside it. A straight quote mark: the tool turns every one, and stops if one is left, except inside `<pre>`, where a command is kept as typed. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
 
 A font that is ruled out for design and still needed for print goes in with `"printOnly": "<why>"`, into `fonts/print only/`, and never into the tokens. Fonts on the "never" list cannot go in at all.
 
@@ -142,13 +156,14 @@ A failed build leaves the last good kit alone, and leaves its pages in `<brand>.
 
 The tool stops at the folder. To publish, a session with the right to do so:
 
-1. adds each file to the brand's kit folder in Drive and reads its size back;
+1. adds each file to the brand's kit folder in Drive and reads its size back, then moves the copy it replaced into the kit's own `_Archive (replaced <date>)` folder, only when this work uploaded that copy, and deletes nothing;
 2. uploads the pictures listed in `system/uploads.json` to the Claude system, and writes the id and the size each one came back with into its `"blob"` and `"size"` (the store tidies an SVG, so its size changes);
 3. runs `components.mjs`, for a brand that has component pages, opens each page that changed, and sends them;
 4. runs `index` (with `--onto <file>` for a system that is already live, so its older groups stay), and sends `project/design-system.json` last.
 
 ## Limits
 
+- Two builds of the same recipe give the same bytes, except now and then a PDF that holds a table: Chromium numbers the table cells for screen readers itself, and the numbers can move. The pages and the words are the same. Compare the pages before you send such a file again.
 - Colours are screen colours. The print PDF holds shapes, and a printer converts the colours.
 - `letters` needs a static TTF or WOFF of the exact weight. It applies the font's own pair kerning and no ligatures, with the brand's own `spacing` between letters and `wordSpacing` between words.
 - A shape in `shapes` may be plain numbers with one read from the source: `{ "fill": "{cut},0 1000,0 1000,1000 0,1000", "values": { "cut": { "code": ..., "match": ..., "times": 1000 } } }`.

@@ -20,11 +20,11 @@ import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
 import { rangeOf } from './brand-kit/lib/tokens.mjs'
 import { pick } from './brand-kit/lib/pick.mjs'
-import { sizeOf } from './brand-kit/lib/picture.mjs'
+import { hiddenNotes, sizeOf, withoutNotes } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
-import { trimmed } from './brand-kit/lib/press.mjs'
-import { curly, HEADINGS, listed, straight } from './brand-kit/lib/words.mjs'
+import { signed, trimmed } from './brand-kit/lib/press.mjs'
+import { curly, HEADINGS, listed, straight, untidy } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -53,6 +53,22 @@ const css = rulesOf(`/* --a: no */ :root{--a:1px;--b:var(--a);--c:var(--gone, 3p
 const root = scopeOf(css, ':root')
 test('css: the last rule wins, a media rule stays apart, comments and quotes are not read', root.get('--a') === '4px' && scopeOf(css, '@media (max-width: 9px) >> :root').get('--a') === '2px' && scopeOf(css, '.y').get('color') === 'red' && scopeOf(css, '.z') === null)
 test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) === '4px' && resolveVars('var(--c)', [root]) === '3px')
+test('words: what nobody may read in a finished kit is caught, and plain words and code are not', ['The deck, to change its words, to edit.', 'It opens in PowerPoint.', 'Use {{token ink}}.', 'It is undefined wide.', '[object Object]'].every((t) => untidy(t).length === 1) && ['Made for PowerPoint, and so far tested only in LibreOffice.', 'band={{ low: 42 }}', '`undefined` means none.', 'Until Krish says yes.'].every((t) => !untidy(t).length))
+test('words: a version for guests names nobody inside and no private place', ['Ask Krish.', 'See github.com/a/b.', 'https://drive.google.com/x', 'a'.repeat(40)].every((t) => untidy(t, true).length === 1 && !untidy(t).length))
+{
+  const part = (name, data) => { const b = Buffer.alloc(12 + data.length); b.writeUInt32BE(data.length, 0); b.write(name, 4, 'latin1'); data.copy(b, 8); return b }
+  const head = Buffer.alloc(13); head.writeUInt32BE(4, 0); head.writeUInt32BE(4, 4); head.set([8, 2, 0, 0, 0], 8)
+  const png = (...more) => Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part('IHDR', head), ...more, part('IDAT', Buffer.alloc(8)), part('IEND', Buffer.alloc(0))])
+  const names = ['eXIf', 'iTXt', 'tEXt', 'zTXt'], marked = png(...names.map((n) => part(n, Buffer.from('who made it'))))
+  test('pictures: every kind of note in a PNG is found, and taking them out leaves the picture alone', names.every((n) => hiddenNotes(marked).includes(n)) && hiddenNotes(png()).length === 0 && withoutNotes(marked).equals(png()), hiddenNotes(marked).join())
+  test('pictures: a note in an SVG, or in a picture inside a slide deck, is found', hiddenNotes(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><metadata>me</metadata><path d="M0 0h4v4z"/></svg>')).length > 0 && hiddenNotes(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><path d="M0 0h4v4z"/></svg>')).length === 0)
+}
+{
+  const pdf = '<</Creator (Chromium) /Producer (Skia/PDF m143)>>'
+  test('pdf: it is signed as a brand kit and keeps its length', signed(pdf).length === pdf.length && /Brand kit/.test(signed(pdf)) && !/Chromium|Skia/.test(signed(pdf)), signed(pdf))
+}
+const nearly = stepsOf(rulesOf('.t{font-size:92px} @media (max-width: 1279.98px){.t{font-size:72px}}'), { over: 701, touches: (x) => x === '.t' }, (look) => look('.t').get('font-size') ?? null)
+test('css: a width that ends just under a round number hands over at the round number', nearly.steps.map((x) => x.from).includes(1280) && !nearly.steps.map((x) => x.from).includes(1281), JSON.stringify(nearly.steps))
 test('css: a var() that leads nowhere, or in a circle, is refused', /not set/.test(throws(() => resolveVars('var(--q)', [root]))) && /back at itself/.test(throws(() => resolveVars('var(--l)', [root]))))
 test('lengths: clamp and calc are worked out at the size the recipe names', lengthOf('clamp(44px, 6vw, 88px)', [1440, 900]) === '86.4px' && lengthOf('calc(1rem + 2 * 4px)', [1, 1]) === '24px' && /depends on the screen/.test(throws(() => lengthOf('6vw'))))
 
@@ -248,11 +264,22 @@ try {
   writeFileSync(join(work, 'drop/SuezOne-Regular.ttf'), swap)
   await refuses('a banned font under an innocent file name', (r) => { r.fonts[0].desktop = { drop: 'SuezOne-Regular.ttf', sha256: sha256(swap) } }, /which Krish has ruled out/)
   await refuses('a maker with no licence', (r) => { r.icons[0].maker = 'Somebody' }, /names a maker and no licence/)
+  // A picture that still says who made it, in what program and from which template: refused, and let in with those words taken out and every pixel kept.
+  const photo = file('pictures/creek-at-slack-water.jpg'), author = Buffer.from('Made by somebody@example.com'), noted = Buffer.concat([photo.subarray(0, 2), Buffer.from([0xff, 0xfe, 0, author.length + 2]), author, photo.subarray(2)])
+  writeFileSync(join(work, 'drop/noted.jpg'), noted)
+  const withNote = (r) => { r.imagery[0].file = { drop: 'noted.jpg', sha256: sha256(noted) } }
+  await refuses('a picture that carries a hidden note', withNote, /carries hidden notes/)
+  await refuses('a sample that shows code', (r) => { r.type.families[0].styles[0].sample.shows = "name: 'Sam'" }, /shows code as its sample/)
+  await refuses('a private word in a version for guests', (r) => { r.guests = true; r.words.never[0].text += ' Ask Krish.' }, /people outside the company read|does not say/)
+  const cleaned = recipe(); withNote(cleaned); cleaned.imagery[0].clean = true
+  const washed = await run(cleaned, { out: join(work, 'washed') })
+  test('kit: "clean" takes the notes out and leaves the picture as it was', readFileSync(join(washed.kit, washed.files.find((f) => /^Imagery\/.*jpg$/.test(f.path)).path)).equals(photo))
   // What is waiting for a yes, and whose picture is in what, are read back out of the finished pages.
   const back = recipe(); Object.assign(back.imagery[0], { rights: 'not confirmed', called: 'the harbour at dawn' }); back.classPrefix = 'sf-'; back.bios[0].waits = 'Do not use this one yet.'
   const without = await run(back, { out: join(work, 'back') }), reads = (p) => readFileSync(join(without.kit, p), 'utf8')
   test('kit: a picture whose rights are not confirmed stays out until Krish says it may ship, and START HERE names it', !JSON.parse(reads('manifest.json')).files.some((f) => f.path.startsWith('Imagery/') && f.path !== 'Imagery/RIGHTS.csv') && /Left out: A photograph from the site: the harbour at dawn\. Nobody has recorded who took it\./.test(reads('00 START HERE.md')))
-  test('kit: its own tokens.css can carry a prefix, and the Claude system keeps the plain names', /^\.sf-/m.test(reads('colours/tokens.css')) && !/^\.(?!sf-)[a-z]/m.test(reads('colours/tokens.css')) && !/sf-/.test(reads('../system/project/tokens.css')))
+  const classes = (p) => [...reads(p).matchAll(/^\s*\.([a-z][\w-]*)/gm)].map((m) => m[1]).sort().join()
+  test('kit: a class can carry a prefix, and has the same name in the kit and in the Claude system', /(^|,)sf-/.test(classes('colours/tokens.css')) && classes('colours/tokens.css').split(',').every((c) => c.startsWith('sf-')) && classes('colours/tokens.css') === classes('../system/project/tokens.css'), classes('../system/project/tokens.css'))
   test('kit: a biography that waits says so above its words', reads('Channel art/bios-and-descriptions.txt').includes(`\nDo not use this one yet.\n`))
   // Edition 2: the guide beside START HERE, one line for every kind of picture, a phone that ends just under a round width, and every step a reader is told in the stylesheet too.
   const second = recipe(); Object.assign(second, { edition: 2, kinds: { note: 'Beside words about the river.', list: [{ starts: 'creek', job: 'The river at slack water.' }] } }); second.phone.below = '699.98px'
@@ -294,6 +321,9 @@ try {
     await spoil('text nobody can read', (s) => s.replace('.quiet{color:var(--slack)}', '.quiet{color:var(--tideline)}'), /needs 4\.5:1/)
     await spoil('a font from outside the brand', (s) => s.replace('font:400 34px/38px var(--font-headline)}', 'font:400 34px/38px Georgia}'), /not this brand's font/)
     await spoil('a weight the browser would have to fake', (s) => s.replace('.rules p{', '.rules p{font-weight:700;'), /would fake it/)
+    await spoil('words over other words', (s) => s.replace('padding:16px 0 20px;align-items', 'height:24px;padding:16px 0 20px;align-items'), /stands over/)
+    await spoil('a line drawn through words', (s) => s.replace('padding:16px 0 20px;align-items', 'height:24px;padding:16px 0 20px;align-items'), /a line is drawn through these words/)
+    await spoil('a slide with a value nobody filled in', (s) => s.replace('The next boat\\ngoes at', 'undefined'), /slide 1 holds something this tool should have filled in/)
     await spoil('a page that leaves out a rule', (s) => s.replace('k.words.never.map', 'k.words.never.slice(1).map'), /never says/)
   }
 } finally { rmSync(work, { recursive: true, force: true }) }

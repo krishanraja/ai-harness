@@ -26,11 +26,12 @@ export function Headline({ size = 'section-large', as, className, ...rest }: HTM
   return <Tag className={names('pu-headline', `pu-headline-${size}`, className)} {...rest} />
 }
 
-type ButtonProps = { label: string; variant?: 'ink' | 'line' | 'paper'; href?: string; arrow?: boolean; className?: string } & ButtonHTMLAttributes<HTMLButtonElement>
+type ButtonProps = { label: string; variant?: 'ink' | 'line' | 'paper'; href?: string; arrow?: boolean; className?: string } & (ButtonHTMLAttributes<HTMLButtonElement> & Pick<AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel' | 'download' | 'hrefLang'>)
 export function Button({ label, variant = 'ink', href, arrow, className, ...rest }: ButtonProps) {
   const look = names('pl-btn', variant === 'line' && 'pl-btn-line', variant === 'paper' && 'pl-btn-reverse', className)
   const inside = <>{label}{arrow && <Arrow />}</>
-  return href ? <a className={look} href={href}>{inside}</a> : <button type="button" className={look} {...rest}>{inside}</button>
+  // With an address it is a link, and everything else it was given goes with it.
+  return href ? <a className={look} href={href} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>{inside}</a> : <button type="button" className={look} {...rest}>{inside}</button>
 }
 
 export function Link({ action, className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { action?: boolean }) {

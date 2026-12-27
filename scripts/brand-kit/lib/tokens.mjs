@@ -74,6 +74,8 @@ async function stepping(sources, { size, line, over, to, height, boxes = {} }) {
 }
 
 export async function readTokens(recipe, sources, fonts, attempt) {
+  // What a type style is called outside this tool: in tokens.json, in both copies of tokens.css and in the Claude README. One name everywhere, so a class found in one place works in the other.
+  const called = (n) => `${recipe.classPrefix ?? ''}${n}`
   const { themes, tokens: wanted } = recipe.colour
   const first = themes[0].id
   const values = new Map() // name -> { theme: { raw, colour } }
@@ -202,9 +204,10 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       }
       if (!s.usage || !s.sample) throw new Error('needs a usage line and a sample in the brand\'s own words')
       await sources.proves(s.sample)
-      const wide = await measure({}, null), sample = curly(s.sample.text)
+      const wide = await measure({}, null), sample = curly(s.sample.shows ?? s.sample.text)
       const facts = (name, is) => { const g = grows.get(name); return `${g ? ` This is its size in a window ${g.at.join(' by ')}. It is ${g.css}${g.least ? `, so never under ${g.least} or over ${g.most}` : ''}.` : ''}${is.wordSpacing ? ` The space between words is ${is.wordSpacing.replace(/^-/, '')} ${/^-/.test(is.wordSpacing) ? 'narrower' : 'wider'} than the font sets it.` : ''}${is.fontStretch ? ` Its letters are ${is.fontStretch} wide.` : ''}` }
       usages.set(s.name, curly(s.usage))
+      if (/[<>{}]|\w:\s*[\u2018\u201c'"]|=>/.test(sample)) throw new Error(`shows code as its sample: "${sample}". Say in "shows" how a person reads it`)
       styles.push({ name: s.name, ...wide, sample, usage: curly(s.usage + facts(s.name, wide)) })
       if (!phone) return
       const small = await measure(s.phone ?? {}, phone.at)
@@ -231,7 +234,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     if (rule) grows.set(t.name, { ...rule, at: t.value.at })
     ;(lists[kind] ??= { tokens: [] }).tokens.push({ name: t.name, value: raw, usage: curly(`${t.usage}${rule ? ` This is its size in a window ${t.value.at.join(' by ')}. It is ${rule.css}.` : ''}`) })
     if (!phone || kind === 'shadow') return
-    if (!t.phone) return void claimPhone(t.name, null)
+    if (!t.phone) { claimPhone(t.name, null); if (t.onPhone) await stepsFor(t.name, { size: t.value }, { size: null }, raw, null); return }
     const small = zero(lengthOf(await sources.value({ ...(t.phone === true ? t.value : t.phone), at: undefined }), phone.at))
     claimPhone(t.name, small !== raw && small)
     if (phones.get(t.name)) { claim(`${t.name}-phone`); lists[kind].tokens.push({ name: `${t.name}-phone`, value: small, usage: curly(second ? phoneJob(t.phoneUsage ?? t.usage) : `${t.name} on a phone, ${phoneWidth(phone).narrow}.`) }) }
@@ -246,21 +249,22 @@ export async function readTokens(recipe, sources, fonts, attempt) {
   const web = fonts.filter((f) => f.web)
   const json = () => ({
     name: recipe.name,
-    meta: { source: sources.repos[''].name, commit: sources.repos[''].commit, ...(Object.keys(sources.repos).length > 1 ? { also: Object.entries(sources.repos).filter(([k]) => k).map(([, r]) => r) } : {}), paths: [...sources.used.values()].filter(({ path }) => /\.(css|tsx?|jsx?|mjs|py|json)$/.test(path)).map(({ key, path }) => (key ? `${sources.repos[key].name}:${path}` : path)).sort() },
+    ...(recipe.guests ? {} : { meta: { source: sources.repos[''].name, commit: sources.repos[''].commit, ...(Object.keys(sources.repos).length > 1 ? { also: Object.entries(sources.repos).filter(([k]) => k).map(([, r]) => r) } : {}), paths: [...sources.used.values()].filter(({ path }) => /\.(css|tsx?|jsx?|mjs|py|json)$/.test(path)).map(({ key, path }) => (key ? `${sources.repos[key].name}:${path}` : path)).sort() } }),
     color: { themes: themes.map(({ id, name }) => ({ id, name })), tokens: listed.map((t) => ({ name: t.name, value: shown(t), usage: curly(t.usage) })) },
-    type: { fonts: web.map((f) => ({ family: f.as ?? f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style, ...(f.only ? { unicodeRange: rangeOf(f.only) } : {}) })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => s) })) },
+    type: { fonts: web.map((f) => ({ family: f.as ?? f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style, ...(f.only ? { unicodeRange: rangeOf(f.only) } : {}) })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => ({ ...s, name: called(s.name) })) })) },
     ...lists,
   })
 
-  /** tokens.css, laid out as the design system type compiles it. fontBase is where the web fonts sit beside this copy. "still" gives each growing size as measured, for a page that is not a window. "prefix" goes in front of every type class, for a copy that is added to a website with classes of its own; the design system's own copy keeps the plain names it compiles. */
-  const css = (title, fontBase, still, prefix = '') => {
+  /** tokens.css, laid out as the design system type compiles it. fontBase is where the web fonts sit beside this copy. "still" gives each growing size as measured and the plain names, for the pages this tool prints. "note" says in the file what the names start with. */
+  const css = (title, fontBase, { still = false, note = false } = {}) => {
+    const prefix = still ? '' : recipe.classPrefix ?? ''
     const cls = (n) => `.${prefix}${n.replace(/\./g, '\\.')}`
     const sizeOf = (name, s) => (!still && grows.get(name)?.css) || s.fontSize
     const value = (v) => (/^\{.+\}$/.test(v) ? `var(${cssName(v.slice(1, -1))})` : v)
     const tokens = listed.map((t) => ({ name: t.name, value: shown(t) }))
     const block = (sel, lines) => `${sel} {\n${lines.map((l) => `  ${l}`).join('\n')}\n}`
     // The type compiles this exact first line, dash included.
-    const out = [`/* ${title}: generated from tokens.json */`, ...(prefix ? [`/* Each type style is a class that starts with ${prefix}, such as .${prefix}${types.groups[0].styles[0].name}, so it cannot restyle a page that is already there. The colours, spaces and fonts are variables on :root. If your page has a variable of the same name, the file loaded last wins. */`] : [])]
+    const out = [`/* ${title}: generated from tokens.json */`, ...(prefix && note ? [`/* Each type style is a class that starts with ${prefix}, such as .${prefix}${types.groups[0].styles[0].name}, so it cannot restyle a page that is already there. The colours, spaces and fonts are variables on :root. If your page has a variable of the same name, the file loaded last wins. */`] : [])]
     const shadow = (lists.shadow?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)
     out.push(block(`:root, [data-theme="${first}"]`, [...tokens.map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[first] ?? Object.values(t.value)[0])};`), ...shadow]))
     for (const { id } of themes.slice(1)) {
@@ -274,6 +278,8 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       const inner = [...(own.length ? [block(':root', own)] : []), ...types.groups.flatMap((g) => g.styles.filter((s) => phones.get(s.name)).map((s) => { const p = phones.get(s.name); return block(cls(s.name), [`font-size: ${sizeOf(`${s.name}-phone`, p)};`, `line-height: ${p.lineHeight};`, ...(p.fontWeight !== s.fontWeight ? [`font-weight: ${p.fontWeight};`] : []), ...(p.letterSpacing && p.letterSpacing !== s.letterSpacing ? [`letter-spacing: ${p.letterSpacing};`] : []), ...(p.wordSpacing && p.wordSpacing !== s.wordSpacing ? [`word-spacing: ${p.wordSpacing};`] : [])]) }))]
       // Between the two, each size steps where the site steps it.
       if (!still) for (const g of types.groups) for (const s of g.styles) for (const [from, to, step] of bands(steps.get(s.name))) {
+        // The class for a phone is that size on every page it is used on. What the site does in a wide window belongs to the other class.
+        if (s.name.endsWith('-phone') && phones.get(s.name.slice(0, -6)) && from >= wideFrom) continue
         const own = [...(inPixels(step.css) !== inPixels(s.fontSize) && step.css !== grows.get(s.name)?.css ? [`font-size: ${step.css};`] : []), ...(step.line && step.line !== String(s.lineHeight) ? [`line-height: ${step.line};`] : [])]
         if (own.length) out.push(`@media (min-width: ${from}px)${to ? ` and (max-width: ${to}px)` : ''} {\n${block(cls(s.name), own).replace(/^/gm, '  ')}\n}`)
       }
@@ -298,5 +304,5 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       }),
     }))
   }
-  return { json, css, colour, hexOf: (n, th) => hex(colour(n, th)), jobs, swatches, themes, measured, lists, types, phone, phones, grows, usages, steps }
+  return { json, css, colour, hexOf: (n, th) => hex(colour(n, th)), jobs, swatches, themes, measured, lists, types, phone, phones, grows, usages, steps, called }
 }

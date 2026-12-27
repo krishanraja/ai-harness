@@ -297,7 +297,7 @@
         }
       },
       {
-        "text": "Gold is for the one main action on a page. Every other button is ink or an outline.",
+        "text": "Gold is for the one main action on a page. On white, every other button is ink or an outline. On ink, use one gold button at most. Anything else is a gold link.",
         "says": {
           "in": "docs-internal/design.md",
           "text": "is for the one main action of a page"
@@ -680,7 +680,7 @@
               "scope": "h2",
               "prop": "font-size"
             },
-            "usage": "The heading of a section. On an ink band with a giant figure, the heading beside the figure is this size too.",
+            "usage": "The heading of a section. On an ink band with a giant figure, the heading beside the figure is 44.8 pixels, and 35.2 on a phone.",
             "sample": {
               "in": "src/routes/why.$reason.tsx",
               "text": "The other findings"
@@ -1321,6 +1321,11 @@
         "sha256": "183f882da87991a3e4322a1a0fdffac44065f5a3af404f245d0cc0b5838ac6e6",
         "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/encodesans/v23/LDIcapOFNxEwR-Bd1O9uYNmnUQomAgE25imKe7HhROjLsZBWTSrQGMjkZtWP7FJCt2c.ttf"
       },
+      "web": {
+        "drop": "EncodeSansExpanded-Black.ttf",
+        "sha256": "183f882da87991a3e4322a1a0fdffac44065f5a3af404f245d0cc0b5838ac6e6",
+        "origin": "The same file as the one to install, so that a design tool and a browser show the same giant figure"
+      },
       "licence": {
         "kind": "OFL-1.1",
         "file": {
@@ -1469,7 +1474,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "Never set the logo narrower than 136 pixels on a screen or 30 millimetres in print. That is the width it has in the header on a phone. Below that, use the mark."
+        "text": "Never set the logo narrower than 136 pixels on a screen, which is its width in the header on a phone, or 30 millimetres in print. Below that, use the mark."
       },
       "variants": {
         "on-light": {
@@ -1728,7 +1733,7 @@
         }
       },
       "clearSpace": {
-        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "text": "The barcode: keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
         "says": {
           "in": "docs-internal/design.md",
           "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
@@ -1736,7 +1741,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+        "text": "The barcode: show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
       },
       "variants": {
         "on-light": {
@@ -1794,7 +1799,7 @@
         }
       },
       "clearSpace": {
-        "text": "Keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
+        "text": "The barcode: keep all of the white inside the file, ten bars wide on each side, and keep everything else outside it.",
         "says": {
           "in": "docs-internal/design.md",
           "text": "The drawing keeps a ten module white margin on each side inside itself. Do not trim it."
@@ -1802,7 +1807,7 @@
       },
       "smallest": {
         "by": "kit",
-        "text": "Show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
+        "text": "The barcode: show it at least 357 pixels wide on an ordinary screen, or 66 millimetres wide in print. Smaller than that, leave it out and write the address."
       },
       "variants": {
         "on-light": {
@@ -1939,12 +1944,12 @@
     },
     {
       "name": "linkedin-company-banner-1512x256",
-      "title": "The LinkedIn company banner, to change its words",
+      "title": "The LinkedIn company banner, with words you can change",
       "called": "Legibility: LinkedIn company banner"
     },
     {
       "name": "x-header-1500x500",
-      "title": "The X header, to change its words",
+      "title": "The X header, with words you can change",
       "called": "Legibility: X header"
     }
   ],
@@ -1991,7 +1996,7 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/legibility-lockup-on-light-2132w.png` on white or gold, `logos/legibility-lockup-on-dark-2132w.png` on ink (proposed). Until the white logo is approved, end a dark slide with a gold foot and put the ink mark and legibility.io in it, as slide 3 of the deck does. The mark for a gold foot is `logos/legibility-mark-on-colour-gold.svg`."
+      "text": "`logos/legibility-lockup-on-light-2132w.png` on white or gold, `logos/legibility-lockup-on-dark-2132w.png` on ink (proposed). Until the white logo is approved, end a dark slide with a gold foot and put the ink mark and legibility.io in it, as slide 3 of the deck does. A gold slide ends with an ink foot and the white mark, which needs the same yes. The mark for a gold foot is `logos/legibility-mark-on-colour-gold.svg`."
     },
     {
       "job": "A space too small for the logo",
@@ -2027,7 +2032,7 @@
     }
   ],
   "questions": [
-    "May the proposed files listed above be used? The white logos are new. The old library had only black ones for this look.",
+    "May the proposed files listed above be used? The white logos are new. The old library had only black ones for this look. Slides 5 and 7 of the deck, which are gold, end with an ink foot and the white mark, so a yes to the deck is a yes to the white mark too.",
     "May the four hosted sign-in emails be switched to the new files in `Email/`? People still receive the old cream ones."
   ],
   "retired": [

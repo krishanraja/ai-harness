@@ -30,7 +30,18 @@
 .pl-btn.is-pointed{background:var(--ink-lift);border-color:var(--ink-lift)}
 .pl-btn-line.is-pointed{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pl-btn-reverse.is-pointed{background:var(--tone);border-color:var(--tone)}
-.pu-ring{outline:3px solid var(--ink);outline-offset:3px}.on-ink .pu-ring{outline-color:var(--paper)}
+.pu-ring{outline:3px solid var(--ink);outline-offset:3px}
+
+/* A field of ink. Put class="on-ink" on it: the words, the keyboard ring, an outline, a hint and an error turn to paper.
+   It is only for the field behind a citation and the bar at the foot of a phone. */
+.on-ink{background:var(--ink);color:var(--paper)}
+.on-ink .pu-ring,.pl-root .on-ink :focus-visible,.pl-root.on-ink :focus-visible{outline-color:var(--paper)}
+.on-ink .pl-btn:not(.pl-btn-line){background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.on-ink .pl-btn:not(.pl-btn-line):hover,.on-ink .pl-btn.is-pointed:not(.pl-btn-line){background:var(--tone);border-color:var(--tone)}
+.on-ink .pl-btn-line{background:transparent;border-color:var(--paper);color:var(--paper)}
+.on-ink .pl-btn-line:hover,.on-ink .pl-btn-line.is-pointed{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.on-ink :is(.pl-warning,.pl-warning button){border-color:var(--paper)}.on-ink .pl-warning button:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:1023.98px){.pl-warning:not(.pl-pinned){padding:10px 0}}
 
 /* The headline sizes, as the site sets them on its index page, its other pages, its sections and beside a scale. */
 .pu-headline{margin:0;font-weight:700;text-wrap:balance}
@@ -46,7 +57,8 @@
 
 /* A field: the box from the sign-in page, and the box joined to its button from Ask the Index. */
 .pu-field label{display:block;margin-bottom:8px;font-weight:700}.pu-field-ask label{margin-bottom:6px;font-weight:400}
-.pu-box{display:block;width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);background:var(--field);font-size:1rem}
+.pu-box{display:block;width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);background:var(--field);color:var(--ink);font-size:1rem}
 .pu-field ::placeholder{color:var(--ink-soft);opacity:1}
-.pl-ask-field input{flex:1;min-width:0;min-height:52px;padding:0 14px;border:2px solid var(--ink);border-right:0;border-radius:0;background:var(--field);font-size:1.0625rem}
+.pl-ask-field input{flex:1;min-width:0;min-height:52px;padding:0 14px;border:2px solid var(--ink);border-right:0;border-radius:0;background:var(--field);color:var(--ink);font-size:1.0625rem}
 .pu-hint{margin-top:8px;font-size:var(--pl-note);color:var(--ink-soft)}.pu-error{margin-top:8px;font-weight:700;color:var(--red)}
+.on-ink :is(.pu-hint,.pu-error){color:var(--paper)}.on-ink :is(.pu-box,.pl-ask-field input){border-color:var(--paper)}

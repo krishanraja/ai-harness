@@ -121,12 +121,12 @@ export function stepsOf(rules, { over = 0, to = 3840, height = 900, touches }, r
   for (const { path } of rules) {
     if (!touches(path.at(-1) ?? '')) continue
     for (const at of path) {
-      if (at.startsWith('@media')) for (const c of splitTop(at.slice(6).trim(), ',')) { const w = widthsOf(c, height); if (w) windows.push(w[0], w[1] + 1) }
+      if (at.startsWith('@media')) for (const c of splitTop(at.slice(6).trim(), ',')) { const w = widthsOf(c, height); if (w) windows.push(Math.ceil(w[0]), Math.floor(w[1]) + 1) } // "max-width: 1279.98px" ends where 1280 begins
       const box = /^@container ([\w-]+ )?(\(.+\))$/.exec(at), w = box && widthsOf(box[2], height)
       if (w && w[0] && !boxes.some((b) => b.at === at)) boxes.push({ at, name: (box[1] ?? '').trim(), from: w[0] })
     }
   }
-  const cuts = [...new Set([over, ...windows.map(Math.ceil).filter((n) => n > over && n <= to)])].sort((a, b) => a - b)
+  const cuts = [...new Set([over, ...windows.filter((n) => n > over && n <= to)])].sort((a, b) => a - b)
   const seen = (width, open) => (selector) => {
     const found = new Map(), want = tidy(selector)
     for (const { path, decls } of rules) {

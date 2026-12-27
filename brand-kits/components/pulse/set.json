@@ -7,6 +7,7 @@
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Pulse`.",
     "- Put `class=\"pl-root\"` on the element around the pieces. It sets the type, the words and the keyboard ring the way the website does.",
+    "- On a field of `ink`, put `class=\"on-ink\"` on the field. Everything in it that would be ink on ink turns to paper. Leave `Scale`, `Reading`, `VoteChart` and `SevenDays` on `paper`.",
     "- `Pulse.reading20261227` is the reading published on 27 December 2026. Use it to try a layout, and keep its date in view. For anything you publish, use the reading of that day."
   ],
   "site": {
@@ -28,6 +29,26 @@
         "note": "The citation. src/pulse-look.css",
         "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(cite|cite-in|cite-text|cite-link|cite-date|manual-cite)\\b", "drop": "pl-(index|root|warning)\\b" }]
       }
+    ]
+  },
+  "grounds": {
+    "on": {
+      "paper": {"class": "pl-root", "style": "background:var(--paper)"},
+      "field": {"class": "pl-root", "style": "background:var(--field)"},
+      "ink": {"class": "pl-root on-ink", "style": ""}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "", "props": {"label": "Try again"}},
+      {"piece": "Button", "says": "line", "props": {"label": "Save it as an image", "variant": "line"}},
+      {"piece": "Button", "says": "as a link", "props": {"label": "Open the reading", "href": "https://pulse.fractionl.ai/", "arrow": true}},
+      {"piece": "Button", "says": "line, as a link", "props": {"label": "Open the reading", "variant": "line", "href": "https://pulse.fractionl.ai/"}},
+      {"piece": "Button", "says": "paper", "props": {"label": "Copy citation", "variant": "paper"}, "on": ["ink"]},
+      {"piece": "Link", "says": "", "props": {"href": "https://pulse.fractionl.ai/"}, "words": "How it works"},
+      {"piece": "Link", "says": "on a line of its own", "props": {"href": "https://pulse.fractionl.ai/", "action": true}, "words": "How it works"},
+      {"piece": "Field", "says": "", "props": {"label": "Work email", "hint": "We send one email.", "placeholder": "you@company.com"}},
+      {"piece": "Field", "says": "with an error", "props": {"label": "Work email", "error": "Enter your email address."}},
+      {"piece": "Field", "says": "with its arrow", "props": {"label": "Your question", "ask": "Ask"}},
+      {"piece": "Notice", "says": "", "props": {"action": "Try again"}, "words": "This reading is one day old."}
     ]
   }
 }

@@ -47,10 +47,11 @@ export class Press {
       // Drawn a hair larger than the sheet and trimmed to it, as a printer does, so no side of a page shows a line of bare paper.
       const [w, h] = [paper(width + 1), paper(height + 1)]
       await page.addStyleTag({ content: `@page{size:${w}px ${h}px;margin:0}@media print{.page{transform-origin:0 0;transform:scale(${w / paper(width)},${h / paper(height)})}}` })
-      let out = await page.pdf({ width: `${w}px`, height: `${h}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
+      let out = await page.pdf({ tagged: true, outline: true, width: `${w}px`, height: `${h}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
       const stamp = `D:${date.replace(/-/g, '')}000000+00'00'`
       out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
-      out = Buffer.from(trimmed(out.toString('latin1'), width * 0.75, height * 0.75), 'latin1')
+      // The browser signs what it prints. The kit signs it instead, in the same number of bytes, because a PDF finds its parts by counting them.
+      out = Buffer.from(trimmed(signed(out.toString('latin1')), width * 0.75, height * 0.75), 'latin1')
       const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
       const stray = strayFonts(out, rules.faces)
       if (stray.length) throw new Error(`a character is set in ${stray.join(' and ')}, which is not one of the brand's typefaces: the brand's own font files have no such character, so write it another way`)
@@ -82,6 +83,9 @@ export function strayFonts(pdf, faces) {
 
 /** A printer's page is a whole number of 1/300 inch, so a page is drawn to the next one up. */
 export const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
+
+/** A PDF that names this tool as its maker, and not the browser that drew it. */
+export const signed = (pdf) => pdf.replace(/\/(Creator|Producer) \(((?:\\.|[^\\)])*)\)/g, (_, what, was) => `/${what} (${'Brand kit'.slice(0, was.length).padEnd(was.length)})`)
 
 /** Every page of a PDF cut to the size asked for, the same from each side. A PDF finds its parts by counting bytes, so its list of places is counted again. */
 export function trimmed(pdf, wide, high) {
@@ -121,7 +125,7 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
   if (pages.length && document.documentElement.scrollWidth > innerWidth + 1) say(`something runs ${document.documentElement.scrollWidth - innerWidth}px past the right edge, and printing would shrink every page to fit it`)
   pages.forEach((page, i) => {
     const box = page.getBoundingClientRect()
-    const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
+    const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT), lines = []
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
       const el = node.parentElement
       if (!node.data.trim() || el.closest('style, script, svg, [hidden]')) continue
@@ -130,6 +134,8 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
       for (const r of range.getClientRects()) if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1)) { say(`${where}, words run off the page`, el); break }
       // A banner's words stand clear of what the network covers. The box round a line is taller than its letters, so it is cut to the size of the type.
       if (safe) for (const r of range.getClientRects()) { const slack = Math.max(0, (r.height - size) / 2), is = [r.left, r.top + slack, r.right, r.bottom - slack].map((v) => Math.round(v)); if (r.width && (is[0] < safe[0] || is[1] < safe[1] || is[2] > safe[2] || is[3] > safe[3])) { say(`${where}, words from ${is[0]} to ${is[2]} across and ${is[1]} to ${is[3]} down leave the safe area, which is ${safe[0]} to ${safe[2]} and ${safe[1]} to ${safe[3]}`, el); break } }
+      // The letters of each line, without the space above and below them.
+      for (const r of range.getClientRects()) if (r.width > 2 && Number(css.opacity) > 0.3) { const slack = Math.max(0, (r.height - size) / 2) + size * 0.12; lines.push({ el, size, left: r.left, right: r.right, top: r.top + slack, bottom: r.bottom - slack }) }
       const face = css.fontFamily.split(',')[0].replace(/["']/g, '').trim()
       const own = faces.filter((f) => f.family === face), heavy = Number(css.fontWeight)
       if (faces.length && !own.length) say(`${where}, set in ${face}, which is not this brand's font`, el)
@@ -146,6 +152,12 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
         if (ratio < need - 0.005) say(`${where}, text is ${ratio.toFixed(2)}:1 on its ground and needs ${need}:1`, el)
       }
     }
+    // Two pieces of text over each other, or a line of a table drawn through words.
+    // One headline set as several lines may be as tight as its brand sets it.
+    const one = (a, b) => a.size === b.size && (a.el.parentElement === b.el.parentElement || a.el.parentElement.parentElement === b.el.parentElement.parentElement)
+    const across = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 4
+    for (const [n, a] of lines.entries()) for (const b of lines.slice(n + 1)) if (a.el !== b.el && !a.el.contains(b.el) && !b.el.contains(a.el) && !one(a, b) && across(a, b) && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) say(`page ${i + 1}, stands over “${a.el.textContent.trim().slice(0, 40)}”`, b.el)
+    for (const el of page.querySelectorAll('*')) { if (el.closest('svg')) continue; const s = getComputedStyle(el), r = el.getBoundingClientRect(); if (r.width < 60) continue; for (const [side, y] of [['Top', r.top], ['Bottom', r.bottom]]) { const w = parseFloat(s[`border${side}Width`]); if (w > 0 && w <= 4 && s[`border${side}Style`] !== 'none') for (const l of lines) if (across(l, r) && y > l.top + 1 && y < l.bottom - 1) say(`page ${i + 1}, a line is drawn through these words`, l.el) } }
     for (const el of page.querySelectorAll('*')) if (!el.closest('svg') && ['hidden', 'clip'].includes(getComputedStyle(el).overflow) && el !== page && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && el.textContent.trim()) say(`page ${i + 1}, words are cut off`, el)
   })
   // One short word left alone under a full line.

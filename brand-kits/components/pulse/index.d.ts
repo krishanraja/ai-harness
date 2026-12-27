@@ -31,11 +31,11 @@ export interface HeadlineProps extends React.HTMLAttributes<HTMLHeadingElement> 
 }
 export function Headline(props: HeadlineProps): JSX.Element;
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, Pick<React.AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel" | "download" | "hrefLang"> {
   label: string;
-  /** Paper is for the field of ink behind a citation. */
+  /** Paper is for a field of ink, class="on-ink". */
   variant?: "ink" | "line" | "paper";
-  /** Makes it a link that looks like a button. */
+  /** Makes it a link that looks like a button. Everything else you pass goes with it. */
   href?: string;
   /** An arrow after the words, for a button that opens another page. */
   arrow?: boolean;

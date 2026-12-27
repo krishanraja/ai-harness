@@ -95,11 +95,12 @@ const letters = join(repo, 'src/assets/full-time-wordmark-trim.png'), mark = joi
 await shot('wordmark-white-1940w.png', `<img src="${uri(white)}" style="position:absolute;left:-30px;top:-850px">`, 1940, 430, 1)
 await shot('wordmark-black-1940w.png', `<img src="${uri(white)}" style="position:absolute;left:-30px;top:-850px;filter:brightness(0)">`, 1940, 430, 1)
 // The header's own proportions from 768px: a 36px mark, a 10px gap and a wordmark picture 25px tall (src/components/AppHeader.tsx).
+// The capitals stand level with the middle of the ball, as they do in the social pictures. They run from row 48 to row 264 of their picture.
 const one = 430 / 25
-await shot('lockup-green-2731w.png', `<img src="${uri(mark)}" style="position:absolute;left:0;top:0;width:${36 * one}px"><img src="${uri(letters)}" style="position:absolute;left:${46 * one}px;top:${((36 - 25) / 2) * one}px">`, 2731, 619, 1)
+await shot('lockup-green-2731w.png', `<img src="${uri(mark)}" style="position:absolute;left:0;top:0;width:${36 * one}px"><img src="${uri(letters)}" style="position:absolute;left:${46 * one}px;top:${Math.round(18 * one - (48 + 264) / 2)}px">`, 2731, 619, 1)
 
-// The approved social pictures, copied from the growth engine's own render of its locked kit.
+// The approved social pictures, copied from the growth engine’s own render of its kit.
 const NAMES = { 'take-first-zen': 'clip-opening-reporter-1080x1920', 'take-first-gaffer': 'clip-opening-gaffer-1080x1920', 'take-first-stats': 'clip-opening-numbers-guy-1080x1920', 'take-first-romantic': 'clip-opening-romantic-1080x1920', 'take-first-doomer': 'clip-opening-doomer-1080x1920', 'take-first-banter': 'clip-opening-wind-up-1080x1920', 'take-first-variant-cut': 'clip-opening-two-pundits-1080x1920', 'take-mid': 'clip-middle-1080x1920', 'take-first-safe': 'clip-safe-area-1080x1920', 'end-card': 'end-card-1080x1920', morning: 'morning-card-1080x1350', row: 'pundit-v-pundit-1080x1350', share: 'social-share-card-1200x630', thumb: 'thumbnail-1280x720' }
-if (frames) for (const f of readdirSync(frames)) { const id = /social-kit-(.+)_v2\.png$/.exec(f)?.[1]; if (NAMES[id]) cpSync(join(frames, f), join(HERE, `${NAMES[id]}.png`)) }
+if (frames) for (const f of readdirSync(frames)) { const id = /social-kit-(.+)_v3\.png$/.exec(f)?.[1]; if (NAMES[id]) cpSync(join(frames, f), join(HERE, `${NAMES[id]}.png`)) }
 await browser.close()
 for (const f of readdirSync(HERE).filter((x) => x.endsWith('.png'))) console.log(f, statSync(join(HERE, f)).size)

@@ -13,5 +13,22 @@
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.KrishRaja`.",
     "- Wrap a page once in `Site`. It turns the styles on and picks the laptop or the phone sizes."
-  ]
+  ],
+  "grounds": {
+    "within": "Site",
+    "on": {
+      "white": {"style": "background:var(--white);color:var(--ink)"},
+      "mist": {"style": "background:var(--mist);color:var(--ink)"},
+      "sky": {"style": "background:var(--sky);color:var(--ink)"},
+      "ink": {"class": "h-ink", "style": "background:var(--ink);color:var(--white)"}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "", "props": {"label": "Get in touch"}, "on": ["white", "mist", "sky"]},
+      {"piece": "Button", "says": "as a link", "props": {"label": "Ask about a keynote", "href": "https://mindmake.co"}, "on": ["white", "mist", "sky"]},
+      {"piece": "Button", "says": "white", "props": {"label": "Ask about a keynote", "tone": "white"}, "on": ["ink"]},
+      {"piece": "Button", "says": "white, as a link", "props": {"label": "Ask about a keynote", "tone": "white", "href": "https://mindmake.co"}, "on": ["ink"]},
+      {"piece": "Link", "says": "", "props": {"label": "See the advisory practice", "href": "https://mindmake.co"}},
+      {"piece": "Field", "says": "", "props": {"label": "Email"}, "on": ["white", "mist"]}
+    ]
+  }
 }

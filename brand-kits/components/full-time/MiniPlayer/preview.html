@@ -15,7 +15,7 @@ function Demo() {
   const [on, set] = React.useState(true);
   return h("div", { className: "g" },
     h("div", null, h(F.MiniPlayer, { match: spurs, name: "The Reporter", state: on ? "Playing" : "Paused", at: 67, of: 199, onToggle: () => set(!on) }), h("p", null, "While it plays. Press the square to pause.")),
-    h("div", null, h(F.MiniPlayer, { match: city, name: "The Wind-Up", state: "Paused", at: 150, of: 212 }), h("p", null, "Paused, with another pundit.")));
+    h("div", null, h(F.MiniPlayer, { match: city, name: "The Wind-Up", state: "Paused", at: 150, of: 212 }), h("p", null, "Paused, with another AI Pundit.")));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
 </script>

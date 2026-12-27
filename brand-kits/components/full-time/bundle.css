@@ -1,11 +1,13 @@
 /* Full Time: the styles for the pieces in this system.
    Colours, sizes and spaces are in tokens.css. Everything under "The site's own code" is copied by a script from
-   krishanraja/full-time at {{commit}}, src/styles.css, and is not written by hand here. */
+   the website’s own stylesheet, and is not written by hand here. */
 
 @font-face{font-family:"Ancizar Serif";src:url("../fonts/web/ancizar-serif-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Schibsted Grotesk";src:url("../fonts/web/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 
 *,*::before,*::after{box-sizing:border-box}
+/* The brand's own text, for a page that names no typeface of its own. Any rule of the page wins over it. */
+:where(body){font:480 18px/1.4 var(--font-text)}
 /* A name the site's rules use for the thin line. */
 :root{--pitch-line:var(--hairline)}
 
@@ -44,13 +46,13 @@
 .ft-button[aria-pressed="true"],.ft-button--send{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 .ft-button--send{min-height:48px;padding:0 20px;font-size:16px}
 .ft-button:disabled{opacity:.6;cursor:default}
-.ft-link{display:inline-block;font-weight:600;text-decoration:underline 2px;text-underline-offset:.24em}
+.ft-link{display:inline-block;font-size:var(--ft-read);font-weight:600;text-decoration:underline 2px;text-underline-offset:.24em}
 button.ft-link{min-height:44px}
 :is(.ft-play,.ft-button,.ft-link,.ft-skip,.ft-speeds button,.ft-player-head button,.ft-mini-open,.ft-tabs a):focus-visible,.ft-ring{outline:2px solid var(--ink);outline-offset:3px}
 
 /* A headline */
 .ft-headline{margin:0;text-wrap:balance}
-.ft-headline--club{font-size:90px;line-height:.9}.ft-headline--pundit{font-size:var(--ft-pundit)}.ft-headline--page{font-size:var(--ft-page)}.ft-headline--part{font-size:var(--ft-part)}
+.ft-headline--club{font-size:104px;line-height:.9}.ft-headline--pundit{font-size:var(--ft-pundit)}.ft-headline--page{font-size:var(--ft-page)}.ft-headline--part{font-size:var(--ft-part)}
 @media(max-width:767.98px){.ft-headline--club{font-size:36px}}
 
 /* The six covers and the chosen name */
@@ -71,7 +73,7 @@ button.ft-link{min-height:44px}
 @media(max-width:360px){.ft-voice p:first-child{font-size:40px}}
 
 /* Progress */
-.ft-progress p{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:var(--ft-read);line-height:1.35;font-weight:480;font-variant-numeric:tabular-nums}
+.ft-progress p{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:var(--ft-read);line-height:1.35;font-weight:480}
 .ft-progress input{width:100%;margin:0}
 
 /* The small player */
@@ -101,7 +103,7 @@ button.ft-link{min-height:44px}
 .ft-time b{position:absolute;inset-block:0;width:4px;margin-left:-2px;background:var(--ink)}
 .ft-time input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .ft-time:focus-within:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
-.ft-times{display:flex;justify-content:space-between;margin-top:8px!important;font-size:15px;font-variant-numeric:tabular-nums}
+.ft-times{display:flex;justify-content:space-between;margin-top:8px!important;font-size:15px}
 .ft-transport{display:flex;align-items:center;justify-content:center;gap:36px;margin-top:8px!important}
 .ft-skip{position:relative;display:grid;place-items:center;width:48px;height:48px}
 .ft-skip svg{position:absolute;inset:2px;width:44px;height:44px}

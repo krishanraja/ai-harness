@@ -18,7 +18,7 @@
       },
       {
         "note": "Bands, headlines and the page's edges. src/styles.css",
-        "from": [{ "css": "src/styles.css", "want": "\\.(wrap|band|band-ink|band-gold|band-rule|headline-band|headline-row|lede|small-print|label-line)\\b", "drop": "where|docs-layout|focus-visible" }]
+        "from": [{ "css": "src/styles.css", "want": "\\.(wrap|band|band-ink|band-gold|band-rule|headline-band|headline-row|lede|small-print|label-line)\\b", "drop": "where|docs-layout|focus-visible|^\\.band-ink a$" }]
       },
       {
         "note": "The barcode. src/styles.css",
@@ -40,6 +40,23 @@
         "note": "The keyboard ring. src/styles.css",
         "from": [{ "css": "src/styles.css", "want": "^(:focus-visible|\\.band-ink :focus-visible|button:enabled|summary)$" }]
       }
+    ]
+  },
+  "grounds": {
+    "on": {
+      "white": {"style": "background:var(--white)"},
+      "gold": {"class": "band-gold", "style": "background:var(--gold)"},
+      "ink": {"class": "band-ink", "style": "background:var(--ink);color:var(--white)"}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "gold", "props": {"label": "Check homepage", "variant": "gold"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "gold, as a link", "props": {"label": "Check homepage", "variant": "gold", "href": "https://legibility.io/"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "ink", "props": {"label": "Check homepage"}, "on": ["white", "gold"]},
+      {"piece": "Button", "says": "ink, as a link", "props": {"label": "Check homepage", "href": "https://legibility.io/"}, "on": ["white", "gold"]},
+      {"piece": "Button", "says": "outline", "props": {"label": "Copy the command", "variant": "outline"}, "on": ["white"]},
+      {"piece": "Button", "says": "outline, as a link", "props": {"label": "Create a free account", "variant": "outline", "href": "https://legibility.io/"}, "on": ["white"]},
+      {"piece": "Link", "says": "", "props": {"href": "https://legibility.io/"}, "words": "See the plans"},
+      {"piece": "Field", "says": "", "props": {"label": "Homepage address", "placeholder": "https://yourcompany.com", "hint": "We read the public page."}, "on": ["white"]}
     ]
   }
 }
