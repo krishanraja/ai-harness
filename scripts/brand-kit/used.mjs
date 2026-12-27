@@ -46,11 +46,11 @@ const key = (p, j) => p.group ?? j
 
 /** What a slide looks like once it is drawn: for every box, its lines, and which pieces they stand on. */
 function seen(boxes, pdf, width) {
-  const ink = inkOf(pdf), lines = linesOf(pdf, width).map((l) => { const box = tagOf(l.colour), q = box < 0 ? null : ink(box, l.top, l.bottom); return { ...l, ...q, box, hidden: !q } })
+  const ink = inkOf(pdf), lines = linesOf(pdf, width).map((l) => { const box = tagOf(l.colour), q = box < 0 ? null : ink(box, l.top, l.bottom); const tall = l.bottom - l.top, lost = !q ? null : l.right - q.right > tall * 0.6 ? (l.right + q.right) / 2 : q.left - l.left > tall * 0.6 ? (l.left + q.left) / 2 : null; return { ...l, ...q, box, hidden: !q, lost } })
   return boxes.map((b, i) => { const mine = lines.filter((l) => l.box === i), on = new Map(); if (b.text !== undefined) for (const [j, p] of boxes.entries()) if (p.text === undefined && !p.guide && j !== i) for (const l of mine.filter((x) => !x.hidden)) { const s = stands(l, p); if (s !== 'none') on.set(key(p, j), on.get(key(p, j)) === 'some' ? 'some' : s) } return { mine, on } })
 }
 /** Faults of one filled slide, beside the same slide as it comes. "over" in the brand's list names what words may stand on, such as a printed chart. */
-function faultsOf({ boxes, now, was, width, height, brand, safe, ground, over = [], marks = [] }) {
+export function faultsOf({ boxes, now, was, width, height, brand, safe, ground, over = [], marks = [] }) {
   const bad = [], all = was.flatMap((w) => w.mine), left = Math.min(...all.map((l) => l.left), ...boxes.filter((b) => b.kind === 'pic' && b.x > 4 && b.x < width / 2).map((b) => b.x)), right = safe ? width : Math.max(...all.map((l) => l.right), width - left)
   const lines = now.flatMap((n, i) => n.mine.filter((l) => !l.hidden).map((l) => ({ ...l, i })))
   for (const [i, b] of boxes.entries()) {
@@ -59,6 +59,8 @@ function faultsOf({ boxes, now, was, width, height, brand, safe, ground, over = 
     if (b.text.trim() && !mine.length) { bad.push(`${say(b.text)} is not on the drawn page`); continue }
     for (const l of mine) {
       if (l.hidden) { bad.push(`${say(l.text)} is hidden behind another piece`); continue }
+      // The page still holds the letters that a later picture is drawn over, but none of their colour can be seen there.
+      if (l.lost !== null && boxes.some((p, j) => j > i && p.text === undefined && !p.guide && inside(p, l.lost, (l.top + l.bottom) / 2))) bad.push(`the end of ${say(l.text)} is hidden behind another piece`)
       if (!brand.some((f) => flat(l.family).startsWith(f))) bad.push(`${say(l.text)} is set in ${l.family}, which is not the brand's`)
       const q = l
       if (q.left < 0 || q.right > width || q.top < 0 || q.bottom > height) bad.push(`${say(l.text)} runs off the slide`)
@@ -244,7 +246,7 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
   } finally { await browser.close(); server.close() }
   const faults = [...found.values()].map((l) => `${l[0][1]} (at ${[...new Set(l.map((x) => x[0]))].join(', ')})`)
   // A fault the live site has too is kept, with the reason, and never without one.
-  for (const { says, why } of spec.known ?? []) { let hit = 0; for (let k = faults.length - 1; k >= 0; k--) if (faults[k].includes(says)) { faults.splice(k, 1); hit++ } log(hit ? `known: ${says}. ${why}` : `no longer a fault, so take it out of the list: ${says}`) }
+  for (const { says, why } of spec.known ?? []) { let hit = 0; for (let k = faults.length - 1; k >= 0; k--) if (says instanceof RegExp ? says.test(faults[k]) : faults[k].includes(says)) { faults.splice(k, 1); hit++ } log(hit ? `known: ${says}. ${why}` : `no longer a fault, so take it out of the list: ${says}`) }
   log(`${pages.size} pages at ${WINDOWS.length} sizes of window: ${faults.length} faults`)
   return faults
 }

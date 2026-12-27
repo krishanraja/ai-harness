@@ -1,0 +1,251 @@
+{
+  "namespace": "Heartside",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "readme": [
+    "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Heartside`.",
+    "- Put `class=\"hs-root\"` on the element around the pieces. It sets the cream ground, the ink words, Karla at 16 pixels on every screen, and the keyboard ring.",
+    "- Four more classes set the space the way the shop does. `hs-frame` keeps a page to 1200 pixels, with 22 pixels at each side. `hs-part` puts 24 pixels above and below a part of a page. `hs-stack` puts 16 pixels between pieces in a column. `hs-side` stands pieces side by side, and turns them into a column on a phone.",
+    "- On a paper ground, put `class=\"hs-on-paper\"` on the ground. On a burgundy one, put `class=\"hs-on-stamp\"` on the ground. The words, the outline button and the keyboard ring in it turn to cream.",
+    "- `SocialCard` and `EndCard` draw the two approved cards from your words and picture. The headline gets smaller by itself, the way the brand’s own card maker does it."
+  ],
+  "grounds": {
+    "on": {
+      "cream": {
+        "class": "hs-root",
+        "style": ""
+      },
+      "paper": {
+        "class": "hs-root hs-on-paper",
+        "style": ""
+      },
+      "burgundy": {
+        "class": "hs-root hs-on-stamp",
+        "style": ""
+      }
+    },
+    "pieces": [
+      {
+        "piece": "Headline",
+        "says": "",
+        "props": {
+          "second": "Terrible at shopping, though."
+        },
+        "words": "Your dog loves you too.",
+        "on": [
+          "cream",
+          "paper",
+          "burgundy"
+        ]
+      },
+      {
+        "piece": "Button",
+        "says": "",
+        "props": {
+          "label": "Make one for my dog"
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Button",
+        "says": "as a link",
+        "props": {
+          "label": "Make one for my dog",
+          "href": "https://heartside.io/"
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Button",
+        "says": "outline",
+        "props": {
+          "label": "Upload",
+          "variant": "ink"
+        }
+      },
+      {
+        "piece": "Button",
+        "says": "outline, as a link",
+        "props": {
+          "label": "Upload",
+          "variant": "ink",
+          "href": "https://heartside.io/"
+        }
+      },
+      {
+        "piece": "Button",
+        "says": "cream",
+        "props": {
+          "label": "Make one for my dog",
+          "variant": "cream"
+        },
+        "on": [
+          "burgundy"
+        ]
+      },
+      {
+        "piece": "Link",
+        "says": "",
+        "props": {
+          "href": "https://heartside.io/"
+        },
+        "words": "How it works"
+      },
+      {
+        "piece": "Field",
+        "says": "",
+        "props": {
+          "label": "Dog’s name",
+          "placeholder": "Type their name"
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Field",
+        "says": "with a reason",
+        "props": {
+          "label": "Dog’s name",
+          "error": "Type a name to go on."
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Row",
+        "says": "",
+        "props": {
+          "label": "The couch",
+          "name": "spot"
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Row",
+        "says": "chosen",
+        "props": {
+          "label": "Your side of the bed",
+          "name": "spot2",
+          "defaultChecked": true
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Chip",
+        "says": "",
+        "props": {
+          "label": "Morning coffee",
+          "name": "together"
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "Chip",
+        "says": "chosen",
+        "props": {
+          "label": "Morning coffee",
+          "name": "together2",
+          "defaultChecked": true
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "ReplyBubble",
+        "says": "",
+        "props": {},
+        "words": "Best thing you do together?",
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "ReplyBubble",
+        "says": "customer",
+        "props": {
+          "from": "customer"
+        },
+        "words": "Our walks, every morning.",
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "NoteCard",
+        "says": "",
+        "props": {
+          "dog": "Maple"
+        },
+        "words": "Wherever you go, I go.",
+        "on": [
+          "cream",
+          "burgundy"
+        ]
+      },
+      {
+        "piece": "OfferStrip",
+        "says": "",
+        "props": {
+          "top": "Free US shipping on every order."
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      },
+      {
+        "piece": "OfferStrip",
+        "says": "with an offer",
+        "props": {
+          "top": "Free US shipping on every order.",
+          "deal": "The offer goes here, in one line."
+        },
+        "on": [
+          "cream",
+          "paper"
+        ]
+      }
+    ],
+    "known": [
+      {
+        "says": "its edge is 1.67 to 1",
+        "why": "The new shop draws a field with this thin tan line, and the name set into it says where it is."
+      },
+      {
+        "says": "its edge is 1.77 to 1",
+        "why": "The new shop draws a field with this thin tan line, and the name set into it says where it is."
+      }
+    ]
+  }
+}

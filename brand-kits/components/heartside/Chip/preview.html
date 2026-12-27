@@ -1,0 +1,8 @@
+<!-- @dsCard group="Forms" height=180 subtitle="Short answers along a line" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(box(side(
+  h(H.Choices, { question: "Best thing you do together?", chips: true }, ...["Walks", "Morning coffee", "Movie nights", "Naps", "Car rides"].map((t, i) => h(H.Chip, { key: t, name: "together", label: t, defaultChecked: i === 1 }))),
+  h(H.Choices, { question: "Maple’s favorite things. Pick up to two.", chips: true }, ...["Tennis ball", "Big stick", "Squeaky toy", "Rope toy", "Stuffed toy", "Frisbee", "Bone", "Treats"].map((t, i) => h(H.Chip, { key: t, many: true, name: "toy", label: t, defaultChecked: i === 0 || i === 3 }))))));
+</script>

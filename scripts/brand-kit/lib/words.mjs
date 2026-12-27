@@ -85,6 +85,12 @@ const sizesText = (m, r) => { const { phone, phones, types, lists, grows, usages
   for (const t of ['spacing', 'radius'].flatMap((k) => lists[k]?.tokens ?? [])) { if (phone && !phones.has(t.name)) continue; out.push(`${t.name}: ${t.value}${phones.get(t.name) ? `, and ${phones.get(t.name)} on a phone` : r.spacing?.find((x) => x.name === t.name)?.onPhone ? `. On a phone it is ${r.spacing.find((x) => x.name === t.name).onPhone}` : ''}${steps(m.tokens, t.name) ? `. It is ${stepWords(m.tokens, t.name)}` : ''}`, `  ${t.usage}`) }
   return out.map((l) => rounded(r, l)) }
 
+/** What waits for the owner stands at the very end: a person who came for a file reads about the files first. */
+const waitsAtEnd = (m, r) => m.look !== 'proposed' && waitingList(m.files)
+const waiting = (m, r) => { const list = waitsAtEnd(m, r); return list || r.questions?.length ? `\n## What is waiting for a yes\n${list ? `\n${list}` : ''}${r.questions?.length ? `\nQuestions only Krish can answer:\n\n${bullets(r.questions)}\n` : ''}` : '' }
+/** The spelling Americans use, for a brand whose readers are there. File names and folder names stay as they are. */
+export const american = (text) => text.replace(/`[^`\n]*`|\b([Rr]e)?([Cc])olour(?=(s|ed|ing|less|ful)?\b)(?!s\/)|\bmillimetre(?=s?\b)|\b([Cc])entre(?=[sd]?\b)|\b([Gg])rey\b|\b([Ll])icence(?=s?\b)/g, (all, re, c, _, ce, g, l) => (all[0] === '`' ? all : c ? `${re ?? ''}${c}olor` : ce ? `${ce}enter` : g ? `${g}ray` : l ? `${l}icense` : 'millimeter'))
+
 /** What the kit does not hold, and why. A line kept for the maker, or one that only says a file has another name, stays in the manifest. */
 const gaps = (m, brief) => [...m.missing.filter(([, why]) => !brief || !/which is here$/.test(why)).map(([what, why]) => `- ${what}: ${why.replace(/\.$/, '')}.`), ...m.leftOut.filter((l) => !brief || !l.manifestOnly).map((l) => `- ${l.never ? '' : 'Left out: '}${l.what}. ${l.why}`)]
 const CHANGING = 'Do not edit this folder by hand. The kit is made from the website’s own code, so a change is made there first and then the kit is made again.'
@@ -130,7 +136,7 @@ ${r.is.text}
 ## Is this look live
 
 ${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}
-${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : ''}${r.questions?.length ? `\nQuestions only Krish can answer:\n\n${bullets(r.questions)}\n` : ''}
+${waitsAtEnd(m, r) ? `\nSome files here are proposed, which means they are not approved yet. Each one says so where it is named, and all of them are listed at the end of this page.\n` : ''}
 ## Which file for which job
 
 Install the files in \`fonts/\` before you open a template.
@@ -159,7 +165,7 @@ ${gaps(m, true).join('\n')}
 
 ## The Claude design system
 
-${r.claude ? `${r.claude}\n\nUse it to make a page or a screen. It has the same colours, type, logos and pictures as this folder, and the finished web pieces, such as the button, the header and the form, which are only there.` : 'Not made yet.'}
+${r.claude ? `${r.claude}\n\nUse it to make a page or a screen. It has the same colours, type, logos and pictures as this folder, ${m.pieces?.length ? `and the finished web pieces, which are only there: ${m.pieces.join(', ')}.` : 'and the finished web pieces, which are only there.'}` : 'Not made yet.'}
 
 ## To change something
 
@@ -168,7 +174,7 @@ ${CHANGING}
 ## What is retired
 
 ${r.retired?.length ? bullets(r.retired) : '- Nothing yet.'}
-`
+${waiting(m, r)}`
 }
 
 export function startHere(m, r) {
@@ -209,7 +215,7 @@ ${r.is.text}
 ## Is this look live
 
 ${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}
-${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : ''}${r.questions?.length ? `\nQuestions only Krish can answer:\n\n${bullets(r.questions)}\n` : ''}
+${waitsAtEnd(m, r) ? `\nSome files here are proposed, which means they are not approved yet. Each one says so where it is named, and all of them are listed at the end of this page.\n` : ''}
 ## Which file for which job
 
 ${jobsList.join('\n')}
@@ -228,7 +234,7 @@ ${missing.length ? missing.join('\n') : '- Nothing is missing.'}
 
 ## The Claude design system
 
-${r.claude ? `${r.claude}\n\nUse it to make a page or a screen. It has the same colours, type, logos and pictures as this folder, and the finished web pieces, such as the button, the header and the form, which are only there.` : 'Not made yet.'}
+${r.claude ? `${r.claude}\n\nUse it to make a page or a screen. It has the same colours, type, logos and pictures as this folder, ${m.pieces?.length ? `and the finished web pieces, which are only there: ${m.pieces.join(', ')}.` : 'and the finished web pieces, which are only there.'}` : 'Not made yet.'}
 
 ## To change something
 
@@ -237,7 +243,7 @@ ${CHANGING}
 ## What is retired
 
 ${r.retired?.length ? bullets(r.retired) : '- Nothing yet.'}
-`
+${waiting(m, r)}`
 }
 
 export function paletteText(m, r) {
@@ -302,8 +308,10 @@ const CROP_WORDS = 'how-they-crop.jpg shows what each network hides.'
 /** What the printer's file holds. A logo that exists only as a picture is not in it, and is named. */
 const lower = (t) => t[0].toLowerCase() + t.slice(1)
 /** A brand with no vector has no sheet for a printer, and no SVG to point at. */
-const drawn = (m) => m.marks.some((k) => k.variants.some((v) => v.svg)), USE_SVG = ' Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.'
-const asShapes = (m) => { const flat = m.marks.filter((k) => k.variants.every((v) => !v.svg)).map((k) => lower(k.title)); return flat.length ? `For a printer, every logo that exists as shapes. ${flat.join(' and ').replace(/^./, (c) => c.toUpperCase())} ${flat.length > 1 ? 'are pictures' : 'is a picture'} only, so not in it.` : 'Every logo as shapes, for a printer.' }
+/** A drawing that is kept with the logos and is not one, such as a character, is on no printer's sheet of logos. */
+const logosOf = (m) => m.marks.filter((k) => !k.notALogo)
+const drawn = (m) => logosOf(m).some((k) => k.variants.some((v) => v.svg)), USE_SVG = ' Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.'
+const asShapes = (m) => { const flat = logosOf(m).filter((k) => k.variants.every((v) => !v.svg)).map((k) => lower(k.title)); return flat.length ? `For a printer, every logo that exists as shapes. ${flat.join(' and ').replace(/^./, (c) => c.toUpperCase())} ${flat.length > 1 ? 'are pictures' : 'is a picture'} only, so not in it.` : 'Every logo as shapes, for a printer.' }
 export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${r.edition === 2 ? `${kindsOf(m, r)}The Channel art folder\n\n` : ''}${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved.' : c.status === 'guide' ? 'A guide to look at, never to post.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}${r.start ? elsewhere(m, r) : ''}`
 /** Each kind of picture in the Imagery folder, once, with when to use it. A picture no line covers stops the build. */
 const kindsOf = (m, r) => { if (!m.imagery.length) return ''
@@ -327,7 +335,7 @@ const fontLines = (m, r) => { const there = (re) => m.files.map((f) => f.path).f
 const unlabelled = (k) => (k.smallest.text.toLowerCase().startsWith(`${k.title.toLowerCase()}: `) ? capital(k.smallest.text.slice(k.title.length + 2)) : k.smallest.text)
 /** The files outside this folder that START HERE has no room for, each with its job. */
 const elsewhere = (m, r) => { const lines = (list) => list.map(([file, job]) => `${file}\n  ${sentence(job)}`).join('\n\n')
-  return `\n\nThe logos folder\n\n${lines(m.marks.map((k) => [`${stem(k)}`, `${k.title}. ${k.shape ? `${k.shape} ` : ''}${unlabelled(k)}${k.note ? ` ${k.note}` : ''}`]))}\n\nThe end of each name says what the version is for: ${[...new Set(m.marks.flatMap((k) => k.variants.map((v) => v.ground)))].map((g) => `-${g} ${groundWords(g)}`).join(', ')}.${twins(m)}${drawn(m) ? `${USE_SVG}\n\n${r.brand}-logos-print.pdf\n  ${asShapes(m)} Its colours are screen colours, and a printer will ask to convert them.` : ''}\n\n\nThe icons folder\n\n${lines(m.icons.map((i) => [i.name, i.use ?? 'The site’s own icon']))}\n\n\nThe colours folder\n\n${lines([['palette.pdf', 'Every colour, its job and the words that read on it'], ['palette.txt', 'The same colours and every type size, to copy from'], ['tokens.css', r.classPrefix ? `For a website. Each type style is a class that starts with ${r.classPrefix}, such as .${r.classPrefix}${m.tokens.types.groups[0].styles[0].name}` : 'For a website'], ['tokens.json', 'For a design tool']])}\n\n\nThe fonts folder\n\n${lines(fontLines(m, r))}\n\n\nThe Templates${m.email.length || m.templates.length === 0 ? ' and Email folders' : ' folder'}\n\n${lines([...m.templates.map((t) => [t.file, t.title]), ...m.email.map((e) => [e.file, e.title])])}\n` }
+  return `\n\nThe logos folder\n\n${lines(m.marks.map((k) => [`${stem(k)}`, `${k.title}. ${k.shape ? `${k.shape} ` : ''}${unlabelled(k)}${k.note ? ` ${k.note}` : ''}`]))}\n\nThe end of each name says what the version is for: ${[...new Set(m.marks.flatMap((k) => k.variants.map((v) => v.ground)))].map((g) => `-${g} ${groundWords(g)}`).join(', ')}.${twins(m)}${m.marks.some((k) => k.variants.some((v) => v.svg)) ? USE_SVG : ''}${drawn(m) ? `\n\n${r.brand}-logos-print.pdf\n  ${asShapes(m)} Its colours are screen colours, and a printer will ask to convert them.` : ''}\n\n\nThe icons folder\n\n${lines(m.icons.map((i) => [i.name, i.use ?? 'The site’s own icon']))}\n\n\nThe colours folder\n\n${lines([['palette.pdf', 'Every colour, its job and the words that read on it'], ['palette.txt', 'The same colours and every type size, to copy from'], ['tokens.css', r.classPrefix ? `For a website. Each type style is a class that starts with ${r.classPrefix}, such as .${r.classPrefix}${m.tokens.types.groups[0].styles[0].name}` : 'For a website'], ['tokens.json', 'For a design tool']])}\n\n\nThe fonts folder\n\n${lines(fontLines(m, r))}\n\n\nThe Templates${m.email.length || m.templates.length === 0 ? ' and Email folders' : ' folder'}\n\n${lines([...m.templates.map((t) => [t.file, t.title]), ...m.email.map((e) => [e.file, e.title])])}\n` }
 export const bios = (r) => `${r.name}: the words for each profile\n\n${r.bios.map((b) => `${b.where}${b.limit ? ` (up to ${b.limit} characters)` : ''}\n${b.waits ? `${b.waits}\n` : ''}${b.text}`).join('\n\n')}\n`
 
 /** What nobody may read in a finished kit: words the tool or its makers left behind, and a claim that nobody tested. Answers a reason for each. */

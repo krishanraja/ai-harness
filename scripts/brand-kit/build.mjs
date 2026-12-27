@@ -5,7 +5,7 @@
  *   node scripts/brand-kit/build.mjs brand-kits/<brand>.json --out <folder>
  *   node scripts/brand-kit/build.mjs check brand-kits/<brand>.json      has the live look moved since this recipe?
  *
- *   node scripts/brand-kit/build.mjs index <folder>/<brand>/system [--onto <index.json>]    the Claude index, once the pictures are up
+ *   node scripts/brand-kit/build.mjs index <folder>/<brand>/system [--ids <list_assets.json>] [--onto <index.json>] [--note <what changed>]    the Claude index, once the pictures are up
  *
  * --repos <a,b>     folders that hold checkouts (default: beside this repository, and the folder above that)
  * --drop <folder>   files the recipe says are handed over and that are not in brand-kits/files/<brand>/
@@ -27,7 +27,7 @@ import { paper, Press } from './lib/press.mjs'
 import { measure, said as lengths } from './lib/room.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
 import { bands, readTokens } from './lib/tokens.mjs'
-import { FOLDERS, GROUPS, bios, csv, curly, guidePath, introduced, listed, paletteText, readme, rounded, startHere, straight, untidy, upTo, whichFile } from './lib/words.mjs'
+import { FOLDERS, GROUPS, american, bios, csv, curly, guidePath, introduced, listed, paletteText, readme, rounded, startHere, straight, untidy, upTo, whichFile } from './lib/words.mjs'
 
 export const KIT = '1 Brand kit (permanent)'
 /** Where every value came from. It stays beside the kit and is never uploaded. */
@@ -39,7 +39,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'logoNote', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'lowWindow', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'guests', 'boxes', 'windows', 'edition', 'kinds', 'laidOut', 'office', 'owns', 'rightsLine']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'logoNote', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'lowWindow', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'guests', 'boxes', 'windows', 'edition', 'kinds', 'laidOut', 'office', 'owns', 'rightsLine', 'spelling']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -181,6 +181,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   for (const k of ['brand', 'name', 'layout', 'repo', 'is', 'look', 'owner', 'words', 'colour', 'jobs', 'type', 'fonts', 'marks', 'icons', 'none']) if (recipe[k] === undefined) problems.push(`the recipe has no "${k}"`)
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(recipe.brand ?? '')) problems.push('"brand" must be lower case with hyphens: it starts every file name')
   if (!['live', 'approved', 'proposed'].includes(recipe.look?.status)) problems.push('"look.status" must be live, approved or proposed')
+  for (const mark of recipe.marks ?? []) if (mark.shape !== undefined && (typeof mark.shape !== 'string' || !/[.]$/.test(mark.shape))) problems.push(`"shape" on the mark "${mark.thing}" is a sentence that people read, ending in a full stop`)
   for (const k of WORDS) if (!recipe.words?.[k]?.length) problems.push(`"words.${k}" is empty, and the README and the brand book need it`)
   halt()
   const roots = repos ?? [resolve(HARNESS, '..'), resolve(HARNESS, '../..')]
@@ -311,8 +312,10 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   rmSync(stage, { recursive: true, force: true })
   const kit = join(stage, KIT), system = join(stage, 'system'), files = [], uploads = []
   const made = { made: TOOL, from: `${recipe.repo.name}@${recipe.repo.commit}` }
-  const put = (at, bytes) => { mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, bytes) }
-  const add = (path, body, about) => {
+  const spelt = (path, body) => (recipe.spelling === 'US' && typeof body === 'string' && /\.(md|txt|csv)$/.test(path) ? american(body) : body)
+  const put = (at, body, bytes = spelt(at, body)) => { mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, bytes) }
+  const add = (path, given, about) => {
+    const body = spelt(path, given)
     const bytes = Buffer.isBuffer(body) ? body : Buffer.from(body), is = sizeOf(bytes.length > 24 ? bytes : Buffer.alloc(24))
     if (files.some((f) => f.path.toLowerCase() === path.toLowerCase())) throw new Error(`two files would be called ${path}`)
     if (files.some((f) => f.role === about.role)) throw new Error(`${path} and ${files.find((f) => f.role === about.role).path} would both be "${about.role}"`)
@@ -334,8 +337,10 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const seen = new Set(), watched = async (fn) => { seen.clear(); const out = await fn(); return [out, [...seen]] }
   const showing = (o, url, names) => Object.defineProperty(o, 'url', { enumerable: true, configurable: true, get: () => { for (const n of names) seen.add(n); return url } })
   const press = new Press(join(stage, 'work'), roots)
+  // The web pieces are made beside the kit. START HERE names the ones this brand really has.
+  const set = new URL(`../../brand-kits/components/${recipe.brand}/`, import.meta.url), pieces = existsSync(set) ? readdirSync(set).filter((n) => existsSync(new URL(`${n}/README.md`, set)) && !['Cover', 'Marks', 'ColourJobs'].includes(n)).sort() : []
   try {
-    const m = { date, look: recipe.look.status, ...(recipe.logoNote ? { logoNote: recipe.logoNote } : {}), tokens, fonts: fonts.filter((f) => f.desktop).map((f) => ({ desktop: f.desktop.name, family: f.family, weight: f.weight, style: f.style, use: f.use })), marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
+    const m = { date, look: recipe.look.status, ...(recipe.logoNote ? { logoNote: recipe.logoNote } : {}), tokens, fonts: fonts.filter((f) => f.desktop).map((f) => ({ desktop: f.desktop.name, family: f.family, weight: f.weight, style: f.style, use: f.use })), marks: [], channel: [], imagery, templates, email, files, missing, icons, held, pieces, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
     for (const f of fonts) {
       const folder = f.printOnly ? 'fonts/print only/' : 'fonts/', note = `font.${f.family.toLowerCase().replace(/\s+/g, '-')}`, licence = `${f.licence.kind}, ${f.licence.name}`
       if (f.desktop) add(`${folder}${f.desktop.name}`, f.desktop.bytes, { role: `${note}.${f.weight.replace(' ', '-')}.${f.style}.desktop`, from: f.desktop.from, licence })
@@ -391,7 +396,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         }
         vs.push(is)
       }
-      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, shape: mark.shape, stretches: mark.stretches, note: mark.note, clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
+      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, shape: mark.shape, stretches: mark.stretches, note: mark.note, ...(mark.notALogo ? { notALogo: true } : {}), clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
     }
     k.pictures = imagery.map((p) => showing({ ...p, bytes: undefined }, url(`Imagery/${p.file}`), [p.name]))
     for (const p of imagery) {
@@ -404,8 +409,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     for (const s of music) add(`Music/${s.file}`, s.bytes, { role: `music.${s.name}`, from: s.from, licence: s.licence })
 
     if (browser) {
-      const each = marks.flatMap((x) => m.marks.find((y) => y.thing === x.thing).variants.filter((v) => v.svg).map((v) => `<section class="page" style="background:${v.under};display:grid;place-items:center">${x.shape ? k.mark(x.thing, v.ground, 'style="position:absolute;right:0;top:0;height:100%"') : k.mark(x.thing, v.ground, `style="width:${x.kind === 'wide' ? 560 : 300}px;height:300px;object-fit:contain"`)}</section>`))
-      if (each.length) add(`logos/${recipe.brand}-logos-print.pdf`, await press.pdf(doc(`${recipe.name} logos`, each.join(''), sheet({ width: 794, height: 559 })), 794, 559, { rules: { least: 0 }, sheets: each.length, date }), { role: 'logo.print', holds: marks.map((x) => `logos/${x.thing}`) })
+      const each = marks.filter((x) => !x.notALogo).flatMap((x) => m.marks.find((y) => y.thing === x.thing).variants.filter((v) => v.svg).map((v) => `<section class="page" style="background:${v.under};display:grid;place-items:center">${x.shape ? k.mark(x.thing, v.ground, 'style="position:absolute;right:0;top:0;height:100%"') : k.mark(x.thing, v.ground, `style="width:${x.kind === 'wide' ? 560 : 300}px;height:300px;object-fit:contain"`)}</section>`))
+      if (each.length) add(`logos/${recipe.brand}-logos-print.pdf`, await press.pdf(doc(`${recipe.name} logos`, each.join(''), sheet({ width: 794, height: 559 })), 794, 559, { rules: { least: 0 }, sheets: each.length, date }), { role: 'logo.print', holds: marks.filter((x) => !x.notALogo).map((x) => `logos/${x.thing}`) })
       const draw = async (what, c) => { try { return await press.shot(doc(c.name, `<div class="page">${layout.art[c.name](k)}</div>`, `${sheet(c)}${layout.artCss?.(k) ?? ''}`), c.width, c.height, { rules: { ...rulesOfType, least: 0, safe: what === 'channel art' ? safeBox(c) : null } }) } catch (e) { throw new Error(`${what} ${c.name}: ${e.message}`) } }
       for (const c of channel) {
         const [bytes, inside] = c.drawn ? await watched(() => draw('channel art', c)) : [c.bytes, []], file = c.file ?? `${c.name}.png`, holds = [...inside, c.name]
@@ -548,9 +553,16 @@ function cropSheet(list, k, extra) {
  * holds: its birth mark, its components, and any group this kit does not make. A system never changes its namespace once
  * work has been made with it, so a set of component pages for a live system names the one it already has.
  */
-export function index(system, { onto, now = new Date().toISOString(), log = () => {} } = {}) {
+export function index(system, { onto, ids, note = 'Rebuilt from the live website', now = new Date().toISOString(), log = () => {} } = {}) {
   const uploads = JSON.parse(readFileSync(join(system, 'uploads.json'), 'utf8')), kit = JSON.parse(readFileSync(join(system, '..', KIT, 'manifest.json'), 'utf8'))
-  const waiting = uploads.filter((u) => !/^[\w-]{6,}$/.test(u.blob ?? ''))
+  // The ids come from the answer of list_assets, by checksum: an id typed or kept from a trial run names a picture that is not there, and the group shows empty.
+  if (ids) {
+    const stored = JSON.parse(readFileSync(ids, 'utf8')).assets, lost = []
+    for (const u of uploads) { const is = stored.find((a) => a.source_sha256 === u.sha256 || a.sha256 === u.sha256); if (is) { u.blob = is.opaque_id; u.size = is.size_bytes } else lost.push(u.file) }
+    if (lost.length) throw new Error(`${lost.length} pictures are not among the stored ones, starting with ${lost[0]}`)
+    writeFileSync(join(system, 'uploads.json'), `${JSON.stringify(uploads, null, 2)}\n`)
+  }
+  const waiting = uploads.filter((u) => !/^[\w-]{6,}$/.test(u.blob ?? '') || /^0{8}/.test(u.blob))
   if (waiting.length) throw new Error(`${waiting.length} of ${uploads.length} pictures have no upload id yet, starting with ${waiting[0].file}`)
   const live = onto ? JSON.parse(readFileSync(onto, 'utf8')) : {}
   if (onto && (live.v !== 3 || live.layout !== 'files')) throw new Error(`${onto} is not the index of a system kept in files`)
@@ -574,7 +586,7 @@ export function index(system, { onto, now = new Date().toISOString(), log = () =
     title: kit.name, namespace: pages.namespace ?? live.namespace ?? kit.brand.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(''), libraries: pages.libraries ?? live.libraries ?? [], sections: live.sections ?? {},
     groups: [...ours, ...others], assetGroups, blobs: live.blobs ?? {}, docs: live.docs ?? { readme: 'project/README.md', sections: [] },
     // People outside the company may open any of these systems. Where it was built from is in made-from.json, and not here.
-    lastChange: { by: 'Claude', at: now, note: 'Rebuilt from the live website' },
+    lastChange: { by: 'Claude', at: now, note },
   }
   writeFileSync(join(system, 'project/design-system.json'), `${JSON.stringify(body, null, 2)}\n`)
   log(`${uploads.length} pictures in ${ours.length} groups. Send project/design-system.json last.`)
@@ -605,11 +617,11 @@ export async function check(recipePath, { repos, drop, log = () => {} } = {}) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), flag = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1] }
-  const repos = flag('repos')?.split(','), drop = flag('drop'), out = flag('out'), date = flag('date'), onto = flag('onto'), browser = !args.includes('--no-browser')
+  const repos = flag('repos')?.split(','), drop = flag('drop'), out = flag('out'), date = flag('date'), onto = flag('onto'), note = flag('note'), ids = flag('ids'), browser = !args.includes('--no-browser')
   const [first, second] = args.filter((a) => !a.startsWith('--'))
   try {
     if (first === 'check' && second) process.exitCode = (await check(second, { repos, drop, log: console.log })).changed.length ? 1 : 0
-    else if (first === 'index' && second) index(second, { onto, log: console.log })
+    else if (first === 'index' && second) index(second, { onto, ids, note, log: console.log })
     else if (first && out) await build(first, { out, repos, drop, date, browser, log: console.log })
     else { console.error('usage: build.mjs <recipe.json> --out <folder>, build.mjs check <recipe.json>, or build.mjs index <system folder>'); process.exitCode = 2 }
   } catch (e) { console.error(e instanceof Problems ? e.message : `brand-kit: ${e.message}`); process.exitCode = 1 }

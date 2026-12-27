@@ -1,0 +1,6 @@
+<!-- @dsCard group="Shop" height=99 subtitle="One line across the top of a page" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "hs-stack" }, h(H.OfferStrip, { top: "Free US shipping on every order." }), h(H.OfferStrip, { top: "Free US shipping on every order.", deal: "The offer goes here, in one line." })));
+</script>

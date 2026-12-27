@@ -52,11 +52,11 @@ export function readable(css, least) {
     .replace(/(letter-spacing:\s*)(0?\.\d+)em/g, (all, a, n) => (parseFloat(n) > 0.02 ? `${a}.02em` : all))
 }
 
-/** A preview is its card line, its own styles and its body. The rest is the same on every page of the brand. */
-export function page(name, text, base) {
-  const m = /^(<!-- @dsCard [^\n]*-->)\n(?:<!DOCTYPE|<style>\n([\s\S]*?)<\/style>\n([\s\S]*)$)/.exec(text)
+/** A preview is its card line, its own styles if it has any, and its body. The rest is the same on every page of the brand. */
+export function page(name, text, base, lang = 'en-GB') {
+  const m = /^(<!-- @dsCard [^\n]*-->)\n(?:<!DOCTYPE|<style>\n([\s\S]*?)<\/style>\n([\s\S]*)$)/.exec(text.replace(/^(<!-- @dsCard [^\n]*-->)\n(?=<(?!style>|!DOCTYPE))/, '$1\n<style>\n</style>\n'))
   if (!m) throw new Error(`${name}: a preview starts with its @dsCard line, then <style> on a line of its own`)
-  return m[2] === undefined ? text : `${m[1]}\n<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${name}</title><style>\n${base}${m[2].replace(/\n$/, '')}</style></head><body>\n${m[3]}</body></html>\n`
+  return m[2] === undefined ? text : `${m[1]}\n<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${name}</title><style>\n${base}${m[2].replace(/\n$/, '')}</style></head><body>\n${m[3]}</body></html>\n`
 }
 
 export async function components(recipePath, { out, repos, ids, log = () => {} }) {
@@ -112,7 +112,7 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
   const made = new Map()
   for (const f of files.filter((x) => !OWN.has(x))) {
     const name = /^([^/]+)\/preview\.html$/.exec(f)?.[1]
-    made.set(f.startsWith('project/') ? f.slice(8) : `components/${f}`, await fill(f, name ? page(name, own(f), own('page.css')) : own(f)))
+    made.set(f.startsWith('project/') ? f.slice(8) : `components/${f}`, await fill(f, name ? page(name, own(f), own('page.css'), recipe.spelling === 'US' ? 'en-US' : undefined) : own(f)))
   }
   if (files.includes('bundle.mjs')) {
     /** A package the bundle needs, from BRAND_KIT_MODULES (a node_modules folder) or from a checkout beside this one that has it. */

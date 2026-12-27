@@ -26,8 +26,8 @@ import { sha256 } from './brand-kit/lib/source.mjs'
 import { signed, trimmed } from './brand-kit/lib/press.mjs'
 import { called, heard, said, typed } from './brand-kit/lib/room.mjs'
 import { added, change, pieces as piecesOf, tagged, tagOf, unzip } from './brand-kit/lib/slides.mjs'
-import { slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
-import { curly, HEADINGS, introduced, listed, straight, untidy } from './brand-kit/lib/words.mjs'
+import { faultsOf, slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
+import { american, curly, HEADINGS, introduced, listed, straight, untidy } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -188,6 +188,14 @@ try {
   test('kit: every file is in the manifest with its role, sha256, licence and status, and its source is kept for the maker', manifest.files.length === onDisk - 1 && manifest.files.every((f) => f.role && /^[0-9a-f]{64}$/.test(f.sha256) && !f.source && f.licence && f.status) && manifest.files.every((f) => inside.files[f.path]), `${manifest.files.length} of ${onDisk}`)
   test('kit: names follow the standard', ['00 START HERE.md', 'logos/saltmarsh-ferry-flag-on-dark.svg', 'logos/saltmarsh-ferry-wordmark-white.svg', 'fonts/OFL-SuezOne.txt', 'fonts/web/Actor-Regular.woff2', 'Channel art/MANIFEST.sha256', 'Imagery/RIGHTS.csv'].every((p) => existsSync(join(made.home, KIT, p))))
   test('kit: START HERE keeps its fixed order', (() => { const h = [...kit('00 START HERE.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]); return h.join('|') === 'What Saltmarsh Ferry is|Is this look live|Which file for which job|Colours and type in five lines|Never|What does not exist, and why|The Claude design system|To change something|What is retired' })())
+  const waits = (await run({ ...recipe(), questions: ['Should the flag be on the shop sign?'] })).home, asked = readFileSync(join(waits, KIT, '00 START HERE.md'), 'utf8'), heads = [...asked.matchAll(/^## (.+)$/gm)].map((m) => m[1])
+  test('kit: what waits for the owner is the last thing in START HERE, after every file', heads.at(-1) === 'What is waiting for a yes' && asked.indexOf('Should the flag be on the shop sign?') > asked.indexOf('## Which file for which job') && !asked.slice(0, asked.indexOf('## What is waiting for a yes')).includes('Should the flag'), heads.join('|'))
+  const us = readFileSync(join((await run({ ...recipe(), spelling: 'US' })).home, KIT, '00 START HERE.md'), 'utf8')
+  test('kit: a brand with American readers gets American spelling, and its file and folder names stay', american('Colours, a coloured edge and one licence, in `colours/palette.txt`. The recoloured centre is grey, 3 millimetres in.') === 'Colors, a colored edge and one license, in `colours/palette.txt`. The recolored center is gray, 3 millimeters in.' && !/\bcolours?\b/i.test(us.replace(/`[^`]*`|\S*colours\/\S*/g, '')) && us.includes('colours/palette'))
+  await run(recipe())
+  test('system: a preview with no styles of its own is still a whole page, and says its language', /<html lang="en-US">.*<body>\n<p>Hi<\/p>/s.test(page('Row', '<!-- @dsCard group="Pieces" -->\n<p>Hi</p>', '', 'en-US')))
+  const line = { text: 'How it works here', left: 40, top: 40, bottom: 80, colour: '#000001', family: 'Suez One' }, box = [{ text: 'How it works here', x: 40, y: 40, w: 400, h: 40, name: 'Title', kind: 'sp' }, { x: 300, y: 0, w: 300, h: 400, name: 'Photo', kind: 'pic' }], ends = (right, lost) => { const now = [{ mine: [{ ...line, right, lost }], on: new Map() }, { mine: [], on: new Map() }]; return faultsOf({ boxes: box, now, was: now, width: 600, height: 400, brand: ['suezone'], ground: '#ffffff' }).join() }
+  test('used: words whose end a later picture covers are caught, and words that stop before it are not', /the end of .How it works here. is hidden/.test(ends(300, 380)) && !/hidden/.test(ends(290, null)), ends(300, 380))
   test('kit: START HERE says what is missing and what was left out', kit('00 START HERE.md').includes('Music: the brand has no licensed music') && kit('00 START HERE.md').includes('Left out: The harbour postcard. Nobody knows who took it.'))
   test('kit: a rule the kit wrote is marked as such', inside.rules.some((r) => r.setBy) && inside.rules.some((r) => r.from === 'docs/brand.md') && !manifest.rules.some((r) => r.from))
   test('kit: a colour kept to one page is in the palette and the README, and never in the tokens', kit('colours/palette.txt').includes('Regatta day, kept apart') && kit('colours/palette.txt').includes('#8A2F5A') && !kit('colours/tokens.json').includes('8a2f5a'))
@@ -221,6 +229,14 @@ try {
   const fresh = index(sys), onto = index(sys, { onto: join(work, 'live.json') })
   test('system: the index names every upload, in the standard\'s order', fresh.groups.join('|') === 'Logos|Icons|Channel art|Imagery' && fresh.createdOnFiles && Object.values(fresh.assetGroups).flatMap((g) => Object.values(g.files)).length === uploads.length, fresh.groups.join('|'))
   test('system: a live index keeps its birth mark, its name for code and its other groups', onto.convertedFrom && !onto.createdOnFiles && onto.namespace === 'Boat' && onto.sections.a === 'b' && onto.groups.at(-1) === 'Old' && !onto.assetGroups.Logos.files.gone)
+  writeFileSync(join(sys, 'uploads.json'), JSON.stringify(uploads.map((u, i) => ({ ...u, blob: `${i + 1}`.padStart(32, '0') }))))
+  test('system: the index is refused while its pictures carry the ids of a trial run', /have no upload id yet/.test(throws(() => index(sys))))
+  writeFileSync(join(work, 'stored.json'), JSON.stringify({ assets: uploads.map((u, i) => ({ opaque_id: `stored-${i}`, source_sha256: u.sha256, size_bytes: u.size })) }))
+  test('system: each picture is named by the id it is stored under, found by its checksum', Object.values(index(sys, { ids: join(work, 'stored.json') }).assetGroups).flatMap((g) => Object.values(g.files)).every((f) => /^stored-/.test(f.blob)))
+  writeFileSync(join(sys, 'uploads.json'), JSON.stringify(uploads.map((u, i) => ({ ...u, blob: `made-up-${i}` }))))
+  writeFileSync(join(work, 'stored.json'), JSON.stringify({ assets: [] }))
+  test('system: a picture that was never stored stops the index', /not among the stored ones/.test(throws(() => index(sys, { ids: join(work, 'stored.json') }))))
+  test('system: a mark called a shape says so in a sentence', /a sentence that people read/.test(await run({ ...recipe(), marks: recipe().marks.map((k) => ({ ...k, shape: true })) }).then(() => '', (e) => e.message)))
   test('system: the index says the pages come from code', fresh.editing === 'code' && onto.editing === 'code')
   const home = join(sys, '..', '1 Brand kit (permanent)/manifest.json'), was = readFileSync(home, 'utf8')
   writeFileSync(home, JSON.stringify({ ...JSON.parse(was), oldGroups: { Old: { name: 'Old, do not use', drop: ['moved.png'] } } }))

@@ -1,0 +1,9 @@
+<!-- @dsCard group="Foundations" height=330 subtitle="Brygada 1918 Bold, one color, with a burgundy line under it" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(box(stack(
+  h("div", null, h(H.Headline, { size: "first", second: "Terrible at shopping, though." }, "Your dog loves you too."), say("first, once, at the top of the first page")),
+  h("div", null, h(H.Headline, null, "Best thing you do together?"), say("page, at the top of any other page")),
+  h("div", null, h(H.Headline, { size: "gift" }, "Your Dog’s Personality Blanket"), say("gift, for the name of a gift")))));
+</script>

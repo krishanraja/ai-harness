@@ -74,6 +74,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `windows` | For a size the tool cannot follow through the window widths, what to say about it in the size table, by the name of the style |
+   | `notALogo`, on a mark | A drawing kept with the logos that is not one, such as a character. It is left off the printer's sheet of logos |
    | `noVector`, on a mark | What to say when no vector of it exists, if the usual line is not true of this brand |
    | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `made-from.json` only |
    | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Films from before the redesign", "drop": ["moved.png"] } }`. They go last |
@@ -182,7 +183,7 @@ The tool stops at the folder. To publish, a session with the right to do so:
 1. adds each file to the brand's kit folder in Drive and reads its size back, then moves the copy it replaced into the kit's own `_Archive (replaced <date>)` folder, only when this work uploaded that copy, and deletes nothing;
 2. uploads the pictures listed in `system/uploads.json` to the Claude system, and writes the id and the size each one came back with into its `"blob"` and `"size"` (the store tidies an SVG, so its size changes);
 3. runs `components.mjs`, for a brand that has component pages, opens each page that changed, and sends them;
-4. runs `index` (with `--onto <file>` for a system that is already live, so its older groups stay), and sends `project/design-system.json` last.
+4. runs `index` (with `--ids` and the saved answer of list_assets, so each picture is named by the id it really has, `--onto <file>` for a system that is already live, so its older groups stay, and `--note` when the look was not read from a live website), and sends `project/design-system.json` last.
 
 ## Limits
 

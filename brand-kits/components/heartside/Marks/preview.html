@@ -1,0 +1,10 @@
+<!-- @dsCard group="Brand" height=471 subtitle="The dog on its burgundy square" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  box(side(stack(h("img", { src: "{{file Logos/heartside-dog-mark-on-light-1254w.png}}", alt: "Heartside: a dachshund winking, with a letter", style: { width: 220 } }), say("The mark, on any light ground.")),
+    stack(h("div", { style: { display: "flex", gap: 24, alignItems: "end", minHeight: 132 } }, h(H.Mark, { size: 132 }), h(H.Mark, { size: 44, round: true }), h(H.Mark, { size: 36, round: true })), say("At 132, 44 and 36 pixels. In a header its corners are soft.")),
+    stack(h(H.Buddy, { size: 140 }), say("Buddy, the guide in the shop. He is not the logo.")))),
+  h("div", { className: "hs-on-stamp" }, box(h("div", { style: { display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" } }, h(H.Mark, { size: 120 }), h("p", { style: { flex: "1 1 200px" } }, "On burgundy the square melts into the ground, and only the dog shows."))))));
+</script>
