@@ -68,8 +68,8 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bad.** 14 November to 22 December: the PC sync was blocked for 32 runs, with several reasons in turn ([heartbeats](../state/heartbeats.json)).
 - **Check.** Blocks the merge: `node scripts/check-aggregate.mjs` and `node scripts/validate-release-coherence.mjs`. `validate.yml` also runs `scripts/Build-HarnessRelease.ps1` twice and tests the installer against the result. None of them can see a real PC.
 - **Judge.** The hash comparison on the machine, which reads installed files and never the installer's own word.
-- **Last result.** Codex, Claude Code and Cursor last recorded an install of v2026.12.12.2. On 24 December the sync was blocked again (`checkout-update`, first run).
-- **Raise it.** Clear that block with the [operator guide](harness/MACHINE-JOB.md) and read the next heartbeat. Next: refresh the four cloud catalogues. [CURRENT.md](../CURRENT.md) records three as stale and Codex Cloud as awaiting a refresh.
+- **Last result.** Codex, Claude Code and Cursor installed v2026.12.25.4 on 26 December, which their [receipts](../state/deployments) prove. The register still said v2026.12.12.2 on 27 December, because the nightly job read only the receipt of the newest release. It now records the newest install each client can prove (`node scripts/test-register-release.mjs`). The sync of 26 December was blocked because a client test failed (`canary-failed`).
+- **Raise it.** Clear the blocked sync with the [operator guide](harness/MACHINE-JOB.md) and read the next heartbeat. Next: refresh the four cloud catalogues. [CURRENT.md](../CURRENT.md) records three as stale and Codex Cloud as awaiting a refresh.
 - **Stop when.** Installed files match and only the behaviour is wrong. That is a routing problem.
 
 ### The judge panel

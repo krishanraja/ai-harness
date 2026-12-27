@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { describeCorrectionGap, describeInstall, exitFor, nextStep, statusText } from './lib/operator-status.mjs'
+import { describeCorrectionGap, describeInstall, exitFor, installNote, nextStep, statusText } from './lib/operator-status.mjs'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
 const OUTPUT = join(ROOT, 'CURRENT.md')
@@ -115,7 +115,7 @@ function render() {
       row.run?.path && `[Run](${row.run.path})`,
       row.report && `[Client](${row.report})`,
     ].filter(Boolean).join(' · ')
-    out(`| ${row.name} | ${describeInstall(row, true)} | **${row.route}**${row.gaps ? ` · ${row.gaps} gap${row.gaps === 1 ? '' : 's'}` : ''} | ${proof || 'Awaiting current release'} |`)
+    out(`| ${row.name} | ${describeInstall(row, true)} | **${row.route}**${row.gaps ? ` · ${row.gaps} gap${row.gaps === 1 ? '' : 's'}` : ''} | ${proof || installNote(row)} |`)
   }
   out()
   out('An install receipt describes recorded bytes. Only the named client can show what it loaded. A sync heartbeat dates a job. It cannot clear a routing failure.')

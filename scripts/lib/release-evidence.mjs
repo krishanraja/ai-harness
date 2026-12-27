@@ -7,6 +7,7 @@ import { allowedOwners, assessCanary, readSurfaceCanary, recordFields } from './
 import { HOST_CLOCK, REPORTED, readReceipt, assessDeployment, skillsAggregate } from './deployment-evidence.mjs'
 import { assessHeartbeat, validUtcTime, utcAfter } from './heartbeat-evidence.mjs'
 import { runStarted, machineReceipt, checkMachine } from './machine-evidence.mjs'
+import { compareReleases, isVersion } from './release-order.mjs'
 import { readEvidenceFile } from './evidence-file.mjs'
 import { evidenceJson } from './evidence-json.mjs'
 import { createHash } from 'node:crypto'
@@ -36,7 +37,13 @@ const basename = (id) => id === 'codex-current' ? 'Codex' : id === 'claude-code-
   : id === 'cursor-primary' ? 'Cursor' : 'Codex secondary'
 
 function installation(root, release, surface, summary, tree, now) {
-  if (summary.release_id !== release.release_id) return { status: 'stale' }
+  if (summary.release_id !== release.release_id) {
+    // The day of an install counts only beside the hash that proved it.
+    const proved = validUtcTime(summary.deployed_at_utc) && /^[A-F0-9]{64}$/.test(summary.installed_ordinal_aggregate_sha256)
+    const comparable = isVersion(summary.release_id) && isVersion(release.release_id)
+    return { status: 'stale', deployed: proved ? summary.deployed_at_utc.slice(0, 10) : null,
+      behind: comparable && compareReleases(summary.release_id, release.release_id) < 0 }
+  }
   if (summary.status === REPORTED) return { status: 'reported' }
   const path = `state/deployments/${release.release_id}-${surface}.json`
   const links = [summary.evidence].flat().filter((f) => typeof f === 'string' && f.startsWith('state/deployments/'))

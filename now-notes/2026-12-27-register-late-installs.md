@@ -1,0 +1,3 @@
+Status: The nightly job that records what is installed on Krish's computer now counts an install even when a newer release was registered before the job ran. It used to read only the receipt of the newest release, so `CURRENT.md` said Codex, Claude Code and Cursor were on the release of 12 December when their receipts proved the release of 25 December. `CURRENT.md` also gives the day of each install and says when a newer release is waiting. One written test case was added for a reported fault that an earlier change has already repaired; no model has been run on it.
+Next: After the next nightly steward run, read `CURRENT.md` and check that those three clients show v2026.12.25.4 or a newer release.
+North Star check (2026-12-27): holds.

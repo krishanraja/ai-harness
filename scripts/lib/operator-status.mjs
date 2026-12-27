@@ -20,9 +20,17 @@ export function describeRoute(row) {
 export function describeInstall({ install, release }, snapshot = false) {
   if (install.status === 'verified') return `${install.skills} match Git`
   if (install.status === 'unverified') return snapshot ? `${install.skills} recorded` : 'Git unavailable'
-  if (install.status === 'stale') return release || 'Older release'
+  if (install.status === 'stale') return release ? release + (snapshot && install.deployed ? `, installed ${install.deployed}` : '') : 'Older release'
   if (install.status === 'reported') return 'Clock only'
   return 'INVALID'
+}
+
+/** What the status page says when a client has no evidence for the latest release. */
+export function installNote({ install, release }) {
+  if (install.status !== 'stale') return 'Awaiting current release'
+  if (!release) return 'No install recorded.'
+  const waiting = install.behind ? 'A newer release is waiting.' : 'The approved release is an older one.'
+  return install.deployed ? `Installed. ${waiting}` : waiting
 }
 
 export function nextStep(evidence) {

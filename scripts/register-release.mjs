@@ -20,7 +20,9 @@
  *              scripts/validate-release-coherence.mjs requires.
  *   reconcile  after a PC install's evidence is merged, move each awaiting
  *              surface whose state/deployments record shows a verified install
- *              onto the release.
+ *              onto the release. An install of a release that is no longer the
+ *              latest is recorded too, on the approval Git kept, and its
+ *              surface goes on waiting for the latest one.
  *
  *   node scripts/register-release.mjs --manifest <release-vX.json> --published-at <iso>
  *        [--previous-manifest <json>] [--registry <path>] [--today <yyyy-mm-dd>] [--dry-run]
@@ -31,12 +33,14 @@
 
 import { createHash } from 'node:crypto'
 import { ALGORITHM, HOST_CLOCK, REPORTED, skillsAggregate, assessDeployment, readReceipt } from './lib/deployment-evidence.mjs'
-import { assessHeartbeat, validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { assessHeartbeat, utcAfter, validUtcTime } from './lib/heartbeat-evidence.mjs'
+import { compareReleases, isVersion, version } from './lib/release-order.mjs'
 import { readEvidenceFile, replaceEvidenceFile } from './lib/evidence-file.mjs'
 import { evidenceJson } from './lib/evidence-json.mjs'
 import { parseYaml } from './lib/yaml.mjs'
 export { skillsAggregate }
-import { existsSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -46,12 +50,6 @@ const FOLLOWS_MAIN = new Set(['codex-cloud'])
 const VERIFIED = 'current-installed-hash-verified-automatic-install'
 const hash = (s) => typeof s === 'string' && /^[A-F0-9]{64}$/.test(s)
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex').toUpperCase()
-
-function version(id) {
-  if (typeof id !== 'string' || !/^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id) ||
-      !validUtcTime(id.slice(1, 11).replaceAll('.', '-') + 'T00:00:00Z')) throw new Error('Invalid release id.')
-  return id.slice(1).split('.').map(BigInt)
-}
 
 // One delayed build must never displace the newer release or rotate away
 // the rollback target. A rollback is a separate, explicit operation.
@@ -100,6 +98,38 @@ export function replaceBlock(text, key, block) {
 export function scalar(block, field) {
   const m = new RegExp(`^  ${field}:[ \\t]*(.*)$`, 'm').exec(block || '')
   return m ? m[1].trim() : null
+}
+
+const APPROVAL = ['release_id', 'source_commit', 'published_at', 'manifest_sha256', 'skills_tree_aggregate_sha256', 'artifact_hash_algorithm', 'approved_by']
+
+/** The latest approval written in one version of the register. */
+export function approvedBlock(text) {
+  const latest = getBlock(text, 'latest_approved_release')
+  return Object.fromEntries(APPROVAL.map((k) => [k, scalar(latest, k)]))
+}
+
+/**
+ * The approval of a release the register has since moved past. The register
+ * keeps three, so the approval is read from the commit that registered the
+ * release. The commit's title only finds it: what counts is the block that
+ * commit holds, on main's own line of commits, so that nothing a branch wrote
+ * and took back can approve a release. Null when Git has no such approval.
+ */
+export function approvedRelease(id, { root = HARNESS } = {}) {
+  version(id)
+  const path = 'state/skill-registry.yaml'
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', ...args], {
+    cwd: root, encoding: 'utf8', timeout: 10000, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'],
+    env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_CEILING_DIRECTORIES: resolve(root, '..') },
+  })
+  try {
+    for (const line of git('log', '--first-parent', '--format=%H %s', '--', path).split('\n')) {
+      if (line.slice(line.indexOf(' ') + 1) !== `release: register ${id}`) continue
+      const approval = approvedBlock(git('show', `${line.slice(0, line.indexOf(' '))}:${path}`))
+      if (approval.release_id === id) return approval
+    }
+  } catch { /* No history here, or not a repository. */ }
+  return null
 }
 
 const folded = (text) => {
@@ -230,16 +260,56 @@ function editSurfaces(text, fn) {
  * hashes or links belonging to an earlier installation. A later exact receipt
  * supersedes the weaker report, including when the release id is unchanged.
  */
-export function reconcileDeployments(text, { root = HARNESS, now = new Date(), aggregateFor = skillsAggregate } = {}) {
+export function reconcileDeployments(text, { root = HARNESS, now = new Date(), aggregateFor = skillsAggregate, approvalFor = approvedRelease } = {}) {
   const inventory = parseYaml(text).surface_deployments
-  const latest = getBlock(text, 'latest_approved_release')
-  const release = Object.fromEntries(['release_id', 'source_commit', 'published_at', 'manifest_sha256',
-    'skills_tree_aggregate_sha256', 'artifact_hash_algorithm'].map((k) => [k, scalar(latest, k)]))
+  const release = approvedBlock(text)
   const { release_id: id, source_commit: commit } = release
   if (!/^v\d{4}\.\d{2}\.\d{2}\.\d+$/.test(id) || !validUtcTime(release.published_at)) throw new Error('Invalid release identity.')
   const heartbeats = readReceipt(join(root, 'state/heartbeats.json')).record || {}
-  const updated = [], refused = []
+  const updated = [], refused = [], passedOver = []
   let tree
+  const installed = (surface, { of, d, result, aggregate, status, previous }) => {
+    updated.push(surface)
+    const canary = `state/canaries/${of.release_id}-${surface}.json`
+    return {
+      previous_release: previous, release_id: of.release_id, source_commit: of.source_commit, rollback_directory: null,
+      installed_skill_count: result.skills, per_skill_hashes_exact: result.skills,
+      installed_file_count: result.files, installed_ordinal_aggregate_sha256: aggregate,
+      deployed_at: d.deployed_at_utc.slice(0, 10), deployed_at_utc: d.deployed_at_utc,
+      evidence: [...(existsSync(join(root, canary)) ? [canary] : []), `state/deployments/${of.release_id}-${surface}.json`],
+      status,
+    }
+  }
+  // This job runs once a night, and a newer release is often registered between
+  // an install and that night's run. The newest receipt that proves itself is
+  // still a real install, so it is recorded. One that cannot be proved is named
+  // and passed over: it says nothing about the latest release and must not stop
+  // other clients. An install made before the recorded one is no news, whatever
+  // its number, because a client can be put back on an older release.
+  const olderInstall = (surface, fields) => {
+    const recorded = isVersion(fields.release_id) ? fields.release_id : null
+    const completes = (candidate) => candidate === recorded && !validUtcTime(fields.deployed_at_utc)
+    const candidates = receiptReleases(root, surface)
+      .filter((r) => compareReleases(r, id) < 0 && (!recorded || completes(r) || compareReleases(r, recorded) > 0))
+      .sort(compareReleases).reverse()
+    for (const candidate of candidates) {
+      const pass = (reason) => passedOver.push({ surface, release: candidate, reason })
+      const receipt = readReceipt(join(root, `state/deployments/${candidate}-${surface}.json`))
+      if (receipt.status !== 'present') { pass('Unreadable install receipt.'); continue }
+      const of = approvalFor(candidate, { root })
+      if (of?.release_id !== candidate || !of.approved_by || of.approved_by === 'null') { pass('No approval of this release was found in Git.'); continue }
+      let source
+      try { source = aggregateFor(of.source_commit, { root }) } catch { /* The commit is not in this checkout. */ }
+      const result = assessDeployment(receipt.record, { release: of, surface, tree: source, now })
+      if (result.status !== 'verified') { pass(result.reason); continue }
+      if (validUtcTime(fields.deployed_at_utc) && !utcAfter(receipt.record.deployed_at_utc, fields.deployed_at_utc)) continue
+      return installed(surface, {
+        of, d: receipt.record, result, aggregate: source.aggregate, status: fields.status,
+        previous: completes(candidate) ? fields.previous_release : fields.release_id,
+      })
+    }
+    return null
+  }
   const out = editSurfaces(text, (surface, fields) => {
     const weak = fields.status === REPORTED && fields.release_id === id
     if (!Object.hasOwn(HOST_CLOCK, surface)) return null
@@ -258,9 +328,10 @@ export function reconcileDeployments(text, { root = HARNESS, now = new Date(), a
     const receipt = readReceipt(join(root, deployment))
     if (receipt.status === 'missing') {
       if (late) { refused.push({ surface, reason: 'Missing install receipt for the later client report.' }); return null }
+      if (weak) return null
       const beat = heartbeats[HOST_CLOCK[surface]]
-      if (weak || beat?.release !== id || assessHeartbeat(beat, { now, maxAgeSeconds: 48 * 3600 }).status !== 'ok' ||
-          Date.parse(beat.last_run) < Date.parse(release.published_at)) return null
+      if (beat?.release !== id || assessHeartbeat(beat, { now, maxAgeSeconds: 48 * 3600 }).status !== 'ok' ||
+          Date.parse(beat.last_run) < Date.parse(release.published_at)) return olderInstall(surface, fields)
       updated.push(surface)
       return {
         previous_release: fields.release_id, release_id: id, source_commit: commit, rollback_directory: null,
@@ -276,21 +347,22 @@ export function reconcileDeployments(text, { root = HARNESS, now = new Date(), a
       refused.push({ surface, reason: receipt.status === 'invalid' ? 'Unreadable install receipt.' : result.reason })
       return null
     }
-    updated.push(surface)
     // Link the report even if it failed. The canary reader independently
     // verifies its contents. A reference is never a behavioural verdict.
-    if (late) return { evidence: [canary, ...linked] }
-    return {
-      previous_release: weak ? fields.previous_release : fields.release_id,
-      release_id: id, source_commit: commit, rollback_directory: null,
-      installed_skill_count: result.skills, per_skill_hashes_exact: result.skills,
-      installed_file_count: result.files, installed_ordinal_aggregate_sha256: tree.aggregate,
-      deployed_at: d.deployed_at_utc.slice(0, 10), deployed_at_utc: d.deployed_at_utc,
-      evidence: [...(present ? [canary] : []), deployment],
-      status: VERIFIED,
-    }
+    if (late) { updated.push(surface); return { evidence: [canary, ...linked] } }
+    return installed(surface, {
+      of: release, d, result, aggregate: tree.aggregate, status: VERIFIED,
+      previous: weak ? fields.previous_release : fields.release_id,
+    })
   })
-  return { text: out, updated, refused }
+  return { text: out, updated, refused, passedOver }
+}
+
+/** Every release one client has an install receipt for, in no set order. */
+function receiptReleases(root, surface) {
+  let files
+  try { files = readdirSync(join(root, 'state/deployments')) } catch { return [] }
+  return files.map((f) => /^(v\d{4}\.\d{2}\.\d{2}\.\d+)-(.+)\.json$/.exec(f)).filter((m) => m?.[2] === surface && isVersion(m[1])).map((m) => m[1])
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
@@ -315,11 +387,12 @@ if (isMain) {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(original)
     if (args.includes('--reconcile-deployments')) {
       const r = reconcileDeployments(text)
+      for (const item of r.passedOver) console.error(`::warning::The install receipt of ${item.surface} for ${item.release} was not counted. ${item.reason}`)
       for (const item of r.refused) console.error(`Refused ${item.surface}. ${item.reason} Preserve the receipt and compare it with the approved source.`)
       if (r.refused.length) process.exitCode = 1
       if (!dryRun && r.updated.length && !r.refused.length) replaceEvidenceFile(registryPath, original, r.text)
       if (r.refused.length) { console.error('Registry unchanged. Compare the conflicting receipts before retrying.'); process.exit(1) }
-      console.log(r.updated.length ? `Reconciled onto the latest release: ${r.updated.join(', ')}.` : 'No awaiting surface has a verified install record yet.')
+      console.log(r.updated.length ? `Recorded the newest proved install of: ${r.updated.join(', ')}.` : 'No awaiting surface has a verified install that is not recorded yet.')
     } else {
       const manifestPath = flag('--manifest')
       const publishedAt = flag('--published-at')
