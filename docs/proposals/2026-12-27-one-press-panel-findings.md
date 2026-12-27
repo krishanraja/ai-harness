@@ -28,7 +28,7 @@ Ruling (Krish, 2026-12-27): the one-press rule for a finished piece's paid steps
 | The rule on preparing a chargeable operation (`cloud-tool-access-in-every-session.preparing-a-chargeable-operation`) still called a fleet model route call the one exception | Fixed here. It names both exceptions, so the two rules agree. |
 | The shared block copied the permission into every repository | Fixed here, as set out above. His answer does not put it back. |
 
-The rule still approves only what the reservation grants. On 27 December he also approved the database change it books through (`20261231660000_piece_credits`), which was applied that day. No weekly limit is set, so nothing is approved until he sets one himself.
+The rule still approves only what the reservation grants. On 27 December he also approved the database change it books through (`20261231660000_piece_credits`), which was applied that day. Read in Control Center's database at 09:47 UTC that day, its table of weekly limits (`piece_limits`) was empty. While a venture has no limit there, nothing is approved for it, and only his own signed-in press can write one.
 
 ## Which job it serves
 
