@@ -157,8 +157,8 @@ export function renderSteps(calls) {
   if (new Set(checks.map((c) => JSON.stringify(c.options.schema))).size !== 1 || new Set(designs.map((c) => JSON.stringify(c.options.schema))).size !== 1) throw new Error('two helpers with one job no longer answer in one shape')
   // The words that only make sense to a helper started by the script, each with what to say to a reader of the steps.
   const swaps = [
-    ['read and propose only. Do not', 'Read and propose only. Do not'],
-    ['the session that started this workflow makes those once', 'step 6 makes the ones that are due, once'],
+    ['read and propose only. Nothing is approved', 'Read and propose only. Nothing is approved'],
+    ['the session that started this workflow writes the ones that are due, once', 'step 6 writes the ones that are due, once'],
     ['Follow the compose rules below.', 'Follow the compose rules read in step 1.'],
     ['Check it against the rules and limits below', 'Check it against the rules and limits read in step 1'],
     [' Return your answer only through the structured output.', ''],
@@ -184,13 +184,13 @@ In Claude Code a guard sees every call a \`/compose\` helper makes and refuses a
 
 1. Set your coding tool to ask before each call to a connected tool, where it can.
 2. Read the list of calls allowed: \`node scripts/compose-guard.mjs --list\` in this skill's folder, or the list at the top of that file. A session that can reach neither calls no connected tool but Control Center's own reads.
-3. Make no other call to a connected tool, and let no helper make one. Read a schema freely; loading one calls nothing.
+3. Make no other call to a connected tool, and let no helper make one.
 
 These steps hold no provider's price, flag or balance. Those stand in \`references/compositions.md\`, which has a re-check date.
 
 ## The rules for every step
 
-They are rule \`authority.never-publish-post-send\` of the operating contract, put in words a helper can follow without having read it. Where the two differ, the contract is right.
+The approval rules are the operating contract's (rule \`authority.never-publish-post-send\`), and the contract is right wherever these words differ from it. These say only how a compose run keeps them.
 
 ${plain(rules)}
 

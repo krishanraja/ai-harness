@@ -46,8 +46,9 @@ test('every agent is told the hard rules first and the outcome last, as quoted w
   assert.equal(calls[0].options.label, 'guard', 'the guard is proved before anything else runs')
   assert.doesNotMatch(calls[0].prompt, /refused by compose-guard/, 'a helper without the guard is never told what its refusal says')
   for (const { prompt, options } of calls.slice(1)) {
-    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Do not generate media, spend credits, send, post, publish'), options.label)
-    assert.match(prompt, /Never call a Control Center tool whose name starts with prepare_ or execute_/)
+    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Nothing is approved in this run'), options.label)
+    assert.match(prompt, /nothing is made, changed, spent, sent or published anywhere/)
+    assert.match(prompt, /Call only the reads on the compose guard's list/)
     assert.ok(prompt.trimEnd().endsWith(JSON.stringify(sly)), `${options.label} ends with the outcome as data`)
     assert.ok(options.schema && options.phase, `${options.label} answers in a fixed shape`)
   }
@@ -78,7 +79,7 @@ test('a chain nobody checked is never called checked', async () => {
 test('the written steps carry every rule the agents get, and no words that only a helper would understand', async () => {
   const steps = read(STEPS)
   const { calls } = await runCompose(source, OUTCOME, standIn)
-  for (const wall of ['Do not generate media, spend credits, send, post, publish, schedule, upload', 'Never call a Control Center tool whose name starts with prepare_ or execute_', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
+  for (const wall of ['nothing is made, changed, spent, sent or published anywhere', 'Call only the reads on the compose guard\'s list', 'No tool on it can also spend, not even with a flag that makes it show its price first', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
     assert.ok(steps.includes(wall), wall)
     assert.ok(calls.some((c) => c.prompt.includes(wall)), `the script still says: ${wall}`)
   }
@@ -91,7 +92,7 @@ test('a step added to the script stops the render until the written steps know i
   const more = source.replace("phase('Decide')\n", "phase('Decide')\nawait agent(`${RULES}\\n\\nOne more step.`, { label: 'taste', phase: 'Decide' })\n")
   assert.notEqual(more, source)
   await assert.rejects(renderCompose(more), /does not know the agent "taste"/)
-  await assert.rejects(renderCompose(source.replace(' Default to doubt.', '').replace('makes those once', 'files those once')), /no longer says/)
+  await assert.rejects(renderCompose(source.replace(' Default to doubt.', '').replace('writes the ones that are due, once', 'files the ones that are due, once')), /no longer says/)
 })
 
 test('the render stops when the script tells a helper something the written steps would leave out', async () => {

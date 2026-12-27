@@ -116,6 +116,30 @@ t('backfill cannot relabel or rewrite an existing provenance index', () => {
   } finally {rmSync(dir,{recursive:true,force:true})}
 })
 
+t('a rule file beside a skill has its own entry, and an edit to it needs a source', () => {
+  const root = fixture()
+  for (const dir of ['references', 'scripts']) mkdirSync(join(root, 'skills/tool-router', dir), { recursive: true })
+  writeFileSync(join(root, 'skills/tool-router/SKILL.md'), '# Router\n\n## Compose\n\nBody.\n')
+  const shapes = join(root, 'skills/tool-router/references/compositions.md')
+  const guard = join(root, 'skills/tool-router/scripts/compose-guard.mjs')
+  const file = (rule, other) => `# Shapes\n\n## Rules of assembly\n\n${rule}\n\n## Shapes\n\n${other}\n`
+  writeFileSync(shapes, file('1. One chain, one place.', 'A shape.'))
+  writeFileSync(guard, 'export const READS = {}\n')
+  const ledger = ledgerFor(root)
+  assert(check(ledger, root).problems.length === 0, check(ledger, root).problems.join(' | '))
+  assert(ledger.includes('tool-router.references-compositions-md-rules') && ledger.includes('tool-router.scripts-compose-guard-mjs'), 'both files have an entry')
+  writeFileSync(shapes, file('1. One chain, one place.', 'Another shape.'))
+  assert(check(ledger, root).problems.length === 0, 'only the named chapter is a rule')
+  writeFileSync(shapes, file('1. Any place.', 'A shape.'))
+  writeFileSync(guard, 'export const READS = { someone: ["send"] }\n')
+  const { problems } = check(ledger, root)
+  assert(problems.length === 2 && problems.every((p) => /changed but brain\/rules.yaml still records/.test(p)), problems.join(' | '))
+  writeFileSync(shapes, '# Shapes\n\n## Renamed\n\n1. Any place.\n')
+  let said = ''
+  try { extract(root) } catch (e) { said = e.message }
+  assert(/no chapter "Rules of assembly"/.test(said), 'a renamed chapter is said, never skipped')
+})
+
 t('a canon that matches its ledger reports nothing', () => {
   const root = fixture()
   const { problems, counts } = check(ledgerFor(root), root)

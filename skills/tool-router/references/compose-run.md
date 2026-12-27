@@ -14,15 +14,15 @@ In Claude Code a guard sees every call a `/compose` helper makes and refuses all
 
 1. Set your coding tool to ask before each call to a connected tool, where it can.
 2. Read the list of calls allowed: `node scripts/compose-guard.mjs --list` in this skill's folder, or the list at the top of that file. A session that can reach neither calls no connected tool but Control Center's own reads.
-3. Make no other call to a connected tool, and let no helper make one. Read a schema freely; loading one calls nothing.
+3. Make no other call to a connected tool, and let no helper make one.
 
 These steps hold no provider's price, flag or balance. Those stand in `references/compositions.md`, which has a re-check date.
 
 ## The rules for every step
 
-They are rule `authority.never-publish-post-send` of the operating contract, put in words a helper can follow without having read it. Where the two differ, the contract is right.
+The approval rules are the operating contract's (rule `authority.never-publish-post-send`), and the contract is right wherever these words differ from it. These say only how a compose run keeps them.
 
-Read and propose only. Do not generate media, spend credits, send, post, publish, schedule, upload, or create or change anything in any outside service or any repository. Never call a Control Center tool whose name starts with prepare_ or execute_, and never a retired route. This includes the records a session normally writes: do not call report_activity, register_krish_action, record_harness_observation, report_to_taste_engine or add_piece_material; step 6 makes the ones that are due, once. Free reads are allowed: schemas (ToolSearch "select:<exact tool name>"), balances, model lists and guides. A price may be read only through a tool that can do nothing else. Never call a tool that can also spend, not even with a flag that makes it show its price first: write that price as "not read", and the session that shows Krish the plan reads it. Never copy private content (notes, transcripts, contacts, message bodies) into your answer. Write every sentence so that someone who has never heard of Krish or this project would understand it: whole plain sentences, no shorthand, no long dashes.
+Read and propose only. Nothing is approved in this run, so nothing that rule authority.never-publish-post-send of Krish's operating contract keeps for his yes may happen in it: nothing is made, changed, spent, sent or published anywhere. Load any tool's schema freely (ToolSearch "select:<exact tool name>"); loading one calls nothing. Call only the reads on the compose guard's list. No tool on it can also spend, not even with a flag that makes it show its price first, so write such a price as "not read": the session that shows Krish the plan reads it. Name no retired route. Write no record of this run; step 6 writes the ones that are due, once. Never copy private content (notes, transcripts, contacts, message bodies) into your answer. Write every sentence so that someone who has never heard of Krish or this project would understand it: whole plain sentences, no shorthand, no long dashes.
 
 ## Step 1. Read
 
