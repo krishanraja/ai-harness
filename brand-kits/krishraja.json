@@ -38,8 +38,11 @@
     ],
     "voice": [
       {
-        "in": "public/ai-keynote-speaker.md",
-        "text": "When an AI agent does the work, who makes the call?"
+        "text": "Open with a question the audience already has, in words they would use. For example: “When an AI agent does the work, who makes the call?”",
+        "says": {
+          "in": "public/ai-keynote-speaker.md",
+          "text": "When an AI agent does the work, who makes the call?"
+        }
       },
       {
         "by": "kit",
@@ -77,15 +80,27 @@
     "logo": [
       {
         "by": "kit",
-        "text": "The logo is his name, set in Piazzolla at weight 800. There is no symbol beside it."
+        "text": "The logo is his name, set in Piazzolla at weight 800. It is always a file from the logos folder, never typed."
       },
       {
         "by": "kit",
-        "text": "Use a file from the logos folder. Typing the name again loses the spacing."
+        "text": "There is no symbol beside the name. Two finished pieces show the cartoon near it, the share card and the screen the homepage shows while it loads. They are the only exceptions."
       },
       {
         "by": "kit",
-        "text": "The icon is a cartoon of Krish in a sky disc. It is for a browser tab, a phone and a very small space, and never stands beside the name."
+        "text": "His name can also be plain words, in a headline, a by-line or an email. Then it is type and not the logo. As a headline it may be typed in Piazzolla 800 on two lines, with the letters .02em closer and the lines .9 of the size apart."
+      },
+      {
+        "by": "kit",
+        "text": "The icon is a cartoon of Krish in a sky disc. It is for a browser tab, a phone and a space too small for the name. It stands on white, mist or ink. On sky its disc disappears."
+      },
+      {
+        "by": "kit",
+        "text": "On a slide 1280 wide, the logo is 160 wide at the bottom right, 64 from the right edge and 48 from the foot. A slide that shows a photograph, or his name in type, goes without it."
+      },
+      {
+        "by": "kit",
+        "text": "In the header of a web page, the logo is 160 wide at the top left, 48 from the left edge and 28 from the top. On a phone it is 120 wide, 16 from the left edge and 18 from the top."
       }
     ],
     "colour": [
@@ -98,7 +113,7 @@
       },
       {
         "by": "kit",
-        "text": "A long page opens on sky, reads on white, proves on ink and asks on sky."
+        "text": "A long page opens on sky, reads on white and proves on ink. The homepage then asks on sky. A profile page and the one-sheet ask on ink."
       }
     ],
     "type": [
@@ -131,7 +146,7 @@
       },
       {
         "by": "kit",
-        "text": "It is the left edge of a photograph of Krish. Where there is no photograph, it may be the left edge of one ink panel."
+        "text": "It is the left edge of a photograph of Krish. Where there is no photograph, it may be the left edge of one flat panel: ink on sky or on white, or sky on ink."
       },
       {
         "text": "The small bars that count a figure lean by the same angle. They are the only other slanted thing.",
@@ -178,15 +193,15 @@
     "pictures": [
       {
         "by": "kit",
-        "text": "Real photographs of Krish, with his hair and chin inside the frame. The pale headshot sits on sky, never on white."
+        "text": "Real photographs of Krish, with his hair and chin inside the frame."
       },
       {
         "by": "kit",
-        "text": "One photograph to a view. It runs to the edges and carries the cut."
+        "text": "One photograph to a view. The portrait and the stage picture run to the edges and carry the cut. The headshot is shown whole and square, on sky, never on white."
       },
       {
         "by": "kit",
-        "text": "These three are the largest files the site has, and they are small. Check the pixels before you print one."
+        "text": "These three are the largest files the site has, and they are small. Show none of them wider than its own file: 700 pixels for the white chair, 800 for the headshot and 1024 for the portrait."
       }
     ],
     "motion": [
@@ -218,7 +233,7 @@
     ],
     "components": [
       {
-        "text": "The button is a square ink label, or a white one on ink. It has one height and its words never wrap.",
+        "text": "The button is a square ink label, or a white one on ink. On the homepage it has one height and its words never wrap. On a profile page it is at least that tall, and longer words may wrap on a phone.",
         "says": {
           "in": "src/components/home/home.css",
           "text": "One button: a square ink label (white on ink grounds), fixed height, never wraps."
@@ -237,13 +252,13 @@
       },
       {
         "by": "kit",
-        "text": "A page asks for one thing, so it has one kind of button and the same words on it each time."
+        "text": "A page asks for one thing, with the same words on every button: “Get in touch” on the homepage, and “Ask about a keynote” on the speaker page and anything about a talk."
       }
     ],
     "do": [
       {
         "by": "kit",
-        "text": "Give a talk its question first, then its title, then what the room leaves with."
+        "text": "Give a talk its title, then the question it answers, then what the room leaves with."
       },
       {
         "by": "kit",
@@ -306,7 +321,7 @@
       },
       {
         "by": "kit",
-        "text": "Never show the white chair photograph wider than 750 pixels or the portrait wider than 1024. They are small files and go soft."
+        "text": "Never show a photograph wider than its own file: 700 pixels for the white chair, 800 for the headshot, 1024 for the portrait. They go soft."
       }
     ]
   },
@@ -324,14 +339,14 @@
     "tokens": [
       {
         "name": "sky",
-        "usage": "The ground a page opens and closes on. On ink it is also the mark, the ring, and a button while it is pointed at. Never words, a line or a ring on white.",
+        "usage": "The ground a page opens on, and the ground the homepage ends on. On ink it is also the mark, the ring, and a button while it is pointed at. Never words, a line or a ring on white.",
         "shows": [
           "ink"
         ]
       },
       {
         "name": "ink",
-        "usage": "Words, rules and buttons, and the ground where the proof stands.",
+        "usage": "Words, rules and buttons, and the ground where the proof stands and a profile page ends.",
         "on": [
           "white",
           "sky",
@@ -370,11 +385,11 @@
       },
       {
         "name": "line",
-        "usage": "A thin divider on white, sky or mist: 1px, between logos or small rows. Rules between main rows are solid ink."
+        "usage": "A thin divider on white, sky or mist, 1px, between logos or small rows. The rule between main rows is solid ink, 2px."
       },
       {
         "name": "line-on-ink",
-        "usage": "The same thin divider on ink."
+        "usage": "Every divider and every rule on ink, 1px."
       },
       {
         "name": "ink-hover",
@@ -446,38 +461,51 @@
       "by": "kit",
       "text": "One set of colours for everything. Choose the ground first, and the rest follows from it."
     },
-    "accent": "Button and ring",
     "jobs": [
       {
         "job": "The top of a page, a title slide or a banner",
         "ground": "sky",
         "words": "ink",
-        "accent": "ink",
-        "line": "ink"
+        "button": "ink",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "line 1px"
       },
       {
         "job": "Anything to be read",
         "ground": "white",
         "words": "ink",
-        "accent": "ink",
-        "line": "ink"
+        "button": "ink",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "line 1px"
       },
       {
-        "job": "Proof: figures and episodes",
+        "job": "Proof, and the last section of a profile page",
         "ground": "ink",
         "words": "white",
-        "accent": "white",
-        "line": "line-on-ink"
+        "button": "white",
+        "ring": "sky",
+        "rule": "line-on-ink 1px",
+        "thin": "line-on-ink 1px"
       },
       {
         "job": "An aside, or a form field",
         "ground": "mist",
         "words": "ink",
-        "accent": "ink",
-        "line": "ink"
+        "button": "ink",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "line 1px"
       }
     ],
-    "then": "On ink the button is white and its keyboard ring is sky."
+    "then": "The keyboard ring is 3px thick and stands 3px off the button.",
+    "columns": {
+      "button": "Button",
+      "ring": "Keyboard ring",
+      "rule": "Rule between main rows",
+      "thin": "Thin divider"
+    }
   },
   "phone": {
     "at": [
@@ -505,7 +533,7 @@
           "css": "src/index.css",
           "var": "--font-display"
         },
-        "usage": "Always at weight 800. Never in italics and never for a sentence of reading.",
+        "usage": "Always at weight 800. Never in italics and never for a sentence of reading. Set the space between words .06em wider than the font does, and .08em in the opening headline.",
         "styles": [
           {
             "name": "hero",
@@ -528,7 +556,7 @@
               "scope": ".home h1",
               "prop": "font-weight"
             },
-            "usage": "The one line that opens the site, on sky, in three short lines. Letters sit .02em closer and words .08em further apart than the font sets them.",
+            "usage": "The one line that opens the homepage, on sky, in three short lines.",
             "sample": {
               "in": "src/content/hero.ts",
               "text": "Your AI Chief of Staff."
@@ -549,6 +577,11 @@
                 "scope": ".home .h-h1",
                 "prop": "line-height"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home .h-h1",
+              "prop": "word-spacing"
             }
           },
           {
@@ -572,7 +605,7 @@
               "scope": ".home h1",
               "prop": "font-weight"
             },
-            "usage": "The heading of the last section, where the page asks to be written to. Once on a page.",
+            "usage": "The heading of the homepage’s last section, where it asks to be written to. Once on a page.",
             "sample": {
               "in": "src/content/contact.ts",
               "text": "Get in touch."
@@ -588,6 +621,11 @@
                 "scope": ".contact-intro > h2",
                 "prop": "font-size"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
             }
           },
           {
@@ -611,7 +649,7 @@
               "scope": ".home h1",
               "prop": "font-weight"
             },
-            "usage": "The heading of every other section.",
+            "usage": "The heading of every other section of the homepage.",
             "sample": {
               "in": "src/content/home.ts",
               "text": "Your choice of engagement."
@@ -626,6 +664,91 @@
                 "css": "src/components/home/home.css",
                 "scope": ".h-h2",
                 "prop": "font-size"
+              }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
+            }
+          },
+          {
+            "name": "profile-title",
+            "fontSize": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-intro h1 \\{ font-size: (clamp\\(52px, 6\\.4cqi, 92px\\))",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-intro h1 \\{ font-size: clamp\\(44px, 11\\.5cqi, 60px\\); line-height: ([\\d.]+)"
+            },
+            "fontWeight": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-intro h1 \\{[^}]*letter-spacing: (-[\\d.]+em)"
+            },
+            "wordSpacing": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-intro h1 \\{[^}]*word-spacing: ([\\d.]+em)"
+            },
+            "usage": "The title at the top of a profile page, or of any page that is not the homepage.",
+            "sample": {
+              "in": "src/content/discovery.ts",
+              "text": "AI keynote speaker for leaders."
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/pages/discovery.css",
+                "match": "\\.profile-intro h1 \\{ font-size: (clamp\\(44px, 11\\.5cqi, 60px\\))"
+              }
+            }
+          },
+          {
+            "name": "profile-section",
+            "fontSize": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-page h2 \\{ font-size: (44px)",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/pages/discovery.css",
+              "match": "\\.profile-page h2 \\{ font-size: 36px; line-height: ([\\d.]+)"
+            },
+            "fontWeight": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
+            },
+            "usage": "The heading of every section on a profile page.",
+            "sample": {
+              "in": "src/content/discovery.ts",
+              "text": "Talks for your audience"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/pages/discovery.css",
+                "match": "\\.profile-page h2 \\{ font-size: (36px)"
               }
             }
           },
@@ -666,6 +789,11 @@
                 "scope": ".h-fig",
                 "prop": "font-size"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
             }
           },
           {
@@ -705,6 +833,11 @@
                 "scope": ".h-say .l",
                 "prop": "font-size"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
             }
           },
           {
@@ -744,6 +877,11 @@
                 "scope": ".h-setlist h3",
                 "prop": "font-size"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
             }
           },
           {
@@ -783,6 +921,11 @@
                 "scope": ".home h3",
                 "prop": "font-size"
               }
+            },
+            "wordSpacing": {
+              "css": "src/components/home/home.css",
+              "scope": ".home h1",
+              "prop": "word-spacing"
             }
           }
         ]
@@ -920,7 +1063,7 @@
               "within": "\\n\\.h-btn \\{([^}]*)\\}",
               "match": "font: (\\d+) "
             },
-            "usage": "The words on the button, or on a link by itself.",
+            "usage": "The words on a button, or on a link by itself.",
             "sample": {
               "in": "src/content/discovery.ts",
               "text": "Ask about a keynote"
@@ -988,7 +1131,7 @@
               "scope": ".home",
               "prop": "font-weight"
             },
-            "usage": "A caption, a date, the foot of a page. Set nothing smaller.",
+            "usage": "A caption, a date, the foot of a page. This kit sets nothing smaller. The site goes lower only in notes and small controls, mostly at 16px and 15px.",
             "sample": {
               "in": "docs/NORTH_STAR.md",
               "text": "one way to ask"
@@ -1048,7 +1191,7 @@
     },
     {
       "name": "button-height",
-      "usage": "Every button is exactly this tall.",
+      "usage": "The height of every button on the homepage. On a profile page a button is at least this tall, and longer words may wrap on a phone.",
       "value": {
         "css": "src/components/home/home.css",
         "scope": ".home--d .h-btn",
@@ -1071,7 +1214,7 @@
     },
     {
       "name": "rule",
-      "usage": "The thickness of the rule between two rows, in ink.",
+      "usage": "The thickness of the rule between two main rows, in ink. On ink the rule is 1px.",
       "value": {
         "code": "src/components/home/home.css",
         "match": "\\.h-setlist li \\{ border-top: (\\d+px) solid"
@@ -1079,7 +1222,7 @@
     },
     {
       "name": "ring",
-      "usage": "The thickness of the keyboard ring: ink on sky, white and mist, and sky on ink.",
+      "usage": "The thickness of the keyboard ring: ink on sky, white and mist, and sky on ink. The site has 2px on the homepage and 3px on the profile pages. This kit uses 3px everywhere.",
       "value": {
         "code": "src/pages/discovery.css",
         "match": "\\.profile-page button:focus-visible \\{ outline: (\\d+px)"
@@ -1197,7 +1340,7 @@
     },
     {
       "family": "Sofia Sans",
-      "weight": "100 900",
+      "weight": "1 1000",
       "web": "src/assets/fonts/sofia-sans/sofia-sans-latin-wght-normal.woff2",
       "noDesktop": "the fixed cuts above are the ones to install",
       "licence": {
@@ -1339,39 +1482,63 @@
         },
         "black": {},
         "white": {}
-      }
+      },
+      "shape": "The cut is the left edge of a photograph or of one flat panel: ink on sky or on white, or sky on ink. It runs to the top, the bottom and the right edge of whatever holds it, so it never floats and is never a badge."
     }
   ],
   "smallest": {
     "by": "kit",
-    "text": "One rule for small sizes: the name down to 120 pixels wide, and the icon below that. The icon is icons/icon-192.png, or icons/favicon.ico in a browser tab."
+    "text": "One rule for small sizes: the name down to 120 pixels wide, and the icon below that. At 17 to 119 pixels use `icons/icon-192.png`, on white, mist or ink only. Never on sky, where its disc disappears. A browser tab takes `icons/favicon.ico`."
   },
   "icons": [
     {
       "file": "public/favicon.ico",
-      "use": "A browser tab, on every browser"
+      "use": "A browser tab, on every browser",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
-      "file": "public/favicon-16x16.png"
+      "file": "public/favicon-16x16.png",
+      "use": "The code of a website, and nothing else",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
-      "file": "public/favicon-32x32.png"
+      "file": "public/favicon-32x32.png",
+      "use": "The code of a website, and nothing else",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
       "file": "public/apple-touch-icon.png",
-      "use": "The home screen of an iPhone or iPad"
+      "use": "The home screen of an iPhone or iPad",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
       "file": "public/icon-192.png",
-      "use": "The home screen of an Android phone, and any space too small for the name"
+      "use": "The home screen of an Android phone, and any space too small for the name",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
       "file": "public/icon-512.png",
-      "use": "An app store or a large tile"
+      "use": "An app store or a large tile",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
       "file": "public/icon-maskable-512.png",
-      "use": "Android, where the phone cuts the shape"
+      "use": "Android, where the phone cuts the shape",
+      "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     }
   ],
   "channel": [
@@ -1382,21 +1549,15 @@
       "status": "live",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The card was drawn by the site's own script",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished card and never the figure by itself",
-      "people": "a cartoon of Krish Raja"
+      "people": "a cartoon of Krish Raja", "ends": "not known"
     },
     {
       "name": "profile-picture-1080",
-      "where": "The profile picture on LinkedIn, X and Substack",
-      "maker": "The site does not record who took it. Krish Raja has it on his own website",
-      "licence": "Used by Krish Raja on krishraja.com. Ask him before anyone else prints or publishes it, and ask him for the photographer's name",
-      "people": "Krish Raja"
+      "where": "The profile picture on LinkedIn, X and Substack"
     },
     {
       "name": "linkedin-personal-banner-1584x396",
-      "where": "The banner on his LinkedIn profile",
-      "maker": "The site does not record who took it. Krish Raja has it on his own website",
-      "licence": "Used by Krish Raja on krishraja.com. Ask him before anyone else prints or publishes it, and ask him for the photographer's name",
-      "people": "Krish Raja"
+      "where": "The banner on his LinkedIn profile"
     },
     {
       "name": "x-header-1500x500",
@@ -1432,31 +1593,34 @@
       "name": "portrait",
       "file": "src/assets/krish-portrait.webp",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
-      "licence": "Used by Krish Raja on krishraja.com. Ask him before anyone else prints or publishes it, and ask him for the photographer's name",
+      "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
       "people": "Krish Raja",
       "public": "https://www.krishraja.com/",
-      "where": "The opening picture of the site, always behind the cut. At 1024 pixels it is smaller than the largest screens show it, so never enlarge it",
-      "alt": "Krish Raja, head and shoulders, in a navy jumper against dark grey."
+      "where": "The opening picture of the site, always behind the cut. It is 1024 pixels wide, which is smaller than a large screen shows it. Never enlarge it",
+      "alt": "Krish Raja, head and shoulders, in a navy jumper against dark grey.",
+      "rights": "not confirmed"
     },
     {
       "name": "headshot",
       "file": "public/media/home/krish-headshot.jpg",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
-      "licence": "Used by Krish Raja on krishraja.com. Ask him before anyone else prints or publishes it, and ask him for the photographer's name",
+      "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
       "people": "Krish Raja",
       "public": "https://www.krishraja.com/executive-profile",
-      "where": "A speaker page, a programme or a press request that needs a square photograph up to 800 pixels",
-      "alt": "Krish Raja in a black T-shirt on a bright terrace."
+      "where": "A square photograph for a speaker page or a programme, up to 800 pixels, on sky",
+      "alt": "Krish Raja in a black T-shirt on a bright terrace.",
+      "rights": "not confirmed"
     },
     {
       "name": "white-chair",
       "file": "public/media/home/stage.jpg",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
-      "licence": "Used by Krish Raja on krishraja.com. Ask him before anyone else prints or publishes it, and ask him for the photographer's name",
+      "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
       "people": "Krish Raja",
       "public": "https://www.krishraja.com/ai-keynote-speaker",
-      "where": "Beside a talk. It is a video still only 700 pixels wide, and the site already stretches it a little. The file has a pale edge at the top and left, so trim a few pixels. Keep it under 750 pixels wide and out of print",
-      "alt": "Krish Raja in a white chair, speaking into a microphone on a red-lit stage."
+      "where": "Beside a talk. It is a video still only 700 pixels wide, which is smaller than the site shows it. Never enlarge it, and keep it out of print. The file has a pale edge at the top and left, so trim a few pixels",
+      "alt": "Krish Raja in a white chair, speaking into a microphone on a red-lit stage.",
+      "rights": "not confirmed"
     }
   ],
   "leftOut": [
@@ -1480,23 +1644,30 @@
   "templates": [
     {
       "name": "speaker-deck",
-      "title": "A talk, in seven slides"
+      "title": "A talk, in seven slides",
+      "called": "Krish Raja: a talk in seven slides",
+      "note": "The title slide uses the portrait, which is 1024 pixels wide. It is sharp on a laptop. Ask Krish for the larger original before it goes on a stage screen"
     },
     {
       "name": "speaker-one-sheet",
-      "title": "One page for an event organiser: the biography, three talks and how to ask"
+      "title": "One page for an event organiser: the biography, three talks and how to ask",
+      "called": "Krish Raja: one page for an event organiser"
     },
     {
       "name": "intro-slide",
-      "title": "The slide an organiser shows while Krish walks on"
+      "title": "The slide an organiser shows while Krish walks on",
+      "called": "Krish Raja: walk-on slide",
+      "note": "It uses the portrait, which is 1024 pixels wide. It is sharp on a laptop. Ask Krish for the larger original before it goes on a stage screen"
     },
     {
       "name": "linkedin-post-1080x1350",
-      "title": "A tall post that announces a talk"
+      "title": "A tall post that announces a talk",
+      "called": "Krish Raja: a post that announces a talk"
     },
     {
       "name": "linkedin-personal-banner-1584x396",
-      "title": "The LinkedIn banner, with its words and photograph as separate pieces"
+      "title": "The LinkedIn banner, with its words and its panel as separate pieces",
+      "called": "Krish Raja: LinkedIn banner"
     }
   ],
   "email": [
@@ -1520,9 +1691,18 @@
     "“Operator-advisor”, and the two older descriptions listed in POSITIONING.md."
   ],
   "notes": [
-    "The three photographs have no photographer named anywhere in the repository. Krish should supply the names and the larger originals: the portrait is 1024 pixels and is shown up to 1200 wide, and the white chair photograph is 700 pixels and is shown up to 800 wide.",
-    "The share card and the icons use a Bitmoji. Snap's terms cover it, and nobody has checked them for paid speaking work.",
-    "The site asks for its ring in two ways: 2px on the homepage and 3px on the profile pages. This kit gives 3px."
+    "The three photographs have no photographer named anywhere in the repository. The portrait is 1024 pixels wide and the site shows it up to 1200. The white chair photograph is 700 pixels wide and the site shows it up to 800.",
+    "The share card and the icons use a Bitmoji. Snap’s terms cover it, and nobody has checked them for paid speaking work.",
+    "The site has a 2px keyboard ring on the homepage and a 3px one on the profile pages. This kit gives 3px.",
+    "The business biography is the site’s own words, kept as they are until Krish answers the question in 00 START HERE.md."
   ],
-  "claude": "https://claude.ai/artifact/UF3aKt8JUDMSWmAZ8X5g9H"
+  "claude": "https://claude.ai/artifact/UF3aKt8JUDMSWmAZ8X5g9H",
+  "drive": "https://drive.google.com/drive/folders/10FZYljZmwLgvbKyp6skYtBvG12TbSyed",
+  "questions": [
+    "Who took each of the three photographs, and may anyone else print them? Until he says, only Krish may publish them, or a piece that shows one. `Imagery/RIGHTS.csv` names every such file.",
+    "Has he larger originals of the portrait (1024 pixels wide here) and the white chair picture (700)?",
+    "Do Snap’s terms let the Bitmoji cartoon, in the icons and the share card, stand for paid speaking work?",
+    "May the business biography say “He has spent sixteen years scaling commercial businesses across Microsoft, Nine, SingTel and Captify”? The site’s own sentence has no verb.",
+    "Would he like a second icon with an ink disc, for use on sky?"
+  ]
 }

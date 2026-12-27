@@ -47,6 +47,10 @@ export const usesTable = (m, r) => { const u = r.uses; if (!u) return ''
   const c = (cell, j) => { if (!cell) return 'none'; const [n, ...size] = cell.split(' '), v = m.tokens.colour(n, j.theme); return `${hex(v)} \`${n}\`${v.a < 1 ? `, which looks ${hex(over(v, m.tokens.colour(j.ground, j.theme)))} there` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
   const columns = Object.entries({ ground: 'Ground', words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } })
   return `\n${u.rule.text}\n\n| What you are making | ${columns.map(([, h]) => h).join(' | ')} |\n|---|${columns.map(() => '---|').join('')}\n${u.jobs.map((j) => `| ${j.job} | ${columns.map(([k]) => c(j[k], j)).join(' | ')} |`).join('\n')}\n` }
+/** The same choices for a plain text file, one job to a paragraph. */
+const usesText = (m, r) => { const u = r.uses; if (!u) return []
+  const columns = Object.entries({ words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } }), named = (cell, j) => { const [n, ...size] = cell.split(' '); return `${n} ${hex(m.tokens.colour(n, j.theme)).slice(0, 7).toUpperCase()}${m.tokens.colour(n, j.theme).a < 1 ? ` at ${Math.round(m.tokens.colour(n, j.theme).a * 100)}%` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
+  return ['Which colours go together', '', u.rule.text, ...(u.then ? [u.then] : []), '', ...u.jobs.flatMap((j) => [j.job, `  Ground: ${named(j.ground, j)}`, ...columns.filter(([k]) => j[k]).map(([k, h]) => `  ${h}: ${named(j[k], j)}`), ''])] }
 /** Every size that changes on a phone, both values side by side. */
 export const sizesTable = (m) => { const { phone, phones, types, lists } = m.tokens; if (!phone) return ''; const twin = (n, of) => (phones.get(n) ? of(phones.get(n)) : 'the same')
   const size = (s) => `${s.fontSize} on ${s.lineHeight}`, { grows } = m.tokens, wide = [...grows.values()].find((g) => g.at !== phone.at)?.at
@@ -72,14 +76,16 @@ export function startHere(m, r) {
   // The logo is spelled out. Drawings that share its versions are named once, with the endings that finish each name.
   const small = m.marks.filter((k) => k.kind === 'symbol'), set = small.length > 1 ? small : [], main = m.marks.filter((k) => !set.includes(k))
   const shapes = main.filter((k) => k.shape), logos = main.filter((k) => !k.shape)
-  const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${logos.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}${shapes.length ? `\n\n**A shape, not a logo.** It is in \`logos/\` too. ${[...new Set(shapes.map((k) => k.shape))].join(' ')}\n\n${shapes.map(one).join('\n')}` : ''}\n`
+  const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${logos.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}${shapes.length ? `\n\n**A shape, not a logo.** ${shapes.map((k) => `${k.shape} Its files are in \`logos/\` too: ${k.variants.map((v) => `\`${v.svg ?? v.png[0]}\` ${groundWords(v.ground)}${said(v)}`).join(', ')}.`).join(' ')}` : ''}\n`
   const iconUses = [...new Set(m.icons.map((i) => i.use).filter(Boolean))].map((use) => [use, m.icons.filter((i) => i.use === use)])
+  // A wide table of what goes on what is for the palette and the README. This page stays short enough to read at once.
+  const together = r.uses && `${r.uses.rule.text} \`colours/palette.txt\` and the brand book say which colours go on each ground.${r.uses.then ? ` ${r.uses.then}` : ''}`
   const has = (folder) => m.files.some((f) => f.path.startsWith(`${folder}/`))
   const unsure = m.files.filter((f) => f.rights)
   const jobsList = [
     marks,
     `- **Printing a logo.** \`logos/${r.brand}-logos-print.pdf\`. Its colours are screen colours; a printer will ask to convert them.`,
-    ...iconUses.map(([use, list]) => `- **${use}.** ${list.map((i) => `\`icons/${i.name}\``).join(', ')}.`),
+    iconUses.length && `- **An icon**, from \`icons/\`. ${iconUses.map(([use, list]) => `${use}: ${list.map((i) => `\`${i.name}\``).join(' and ')}.`).join(' ')}`,
     has('icons') && !iconUses.length && '- **A browser tab, a phone or an app store.** `icons/`, under the names the site uses.',
     '- **Canva, Figma or a printer asking for colours, and every type size.** `colours/palette.txt` to copy from, `colours/palette.pdf` to look at.',
     '- **Code.** `colours/tokens.css`, or `colours/tokens.json` for a tool.',
@@ -108,13 +114,13 @@ ${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : 
 ${jobsList.join('\n')}
 
 ## Colours and type in five lines
-${usesTable(m, r)}${r.uses?.then ? `\n${r.uses.then}\n` : ''}
+${r.uses?.columns ? `\n${together}\n` : `${usesTable(m, r)}${r.uses?.then ? `\n${r.uses.then}\n` : ''}`}
 1. Ground: ${name('ground')}. Text: ${name('text')}.
-2. Quiet text: ${name('quiet text')}. Lines: ${name('line')}.
+2. Quiet text: ${name('quiet text')}. ${r.uses?.columns?.thin ? 'Thin dividers' : 'Lines'}: ${name('line')}.
 3. Main action: ${name('main action')}, with ${name('text on the main action')} on it.
 4. Warning: ${name('warning')}.
 5. ${type}
-${m.tokens.phone ? '\nSizes change on a phone, and some grow with the window. Every one is in `colours/palette.txt`, and the brand book shows them at true size.\n' : ''}
+${m.tokens.phone ? '\nEvery size, on a computer and on a phone, is in `colours/palette.txt`. The brand book shows each at true size.\n' : ''}
 ## Never
 
 ${bullets(r.words.never)}
@@ -147,7 +153,7 @@ export function paletteText(m, r) {
     out.push('')
   }
   for (const a of m.asides ?? []) out.push(`${a.name}, kept apart from the colours above`, `  ${a.where}.`, ...a.colours.map((c) => `  ${c.name}: ${c.hex.toUpperCase()}   RGB ${c.rgb}   ${c.usage}`), '')
-  return [...out, ...sizesText(m)].join('\n')
+  return [...out, ...usesText(m, r), ...sizesText(m)].join('\n')
 }
 
 export function readme(m, r) {
@@ -178,7 +184,7 @@ export const GROUPS = {
   Icons: (m) => `${m.icons.map((i) => `- \`${i.name}\`${i.use ? `: ${i.use}` : ''}.`).join('\n')}\n\nCopy these with the names they have. They are the exact files the site serves.${m.icons.find((i) => i.maker) ? ` ${sentence(m.icons.find((i) => i.maker).maker)} ${sentence(m.icons.find((i) => i.maker).licence)}` : ''}`,
   'Channel art': (m) => `${m.channel.map((c) => `- \`${c.file}\`: ${c.where}.${Proposed(c, m.look) ? ` ${Proposed(c, m.look)}.` : ''}`).join('\n')}${m.crops ? '\n- `how-they-crop.jpg`: what each network hides on a computer and on a phone. To look at, never to post.' : ''}`,
   Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
-  Templates: (m, r) => `${m.templates.map((t) => `- ${Proposed(t, m.look) ? `${Proposed(t, m.look)}. ` : ''}\`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.`).join('\n')}\n\n${r.drive ? `The files to edit are in \`Templates\`, in [the ${r.name} brand kit folder in Drive](${r.drive}).` : `The files to edit are in \`Templates\`, in the ${r.name} brand kit folder in Drive.`} Install the fonts first.`,
+  Templates: (m, r) => `${m.templates.map((t) => `- ${Proposed(t, m.look) ? `${Proposed(t, m.look)}. ` : ''}\`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.${t.note ? ` ${sentence(t.note)}` : ''}`).join('\n')}\n\n${r.drive ? `The files to edit are in \`Templates\`, in [the ${r.name} brand kit folder in Drive](${r.drive}).` : `The files to edit are in \`Templates\`, in the ${r.name} brand kit folder in Drive.`} Install the fonts first.`,
   'Brand book': (m, r) => `- \`brand-book.pdf\`: the whole look on paper.\n- \`palette.pdf\`: every colour, its job and the text that reads on it.\n- \`${r.brand}-logos-print.pdf\`: every logo as shapes, for a printer.`,
 }
 

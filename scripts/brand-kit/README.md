@@ -32,7 +32,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | only a document | `{ "stated": "#14202b", "in": "docs/brand.md", "text": "Ink is #14202b" }` |
 
    Add `"at": [1440, 900]` to a size that depends on the screen, and `"repo"` to read from a second repository listed in `"repos"`.
-4. Point at each file the same way. A plain path is read from the repository. `{ "npm": "<package>@<version>", "path": ... }`, `{ "url": ... }` and `{ "drop": "<file>" }` need the file's `sha256`. `drop` files come from the folder you pass as `--drop`.
+4. Point at each file the same way. A plain path is read from the repository. `{ "npm": "<package>@<version>", "path": ... }`, `{ "url": ... }` and `{ "drop": "<file>" }` need the file's `sha256`. `drop` files live in `brand-kits/files/<brand>/`, committed with the recipe, so anyone can build the kit again. `--drop` points at another folder while you are still choosing them.
    Colours that belong to one page or one piece go in `"asides"`, each with a name and where it may be used. They are shown in the palette, the README and the book, and never join the tokens.
 5. Say what each mark is drawn from (`svg`, `markup` inside a component, `shapes` held in code, `letters` set in the brand's own font, or a `row` of those side by side at the widths and gap the brand's page sets) and what each version becomes. A version that is not black, white or as drawn has to name where the brand already uses it, or be marked `"proposed": true`. A mark that exists only as a picture gives a `png` for each version. Its `kind` sets the PNG sizes: `icon` and `square` for a mark, `wide` for a logo or a name, `symbol` for one of a set of small drawings, which needs one size only.
 6. Quote the voice, the rules and the biographies from the brand's own documents as `{ "in": "<document>", "text": "<exact words>" }`. The tool checks that the document says them. A rule you had to write yourself is `{ "by": "kit", "text": ... }`, and the kit says so.
@@ -43,10 +43,15 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | Key | What it does |
    |---|---|
    | `phone` | `{ "at": [390, 844], "below": "700px" }`. Every type style is then measured at both sizes. Where the site sets a phone apart, give the style its own `"phone": { "fontSize": ... }`. A space or a corner that changes takes `"phone": <where the value is>`, or `true` to measure the same value on a phone. The second size becomes a token called `<name>-phone` |
-   | `uses` | Which colours each common job takes. `rule` says it in words and each job names a ground, words, an accent and a line. The pairs are measured |
+   | `uses` | Which colours each common job takes. `rule` says it in words and each job names a ground, words, an accent and a line. The pairs are measured. When a button and its keyboard ring, or a thick rule and a thin divider, take different colours, name the columns in `columns` and give each job its own `button`, `ring`, `rule` and `thin`. `then` is a sentence printed under the table |
    | `shows`, on a colour | The grounds a ring, a line or a sign has to be seen on, measured at 3:1 |
    | `smallest` | The one rule for the smallest logo, printed in START HERE and the README |
-   | `use`, on an icon | The job of that one file |
+   | `use`, on an icon | The job of that one file. An icon made from somebody else's artwork also takes `maker`, `licence`, `people` and `ends`, and gets a line in `RIGHTS.csv` |
+   | `rights`, on a picture | `"not confirmed"` when nobody has recorded who made it. The kit then says so beside the picture, in START HERE and on the line of every file that shows it. Leave the picture out instead unless Krish has said it may ship |
+   | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
+   | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |
+   | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
+   | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `manifest.json` only |
    | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Old films, do not use", "drop": ["moved.png"] } }`. They go last |
 9. Write `brand-kits/<brand>.layout.mjs`: the brand book, the pictures it draws, the slides and the email. This is where the brand looks like itself. Do not start from another brand's file. The test fails when two brands share a headline font or a third of their lines.
@@ -62,12 +67,12 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
 | `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
-| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview |
+| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. A slide's `notes` become its speaker notes |
 | `email` | HTML for each email piece |
 
 ## What stops a build
 
-A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left. Two files with the same role. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
+A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
 
 A font that is ruled out for design and still needed for print goes in with `"printOnly": "<why>"`, into `fonts/print only/`, and never into the tokens. Fonts on the "never" list cannot go in at all.
 
