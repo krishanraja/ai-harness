@@ -3,18 +3,24 @@ run-name: Harness public skill search (${{ github.event_name }})
 
 # Every Sunday, before the weekly proposals: which public skills might answer
 # the problems Krish's sessions recorded? (Krish, 2026-12-27; the terms are in
-# docs/proposals/2026-12-27-public-skill-search.md.) It sends a few generic
-# words to one public directory and writes a list of names and addresses. It
-# holds no key, calls no model, installs nothing and spends nothing. No text
-# by an outside author enters this repository: scripts/skill-search-weekly.mjs
-# keeps a name, an address and a number, and drops whatever is not plain.
+# docs/proposals/2026-12-27-public-skill-search.md.) Two jobs, so that the one
+# that reads an outside site has no key, and the one that has a key reads no
+# outside site.
+#
+#   search  sends a few generic words to one public directory and makes a list
+#           of names, addresses and counts. It can only read this repository.
+#   open    checks that list against a fixed shape and puts it in a pull
+#           request (scripts/open-skill-search.mjs). Nothing is committed
+#           straight to main. The pull request merges when its checks are green.
+#
+# No model is called, nothing is installed and nothing is spent.
 on:
   schedule:
     - cron: "23 20 * * 0"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: harness-skill-search
@@ -24,27 +30,39 @@ jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      list: ${{ steps.search.outputs.list }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: "22"
           package-manager-cache: false
       - name: Search
+        id: search
         run: |
           set -euo pipefail
           node scripts/skill-search-weekly.mjs > /dev/null
           cat state/skill-search/latest.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit the list
-        run: |
-          set -euo pipefail
-          if [ -z "$(git status --porcelain -- state/skill-search)" ]; then echo "List unchanged."; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/skill-search/latest.json state/skill-search/latest.md
-          git commit -m "chore(skills): public skills for the week's recorded problems $(date -u +%F)" -m "Written by scripts/skill-search-weekly.mjs. Names, addresses and counts only; no outside text."
-          for attempt in 1 2 3; do
-            git push origin HEAD:main && exit 0
-            sleep $((attempt * 5)); git pull --rebase --quiet origin main
-          done
-          exit 1
+          echo "list=$(base64 -w0 state/skill-search/latest.json)" >> "$GITHUB_OUTPUT"
+
+  open:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check the list and put it in a pull request
+        env:
+          LIST: ${{ needs.search.outputs.list }}
+          FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
+        run: node scripts/open-skill-search.mjs

@@ -9,7 +9,7 @@
  *
  *   node skill-search.mjs find <2 to 6 plain words>
  *   node skill-search.mjs read <owner/repository> <skill> [--commit <id>] [--file <path>]
- *   node skill-search.mjs leads          this week's list, from Krish's own public repository
+ *   node skill-search.mjs leads          the week's list, from Krish's own public repository, with a warning when it is old
  *
  * Exit 1: refused, not found or not reachable, with the reason. Plain Node and git, no other dependency.
  */
@@ -209,6 +209,14 @@ export function readReviews(text) {
   return reviews
 }
 
+/** A sentence when the week's list is too old to be this week's, else null. A list without a date is called old. Pure. */
+export function tooOld(text, today = new Date()) {
+  const made = /^Made on (\d{4}-\d{2}-\d{2}) /m.exec(text)?.[1]
+  const days = made ? Math.floor((today - Date.parse(`${made}T00:00:00Z`)) / 86_400_000) : null
+  if (days !== null && days <= 9) return null
+  return `${days === null ? 'This list has no date' : `This list is ${days} days old`}. The Sunday search did not run, or its pull request has not merged, so do not take it as this week's. Search for yourself with \`find\`, and say that the list is old.`
+}
+
 /* ---------- the command ---------- */
 
 async function find(words) {
@@ -247,7 +255,7 @@ if (STARTED && behindProxy && process.argv[2]) {
   const option = (name) => { const i = rest.indexOf(name); return i === -1 ? null : rest.splice(i, 2)[1] ?? '' }
   try {
     if (command === 'find') await find(rest.join(' '))
-    else if (command === 'leads') console.log(await record('latest.md'))
+    else if (command === 'leads') { const list = await record('latest.md'); console.log([tooOld(list), list].filter(Boolean).join('\n\n')) }
     else {
       const commit = option('--commit'), file = option('--file')
       print(await readSkill(rest[0] ?? '', rest[1] ?? '', { commit, file }))

@@ -3169,7 +3169,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-public-skill-search.md"
-      sha256: "C8A95DE74E71E8F9EFDAB5898487275A7B3338F3C248C53C5FED5E701663851A"
+      sha256: "60488076BFB1CC5C6ED0B1EC0221DD6EB99712562178BF8340E949A83E4B7917"
     history:
       - text_sha: "5beeafef3b02"
         valid_until: "2026-12-27"
@@ -4820,12 +4820,12 @@ skill_sections:
   - id: tool-router.search-public-skills-when
     file: skills/tool-router/SKILL.md
     heading: "Search public skills when nothing here fits"
-    text_sha: "23eddc651d36"
+    text_sha: "c8e4470c7a9b"
     first_seen: "2026-12-27"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-public-skill-search.md"
-      sha256: "C8A95DE74E71E8F9EFDAB5898487275A7B3338F3C248C53C5FED5E701663851A"
+      sha256: "60488076BFB1CC5C6ED0B1EC0221DD6EB99712562178BF8340E949A83E4B7917"
     status: live
   - id: tool-router.reach-for-the-selected
     file: skills/tool-router/SKILL.md
@@ -4904,22 +4904,22 @@ skill_sections:
   - id: tool-router.references-public-skill-search
     file: skills/tool-router/references/public-skill-search.md
     heading: "references/public-skill-search.md"
-    text_sha: "01d31b56b299"
+    text_sha: "ad1e20f9e19d"
     first_seen: "2026-12-27"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-public-skill-search.md"
-      sha256: "C8A95DE74E71E8F9EFDAB5898487275A7B3338F3C248C53C5FED5E701663851A"
+      sha256: "60488076BFB1CC5C6ED0B1EC0221DD6EB99712562178BF8340E949A83E4B7917"
     status: live
   - id: tool-router.scripts-skill-search-mjs
     file: skills/tool-router/scripts/skill-search.mjs
     heading: "scripts/skill-search.mjs"
-    text_sha: "8ac729ca60d7"
+    text_sha: "033cc99f7412"
     first_seen: "2026-12-27"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-public-skill-search.md"
-      sha256: "C8A95DE74E71E8F9EFDAB5898487275A7B3338F3C248C53C5FED5E701663851A"
+      sha256: "60488076BFB1CC5C6ED0B1EC0221DD6EB99712562178BF8340E949A83E4B7917"
     status: live
   - id: tools-access.non-negotiable-rules
     file: skills/tools-access/SKILL.md
