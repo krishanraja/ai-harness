@@ -1,3 +1,0 @@
-Status: the skill optimiser, the tool that tries to prove a skill edit is better on cases the editor never saw, made its first paid run on 27 December, on the `verification-loop` skill. The verdict was not proven: the current skill failed 1 and then 0 of 16 held-out cases, where six in both runs were needed, so no edit was tried. It cost about 0.20 US dollars of a 14.50 cap. A text encoding fault that would have stopped a longer run on Windows is fixed.
-Next: Krish decides whether to look for a skill that does fail its held-out cases, at about 0.20 US dollars a skill, or to leave the tool unused.
-North Star check (2026-12-27): holds.
