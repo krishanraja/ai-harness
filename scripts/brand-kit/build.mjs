@@ -23,10 +23,10 @@ import { readFont, ruling, sameFamily } from './lib/font.mjs'
 import { boxOf, drawing, variant } from './lib/mark.mjs'
 import { sizeOf } from './lib/picture.mjs'
 import { pptx, slidePages } from './lib/pptx.mjs'
-import { Press } from './lib/press.mjs'
+import { paper, Press } from './lib/press.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
 import { readTokens } from './lib/tokens.mjs'
-import { FOLDERS, GROUPS, bios, csv, curly, listed, paletteText, readme, startHere, straight, whichFile } from './lib/words.mjs'
+import { FOLDERS, GROUPS, bios, csv, curly, listed, paletteText, readme, rounded, startHere, straight, upTo, whichFile } from './lib/words.mjs'
 
 export const KIT = '1 Brand kit (permanent)'
 const HERE = dirname(fileURLToPath(import.meta.url)), HARNESS = resolve(HERE, '../..')
@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -227,7 +227,10 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (!is.width || !/^image\/(png|jpeg|webp)$/.test(is.type)) throw new Error('must be a PNG, JPEG or WebP')
     if (/(^|[/_ -])(private|likeness|clone)([/_ .-]|$)/i.test(Object.values(from).join(' '))) throw new Error('comes from a private folder')
     const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' }[is.type]
-    imagery.push({ ...p, bytes, from, ...is, file: `${recipe.brand}-${p.name}-${is.width}x${is.height}.${ext}`, web: `${recipe.brand}-${p.name}-web-${Math.min(1600, is.width)}w.${is.alpha ? 'png' : 'jpg'}` })
+    // The site serves a small copy. Where the maker still has a larger one, the kit gives that too, for a slide or a tall post.
+    let large
+    if (p.large) { const got = await sources.file(p.large), its = sizeOf(got.bytes); if (!(its.width > is.width) || Math.abs(its.width / its.height - is.width / is.height) > 0.01) throw new Error(`"large" is ${its.width} by ${its.height}, and has to be the same picture as the ${is.width} by ${is.height} one, larger`); large = { ...got, ...its, file: `${recipe.brand}-${p.name}-large-${its.width}w.jpg` } }
+    imagery.push({ ...p, large, bytes, from, ...is, file: `${recipe.brand}-${p.name}-${is.width}x${is.height}.${ext}`, web: `${recipe.brand}-${p.name}-web-${Math.min(1600, is.width)}w.${is.alpha ? 'png' : 'jpg'}` })
   })
   for (const l of recipe.leftOut ?? []) if (!l.what || !l.why) problems.push('"leftOut" lines need "what" and "why"')
   const templates = []
@@ -322,14 +325,12 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, usage: tokens.usages.get(s.name) ?? s.usage, grows: tokens.grows.get(s.name), group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
       families: recipe.type.families, spacing: tokens.lists.spacing?.tokens ?? [], radius: tokens.lists.radius?.tokens ?? [], shadow: tokens.lists.shadow?.tokens ?? [],
       words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing,
-      icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
+      icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, whole: (v) => rounded(recipe, v), slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
       mark: (thing, ground, attrs = '') => { const v = m.marks.find((x) => x.thing === thing)?.variants.find((x) => x.ground === ground); if (!v) throw new Error(`the layout asks for the ${thing} ${ground}, which is not in the kit`); return `<img ${attrs} src="${url(`logos/${v.svg ?? v.png[0]}`)}" alt="${esc(v.title)}">` },
-      picture: (path) => { const p = imagery.find((x) => [x.file, x.web].includes(basename(path))); if (p) seen.add(p.name); return readFileSync(join(kit, path)) },
+      picture: (path) => { const p = imagery.find((x) => [x.file, x.web, x.large?.file].includes(basename(path))); if (p) seen.add(p.name); return readFileSync(join(kit, path)) },
     }
     const css = `${tokens.css(recipe.name, `${url('fonts/web')}/`, true)}\n*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:geometricPrecision;font-synthesis:none}img,svg{display:block}\n`
     const doc = (title, body, extra = '') => `<!doctype html><html lang="en" data-theme="${tokens.themes[0].id}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}${extra}</style></head><body>${body}</body></html>`
-    // A printer's page is a whole number of 1/300 inch. A page drawn a hair shorter than its paper leaves a thin line along the foot, so each is drawn to the edge and press.mjs trims the sliver.
-    const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
     const sheet = ({ width, height }) => `@page{size:${paper(width)}px ${paper(height)}px;margin:0}.page{width:${paper(width)}px;height:${paper(height)}px;position:relative;overflow:hidden;break-after:page}.page:last-child{break-after:auto}`
     const rulesOfType = { faces: fonts.filter((f) => f.web).map((f) => { const [low, high = low] = f.weight.split(' ').map(Number); return { family: f.family, low, high, style: f.style } }), least: layout.least ?? 13 }
 
@@ -358,6 +359,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       add(`Imagery/${p.file}`, p.bytes, about)
       const w = Math.min(1600, p.width), h = Math.round((w * p.height) / p.width)
       if (browser) add(`Imagery/${p.web}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${h}px}</style><img alt="" src="${url(`Imagery/${p.file}`)}">`, w, h, p.alpha ? { clear: true } : { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.web`, from: { ...made, picture: p.file } })
+      if (browser && p.large) { const { bytes, from, width, height, file } = p.large; add(`Imagery/${file}`, await press.shot(`<!doctype html><style>html,body{margin:0}img{display:block;width:${width}px;height:${height}px}</style><img alt="" src="data:${sizeOf(bytes).type};base64,${bytes.toString('base64')}">`, width, height, { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.large`, from }) }
     }
     for (const s of music) add(`Music/${s.file}`, s.bytes, { role: `music.${s.name}`, from: s.from, licence: s.licence })
 
@@ -421,7 +423,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     put(join(system, 'project/README.md'), curly(readme(m, recipe)))
     for (const f of fonts.filter((x) => x.web)) { put(join(system, 'project/fonts/web', f.web.name), f.web.bytes); put(join(system, 'project/fonts', f.licence.name), f.licence.bytes) }
     const shapes = m.marks.filter((x) => x.shape).flatMap((x) => x.variants.flatMap((v) => [v.svg, ...v.png])).filter(Boolean), isShape = { test: (p) => shapes.includes(basename(p)) }
-    const take = { Logos: { test: (p) => /^logos\/.*\.(svg|png)$/.test(p) && !isShape.test(p) }, Shapes: isShape, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-web-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
+    const take = { Logos: { test: (p) => /^logos\/.*\.(svg|png)$/.test(p) && !isShape.test(p) }, Shapes: isShape, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-(web|large)-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
     for (const [group, re] of Object.entries(take)) {
       for (const f of files.filter((x) => re.test(x.path) && !(group === 'Brand book' && x.path.startsWith('Templates/')))) upload(group, basename(f.path), f.path)
       if (group === 'Templates') for (const t of files.filter((x) => /^Templates\/.*\.pptx$/.test(x.path))) put(join(system, 'project/assets/Templates', basename(t.path)), readFileSync(join(kit, t.path)))
@@ -444,7 +446,7 @@ function rightsRow(f, from, channel) {
   const each = (get) => [...new Set(from.map(get).filter(Boolean))].join('. '), own = /^(Imagery|icons)\//.test(f.path), piece = channel.find((c) => f.role === `channel.${c.name}`)
   const people = [...new Set(from.map((r) => r.people).filter((p) => p && !/^(none|nobody)\b/i.test(p)))]
   const ends = [...new Set(from.map((r) => (r.rights ? 'not known' : r.ends ?? 'none')))]
-  return [f.path.replace(/^Imagery\//, ''), each((r) => r.maker), each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? each((r) => r.where) : `${piece ? `${piece.where}. ` : ''}Only as this finished piece.`, ends.includes('not known') ? 'not known' : ends.join(', ')]
+  return [f.path.replace(/^Imagery\//, ''), each((r) => r.maker), each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? `${each((r) => r.where)}${from.some((r) => r.small || r.large) ? ` ${upTo(f.width)}` : ''}` : `${piece ? `${piece.where}. ` : ''}Only as this finished piece.`, ends.includes('not known') ? 'not known' : ends.join(', ')]
 }
 
 async function attemptPage(what, fn) { try { return await fn() } catch (e) { throw new Error(`${what}: ${e.message}`) } }

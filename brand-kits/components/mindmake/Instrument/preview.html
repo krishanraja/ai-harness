@@ -1,10 +1,10 @@
-<!-- @dsCard group="Signature" height=250 subtitle="Six drawings, one meaning each" -->
+<!-- @dsCard group="Signature" height=450 subtitle="Six drawings, and when to use each" -->
 <style>
-.g{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}h3{margin:18px 0 4px;font:400 20px/1.15 var(--font-serif);letter-spacing:-.02em}.g p{font-size:15.5px;line-height:1.35;color:var(--mm-fg2);text-wrap:balance}@media(max-width:700px){.g{grid-template-columns:1fr 1fr 1fr}}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px}h3{margin:18px 0 4px;font:400 20px/1.15 var(--font-serif);letter-spacing:-.02em}.g p{font-size:15.5px;line-height:1.35;color:var(--mm-fg2);text-wrap:balance}@media(max-width:700px){.g{grid-template-columns:1fr 1fr}}
 </style>
 <div id="root" class="mm-site"></div><script>
 const h = React.createElement, NS = window.MindmakeDesignSystem_059e25;
 const { Brand, Instrument, Header, Footer, ActionBar, SkipLink, Button, Link, SubscribeCta, Ground, Claim } = NS;
-ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad g" }, [["gauge", "The gauge", "Price, and what it costs"], ["recorder", "The recorder", "Product"], ["flap", "The flap", "Positioning"], ["drawer", "The drawer", "The brain remembering"], ["rail", "The rail", "People, and handing over"], ["levels", "The levels", "The ladder, and the habit"]].map(([k, n, m]) =>
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad g" }, [["gauge", "The gauge", "Use the gauge beside a price, or anything else you would read off a dial."], ["recorder", "The recorder", "Use the recorder beside something we have built that keeps working in the background."], ["flap", "The flap", "Use the flap beside a change in how a company describes itself."], ["drawer", "The drawer", "Use the drawer beside something the AI brain remembers."], ["rail", "The rail", "Use the rail beside work that one person hands to another."], ["levels", "The levels", "Use the levels beside something a reader gets better at step by step."]].map(([k, n, m]) =>
   h("div", { key: k }, h(Instrument, { kind: k, size: 72 }), h("h3", null, n), h("p", null, m)))));
 </script>

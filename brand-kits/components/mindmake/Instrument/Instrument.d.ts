@@ -1,7 +1,7 @@
 import * as React from "react";
 /** Six drawings on one 48-unit grid, each with one meaning and one mint part. They move a little, and stop for anyone who asks for less motion. */
 export interface InstrumentProps {
-  /** gauge: price. recorder: product. flap: positioning. drawer: the brain remembering. rail: people and handing over. levels: the ladder and the habit. */
+  /** gauge: a price, or anything read off a dial. recorder: something built that keeps working. flap: a change in how a company describes itself. drawer: something the AI brain remembers. rail: work handed from one person to another. levels: something a reader gets better at step by step. */
   kind: "gauge" | "recorder" | "flap" | "drawer" | "rail" | "levels";
   /** Read aloud only when the drawing is the only thing in its place. */
   label?: string;

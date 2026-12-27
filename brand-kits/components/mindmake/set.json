@@ -12,6 +12,7 @@
   ],
   "site": {
     "skip": "supports|scripting|orientation|min-width: 26|print|max-height",
+    "least": 13,
     "parts": [
       {
         "note": "Buttons, links, masthead, footer, notice and form. src/styles/mindmake.css",

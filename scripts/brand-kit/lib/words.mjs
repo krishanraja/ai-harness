@@ -39,6 +39,9 @@ const Proposed = (v, look) => (v.status === look ? '' : `${v.status[0].toUpperCa
 const sentence = (s) => `${s.replace(/\.$/, '')}.`
 const bullets = (list) => list.map((x) => `- ${x.text ?? x}`).join('\n')
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+/** What a person is given: 39.98px is set as 40px. tokens.json keeps the exact figure for code. */
+export const rounded = (r, text) => (r.wholeSizes ? String(text).replace(/\b(\d{2,}\.\d+)px/g, (_, n) => `${Math.round(n)}px`) : String(text))
+const ROUNDED = 'Sizes are given in whole pixels. The exact figures for code are in tokens.json.'
 export const csv = (rows) => `${rows.map((r) => r.map((x) => curly(x ?? '')).map((c) => (/[",\n]/.test(c ?? '') ? `"${String(c).replace(/"/g, '""')}"` : c ?? '')).join(',')).join('\r\n')}\r\n`
 
 /** Which colours go together, for the jobs that come up most. */
@@ -52,21 +55,76 @@ const usesText = (m, r) => { const u = r.uses; if (!u) return []
   const columns = Object.entries({ words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } }), named = (cell, j) => { const [n, ...size] = cell.split(' '); return `${n} ${hex(m.tokens.colour(n, j.theme)).slice(0, 7).toUpperCase()}${m.tokens.colour(n, j.theme).a < 1 ? ` at ${Math.round(m.tokens.colour(n, j.theme).a * 100)}%` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
   return ['Which colours go together', '', u.rule.text, ...(u.then ? [u.then] : []), '', ...u.jobs.flatMap((j) => [j.job, `  Ground: ${named(j.ground, j)}`, ...columns.filter(([k]) => j[k]).map(([k, h]) => `  ${h}: ${named(j[k], j)}`), ''])] }
 /** Every size that changes on a phone, both values side by side. */
-export const sizesTable = (m) => { const { phone, phones, types, lists } = m.tokens; if (!phone) return ''; const twin = (n, of) => (phones.get(n) ? of(phones.get(n)) : 'the same')
+export const sizesTable = (m, r = {}) => rounded(r, sizesOf(m))
+const sizesOf = (m) => { const { phone, phones, types, lists } = m.tokens; if (!phone) return ''; const twin = (n, of) => (phones.get(n) ? of(phones.get(n)) : 'the same')
   const size = (s) => `${s.fontSize} on ${s.lineHeight}`, { grows } = m.tokens, wide = [...grows.values()].find((g) => g.at !== phone.at)?.at
   // Where the site lets a size grow with the window, the measured size is one example of it, so the least and the most are given too.
   if (wide) { const range = (n) => { const g = grows.get(n); return g?.least ? `${g.least} to ${g.most}` : g ? 'follows the window' : 'always the same' }
     return `| Name | In a window ${wide[0]} wide, as an example | Least to most, over ${phone.below} wide | On a phone ${phone.at[0]} wide |\n|---|---|---|---|\n${types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${range(s.name)} | ${twin(s.name, size)}${grows.get(`${s.name}-phone`)?.least ? `, from ${range(`${s.name}-phone`)}` : ''} |`).join('\n')}\n${['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | always the same | ${phones.get(t.name)} |`)).join('\n')}` }
   return `| Name | On a computer | On a phone, up to ${phone.below} wide |\n|---|---|---|\n${[...types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${twin(s.name, size)} |`), ...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${phones.get(t.name)} |`))].join('\n')}` }
 /** The same sizes for a plain text file: one line to a name. */
-const sizesText = (m) => { const { phone, phones, types, lists, grows, usages } = m.tokens, out = ['Type and spaces', '']
+const sizesText = (m, r) => { const { phone, phones, types, lists, grows, usages } = m.tokens, out = ['Type and spaces', '', ...(r.wholeSizes ? [ROUNDED, ''] : [])]
   const line = (s, g) => `${s.fontSize}, line height ${s.lineHeight}${g?.least ? `. It grows with the window, from ${g.least} to ${g.most}` : ''}`
   for (const s of types.groups.flatMap((g) => g.styles)) { if (phone && !phones.has(s.name)) continue
     const own = phones.get(s.name); out.push(s.name, `  ${usages.get(s.name) ?? s.usage}`, `  ${grows.get(s.name) ? `In a window ${grows.get(s.name).at.join(' by ')}: ` : ''}${line(s, grows.get(s.name))}.`, ...(own ? [`  On a phone ${phone.at.join(' by ')}: ${line(own, grows.get(`${s.name}-phone`))}.`] : []), `  Weight ${s.fontWeight}${s.letterSpacing ? `, letters ${s.letterSpacing}` : ''}${s.wordSpacing ? `, words ${s.wordSpacing}` : ''}.`, '') }
   for (const t of ['spacing', 'radius'].flatMap((k) => lists[k]?.tokens ?? [])) { if (phone && !phones.has(t.name)) continue; out.push(`${t.name}: ${t.value}${phones.get(t.name) ? `, and ${phones.get(t.name)} on a phone` : ''}`, `  ${t.usage}`) }
-  return out }
+  return out.map((l) => rounded(r, l)) }
+
+/** What the kit does not hold, and why. A line kept for the maker, or one that only says a file has another name, stays in the manifest. */
+const gaps = (m, brief) => [...m.missing.filter(([, why]) => !brief || !/which is here$/.test(why)).map(([what, why]) => `- ${what}: ${why.replace(/\.$/, '')}.`), ...m.leftOut.filter((l) => !brief || !l.manifestOnly).map((l) => `- ${l.never ? '' : 'Left out: '}${l.what}. ${l.why}`)]
+const kitCommit = (m) => `Built from ${m.repos.map((x) => `github.com/${x.name} at ${x.commit.slice(0, 7)}`)[0]}.`
+/** START HERE on one page, for a recipe that names the jobs people do most ("start"). Everything else is in WHICH FILE GOES WHERE. */
+function onePage(m, r) {
+  const { hexOf, jobs } = m.tokens
+  for (const j of r.start) for (const [, path] of j.text.matchAll(/`([^`]+)`/g)) if (!m.files.some((f) => f.path === path || (path.endsWith('/') && f.path.startsWith(path)))) throw new Error(`"start" sends people to ${path}, which is not in the kit`)
+  return `# ${r.name} brand kit, made ${day(m.date)}
+
+Everything needed to make something that looks like ${r.name}. Open \`brand-book.pdf\` first: it shows the whole look.
+
+## What ${r.name} is
+
+${r.is.text}
+
+## Is this look live
+
+${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}
+${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : ''}${r.questions?.length ? `\nQuestions only Krish can answer:\n\n${bullets(r.questions)}\n` : ''}
+## Which file for which job
+
+Install the files in \`fonts/\` before you open a template.
+
+${r.start.map((j) => `- **${j.job}.** ${j.text}`).join('\n')}
+
+Every other file is listed with its job in \`Channel art/00 WHICH FILE GOES WHERE.txt\`.
+
+## Colours and type
+${usesTable(m, r)}
+A warning is \`${jobs.warning}\` ${hexOf(jobs.warning)}. ${r.type.families.map((f) => `${f.name}: ${f.family}.`).join(' ')} Every size is in the brand book and in \`colours/palette.txt\`.
+
+## Never
+
+${bullets(r.words.never)}
+
+## What does not exist, and why
+
+${gaps(m, true).join('\n')}
+
+## The Claude design system
+
+${r.claude ? r.claude : 'Not made yet.'}
+
+## Where this comes from
+
+${kitCommit(m)} To change something, change it there and build the kit again with \`scripts/brand-kit\` in github.com/krishanraja/ai-harness. Do not edit this folder by hand.
+
+## What is retired
+
+${r.retired?.length ? bullets(r.retired) : '- Nothing yet.'}
+`
+}
 
 export function startHere(m, r) {
+  if (r.start) return onePage(m, r)
   const { hexOf, jobs } = m.tokens
   const name = (j) => (typeof jobs[j] === 'string' ? `\`${jobs[j]}\` ${hexOf(jobs[j])}` : `none (${jobs[j].none})`)
   const said = (v) => (v.status === m.look ? '' : ` (${v.status})`)
@@ -96,7 +154,7 @@ export function startHere(m, r) {
     ...m.email.map((e) => `- **${e.title}.** \`Email/${e.file}\`. ${e.live ? 'Live today.' : `${e.status === 'proposed' ? 'Proposed' : 'Not live yet'}.`}`),
   ].filter(Boolean)
   const type = r.type.families.map((f) => `${f.name}: ${f.family}.${f.usage ? ` ${f.usage}` : ''}`).join(' ')
-  const missing = [...m.missing.map(([what, why]) => `- ${what}: ${why.replace(/\.$/, '')}.`), ...m.leftOut.map((l) => `- Left out: ${l.what}. ${l.why}`)]
+  const missing = gaps(m)
   return `# ${r.name} brand kit, made ${day(m.date)}
 
 This folder holds everything needed to make something that looks like ${r.name}. Start with \`brand-book.pdf\` to see it.
@@ -153,14 +211,14 @@ export function paletteText(m, r) {
     out.push('')
   }
   for (const a of m.asides ?? []) out.push(`${a.name}, kept apart from the colours above`, `  ${a.where}.`, ...a.colours.map((c) => `  ${c.name}: ${c.hex.toUpperCase()}   RGB ${c.rgb}   ${c.usage}`), '')
-  return [...out, ...usesText(m, r), ...sizesText(m)].join('\n')
+  return [...out, ...usesText(m, r), ...sizesText(m, r)].join('\n')
 }
 
 export function readme(m, r) {
   const { hexOf, jobs, json } = m.tokens
   const tokens = json()
   const said = (k) => bullets(r.words[k])
-  const use = (list) => list.map((t) => `- \`${t.name}\` ${t.value}. ${t.usage}`).join('\n')
+  const use = (list) => list.map((t) => `- \`${t.name}\` ${rounded(r, t.value)}. ${t.usage}`).join('\n')
   const rest = m.swatches.filter((s) => !s.job)
   const parts = {
     'Look status': `${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}${m.look !== 'proposed' && waitingList(m.files) ? `\n\n${waitingList(m.files).trimEnd()}\n\nThis list is for the whole kit. ${m.email.length ? `The email files are in ${r.drive ? `[the brand kit folder in Drive](${r.drive})` : 'the brand kit folder in Drive'}, not here.` : ''}` : ''}${m.files.some((f) => f.rights) ? `\n\nThe rights to these pictures are not confirmed, so only Krish may publish them, or anything that shows one: ${m.imagery.filter((p) => p.rights).map((p) => p.name.replace(/-/g, ' ')).join(', ')}.` : ''}`,
@@ -168,7 +226,7 @@ export function readme(m, r) {
     'Voice and words': said('voice'),
     Logo: `${markFiles(m.marks) || m.marks.map((k) => `**${k.title}${k.shape ? ', a shape and not a logo' : ''}.** ${k.shape ? `${k.shape} ` : ''}${k.variants.map((v) => `${capital(groundWords(v.ground))}, use \`${v.svg ?? v.png[0]}\`${v.status === m.look ? '' : ` (${v.status})`}.`).join(' ')}`).join('\n\n')}\n\n${bullets([...new Set([...(r.smallest ? [r.smallest.text] : []), ...m.marks.flatMap((k) => [k.clearSpace.text, k.smallest.text])])])}${r.words.logo?.length ? `\n${said('logo')}` : ''}`,
     Colour: `${usesTable(m, r).trim()}${r.uses ? '\n\n' : ''}| Job | Token | ${m.tokens.themes.map((t) => t.name).join(' | ')} |\n|---|---|${m.tokens.themes.map(() => '---|').join('')}\n${Object.entries(jobs).map(([j, t]) => (typeof t === 'string' ? `| ${j} | \`${t}\` | ${m.tokens.themes.map(({ id }) => hexOf(t, id)).join(' | ')} |` : `| ${j} | none: ${t.none} |${m.tokens.themes.map(() => ' |').join('')}`)).join('\n')}${rest.length ? `\n\n${rest.map((s) => `- \`${s.name}\`: ${s.usage}`).join('\n')}` : ''}${r.words.colour?.length ? `\n\n${said('colour')}` : ''}${(m.asides ?? []).map((a) => `\n\n**${a.name}, kept apart.** ${a.where}. ${a.colours.map((c) => `${c.name} ${c.hex}`).join(', ')}.`).join('')}`,
-    Type: `${r.type.families.map((f) => `- **${f.name}.** Set in ${f.family} (\`--font-${f.key}\`).${f.usage ? ` ${f.usage}` : ''}`).join('\n')}\n\n${sizesTable(m)}${m.tokens.phone ? '\n\n' : ''}${tokens.type.groups.flatMap((g) => g.styles).filter((s) => !m.tokens.phones.get(s.name.replace(/-phone$/, '')) || !s.name.endsWith('-phone')).map((s) => `- \`${s.name}\`: ${s.fontSize} on ${s.lineHeight}, weight ${s.fontWeight}${s.wordSpacing ? `, words ${s.wordSpacing} further apart` : ''}. ${m.tokens.usages.get(s.name) ?? s.usage}`).join('\n')}`,
+    Type: `${r.type.families.map((f) => `- **${f.name}.** Set in ${f.family} (\`--font-${f.key}\`).${f.usage ? ` ${f.usage}` : ''}`).join('\n')}\n\n${r.wholeSizes ? `${ROUNDED}\n\n` : ''}${sizesTable(m, r)}${m.tokens.phone ? '\n\n' : ''}${tokens.type.groups.flatMap((g) => g.styles).filter((s) => !m.tokens.phones.get(s.name.replace(/-phone$/, '')) || !s.name.endsWith('-phone')).map((s) => `- \`${s.name}\`: ${rounded(r, `${s.fontSize} on ${s.lineHeight}`)}, weight ${s.fontWeight}${s.wordSpacing ? `, words ${s.wordSpacing} further apart` : ''}. ${m.tokens.usages.get(s.name) ?? s.usage}`).join('\n')}`,
     'Layout and shape': [said('layout'), ...['spacing', 'radius', 'shadow'].filter((k) => tokens[k]).map((k) => use(tokens[k].tokens))].join('\n\n'),
     Pictures: said('pictures'), Motion: said('motion'), Components: said('components'),
     Never: said('never'),
@@ -178,16 +236,22 @@ export function readme(m, r) {
 
 const markLines = (k, m) => k.variants.map((v) => `- \`${v.svg ?? v.png[0]}\`: ${k.title.toLowerCase()} ${groundWords(v.ground)}.${Proposed(v, m.look) ? ` ${Proposed(v, m.look)}.` : ''}`).join('\n')
 
+/** How wide a picture may be used before it goes soft. */
+export const upTo = (width) => `For a space up to ${width} pixels wide.`
+
 export const GROUPS = {
   Logos: (m) => { const ks = m.marks.filter((k) => !k.shape); return `${markFiles(ks) || ks.map((k) => markLines(k, m)).join('\n')}\n\nUse the SVG. Use a PNG only where SVG is refused. Never recolour, stretch or redraw one.` },
   Shapes: (m) => `${m.marks.filter((k) => k.shape).map((k) => `${k.shape}\n\n${markLines(k, m)}`).join('\n\n')}\n\nThese are shapes and not logos. Never set one floating by itself, as a badge or beside the name.`,
   Icons: (m) => `${m.icons.map((i) => `- \`${i.name}\`${i.use ? `: ${i.use}` : ''}.`).join('\n')}\n\nCopy these with the names they have. They are the exact files the site serves.${m.icons.find((i) => i.maker) ? ` ${sentence(m.icons.find((i) => i.maker).maker)} ${sentence(m.icons.find((i) => i.maker).licence)}` : ''}`,
   'Channel art': (m) => `${m.channel.map((c) => `- \`${c.file}\`: ${c.where}.${Proposed(c, m.look) ? ` ${Proposed(c, m.look)}.` : ''}`).join('\n')}${m.crops ? '\n- `how-they-crop.jpg`: what each network hides on a computer and on a phone. To look at, never to post.' : ''}`,
-  Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
+  Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`${p.large ? `, and \`${p.large.file}\` for a larger space` : ''}: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.small ? ` ${upTo(p.width)}` : ''}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
   Templates: (m, r) => `${m.templates.map((t) => `- ${Proposed(t, m.look) ? `${Proposed(t, m.look)}. ` : ''}\`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.${t.note ? ` ${sentence(t.note)}` : ''}`).join('\n')}\n\n${r.drive ? `The files to edit are in \`Templates\`, in [the ${r.name} brand kit folder in Drive](${r.drive}).` : `The files to edit are in \`Templates\`, in the ${r.name} brand kit folder in Drive.`} Install the fonts first.`,
   'Brand book': (m, r) => `- \`brand-book.pdf\`: the whole look on paper.\n- \`palette.pdf\`: every colour, its job and the text that reads on it.\n- \`${r.brand}-logos-print.pdf\`: every logo as shapes, for a printer.`,
 }
 
 const CROP_WORDS = 'how-they-crop.jpg shows what each network hides.'
-export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}`
+export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}${r.start ? elsewhere(m, r) : ''}`
+/** The files outside this folder that START HERE has no room for, each with its job. */
+const elsewhere = (m, r) => { const lines = (list) => list.map(([file, job]) => `${file}\n  ${sentence(job)}`).join('\n\n')
+  return `\n\nThe logos folder\n\n${lines(m.marks.map((k) => [`${stem(k)}`, `${k.title}. ${k.smallest.text}`]))}\n\nThe end of each name says what the version is for: ${m.marks[0].variants.map((v) => `-${v.ground} ${groundWords(v.ground)}`).join(', ')}. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${r.brand}-logos-print.pdf\n  Every logo as shapes, for a printer. Its colours are screen colours, and a printer will ask to convert them.\n\n\nThe icons folder\n\n${lines(m.icons.map((i) => [i.name, i.use ?? 'The site’s own icon']))}\n\n\nThe colours folder\n\n${lines([['palette.pdf', 'Every colour, its job and the words that read on it'], ['palette.txt', 'The same colours and every type size, to copy from'], ['tokens.css', 'For a website'], ['tokens.json', 'For a design tool']])}\n\n\nThe Templates and Email folders\n\n${lines([...m.templates.map((t) => [t.file, t.title]), ...m.email.map((e) => [e.file, e.title])])}\n` }
 export const bios = (r) => `${r.name}: the words for each profile\n\n${r.bios.map((b) => `${b.where}${b.limit ? ` (up to ${b.limit} characters)` : ''}\n${b.text}`).join('\n\n')}\n`

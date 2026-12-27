@@ -29,6 +29,28 @@ export function setOf(recipePath) {
   return { dir, settings: JSON.parse(readFileSync(join(dir, 'set.json'), 'utf8')), files: walk(dir) }
 }
 
+/**
+ * The site's rules with its small labels corrected: nothing under "least" pixels, nothing in capitals, and letters no wider apart than the
+ * label style sets them. A set asks for this with "least" beside its site rules, when the brand's own rule is ahead of its live site.
+ */
+export function readable(css, least) {
+  const px = (v) => (/^[\d.]+px$/.test(v.trim()) ? parseFloat(v) : null)
+  const size = (v) => {
+    const call = /^(max|clamp)\((.*)\)$/.exec(v.trim()), low = px(v)
+    if (low !== null) return low < least ? `${least}px` : v
+    if (!call) return v
+    const parts = call[2].split(/,(?![^(]*\))/).map((x) => x.trim()), top = px(parts.at(-1))
+    if (call[1] === 'clamp' && top !== null && top <= least) return `${least}px`
+    return px(parts[0]) !== null && px(parts[0]) < least ? `${call[1]}(${[`${least}px`, ...parts.slice(1)].join(', ')})` : v
+  }
+  const SIZE = String.raw`(?:max|clamp)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[\d.]+px`
+  return css
+    .replace(new RegExp(String.raw`(font-size:\s*)(${SIZE})`, 'g'), (_, a, v) => a + size(v))
+    .replace(new RegExp(String.raw`([{;]\s*font:\s*(?:[\w-]+ )*?(?:\d{3} )?)(${SIZE})(?=\s*\/|\s)`, 'g'), (_, a, v) => a + size(v))
+    .replace(/;?\s*text-transform:\s*uppercase/g, '')
+    .replace(/(letter-spacing:\s*)(0?\.\d+)em/g, (all, a, n) => (parseFloat(n) > 0.02 ? `${a}.02em` : all))
+}
+
 /** A preview is its card line, its own styles and its body. The rest is the same on every page of the brand. */
 export function page(name, text, base) {
   const m = /^(<!-- @dsCard [^\n]*-->)\n(?:<!DOCTYPE|<style>\n([\s\S]*?)<\/style>\n([\s\S]*)$)/.exec(text)
@@ -66,14 +88,14 @@ export async function components(recipePath, { out, repos, ids, log = () => {} }
     commit: async () => recipe.repo.commit.slice(0, 8),
     types: async (names) => names.split(' ').map((n) => own(`${n}/${n}.d.ts`).replace(/^import [^\n]*\n/, '')).join('\n'),
     site: async () => {
-      const { skip, parts } = settings.site, list = []
+      const { skip, parts, least } = settings.site, list = []
       for (const p of parts) {
         const rules = p.rules ?? []
         for (const r of p.from ?? []) rules.push(pick(await source.text(r.css), { skip, ...r }))
         if (!rules.length || rules.some((r) => !r)) throw new Error(`"${p.note}" finds no rules in the site's styles`)
         list.push(`/* ${p.note} */\n${rules.join('\n')}`)
       }
-      return list.join('\n\n')
+      return least ? readable(list.join('\n\n'), least) : list.join('\n\n')
     },
   }
   const fill = async (f, text) => {

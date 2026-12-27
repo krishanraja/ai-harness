@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, check, index, KIT, prove } from './brand-kit/build.mjs'
-import { components, page, setOf } from './brand-kit/components.mjs'
+import { components, page, readable, setOf } from './brand-kit/components.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
@@ -42,6 +42,7 @@ test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) =
 test('css: a var() that leads nowhere, or in a circle, is refused', /not set/.test(throws(() => resolveVars('var(--q)', [root]))) && /back at itself/.test(throws(() => resolveVars('var(--l)', [root]))))
 test('lengths: clamp and calc are worked out at the size the recipe names', lengthOf('clamp(44px, 6vw, 88px)', [1440, 900]) === '86.4px' && lengthOf('calc(1rem + 2 * 4px)', [1, 1]) === '24px' && /depends on the screen/.test(throws(() => lengthOf('6vw'))))
 
+test('site rules: a small label in capitals becomes a readable one, and nothing else changes', readable('a{font:500 max(11px, calc(var(--f) * .0086))/1 x;letter-spacing:.1em;text-transform:uppercase}b{font-size: clamp(9px, .68vw, 11px); margin:10px}c{font-size:clamp(16px,2vw,20px);letter-spacing:-.02em}', 13) === 'a{font:500 max(13px, calc(var(--f) * .0086))/1 x;letter-spacing:.02em}b{font-size: 13px; margin:10px}c{font-size:clamp(16px,2vw,20px);letter-spacing:-.02em}')
 test('site rules: taken by selector, without comments, whole conditions or a class nobody asked for', pick('/* .a{} */ .a, .b:is(.a, .c) { color : red; } @media print{.a{x:y}} @media (max-width:9px){.a::after{content:"}"}.c{x:y}} @keyframes a-in{to{x:y}} .c{x:y}', { want: '\\.a\\b|a-in', drop: 'is\\(', skip: 'print' }) === '.a{color : red}\n@media (max-width:9px){.a::after{content:"}"}}\n@keyframes a-in{to{x:y}}')
 
 // ---- fonts and marks -------------------------------------------------------------------------------------------------
@@ -125,7 +126,13 @@ try {
   test('kit: START HERE gives each job its colours', /\| The board at night \| #0f1a23 `fog` \| #e8eef0 `ink` \|/.test(kit('00 START HERE.md')))
   test('kit: notes for the maker are in the manifest and not in START HERE', manifest.notes.length === 1 && !kit('00 START HERE.md').includes('one day a year') && !/[0-9a-f]{40}/.test(kit('00 START HERE.md')))
   test('kit: every quote mark a person reads is curly', ['00 START HERE.md', 'Channel art/bios-and-descriptions.txt', 'colours/palette.txt'].every((f) => !/["']/.test(kit(f).replace(/`[^`]*`/g, ''))) && curly(`"It's here," he said, 'now'.`) === '\u201cIt\u2019s here,\u201d he said, \u2018now\u2019.')
-  test('print: a page is trimmed to its size in the same number of bytes', trimmed('MediaBox [0 0 1080 675.12]', 1080, 675.12, 1080, 675) === 'MediaBox[0 .1 1080 675.1] ' && /should be/.test(throws(() => trimmed('MediaBox [0 0 1080 700]', 1080, 700, 1080, 675))))
+  const long = kit('00 START HERE.md').length, brief = await run({ ...recipe(), wholeSizes: true, start: [{ job: 'The logo', text: '`logos/saltmarsh-ferry-wordmark-white.svg`.' }] }), said = readFileSync(join(brief.home, KIT, '00 START HERE.md'), 'utf8')
+  test('kit: a recipe that names the jobs gets one page, in whole pixels, with its commit, and the exact sizes stay in the tokens', said.includes('- **The logo.** `logos/saltmarsh-ferry-wordmark-white.svg`.') && said.length < long && !/\d\.\d+px/.test(said) && said.includes(first.slice(0, 7)) && readFileSync(join(brief.home, KIT, 'colours/tokens.json'), 'utf8').includes('"86.4px"'), said)
+  test('kit: a job whose file is not in the kit stops the build', /nothing\.svg/.test(await run({ ...recipe(), start: [{ job: 'The logo', text: '`logos/nothing.svg`.' }] }).then(() => '', (e) => e.message)))
+  await run(recipe())
+  const pdf = (w, h) => { const objects = [`1 0 obj\n<</Type /Page\n/MediaBox [0 0 ${w} ${h}]>>\nendobj\n`, '2 0 obj\n<<>>\nendobj\n'], at = [9, 9 + objects[0].length]; return `%PDF-1.4\n${objects.join('')}\nxref\n0 3\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size 3>>\nstartxref\n${9 + objects.join('').length + 1}\n%%EOF\n` }
+  const cut = trimmed(pdf(1080.96, 675.84), 1080, 675), places = [...cut.matchAll(/^(\d{10}) \d{5} n/gm)].map((m) => Number(m[1]))
+  test('print: a page is drawn past its edge and trimmed the same from each side, and the file still finds its parts', cut.includes('MediaBox [0.48 0.42 1080.48 675.42]') && places.length === 2 && places.every((n, i) => cut.startsWith(`${i + 1} 0 obj`, n)) && cut.startsWith('xref', Number(/startxref\n(\d+)/.exec(cut)[1])) && /should be/.test(throws(() => trimmed(pdf(1080, 700), 1080, 675))) && /should be/.test(throws(() => trimmed(pdf(1079, 675), 1080, 675))))
   test('system: the README has the eleven headings in order, and no title', [...read('system/project/README.md').matchAll(/^#+ (.+)$/gm)].map((m) => m[1]).join('|') === HEADINGS.join('|'))
   const uploads = JSON.parse(read('system/uploads.json'))
   test('system: every picture to upload is the kit\'s own bytes', uploads.length > 10 && uploads.every((u) => manifest.files.some((f) => f.sha256 === u.sha256) && sha256(readFileSync(join(made.home, 'system', u.file))) === u.sha256))

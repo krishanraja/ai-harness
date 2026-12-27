@@ -61,18 +61,15 @@
     "Krish set the rule for the Creative Brain and Vision Brain pages on 23 December 2026: a common font may be used in an uncommon way, where the lettering performs the idea.",
     "Krish approved the link preview cards for the site on 26 December 2026.",
     "The site draws the keyboard ring in bright mint on paper (1.37 to 1), which cannot be seen. This kit gives dark mint there. The site needs the same change.",
-    "On paper the site's pressed button puts #07110c words on #2f6f51, which is 3.2 to 1. It lasts only as long as the press, but a lighter green would read better.",
+    "On paper the site's pressed button puts #07110c words on #2f6f51, which is 3.2 to 1. This kit gives #3e8e68 there, which is 4.8 to 1. The site needs the same change.",
     "The site sets some labels at 10px in capitals. This kit gives 13px in sentence case. The site needs the same change."
   ],
   "oldGroups": {
-    "Films": {
-      "name": "Old films, do not use",
-      "drop": [
-        "archive-engine-hero-poster.webp"
-      ]
+    "Old films, do not use": {
+      "name": "Film stills with no known maker, do not use"
     },
-    "History": {
-      "name": "Old pictures, do not use"
+    "Old pictures, do not use": {
+      "name": "Pictures with no known maker, do not use"
     }
   },
   "brand": "mindmake",
@@ -264,28 +261,46 @@
     ],
     "instruments": [
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "A dial and a needle that never quite settles. Price, and what it costs."
+        "text": "Use the gauge beside a price, or anything else you would read off a dial.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A dial and a needle that never quite settles. Price, and what it costs."
+        }
       },
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "A paper drum under a stylus, drawing a trace that never stops. Product."
+        "text": "Use the recorder beside something we have built that keeps working in the background.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A paper drum under a stylus, drawing a trace that never stops. Product."
+        }
       },
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "One leaf of a split-flap, caught falling. Positioning, and how it changes."
+        "text": "Use the flap beside a change in how a company describes itself.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "One leaf of a split-flap, caught falling. Positioning, and how it changes."
+        }
       },
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "A cabinet with one card standing proud of the rest. The brain remembering."
+        "text": "Use the drawer beside something the AI brain remembers.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A cabinet with one card standing proud of the rest. The brain remembering."
+        }
       },
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "Sheets travelling a rail to a raised gate. People, and the work handed over."
+        "text": "Use the rail beside work that one person hands to another.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "Sheets travelling a rail to a raised gate. People, and the work handed over."
+        }
       },
       {
-        "in": "src/components/mindmake/Instrument.tsx",
-        "text": "Three levels with the light climbing. The ladder, and the habit."
+        "text": "Use the levels beside something a reader gets better at step by step.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "Three levels with the light climbing. The ladder, and the habit."
+        }
       }
     ],
     "rooms": [
@@ -476,7 +491,7 @@
       },
       {
         "name": "mm-mint-dim",
-        "usage": "The filled main button while it is pressed. On paper it is also the line of a chosen control.",
+        "usage": "The filled main button while it is pressed. The live site turns it darker on paper, where its words are hard to read. Do not copy that.",
         "value": {
           "ink": {
             "css": "src/styles/mindmake.css",
@@ -491,7 +506,7 @@
           "paper": {
             "css": "src/styles/mindmake.css",
             "scope": ":root",
-            "var": "--mm-mint-d"
+            "var": "--mm-mint-dim"
           }
         }
       },
@@ -1064,8 +1079,8 @@
             },
             "usage": "The title of each idea in the list on the ideas page.",
             "sample": {
-              "in": "src/pages/Blog.tsx",
-              "text": "Ideas you can use."
+              "in": "src/data/blogPosts.ts",
+              "text": "Put AI inside clear business rules"
             }
           },
           {
@@ -1270,7 +1285,7 @@
               "within": "\\n\\.sprint-name \\{([^}]*)\\}",
               "match": "letter-spacing: ([^;]*);"
             },
-            "usage": "Dates, numbers and labels, in sentence case. This is the smallest size anything is set in. The live site sets some at 10px in capitals. That is a known fault, so do not copy it.",
+            "usage": "Dates, numbers and labels, in sentence case. Nothing is set smaller. The live site sets some at 10px in capitals. Do not copy that.",
             "sample": {
               "in": "project-documentation/01_CANON.md",
               "text": "30-day Sprint"
@@ -2742,7 +2757,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand closes a brass clasp on a leather folio while loose sheets lie around it."
+      "alt": "A hand closes a brass clasp on a leather folio while loose sheets lie around it.",
+      "large": {
+        "drop": "study-bound-folio-1024.webp",
+        "sha256": "d1e95d62b3c67b09e4e3828a5b4e9c5f58fcc758dab13bdad93a694b7e32edf4",
+        "origin": "Higgsfield generation f53b140d-c89f-4f9a-9ec4-26f0e0afafec"
+      }
     },
     {
       "name": "study-briefing-tray",
@@ -2751,7 +2771,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand lays one folded note on a brass tray beside a cup of tea."
+      "alt": "A hand lays one folded note on a brass tray beside a cup of tea.",
+      "large": {
+        "drop": "study-briefing-tray-2048.webp",
+        "sha256": "4f2bf6ff239c3cf5e53df2585adf409c1231282b55fec4d805136da9bd4c7e45",
+        "origin": "Higgsfield generation f8e01487-bc85-4232-a967-3656c0b45524"
+      }
     },
     {
       "name": "study-founder-pantograph",
@@ -2760,7 +2785,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand draws on paper while a brass pantograph repeats the line in copper."
+      "alt": "A hand draws on paper while a brass pantograph repeats the line in copper.",
+      "large": {
+        "drop": "study-founder-pantograph-2048.webp",
+        "sha256": "08468ba5ec1e396ccd3761f0da516e4e405d9ad13ce8773e0e758404d7d97038",
+        "origin": "Higgsfield generation eedfcce3-4085-4edb-80fc-b6008e51d574"
+      }
     },
     {
       "name": "study-index-drawer",
@@ -2769,7 +2799,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand lifts one card out of a full index drawer."
+      "alt": "A hand lifts one card out of a full index drawer.",
+      "large": {
+        "drop": "study-index-drawer-2048.webp",
+        "sha256": "b97707025dbfb7e48269c645689f9e535d6e5898075075b49a0b73b2879e6105",
+        "origin": "Higgsfield generation 10d75a43-195f-4a79-874c-ca848003aa95"
+      }
     },
     {
       "name": "study-method-sight",
@@ -2778,7 +2813,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand sets a brass sighting plate over a map dotted with small pieces."
+      "alt": "A hand sets a brass sighting plate over a map dotted with small pieces.",
+      "large": {
+        "drop": "study-method-sight-1024.webp",
+        "sha256": "e80f48323b91b35bcc05455736505cf9f6f3765b56b5ae4751df550fe3aefa70",
+        "origin": "Higgsfield generation 6063fabd-5bae-4e1c-b106-f2bda5d8c411"
+      }
     },
     {
       "name": "study-one-way-receiver",
@@ -2787,7 +2827,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand catches the paper tape leaving a brass receiver by a city window."
+      "alt": "A hand catches the paper tape leaving a brass receiver by a city window.",
+      "large": {
+        "drop": "study-one-way-receiver-1024.webp",
+        "sha256": "97324156ccf75b1c2eaa361affc195391051125ab3a829ae43e2b2dd9e6a3d68",
+        "origin": "Higgsfield generation 883b8dbd-0560-4f35-aedc-bc78205eef90"
+      }
     },
     {
       "name": "study-orrery-alignment",
@@ -2796,7 +2841,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand turns the arm of a brass model of the planets."
+      "alt": "A hand turns the arm of a brass model of the planets.",
+      "large": {
+        "drop": "study-orrery-alignment-2048.webp",
+        "sha256": "793da7755653d74ef7acc98efc2e0b37e74b709a453852b34e0f0424dba3dcdc",
+        "origin": "Higgsfield generation 0beb0905-1141-47d2-9a9b-3ce9afcc9deb"
+      }
     },
     {
       "name": "study-pricing-balance",
@@ -2805,7 +2855,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand steadies one pan of a brass balance beside a box of weights."
+      "alt": "A hand steadies one pan of a brass balance beside a box of weights.",
+      "large": {
+        "drop": "study-pricing-balance-2048.webp",
+        "sha256": "7029e535b8b9b7410b0f2083a85ba010f2806e07676959a37b2090a814ab37d9",
+        "origin": "Higgsfield generation 14655f06-1823-42a0-bfe2-075ed3692dbb"
+      }
     },
     {
       "name": "study-prism-light",
@@ -2814,7 +2869,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand holds a prism that throws a band of colour across blank paper."
+      "alt": "A hand holds a prism that throws a band of colour across blank paper.",
+      "large": {
+        "drop": "study-prism-light-2048.webp",
+        "sha256": "36fe05153261bc7914913be8c249abe1a902abcdb76dc0837d4eca2c2aa76701",
+        "origin": "Higgsfield generation 1c9898bb-71ea-4a48-9cc9-0a5fbcb62a3d"
+      }
     },
     {
       "name": "study-proofing-press",
@@ -2823,7 +2883,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand peels a green print off a cast-iron press."
+      "alt": "A hand peels a green print off a cast-iron press.",
+      "large": {
+        "drop": "study-proofing-press-2048.webp",
+        "sha256": "342d761e84ec4d2c45bdf66bb2a6e0380080ffbe5b49a49f24bc9c70269289d1",
+        "origin": "Higgsfield generation 5cab2ad0-7b79-4498-8caf-a4b974b76011"
+      }
     },
     {
       "name": "study-punched-cards",
@@ -2832,7 +2897,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand feeds a punched card through a small brass and walnut reader."
+      "alt": "A hand feeds a punched card through a small brass and walnut reader.",
+      "large": {
+        "drop": "study-punched-cards-2048.webp",
+        "sha256": "25bdfb235800da60cbe2fd51bae1d8c2f33c42e03b2e4bf4f0799191f36ea3a0",
+        "origin": "Higgsfield generation 10a8aa1a-b22a-4b94-94d8-776fefbee8f7"
+      }
     },
     {
       "name": "study-shared-folio",
@@ -2841,7 +2911,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "Two hands from opposite sides rest on one open blank book."
+      "alt": "Two hands from opposite sides rest on one open blank book.",
+      "large": {
+        "drop": "study-shared-folio-2048.webp",
+        "sha256": "ff7081419e719fe1afdeb2f86b27ca3be3eb9281cb16f31768eeff8c10155e20",
+        "origin": "Higgsfield generation ebcce821-cb75-47d7-a912-594f0b9e8cab"
+      }
     },
     {
       "name": "study-stencil-correction",
@@ -2850,7 +2925,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand corrects a sheet on a press while three finished sheets hang to dry."
+      "alt": "A hand corrects a sheet on a press while three finished sheets hang to dry.",
+      "large": {
+        "drop": "study-stencil-correction-2048.webp",
+        "sha256": "c031b2a188fe78d6d8150645c233fce42510d067ed8959ffa25f326427ad7355",
+        "origin": "Higgsfield generation 0d45ebfd-c840-45c7-a295-5087280df396"
+      }
     },
     {
       "name": "study-switch-panel",
@@ -2859,7 +2939,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand sets a brass panel of switches with three lamps lit."
+      "alt": "A hand sets a brass panel of switches with three lamps lit.",
+      "large": {
+        "drop": "study-switch-panel-1024.webp",
+        "sha256": "d002c320d188469c689e7cfb60cbf3d3349c39e3f604440c7489b0599f847c53",
+        "origin": "Higgsfield generation 3fc29433-3aec-4805-9c71-498ba39e0472"
+      }
     },
     {
       "name": "study-updates-seal",
@@ -2868,7 +2953,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand presses a seal into green wax on an envelope."
+      "alt": "A hand presses a seal into green wax on an envelope.",
+      "large": {
+        "drop": "study-updates-seal-2048.webp",
+        "sha256": "1e68d295976cc2206d594e90a454373cacc0b65026308ba40b5833feeb292fac",
+        "origin": "Higgsfield generation 66742080-8519-4ed3-bd85-2cd6dfcd3b8e"
+      }
     },
     {
       "name": "study-voice-pipe",
@@ -2877,7 +2967,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand turns a brass speaking pipe towards a sheet of printed shapes."
+      "alt": "A hand turns a brass speaking pipe towards a sheet of printed shapes.",
+      "large": {
+        "drop": "study-voice-pipe-2048.webp",
+        "sha256": "e51af4ab2657a253c5b5583d1451b204748aa905db5435fb7b995468b7204688",
+        "origin": "Higgsfield generation c8b1032f-1116-4e8d-8f17-43e073678a8e"
+      }
     },
     {
       "name": "study-window-telescope",
@@ -2886,7 +2981,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, one figure from behind",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "Someone seen from behind points a brass telescope out over a city."
+      "alt": "Someone seen from behind points a brass telescope out over a city.",
+      "large": {
+        "drop": "study-window-telescope-2048.webp",
+        "sha256": "22f9cb58244159e71f7a609ec529eb6058b1f942af61378a73197b18f8c000e2",
+        "origin": "Higgsfield generation 2bae136e-13a4-4b1c-b41b-8aa0e0f2de13"
+      }
     },
     {
       "name": "study-workbench-gears",
@@ -2895,7 +2995,12 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none who can be recognised, only hands",
       "where": "The study. Beside a story about work people hand over or decide.",
-      "alt": "A hand turns the crank of a small brass gearbox."
+      "alt": "A hand turns the crank of a small brass gearbox.",
+      "large": {
+        "drop": "study-workbench-gears-2048.webp",
+        "sha256": "872c7998797a36ee3da45cea955f48d41c1fea809c00e512ca4c6bf02b29a4ee",
+        "origin": "Higgsfield generation f7500113-7075-4958-987d-c5642c320fa7"
+      }
     },
     {
       "name": "trap-focus",
@@ -2904,7 +3009,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The study, for something AI does to a reader who has no brain of their own.",
-      "alt": "An old brass compass lies open on dark wood, its needle blurred."
+      "alt": "An old brass compass lies open on dark wood, its needle blurred.",
+      "small": true
     },
     {
       "name": "trap-ip",
@@ -2913,7 +3019,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The study, for something AI does to a reader who has no brain of their own.",
-      "alt": "Threads of ink rise from an open notebook into a glass dome."
+      "alt": "Threads of ink rise from an open notebook into a glass dome.",
+      "small": true
     },
     {
       "name": "trap-think",
@@ -2922,7 +3029,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The study, for something AI does to a reader who has no brain of their own.",
-      "alt": "A folded crossword, a pen and a pair of glasses on dark wood."
+      "alt": "A folded crossword, a pen and a pair of glasses on dark wood.",
+      "small": true
     },
     {
       "name": "trap-time",
@@ -2931,7 +3039,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The study, for something AI does to a reader who has no brain of their own.",
-      "alt": "An hourglass is filled with torn paper, spilling onto the desk."
+      "alt": "An hourglass is filled with torn paper, spilling onto the desk.",
+      "small": true
     },
     {
       "name": "trap-truth",
@@ -2940,7 +3049,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The study, for something AI does to a reader who has no brain of their own.",
-      "alt": "Clear and amber liquid pour into one beaker and turn cloudy."
+      "alt": "Clear and amber liquid pour into one beaker and turn cloudy.",
+      "small": true
     },
     {
       "name": "morning-back",
@@ -2949,7 +3059,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A handmade cream book with an amber ribbon beside a prism."
+      "alt": "A handmade cream book with an amber ribbon beside a prism.",
+      "small": true
     },
     {
       "name": "morning-brief",
@@ -2958,7 +3069,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A stack of blank cards in a brass clip beside a sharpened pencil."
+      "alt": "A stack of blank cards in a brass clip beside a sharpened pencil.",
+      "small": true
     },
     {
       "name": "morning-calls",
@@ -2967,7 +3079,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A glass balance holds a mint sphere against an amber one."
+      "alt": "A glass balance holds a mint sphere against an amber one.",
+      "small": true
     },
     {
       "name": "morning-earn",
@@ -2976,7 +3089,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A brass balance weighs an amber film tin."
+      "alt": "A brass balance weighs an amber film tin.",
+      "small": true
     },
     {
       "name": "morning-make",
@@ -2985,7 +3099,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "Strips of mint film with one amber frame, under a brass loupe."
+      "alt": "Strips of mint film with one amber frame, under a brass loupe.",
+      "small": true
     },
     {
       "name": "morning-share",
@@ -2994,7 +3109,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A paper aeroplane flies along lines of mint and amber light."
+      "alt": "A paper aeroplane flies along lines of mint and amber light.",
+      "small": true
     },
     {
       "name": "morning-terms",
@@ -3003,7 +3119,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A tied bundle of handmade paper with an amber seal, beside a compass."
+      "alt": "A tied bundle of handmade paper with an amber seal, beside a compass.",
+      "small": true
     },
     {
       "name": "morning-try",
@@ -3012,7 +3129,8 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A prism opens one beam of light into colour."
+      "alt": "A prism opens one beam of light into colour.",
+      "small": true
     },
     {
       "name": "morning-yours",
@@ -3021,13 +3139,14 @@
       "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
       "people": "none",
       "where": "The morning light. For what a reader gains, with words in its calm lower half.",
-      "alt": "A cream travelling case with brass corners and an amber lock."
+      "alt": "A cream travelling case with brass corners and an amber lock.",
+      "small": true
     },
     {
       "name": "creative-brain-lettering",
       "file": "public/art/start14-type-4.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Creative Brain page and what announces it.",
       "alt": "The words Your taste is a superpower, in heavy letters cut from flecked brown stock with a pale edge."
@@ -3036,7 +3155,7 @@
       "name": "creative-brain-silk",
       "file": "public/art/start12-silk.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Creative Brain page and what announces it.",
       "alt": "A knot of red and amber strands."
@@ -3045,7 +3164,7 @@
       "name": "creative-brain-radio",
       "file": "public/art/start15-radio-large.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Creative Brain page and what announces it.",
       "alt": "A figure in a rust jumper with a small radio, wearing a smile, for a head."
@@ -3054,7 +3173,7 @@
       "name": "vision-brain-lettering",
       "file": "public/art/start12-type-5.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Vision Brain page and what announces it.",
       "alt": "The words You see it before it exists, with a gold lens passing over them."
@@ -3063,7 +3182,7 @@
       "name": "vision-brain-lettering-plain",
       "file": "public/art/start12-type-9.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Vision Brain page and what announces it.",
       "alt": "The words You see it before it exists, before the lens arrives."
@@ -3072,7 +3191,7 @@
       "name": "vision-brain-eye",
       "file": "public/art/start13-eye-0.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Vision Brain page and what announces it.",
       "alt": "An eye drawn in gold wire around a teal iris."
@@ -3081,7 +3200,7 @@
       "name": "vision-brain-model",
       "file": "public/art/start14-brain-large.webp",
       "maker": "Made in Mindmake's own studio",
-      "licence": "Mindmake's own, for any mind/make work",
+      "licence": "Mindmake's own",
       "people": "none",
       "where": "Only for the Vision Brain page and what announces it.",
       "alt": "A teal and blue brain with gold points joined by a line."
@@ -3089,12 +3208,13 @@
   ],
   "leftOut": [
     {
-      "what": "The four pictures of writing, the loom, the calculator and the satnav",
-      "why": "They are live on the homepage, but the repository does not record who made them."
+      "what": "Four pictures of older tools, and the stills of five films",
+      "why": "They show writing, a loom, a calculator and a satnav, and the films behind some pages. Some of these are on the live site today, but nobody has recorded who made them, so do not use them in new work until that is known. The link preview cards that show a still are here as finished pieces, because Krish approved those for the site."
     },
     {
-      "what": "The stills of the five older films, among them the cabinet of drawers with the lamp",
-      "why": "The repository does not record who made them. The link preview cards that use them are here as finished pieces, because Krish approved those for the site."
+      "what": "No study picture is wider than 2048 pixels, and no trap or morning picture is wider than 800",
+      "why": "Four of the study pictures stop at 1024: the bound folio, the method sight, the one-way receiver and the switch panel. The trap pictures were made 880 pixels wide and the morning pictures 688, so there is no large version of either.",
+      "never": true
     },
     {
       "what": "Photographs of Krish",
@@ -3110,11 +3230,13 @@
     },
     {
       "what": "A second cut of the Creative Brain lettering in a book face",
-      "why": "Visitors never see it: the page swaps in the heavy letters as soon as it opens."
+      "why": "Visitors never see it: the page swaps in the heavy letters as soon as it opens.",
+      "manifestOnly": true
     },
     {
       "what": "Source Serif 4",
-      "why": "The site keeps it only for the brand line of a private document, and it is not a face for pages."
+      "why": "The site keeps it only for the brand line of a private document, and it is not a face for pages.",
+      "manifestOnly": true
     }
   ],
   "templates": [
@@ -3159,5 +3281,48 @@
     "The headline \"Promote your AI from intern to chief of staff.\"",
     "The menu, and the pages for go-to-market work and case studies.",
     "The older Mindmaker logos."
+  ],
+  "wholeSizes": true,
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/mindmake-logo-on-dark.svg` on a dark ground and `logos/mindmake-logo-on-light.svg` on a light one. For PowerPoint or Canva, `logos/mindmake-logo-on-dark-2400w.png` or `logos/mindmake-logo-on-light-2400w.png`."
+    },
+    {
+      "job": "A logo smaller than 40 pixels",
+      "text": "The mark alone: `logos/mindmake-mark-on-dark.svg` or `logos/mindmake-mark-on-light.svg`. Below 24 pixels, `icons/favicon.svg`."
+    },
+    {
+      "job": "A deck",
+      "text": "`Templates/mindmake-deck.pptx` (proposed)."
+    },
+    {
+      "job": "A tall post for LinkedIn or Instagram",
+      "text": "`Templates/mindmake-social-post-1080x1350.pptx` (proposed)."
+    },
+    {
+      "job": "A profile picture",
+      "text": "`Channel art/profile-picture-1080.png` (proposed)."
+    },
+    {
+      "job": "A LinkedIn banner",
+      "text": "`Channel art/linkedin-personal-banner-line-1584x396.png` for a person and `Channel art/linkedin-company-banner-line-1128x191.png` for the company (both proposed). To change the words, use `Templates/mindmake-linkedin-personal-banner-1584x396.pptx` or `Templates/mindmake-linkedin-company-banner-1128x191.pptx`."
+    },
+    {
+      "job": "The picture on a link to the site",
+      "text": "`Channel art/share-card-home-1200x630.jpg` for the homepage. Nine other pages have their own."
+    },
+    {
+      "job": "An email signature",
+      "text": "`Email/mindmake-signature.html` (proposed)."
+    },
+    {
+      "job": "A photograph",
+      "text": "`Imagery/`. Read its line in `Imagery/RIGHTS.csv` first. The study pictures also come in a large size for slides and posts. The trap and morning pictures are for a space up to 800 pixels wide."
+    },
+    {
+      "job": "Colours and type sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` or `colours/tokens.json` for code."
+    }
   ]
 }

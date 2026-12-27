@@ -39,6 +39,7 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
 6. Quote the voice, the rules and the biographies from the brand's own documents as `{ "in": "<document>", "text": "<exact words>" }`. The tool checks that the document says them. A rule you had to write yourself is `{ "by": "kit", "text": ... }`, and the kit says so.
    When the document already holds the rule in words an outsider would not follow, write it plainly and point at the document: `{ "text": "<plain words>", "says": { "in": "<document>", "text": "<exact words>" } }`. A number inside a rule is read like any other value: `"text": "Never under {width}px wide.", "values": { "width": { ... } }`.
 7. Give every gap a reason in `"none"`. The tool lists what the standard expects and stops at a gap with no reason.
+   A line in `leftOut` takes `"never": true` for something that was never made, so it is not called left out, and `"manifestOnly": true` for something only the maker needs to know.
 8. Fill in the parts that stop two people making two different things:
 
    | Key | What it does |
@@ -54,7 +55,11 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
    | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `manifest.json` only |
-   | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Old films, do not use", "drop": ["moved.png"] } }`. They go last |
+   | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Films from before the redesign", "drop": ["moved.png"] } }`. They go last |
+   | `start` | The jobs people do most, each `{ "job": "A deck", "text": "`Templates/ferry-deck.pptx`." }`, with every file name in backticks. START HERE is then one page: these jobs, the main colours, the fonts, what is missing and the commit. Every other file is explained in `00 WHICH FILE GOES WHERE.txt`. The build stops at a name that is not in the kit |
+   | `wholeSizes` | `true` prints type sizes as whole pixels wherever a person reads them, in START HERE, the README and the book (`k.whole(size)` in a layout). `tokens.json` and `tokens.css` keep the exact figures |
+   | `large`, on a picture | `{ "drop": "<file>", "sha256": "...", "origin": "<where it was found>" }`: a bigger original of a picture the site shows small. The kit adds it as `<name>-large-<width>w.jpg` beside the site's own copy, and `k.picture` uses it when the drawing needs the room |
+   | `small`, on a picture | `true` when no larger copy exists. Its line in `RIGHTS.csv` then says how wide it may be used |
 9. Write `brand-kits/<brand>.layout.mjs`: the brand book, the pictures it draws, the slides and the email. This is where the brand looks like itself. Do not start from another brand's file. The test fails when two brands share a headline font or a third of their lines.
 10. Build it. Then open every page and picture at full size, and give it to someone who did not make it.
 
@@ -88,7 +93,7 @@ node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder> [--
 | `<Name>/<Name>.d.ts`, `index.d.ts` | What a piece can be given |
 | `page.css` | The styles that every preview starts with |
 | `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It needs esbuild and postcss, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
-| `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy |
+| `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy. `"least": 13` beside those rules sets any smaller label at 13px, takes it out of capitals and closes wide letter spacing, for a brand whose own rule is ahead of its live site |
 | `project/` | Pages that belong elsewhere in the system |
 
 Nothing that can be read is typed. Write these in any of the files:
@@ -128,5 +133,6 @@ The tool stops at the folder. To publish, a session with the right to do so:
 - A shape in `shapes` may be plain numbers with one read from the source: `{ "fill": "{cut},0 1000,0 1000,1000 0,1000", "values": { "cut": { "code": ..., "match": ..., "times": 1000 } } }`.
 - One web file a font weight. For a font split by language, name the Latin file.
 - The crop sheet shows roughly what each network covers, on a computer and on a phone. LinkedIn and X publish no exact figures. Check each network's current sizes on the day.
+- Chromium prints a page a fraction smaller than its sheet, which leaves a thin line down the edge. The builder prints each page slightly over size and trims the sheet to it, so every page's own colour reaches the last pixel.
 - A blurred shadow in the book is kept by the PDF as a large picture. Draw it as a gradient when the book grows past 7 MB.
 - Office programs cannot use a variable font. Give them fixed cuts, each named so that the family is found.

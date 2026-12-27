@@ -44,10 +44,13 @@ export class Press {
     try {
       const faults = await page.evaluate(audit, { ...rules, must })
       if (faults.length) throw new Error(`${faults.length} fault${faults.length > 1 ? 's' : ''} on the page:\n    ${faults.slice(0, 20).join('\n    ')}`)
-      let out = await page.pdf({ width: `${width}px`, height: `${height}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
+      // Drawn a hair larger than the sheet and trimmed to it, as a printer does, so no side of a page shows a line of bare paper.
+      const [w, h] = [paper(width + 1), paper(height + 1)]
+      await page.addStyleTag({ content: `@page{size:${w}px ${h}px;margin:0}@media print{.page{transform-origin:0 0;transform:scale(${w / paper(width)},${h / paper(height)})}}` })
+      let out = await page.pdf({ width: `${w}px`, height: `${h}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
       const stamp = `D:${date.replace(/-/g, '')}000000+00'00'`
       out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
-      out = Buffer.from(out.toString('latin1').replace(/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g, (m, w, h) => trimmed(m, Number(w), Number(h), width * 0.75, height * 0.75)), 'latin1')
+      out = Buffer.from(trimmed(out.toString('latin1'), width * 0.75, height * 0.75), 'latin1')
       const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
       if (sheets && printed !== sheets) throw new Error(`printed ${printed} pages and should be ${sheets}: something runs past its page`)
       return out
@@ -68,11 +71,22 @@ export class Press {
   async close() { await this.browser?.close(); this.browser = null }
 }
 
-/** A page's box cut to the size asked for, in the same number of bytes, since a PDF finds its parts by counting. The sliver goes from the foot. */
-export function trimmed(box, w, h, wide, high) {
-  if (Math.abs(w - wide) > 1 || h < high || h - high > 1) throw new Error(`a page came out ${w} by ${h} points and should be ${wide} by ${high}`)
-  const top = Math.floor(h * 10) / 10, say = (n) => String(Math.round(n * 100) / 100).replace(/^0\./, '.'), cut = `MediaBox[0 ${say(Math.max(0, top - high))} ${say(Math.min(w, wide))} ${say(top)}]`
-  return cut.length <= box.length ? cut.padEnd(box.length) : box
+/** A printer's page is a whole number of 1/300 inch, so a page is drawn to the next one up. */
+export const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
+
+/** Every page of a PDF cut to the size asked for, the same from each side. A PDF finds its parts by counting bytes, so its list of places is counted again. */
+export function trimmed(pdf, wide, high) {
+  const say = (n) => String(Math.round(n * 1000) / 1000), moved = []
+  const out = pdf.replace(/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g, (box, w, h, at) => {
+    const x = (w - wide) / 2, y = (h - high) / 2
+    if (x < 0 || y < 0 || x > 1 || y > 1) throw new Error(`a page came out ${w} by ${h} points and should be ${wide} by ${high}`)
+    const cut = `MediaBox [${say(x)} ${say(y)} ${say(x + wide)} ${say(y + high)}]`
+    moved.push([at, cut.length - box.length])
+    return cut
+  })
+  const now = (at) => moved.reduce((n, [from, by]) => (from < at ? n + by : n), Number(at)), table = out.lastIndexOf('\nxref\n')
+  if (!moved.length || table < 0) throw new Error('a PDF came out in a form this tool cannot trim')
+  return out.slice(0, table) + out.slice(table).replace(/^(\d{10}) (\d{5}) n/gm, (_, at, gen) => `${String(now(at)).padStart(10, '0')} ${gen} n`).replace(/startxref\n(\d+)/, (_, at) => `startxref\n${now(at)}`)
 }
 
 /** Runs inside the page. Turns every straight quote in the words, block by block, so a quote that opens in one element closes in the next. */
