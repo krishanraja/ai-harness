@@ -86,7 +86,7 @@ On 27 December 2026, in a cloud session, after Krish allowed that one site in th
 
 ## What a reviewer should see
 
-1. An earlier version of this change also put one sentence in `harness-maintainer` and one in the routing text that every session reads first. Krish had not been told of either. The panel said so on 27 December, and both are taken out: his yes was for a step in `tool-router`. They are put to him as a question of their own. Until he answers, only a session that has loaded `tool-router` is told about the search.
+1. An earlier version of this change also put one sentence in `harness-maintainer` and one in the routing text that every session reads first. Krish had not been told of either. The panel said so on 27 December, and both are taken out: his yes was for a step in `tool-router`. They were put to him as a question of their own. He said yes the same day, and they are added by `docs/proposals/2026-12-27-skill-search-two-pointers.md`.
 2. The first version of this change let the weekly job commit its list straight to `main`. The panel refused that on 27 December, and it was right. The list now comes by pull request, which is why `scripts/open-skill-search.mjs` exists and why one job uses the fleet key that the other harness jobs use.
 3. The always-on text grows by one clause in the description of `tool-router`.
 

@@ -3164,11 +3164,18 @@ skill_sections:
   - id: harness-maintainer.curated-only-policy
     file: skills/harness-maintainer/SKILL.md
     heading: "Curated-only policy"
-    text_sha: "5beeafef3b02"
+    text_sha: "4115dd211ba7"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-skill-search-two-pointers.md"
+      sha256: "ACECFFCAC208CBDA97EC6725A2BFE521A92351E858FA45067F3D9D548537DBF6"
+    history:
+      - text_sha: "5beeafef3b02"
+        valid_until: "2026-12-27"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: harness-maintainer.maintenance-workflow
     file: skills/harness-maintainer/SKILL.md
