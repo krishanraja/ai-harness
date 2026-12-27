@@ -40,7 +40,18 @@ It moves no number. It serves the North Star's second sentence, a fleet of agent
 2. **Two rule texts change:** `tool-router.compose-when-something-is`, whose seven steps stand word for word, and the exception inside `tool-router.discover-what-this-session`.
 3. **Where the guard does not reach.** Codex, Cursor and claude.ai have no such guard for a session that follows the written steps. The steps say so in their second section, and tell the session to have its tool ask before each connected call, to read the list of allowed calls and to make no other. That is still an instruction and not a barrier. What stands behind it is what stood there before: the coding tool's own approval prompts where Krish has left them on, and Control Center's gateway, which runs a paid or changing request only after Krish approves that exact request.
 4. **How the guard was tried.** On 27 December the real first step of the command and the real helper, installed in a throwaway user folder as the sync would install them, ran in Claude Code 2.1.358 on Linux with a small model. The guard refused the test read and a shell command, and the file that command would have made was not there. An earlier try found a fault the tests with stand-ins could not: the guard also refused the helper's own answer. Both are tests now.
-5. **No run has finished yet.** The first run with a real outcome was stopped by a usage limit on 26 December. The tests here run the script on stand-ins, which proves its order, its stops and what each agent is told, and proves nothing about the quality of a plan. The file says so.
+5. **One run with a real outcome has finished, and it was finished by hand.** The outcome was the week before a leader's first working session with Krish: the invitation, a short spoken interview with an AI that works for him, and the one page he reads before they meet. The workflow read the rules and made three designs on 26 December, until a usage limit stopped it. On 27 December a session finished it by the written steps in `references/compose-run.md`, with a fresh helper for each check that had not seen the design being made. No run has yet gone from start to end inside the workflow. What it did:
+
+   | Step | Result |
+   |---|---|
+   | Read, and three designs from different starting points | Done by the workflow. 24, 19 and 19 steps |
+   | A check of each design against the live tool descriptions | None was broken. All three held only with fixes, 46 findings between them |
+   | One plan | Made from the design that starts from the person, with parts of the other two. 14 steps |
+   | A check of that plan | It held with fixes: 14 findings, each answered in the plan he is shown |
+
+   What the checks changed is the reason to run them. All three designs included a paid round of tests that went past the credit limit he had set, and none said so. One design's test stage would have thrown away its own work. Another put the invitation and the interview in an order that could never start. Each count of his presses was too low: 9, 6 and 9 claimed for the first leader, against 13, 12 and 12 counted by the checks. The plan now asks for one paid step, names what it may cost, and says plainly that its interview does nothing for the first client.
+
+   What the run taught about the tools is in `references/compositions.md`, in the shape for a voice agent, confirmed in the live descriptions that day. Three things it also showed about the command are not fixed here: the designs were a day older than the checks, so some of their facts had gone stale; a check by a model still finds new faults on a second look, so one passed check is not proof; and the plan has not been carried out, so nothing here says that it works.
 6. **What the tests could not reach.** The new step of the sync was run here with PowerShell on Linux, through the script's own self-test, and runs on Windows in this repository's checks. It has not run on his computer. It will at the first release after this merges.
 
 ## What the judge panel said, and what changed because of it
@@ -50,6 +61,8 @@ The panel read the first version of this change on 27 December 2026 and named th
 - *Read-only rested on words, and this spread it to more tools* (`write-gating`). The guard above now holds it in Claude Code, and the written steps say what holds it elsewhere.
 - *Two rules opposed each other* (`contradiction-surfaced`). The written steps no longer carry a provider's price flag, and the discover section names both files that hold operation names.
 - *Six readings were replaced with no record* (`ghost-facts`). The dated table is that record.
+
+It read the next version the same day and named one more that blocks: the change spread a command that no run had ever finished (`refusals`). A finished run answers that, in item 5 above, and the command's header says which part of it the workflow did. Krish did not rule on that one either.
 
 Its remarks that did not block are answered too: the hard rules point at the contract, and the written steps send a reader to the one file with a re-check date. The panel is shown the rules, the skills, this proposal and the one script a skill names. The step in the PC's sync, the check of the operation list, the audit finding, `state/tool-operations.json` and the new cases are in the same pull request and are not shown to it, because it reads only the canon.
 

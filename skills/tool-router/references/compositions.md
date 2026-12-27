@@ -2,7 +2,7 @@
 
 Use when the outcome is something a person will receive, open, watch, hear, attend or use. `tool-router`'s compose section says when and how; this file holds the chain shapes and the handoffs.
 
-How it was read. On 26 December 2026 fifteen read-only passes loaded the schemas of the tools connected to a Claude Code cloud session and made free reads (balances, model lists, guides, price estimates). Nothing was generated, sent or published during those reads. A shape that has since been run from end to end says so in a line that begins "Run on", with what was measured and what the run taught; a shape with no such line has not been run. Every shape is a lead: confirm each operation in the live schema, and treat an operation that is no longer there as a gap. Some rules of assembly rest on something other than a tool read, and each says so: his standing rulings, the cloud environment as it was set that day, or outside reading that reached the session only as search summaries. Re-check by 26 January 2027; after that date treat the shapes as unverified until a live read confirms them.
+How it was read. On 26 December 2026 fifteen read-only passes loaded the schemas of the tools connected to a Claude Code cloud session and made free reads (balances, model lists, guides, price estimates). Nothing was generated, sent or published during those reads. On 27 December 2026 every operation named here was found again in the live tool lists, and which of them can cost money or reach somebody was read from their schemas that day; the table "What this file said before 27 December 2026" holds each line that second reading changed. The handoffs, balances and limits are still those of 26 December. A shape that has since been run from end to end says so in a line that begins "Run on", with what was measured and what the run taught; a shape with no such line has not been run. Every shape is a lead: confirm each operation in the live schema, and treat an operation that is no longer there as a gap. Some rules of assembly rest on something other than a tool read, and each says so: his standing rulings, the cloud environment as it was set that day, or outside reading that reached the session only as search summaries. Re-check by 26 January 2027, counted from the older of the two days; after that date treat the shapes as unverified until a live read confirms them.
 
 This file grants no authority. Each step keeps the rule that already governs it, in the operating contract's Authority section and in `tool-router`: where a tool may be used is its placement in Control Center's catalogue, and what needs Krish's yes is decided there, never here. "Waits for his yes" below marks an operation that can cost money or reach somebody; an approval the contract already records still counts, and this file neither gives one nor takes one away.
 
@@ -31,7 +31,7 @@ A chain with nothing in the first place is something any operator with the same 
 
 ## Chain shapes
 
-Operation names are as the schemas gave them on 26 December 2026.
+Operation names were read on 26 December 2026 and seen again on 27 December.
 
 ### A clip cut from his own recorded words (Riverside)
 
@@ -90,6 +90,11 @@ Operation names are as the schemas gave them on 26 December 2026.
   - The built-in prompt-injection guard cut a call off while the agent was refusing correctly, with no retry. A custom guard set to retry kept the call going.
   - The provider's own connector would not show the balance. Control Center's gateway did (`elevenlabs.allowance`).
   - The simulated callers type. Nothing here shows how the agent sounds or how long it pauses when spoken, so the first spoken call is the test of that.
+- **Found on 27 December 2026 by the first finished run of the compose command, and confirmed in the schemas that day; none of it has been done yet.**
+  - `agents_get_link` returns a link that anyone who holds it can use. Before one is given to a real person, `agents_update_operations` sets what it needs: sign-in, a low daily limit, and an allowed address together with the separate switch that refuses a caller who does not say where they come from. That switch is off unless it is set. The operation changes who can open the agent, so it waits for his yes.
+  - The same call holds how many days a conversation is kept and, apart from it, whether the transcript is deleted. Read both back before telling anybody how long their words are kept.
+  - Changing the agent with one of the `agents_update_` calls throws away a draft that has not been published, attached tests included. Finish the settings, publish, and only then run the tests.
+  - `agents_query_workspace_conversations` adds up credits and seconds for each agent, which measures one agent apart from the rest of the account.
   - The platform's own judge passing a conversation is one model's opinion. A separate reader of the transcripts found faults in runs the judge had passed: the agent speaking its reasoning aloud, numbering its questions, and asking again a question already answered. Read the transcripts, and run each case more than once before a client meets the agent.
   - Each run is one sample. A fault absent in one round came back in the next with no change that explains it.
 

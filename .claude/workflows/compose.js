@@ -21,8 +21,11 @@
 // The session that runs it shows him the plan and files the one ask. The rules it follows are tool-router's compose section and its
 // references/compositions.md, read once each run and handed word for word to every agent,
 // so this script holds no chain, price or balance of its own.
-// State on 27 December 2026: one run with a real outcome was started the day before and a usage
-// limit stopped it before it returned a plan, so no run has finished yet.
+// State on 27 December 2026: one run with a real outcome has finished. This workflow read and made the
+// three designs on 26 December, until a usage limit stopped it. The next day a session finished it by the
+// written steps, with a fresh helper for each check: three designs checked, one plan put together, and
+// that plan checked again. No run has yet gone from start to end inside this workflow. What the finished
+// run found and changed is in the second proposal below.
 // Why it exists: docs/proposals/2026-12-26-compose-tools-into-one-piece.md and
 // docs/proposals/2026-12-27-compose-in-every-coding-tool.md.
 

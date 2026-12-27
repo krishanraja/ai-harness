@@ -110,6 +110,11 @@
       "kind": "outward",
       "seen": "2026-12-27"
     },
+    "agents_query_workspace_conversations": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
     "agents_run_tests": {
       "tool": "ElevenLabs",
       "kind": "paid",
@@ -118,6 +123,12 @@
     "agents_submit_batch_call": {
       "tool": "ElevenLabs",
       "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "agents_update_operations": {
+      "tool": "ElevenLabs",
+      "kind": "outward",
+      "when": "it sets who can open the agent and how many conversations it takes, so it can open it to anyone",
       "seen": "2026-12-27"
     },
     "audio-costs": {

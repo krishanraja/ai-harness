@@ -4699,7 +4699,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "D928142076054A55B8175D9CA7E7F4086BE66347D947C0A559B0A086077D9E39"
+      sha256: "2E8EDE89168BA733DA82E8CBB7D1E294A52D486861CD567B84AF4CA1E08C0430"
     history:
       - text_sha: "1ad60f33b624"
         valid_until: "2026-12-26"
@@ -4721,7 +4721,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "D928142076054A55B8175D9CA7E7F4086BE66347D947C0A559B0A086077D9E39"
+      sha256: "2E8EDE89168BA733DA82E8CBB7D1E294A52D486861CD567B84AF4CA1E08C0430"
     history:
       - text_sha: "abe655fc1ea9"
         valid_until: "2026-12-27"
