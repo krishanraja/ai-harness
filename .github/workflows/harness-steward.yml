@@ -277,6 +277,12 @@ jobs:
       - name: The change guard refuses what it promises to refuse
         run: node scripts/test-change-guard.mjs
 
+      # A test counts only when something runs it. internal-auditor may bring a
+      # test with a code fix and may not change this file, so every test file no
+      # workflow names is run here, from the pull request that brings it.
+      - name: Every test file that no other step names
+        run: node scripts/run-unlisted-tests.mjs
+
       # The optimiser itself is run by hand and by nothing here. This is its
       # test only: no model, no network, recordings it writes for itself.
       - name: The skill optimiser gates on held-out cases and refuses what it should

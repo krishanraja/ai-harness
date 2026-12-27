@@ -962,7 +962,7 @@ $canaryRegressionCheck = @(& node (Join-Path $Root 'scripts\test-canaries.mjs') 
 if ($LASTEXITCODE -ne 0) {
     Add-Failure "Canary instrument regression suite failed: $($canaryRegressionCheck -join ' | ')"
 }
-foreach ($suite in 'canary-evidence','learning-evidence') {
+foreach ($suite in 'canary-evidence','learning-evidence','compose') {
     $evidenceChecks = @(& node (Join-Path $Root "scripts/test-$suite.mjs") 2>&1)
     if ($LASTEXITCODE -ne 0) { Add-Failure "$suite regression failed. $($evidenceChecks -join ' | ')" }
 }
