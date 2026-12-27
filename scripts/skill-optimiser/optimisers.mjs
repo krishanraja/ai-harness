@@ -174,7 +174,9 @@ export function externalOptimiser(kind, { pythonPath = 'python3', nodePath = pro
       execFileSync(pythonPath, ['-B', join(HERE, pin.runner), '--input', join(workDir, 'input.json'), '--output', outputPath, '--work-dir', workDir,
         '--max-metric-calls', String(budget.maxMetricCalls), '--max-proposals', String(budget.maxProposals),
         '--score-cmd', JSON.stringify([...cli, 'score-batch', ...sealed]), ...extra, ...runnerArgs],
-      { cwd: workDir, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 1 << 26, stdio: ['ignore', 2, 'inherit'] })
+      // Python on Windows reads and writes pipes in the old system code page unless told otherwise, and then
+      // a curly quote in a model's reply stops the run after the current skill has been paid for.
+      { cwd: workDir, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 1 << 26, stdio: ['ignore', 2, 'inherit'], env: { ...process.env, PYTHONUTF8: '1' } })
       if (readFileSync(sessionPath, 'utf8') !== sessionText) throw new OptimiserError('session_changed', 'the session file was changed while the optimiser ran; its caps and open cases can no longer be trusted, so the result is thrown away')
       if (!existsSync(outputPath)) throw new OptimiserError('optimiser_no_output', `${kind} wrote no output`)
       const output = JSON.parse(readFileSync(outputPath, 'utf8'))
