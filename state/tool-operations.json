@@ -1,5 +1,5 @@
 {
-  "_about": "Each operation that skills/tool-router/references/compositions.md names, by the most it can do. kind: read looks only and costs nothing; make builds or records something and can neither cost money nor reach anyone; paid can draw on credits, points or money, or its schema does not say; outward can reach a person or the public. when: the use that makes it paid or outward, where only some uses are. free_with: the flag that makes a paid one show its price and do nothing. seen: the day a session last saw the name in its live tool list. free_reads: other reads a compose helper may make, by tool, all last seen on their own day; each looks only, and costs nothing. scripts/render-compose.mjs writes the reads and the flags into the guard that holds those helpers (skills/tool-router/scripts/compose-guard.mjs). Kept by scripts/check-compositions.mjs. It grants nothing.",
+  "_about": "Each operation that skills/tool-router/references/compositions.md names, by the most it can do. kind: read looks only and costs nothing; make builds or records something and can neither cost money nor reach anyone; paid can draw on credits, points or money, or its schema does not say; outward can reach a person or the public. when: the use that makes it paid or outward, where only some uses are. seen: the day a session last saw the name in its live tool list. free_reads: other reads a compose helper may make, by tool, all last seen on their own day; each looks only, and costs nothing. scripts/render-compose.mjs writes the reads into the guard that holds those helpers (skills/tool-router/scripts/compose-guard.mjs). Kept by scripts/check-compositions.mjs. It grants nothing.",
   "not_operations": [
     "authority.never-publish-post-send",
     "board_press",
@@ -144,9 +144,6 @@
     "canvas_run": {
       "tool": "Higgsfield",
       "kind": "paid",
-      "free_with": {
-        "confirm": false
-      },
       "seen": "2026-12-27"
     },
     "check_voice": {
@@ -179,9 +176,6 @@
     "creative_generate_speech": {
       "tool": "ElevenLabs",
       "kind": "paid",
-      "free_with": {
-        "estimate_only": true
-      },
       "seen": "2026-12-27"
     },
     "creative_list_voices": {
@@ -197,9 +191,6 @@
     "creative_transcribe_audio": {
       "tool": "ElevenLabs",
       "kind": "paid",
-      "free_with": {
-        "estimate_only": true
-      },
       "seen": "2026-12-27"
     },
     "describe_capabilities": {

@@ -79,7 +79,6 @@ export function compositionProblems(text, state, { today = null } = {}) {
   for (const [tool, names] of Object.entries(beside.tools ?? {})) for (const n of names) {
     if (Object.values(ops).some((op) => op.tool === tool && op === ops[n])) out.push(`${n} is both an operation a chain shape names and a free read: keep it once`)
   }
-  for (const [n, op] of Object.entries(ops)) if (op.free_with && op.kind !== 'paid') out.push(`${n}: free_with is for an operation that is otherwise paid`)
   for (const n of state.not_operations ?? []) if (!text.includes(`\`${n}\``)) out.push(`${n} is listed as not an operation and is no longer in ${REFERENCE}`)
   for (const shape of text.split(/^(?=###? )/m)) {
     const title = shape.split('\n', 1)[0].replace(/^#+ /, '')

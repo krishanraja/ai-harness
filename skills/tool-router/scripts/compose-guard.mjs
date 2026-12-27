@@ -4,14 +4,17 @@
  *
  * Claude Code runs it before every call a helper makes, with the call on standard input. It lets a fixed list of reads
  * through and refuses everything else: exit code 2 stops the call, and any fault in here stops it too. A read that is
- * missing from the list is refused as well, which costs a plan one fact and never costs money.
+ * missing from the list is refused as well, which costs a plan one fact and never costs money. No tool that can make,
+ * change, spend or send anything is on the list, not even one that would only show its price: that price is read by
+ * the session that brings Krish the plan.
  *
- * READS is written by scripts/render-compose.mjs of krishanraja/ai-harness from state/tool-operations.json. Change it there.
+ * READS and the day they were last read in the live tools are written by scripts/render-compose.mjs of krishanraja/ai-harness from state/tool-operations.json. Change it there.
  *
  *   node compose-guard.mjs --list    print what a helper may call, for a coding tool that has no such guard
  */
-/** By tool: `reads` look only and cost nothing; `priced` only show their price while the flag has this value. */
-export const READS = {"apify":{"reads":["fetch-actor-details"]},"buffer":{"reads":["get_account","list_channels"]},"canva":{"reads":["get-design-dataset","get-export-formats","get-video-production-guide","help","list-brand-kits","search-brand-templates"]},"claudeartifacts":{"reads":["describe_capabilities","describe_type","guide","list_types"]},"controlcenter":{"reads":["check_voice","find_research","get_ai_answers","get_api_gateway_catalog","get_apify_learnings","get_approved_taste","get_drive_home","get_engine_brief","get_engine_credits","get_piece_board","get_route_gaps","get_service_economics_snapshot","get_skill","get_tool_value_catalog","get_venture_state","get_work_context","list_krish_actions","read_piece_material","read_send_link"]},"elevenlabs":{"reads":["account_get_usage","agents_calculate_llm_usage","agents_get_link","agents_get_test_result","agents_get_test_run_summary","agents_get_usage_limits","agents_get_widget","agents_list_llms","agents_query_workspace_conversations","creative_get_flow_node_types","creative_get_guide","creative_get_model_guide","creative_get_model_schema","creative_list_voices","voices_list_mine"],"priced":{"creative_generate_speech":{"estimate_only":true},"creative_transcribe_audio":{"estimate_only":true}}},"epidemicsound":{"reads":["GetAdaptationEntitlements","PollEditRecordingJob","SearchRecordings","SearchSoundEffects"]},"heygen":{"reads":["find_skill","get_account_info","get_image_models","get_video_model_costs","get_video_models","get_video_voice_capabilities"]},"higgsfield":{"reads":["apps_describe","apps_search","balance","editing_room_get_prices","editing_room_list_presets","estimate_audio_cost","estimate_image_cost","estimate_video_cost","get_preset_instructions","get_presets","list_voices","models_explore","show_plans_and_credits","show_usage_limits","workspace_credits"],"priced":{"canvas_run":{"confirm":false}}},"podchaser":{"reads":["get_reference","get_usage"]},"riverside":{"reads":["editing_get_captions_presets","editing_get_editing_guide","editing_list_layouts","editing_resolve_transcript_selection","exports_get_export","platform_get_credit_balance","platform_get_recording","platform_get_transcript","platform_list_recordings","scheduling_get_event_debrief","search_recording_transcripts_exact","search_riverside"]},"suno":{"reads":["account-usage","audio-costs","visuals-models"]}}
+/** By tool, the operations that only look and can do nothing else. */
+export const READS = {"apify":["fetch-actor-details"],"buffer":["get_account","list_channels"],"canva":["get-design-dataset","get-export-formats","get-video-production-guide","help","list-brand-kits","search-brand-templates"],"claudeartifacts":["describe_capabilities","describe_type","guide","list_types"],"controlcenter":["check_voice","find_research","get_ai_answers","get_api_gateway_catalog","get_apify_learnings","get_approved_taste","get_drive_home","get_engine_brief","get_engine_credits","get_piece_board","get_route_gaps","get_service_economics_snapshot","get_skill","get_tool_value_catalog","get_venture_state","get_work_context","list_krish_actions","read_piece_material","read_send_link"],"elevenlabs":["account_get_usage","agents_calculate_llm_usage","agents_get_link","agents_get_test_result","agents_get_test_run_summary","agents_get_usage_limits","agents_get_widget","agents_list_llms","agents_query_workspace_conversations","creative_get_flow_node_types","creative_get_guide","creative_get_model_guide","creative_get_model_schema","creative_list_voices","voices_list_mine"],"epidemicsound":["GetAdaptationEntitlements","PollEditRecordingJob","SearchRecordings","SearchSoundEffects"],"heygen":["find_skill","get_account_info","get_image_models","get_video_model_costs","get_video_models","get_video_voice_capabilities"],"higgsfield":["apps_describe","apps_search","balance","editing_room_get_prices","editing_room_list_presets","estimate_audio_cost","estimate_image_cost","estimate_video_cost","get_preset_instructions","get_presets","list_voices","models_explore","show_plans_and_credits","show_usage_limits","workspace_credits"],"podchaser":["get_reference","get_usage"],"riverside":["editing_get_captions_presets","editing_get_editing_guide","editing_list_layouts","editing_resolve_transcript_selection","exports_get_export","platform_get_credit_balance","platform_get_recording","platform_get_transcript","platform_list_recordings","scheduling_get_event_debrief","search_recording_transcripts_exact","search_riverside"],"suno":["account-usage","audio-costs","visuals-models"]}
+export const READS_SEEN = '2026-12-27'
 
 /** What a helper needs to work at all: read a file, load a tool's schema, hand back its answer. */
 const OWN = new Set(['Read', 'Grep', 'Glob', 'ToolSearch', 'StructuredOutput', 'SubagentHandback'])
@@ -28,19 +31,13 @@ export function refusal(call, reads = READS) {
   if (OWN.has(name)) return name === 'Read' && String(input.file_path).endsWith(CHECK) ? 'this is the check that the guard is running' : null
   const m = /^mcp__(.+?)__(.+)$/.exec(name)
   if (!m) return `${name} is not a read`
-  const tool = reads[key(m[1])]
-  if (tool?.reads?.includes(m[2])) return null
-  const flags = tool?.priced?.[m[2]]
-  if (!flags) return `${name} is not on the list of reads a compose helper may make`
-  return Object.entries(flags).every(([flag, value]) => input[flag] === value) ? null
-    : `${name} spends unless ${Object.entries(flags).map(([flag, value]) => `${flag} is ${value}`).join(' and ')}`
+  return reads[key(m[1])]?.includes(m[2]) ? null : `${name} is not on the list of reads a compose helper may make`
 }
 
 // Started by a word and not by comparing paths: a linked folder would make the two differ, and the guard would do nothing.
 if (process.argv.includes('--list')) {
-  for (const [tool, { reads = [], priced = {} }] of Object.entries(READS)) {
-    console.log(`${tool}: ${[...reads, ...Object.entries(priced).map(([op, flags]) => `${op} only with ${JSON.stringify(flags)}`)].join(', ')}`)
-  }
+  console.log(`Last read in the live tools on ${READS_SEEN}.`)
+  for (const [tool, reads] of Object.entries(READS)) console.log(`${tool}: ${reads.join(', ')}`)
 } else if (process.argv.includes('--hook')) {
   let why = 'the call could not be read'
   try {

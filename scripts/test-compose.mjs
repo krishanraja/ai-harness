@@ -10,8 +10,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { COMMAND, GUARD, HELPER, HELPER_HERE, SOURCE, STEPS, readsFrom, renderCompose, runCompose, standIn } from './render-compose.mjs'
-import { READS, refusal } from '../skills/tool-router/scripts/compose-guard.mjs'
+import { COMMAND, GUARD, HELPER, HELPER_HERE, SOURCE, STEPS, readsFrom, readsSeen, renderCompose, runCompose, standIn } from './render-compose.mjs'
+import { READS, READS_SEEN, refusal } from '../skills/tool-router/scripts/compose-guard.mjs'
 import { REFERENCE, STATE, compositionProblems, recheckBy, recordSeen } from './check-compositions.mjs'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
@@ -183,18 +183,18 @@ test('the guard lets a fixed list of reads through and refuses everything else',
   assert.equal(call('StructuredOutput', { what_came_back: 'refused by compose-guard: /compose-guard-check' }), null, 'the helper can say what came back')
 })
 
-test('a tool that shows its price only under a flag goes through only under that flag', () => {
-  const speech = (tool_input) => refusal({ tool_name: 'mcp__ElevenLabs__creative_generate_speech', tool_input })
-  assert.equal(speech({ text: 'x', estimate_only: true }), null)
-  for (const spends of [{}, { estimate_only: false }, { estimate_only: 'true' }, { estimate_only: 1 }, undefined]) assert.match(speech(spends), /spends unless estimate_only is true/)
-  assert.equal(refusal({ tool_name: 'mcp__Higgsfield__canvas_run', tool_input: { confirm: false } }), null)
-  assert.match(refusal({ tool_name: 'mcp__Higgsfield__canvas_run', tool_input: {} }), /spends unless confirm is false/, 'left out is not false')
+test('a tool that can spend is refused whatever flag comes with it', () => {
+  for (const [tool_name, tool_input] of [['mcp__ElevenLabs__creative_generate_speech', { text: 'x', estimate_only: true }], ['mcp__ElevenLabs__creative_transcribe_audio', { estimate_only: true }], ['mcp__Higgsfield__canvas_run', { confirm: false }]]) {
+    assert.match(refusal({ tool_name, tool_input }), /not on the list of reads/, tool_name)
+  }
+  assert.equal(refusal({ tool_name: 'mcp__Higgsfield__estimate_image_cost' }), null, 'a tool that can only estimate goes through')
 })
 
 test('the list of reads is the one checked list, and holds nothing that changes, spends or sends', () => {
   const state = JSON.parse(read(STATE))
   assert.deepEqual(READS, readsFrom(state))
-  const reads = Object.values(READS).flatMap((t) => t.reads)
+  assert.equal(READS_SEEN, readsSeen(state))
+  const reads = Object.values(READS).flat()
   assert.ok(reads.length > 60, `${reads.length} reads`)
   for (const name of reads) {
     const op = state.operations[name]
@@ -202,12 +202,9 @@ test('the list of reads is the one checked list, and holds nothing that changes,
     assert.doesNotMatch(name, /^(?:prepare|execute|create|generate|send|publish|delete|update|edit|upload|register|record|report|reserve|settle|add|set|run|make|start|activate|buy|share|post)[_-]/i, name)
     assert.doesNotMatch(name, /_(?:create|generate|publish|delete|update)_/i, name)
   }
-  const paid = Object.entries(state.operations).filter(([, op]) => op.kind !== 'read' && !op.free_with).map(([n]) => n)
-  for (const name of paid) assert.ok(!Object.values(READS).some((t) => name in (t.priced ?? {})), name)
   const odd = (free_reads, operations = state.operations) => compositionProblems(read(REFERENCE), { ...state, operations, free_reads }).join(' | ')
   assert.match(odd({ ...state.free_reads, seen: 'today' }), /free_reads: seen is the day/)
   assert.match(odd({ ...state.free_reads, tools: { Buffer: ['create_post'] } }), /create_post is both an operation a chain shape names and a free read/)
-  assert.match(odd(state.free_reads, { ...state.operations, balance_board: { ...state.operations['export-design'], free_with: { x: true } } }), /balance_board: free_with is for an operation that is otherwise paid/)
   const look = recordSeen({ operations: {}, free_reads: { seen: '2026-12-27', tools: { Buffer: ['get_account', 'list_channels'] } } }, ['mcp__Buffer__get_account'], '2027-01-20')
   assert.deepEqual(look.missing, ['list_channels'])
   assert.equal(look.state.free_reads.seen, '2026-12-27', 'the day moves only when every one was seen')

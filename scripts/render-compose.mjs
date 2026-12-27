@@ -241,7 +241,7 @@ The plan was put together from several chains and has not been checked as a whol
 
 ## Step 6. Bring it to Krish
 
-Show him the plan and its last check, with what could not be read. File the one ask as \`tool-router\`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
+First read each price the plan left as not read, where the tool's live schema has a way to show a price and do nothing else. Show him the plan and its last check, with what could not be read. File the one ask as \`tool-router\`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
 `
   const unused = swaps.find(([was]) => !used.has(was))
   if (unused) throw new Error(`the script no longer says "${unused[0]}": change the swap in render-compose.mjs`)
@@ -250,24 +250,27 @@ Show him the plan and its last check, with what could not be read. File the one 
   return out
 }
 
-/** The reads the guard lets through: every operation that only looks, the free reads beside them, and the flags that only price. */
+/** The reads the guard lets through: every operation that only looks, and the free reads beside them. One that can also
+ *  spend is never among them, whatever flag it takes. */
 export function readsFrom(state) {
   const key = (tool) => tool.toLowerCase().replace(/[^a-z0-9]+/g, '')
   const out = {}
-  const at = (tool) => (out[key(tool)] ??= { reads: [], priced: {} })
+  const at = (tool) => (out[key(tool)] ??= [])
   for (const [name, op] of Object.entries(state.operations)) {
     if (name.includes('.')) continue // a gateway operation is made through Control Center's execute tool, which no helper may call
-    if (op.kind === 'read') at(op.tool).reads.push(name)
-    else if (op.free_with) at(op.tool).priced[name] = op.free_with
+    if (op.kind === 'read') at(op.tool).push(name)
   }
-  for (const [tool, names] of Object.entries(state.free_reads.tools)) at(tool).reads.push(...names)
-  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1).map(([tool, { reads, priced }]) => [tool, { reads: [...new Set(reads)].sort(), ...(Object.keys(priced).length ? { priced } : {}) }]))
+  for (const [tool, names] of Object.entries(state.free_reads.tools)) at(tool).push(...names)
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1).map(([tool, reads]) => [tool, [...new Set(reads)].sort()]))
 }
 
+/** The oldest day one of those reads was seen in a live tool list. */
+export const readsSeen = (state) => [state.free_reads.seen, ...Object.values(state.operations).filter((op) => op.kind === 'read').map((op) => op.seen)].sort()[0]
+
 const guardWith = (guard, state) => {
-  const was = /^export const READS = .*$/m
-  if (!was.test(guard)) throw new Error(`${GUARD} no longer holds READS on one line`)
-  return guard.replace(was, () => `export const READS = ${JSON.stringify(readsFrom(state))}`)
+  const was = /^export const READS = .*\nexport const READS_SEEN = .*$/m
+  if (!was.test(guard)) throw new Error(`${GUARD} no longer holds READS and READS_SEEN on two lines`)
+  return guard.replace(was, () => `export const READS = ${JSON.stringify(readsFrom(state))}\nexport const READS_SEEN = '${readsSeen(state)}'`)
 }
 
 const helperHere = (helper) => {
