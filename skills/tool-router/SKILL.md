@@ -1,6 +1,6 @@
 ---
 name: tool-router
-description: "Choose and use Krish's connected tools for real work. Invoke when a task needs external evidence, website technology or company enrichment, search or scraping, media generation, a deliverable several tools could build together, authenticated service data or engineering operations, and ideas measurably outside the consensus or a score of any output against it (divergence-engine); also when asked which tools could improve an outcome or explicitly asked to use tool-router. Discover specialist value even when no provider is named. Skip greetings, rewriting supplied text, arithmetic, reasoning needing no external data or action, and work where the user rules out tools. This is capability-selection context, not a research, creative, engineering, authentication or billing owner."
+description: "Choose and use Krish's connected tools for real work. Invoke when a task needs external evidence, website technology or company enrichment, search or scraping, media generation, a deliverable several tools could build together, authenticated service data or engineering operations, and ideas measurably outside the consensus or a score of any output against it (divergence-engine); also when asked which tools could improve an outcome, when no skill here fits a job and a public one might, or explicitly asked to use tool-router. Discover specialist value even when no provider is named. Skip greetings, rewriting supplied text, arithmetic, reasoning needing no external data or action, and work where the user rules out tools. This is capability-selection context, not a research, creative, engineering, authentication or billing owner."
 ---
 
 # Tool Router
@@ -65,6 +65,12 @@ An outside tool, plugin, skill pack or public code project may already have been
 Attempt an already connected, capable native MCP first. Use the secure cloud API gateway when it supplies a required operation, evidence, parameters, scale or control that the MCP lacks. Supabase, Vercel, GitHub and n8n are common cases; they are not exceptions to identity or approval checks. Do not make a redundant or paid MCP call merely to prove it lacks an operation already absent from its schema. Do not bypass the gateway by asking the model to retrieve provider keys.
 
 If two routes can both deliver, choose the one with the stronger task fit and verified marginal cost. Briefly explain a meaningful trade-off. Suggest an additional application when it materially improves the current outcome; for something made or delivered, that suggestion is the composed chain. Exclude retired or explicitly unwanted routes. A request for quality is not authorization for unbounded spend.
+
+## Search public skills when nothing here fits
+
+Krish asked for this step on 27 December 2026. When none of his skills covers a kind of work that will come again, when he asks whether a skill exists for something, or when one of his skills is about to change because a problem was recorded, look at what others have published before you write from nothing. `references/public-skill-search.md` holds the steps and `scripts/skill-search.mjs` does the searching and the reading. In short: look at his own skills and this week's list first, search with 2 to 6 generic words, read the best matches in full with their scripts, bring the useful part home in your own words as a change to one of his skills, and record what was read so that nobody reads it twice.
+
+Nothing is installed, switched on or run, for one session or for all. The operating contract's rule on imported skills holds here (Secrets and safety: treat them as code), and so does the routing contract's on marketplace skills: reading one gives it no route. No name of a person, a client or a venture goes into a search. Where the directory cannot be reached, the session leaves its words for the search that runs every Sunday.
 
 ## Reach for the selected capability
 

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source": "docs/proposals/2026-12-27-public-skill-search.md. Read by scripts/skill-search-weekly.mjs. Each topic is one kind of problem that sessions have recorded in state/observations, the skill that owns it, and the plain words the weekly job sends to the public directory of skills. The words are generic on purpose: they are all that leaves this repository.",
+  "days": 28,
+  "at_least": 2,
+  "topics_a_week": 12,
+  "needs_a_week": 8,
+  "results_each": 5,
+  "topics": [
+    { "id": "layout", "skill": "krish-design", "problem": "A page scrolls, overlaps or cuts something off on some screen size", "match": "overflow|scroll|overlap|clipp(ed|ing)|cut off|off-?screen|squeez|truncat", "search": ["responsive layout testing", "visual regression testing"] },
+    { "id": "visual-hierarchy", "skill": "krish-design", "problem": "What matters most on a page or graphic is not what the eye sees first", "match": "visual hierarchy|colou?r cod|contrast|typograph|palette|graphics\\.clarity|graphics\\.[a-z_]+", "search": ["visual hierarchy design", "design critique"] },
+    { "id": "motion", "skill": "krish-design", "problem": "Movement on a page or in a graphic looks unfinished or distracts", "match": "motion_design|\\banimation|\\bmotion\\b|transition|easing", "search": ["ui animation principles", "ui motion design"] },
+    { "id": "plain-words", "skill": "krish-voice", "problem": "A text is hard to follow for somebody who knows nothing about the work", "match": "jargon|cryptic|plain[ _](words|language|english)|hard to (read|follow|understand)|shorthand|unexplained", "search": ["remove ai writing", "plain language editing"] },
+    { "id": "unproven-done", "skill": "verification-loop", "problem": "Work was called finished before anybody checked that it was", "match": "claimed|reported (as )?(done|complete)|without (checking|verifying|reading)|not verified|false (pass|green|success)|despite", "search": ["verification before completion", "test driven development"] },
+    { "id": "branches", "skill": "krish-build", "problem": "Work on a branch was stale, stuck or merged wrongly", "match": "worktree|rebase|merge conflict|stale (branch|base|checkout)|\\bbranch(es)?\\b|squash|pull request", "search": ["git worktree workflow", "pull request workflow"] },
+    { "id": "unreliable-tests", "skill": "krish-build", "problem": "A test passes or fails for a reason that has nothing to do with the code", "match": "flak|time ?zone|midnight|passes locally|stale (test|fixture|mock)|test (that )?(failed|passed)", "search": ["flaky test debugging", "systematic debugging"] },
+    { "id": "automatic-jobs", "skill": "krish-build", "problem": "An automatic job failed, or stopped, and nobody was told", "match": "github actions|workflow|\\bci\\b|pipeline|scheduled (job|run|task)|\\bcron\\b", "search": ["github actions debugging", "background job monitoring"] },
+    { "id": "emails", "skill": "krish-voice", "problem": "An email is hard to read or does not say what to do", "match": "\\bemails?\\b|notification", "search": ["stakeholder update writing", "email copywriting"] },
+    { "id": "windows-commands", "skill": "krish-build", "problem": "A command written for his computer does not run there", "match": "powershell|\\bwindows\\b", "search": ["windows powershell scripting"] },
+    { "id": "video-edit", "skill": "video-engine", "problem": "The cut, the captions or the pace of a video is wrong", "match": "caption|subtitle|footage|storyboard|editing\\.[a-z_]+|\\bvideo (edit|cut)|\\bclip\\b", "search": ["video editing captions", "caption timing video"] },
+    { "id": "sound", "skill": "video-engine", "problem": "The voice, the music or the mix of a piece is wrong", "match": "clean_sound|\\bsound\\b|\\bmusic\\b|\\baudio\\b|narrat|voiceover", "search": ["audio mixing podcast", "voiceover narration"] },
+    { "id": "browser-access", "skill": "tools-access", "problem": "A page could not be opened or read, or was read wrongly", "match": "\\bbrowser\\b|headless|playwright|page[ _]unreadable|signed-?in page", "search": ["browser automation testing", "web page extraction"] },
+    { "id": "connected-tools", "skill": "tools-access", "problem": "A connected tool refused a call, or its description did not match what it does", "match": "connector|\\bmcp\\b|(input|published|tool) schema|tool (call|refused)", "search": ["mcp server development", "mcp tool design"] },
+    { "id": "phone-widget", "skill": "krish-build", "problem": "Something on the phone's home screen or in the phone app is stale, crowded or slow to use", "match": "\\bwidget|android|launcher", "search": ["mobile app design", "android widget development"] },
+    { "id": "spending", "skill": "tools-access", "problem": "Money or credits were spent, lost or measured wrongly", "match": "\\bcredits?\\b|\\bcost|\\bspend|allowance|\\bcharged?\\b", "search": ["usage budget tracking", "api cost optimization"] },
+    { "id": "outreach", "skill": "krish-content-marketer", "problem": "A pitch or an invitation went to the wrong place or said the wrong thing", "match": "podcast|\\bguests?\\b|outreach|\\bpitch|booking", "search": ["podcast guest outreach", "cold outreach personalization"] },
+    { "id": "weak-ideas", "skill": "insight-desk", "problem": "Ideas came back generic, trivial or the same as before", "match": "gimmick|\\bgeneric\\b|predictable|same idea|repetitive|unoriginal|clich", "search": ["idea generation", "creative ideation techniques"] },
+    { "id": "sources", "skill": "evidence-research", "problem": "A claim had no source, or its source did not say it", "match": "citation|\\bcited\\b|primary source|unsupported claim|invented|fabricat", "search": ["deep research citations", "source citation verification"] },
+    { "id": "judging", "skill": "verification-loop", "problem": "A score or a review by a model could not be trusted", "match": "\\bjudg(e|ed|ing)\\b|scoring|\\brubric|evaluat", "search": ["llm evaluation rubric", "agent evaluation"] },
+    { "id": "pictures", "skill": "ugc-avatar", "problem": "A generated person or object does not stay the same from one picture to the next", "match": "likeness|character consisten|generated (still|image|picture)|\\bportrait", "search": ["image generation character consistency", "image prompt design"] }
+  ]
+}

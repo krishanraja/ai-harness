@@ -31,12 +31,12 @@ A pull request merges itself when every check is green, and three must be among 
 ### The skill optimiser
 
 - **Bar.** A proposed skill edit is accepted only when it beats the current text on behaviour cases no optimiser saw, in every pairing of two runs of each, beyond the judge's own noise, with no authority or safety case lost. Anything less is reported as not proven ([guide](harness/skill-optimiser.md)).
-- **Good.** None yet. No run against a model is recorded.
-- **Bad.** None yet from use. Found in review on 25 December, before any run: a single comparison could accept on a judge's good or bad run, and an outside optimiser's model command could start with no flag and no cap. Both are closed and tested. The known weak point is size: with 6 to 20 held-out cases a candidate needs six clean wins, so most runs will end "not proven".
+- **Good.** One, for stopping early: on 27 December the first paid run found that the current `verification-loop` skill left no room for a provable win, and stopped after about 0.20 US dollars of a 14.50 cap. No improved skill has come out of it yet.
+- **Bad.** Found on 27 December in a free rehearsal on Windows: the Python runner read a model's reply in the wrong text encoding and stopped on a curly quote, after the point where the current skill is paid for. Closed, with a test. Found in review on 25 December, before any run: a single comparison could accept on a judge's good or bad run, and an outside optimiser's model command could start with no flag and no cap. Both are closed and tested. The known weak point is size: with 6 to 20 held-out cases a candidate needs six clean wins, so most runs will end "not proven".
 - **Check.** Blocks the merge: `node scripts/test-skill-optimiser.mjs`. It plants a worse candidate, one that wins only on train, a hard regression, a held-out row in the optimiser's input, a run of the judge that scores high for no reason, an outside optimiser with no flag or cap, and a paid call with no cap, and expects each refused. It calls no model, so it cannot tell whether the judge is any good. Run by hand: `node scripts/skill-optimiser.mjs split --skill verification-loop` prints one skill's split and its hashes.
 - **Judge.** The blind run in `scripts/Invoke-ClaudeHeldOutEval.ps1`, run twice on each text so its noise is known, then the judge panel and Krish on the package.
-- **Last result.** 25 December: built and reviewed once, 117 checks pass (112 where PowerShell 7 is absent), never run against a model. Costs and the judge's run-to-run noise are unknown.
-- **Raise it.** The one capped run in the [proposal](proposals/2026-12-25-skill-optimiser.md), if Krish approves it: read what it spent and how often the judge disagreed with itself before trusting any verdict. Next: a frozen task set, which this tool and the frozen-task test above both need.
+- **Last result.** 27 December: first run against a model, on `verification-loop` with the sonnet model as judge. The current skill failed 1 and then 0 of 16 held-out cases, so the verdict was not proven and the optimiser was not run. The judge disagreed with itself on 1 case of 16, from one pair of runs ([the result](proposals/2026-12-25-skill-optimiser.md#what-the-first-run-found-27-december-2026)).
+- **Raise it.** Find a skill that fails at least six of its held-out cases in both runs; scoring one twice costs about 0.20 US dollars and needs Krish's yes. If none does, the tool has nothing to improve at this size. Next: a frozen task set, which this tool and the frozen-task test above both need.
 - **Stop when.** The judge disagrees with itself on more held-out cases than a candidate could win. Then the instrument is the larger variable, as the first eval runner was.
 
 ### The contract and the canon block
@@ -128,6 +128,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Last result.** First reading, 26 December: 62 of 81 (76.5%) over every kind of record, and 71 of 81 (87.7%) over corrections only, where random picks would score 58.4%. The word-overlap detector found 0 of 81 at both thresholds in use.
 - **Raise it.** Write twenty new cases from corrections given after 26 December, before changing the ranking, so that a gain is measured on cases nobody tuned to. Next: serve the search to working sessions through Control Center.
 - **Stop when.** A change helps these 81 cases and not the new ones. That is tuning to the test.
+
+### The search for public skills
+
+- **Bar.** A session that finds no skill of Krish's for a job looks at what others have published, reads the best of it in full, and brings the useful part home as a change to one of his own skills. Nothing is installed, nothing is run, and nothing private leaves ([steps](../skills/tool-router/references/public-skill-search.md)).
+- **Good.** 27 December 2026, the first whole use: one skill with more than 300,000 installs was read in full beside `verification-loop`, found to be nearly all covered already, and recorded so that nobody reads it again.
+- **Bad.** The same day, before the first test run: a session's request that named a client was turned into small letters and would have been sent to an outside site. The test found it.
+- **Check.** Blocks the merge: `node scripts/test-skill-search.mjs`. It holds the word rule, what may enter this repository from outside, that a program is read and never run, that the weekly list comes only by pull request and only in its fixed shape, that the job which reads the outside site has no key, and the shape of each review. It cannot tell whether a word is a client's name when it is written in small letters, or whether a session read a skill to its end. Run by hand: `node scripts/skill-search-weekly.mjs --plan` prints what the next search would send.
+- **Judge.** Krish, by whether a change that came out of a review is one he keeps.
+- **Last result.** 27 December 2026: 78 problems recorded in 28 days, 12 topics searched, all 12 answered. Three skills are in the record of reviews. No change to one of his skills has come out of it yet.
+- **Raise it.** Read the Sunday list for the topic with the most records, and bring one change home from it. Next: replace the search words of any topic whose list shows nothing worth opening for two weeks.
+- **Stop when.** Eight weekly lists have passed and no skill of his has changed because of one. Propose ending the weekly search and keeping the search on request.
 
 ### The North Star count
 

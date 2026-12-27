@@ -1,0 +1,574 @@
+{
+ "_generated": "by scripts/skill-search-weekly.mjs. Do not edit by hand.",
+ "schema_version": 1,
+ "made": "2026-12-27",
+ "days": 28,
+ "problems": 78,
+ "searches": [
+  {
+   "id": "spending",
+   "skill": "tools-access",
+   "problem": "Money or credits were spent, lost or measured wrongly",
+   "words": "api cost optimization",
+   "recorded": 9,
+   "records": [
+    "29f3094072a26cd7",
+    "1b0bca776a61f711",
+    "e882dcd4859fb00b",
+    "9605951f4e3a4f5b",
+    "a18ef1b00dd13995"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "claude-api-cost-optimization",
+     "source": "sstklen/claude-api-cost-optimization",
+     "installs": 8,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "vision-api-cost-optimization-with-fallback",
+     "source": "kjuhwa/skills-hub",
+     "installs": 1,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "azure-ai",
+     "source": "microsoft/azure-skills",
+     "installs": 944172,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "azure-aigateway",
+     "source": "microsoft/azure-skills",
+     "installs": 941078,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "cost-aware-llm-pipeline",
+     "source": "affaan-m/ecc",
+     "installs": 14529,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "branches",
+   "skill": "krish-build",
+   "problem": "Work on a branch was stale, stuck or merged wrongly",
+   "words": "pull request workflow",
+   "recorded": 7,
+   "records": [
+    "2fcb41baf175f361",
+    "d4a8bec08982c302",
+    "065b1ae45dfe4649",
+    "1eff4c452f281c14",
+    "c32279f671862d37"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "setup-matt-pocock-skills",
+     "source": "mattpocock/skills",
+     "installs": 1292824,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "git-workflow-and-versioning",
+     "source": "addyosmani/agent-skills",
+     "installs": 92525,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "ci-cd-security",
+     "source": "superagent-ai/skills",
+     "installs": 58826,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "review-pr",
+     "source": "warpdotdev/common-skills",
+     "installs": 30254,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "ci-security-scanning-with-strix",
+     "source": "usestrix/strix",
+     "installs": 24780,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "judging",
+   "skill": "verification-loop",
+   "problem": "A score or a review by a model could not be trusted",
+   "words": "agent evaluation",
+   "recorded": 7,
+   "records": [
+    "dc66ca2b82dcd7ab",
+    "dd7834567f988540",
+    "f74a0949a4e9f482",
+    "d4a8bec08982c302",
+    "c32279f671862d37"
+   ],
+   "already_read": 1,
+   "found": [
+    {
+     "name": "agent-self-evaluation",
+     "source": "affaan-m/ecc",
+     "installs": 8658,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "agent-evaluation",
+     "source": "neolabhq/context-engineering-kit",
+     "installs": 1440,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "ae-evaluation",
+     "source": "thinkingaiagenticengine/ae-cli",
+     "installs": 319,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "agent-browser",
+     "source": "vercel-labs/agent-browser",
+     "installs": 2269864,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "google-agents-cli-eval",
+     "source": "google/agents-cli",
+     "installs": 659665,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "unproven-done",
+   "skill": "verification-loop",
+   "problem": "Work was called finished before anybody checked that it was",
+   "words": "test driven development",
+   "recorded": 7,
+   "records": [
+    "2fcb41baf175f361",
+    "3e2bf0ba0b342e3e",
+    "1fc33556f644fd6c",
+    "eabb71ccb55984e2",
+    "1eff4c452f281c14"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "test-driven-development",
+     "source": "obra/superpowers",
+     "installs": 324889,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "test-driven-univer-development",
+     "source": "dream-num/skills",
+     "installs": 139,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "tdd",
+     "source": "mattpocock/skills",
+     "installs": 1398261,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "codebase-design",
+     "source": "mattpocock/skills",
+     "installs": 1112532,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "code-review",
+     "source": "mattpocock/skills",
+     "installs": 1050298,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "connected-tools",
+   "skill": "tools-access",
+   "problem": "A connected tool refused a call, or its description did not match what it does",
+   "words": "mcp tool design",
+   "recorded": 6,
+   "records": [
+    "1b0bca776a61f711",
+    "eabb71ccb55984e2",
+    "9605951f4e3a4f5b",
+    "a18ef1b00dd13995",
+    "abe469da08df9fd0"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "mcp-tool-design",
+     "source": "langmail/factory",
+     "installs": 121,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "build-mcp-server",
+     "source": "anthropics/claude-plugins-official",
+     "installs": 8846,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "design-mcp-workflow",
+     "source": "anthropics/knowledge-work-plugins",
+     "installs": 2495,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "figma-create-new-file",
+     "source": "figma/mcp-server-guide",
+     "installs": 4366,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "figma-design-to-code",
+     "source": "figma/mcp-server-guide",
+     "installs": 4206,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "automatic-jobs",
+   "skill": "krish-build",
+   "problem": "An automatic job failed, or stopped, and nobody was told",
+   "words": "background job monitoring",
+   "recorded": 5,
+   "records": [
+    "14570b85f3a04266",
+    "821897a261b53957",
+    "b13d9f56086f7058",
+    "2fcb41baf175f361",
+    "065b1ae45dfe4649"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "monitoring-background-jobs",
+     "source": "cockroachlabs/cockroachdb-skills",
+     "installs": 134,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "convex-cron-jobs",
+     "source": "waynesutton/builder-skills",
+     "installs": 2814,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "background-jobs-designer",
+     "source": "patricio0312rev/skills",
+     "installs": 298,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "celery-expert",
+     "source": "martinholovsky/claude-skills-generator",
+     "installs": 478,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "queue-job-processor",
+     "source": "patricio0312rev/skills",
+     "installs": 307,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "browser-access",
+   "skill": "tools-access",
+   "problem": "A page could not be opened or read, or was read wrongly",
+   "words": "web page extraction",
+   "recorded": 5,
+   "records": [
+    "6ecf2b5cb8be39aa",
+    "7940c3c06253b136",
+    "164d14bd42e05750",
+    "b58792e05b0b4379",
+    "8c922c9b6f498e46"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "agent-browser",
+     "source": "vercel-labs/agent-browser",
+     "installs": 2269864,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "firecrawl-build",
+     "source": "firecrawl/skills",
+     "installs": 7528,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "web-search",
+     "source": "spirit-sh/superpowers",
+     "installs": 15869,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "web-crawler",
+     "source": "starchild-ai-agent/official-skills",
+     "installs": 3990,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "parallel-api",
+     "source": "parallel-web/parallel-agent-skills",
+     "installs": 1371,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "outreach",
+   "skill": "krish-content-marketer",
+   "problem": "A pitch or an invitation went to the wrong place or said the wrong thing",
+   "words": "cold outreach personalization",
+   "recorded": 5,
+   "records": [
+    "7940c3c06253b136",
+    "b58792e05b0b4379",
+    "2633da640b45ab4b",
+    "2115b4170e379c85",
+    "d8666b8097036e9f"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "cold-email-subject-line-tester",
+     "source": "mbfinotti/sales-skills",
+     "installs": 33427,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "sales-outreach-personalization",
+     "source": "mbfinotti/sales-skills",
+     "installs": 33935,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "event-speaker-cold-outreach",
+     "source": "samber/dev-event-organizer-skills",
+     "installs": 6625,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "cold-email",
+     "source": "alirezarezvani/claude-skills",
+     "installs": 920,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "cold-email-outreach",
+     "source": "dgtldept/claude-marketing",
+     "installs": 159,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "visual-hierarchy",
+   "skill": "krish-design",
+   "problem": "What matters most on a page or graphic is not what the eye sees first",
+   "words": "design critique",
+   "recorded": 5,
+   "records": [
+    "19a17e446c031639",
+    "65ba2fc6ce31df6c",
+    "aa0a183fa99515f3",
+    "f2b4c97ea105451d",
+    "2acca4cd43778132"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "design-critique",
+     "source": "anthropics/knowledge-work-plugins",
+     "installs": 7656,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "design-critique-case-studies",
+     "source": "phazurlabs/sumi",
+     "installs": 104,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "impeccable",
+     "source": "pbakaus/impeccable",
+     "installs": 514267,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "break-ui",
+     "source": "emilkowalski/skills",
+     "installs": 200494,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "critique",
+     "source": "pbakaus/impeccable",
+     "installs": 82640,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "phone-widget",
+   "skill": "krish-build",
+   "problem": "Something on the phone's home screen or in the phone app is stale, crowded or slow to use",
+   "words": "android widget development",
+   "recorded": 4,
+   "records": [
+    "168a0f4b7d4ce6f4",
+    "c6a40376d65b0450",
+    "3e2bf0ba0b342e3e",
+    "7039ab9cff5d2c5b"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "mobile-agent",
+     "source": "first-fluke/oh-my-agent",
+     "installs": 42,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "design-mobile-apps",
+     "source": "designed-by-ai/skills",
+     "installs": 14,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "widget-development",
+     "source": "rezaiyan/android-kmp-claude-playbook",
+     "installs": 1,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "flutter-ui-design-guide",
+     "source": "muheun/claude-code-marketplace",
+     "installs": 5,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "flutter-workflow",
+     "source": "petrogurcak/skills",
+     "installs": 4,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "weak-ideas",
+   "skill": "insight-desk",
+   "problem": "Ideas came back generic, trivial or the same as before",
+   "words": "creative ideation techniques",
+   "recorded": 4,
+   "records": [
+    "2b5f729bacedbc6d",
+    "3e2bf0ba0b342e3e",
+    "7039ab9cff5d2c5b",
+    "d8666b8097036e9f"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "generate-creative-ideas",
+     "source": "thepexcel/agent-skills",
+     "installs": 80,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "concept-brainstorm",
+     "source": "striderza/opencodegamestudios",
+     "installs": 20,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "bmad-brainstorming",
+     "source": "bmad-labs/skills",
+     "installs": 16,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "brainstorm",
+     "source": "traftg/opencode-game-studio",
+     "installs": 14,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "brainstorming",
+     "source": "doubleslashse/claude-marketplace",
+     "installs": 14,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "emails",
+   "skill": "krish-voice",
+   "problem": "An email is hard to read or does not say what to do",
+   "words": "email copywriting",
+   "recorded": 3,
+   "records": [
+    "8b794f3ec7be7b84",
+    "e882dcd4859fb00b",
+    "1fc33556f644fd6c"
+   ],
+   "already_read": 0,
+   "found": [
+    {
+     "name": "email-copywriting",
+     "source": "chunkydotdev/email-skills",
+     "installs": 31,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "b2b-cold-email-copywriting",
+     "source": "swan-gtm/gtm-skills",
+     "installs": 57,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "cold-email-copywriting",
+     "source": "leadmagic/gtm-skills",
+     "installs": 28,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "remotion-markup",
+     "source": "remotion-dev/skills",
+     "installs": 656177,
+     "first_seen": "2026-12-27"
+    },
+    {
+     "name": "writing-shape",
+     "source": "mattpocock/skills",
+     "installs": 631391,
+     "first_seen": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "left_out": {
+  "topics": 6,
+  "needs": 0,
+  "needs_refused": []
+ }
+}

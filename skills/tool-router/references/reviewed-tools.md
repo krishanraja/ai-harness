@@ -13,6 +13,8 @@ The review is the record; this list only finds it. If the two disagree, the revi
 | A public project that renders motion graphics and video from web pages | 15 November 2026, in two repositories separately | commit `490199c` of 15 November 2026 | The verdicts differ, so read the review for the repository you are in | `krishanraja/growth-heartside` `docs/audits/2026-11-15-hyperframes-and-claude-ads.md`; `krishanraja/growth-makeyourmindup` `docs/reviews/2026-11-15-hyperframes-and-claude-ads.md` | current |
 | A public search engine over design examples, colours and fonts | 7 August 2026 | commit `abb7f2f`, version 2.14.1 | Only its pinned local search is used, through the `design-intelligence-search` skill; do not install the rest | this repository, `state/history/import-review-ui-ux-pro-max-2026-08-07.md` | current |
 
+A single public skill has no row here, and neither does a program that installs such skills. The verdict on one that was read has one home, `state/skill-search/reviews.jsonl` in this repository: read it before you answer a question about a public skill. `scripts/skill-search.mjs find` prints that line beside the skill's name. The design search in the table is the one tool in both places, and its line there only points back to its row.
+
 ## Add or change a row
 
 A row reaches this list only in a pull request, which this repository's checks and judge panel read before it merges. No session writes to it any other way. Propose the row when the review itself is finished and saved in the repository it was done for: what the tool does, the date, the version read, a verdict of one short sentence, and a path any session can open.

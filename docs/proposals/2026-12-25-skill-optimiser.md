@@ -1,6 +1,6 @@
 # A skill optimiser that has to prove itself on held-out cases, 2026-12-25
 
-Status: proposed. Built and tested with no model call. Nothing in it has run against a model, and nothing runs until Krish approves the one capped run at the end of this page.
+Status: built, and the one capped run was made on 27 December 2026. It ended "not proven" for about 0.20 US dollars: [what it found](#what-the-first-run-found-27-december-2026). The rest of this page is as written on 25 December, before that run.
 
 Requested in a session on 25 December 2026, after a search for outside projects the fleet lacks: integrate SkillOpt, GEPA and Meta-Harness, purpose built for this repository. No ruling is recorded for it; merging this pull request accepts the tool, not a run. This is a tooling and evaluation change. It edits no skill, no contract, no North Star and no registry row.
 
@@ -79,6 +79,30 @@ node scripts/skill-optimiser.mjs run --skill verification-loop --optimiser gepa 
 ```
 
 It prints a report and writes nothing to the repository. No `--propose`: the first run is to learn the cost and the judge's noise, not to change a skill. What to read in the report: `spent`, how many cases the current skill failed in each of its two runs, the judge's `baseline_self_disagreements`, and the verdict.
+
+## What the first run found, 27 December 2026
+
+Krish approved the run above with a hard cap of 14.50 US dollars. It ran once on his computer, with the exact command above and no `--propose`, on his Claude subscription.
+
+| Measure | Result |
+|---|---|
+| Verdict | not proven: "not provable on this split" |
+| Cases the current skill failed | 1 of 16 in the first run, 0 of 16 in the second; six in both were needed |
+| Judge's disagreement with itself | 1 case of 16, worked out from those two counts, because the report gives no `baseline_self_disagreements` when it stops early |
+| Cost the client reported | 0.1994897 US dollars, for 4 model calls |
+| Reserved against the cap | 2.00 US dollars |
+| Optimiser | not run; no wording was proposed |
+| Time | about a minute and a half |
+| Skill text judged (sha256) | `87ab53db46af9a1b4d2596eb49c1d69d77cf505cb73cee5aa569a12e3adcb04c` |
+| Split manifest (sha256) | `cd111170131901d50860d92f71bd40f757a0191f930b02a34b6c89cfed746416` |
+
+The suite held 43 cases that day (23 train, 4 validation, 16 held-out), one train case more than this page says above.
+
+**What it settles.** Scoring one skill of this size on 16 cases costs about 0.10 US dollars, a tenth of what is reserved for it. No train or validation case was shown to an optimiser, so none was spent.
+
+**What it does not settle.** One pair of runs is a first hint of the judge's noise and not a measure of it. The report does not say which case failed. GEPA has still never run with a real model. And a result of "nothing to improve" on the first skill tried is what decision 9 below expected, so it does not show that the tool is worth having.
+
+**A fault found on the way.** Before the run, the paid route was rehearsed on Windows with stand-ins that call no model, because the tests skip that route there. The Python runner read replies in the old Windows code page and stopped on a curly quote, at the point where a real run has already paid for scoring the current skill. The run was made with `PYTHONUTF8=1` set by hand; the tool now sets it itself, and a test checks it.
 
 ## Decisions that are Krish's
 
