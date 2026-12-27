@@ -1,0 +1,1574 @@
+{
+  "$note": "pulse.fractionl.ai in the look that went live on 27 December 2026: chart recorder paper, one printed scale from 0 to 100, and carbon ink. There is no dark version.",
+  "brand": "pulse",
+  "name": "Pulse by Fractionl",
+  "layout": "pulse.layout.mjs",
+  "repo": {
+    "name": "krishanraja/fractionl-pulse",
+    "commit": "5cc1b98de7509c814eed422fdb4a9d083c424861"
+  },
+  "is": {
+    "text": "Pulse publishes the Fractional Working Index. It is a daily reading, from 0 to 100, of hiring activity, executive availability and market interest in US fractional leadership.",
+    "says": {
+      "in": "src/components/PulseInstrument.tsx",
+      "text": "A daily measure of hiring activity, executive availability and market interest."
+    }
+  },
+  "look": {
+    "status": "live",
+    "line": "It is the look of pulse.fractionl.ai since 27 December 2026. Krish chose it from pictures on 25 December 2026."
+  },
+  "owner": "Mindmaker LLC",
+  "wholeSizes": true,
+  "classPrefix": "pulse-",
+  "edition": 2,
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "1023.98px"
+  },
+  "words": {
+    "who": [
+      {
+        "text": "For people who work in fractional leadership in the United States, or are thinking about it.",
+        "says": {
+          "in": "src/components/PulseInstrument.tsx",
+          "text": "US fractional leadership"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Also for researchers and journalists who want a dated figure they can check and cite, and for developers who want it in a tool."
+      }
+    ],
+    "voice": [
+      {
+        "text": "Say what was measured first. Then say what it suggests. Then say what the reader may want to consider. Keep the three apart.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "The interface follows three evidence levels:"
+        }
+      },
+      {
+        "text": "Give the date and the band with every reading.",
+        "says": {
+          "in": "src/components/reading/CitationBand.tsx",
+          "text": "Fractional Working Index (FWI), Pulse by Fractionl. 00 (band 00 to 00), Stable, as of 00 December 0000. Data coverage 00%."
+        }
+      },
+      {
+        "text": "Say what the index cannot do. For example: “This index cannot tell you what to charge.”",
+        "says": {
+          "in": "src/components/PulseInstrument.tsx",
+          "text": "This index cannot tell you what to charge."
+        }
+      },
+      {
+        "text": "Use the plain word: hiring activity, executive availability, market interest, data coverage. Keep technical terms for the methodology.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Primary interfaces use familiar language."
+        }
+      },
+      {
+        "text": "When a figure is missing, say it is unavailable. Never show it as zero.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "missing values render as unavailable, never zero"
+        }
+      },
+      {
+        "text": "Everything is in sentence case. There are no italics.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Everything is in sentence case. There is no italic."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The product is Pulse, or Pulse by Fractionl. The figure it publishes is the Fractional Working Index, FWI for short. Fractionl has no second “a”."
+      }
+    ],
+    "logo": [
+      {
+        "text": "The band mark is a reading and its band. It is drawn the way the site draws them under the big number: a dot on a bar with two ends.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "The band mark beside the word Pulse is a reading and its band, drawn as it is under the number."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Use the logo, the band mark with the word Pulse, for everything Pulse puts out. Use the version with Fractionl at the top of a page, as the site does."
+      },
+      {
+        "by": "kit",
+        "text": "The logo is one colour: ink on paper, or paper on ink. Never red, and never two colours."
+      },
+      {
+        "by": "kit",
+        "text": "The small icon in a browser tab is the Fractionl F. It stays the F: the site has no icon with the band mark."
+      },
+      {
+        "by": "kit",
+        "text": "Never move the dot along the bar, change the gap or put the mark after the word."
+      },
+      {
+        "by": "kit",
+        "text": "Only the versions for a light ground are live. The ones on ink, in black and in white are proposed."
+      }
+    ],
+    "colour": [
+      {
+        "text": "There is one ground, chart paper, on every page. There is no dark version.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "There is one ground on every page, with no dark variant"
+        }
+      },
+      {
+        "text": "Colour never carries a meaning alone. A level is always a word with a shape.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Colour never carries a meaning alone."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Red is the printed grid of the chart, and an error in words. Never use it for a heading, a button, a logo or a falling figure."
+      },
+      {
+        "by": "kit",
+        "text": "The band, the thin line, the chosen row and the grid are partly see-through on the site. In a slide or a picture, use `band-flat` and `grid-flat`, the solid colours the site’s own share card uses."
+      }
+    ],
+    "type": [
+      {
+        "text": "One typeface, B612, in two weights. It was drawn for reading cockpit instruments.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "One family, B612, at two weights, 400 and 700. It was drawn for reading cockpit instruments"
+        }
+      },
+      {
+        "text": "Every figure is the same width, so columns of numbers line up.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Every figure has the same width, so columns align without a second face."
+        }
+      },
+      {
+        "text": "B612 draws round brackets as square ones. The two round brackets alone come from Overpass.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "B612 draws round brackets as square ones, which would turn"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The web files here do this by themselves. In PowerPoint, Canva or Figma, set each round bracket you type in Overpass. The templates already do."
+      },
+      {
+        "text": "Nothing on a screen is under 14 pixels.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Nothing is set under 14px."
+        }
+      }
+    ],
+    "layout": [
+      {
+        "text": "Two columns. Names and figures stand in a 384 pixel column on the left. The chart takes the rest, 24 pixels away.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "a 384 pixel gutter for names and figures (330 below 1280), then 24 pixels, then the sheet"
+        }
+      },
+      {
+        "text": "A page is at most 1,520 pixels wide, with 40 pixels at each side.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "At most 1,520 pixels wide with 40 pixels at each side."
+        }
+      },
+      {
+        "text": "A 2 pixel ink line parts two sections. A 1 pixel pale line parts two rows.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Sections are parted by a 2 pixel ink line, rows by a 1 pixel line at 22% ink."
+        }
+      },
+      {
+        "text": "On a phone the names never sit on the chart. Each row keeps its place on the scale at the right.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Every later row keeps its place on the scale at the right. Names never sit on the plot."
+        }
+      },
+      {
+        "text": "The citation is a field of ink across the whole page, directly under the reading.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "is a field of ink across the whole page, directly under the reading"
+        }
+      }
+    ],
+    "pictures": [
+      {
+        "text": "The scale is the picture on every page. There are no photographs, illustrations or patterns beside it.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "The scale is the picture on every page, so there is no decoration beside it."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "A chart shows a real published reading with its date. If the figures are made up to show a layout, the word Example stands on the picture."
+      },
+      {
+        "text": "Everything Pulse measures is read against one printed scale from 0 to 100.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "everything Pulse measures is read against one printed scale from 0 to 100"
+        }
+      },
+      {
+        "text": "The number stands at its own value. A reading of 47 hangs under 47.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "47 hangs under 47."
+        }
+      },
+      {
+        "text": "A tick is a vote, a dot is a value, a diamond is a pillar, a bar is the band, and an upright line is the earlier week.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "A tick is a vote, a dot is a value, a diamond is a pillar, a bar is the band, an upright line is the earlier week."
+        }
+      },
+      {
+        "text": "A hollow mark is a figure carried over from an earlier day.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "A hollow mark is a carried observation."
+        }
+      },
+      {
+        "text": "The five levels are Contracting, under 30. Cooling, 30 to 44. Stable, 45 to 59. Growing, 60 to 74. Surging, 75 and over.",
+        "says": {
+          "in": "scripts/prerender-roles.mjs",
+          "text": "Growing covers 60 to 74, Stable 45 to 59, Cooling 30 to 44"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Never stretch the scale, start it anywhere but 0 or give one row a scale of its own."
+      }
+    ],
+    "motion": [
+      {
+        "by": "kit",
+        "text": "Nothing on the chart moves. A button changes colour in 120 milliseconds, and that is all."
+      },
+      {
+        "text": "For anyone who has asked their device for less movement, that stops too.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Reduced-motion preferences remove non-essential motion."
+        }
+      }
+    ],
+    "components": [
+      {
+        "by": "kit",
+        "text": "A button is square, 48 pixels tall, ink with paper words in bold. A second button is an outline. On ink, the button is paper with ink words."
+      },
+      {
+        "by": "kit",
+        "text": "The one main action under a reading is Copy citation."
+      },
+      {
+        "text": "The keyboard ring is 3 pixels of ink, 3 pixels away from the control. On ink the ring is paper.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "(3px of ink, 3px clear of the control; paper on a field of ink)"
+        }
+      },
+      {
+        "text": "Anything a finger presses is at least 44 pixels tall.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "Mobile primary targets are at least 44px high."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "A link is underlined. A field is a paler paper with a 2 pixel ink edge."
+      }
+    ],
+    "do": [
+      {
+        "by": "kit",
+        "text": "Give every reading its date, its band and its level."
+      },
+      {
+        "by": "kit",
+        "text": "Put every value on the 0 to 100 scale, at its own place."
+      },
+      {
+        "by": "kit",
+        "text": "Copy the citation from the site, word for word."
+      },
+      {
+        "by": "kit",
+        "text": "Leave a day empty when it has no reading."
+      },
+      {
+        "by": "kit",
+        "text": "Say “US” with every reading. The index covers the United States."
+      }
+    ],
+    "never": [
+      {
+        "text": "Cards, rounded corners, shadows, gradients, coloured strips or icons in circles.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "There are no cards, rounded corners, shadows, gradients, coloured strips or icons in circles."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "A dark version of a page. Ink is for words, marks, buttons and the field behind a citation."
+      },
+      {
+        "text": "A forecast, a rate or advice made out of the reading.",
+        "says": {
+          "in": "docs/DESIGN_SYSTEM.md",
+          "text": "may not create market facts, localise a US-scoped reading, call a role comparison a time trend, or turn media attention into pricing power"
+        }
+      },
+      {
+        "text": "The words official, real-time, validated or proven about the index.",
+        "says": {
+          "in": "scripts/answers-lib.mjs",
+          "text": "not an official, institutional or government index"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "A reading with no date, or a number that Pulse did not publish."
+      },
+      {
+        "by": "kit",
+        "text": "The old Fractionl colours, or the logo files in the folder 00_Brand-Assets."
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "from": {
+          "css": "src/pulse-look.css",
+          "scope": ":root"
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "paper",
+        "var": "--pl-paper",
+        "usage": "Chart paper. The ground of every page, and words on ink.",
+        "on": [
+          "ink",
+          "ink-lift"
+        ]
+      },
+      {
+        "name": "tone",
+        "var": "--pl-tone",
+        "usage": "The second paper tone. It marks Cooling and Growing on the scale, and a paper button or a small icon while it is pointed at."
+      },
+      {
+        "name": "ink",
+        "var": "--pl-ink",
+        "usage": "Carbon ink. Words, lines, every mark on the chart, buttons, and the field behind the citation.",
+        "on": [
+          "paper",
+          "tone",
+          "field",
+          "band-flat"
+        ]
+      },
+      {
+        "name": "ink-soft",
+        "var": "--pl-ink-soft",
+        "usage": "Quiet words: a date, a note, a level that is not the current one.",
+        "on": [
+          "paper",
+          "tone",
+          "field"
+        ]
+      },
+      {
+        "name": "ink-lift",
+        "var": "--pl-ink-lift",
+        "usage": "An ink button while a pointer is on it."
+      },
+      {
+        "name": "red",
+        "var": "--pl-red",
+        "usage": "The printed grid of the chart, and an error in words.",
+        "on": [
+          "paper"
+        ]
+      },
+      {
+        "name": "field",
+        "var": "--pl-field",
+        "usage": "Inside a box where people type."
+      },
+      {
+        "name": "rule",
+        "var": "--pl-rule",
+        "usage": "The 1 pixel line between two rows. It is ink at 22%."
+      },
+      {
+        "name": "band",
+        "var": "--pl-band",
+        "usage": "The band of a reading, laid over the chart. It is red at 20%, so the paper tones show through."
+      },
+      {
+        "name": "select",
+        "var": "--pl-select",
+        "usage": "The row that is chosen. It is ink at 9%."
+      },
+      {
+        "name": "band-flat",
+        "usage": "The band as a solid colour, for a slide or a picture where see-through colour is not possible.",
+        "value": {
+          "code": "api/og.ts",
+          "match": "band = '(#[0-9a-f]{6})'"
+        }
+      },
+      {
+        "name": "grid-flat",
+        "usage": "The grid lines as a solid colour, for a slide or a picture.",
+        "value": {
+          "code": "api/og.ts",
+          "match": "grid = '(#[0-9a-f]{6})'"
+        }
+      }
+    ]
+  },
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "There is one ground, chart paper, with ink words on it. Turn it round, paper on ink, only behind a citation."
+    },
+    "columns": {
+      "action": "Main button",
+      "actionWords": "Words on the button",
+      "ring": "Keyboard ring",
+      "rule": "Thick line",
+      "thin": "Thin line"
+    },
+    "jobs": [
+      {
+        "job": "A page",
+        "ground": "paper",
+        "words": "ink",
+        "action": "ink",
+        "actionWords": "paper",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "rule 1px"
+      },
+      {
+        "job": "The citation, a field of ink",
+        "ground": "ink",
+        "words": "paper",
+        "action": "paper",
+        "actionWords": "ink",
+        "ring": "paper"
+      },
+      {
+        "job": "A box where people type",
+        "ground": "field",
+        "words": "ink",
+        "action": "ink",
+        "actionWords": "paper",
+        "ring": "ink",
+        "rule": "ink 2px"
+      },
+      {
+        "job": "Cooling and Growing on the scale",
+        "ground": "tone",
+        "words": "ink"
+      }
+    ],
+    "then": "Notes and dates are `ink-soft`. The keyboard ring is 3px thick and stands 3px away."
+  },
+  "logoNote": "Only the four `-on-light` files are live. The `-on-dark`, `-black` and `-white` files are proposed: wait for Krish’s yes before you publish one.",
+  "jobs": {
+    "ground": "paper",
+    "text": "ink",
+    "quiet text": "ink-soft",
+    "line": "rule",
+    "main action": "ink",
+    "text on the main action": "paper",
+    "warning": "red"
+  },
+  "type": {
+    "families": [
+      {
+        "key": "text",
+        "name": "Everything",
+        "family": "B612",
+        "stack": {
+          "css": "src/pulse-look.css",
+          "scope": ":root",
+          "var": "--pl-font"
+        },
+        "usage": "Bold for headings, figures and names. Regular for everything else. The two round brackets come from Overpass.",
+        "styles": [
+          {
+            "name": "reading",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-num",
+              "prop": "font-size"
+            },
+            "usage": "The reading of the day, hanging from the scale at its own value.",
+            "sample": {
+              "in": "docs/DESIGN_SYSTEM.md",
+              "text": "47 hangs under 47"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-num",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-num",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-num",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-num",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "index-title",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The title of the index page, and the largest words on any page.",
+            "sample": {
+              "in": "src/components/PulseInstrument.tsx",
+              "text": "Fractional <br />Working Index"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-lede h1",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-lede h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "page-title",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-viewhead h1",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The title of every other page.",
+            "sample": {
+              "in": "src/components/PulseInstrument.tsx",
+              "text": "Sources and methods"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede h1",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-viewhead h1",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-viewhead h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "level",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-level",
+              "prop": "font-size"
+            },
+            "usage": "The level in one word, with its shape.",
+            "sample": {
+              "in": "src/components/scale/zones.ts",
+              "text": "name: 'Stable'"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-level",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-level",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-level",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-level",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "section-large",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-weeks-head h2",
+              "prop": "font-size"
+            },
+            "usage": "The heading of a large section, such as a role or a question box.",
+            "sample": {
+              "in": "src/components/PulseInstrument.tsx",
+              "text": "Ask the Index"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-weeks-head h2",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-weeks-head h2",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-weeks-head h2",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-weeks-head h2",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "section",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-row-ruler h2",
+              "prop": "font-size"
+            },
+            "usage": "A heading beside a scale.",
+            "sample": {
+              "in": "src/components/reading/VoteChart.tsx",
+              "text": "Weights for this reading"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-row-ruler h2",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-row-ruler h2",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-row-ruler h2",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-row-ruler h2",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "citation",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-cite-text",
+              "prop": "font-size"
+            },
+            "usage": "The sentence people copy.",
+            "sample": {
+              "in": "src/components/reading/CitationBand.tsx",
+              "text": "Fractional Working Index (FWI), Pulse by Fractionl"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-cite-text",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-cite-text",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-cite-text",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-cite-text",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "lead",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede-deck",
+              "prop": "font-size",
+              "with": [
+                ":root"
+              ]
+            },
+            "usage": "The first sentence of a page.",
+            "sample": {
+              "in": "src/components/PulseInstrument.tsx",
+              "text": "A daily measure of hiring activity, executive availability and market interest."
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-lede-deck",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> .pl-lede-deck",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "text",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "font-size"
+            },
+            "usage": "Everything that is read, and every button and link. Names and figures in it are bold.",
+            "sample": {
+              "in": "src/components/PulseInstrument.tsx",
+              "text": "Postings cover advertised US roles."
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "word-spacing"
+            }
+          },
+          {
+            "name": "note",
+            "fontSize": {
+              "css": "src/pulse-look.css",
+              "scope": ":root",
+              "var": "--pl-note"
+            },
+            "usage": "The smallest words anywhere: a date, a label on the scale, a note.",
+            "sample": {
+              "in": "src/components/RecentReadings.tsx",
+              "text": "Voting inputs"
+            },
+            "lineHeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-evidence",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "letter-spacing"
+            },
+            "wordSpacing": {
+              "css": "src/pulse-look.css",
+              "scope": ".pl-root",
+              "prop": "word-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/pulse-look.css",
+                "scope": "@media (max-width: 1023.98px) >> :root",
+                "var": "--pl-note"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "page-side",
+      "usage": "The space at the left and right of a page.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--pl-pad"
+      },
+      "phone": {
+        "css": "src/pulse-look.css",
+        "scope": "@media (max-width: 1023.98px) >> :root",
+        "var": "--pl-pad"
+      }
+    },
+    {
+      "name": "page-width",
+      "usage": "The widest a page gets, with its sides. On a phone the page is as wide as the screen.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--pl-page"
+      }
+    },
+    {
+      "name": "names",
+      "usage": "The left column, for names and figures. Only from 1024 pixels wide.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--pl-gutter"
+      }
+    },
+    {
+      "name": "gap",
+      "usage": "The space between the names and the chart. Only from 1024 pixels wide.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--pl-gap"
+      }
+    },
+    {
+      "name": "row",
+      "usage": "The least height of a row on the chart.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--pl-row"
+      },
+      "phone": {
+        "css": "src/pulse-look.css",
+        "scope": "@media (max-width: 1023.98px) >> :root",
+        "var": "--pl-row"
+      }
+    },
+    {
+      "name": "button",
+      "usage": "The height of a button.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ".pl-btn",
+        "prop": "min-height"
+      }
+    },
+    {
+      "name": "button-side",
+      "usage": "The space at each side of the words in a button.",
+      "value": {
+        "code": "src/pulse-look.css",
+        "match": "\\.pl-btn \\{ display: inline-flex;[^}]*padding: 0 (\\d+px)"
+      }
+    },
+    {
+      "name": "tap",
+      "usage": "The least height of anything a finger presses.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ".pl-more",
+        "prop": "min-height"
+      }
+    },
+    {
+      "name": "line-thick",
+      "usage": "The line between two sections, the edge of a button and the edge of a field.",
+      "value": {
+        "code": "src/pulse-look.css",
+        "match": "\\.pl-ruler \\{ border-bottom: (\\d+px) solid"
+      }
+    },
+    {
+      "name": "line-thin",
+      "usage": "The line between two rows.",
+      "value": {
+        "code": "src/pulse-look.css",
+        "match": "\\.pl-row-strip \\{ border-top: (\\d+px) solid"
+      }
+    }
+  ],
+  "radius": [
+    {
+      "name": "corner",
+      "usage": "Every corner is square.",
+      "value": {
+        "css": "src/pulse-look.css",
+        "scope": ":root",
+        "var": "--radius"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "B612",
+      "weight": "400",
+      "desktop": {
+        "drop": "B612-Regular.ttf",
+        "sha256": "139dce659100a83bf95b48474696e448bee95631ef84fd3d0437ced2bf33cf73",
+        "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/b612/B612-Regular.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-B612.txt",
+          "sha256": "a815f65bc72d90494b01842d3171f7cb0f9f935e023d9cc260904d221ef1064a",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/b612/OFL.txt"
+        }
+      },
+      "web": "public/fonts/b612-latin-400-normal.woff2",
+      "use": "Everything that is read"
+    },
+    {
+      "family": "B612",
+      "weight": "700",
+      "desktop": {
+        "drop": "B612-Bold.ttf",
+        "sha256": "91749541ac7b2c328b58832b7e2c4df809d7e2ba38d62a3a5aa3f8e38b271814",
+        "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/b612/B612-Bold.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-B612.txt",
+          "sha256": "a815f65bc72d90494b01842d3171f7cb0f9f935e023d9cc260904d221ef1064a",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/b612/OFL.txt"
+        }
+      },
+      "web": "public/fonts/b612-latin-700-normal.woff2",
+      "use": "Headings, figures, names and buttons"
+    },
+    {
+      "family": "Overpass",
+      "as": "Pulse Parens",
+      "only": "()",
+      "instead": "B612",
+      "weight": "400",
+      "desktop": {
+        "drop": "Overpass-Regular.ttf",
+        "sha256": "bf262ab6f1e241f1942963655b32f5dadbf309e4be8930607f5cbf20ce8a7863",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/overpass/v19/qFda35WCmI96Ajtm83upeyoaX6QPnlo6_PPrOQ.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Overpass.txt",
+          "sha256": "86e5ff25c701ec446d20b1a85b02ee6d36de8503a7288a4c948f5459809af1f0",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/overpass/OFL.txt"
+        }
+      },
+      "web": "public/fonts/overpass-parens-400.woff2",
+      "use": "The two round brackets ( ) and nothing else, beside B612 Regular"
+    },
+    {
+      "family": "Overpass",
+      "as": "Pulse Parens",
+      "only": "()",
+      "instead": "B612",
+      "weight": "700",
+      "desktop": {
+        "drop": "Overpass-Bold.ttf",
+        "sha256": "601f5c9bfabd52718bd1c6da7364514978e5bdea78be6ffbc53f4968e9cddeb4",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/overpass/v19/qFda35WCmI96Ajtm83upeyoaX6QPnlo6G_TrOQ.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Overpass.txt",
+          "sha256": "86e5ff25c701ec446d20b1a85b02ee6d36de8503a7288a4c948f5459809af1f0",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/overpass/OFL.txt"
+        }
+      },
+      "web": "public/fonts/overpass-parens-700.woff2",
+      "use": "The two round brackets ( ) and nothing else, beside B612 Bold"
+    }
+  ],
+  "marks": [
+    {
+      "thing": "logo",
+      "title": "The logo",
+      "label": "Pulse",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo as tall as the band mark."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the logo narrower than 80 pixels on a screen or 21 millimetres in print. That is the size it has in the header on a phone. Below that, use the band mark."
+      },
+      "variants": {
+        "on-light": {
+          "on": "paper",
+          "svg": {
+            "drop": "pulse-logo.svg",
+            "sha256": "8183510106dbf6ce39149939dd05a113f3ff975942f67b25d87de804cfc17a7c",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "ink"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "svg": {
+            "drop": "pulse-logo.svg",
+            "sha256": "8183510106dbf6ce39149939dd05a113f3ff975942f67b25d87de804cfc17a7c",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "paper"
+          },
+          "proposed": true
+        },
+        "black": {
+          "svg": {
+            "drop": "pulse-logo.svg",
+            "sha256": "8183510106dbf6ce39149939dd05a113f3ff975942f67b25d87de804cfc17a7c",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "pulse-logo.svg",
+            "sha256": "8183510106dbf6ce39149939dd05a113f3ff975942f67b25d87de804cfc17a7c",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold"
+          },
+          "paint": {
+            "currentColor": "white"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "with-fractionl",
+      "title": "The logo with Fractionl",
+      "label": "Pulse by Fractionl",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo with Fractionl as tall as the upright line in it."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the logo with Fractionl narrower than 180 pixels on a screen or 48 millimetres in print."
+      },
+      "variants": {
+        "on-light": {
+          "on": "paper",
+          "svg": {
+            "drop": "pulse-with-fractionl.svg",
+            "sha256": "938c690f8410e42e690fc8206298b559a1eda658e85e372cb701187f5918f170",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold. The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "ink"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "svg": {
+            "drop": "pulse-with-fractionl.svg",
+            "sha256": "938c690f8410e42e690fc8206298b559a1eda658e85e372cb701187f5918f170",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold. The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "paper"
+          },
+          "proposed": true
+        },
+        "black": {
+          "svg": {
+            "drop": "pulse-with-fractionl.svg",
+            "sha256": "938c690f8410e42e690fc8206298b559a1eda658e85e372cb701187f5918f170",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold. The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "pulse-with-fractionl.svg",
+            "sha256": "938c690f8410e42e690fc8206298b559a1eda658e85e372cb701187f5918f170",
+            "origin": "Drawn as shapes by make-marks.mjs beside this file, from the sizes in src/pulse-look.css, the band mark in src/components/scale/icons.tsx and B612 Bold. The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "white"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "mark",
+      "title": "The band mark",
+      "label": "Pulse",
+      "kind": "wide",
+      "widths": [
+        1700
+      ],
+      "from": {
+        "markup": {
+          "code": "src/components/scale/icons.tsx",
+          "match": "(<svg className=\"pl-bandmark\"[\\s\\S]*?</svg>)"
+        }
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the band mark as tall as the mark."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Draw the band mark at least 23 pixels wide. Below that, use the icon files."
+      },
+      "variants": {
+        "on-light": {
+          "on": "paper",
+          "paint": {
+            "default": "ink"
+          },
+          "usedIn": {
+            "in": "src/pulse-look.css",
+            "has": ".pl-bandmark { width: 34px; height: 16px; fill: var(--pl-ink);"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "paint": {
+            "default": "paper"
+          },
+          "proposed": true
+        },
+        "black": {
+          "paint": {
+            "default": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "paint": {
+            "default": "white"
+          },
+          "proposed": true
+        }
+      }
+    },
+    {
+      "thing": "fractionl-wordmark",
+      "title": "The Fractionl wordmark",
+      "label": "Fractionl",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the Fractionl wordmark as tall as its letters."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Draw the Fractionl wordmark at least 14 pixels tall, which is 81 pixels wide."
+      },
+      "variants": {
+        "on-light": {
+          "on": "paper",
+          "svg": {
+            "drop": "fractionl-wordmark.svg",
+            "sha256": "9c4d5513c8f22b59612c9bc09569fd2d328d07e181b0300a86b9e02e04880fc5",
+            "origin": "The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "ink"
+          }
+        },
+        "on-dark": {
+          "on": "ink",
+          "svg": {
+            "drop": "fractionl-wordmark.svg",
+            "sha256": "9c4d5513c8f22b59612c9bc09569fd2d328d07e181b0300a86b9e02e04880fc5",
+            "origin": "The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "paper"
+          },
+          "proposed": true
+        },
+        "black": {
+          "svg": {
+            "drop": "fractionl-wordmark.svg",
+            "sha256": "9c4d5513c8f22b59612c9bc09569fd2d328d07e181b0300a86b9e02e04880fc5",
+            "origin": "The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "fractionl-wordmark.svg",
+            "sha256": "9c4d5513c8f22b59612c9bc09569fd2d328d07e181b0300a86b9e02e04880fc5",
+            "origin": "The nine Fractionl letters of F-logo-b&w-horizontal.pdf, the brand’s own vector file of 2025, unchanged. Laid over the picture the site uses, src/assets/fractionl-logo-ink.png, the two match"
+          },
+          "paint": {
+            "currentColor": "white"
+          },
+          "proposed": true
+        }
+      }
+    }
+  ],
+  "smallest": {
+    "by": "kit",
+    "text": "One rule for small sizes: the logo down to 80 pixels wide, the band mark down to 23, and the icon files below that."
+  },
+  "icons": [
+    {
+      "file": "public/favicon.svg",
+      "use": "A browser tab, and any small square. It is the Fractionl F"
+    },
+    {
+      "file": "public/favicon.ico",
+      "use": "A browser tab, on older browsers. It holds 16, 32 and 48 pixels"
+    },
+    {
+      "file": "public/favicon.png",
+      "size": 32,
+      "use": "A browser tab, as a picture of 32 pixels"
+    },
+    {
+      "file": "public/favicon-64.png",
+      "size": 64,
+      "use": "A browser tab on a sharper screen"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "use": "The home screen of an iPhone or iPad"
+    },
+    {
+      "file": "public/android-chrome-192x192.png",
+      "size": 192,
+      "use": "The home screen of an Android phone"
+    },
+    {
+      "file": "public/android-chrome-512x512.png",
+      "size": 512,
+      "use": "An app store or a large tile"
+    },
+    {
+      "file": "public/android-chrome-maskable-512x512.png",
+      "size": 512,
+      "use": "Android, where the phone cuts the shape"
+    }
+  ],
+  "channel": [
+    {
+      "name": "share-card-1200x630",
+      "file": "public/og-image.png",
+      "where": "The picture beside a shared link to a Pulse page that shows no reading. Links to a reading get a picture the site draws with that day’s number",
+      "status": "live"
+    },
+    {
+      "name": "profile-picture-1080",
+      "where": "The profile picture on any network, once Pulse has an account there"
+    },
+    {
+      "name": "linkedin-company-banner-1512x256",
+      "where": "The top of a LinkedIn company page, once Pulse has one. This is the size LinkedIn’s own help page asks for"
+    },
+    {
+      "name": "x-header-1500x500",
+      "where": "The top of an X profile, once Pulse has one"
+    }
+  ],
+  "bios": [
+    {
+      "where": "The line under the name, on any profile",
+      "limit": 120,
+      "in": "src/components/PulseInstrument.tsx",
+      "text": "A daily measure of hiring activity, executive availability and market interest."
+    },
+    {
+      "where": "X and any short description",
+      "limit": 160,
+      "by": "kit",
+      "text": "The Fractional Working Index: a daily reading, from 0 to 100, of US fractional leadership. Free to read and to cite, at pulse.fractionl.ai"
+    },
+    {
+      "where": "LinkedIn, and the foot of a press note",
+      "by": "kit",
+      "text": "Pulse publishes the Fractional Working Index, a daily reading of US fractional leadership on one scale from 0 to 100. It draws on hiring activity, executive availability and market interest. Every reading comes with its date, its band and the inputs that voted. It is a private composite published by Fractionl. It is not an official index and it is not a forecast. Pulse is a Mindmaker LLC company."
+    }
+  ],
+  "templates": [
+    {
+      "name": "reading-card-1080x1350",
+      "title": "A tall post that shows one day’s reading",
+      "called": "Pulse: a reading"
+    },
+    {
+      "name": "citation-card-1080x1080",
+      "title": "A square post that shows the citation",
+      "called": "Pulse: a citation"
+    },
+    {
+      "name": "statement-card-1080x1080",
+      "title": "A square post with one sentence",
+      "called": "Pulse: one sentence"
+    },
+    {
+      "name": "deck",
+      "title": "A short deck, in five slides",
+      "called": "Pulse: a short deck"
+    },
+    {
+      "name": "one-pager",
+      "title": "One page about the index",
+      "called": "Pulse: one page"
+    },
+    {
+      "name": "share-card-1200x630",
+      "title": "A picture to stand beside a shared link",
+      "called": "Pulse: a share card"
+    },
+    {
+      "name": "linkedin-company-banner-1512x256",
+      "title": "The LinkedIn company banner, to change its words",
+      "called": "Pulse: LinkedIn company banner"
+    },
+    {
+      "name": "x-header-1500x500",
+      "title": "The X header, to change its words",
+      "called": "Pulse: X header"
+    }
+  ],
+  "none": {
+    "favicon-16x16.png": "the site keeps its 16 pixel icon inside favicon.ico, which is here",
+    "favicon-32x32.png": "the site calls it favicon.png, which is here",
+    "icon-192.png": "the site calls it android-chrome-192x192.png, which is here",
+    "icon-512.png": "the site calls it android-chrome-512x512.png, which is here",
+    "icon-maskable-512.png": "the site calls it android-chrome-maskable-512x512.png, which is here",
+    "Imagery": "the scale is the picture on every page. There are no photographs or illustrations",
+    "Email": "Pulse sends its readers no email. The two emails in its code are an alert for the team and a brief that has never been switched on",
+    "Music": "the brand has no music"
+  },
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/pulse-logo-on-light.svg` on chart paper, or `logos/pulse-logo-on-light-2400w.png` for PowerPoint and Canva. On ink, `logos/pulse-logo-on-dark.svg` (proposed)."
+    },
+    {
+      "job": "The top of a page",
+      "text": "`logos/pulse-with-fractionl-on-light.svg`, as in the header of the site."
+    },
+    {
+      "job": "A space too small for the logo",
+      "text": "23 pixels or wider: `logos/pulse-mark-on-light.svg`. Under 23, or in a browser tab: `icons/favicon.svg`, the Fractionl F."
+    },
+    {
+      "job": "A post with a reading",
+      "text": "`Templates/pulse-reading-card-1080x1350.pptx` and `Templates/pulse-citation-card-1080x1080.pptx` (proposed). They hold the real reading of 27 December 2026. Before you post, replace the number, the level, the band and the date with the ones on pulse.fractionl.ai that day."
+    },
+    {
+      "job": "A post with one sentence",
+      "text": "`Templates/pulse-statement-card-1080x1080.pptx` (proposed)."
+    },
+    {
+      "job": "A deck, or one page to send",
+      "text": "`Templates/pulse-deck.pptx` and `Templates/pulse-one-pager.pptx` (proposed)."
+    },
+    {
+      "job": "A picture beside a shared link",
+      "text": "`Channel art/share-card-1200x630.png`, live. For a new one, edit `Templates/pulse-share-card-1200x630.pptx` (proposed)."
+    },
+    {
+      "job": "A profile",
+      "text": "`Channel art/`. The profile picture and the banners are proposed. The words are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "Live figures on a website",
+      "text": "The site’s own badge, which keeps itself up to date. `brand-book.pdf` has the line of code."
+    },
+    {
+      "job": "Colours and sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` for code."
+    }
+  ],
+  "questions": [
+    "May the proposed files listed above be used? One yes clears them all.",
+    "Should this kit stay under the Fractionl folder as Pulse by Fractionl? Fractionl’s own website and Circle do not have this look, and nothing here is made for them.",
+    "Should the small icon stay the Fractionl F, or should Pulse have an icon of its own with the band mark?"
+  ],
+  "retired": [
+    "The look of Pulse before 27 December 2026.",
+    "Everything in the folder `00_Brand-Assets`. Its four logo files from 2025 stay there as a record. The wordmark here comes from one of them."
+  ],
+  "leftOut": [
+    {
+      "what": "Circle and fractionl.ai",
+      "why": "They do not have this look."
+    },
+    {
+      "what": "Prices and partner offers",
+      "why": "They change, so they stay on the site."
+    }
+  ],
+  "notes": [
+    "The Fractionl letters in the logo files are shapes from the brand’s own vector file of 2025. The website uses a picture of the same letters. The two were laid over each other and match."
+  ],
+  "claude": "https://claude.ai/artifact/6YRQLUpGz7HrhkEWbgA5qW",
+  "drive": "https://drive.google.com/drive/folders/154yO2wZioc_LyjT9BjB8VaxNaEkXwRkx"
+}

@@ -1,0 +1,9 @@
+<!-- @dsCard group="Signature" width="1440" height=366 subtitle="Each day keeps its place" -->
+<style>
+
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad", style: { paddingTop: 0 } }, h(P.SevenDays, { data: P.reading20261227, mobile: innerWidth < 1024 })));
+</script>

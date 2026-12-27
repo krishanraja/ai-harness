@@ -44,7 +44,7 @@ function tables(b) {
   return { format: sig === 'OTTO' ? 'otf' : 'ttf', out }
 }
 
-/** { family, menuFamily, weight, style, format, axes } as the file itself says. menuFamily is the name Office and Canva list. */
+/** { family, menuFamily, printed, weight, style, format, axes } as the file itself says. menuFamily is the name Office and Canva list. */
 export function readFont(bytes) {
   const { format, out: t } = tables(bytes)
   if (!t.name || !t['OS/2']) throw new Error('has no name table, so nobody can say which font it is')
@@ -63,7 +63,7 @@ export function readFont(bytes) {
   // With no family name of its own (16), a web build calls itself "X Thin" or "X 16pt": the plain family is what people know.
   let family = (names[16] ?? names[1]).replace(/ (Variable|VF)$/i, '')
   if (!names[16]) for (const cut of [/ (Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold|ExtraBold|Black)$/i, / \d+pt$/]) family = family.replace(cut, '') || family
-  return { family, menuFamily: names[1], weight: t['OS/2'].readUInt16BE(4), style: t['OS/2'].readUInt16BE(62) & 1 ? 'italic' : 'normal', format, axes }
+  return { family, menuFamily: names[1], printed: names[6], weight: t['OS/2'].readUInt16BE(4), style: t['OS/2'].readUInt16BE(62) & 1 ? 'italic' : 'normal', format, axes }
 }
 
 const fold = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')

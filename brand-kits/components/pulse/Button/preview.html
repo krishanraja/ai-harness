@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=402 subtitle="Square, 48 pixels tall, bold" -->
+<style>
+.b{padding:32px 40px}.r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}.r p{margin-top:10px}.r+.r{margin-top:28px}.ink{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.r{grid-template-columns:1fr 1fr}}@media(max-width:700px){.b{padding:24px 16px}}@media(max-width:480px){.r{grid-template-columns:1fr}}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render((() => { const One = (words, props) => h("div", null, h(P.Button, props), h("p", null, words)); return h("div", null,
+  h("div", { className: "b" },
+    h("div", { className: "r" }, One("Ink, at rest", { label: "Try again" }), One("Pointed at", { label: "Try again", className: "is-pointed" }), One("By keyboard", { label: "Try again", className: "pu-ring" }), One("Cannot be pressed", { label: "Try again", disabled: true })),
+    h("div", { className: "r" }, One("Outline, at rest", { label: "Ask about my situation", variant: "line", arrow: true }), One("Pointed at", { label: "Ask about my situation", variant: "line", arrow: true, className: "is-pointed" }), One("By keyboard", { label: "Ask about my situation", variant: "line", arrow: true, className: "pu-ring" }))),
+  h("div", { className: "b ink on-ink" }, h("div", { className: "r" }, One("Paper, on ink", { label: "Copy citation", variant: "paper" }), One("Pointed at", { label: "Copy citation", variant: "paper", className: "is-pointed" }), One("By keyboard", { label: "Copy citation", variant: "paper", className: "pu-ring" })))); })());
+</script>

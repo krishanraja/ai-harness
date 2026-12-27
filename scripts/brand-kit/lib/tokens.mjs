@@ -4,6 +4,9 @@ import { lengthOf, resolveVars, stepsOf } from './css.mjs'
 import { usesIn } from '../../fonts/font-rule.mjs'
 import { curly } from './words.mjs'
 
+/** The characters a font stands in for, as a page names them. Without this it would also set the height of every line. */
+export const rangeOf = (only) => [...new Set(only)].map((c) => c.codePointAt(0)).sort((a, b) => a - b).reduce((r, c) => { if (r.at(-1)?.[1] === c - 1) r.at(-1)[1] = c; else r.push([c, c]); return r }, []).map(([a, b]) => `U+${a.toString(16).toUpperCase()}${b > a ? `-${b.toString(16).toUpperCase()}` : ''}`).join(', ')
+
 /** Where a phone ends, in words. "700px" is a width a phone may still have. A figure such as "767.98px" stands for every width under 768, for a site that changes at 768 itself. */
 export const phoneWidth = (phone) => { const from = Math.floor(parseFloat(phone.below)) + 1, under = /\./.test(phone.below); return { from, narrow: under ? `under ${from}px wide` : `up to ${phone.below} wide`, wide: under ? `from ${from}px wide` : `over ${phone.below} wide` } }
 /** What a phone's size is for, in the words of the token it belongs to: "The space at the sides of a page, on a phone." */
@@ -169,9 +172,9 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     const banned = usesIn('stack.css', `x{font-family:${stack}}`)
     if (banned.length) throw new Error(`lists ${banned[0].font}, which Krish has ruled out`)
     const lead = stack.split(',')[0].replace(/"/g, '').trim()
-    if (!fonts.some((x) => x.web && (x.family === lead || x.family === f.family))) throw new Error(`starts with "${lead}", and the recipe brings no web font file for it`)
+    if (!fonts.some((x) => x.web && ((x.as ?? x.family) === lead || x.family === f.family))) throw new Error(`starts with "${lead}", and the recipe brings no web font file for it`)
     // A site may load its font under a name of its own. The file in the kit goes by its real name, so that leads.
-    types.families[f.key] = fonts.some((x) => x.web && x.family === lead) ? stack : `"${f.family}", ${stack}`
+    types.families[f.key] = fonts.some((x) => x.web && (x.as ?? x.family) === lead) ? stack : `"${f.family}", ${stack}`
     // A design system has no field for the width of the letters, so a family set wide names two files: the one that is wide by itself, and "wide", the one with a width axis that the site uses.
     if (f.wide && !fonts.some((x) => x.web?.axes.wdth && x.family === f.wide)) throw new Error(`"wide" names ${f.wide}, and the recipe brings no web file of it with a width axis`)
     const styles = []
@@ -200,7 +203,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       if (!s.usage || !s.sample) throw new Error('needs a usage line and a sample in the brand\'s own words')
       await sources.proves(s.sample)
       const wide = await measure({}, null), sample = curly(s.sample.text)
-      const facts = (name, is) => { const g = grows.get(name); return `${g ? ` This is its size in a window ${g.at.join(' by ')}. It is ${g.css}${g.least ? `, so never under ${g.least} or over ${g.most}` : ''}.` : ''}${is.wordSpacing ? ` The space between words is ${is.wordSpacing} wider than the font sets it.` : ''}${is.fontStretch ? ` Its letters are ${is.fontStretch} wide.` : ''}` }
+      const facts = (name, is) => { const g = grows.get(name); return `${g ? ` This is its size in a window ${g.at.join(' by ')}. It is ${g.css}${g.least ? `, so never under ${g.least} or over ${g.most}` : ''}.` : ''}${is.wordSpacing ? ` The space between words is ${is.wordSpacing.replace(/^-/, '')} ${/^-/.test(is.wordSpacing) ? 'narrower' : 'wider'} than the font sets it.` : ''}${is.fontStretch ? ` Its letters are ${is.fontStretch} wide.` : ''}` }
       usages.set(s.name, curly(s.usage))
       styles.push({ name: s.name, ...wide, sample, usage: curly(s.usage + facts(s.name, wide)) })
       if (!phone) return
@@ -245,7 +248,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     name: recipe.name,
     meta: { source: sources.repos[''].name, commit: sources.repos[''].commit, ...(Object.keys(sources.repos).length > 1 ? { also: Object.entries(sources.repos).filter(([k]) => k).map(([, r]) => r) } : {}), paths: [...sources.used.values()].filter(({ path }) => /\.(css|tsx?|jsx?|mjs|py|json)$/.test(path)).map(({ key, path }) => (key ? `${sources.repos[key].name}:${path}` : path)).sort() },
     color: { themes: themes.map(({ id, name }) => ({ id, name })), tokens: listed.map((t) => ({ name: t.name, value: shown(t), usage: curly(t.usage) })) },
-    type: { fonts: web.map((f) => ({ family: f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => s) })) },
+    type: { fonts: web.map((f) => ({ family: f.as ?? f.family, file: `fonts/web/${f.web.name}`, weight: f.weight, style: f.style, ...(f.only ? { unicodeRange: rangeOf(f.only) } : {}) })), ...types, groups: types.groups.map((g) => ({ ...g, styles: g.styles.map(({ fontStretch, ...s }) => s) })) },
     ...lists,
   })
 
@@ -279,7 +282,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
         for (const [range, lines] of at) out.push(`@media ${range} {\n${block(':root', lines).replace(/^/gm, '  ')}\n}`) }
       if (inner.length) out.push(`@media (max-width: ${phone.below}) {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
     }
-    for (const f of web) out.push(block('@font-face', [`font-family: "${f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, ...(f.web.axes.wdth ? [`font-stretch: ${f.web.axes.wdth.map((n) => `${n}%`).join(' ')};`] : []), `font-style: ${f.style};`, 'font-display: swap;']))
+    for (const f of web) out.push(block('@font-face', [`font-family: "${f.as ?? f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, ...(f.web.axes.wdth ? [`font-stretch: ${f.web.axes.wdth.map((n) => `${n}%`).join(' ')};`] : []), `font-style: ${f.style};`, ...(f.only ? [`unicode-range: ${rangeOf(f.only)};`] : []), 'font-display: swap;']))
     return `${out.join('\n\n')}\n`
   }
 

@@ -57,6 +57,8 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `classPrefix` | `"kr-"` puts that in front of every type class in the kit's own `tokens.css`, so adding it to a website cannot restyle the site's own `.row` or `.button`. The Claude system's copy keeps the plain names, because the page compiles those itself |
    | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
    | `label`, `note` and `stretches`, on a mark | What a screen reader says for the picture, one more sentence for the guide, and `true` for a drawing that may be made wider or lower, such as a barcode |
+   | `only`, `as` and `instead`, on a font | For a site that takes a few characters from a second font because its own draws them badly. `"only": "()"` names the characters, `as` is the name the site loads that font under, and `instead` is the font they stand in for. The templates then set those characters in the second font by themselves, and `tokens.json` and `tokens.css` give that font its range of characters, so that it never sets the height of a line |
+   | `logoNote` | One sentence under the list of logos in the Claude system, such as which versions are still proposed |
    | `use`, on a font | The job of that one file, printed in the guide |
    | `onTheWeb`, on a type family | How to set it on a website, where the ready-made class and the variable do not give the same letters |
    | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |

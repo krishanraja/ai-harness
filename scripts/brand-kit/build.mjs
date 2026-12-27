@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'boxes', 'windows', 'edition', 'kinds', 'laidOut']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'logoNote', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'boxes', 'windows', 'edition', 'kinds', 'laidOut']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -106,6 +106,8 @@ async function readFonts(recipe, sources, attempt) {
     if (desktop && !['ttf', 'otf'].includes(desktop.format)) throw new Error('desktop file must be a TTF or OTF')
     if (web && web.format === 'ttf' && web.bytes.length > 400_000) throw new Error('web file is a large TTF: name the WOFF2')
     if (!desktop && !web) throw new Error('names no file')
+    // A site may take a few characters from a second font, because its own draws them badly, and load that font under a name of its own.
+    if (f.only && !(f.as && (recipe.fonts ?? []).some((x) => x.family === f.instead))) throw new Error('"only" needs "as", the name the site loads it under, and "instead", the font whose characters it stands in for')
     out.push({ ...f, style, desktop, web, licence: { ...licence, kind: f.licence.kind, name: `${f.licence.kind === 'OFL-1.1' ? 'OFL' : f.licence.kind}-${f.family.replace(/\s+/g, '')}.txt` } })
   })
   return out
@@ -317,7 +319,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const showing = (o, url, names) => Object.defineProperty(o, 'url', { enumerable: true, configurable: true, get: () => { for (const n of names) seen.add(n); return url } })
   const press = new Press(join(stage, 'work'), roots)
   try {
-    const m = { date, look: recipe.look.status, tokens, fonts: fonts.filter((f) => f.desktop).map((f) => ({ desktop: f.desktop.name, family: f.family, weight: f.weight, style: f.style, use: f.use })), marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
+    const m = { date, look: recipe.look.status, ...(recipe.logoNote ? { logoNote: recipe.logoNote } : {}), tokens, fonts: fonts.filter((f) => f.desktop).map((f) => ({ desktop: f.desktop.name, family: f.family, weight: f.weight, style: f.style, use: f.use })), marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
     for (const f of fonts) {
       const folder = f.printOnly ? 'fonts/print only/' : 'fonts/', note = `font.${f.family.toLowerCase().replace(/\s+/g, '-')}`, licence = `${f.licence.kind}, ${f.licence.name}`
       if (f.desktop) add(`${folder}${f.desktop.name}`, f.desktop.bytes, { role: `${note}.${f.weight.replace(' ', '-')}.${f.style}.desktop`, from: f.desktop.from, licence })
@@ -336,7 +338,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       if (!f) throw new Error(`the layout sets ${family} at ${weight} ${style}, which is not in the kit`)
       // Office lists a static weight such as Black as a family of its own.
       const named = f.desktop && !f.desktop.axes.wght && f.desktop.menuFamily !== f.family
-      return { family, weight, italic: style === 'italic', name: named ? f.desktop.menuFamily : family, bold: !named && weight >= 600 }
+      const other = fonts.find((x) => x.only && x.instead === family && x.weight === String(weight) && x.style === style)
+      return { family, weight, italic: style === 'italic', name: named ? f.desktop.menuFamily : family, bold: !named && weight >= 600, ...(other ? { swap: { only: other.only, name: other.family, as: other.as } } : {}) }
     }
     const k = {
       esc, url, face, date, brand: recipe.brand, name: recipe.name, is: recipe.is.text, look: recipe.look, recipe,
@@ -350,7 +353,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     const css = `${tokens.css(recipe.name, `${url('fonts/web')}/`, true)}\n*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:geometricPrecision;font-synthesis:none}img,svg{display:block}\n`
     const doc = (title, body, extra = '') => `<!doctype html><html lang="en" data-theme="${tokens.themes[0].id}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}${extra}</style></head><body>${body}</body></html>`
     const sheet = ({ width, height }) => `@page{size:${paper(width)}px ${paper(height)}px;margin:0}.page{width:${paper(width)}px;height:${paper(height)}px;position:relative;overflow:hidden;break-after:page}.page:last-child{break-after:auto}`
-    const rulesOfType = { faces: fonts.filter((f) => f.web).map((f) => { const [low, high = low] = f.weight.split(' ').map(Number); return { family: f.family, low, high, style: f.style } }), least: layout.least ?? 13 }
+    const rulesOfType = { faces: fonts.filter((f) => f.web).flatMap((f) => { const [low, high = low] = f.weight.split(' ').map(Number); // A cut-down web font may carry no name for print, and a PDF then calls it this.
+      return [f.family, ...(f.as ? [f.as, ...(f.web.printed ? [] : ['OTS-derived-font'])] : [])].map((family) => ({ family, low, high, style: f.style })) }), least: layout.least ?? 13 }
 
     // Logos: a fixed-colour SVG of each, true-size PNGs, and one PDF of shapes for a printer.
     for (const mark of marks) {

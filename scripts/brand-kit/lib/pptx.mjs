@@ -38,7 +38,10 @@ const ALIGN = { left: 'l', center: 'ctr', right: 'r' }, ANCHOR = { top: 't', mid
 function words(b) {
   // PowerPoint has no setting for the space between words, so each space becomes a run of its own with that much more after it.
   const spaced = b.letters || b.gap, runs = (line) => (b.gap ? line.split(/( )/).filter(Boolean).map((t) => run(t, t === ' ' ? b.gap : 0)).join('') || run('') : run(line))
-  const run = (t, gap = 0) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}"${spaced ? ` spc="${Math.round(((b.letters ?? 0) + gap) * b.size * 75)}"` : ''} b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(b.face.name)}"/><a:ea typeface="${x(b.face.name)}"/><a:cs typeface="${x(b.face.name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
+  // A few characters may come from a second font, as they do on the site: a line is cut where one stands.
+  const { swap } = b.face, cut = swap && new RegExp(`([${swap.only.replace(/[\]\\^-]/g, '\\$&')}]+)`)
+  const run = (t, gap = 0) => (cut && t !== '' && cut.test(t) ? t.split(cut).filter(Boolean).map((s) => one(s, gap, cut.test(s) ? swap.name : b.face.name)).join('') : one(t, gap, b.face.name))
+  const one = (t, gap, name) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}"${spaced ? ` spc="${Math.round(((b.letters ?? 0) + gap) * b.size * 75)}"` : ''} b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(name)}"/><a:ea typeface="${x(name)}"/><a:cs typeface="${x(name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
   return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${runs(line)}</a:p>`).join('')
 }
 
@@ -125,6 +128,6 @@ export function slidePages(doc, esc, url) {
     if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
     if (b.text === undefined) return `<div style="${at}${b.fade ? `background:linear-gradient(90deg,${b.fade.map(([p, c, a = 1]) => `${c.slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')} ${p * 100}%`).join(',')})` : b.fill ? `background:${b.fill}` : ''}${b.guide ? `;border:2px dashed ${b.guide}` : ''}${b.round ? ';border-radius:50%' : ''}"></div>`
     const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
-    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
+    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
   }).join('')}</section>`)
 }

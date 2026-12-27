@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=250 subtitle="A line across the page when something is out of the ordinary" -->
+<style>
+.n{padding:20px 40px 32px}@media(max-width:700px){.n{padding:12px 16px 24px}}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "n" },
+  h(P.Notice, { action: "View latest" }, "Reading for 2026-12-21."),
+  h(P.Notice, { action: "Retry" }, "Refresh failed. Showing the last verified reading from 2026-12-27."),
+  h(P.Notice, { action: "Check again" }, "Last available reading from 2026-12-27. The daily update is overdue. Cite only as historical.")));
+</script>

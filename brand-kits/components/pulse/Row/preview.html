@@ -1,0 +1,15 @@
+<!-- @dsCard group="Foundations" width="1440" height=384 subtitle="A name, a figure, and a mark at that figure" -->
+<style>
+.pad{padding-bottom:36px}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad" },
+  h(P.Scale, { title: "A row of each kind" },
+    h(P.Row, { kind: "pillar", name: "Hiring activity", note: "Demand pillar", weight: 50, value: 55 }),
+    h(P.Row, { name: "Adzuna US jobs", value: 40.3 }),
+    h(P.Row, { name: "An input held over", note: "Example", value: 73, carriedFrom: "2026-12-23" }),
+    h(P.Row, { name: "An input with no figure", note: "Example", value: null })),
+  h("p", { className: "say", style: { marginTop: "20px" } }, "The first two rows are from the reading of 27\u00a0December\u00a02026. The two marked Example are made up to show the row.")));
+</script>

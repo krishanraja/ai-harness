@@ -18,6 +18,7 @@ import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf, stepsOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
+import { rangeOf } from './brand-kit/lib/tokens.mjs'
 import { pick } from './brand-kit/lib/pick.mjs'
 import { sizeOf } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
@@ -78,6 +79,15 @@ test('slides: a shape keeps its own outline and words their own spacing, in Powe
   rmSync(dir, { recursive: true })
   return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
 })())
+test('slides: characters that a second font stands in for are set in it, and the rest are not', (() => {
+  const doc = { title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
+  const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
+  const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
+  rmSync(dir, { recursive: true })
+  const runs = [...xml.matchAll(/<a:latin typeface="(\w)"\/>.*?<a:t>(.*?)<\/a:t>/g)].map((m) => m[1] + m[2]).join('|')
+  return runs === 'Aone |B(|Atwo|B)' && /1.2 'B web', 'A'/.test(page)
+})())
+test('type: a font that only stands in for a few characters says which, so it cannot set the height of every line', rangeOf('()') === 'U+28-29' && rangeOf('a(1)0') === 'U+28-29, U+30-31, U+61')
 test('slides: boxes that share a group become one named group, every id is its own, and a deck with no groups has none', (() => {
   const bar = (n, group) => ({ x: 10 + n * 10, y: 20, w: 10, h: 30, fill: '#101010', group, name: `Bar ${n}` }), dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx')
   const read = (boxes) => { writeFileSync(at, pptx({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes }] })); return execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }) }

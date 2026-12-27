@@ -127,9 +127,11 @@ export class Sources {
       const more = []
       for (const s of ref.with ?? []) more.push(await this.scope(at(ref.css), s))
       const name = ref.var ?? ref.prop
-      const first = [own, ...more].find((x) => x.has(name))
-      if (!first) throw new Error(`${ref.css} sets no ${name} in ${[ref.scope ?? ':root', ...(ref.with ?? [])].join(' or ')}`)
-      out = resolveVars(first.get(name), [own, ...more])
+      const part = { 'font-weight': 1, 'font-size': 2, 'line-height': 3 }[name], first = [own, ...more].find((x) => x.has(name) || (part && x.has('font')))
+      // "font: 700 17rem/.8 X" says a weight, a size and a line height in one.
+      const short = first && !first.has(name) ? /^(\d{3}|normal|bold) ([\d.]+(?:px|r?em)|(?:clamp|var)\([^/]*\))\/([\d.]+(?:px|r?em|%)?) /.exec(first.get('font'))?.[part] : null
+      if (!first || (!first.has(name) && !short)) throw new Error(`${ref.css} sets no ${name} in ${[ref.scope ?? ':root', ...(ref.with ?? [])].join(' or ')}`)
+      out = resolveVars(short ?? first.get(name), [own, ...more])
     } else if (ref.code) {
       let text = await this.text(at(ref.code))
       if (ref.within) {

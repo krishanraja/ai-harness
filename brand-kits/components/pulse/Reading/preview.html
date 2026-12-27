@@ -1,0 +1,9 @@
+<!-- @dsCard group="Signature" width="1440" height=473 subtitle="The number stands at its own value" -->
+<style>
+.pad{padding-top:28px;padding-bottom:0}@media(max-width:1023.98px){.pad{padding-top:20px}}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad" }, h(P.Reading, { data: P.reading20261227, compact: innerWidth < 1024 })));
+</script>
