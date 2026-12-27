@@ -12,7 +12,7 @@ On 27 December 2026 pull request 465 (commit `07be474`) added a rule to the oper
 
 ## Copies of the earlier sentence
 
-The block reaches other repositories only when the nightly run copies it (`.github/workflows/harness-steward.yml`, 20:40 UTC). The earlier sentence merged at 07:37 UTC on 27 December, after that day's copy. Read at 07:55 UTC the same day, none of the four repositories this session can open had it (ai-harness, control-center, growth-mindmake and growth-makeyourmindup), and a code search over his other repositories found none. The next copy carries the text in this change, so there is no older copy to correct.
+The block reaches other repositories only when the nightly run copies it (`.github/workflows/harness-steward.yml`, 20:40 UTC). The earlier sentence merged at 07:37 UTC on 27 December, after that day's copy, and the run that followed the merge skipped the copying step (its `publish` job, read at 07:58 UTC). So no repository had received it by then. If this change merges before 20:40 UTC, the next copy carries the new text and there is no older copy to correct. If it does not, that night's copy carries the earlier sentence, and the copy after this merges replaces it.
 
 Two places did receive it. The rule index keeps it as a closed row, ended on 27 December. Release `harness-v2026.12.27.2` was built from it at 07:41 UTC, and his computer installs only the newest release each night. This change to the block starts a newer release by itself (`.github/workflows/harness-auto-release.yml`).
 
