@@ -59,7 +59,7 @@ export function look({ pieces }) {
     if (!ring && f.borderTopColor !== was && parseFloat(f.borderTopWidth) > 0) { const r = ratio(over(f.borderTopColor, g), g); if (r < 3) bad.push(`${where}: its edge is ${r.toFixed(2)} to 1 when the keyboard reaches it and needs 3`) } else if (!ring) bad.push(`${where}: shows no ring when the keyboard reaches it`); else { const r = ratio(over(ring.outlineColor, g), g); if (r < 3) bad.push(`${where}: its keyboard ring is ${r.toFixed(2)} to 1 on the ground and needs 3`) }
     el.blur()
   }
-  return { height: Math.ceil(document.body.getBoundingClientRect().height), wide: document.documentElement.scrollWidth, bad: [...new Set(bad)] }
+  return { height: Math.ceil(document.body.getBoundingClientRect().bottom + scrollY), wide: document.documentElement.scrollWidth, bad: [...new Set(bad)] }
 }
 
 export async function previews(system, { set, shots, only, widths = [1440, 1024, 960, 768, 390], log = () => {} } = {}) {
@@ -111,7 +111,8 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
       for (const w of widths.slice(1)) await visit(n, `/components/${n}/preview.html`, w, 700)
     }
     if (grounds && !only) await visit('grounds', '/grounds.html', widths[0], 900, true)
-    // The page that shows a card opens it at its own height and grows it if it has to, so a difference here is worth a look and is no fault.
+    // A first margin moves the whole page down, so the height is where the page ends and not how tall its box is. A card that opens shorter than that hides its own foot.
+    for (const [n, h] of Object.entries(heights)) if (h.card && h.is - h.card > 2) faults.push(`${n}: its card opens ${h.card} tall and needs ${h.is}`)
     const off = Object.entries(heights).filter(([, h]) => h.card && Math.abs(h.card - h.is) > 2).map(([n, h]) => `${n} ${h.card} for ${h.is}`)
     if (off.length) log(`cards whose first height differs at ${widths[0]}: ${off.join(', ')}`)
     for (const { says, why } of grounds?.known ?? []) { const i = faults.length; for (let k = i - 1; k >= 0; k--) if (faults[k].includes(says)) faults.splice(k, 1); log(i === faults.length ? `no longer a fault, so take it out of set.json: ${says}` : `known: ${says}. ${why}`) }

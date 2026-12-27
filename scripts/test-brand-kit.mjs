@@ -112,6 +112,8 @@ test('slides: a shape keeps its own outline and words their own spacing, in Powe
   test('slides: a wider space between words is refused, because words typed over it would lose it', /which nobody can type/.test(throws(() => pptx(one({ gap: 0.06 })))))
   const lay = part(one({ title: true }), 'ppt/slideLayouts/slideLayout1.xml')
   test('slides: a slide somebody adds has its title where the ready ones have theirs', /type="title"[\s\S]*?<a:off x="66675" y="85725"\/>/.test(lay), lay.slice(0, 900))
+  const deck = one({ title: true }), low = one({ title: true, y: 60 }).slides[0]
+  test('slides: many slides of one kind do not pull the title of a new slide down the page', /type="title"[\s\S]*?<a:off x="66675" y="85725"\/>/.test(part({ ...deck, slides: [low, low, low, ...deck.slides] }, 'ppt/slideLayouts/slideLayout1.xml')))
   test('slides: a giant figure gets smaller by itself, and nothing else does', /<a:normAutofit/.test(part(one({ figures: [['a', ['1']]] }), 'ppt/slides/slide1.xml')) && !/<a:normAutofit/.test(part(one({}), 'ppt/slides/slide1.xml')))
 }
 test('slides: characters that a second font stands in for are set in it, and the rest are not', (() => {
