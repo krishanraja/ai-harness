@@ -108,6 +108,8 @@ export const RULE_FILES = [
   { file: 'skills/tool-router/references/compose-run.md' },
   { file: 'skills/tool-router/scripts/compose-reader.md' },
   { file: 'skills/tool-router/scripts/compose-guard.mjs' },
+  { file: 'skills/tool-router/references/public-skill-search.md' },
+  { file: 'skills/tool-router/scripts/skill-search.mjs' },
 ]
 
 export function canonClauses(text) {

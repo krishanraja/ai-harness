@@ -245,6 +245,8 @@ jobs:
       # 26 December 2026.
       - name: The search over past rulings still finds them and labels whose words they are
         run: node scripts/test-recall.mjs
+      - name: Public skills are searched with plain words only, read without running, and never installed
+        run: node scripts/test-skill-search.mjs
 
       # The weekly count of corrections nobody recorded: only work sessions,
       # none of his exact words, nothing written inside a repository, and a

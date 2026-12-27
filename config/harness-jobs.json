@@ -134,6 +134,13 @@
       "outputs": [], "completion_proof": "successful-named-step", "step_name": "Replay native title corrections without exposing private examples", "limits": "The step's own conclusion in the jobs API proves the conditional private replay executed; it does not prove what the replay found."
     },
     {
+      "id": "central-skill-search", "kind": "workflow", "required": false, "enabled": true,
+      "owner": "harness-steward", "workflow_id": "harness-skill-search.yml", "job_name": "open", "event": "schedule",
+      "cadence_seconds": 604800, "grace_seconds": 21600, "max_run_seconds": 900,
+      "credentials": ["FLEET_TOKEN", "GITHUB_TOKEN"], "budget_class": "free", "allowed_side_effects": ["one-pull-request-with-the-weekly-list-of-public-skill-names"],
+      "outputs": ["state/skill-search/latest.json", "state/skill-search/latest.md"], "completion_proof": "successful-named-job", "limits": "Optional: when the public directory cannot be reached the last list stays, with its own date, and nothing else depends on it."
+    },
+    {
       "id": "claude-cloud-account-1", "kind": "source", "required": false, "enabled": true,
       "owner": "session-collector", "provider": "claude-code-web", "account_sha256": null,
       "cadence_seconds": 604800, "grace_seconds": 86400, "max_run_seconds": 3600,

@@ -1966,7 +1966,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 278 chapters across the installed skills.
+# 281 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4810,6 +4810,16 @@ skill_sections:
           ref: "docs/proposals/2026-12-26-rule-pointers.md"
           sha256: "F2DB332473F81ED7BF6DCF0C5326912445E48276EBABAF408A9FF5845D7542AD"
     status: live
+  - id: tool-router.search-public-skills-when
+    file: skills/tool-router/SKILL.md
+    heading: "Search public skills when nothing here fits"
+    text_sha: "c8e4470c7a9b"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-public-skill-search.md"
+      sha256: "75DC589A8BEC5151D004C9B71308D17B8663FA915B76645380E12B63E260F5EC"
+    status: live
   - id: tool-router.reach-for-the-selected
     file: skills/tool-router/SKILL.md
     heading: "Reach for the selected capability"
@@ -4883,6 +4893,26 @@ skill_sections:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
       sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
+    status: live
+  - id: tool-router.references-public-skill-search
+    file: skills/tool-router/references/public-skill-search.md
+    heading: "references/public-skill-search.md"
+    text_sha: "ad1e20f9e19d"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-public-skill-search.md"
+      sha256: "75DC589A8BEC5151D004C9B71308D17B8663FA915B76645380E12B63E260F5EC"
+    status: live
+  - id: tool-router.scripts-skill-search-mjs
+    file: skills/tool-router/scripts/skill-search.mjs
+    heading: "scripts/skill-search.mjs"
+    text_sha: "033cc99f7412"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-public-skill-search.md"
+      sha256: "75DC589A8BEC5151D004C9B71308D17B8663FA915B76645380E12B63E260F5EC"
     status: live
   - id: tools-access.non-negotiable-rules
     file: skills/tools-access/SKILL.md
