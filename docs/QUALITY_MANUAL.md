@@ -118,6 +118,17 @@ A pull request merges itself when every check is green, and three must be among 
 - **Raise it.** Write twenty new cases from corrections given after 26 December, before changing the ranking, so that a gain is measured on cases nobody tuned to. Next: serve the search to working sessions through Control Center.
 - **Stop when.** A change helps these 81 cases and not the new ones. That is tuning to the test.
 
+### The search for public skills
+
+- **Bar.** A session that finds no skill of Krish's for a job looks at what others have published, reads the best of it in full, and brings the useful part home as a change to one of his own skills. Nothing is installed, nothing is run, and nothing private leaves ([steps](../skills/tool-router/references/public-skill-search.md)).
+- **Good.** 27 December 2026, the first whole use: one skill with more than 300,000 installs was read in full beside `verification-loop`, found to be nearly all covered already, and recorded so that nobody reads it again.
+- **Bad.** The same day, before the first test run: a session's request that named a client was turned into small letters and would have been sent to an outside site. The test found it.
+- **Check.** Blocks the merge: `node scripts/test-skill-search.mjs`. It holds the word rule, what may enter this repository from outside, that a program is read and never run, and the shape of each review. It cannot tell whether a word is a client's name when it is written in small letters, or whether a session read a skill to its end. Run by hand: `node scripts/skill-search-weekly.mjs --plan` prints what the next search would send.
+- **Judge.** Krish, by whether a change that came out of a review is one he keeps.
+- **Last result.** 27 December 2026: 78 problems recorded in 28 days, 12 topics searched, all 12 answered. Three skills are in the record of reviews. No change to one of his skills has come out of it yet.
+- **Raise it.** Read the Sunday list for the topic with the most records, and bring one change home from it. Next: replace the search words of any topic whose list shows nothing worth opening for two weeks.
+- **Stop when.** Eight weekly lists have passed and no skill of his has changed because of one. Propose ending the weekly search and keeping the search on request.
+
 ### The North Star count
 
 - **Bar.** A number every week from every source, or a plain "not measured" with the reason. A missing source never counts as zero.

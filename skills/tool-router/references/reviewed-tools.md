@@ -12,6 +12,9 @@ The review is the record; this list only finds it. If the two disagree, the revi
 | The same advertising project, since renamed | 26 December 2026, by a planning session that read the code and did not run it | version 3.0.0 of 2 December 2026 | Still do not install it | this repository, `docs/proposals/2026-12-26-reviewed-tools-register.md`, "The reading of 26 December" | current |
 | A public project that renders motion graphics and video from web pages | 15 November 2026, in two repositories separately | commit `490199c` of 15 November 2026 | The verdicts differ, so read the review for the repository you are in | `krishanraja/growth-heartside` `docs/audits/2026-11-15-hyperframes-and-claude-ads.md`; `krishanraja/growth-makeyourmindup` `docs/reviews/2026-11-15-hyperframes-and-claude-ads.md` | current |
 | A public search engine over design examples, colours and fonts | 7 August 2026 | commit `abb7f2f`, version 2.14.1 | Only its pinned local search is used, through the `design-intelligence-search` skill; do not install the rest | this repository, `state/history/import-review-ui-ux-pro-max-2026-08-07.md` | current |
+| A public skill that searches a directory of skills and installs what fits, with the command line tool it calls | 27 December 2026 | commit `cf40f6e` of 23 December 2026, version 1.12.2 | Do not install it; a session searches the same directory without it, by `references/public-skill-search.md` | this repository, `state/skill-search/reviews.jsonl`; what was not read is named there | current |
+
+A single public skill that a session read has no row here. Its verdict is one line in `state/skill-search/reviews.jsonl` in this repository, and `scripts/skill-search.mjs` shows that verdict beside the skill's name.
 
 ## Add or change a row
 

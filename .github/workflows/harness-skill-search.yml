@@ -1,0 +1,50 @@
+name: Harness public skill search
+run-name: Harness public skill search (${{ github.event_name }})
+
+# Every Sunday, before the weekly proposals: which public skills might answer
+# the problems Krish's sessions recorded? (Krish, 2026-12-27; the terms are in
+# docs/proposals/2026-12-27-public-skill-search.md.) It sends a few generic
+# words to one public directory and writes a list of names and addresses. It
+# holds no key, calls no model, installs nothing and spends nothing. No text
+# by an outside author enters this repository: scripts/skill-search-weekly.mjs
+# keeps a name, an address and a number, and drops whatever is not plain.
+on:
+  schedule:
+    - cron: "23 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: harness-skill-search
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Search
+        run: |
+          set -euo pipefail
+          node scripts/skill-search-weekly.mjs > /dev/null
+          cat state/skill-search/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the list
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- state/skill-search)" ]; then echo "List unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/skill-search/latest.json state/skill-search/latest.md
+          git commit -m "chore(skills): public skills for the week's recorded problems $(date -u +%F)" -m "Written by scripts/skill-search-weekly.mjs. Names, addresses and counts only; no outside text."
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            sleep $((attempt * 5)); git pull --rebase --quiet origin main
+          done
+          exit 1
