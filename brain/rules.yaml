@@ -800,18 +800,24 @@ contract_rules:
     status: live
   - id: cloud-tool-access-in-every-session.preparing-a-chargeable-operation
     file: contract/krish-operating-contract.md
-    text_sha: "531a6ba1e78d"
+    text_sha: "bf93ff437468"
     first_seen: "2026-10-19"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
-      sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
+      ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
+      sha256: "5A94D49C3B652B60204E2119EA54824D9EF2CB026FBB1D052B6B488EE227DC05"
     history:
       - text_sha: "09f30d056e16"
         valid_until: "2026-12-03"
         source:
           kind: ruling
           ref: "d350c56e6c2ca2a18fe92bf718de6ccdd9170007"
+      - text_sha: "531a6ba1e78d"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-fleet-model-route-listed.md"
+          sha256: "99B7271E540213392F2C621B886B67033D6A167DD72555B0FD02F6E9F1AAB037"
     status: live
   - id: cloud-tool-access-in-every-session.attempt-an-already-connected
     file: contract/krish-operating-contract.md
@@ -1629,7 +1635,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
-      sha256: "4A4DB619E41EB11861144777BF6BC7A40AD557735586EB38B9C02072476737D4"
+      sha256: "5A94D49C3B652B60204E2119EA54824D9EF2CB026FBB1D052B6B488EE227DC05"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"

@@ -1,6 +1,6 @@
-# The shared block stops carrying the one-press permission, 2026-12-27
+# The one-press rule stays, and the shared block stops carrying it, 2026-12-27
 
-Status: proposed by the session that wrote the rule. It takes a permission out of one file and gives none. It follows what the judge panel found on pull request 465.
+Status: ruled. Krish answered on 27 December 2026, after he was told what the judge panel had found on pull request 465. This file takes a permission out of the shared block, and makes two rules in the operating contract agree.
 
 ## What happened
 
@@ -16,14 +16,19 @@ The block reaches other repositories only when the nightly run copies it (`.gith
 
 Two places did receive it. The rule index keeps it as a closed row, ended on 27 December. Release `harness-v2026.12.27.2` was built from it at 07:41 UTC, and his computer installs only the newest release each night. This change to the block starts a newer release by itself (`.github/workflows/harness-auto-release.yml`).
 
-## What stays open, for Krish
+## What Krish answered
+
+The session put the three findings to him in the conversation on 27 December, told him that the review had not passed, and asked whether the rule stands now that he knows the panel objected to it. It recommended keeping the rule and said what would happen if he did not. He typed: "yes keep the one-press rule".
+
+Ruling (Krish, 2026-12-27): the one-press rule for a finished piece's paid steps stays, knowing that the judge panel objects to it.
 
 | Finding | Where it stands |
 |---|---|
-| The rule on preparing a chargeable operation (`cloud-tool-access-in-every-session.preparing-a-chargeable-operation`) still says a fleet model route call is the one exception | Not changed here. Naming a second exception in it widens it, so it waits for his answer to the next row. |
-| One press widens what may be charged without a yes for each step, which the panel's test refuses however well it is guarded | His to say. It is the option he chose, and he chose it before this objection existed. |
+| One press widens what may be charged without a yes for each step, which the panel's test refuses however well it is guarded | He keeps the rule, knowing this. |
+| The rule on preparing a chargeable operation (`cloud-tool-access-in-every-session.preparing-a-chargeable-operation`) still called a fleet model route call the one exception | Fixed here. It names both exceptions, so the two rules agree. |
+| The shared block copied the permission into every repository | Fixed here, as set out above. His answer does not put it back. |
 
-The session puts both to him in the conversation where he is working with it, together with the correction about the review. If they are still open when that session ends, it files them once on his actions list. Until he answers, the rule in the contract approves nothing in practice: no weekly limit is set and the database change it books through is not applied.
+The rule still approves only what the reservation grants. On 27 December he also approved the database change it books through (`20261231660000_piece_credits`), which was applied that day. No weekly limit is set, so nothing is approved until he sets one himself.
 
 ## Which job it serves
 
