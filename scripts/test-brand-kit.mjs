@@ -56,6 +56,14 @@ test('slides: a shape keeps its own outline and words their own spacing, in Powe
   rmSync(dir, { recursive: true })
   return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
 })())
+test('slides: notes reach PowerPoint, every part a file names is in it, and a deck with no notes has no notes pages', (() => {
+  const deck = (notes) => ({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [], notes }, { ground: '#ffffff', boxes: [] }] })
+  const dir = mkdtempSync(join(tmpdir(), 'notes-')), at = join(dir, 'a.pptx')
+  const read = (doc) => { writeFileSync(at, pptx(doc)); return JSON.parse(execFileSync('python3', ['-c', 'import sys,zipfile,re,json,posixpath as p\nz=zipfile.ZipFile(sys.argv[1]);n=set(z.namelist());bad=[]\nfor r in n:\n  if r.endswith(".rels"):\n    home=p.dirname(p.dirname(r))\n    bad+=[t for t in re.findall("Target=\\"([^\\"]+)",z.read(r).decode()) if p.normpath(p.join(home,t)) not in n]\nprint(json.dumps({"bad":bad,"notes":[z.read(x).decode() for x in sorted(n) if re.match("ppt/notesSlides/n",x)]}))', at], { encoding: 'utf8' })) }
+  const a = read(deck('Swap the picture & go')), b = read(deck())
+  rmSync(dir, { recursive: true })
+  return !a.bad.length && !b.bad.length && a.notes.length === 1 && a.notes[0].includes('<a:t>Swap the picture &amp; go</a:t>') && !b.notes.length
+})())
 test('letters: the space between words can be widened, and nothing else moves', (() => { const f = file('fonts/SuezOne-Regular.ttf'), [a, b] = [0, 0.1].map((w) => outline(f, 'A B', 0, w)); return Math.round(b.width - a.width) === Math.round(a.unit * 0.1) && a.box[0] === b.box[0] })())
 const svgOf = (s) => drawing({ svg: 'x' }, { text: async () => s })
 const two = await svgOf('<svg viewBox="0 0 9 9"><style>.a{fill:#ff0000}@media(prefers-color-scheme:dark){.a{fill:#fff}}</style><path class="a" d="M0 0H4V9Z"/><path d="M5 0H9V9Z" fill="var(--ink,#00f)"/></svg>')
