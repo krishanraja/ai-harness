@@ -594,5 +594,29 @@
     "subject": "krish-design on codex-current",
     "first_seen": "2026-12-26",
     "open": true
+  },
+  "unreachable-on-surface:ctrl-check on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-check on claude-code-user",
+    "first_seen": "2026-12-27",
+    "open": true
+  },
+  "unreachable-on-surface:n8n-operator on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "n8n-operator on claude-code-user",
+    "first_seen": "2026-12-27",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-check on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-check on codex-current",
+    "first_seen": "2026-12-27",
+    "open": true
+  },
+  "unreachable-on-surface:n8n-operator on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "n8n-operator on codex-current",
+    "first_seen": "2026-12-27",
+    "open": true
   }
 }
