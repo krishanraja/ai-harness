@@ -252,7 +252,10 @@ globalThis.fetch = async (url, o) => {
 `)
   const record = (...rows) => writeFileSync(join(room2, ATTESTATIONS), text(...rows))
   const keep = (message) => { git(room2, 'add', '-A'); git(room2, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '-m', message); return git(room2, 'rev-parse', 'HEAD').trim() }
-  const { HARNESS_INFERENCE_MODE, GITHUB_OUTPUT, ...quiet } = process.env
+  // The panel started here must not learn which pull request this test runs on: on a branch of internal-auditor's
+  // fix queue no ruling line clears anything, which failed four of these on 27 December 2026. The planted name
+  // makes every run of this file show that it is left out.
+  const quiet = Object.fromEntries(Object.entries({ ...process.env, GITHUB_HEAD_REF: 'auditor/fix-planted-1' }).filter(([k]) => !/^(?:GITHUB_|HARNESS_)/.test(k)))
   // `base` and `head` are the rows on each side. A third commit changes the cited file under the same ruling line.
   const review = (base, head) => {
     git(room2, 'reset', '-q', '--hard', start)

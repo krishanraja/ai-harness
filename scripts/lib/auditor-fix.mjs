@@ -28,7 +28,7 @@ export const isAuditorFix = (ref) => String(ref || '').startsWith(AUDITOR_FIX)
 export const JUDGING_STARTS = [
   'scripts/judge.mjs', 'scripts/test-judge.mjs', 'scripts/merge-bot-prs.mjs', 'scripts/test-merge-bot-prs.mjs',
   'scripts/test-loops-state.mjs', 'scripts/test-steward-workflow.mjs', 'scripts/closeout/check.mjs', 'scripts/closeout/test-check.mjs',
-  'scripts/test-ruling-check.mjs',
+  'scripts/test-ruling-check.mjs', 'scripts/run-unlisted-tests.mjs',
 ]
 export const JUDGING_CODE = [
   ...JUDGING_STARTS,
