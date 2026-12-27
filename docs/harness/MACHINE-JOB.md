@@ -290,6 +290,15 @@ On a new approved release it:
    in `state/heartbeats.json`, where the harness audit treats 48 hours of silence
    as an outage.
 
+Every night `node scripts/register-release.mjs --reconcile-deployments` moves the
+register to the newest install each client can prove. A newer release is often
+registered between an install and that night's run. The script then reads the older
+release's approval from the commit that registered it, runs the same checks, records
+the install and leaves the client waiting for the latest release. An older receipt it
+cannot prove is named in the log and passed over. A receipt for the latest release
+that it cannot prove still stops the run and leaves the register unchanged. For an
+older release, an install made before the recorded one is not taken.
+
 When every surface reports the latest release, the regular sync still downloads and verifies the artifacts and compares the full installed trees. That path can send a heartbeat without a new installation or client test. Skipped canaries, manual requirements and partial results stay visible. Even `-NoPullRequest` and `-NoHeartbeat` do not make the full job a read-only inspection.
 
 Register or repair the daily task from an interactive PowerShell session:

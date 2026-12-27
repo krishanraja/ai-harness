@@ -8,8 +8,8 @@ import { spawnSync } from 'node:child_process'
 import { HARNESS, approvedRelease as release, registry, canarySheet, historicalReport, historicalPositive } from './lib/canary-sheet.mjs'
 import { assessCanary, readSurfaceCanary, recordFields } from './lib/canary-evidence.mjs'
 import { evidenceJson } from './lib/evidence-json.mjs'
-import { statusText, nextStep } from './lib/operator-status.mjs'
-import { compareFollowUp, focusCase } from './lib/release-evidence.mjs'
+import { describeInstall, installNote, statusText, nextStep } from './lib/operator-status.mjs'
+import { compareFollowUp, focusCase, releaseEvidence } from './lib/release-evidence.mjs'
 import { createHash } from 'node:crypto'
 
 const sheet = canarySheet()
@@ -67,6 +67,32 @@ for (const [status, reason] of [['stale', 'another release'], ['reported', 'job 
   ] })
   assert.ok(text.includes(reason) && text.includes('Codex') && text.includes(release))
   assert.doesNotMatch(text, /005|passed|verified/)
+}
+// A client one release behind has an install and is waiting. The page must not
+// read as though nothing was installed, or give a date nobody recorded.
+{
+  const behind = { release: 'v2026.12.25.4', install: { status: 'stale', deployed: '2026-12-26', behind: true } }
+  assert.equal(describeInstall(behind, true), 'v2026.12.25.4, installed 2026-12-26')
+  assert.equal(describeInstall(behind), 'v2026.12.25.4')
+  assert.equal(installNote(behind), 'Installed. A newer release is waiting.')
+  const undated = { release: 'v2026.12.25.4', install: { status: 'stale', deployed: null, behind: true } }
+  assert.equal(describeInstall(undated, true), 'v2026.12.25.4')
+  assert.equal(installNote(undated), 'A newer release is waiting.')
+  // The approved release was set back to one before the client's own.
+  assert.equal(installNote({ ...behind, install: { ...behind.install, behind: false } }), 'Installed. The approved release is an older one.')
+  assert.equal(installNote({ release: null, install: { status: 'stale', deployed: null } }), 'No install recorded.')
+  assert.equal(installNote({ release, install: { status: 'verified' } }), 'Awaiting current release')
+  const inventory = structuredClone(registry)
+  const held = (surface, release_id, installed_ordinal_aggregate_sha256) => Object.assign(inventory.surface_deployments[surface],
+    { release_id, deployed_at_utc: '2000-01-02T08:00:00Z', installed_ordinal_aggregate_sha256 })
+  held('codex-current', 'v2000.01.01.1', 'A'.repeat(64))
+  held('claude-code-user', 'v2000.01.01.1', null)
+  held('cursor-primary', 'v2099.01.01.1', 'A'.repeat(64))
+  const page = releaseEvidence({ inventory, snapshot: true }).clients
+  const note = (surface) => { const row = page.find((c) => c.surface === surface); return [describeInstall(row, true), installNote(row)] }
+  assert.deepEqual(note('codex-current'), ['v2000.01.01.1, installed 2000-01-02', 'Installed. A newer release is waiting.'])
+  assert.deepEqual(note('claude-code-user'), ['v2000.01.01.1', 'A newer release is waiting.'], 'a day with no hash beside it proves nothing')
+  assert.deepEqual(note('cursor-primary'), ['v2099.01.01.1, installed 2000-01-02', 'Installed. The approved release is an older one.'])
 }
 const find = (r, key = id) => r.results.find((row) => row.id === key)
 const repeat = (attempts, i, count) => ({
