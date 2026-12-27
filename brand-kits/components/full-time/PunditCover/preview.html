@@ -1,0 +1,13 @@
+<!-- @dsCard group="Pundits" height=372 subtitle="Six characters, six papers, drawn from the match" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;padding:32px 40px}.g h3{font-size:21px;margin-top:14px;white-space:nowrap}.g p{margin-top:8px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+@media(max-width:900px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.g{grid-template-columns:1fr 1fr;padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  [["The Reporter", "Calm, clear, and first with the facts."], ["The Gaffer", "Spots the choices that changed the game."], ["The Numbers Guy", "Counts everything. Trusts almost nothing."], ["The Romantic", "Finds the bit that made football feel magic."], ["The Doomer", "Sees the wobble before anyone else."], ["The Wind-Up", "Starts arguments for fun. Football needs one."]].map(([name, line]) =>
+    h("div", { key: name }, h(F.PunditCover, { name, match: spurs, width: "100%", height: "auto", style: { aspectRatio: "100 / 118" } }), h("h3", { className: "serif" }, name), h("p", null, line)))));
+</script>

@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=141 subtitle="Heavier words with a 2 pixel line" -->
+<style>
+.g{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:56px;padding:32px 40px;align-items:start}.g p{margin-top:10px;font-size:16px;color:var(--ink-2)}.g .in{margin:8px 0 0;font-size:20px;color:var(--ink)}
+@media(max-width:700px){.g{grid-template-columns:1fr;padding:24px 18px;gap:20px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h("div", null, h(F.Link, null, "Show me why"), h("p", null, "At rest")),
+  h("div", null, h(F.Link, { className: "ft-ring" }, "Show me why"), h("p", null, "By keyboard")),
+  h("p", { className: "in" }, "You can change your answer in ", h(F.Link, { href: "https://fulltime.fm/legal/privacy" }, "Privacy"), ".")));
+</script>

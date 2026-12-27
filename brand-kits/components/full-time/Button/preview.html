@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=197 subtitle="For a form, or for one of several choices" -->
+<style>
+.g{display:grid;grid-template-columns:auto auto;justify-content:start;gap:40px 88px;padding:32px 40px}.r{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}.r p{margin-top:10px;font-size:16px;color:var(--ink-2)}
+@media(max-width:800px){.g{grid-template-columns:1fr;padding:24px 18px;gap:32px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+ReactDOM.createRoot(document.getElementById("root")).render((() => { const One = (w, p) => h("div", { key: w }, h(F.Button, p), h("p", null, w)); return h("div", { className: "g" },
+  h("div", null, h(F.Headline, { size: "part" }, "Send"), h("div", { className: "r" }, One("At rest", { label: "Email me a sign-in link" }), One("By keyboard", { label: "Email me a sign-in link", className: "ft-ring" }), One("Working", { label: "Sending…", disabled: true }))),
+  h("div", null, h(F.Headline, { size: "part" }, "Choose"), h("div", { className: "r" }, One("Not chosen", { label: "No, thanks", variant: "choice", pressed: false }), One("Chosen", { label: "Allow", variant: "choice", pressed: true })))); })());
+</script>

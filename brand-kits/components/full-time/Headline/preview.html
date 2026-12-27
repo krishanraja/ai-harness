@@ -1,0 +1,15 @@
+<!-- @dsCard group="Type" height=495 subtitle="Ancizar Serif, heavy and set close" -->
+<style>
+.b{padding:32px 40px}.b+.b{border-top:1px solid var(--hairline)}.g{display:grid;grid-template-columns:1fr 1fr;gap:40px}.b p{margin-top:12px;color:var(--ink-2);font-size:16px}
+@media(max-width:700px){.b{padding:24px 18px}.g{grid-template-columns:1fr;gap:24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "b" }, h(F.Headline, { size: "club" }, "Tottenham"), h("p", null, "Club. The foot of its half of the board. It grows and shrinks with the board.")),
+  h("div", { className: "b" }, h(F.Headline, { size: "pundit" }, "The Numbers Guy"), h("p", null, "Pundit. Who is about to speak.")),
+  h("div", { className: "b g" },
+    h("div", null, h(F.Headline, { size: "page" }, "Settings"), h("p", null, "Page. The title of a page.")),
+    h("div", null, h(F.Headline, { size: "part" }, "Pick your AI Pundit"), h("p", null, "Part. A heading inside a page.")))));
+</script>

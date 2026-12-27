@@ -1,0 +1,29 @@
+{
+  "namespace": "FullTime",
+  "libraries": [
+    { "name": "react", "version": "18" },
+    { "name": "react-dom", "version": "18" }
+  ],
+  "readme": [
+    "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.FullTime`.",
+    "- `SplitBoard`, `MatchSeal` and `PunditCover` run the website’s own drawing code, so give them a real match and they draw what the website draws. They leave out the club badges.",
+    "- The `archived/` folder holds the look Full Time retired in December 2026, with the lime button and rounded corners. Never use anything in it."
+  ],
+  "site": {
+    "skip": "scripting|forced-colors",
+    "parts": [
+      {
+        "note": "The split board. src/styles.css",
+        "from": [{ "css": "src/styles.css", "want": "\\.match-split(-half|-name|-seal)?\\b", "drop": "crest-disc|today|^span\\.|^\\.match-split-crest" }]
+      },
+      {
+        "note": "An AI Pundit's cover, with a little grain. src/styles.css",
+        "from": [{ "css": "src/styles.css", "want": "\\.pundit-plate\\b" }]
+      },
+      {
+        "note": "The progress bar. src/styles.css",
+        "from": [{ "css": "src/styles.css", "want": "\\.today-progress\\b" }]
+      }
+    ]
+  }
+}

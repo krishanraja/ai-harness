@@ -1,0 +1,16 @@
+<!-- @dsCard group="Player" height=225 subtitle="What has played, in cream" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px 48px;padding:32px 40px}
+@media(max-width:700px){.g{grid-template-columns:1fr;padding:24px 18px;gap:20px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+function Demo() {
+  const [at, set] = React.useState(67);
+  return h("div", { className: "g" },
+    h(F.Progress, { state: "Playing", at, of: 199, onSeek: set }), h(F.Progress, { state: "Ready", at: 0, of: 199 }),
+    h(F.Progress, { state: "Paused", at: 121, of: 199 }), h(F.Progress, { state: "Finished", at: 199, of: 199 }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

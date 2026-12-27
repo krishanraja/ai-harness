@@ -1,0 +1,18 @@
+<!-- @dsCard group="Content" height=199 subtitle="A setting or a match, between thin lines" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:32px 40px}
+@media(max-width:800px){.g{grid-template-columns:1fr;padding:24px 18px;gap:32px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+const palace = { home: "Crystal Palace", away: "Nott'm Forest", score: [3, 1], seed: "4e640fad-e3ea-400e-9e1f-e8481ff9a182" };
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h(F.Rows, null,
+    h(F.Row, { over: "Your AI Pundit", title: "The Reporter", picture: h(F.PunditCover, { name: "The Reporter", width: 40, height: 48 }) }, h(F.Link, null, "Change")),
+    h(F.Row, { over: "Your clubs", title: "Tottenham and Coventry" }, h(F.Link, null, "Change"))),
+  h(F.Rows, null,
+    h(F.Row, { over: "Premier League", match: spurs }, h(F.Link, null, "Open")),
+    h(F.Row, { over: "Premier League", match: palace }, h(F.Link, null, "Open")))));
+</script>

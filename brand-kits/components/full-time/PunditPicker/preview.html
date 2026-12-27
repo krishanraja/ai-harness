@@ -1,0 +1,11 @@
+<!-- @dsCard group="Pundits" height=435 subtitle="Six covers in a row, and the chosen name" -->
+<style>
+.b{padding:32px 40px}
+@media(max-width:700px){.b{padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "b" }, h(F.PunditPicker, { match: spurs, label: "Pick your AI Pundit" })));
+</script>

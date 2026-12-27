@@ -63,12 +63,16 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `wide`, on a type family | For a headline set at another width of a variable font. `family` is then the font that is wide by itself, for design tools, and `wide` names the family whose web file has the width axis. Each style reads its `fontStretch` from the site. `tokens.css` sets both |
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
    | `questions` | What only Krish can answer. Printed in START HERE under the list of proposed files |
+   | `windows` | For a size the tool cannot follow through the window widths, what to say about it in the size table, by the name of the style |
+   | `noVector`, on a mark | What to say when no vector of it exists, if the usual line is not true of this brand |
    | `notes` | What the maker needs to know and a designer does not, such as the day a rule was set. It goes in `manifest.json` only |
    | `oldGroups` | Older picture groups in a live Claude system: `{ "Films": { "name": "Films from before the redesign", "drop": ["moved.png"] } }`. They go last |
    | `start` | The jobs people do most, each `{ "job": "A deck", "text": "`Templates/ferry-deck.pptx`." }`, with every file name in backticks. START HERE is then one page: these jobs, the main colours, the fonts, what is missing and the commit. Every other file is explained in `00 WHICH FILE GOES WHERE.txt`. The build stops at a name that is not in the kit |
    | `wholeSizes` | `true` prints type sizes as whole pixels wherever a person reads them, in START HERE, the README and the book (`k.whole(size)` in a layout). `tokens.json` and `tokens.css` keep the exact figures |
    | `large`, on a picture | `{ "drop": "<file>", "sha256": "...", "origin": "<where it was found>" }`: a bigger original of a picture the site shows small. The kit adds it as `<name>-large-<width>w.jpg` beside the site's own copy, and `k.picture` uses it when the drawing needs the room |
    | `small`, on a picture | `true` when no larger copy exists. Its line in `RIGHTS.csv` then says how wide it may be used |
+   | `webWidth`, on a picture | How wide its web copy is, when 1600 pixels is more than a page needs |
+   | `status`, on one version of a mark | When that version alone is approved, live or proposed |
 9. Write `brand-kits/<brand>.layout.mjs`: the brand book, the pictures it draws, the slides and the email. This is where the brand looks like itself. Do not start from another brand's file. The test fails when two brands share a headline font or a third of their lines.
 10. Build it. Then open every page and picture at full size, and give it to someone who did not make it.
 
@@ -80,7 +84,7 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 |---|---|
 | `page`, `css(k)` | The size of a page of the brand book, and its styles |
 | `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `k.bands(name)` gives the widths where a size steps, as `[from, to, step]`. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
-| `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
+| `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. It takes a name from Imagery or from Channel art. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
 | `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. Boxes in a row that share a `group` name become one named group. A slide's `notes` become its speaker notes |
 | `email` | HTML for each email piece |

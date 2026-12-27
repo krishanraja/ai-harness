@@ -1,0 +1,16 @@
+<!-- @dsCard group="Match" height=302 subtitle="The score, inside a ring woven from the match" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:32px 40px;align-items:start}.g p{margin-top:16px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+@media(max-width:800px){.g{grid-template-columns:1fr 1fr;padding:24px 18px;gap:24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+const palace = { home: "Crystal Palace", away: "Nott'm Forest", score: [3, 1], seed: "4e640fad-e3ea-400e-9e1f-e8481ff9a182" };
+const city = { home: "Man City", away: "Sunderland", score: [5, 3], seed: "18f075fd-3c2b-47d1-b2ed-c1ebda74acd5" };
+const villa = { home: "Tottenham", away: "Aston Villa", score: [2, 3], seed: "8b7b68ac-9618-49be-b810-da65eeddc21e" };
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  [[spurs, "Tottenham 3-1 Coventry"], [palace, "Crystal Palace 3-1 Nott’m Forest"], [villa, "Tottenham 2-3 Aston Villa"], [{ ...city, score: null }, "Man City v Sunderland"]].map(([m, words]) =>
+    h("div", { key: words }, h(F.MatchSeal, { match: m, size: innerWidth > 800 ? 200 : Math.min(200, (innerWidth - 60) / 2) }), h("p", null, words)))));
+</script>

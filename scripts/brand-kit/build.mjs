@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'boxes']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'boxes', 'windows']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -124,7 +124,7 @@ async function readMarks(recipe, sources, tokens, attempt) {
       const paint = v.paint ?? (['black', 'white'].includes(ground) ? { '*': ground } : null)
       const under = v.on ? tokens.colour(v.on.token ?? v.on, v.on.theme) : parseColour(ground === 'white' ? '#000' : '#fff')
       if (!v.on && /^on-/.test(ground)) throw new Error('needs "on", the brand colour it sits on')
-      const status = v.proposed ? 'proposed' : m.status ?? recipe.look.status
+      const status = v.proposed ? 'proposed' : v.status ?? m.status ?? recipe.look.status
       if (v.png) {
         // A mark with no vector may come in more than one true size. The first is the one people are sent to.
         const rasters = []
@@ -244,7 +244,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (p.large) { const got = await sources.file(p.large), its = sizeOf(got.bytes); if (!(its.width > is.width) || Math.abs(its.width / its.height - is.width / is.height) > 0.01) throw new Error(`"large" is ${its.width} by ${its.height}, and has to be the same picture as the ${is.width} by ${is.height} one, larger`); large = { ...got, ...its, file: `${recipe.brand}-${p.name}-large-${its.width}w.jpg` } }
     if (p.allowed && !(p.allowed.words && /^\d{4}-\d\d-\d\d$/.test(p.allowed.on ?? ''))) throw new Error('"allowed" needs Krish\'s exact "words" and the day he said them, "on"')
     if (p.rights && !p.allowed) { if (!p.called) throw new Error('is held back, because its rights are not confirmed: it needs "called", what START HERE names it'); held.push({ ...p, bytes: undefined, ...is }); return }
-    imagery.push({ ...p, large, bytes, from, ...is, file: `${recipe.brand}-${p.name}-${is.width}x${is.height}.${ext}`, web: `${recipe.brand}-${p.name}-web-${Math.min(1600, is.width)}w.${is.alpha ? 'png' : 'jpg'}` })
+    imagery.push({ ...p, large, bytes, from, ...is, file: `${recipe.brand}-${p.name}-${is.width}x${is.height}.${ext}`, web: `${recipe.brand}-${p.name}-web-${Math.min(p.webWidth ?? 1600, is.width)}w.${is.alpha ? 'png' : 'jpg'}` })
   })
   for (const l of recipe.leftOut ?? []) if (!l.what || !l.why) problems.push('"leftOut" lines need "what" and "why"')
   const templates = []
@@ -273,7 +273,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     // A mark that may be drawn one way only, such as a barcode, says so once and not once for each ground. A second drawing of the same mark says "only": true.
     if (m.only) { if (m.only !== true) missing.push([`${m.title} in any other colours`, m.only]) }
     else for (const g of ['on-dark', 'on-light', 'black', 'white']) if (!m.variants.some((v) => v.ground === g)) lacks(`${m.thing} ${g}`, `${m.title}, ${g.replace('-', ' ')}`)
-    if (m.variants.some((v) => v.raster)) missing.push([`${m.title} as a vector`, 'no vector exists. The largest true picture is here, and it is never traced or enlarged'])
+    if (m.variants.some((v) => v.raster)) missing.push([`${m.title} as a vector`, m.noVector ?? 'no vector exists. The largest true picture is here, and it is never traced or enlarged'])
   }
   for (const n of Object.keys(ICONS)) if (!icons.some((i) => i.name === n) && !reasons.has('icons')) lacks(n)
   for (const [f, list] of [['icons', icons], ['Channel art', channel], ['Imagery', imagery], ['Templates', templates], ['Email', email], ['Music', music]]) if (!list.length && !(f === 'Imagery' && held.length)) lacks(f)
@@ -375,7 +375,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     for (const p of imagery) {
       const about = { role: `picture.${p.name}`, from: p.from, licence: p.licence, holds: [p.name], status: p.status ?? (p.rights ? `on the site, rights ${p.rights}` : undefined) }
       add(`Imagery/${p.file}`, p.bytes, about)
-      const w = Math.min(1600, p.width), h = Math.round((w * p.height) / p.width)
+      const w = Math.min(p.webWidth ?? 1600, p.width), h = Math.round((w * p.height) / p.width)
       if (browser) add(`Imagery/${p.web}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${h}px}</style><img alt="" src="${url(`Imagery/${p.file}`)}">`, w, h, p.alpha ? { clear: true } : { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.web`, from: { ...made, picture: p.file } })
       if (browser && p.large) { const { bytes, from, width, height, file } = p.large; add(`Imagery/${file}`, await press.shot(`<!doctype html><style>html,body{margin:0}img{display:block;width:${width}px;height:${height}px}</style><img alt="" src="data:${sizeOf(bytes).type};base64,${bytes.toString('base64')}">`, width, height, { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.large`, from }) }
     }

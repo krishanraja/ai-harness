@@ -1,0 +1,13 @@
+<!-- @dsCard group="Content" height=204 subtitle="What happened, and what to do next" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:32px 40px;align-items:start}
+@media(max-width:900px){.g{grid-template-columns:1fr;padding:24px 18px;gap:24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h(F.Notice, { title: "Check your inbox." }, "We sent a sign-in link to sam@example.com."),
+  h(F.Notice, { action: h(F.Link, { href: "https://fulltime.fm" }, "Back to Today") }, "Sign-in is unavailable in this browser. You can still listen without an account."),
+  h(F.Notice, { error: true, action: h(F.Link, null, "Try again") }, "We could not load this show.")));
+</script>
