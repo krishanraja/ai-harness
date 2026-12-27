@@ -1,0 +1,418 @@
+{
+  "_about": "Each operation that skills/tool-router/references/compositions.md names, by the most it can do. kind: read looks only and costs nothing; make builds or records something and can neither cost money nor reach anyone; paid can draw on credits, points or money, or its schema does not say; outward can reach a person or the public. when: the use that makes it paid or outward, where only some uses are. seen: the day a session last saw the name in its live tool list. Kept by scripts/check-compositions.mjs. It grants nothing.",
+  "not_operations": [
+    "authority.never-publish-post-send",
+    "board_press",
+    "buffer_scheduled",
+    "estimate_only",
+    "gmail_sent",
+    "krish-principles",
+    "maxItems",
+    "maxTotalChargeUsd",
+    "pr_merged",
+    "publish_current_flow",
+    "saveToDraft",
+    "tick",
+    "tool-router",
+    "verification-loop",
+    "video-editing"
+  ],
+  "operations": {
+    "CreateAdaptStyleDraft": {
+      "tool": "Epidemic Sound",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "CreateComposeDraft": {
+      "tool": "Epidemic Sound",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "DownloadRecordingEdit": {
+      "tool": "Epidemic Sound",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "EditRecording": {
+      "tool": "Epidemic Sound",
+      "kind": "paid",
+      "when": "its schema does not say whether an edit is charged",
+      "seen": "2026-12-27"
+    },
+    "PollEditRecordingJob": {
+      "tool": "Epidemic Sound",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "SearchRecordings": {
+      "tool": "Epidemic Sound",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "add_piece_material": {
+      "tool": "Control Center",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_create": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_create_kb_crawl": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_create_kb_text": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_create_simulation_test": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_create_test": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "agents_generate": {
+      "tool": "ElevenLabs",
+      "kind": "paid",
+      "when": "its schema does not say whether the model that writes the agent is charged",
+      "seen": "2026-12-27"
+    },
+    "agents_get_link": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "agents_get_test_result": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "agents_get_test_run_summary": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "agents_get_widget": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "agents_outbound_call": {
+      "tool": "ElevenLabs",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "agents_run_tests": {
+      "tool": "ElevenLabs",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "agents_submit_batch_call": {
+      "tool": "ElevenLabs",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "audio-costs": {
+      "tool": "Suno",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "autofill-design": {
+      "tool": "Canva",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "canvas_run": {
+      "tool": "Higgsfield",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "check_voice": {
+      "tool": "Control Center",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "create": {
+      "tool": "21st Dev",
+      "kind": "paid",
+      "when": "type component drafts for AI credits; share link opens the result to anyone who has the link. A canvas or an editable video is free",
+      "seen": "2026-12-27"
+    },
+    "create_post": {
+      "tool": "Buffer",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "creative_create_app": {
+      "tool": "ElevenLabs",
+      "kind": "outward",
+      "when": "publish_current_flow publishes to everybody the flow is shared with",
+      "seen": "2026-12-27"
+    },
+    "creative_create_flow": {
+      "tool": "ElevenLabs",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "creative_generate_speech": {
+      "tool": "ElevenLabs",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "creative_list_voices": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "creative_run_app": {
+      "tool": "ElevenLabs",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "creative_transcribe_audio": {
+      "tool": "ElevenLabs",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "describe_capabilities": {
+      "tool": "Claude artifacts",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "divergent_score": {
+      "tool": "Control Center",
+      "kind": "paid",
+      "when": "without the obvious answers one model call maps them, and judge adds another",
+      "seen": "2026-12-27"
+    },
+    "edit-design-v2": {
+      "tool": "Canva",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "editing_create_edit_from_recording": {
+      "tool": "Riverside",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "editing_cut_time_ranges": {
+      "tool": "Riverside",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "editing_resolve_transcript_selection": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "editing_set_captions": {
+      "tool": "Riverside",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "elevenlabs.allowance": {
+      "tool": "Control Center gateway",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "estimate_audio_cost": {
+      "tool": "Higgsfield",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "estimate_image_cost": {
+      "tool": "Higgsfield",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "estimate_video_cost": {
+      "tool": "Higgsfield",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "export-design": {
+      "tool": "Canva",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "exports_create_export": {
+      "tool": "Riverside",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "exports_get_export": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "fetch-actor-details": {
+      "tool": "Apify",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "find_research": {
+      "tool": "Control Center",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "generate_image": {
+      "tool": "Higgsfield",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "get-design-dataset": {
+      "tool": "Canva",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "get_approved_taste": {
+      "tool": "Control Center",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "get_preset_instructions": {
+      "tool": "Higgsfield",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "get_video_model_costs": {
+      "tool": "HeyGen",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "make_send_link": {
+      "tool": "Control Center",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "media_import_url": {
+      "tool": "Higgsfield",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "more": {
+      "tool": "21st Dev",
+      "kind": "outward",
+      "when": "it also publishes and edits his public components, and starts video exports",
+      "seen": "2026-12-27"
+    },
+    "platform_get_recording": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "platform_get_transcript": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "platform_list_recordings": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "read_send_link": {
+      "tool": "Control Center",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "register_krish_action": {
+      "tool": "Control Center",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "reserve_credit_spend": {
+      "tool": "Control Center",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "resize-design": {
+      "tool": "Canva",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "sandbox_exec": {
+      "tool": "Higgsfield",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "scene_builder_3d_create_project": {
+      "tool": "Higgsfield",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "scene_builder_3d_generate_video": {
+      "tool": "Higgsfield",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "scene_builder_3d_run_python": {
+      "tool": "Higgsfield",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "scheduling_generate_event_brief": {
+      "tool": "Riverside",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "scheduling_get_event_debrief": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "search_podcasts": {
+      "tool": "Podchaser",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "search_recording_transcripts_exact": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "search_riverside": {
+      "tool": "Riverside",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "search_transcripts": {
+      "tool": "Podchaser",
+      "kind": "paid",
+      "seen": "2026-12-27"
+    },
+    "settle_credit_spend": {
+      "tool": "Control Center",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "social_upload_create": {
+      "tool": "Riverside",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    },
+    "upload_asset": {
+      "tool": "Buffer",
+      "kind": "make",
+      "seen": "2026-12-27"
+    },
+    "voices_list_mine": {
+      "tool": "ElevenLabs",
+      "kind": "read",
+      "seen": "2026-12-27"
+    },
+    "webinar_create_event": {
+      "tool": "Riverside",
+      "kind": "outward",
+      "seen": "2026-12-27"
+    }
+  }
+}

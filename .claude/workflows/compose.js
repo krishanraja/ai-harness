@@ -1,19 +1,29 @@
-// Compose: turn one outcome into one chain of connected tools, checked against the
-// live schemas, and return it as a single plan for Krish.
+// Compose (krishanraja/ai-harness, skills/tool-router/scripts/compose.workflow.js)
 //
-// Run it in Claude Code from this repository:  /compose "<the outcome in one sentence>"
-// or with an object:  /compose {"outcome": "...", "venture": "mindmake"}
-// Seen on 2026-12-26: a cloud session with two repositories attached did not find it by name.
-// Started by its file path there, the file loaded and returned its missing-outcome message.
-// A first run with a real outcome was started on 26 December 2026. Its result is not recorded
-// here yet, so treat the script as tried once and not yet proven.
+// Turns one outcome into one chain of connected tools, checked against the live
+// schemas, and returns it as a single plan for Krish.
+//
+// Run it in Claude Code:  /compose "<the outcome in one sentence>"
+// or with an object:      /compose {"outcome": "...", "venture": "mindmake"}
+// Codex, Cursor and any tool without saved workflows follow the same job written as steps:
+// references/compose-run.md in the same skill.
+//
+// This is the one source. scripts/render-compose.mjs writes the copy Claude Code runs inside
+// ai-harness (.claude/workflows/compose.js) and the written steps, and fails a check when either
+// differs. On Krish's PC the harness sync copies this file from the installed skill to
+// ~/.claude/workflows/compose.js, the folder Claude Code reads in every project
+// (code.claude.com/docs/en/workflows, read 27 December 2026). A project's own file of the same
+// name runs instead of that copy, which is how ai-harness uses its own.
 //
 // It reads and proposes only, and that rests on the rules given to each agent: the agents
 // can reach every connected tool. The session that runs it shows him the plan and files
 // the one ask. The rules it follows are tool-router's compose section and its
 // references/compositions.md, read once each run and handed word for word to every agent,
 // so this script holds no chain, price or balance of its own.
-// Why it exists: docs/proposals/2026-12-26-compose-tools-into-one-piece.md.
+// State on 27 December 2026: one run with a real outcome was started the day before and a usage
+// limit stopped it before it returned a plan, so no run has finished yet.
+// Why it exists: docs/proposals/2026-12-26-compose-tools-into-one-piece.md and
+// docs/proposals/2026-12-27-compose-in-every-coding-tool.md.
 
 export const meta = {
   name: 'compose',
@@ -83,13 +93,13 @@ const CHAIN = {
 
 phase('Read')
 const brief = await agent(
-  `${RULES}\n\nA chain of tools is about to be designed for the outcome given at the end of this message.\n\nGather what the designers need, by live reads only:\n1. Read the compose rules: Control Center get_skill with name "tool-router", and again with file "references/compositions.md". If get_skill is not connected, or answers that the file or the section "Compose when something is made or delivered" is not there, read skills/tool-router/SKILL.md and skills/tool-router/references/compositions.md from the ai-harness checkout on this machine instead. Return that section whole, including its closing paragraph, and the reference file whole, word for word, and say where you read them.\n2. Read get_tool_value_catalog (placements, retired routes, unit costs) and, where connected, get_api_gateway_catalog (what this connection is actually granted).\n3. List which tool families are really connected in this session (ToolSearch by provider name) and which the outcome could use.\n4. Read what only he has that bears on this outcome: get_skill "krish-principles" file "references/capabilities.md" for the machinery and for which engine or repository owns this kind of work; get_venture_state for the venture if one is named or obvious (its number, its date, what waits on him); get_approved_taste for that venture (count and kinds of rules only); find_research for what is already on file.\n5. Read free balances and price estimates for the providers that could fill the make and finish places, under the pricing rule above.\n\nReturn the facts with where each was read. Say plainly what you could not read.\n\n${OUTCOME}`,
+  `${RULES}\n\nA chain of tools is about to be designed for the outcome given at the end of this message.\n\nGather what the designers need, by live reads only:\n1. Read the compose rules: Control Center get_skill with name "tool-router", and again with file "references/compositions.md". If get_skill is not connected, or answers that the file or the section "Compose when something is made or delivered" is not there, read the same two files from the tool-router skill installed on this machine (the user skills folder of the coding tool in use) or from an ai-harness checkout instead. Return that section whole, including its closing paragraph, and the reference file whole, word for word, and say where you read them.\n2. Read get_tool_value_catalog (placements, retired routes, unit costs) and, where connected, get_api_gateway_catalog (what this connection is actually granted).\n3. List which tool families are really connected in this session (ToolSearch by provider name) and which the outcome could use.\n4. Read what only he has that bears on this outcome: get_skill "krish-principles" file "references/capabilities.md" for the machinery and for which engine or repository owns this kind of work; get_venture_state for the venture if one is named or obvious (its number, its date, what waits on him); get_approved_taste for that venture (count and kinds of rules only); find_research for what is already on file.\n5. Read free balances and price estimates for the providers that could fill the make and finish places, under the pricing rule above.\n\nReturn the facts with where each was read. Say plainly what you could not read.\n\n${OUTCOME}`,
   { label: 'read:inventory', phase: 'Read', schema: {
     type: 'object',
     properties: {
       compose_section: { type: 'string', description: 'The compose section of tool-router, whole and word for word, including its closing paragraph' },
       compositions_file: { type: 'string', description: 'references/compositions.md, whole and word for word' },
-      rules_read_from: { type: 'string', description: 'ai-harness main at which commit through get_skill, or the local checkout and its path' },
+      rules_read_from: { type: 'string', description: 'ai-harness main at which commit through get_skill, or the installed skill or checkout and its path' },
       connected_and_useful: { type: 'array', items: { type: 'object', properties: { tool: { type: 'string' }, what_for: { type: 'string' }, balance_or_price: { type: 'string' }, state: { type: 'string' } }, required: ['tool', 'what_for'] } },
       only_his: { type: 'array', items: { type: 'string' } },
       owner_of_this_work: { type: 'string', description: 'The engine or repository that makes this kind of piece for this venture, and its route, or "none found"' },

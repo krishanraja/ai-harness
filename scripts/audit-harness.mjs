@@ -36,6 +36,7 @@ import { historicalPositive } from './lib/canary-sheet.mjs'
 import { assessHeartbeat } from './lib/heartbeat-evidence.mjs'
 import { readReceipt } from './lib/deployment-evidence.mjs'
 import { deadZones, readLedger } from './brain-usage.mjs'
+import { compositionProblems } from './check-compositions.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const args = process.argv.slice(2)
@@ -400,6 +401,21 @@ for (const [skill, d] of lastSeen) {
 }
 N(`${provenOn.size} of ${rows.length} skills have a positive canary that fired on at least one surface, across ${canaryReports.length} report(s) in state/canaries/.`)
 if (!canaryReports.length) N('state/canaries/ is empty. Nothing about trigger behaviour is measured yet, which is the honest state after retiring the eval harness rather than a regression.')
+
+
+// the chains of tools
+//
+// tool-router's chain shapes name real operations of connected tools, which
+// change without telling anyone. The reference carries its own re-check date.
+// Past it a session must treat every shape as unverified, so the date passing
+// is work for a session with the tools connected, never a silent expiry.
+{
+  const reference = readFileSync(join(HARNESS, 'skills/tool-router/references/compositions.md'), 'utf8').replace(/\r\n/g, '\n')
+  const known = JSON.parse(readFileSync(join(HARNESS, 'state/tool-operations.json'), 'utf8'))
+  for (const problem of compositionProblems(reference, known, { today })) {
+    F('compositions', 'tool-router', `${problem}.`, 'In a session with the creative tools connected, list the tools it can see, run `node scripts/check-compositions.mjs --seen <file> --on <today>`, correct the reference, then move its re-check date.')
+  }
+}
 
 
 // the other clock

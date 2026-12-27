@@ -4,7 +4,7 @@ Use when the outcome is something a person will receive, open, watch, hear, atte
 
 How it was read. On 26 December 2026 fifteen read-only passes loaded the schemas of the tools connected to a Claude Code cloud session and made free reads (balances, model lists, guides, price estimates). Nothing was generated, sent or published during those reads. A shape that has since been run from end to end says so in a line that begins "Run on", with what was measured and what the run taught; a shape with no such line has not been run. Every shape is a lead: confirm each operation in the live schema, and treat an operation that is no longer there as a gap. Some rules of assembly rest on something other than a tool read, and each says so: his standing rulings, the cloud environment as it was set that day, or outside reading that reached the session only as search summaries. Re-check by 26 January 2027; after that date treat the shapes as unverified until a live read confirms them.
 
-This file grants no authority. Each step keeps the rule that already governs it, in the operating contract's Authority section and in `tool-router`: where a tool may be used is its placement in Control Center's catalogue, and what needs Krish's yes is decided there, never here.
+This file grants no authority. Each step keeps the rule that already governs it, in the operating contract's Authority section and in `tool-router`: where a tool may be used is its placement in Control Center's catalogue, and what needs Krish's yes is decided there, never here. "Waits for his yes" below marks an operation that can cost money or reach somebody; an approval the contract already records still counts, and this file neither gives one nor takes one away.
 
 ## The five places in a chain
 
@@ -13,7 +13,7 @@ This file grants no authority. Each step keeps the rule that already governs it,
 | Source | Material only he has: his recorded words and footage, his approved taste, research and evidence already on file, the fleet's own record | The venture's own state; the neighbours table in `krish-principles`; `find_research`; `get_approved_taste` |
 | Makers | The generators, editors and builders that turn the source into parts | The live tool inventory and Control Center's catalogue |
 | Finishing | The cut, the sound, the sizes each channel needs, the captions | Usually inside the same provider as the makers |
-| Check | What runs before he sees it: the voice check on words in his name, the fact and source check, the sameness score, a look at the rendered result | `check_voice`, `divergent_score`, `verification-loop` |
+| Check | What runs before he sees it: the voice check on words in his name, the fact and source check, the sameness score, a look at the rendered result | `check_voice`, `verification-loop`, and `divergent_score` with the obvious answers passed in (without them, or with its judge on, it calls a paid model and waits for his yes) |
 | Delivery and results | How it reaches the person, and how its effect is read afterwards | A draft in his box, a tracked link, a post saved as a draft with no publishing time, a page he shares; then the read that counts opens, views or replies |
 
 A chain with nothing in the first place is something any operator with the same subscriptions could make. Say so in the plan.
@@ -22,7 +22,7 @@ A chain with nothing in the first place is something any operator with the same 
 
 1. **One chain, one place.** The cloud environment read that day allowed only two media hosts, so its container could not be where picture, voice and music are joined. That list is a setting he can change with one approval. Until he does, assemble inside one provider's own machine or flow (an ElevenLabs flow, Higgsfield's sandbox, HeyGen's sandbox, a Riverside edit) and move only the finished file.
 2. **Words, numbers, logos and a speaking mouth are built in code or filmed.** Control Center's catalogue places type, numbers and diagrams with the tools that build in code (its Codex and Creago rows), with generated stills behind them.
-3. **Price before anything is spent.** Free estimates last seen: Higgsfield `estimate_image_cost`, `estimate_video_cost`, `estimate_audio_cost`, and `canvas_run` with confirm false; ElevenLabs generation calls with `estimate_only` true; HeyGen `get_video_model_costs`; Suno `audio-costs` (stems, MIDI and sounds only; a song has no free estimate and is priced as unknown). A step with no estimate and no measured unit cost is priced as unknown, never as free.
+3. **Price before anything is spent.** Free estimates last seen: Higgsfield `estimate_image_cost`, `estimate_video_cost`, `estimate_audio_cost`, and `canvas_run` with confirm false (with confirm true it generates, and waits for his yes); ElevenLabs generation calls with `estimate_only` true; HeyGen `get_video_model_costs`; Suno `audio-costs` (stems, MIDI and sounds only; a song has no free estimate and is priced as unknown). A step with no estimate and no measured unit cost is priced as unknown, never as free.
 4. **Plan the drafts on the cheapest model that answers the open question.** The same clip can cost several times more on one model than on another, so read both estimates live. Keep the better model for the take he picks. Nothing is generated until its spend is approved.
 5. **Sound for a published piece comes from the licensed library, only where its placement covers that use.** Read the library's placement in Control Center's catalogue and his ruling of 26 October 2026 for which ventures and channels it covers, and save the recording ID beside the asset. For any use the placement does not name, read the plan's current terms and mark the licence as not confirmed until that is done. Generated music stays in drafts and internal work until its licence has been read for that use.
 6. **His real recorded material comes before any synthetic copy of him.** His cloned voice and face may be proposed only for the uses his ruling of 22 October 2026 places them on, which the krish-clone repository holds, and they stay a backup until they are convincing. Each use follows that repository's registry and rules, the labelling of a synthetic piece included.
@@ -47,27 +47,29 @@ Operation names are as the schemas gave them on 26 December 2026.
 ### A narrated piece inside one ElevenLabs flow, saved as an app
 
 - Make: `creative_create_flow` first, so every node sits on one flow; a speech node (`creative_generate_speech`, one take, a voice id from `creative_list_voices` or `voices_list_mine`; the second list can include his cloned voice, which needs his yes each time and is never saved as the default voice in an app), image nodes for stills, the composition or editor node, and the reframe node for each channel's size.
-- Check: `check_voice` on the script before the speech node; `creative_transcribe_audio` returns word timings for captions.
-- Repeat: `creative_create_app` turns the tested flow into something any later session can run by id with `creative_run_app`. Every run is charged, so each one needs its price read and its own approval.
+- Check: `check_voice` on the script before the speech node; `creative_transcribe_audio` returns word timings for captions; it is charged for each run, so it waits for his yes with its price from `estimate_only`.
+- Repeat: `creative_create_app` turns the tested flow into something any later session can run by id with `creative_run_app`. Every run is charged, so each one needs its price read and waits for its own yes. Creating the app with `publish_current_flow` on publishes the flow to everybody it is shared with, so leave that off, or it waits for his yes.
 - Unproven: the credit cost of each node until `estimate_only` is read on a real flow.
 
 ### Rows of data into finished cards (Canva)
 
 - Source: rows from a database read, a sheet or the evidence store.
 - Make: `get-design-dataset` shows a design's named slots; `autofill-design` fills them into a new design; `edit-design-v2` can tag an element as a slot so a new template can be made by code.
-- Finish and deliver: `resize-design` for each shape, `export-design` to PDF or PNG, then a Buffer post saved as a draft (`create_post` with `saveToDraft` true; without it Buffer adds the post to the queue and publishes it), or a file in his Drive.
+- Finish and deliver: `resize-design` for each shape, `export-design` to PDF or PNG, then a Buffer post saved as a draft (`create_post` with `saveToDraft` true; without it Buffer adds the post to the queue and publishes it, which waits for his yes), or a file in his Drive.
 - Unproven: whether Buffer's `upload_asset` accepts Canva's export link; its schema refuses a temporary host.
 
 ### Music cut to the piece (Epidemic Sound, within its placement)
 
-- Cut to length: `SearchRecordings`, then `EditRecording` with the target length in milliseconds (five minutes at most) and a required passage pinned at an offset, so the peak lands on the reveal; `PollEditRecordingJob`, then `DownloadRecordingEdit`.
+- Cut to length: `SearchRecordings`, then `EditRecording` with the target length in milliseconds (five minutes at most) and a required passage pinned at an offset, so the peak lands on the reveal; `PollEditRecordingJob`, then `DownloadRecordingEdit`. The schema does not say whether an edit is charged, so its price is unknown and it waits for his yes until one has been measured.
 - Step back under speech: `CreateAdaptStyleDraft` can redraw a track's energy over time. The curve is drawn in the original track's own time, and finalising a restyle spends restyle credits and is his yes.
-- These are two separate jobs on the same catalogue track, and neither takes the other's output: `EditRecording` refuses a restyled version. Doing both on one piece, joined with `CreateComposeDraft`, is unproven.
+- These are two separate jobs on the same catalogue track, and neither takes the other's output: the edit refuses a restyled version. Doing both on one piece, joined with `CreateComposeDraft`, is unproven.
 
 ### Motion built in code
 
-- Higgsfield `sandbox_exec` with the `video-editing` preset instructions (`get_preset_instructions`) renders a scripted timeline to MP4 without calling a generator; 21st Dev `create` with type video builds an editable video from blocks, and its `more` tool reaches a PNG of one frame (a small hourly budget) and the MP4 export (plan quota, cost not yet read); a Codex card is the route when the build belongs on his computer.
-- Background pictures for it: `generate_image`, layer separation into transparent layers, and the vector models that return SVG.
+- Higgsfield `sandbox_exec` with the `video-editing` preset instructions (`get_preset_instructions`) renders a scripted timeline to MP4 without calling a generator; a Codex card is the route when the build belongs on his computer.
+- 21st Dev `create` with type video builds an editable video from blocks at no cost; with type component it spends AI credits, and with share set to link anyone who has the link can open the result, and each of those waits for his yes.
+- Its `more` tool reaches a PNG of one frame (a small hourly budget) and the MP4 export (plan quota, cost not yet read). The same tool publishes to his public profile. An export or a publish waits for his yes.
+- Background pictures for it: `generate_image`, layer separation into transparent layers, and the vector models that return SVG. Each of these is paid from credits and waits for his yes.
 
 ### Free 3D scenes before paid motion (Higgsfield)
 
@@ -80,7 +82,7 @@ Operation names are as the schemas gave them on 26 December 2026.
 
 ### A voice agent that answers people who come to it (ElevenLabs agents)
 
-- Knowledge: `agents_create_kb_crawl` or `agents_create_kb_text`. Agent: `agents_generate`. Before anyone meets it: `agents_create_test` and `agents_create_simulation_test`, then `agents_run_tests`. Where people find it: `agents_get_link` or `agents_get_widget`.
+- Knowledge: `agents_create_kb_crawl` or `agents_create_kb_text`. Agent: `agents_create` with the words written by hand, or `agents_generate`, where a model writes them; its schema does not say what that costs, so it waits for his yes. Before anyone meets it: `agents_create_test` and `agents_create_simulation_test` write the tests, and `agents_run_tests` runs them, which is charged for each simulated conversation and waits for his yes. Where people find it: `agents_get_link` or `agents_get_widget`.
 - Inbound only. `agents_outbound_call` and `agents_submit_batch_call` are outside his rules on contacting people. Live traffic, private text loaded as knowledge and his cloned voice each fall under the contract's Authority rules.
 - **Run on 26 December 2026, as far as the link, with no person on a call yet.** An interviewer was created with its words written by hand (`agents_create`, a stock voice from `creative_list_voices`), given an end-call tool, a guard, the answers to collect, a time limit and privacy settings (the `agents_update_` family), and tested by simulated callers (`agents_create_simulation_test`, `agents_run_tests`, `agents_get_test_run_summary`, `agents_get_test_result`). It took four rounds by the platform's own judge: none of one, then four of six, then eight of eight, then seven of seven. Twenty-two simulated conversations used 11,517 credits, read as the change in the account's balance. What the runs taught:
   - A new agent ran on a language model nobody had chosen. Set the agent's model, the guard's model and the analysis model on purpose: each one is a provider that reads the caller's words.
@@ -99,13 +101,13 @@ Operation names are as the schemas gave them on 26 December 2026.
 ### Evidence before words
 
 - `find_research` first. Then Search Console reads that use no credits, and the gateway's free reads where the connection is granted them.
-- Podchaser's spoken-word search and audience filters (`search_transcripts`, `search_podcasts`) are reserved by his rulings of 18 November 2026 for the engines its placement names. Any other session hands the question to the engine that owns it.
+- Podchaser's spoken-word search and audience filters (`search_transcripts`, `search_podcasts`) draw on Podchaser's allowance and are reserved by his rulings of 18 November 2026 for the engines its placement names. Any other session hands the question to the engine that owns it, or waits for his yes.
 - An Apify actor is a paid run. A growth engine runs it inside its own ceiling, and any other session needs his approval first. Use one priced per event or per result with its cap set (`maxTotalChargeUsd` or `maxItems`; each is ignored on any other pricing, so read the pricing in `fetch-actor-details` and bound the work in the actor's own input).
 - File what was found with `add_piece_material` (kind research) and cite it by id.
 
 ### Tracked delivery to one person
 
-- `make_send_link` for the file, then the email on the route Control Center's send-links document names, his approval of the exact words, and `read_send_link` for the opens. The Claude Gmail connector rewrites every link it writes into a draft as a redirect that shows a warning page after about a day (tested 13 and 14 November 2026), so a draft made with it spoils the link.
+- `make_send_link` for the file, then the email on the route Control Center's send-links document names, which waits for his yes to the exact words, and `read_send_link` for the opens. The Claude Gmail connector rewrites every link it writes into a draft as a redirect that shows a warning page after about a day (tested 13 and 14 November 2026), so a draft made with it spoils the link.
 - Limits: a file in his Drive of up to 25 MB, for one person who is a contact on record. A larger finished object can go only from the two content libraries the tool names, so a larger file for any other venture has no tracked route yet.
 
 ## Handoffs nobody has shown working

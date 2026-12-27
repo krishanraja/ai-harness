@@ -773,6 +773,51 @@ function Apply-SurfacePlan {
     return Get-Item -LiteralPath $recordPath
 }
 
+# Claude Code reads saved workflows from .claude\workflows beside .claude\skills,
+# in every project (code.claude.com/docs/en/workflows, read 2026-12-27). The
+# compose command ships inside the tool-router skill, so once that skill has
+# passed parity its one file is copied there and /compose works everywhere on
+# this PC. Only a file that begins with our own first line is ever replaced: a
+# workflow of the same name that someone else wrote stays, and the record says
+# so. The skills are already installed and measured by now, so nothing here may
+# stop the run; a failure is recorded against the surface instead.
+function Install-ComposeWorkflow {
+    param([Parameter(Mandatory = $true)]$Surface, [switch]$CheckOnly)
+
+    if ($Surface.Client -cne 'claude') { return $null }
+    try {
+        $source = Join-Path $Surface.SkillsRoot 'tool-router\scripts\compose.workflow.js'
+        if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { return 'not-in-release' }
+        $marker = '// Compose (krishanraja/ai-harness, skills/tool-router/scripts/compose.workflow.js)'
+        $payload = [IO.File]::ReadAllBytes($source)
+        if (([Text.Encoding]::UTF8.GetString($payload) -split '\r?\n', 2)[0] -cne $marker) { return 'source-not-recognised' }
+
+        $directory = Join-Path (Split-Path -Parent $Surface.SkillsRoot) 'workflows'
+        $target = Join-Path $directory 'compose.js'
+        foreach ($path in @($directory, $target)) {
+            $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
+            if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return 'kept-a-link' }
+        }
+        if (Test-Path -LiteralPath $target) {
+            if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { return 'kept-another-file' }
+            if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ceq (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash) { return 'current' }
+            if (([IO.File]::ReadAllText($target) -split '\r?\n', 2)[0] -cne $marker) { return 'kept-another-file' }
+        }
+        if ($CheckOnly) { return 'missing-or-old' }
+
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        $staged = Join-Path $directory ".compose-$([guid]::NewGuid().ToString('N')).tmp"
+        try {
+            [IO.File]::WriteAllBytes($staged, $payload)
+            [IO.File]::Move($staged, $target, $true)
+        }
+        finally { if (Test-Path -LiteralPath $staged) { Remove-Item -LiteralPath $staged -Force } }
+        return 'installed'
+    }
+    # A .NET call that throws arrives wrapped in PowerShell's own exception, which says nothing about the cause.
+    catch { return "failed: $($_.Exception.GetBaseException().GetType().Name)" }
+}
+
 function Test-ReleaseAssets {
     param(
         [Parameter(Mandatory = $true)]$Release,
@@ -1794,6 +1839,43 @@ if ($SelfTest) {
             throw 'Surface-guard self-test: parity must measure manifest skills only, never a registered candidate.'
         }
 
+        # The compose command: installed beside the skills for Claude only, brought
+        # level when it is ours and old, and never written over anyone else's file.
+        $composeSurface = & $newGuardSurface 'claude-code-user' 'claude' @()
+        $composeTarget = Join-Path (Split-Path -Parent $composeSurface.SkillsRoot) 'workflows\compose.js'
+        $expectCompose = {
+            param([string]$Expected, [string]$Why, [switch]$CheckOnly, $Surface = $composeSurface)
+            $got = Install-ComposeWorkflow -Surface $Surface -CheckOnly:$CheckOnly
+            if ($got -cne $Expected) { throw "Compose-command self-test: $Why must answer '$Expected'; got '$got'." }
+        }
+        & $expectCompose 'not-in-release' 'a release without the file'
+        $composeSource = Join-Path $composeSurface.SkillsRoot 'tool-router\scripts\compose.workflow.js'
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $composeSource) | Out-Null
+        [IO.File]::WriteAllText($composeSource, "// something else`n")
+        & $expectCompose 'source-not-recognised' 'a file without our first line'
+        Copy-Item -LiteralPath (Join-Path $RepositoryRoot 'skills\tool-router\scripts\compose.workflow.js') -Destination $composeSource -Force
+        & $expectCompose 'missing-or-old' 'a check before the install' -CheckOnly
+        if (Test-Path -LiteralPath (Split-Path -Parent $composeTarget)) { throw 'Compose-command self-test: a check wrote to the PC.' }
+        & $expectCompose 'installed' 'the first install'
+        & $expectCompose 'current' 'the second run'
+        if ((Get-FileHash -LiteralPath $composeTarget).Hash -cne (Get-FileHash -LiteralPath $composeSource).Hash) { throw 'Compose-command self-test: the installed file differs from the skill.' }
+        [IO.File]::AppendAllText($composeSource, "// a newer release`n")
+        & $expectCompose 'missing-or-old' 'an older copy of ours' -CheckOnly
+        & $expectCompose 'installed' 'an older copy of ours'
+        if (-not [IO.File]::ReadAllText($composeTarget).EndsWith("// a newer release`n")) { throw 'Compose-command self-test: the older copy stayed.' }
+        [IO.File]::WriteAllText($composeTarget, "// his own workflow`n")
+        & $expectCompose 'kept-another-file' 'a workflow somebody else wrote'
+        if ([IO.File]::ReadAllText($composeTarget) -cne "// his own workflow`n") { throw 'Compose-command self-test: another file was replaced.' }
+        if (@(Get-ChildItem -LiteralPath (Split-Path -Parent $composeTarget) -Force).Count -ne 1) { throw 'Compose-command self-test: a temporary file was left behind.' }
+        Remove-Item -LiteralPath (Split-Path -Parent $composeTarget) -Recurse -Force
+        [IO.File]::WriteAllText((Split-Path -Parent $composeTarget), 'a file where the folder goes')
+        $got = Install-ComposeWorkflow -Surface $composeSurface
+        if ($got -cnotlike 'failed: *' -or $got -clike '*MethodInvocationException*' -or $got -clike '*RuntimeException*') { throw "Compose-command self-test: a failure must name its cause; got '$got'." }
+        Remove-Item -LiteralPath (Split-Path -Parent $composeTarget) -Force
+        & $expectCompose 'installed' 'the run after a failure'
+        $composeSurface.Client = 'codex'
+        if ($null -ne (Install-ComposeWorkflow -Surface $composeSurface)) { throw 'Compose-command self-test: only Claude Code reads saved workflows.' }
+
         & $expectRefusal (& $newGuardSurface 'claude-code-user' 'claude' @('private-folder')) 'private-folder' 'nothing registers it'
         & $expectRefusal (& $newGuardSurface 'codex-current' 'codex' @('.trash')) '.trash' 'the trash allowance belongs to the Claude client only'
         & $expectRefusal (& $newGuardSurface 'codex-surface-07a67cda9f99' 'codex' @('tool-router')) 'tool-router' 'its record does not request this surface'
@@ -1821,7 +1903,7 @@ if ($SelfTest) {
     if ($LASTEXITCODE -ne 0 -or ($closeoutVerdict -join '') -ne '[true,false]') {
         throw "Evidence-commit closeout self-test: scripts/closeout/check.mjs returned '$($closeoutVerdict -join '')', expected [true,false]."
     }
-    Write-Output 'HARNESS SYNC EVIDENCE SELF-TEST PASSED: repeated attempts are flat snapshots with no self-reference; the surface guard accepts client trash and registered candidates and refuses the rest; evidence commits pass closeout.'
+    Write-Output 'HARNESS SYNC EVIDENCE SELF-TEST PASSED: repeated attempts are flat snapshots with no self-reference; the surface guard accepts client trash and registered candidates and refuses the rest; the compose command installs once and never replaces another file; evidence commits pass closeout.'
     exit 0
 }
 
@@ -1950,6 +2032,9 @@ try {
                     id = $surface.Id
                     client = $surface.Client
                     install = 'not-required'
+                    # Its source is a skill just proved to match the release, so a copy that failed or went
+                    # missing is put right on the next run and does not wait for another release.
+                    compose_command = Install-ComposeWorkflow -Surface $surface -CheckOnly:$drifted
                     parity = $parity
                     verified = -not $drifted
                 })
@@ -2047,6 +2132,7 @@ try {
             continue
         }
         Assert-DeploymentIdentity $recordFile $surface $manifest $approval.manifest_sha256
+        $surfaceRecord.compose_command = Install-ComposeWorkflow -Surface $surface -CheckOnly:($CanaryOnly -or $ResumeVerificationFrom)
         if (-not ($CanaryOnly -or $NoPullRequest)) {
             $surfaceRecord.deployment_record = Copy-DeploymentEvidence -Record $recordFile -ReleaseId $releaseId -SurfaceId $surface.Id
         }
