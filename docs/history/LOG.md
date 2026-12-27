@@ -5,6 +5,78 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-26
+
+- rolled from NOW.md: A ruling line on a commit can now be checked against the session it came from. `node scripts/ruling-check.mjs --owed` lists the lines nobody has checked and the sessions to open, and `--record` adds the readings of a different session to `state/ruling-attestations.jsonl`, without any of Krish's words. The judge panel's report says beside each ruling whether it was matched, not found, not checked yet or cannot be checked from the cloud, and a line that was not found overrules nothing. A line nobody has checked yet still overrules, so a change does not wait for the check. An independent review then found ways to get a false reading believed. Rows are now held against git, a commit that names two sessions is not checkable, and a line that was turned round says so. A forger can still leave the session's name off the commit or write a false row under another session's name, and the guide lists these. The record is empty, because no session has made a reading yet, and no scheduled task has been created.
+
+- rolled from NOW.md: The judge panel, which is the set of model reviews a pull request passes before it merges here, now reads the code of a fix that internal-auditor opens in this repository. A fixed check looks first at which files the fix changes and refuses the contracts, the skills, the brain, workflows, the North Star, proposals, release records, migrations, secrets, a fix with no test, the removal of any file, a pull request not aimed at main and any change to the panel, the merge program, what they load and the tests that hold them. The panel then reads the change with criteria written for code (`brain/benches/code-fix.yaml`), and `scripts/merge-bot-prs.mjs` repeats the file check before it merges. No ruling line clears a finding on such a fix, because its commits are all written by the fixer. This has been tested with invented answers in place of the model and GitHub, and no real fix has gone through it yet.
+
+- rolled from NOW.md: Krish's goals file now gives 31 January 2027, in all three places, as the date by which AI assistants should name Mindmake or one of its products first on half of the buyer questions checked. It said 25 January. He moved that deadline on 26 December 2026.
+
+- rolled from NOW.md: The weekly review of this repository may now use two of its six suggestions, instead of one, for trimming the text that every AI session loads first. Krish accepted this on 26 December 2026. It trims nothing by itself.
+
+- rolled from NOW.md: A growth engine now has one clear rule for when it must say that its number is old: after 7 days, or after a longer limit, never above 15 days, that it writes down with its reason when its number takes longer than a week to measure. The engine that measures how often AI assistants cite Krish's sites reads its number once a fortnight and uses 15 days. The urgency levels are unchanged.
+
+- rolled from NOW.md: The skill that chooses tools now plans one chain of tools for anything a session makes or delivers, on Krish's words of 26 December 2026, and keeps the one tool that fits for a lookup, a single part or a quick job. A reference holds eleven chain shapes with real operation names. Two of them were run from end to end the same day, on his yes: a 57-second captioned clip cut from one of his own recordings, handed to him as a file, and a voice interviewer for the first CTRL Sprint leader, tested through 22 simulated conversations and ready for him to try on one spoken call. Each of those two shapes says what the run measured and taught. Thirteen new written cases are in the form the judging scripts read. A saved workflow named compose was started once on a real outcome and is not yet proven. This moves no number: the count of repeated corrections is still not measured.
+
+- rolled from NOW.md: A script, `node scripts/session-sample.mjs`, now enforces the terms of the weekly count of corrections that no tool recorded. It keeps only sessions on his work repositories, refuses any field that could hold his exact words, refuses a lesson with a quotation, a full name or an amount of money, counts a correction filed as another kind of record apart from a missing one, refuses to write inside a repository, and always says how many sessions were offered, examined and dropped. It has been tested on invented sessions only, and no scheduled task has been created. The judge panel still does not read a change that touches only `scripts/`, because the judge job in `.github/workflows/harness-steward.yml` starts the panel only for `contract/`, `skills/` and `brain/`, so internal-auditor still opens no code fix here. Until the panel reads such a fix, `scripts/merge-bot-prs.mjs` holds every branch that starts with `auditor/fix-`, whatever its checks say. The table of what is built in `contract/closing-the-loops.md` now carries dates and a history, and a test (`scripts/test-loops-state.mjs`) fails when a row this repository can check stops being true. The judge panel blocked four readings of that file, and the two points that were not about wording went to Krish, who answered them on 26 December 2026: his own recorded request counts as the asker, and a session records his choice word for word on the change while the check on such lines is built next. The clearer wording of the two exceptions is therefore in, with his choices on the commit.
+
+- rolled from NOW.md: The text every session loads first now tells a session what to do when the tool for reporting its work to Control Center is missing: say so in one line at the end of its reply, and carry on. The list of tools in that text no longer names Muse, which cannot be connected, and it names Antigravity beside Gemini.
+
+- rolled from NOW.md: A command, `node scripts/recall.mjs`, now searches what Krish has already ruled, corrected and decided. In 62 of 81 hand-labelled cases it found an earlier correction on the same theme, where the present word matching found none. The ledger no longer counts one ruling twice when a commit trailer is joined to it, and the weekly review no longer reopens a change request that was closed without merging. The weekly brief holds a refused request too, until the evidence behind it has doubled.
+
+- rolled from NOW.md: On 26 December 2026 Krish chose to have seven parts built that close the learning loops in his AI system, and made three standing choices: his exact words may be kept privately and shown back to his own sessions, a guess of his answer may be sealed and scored, and internal-auditor may repair this repository through its own review panel. The terms are in `contract/closing-the-loops.md`. Nothing is switched on by this change.
+
+- rolled from NOW.md: Two shared rules added on 26 December can now be found from the older text beside them: the opening line of every growth engine report points to the rule about old readings, and the tool-router skill page points to the list of outside tools already reviewed.
+
+- rolled from NOW.md: A dated list of the outside tools already reviewed now exists, with each verdict and where the review lives, and the routing text every session loads first points to it.
+
+- rolled from NOW.md: Krish ruled on 26 December 2026 that a new capability or invention he asks for is built at full size. Another session merged the main line the same day ("Never tell him to stop building"). This change adds what that one did not reach: the smallest-move rule in the principles skill and in strategy-brief no longer sizes what he asks for, and his profile says how Rule 6 reads beside it, with three new test cases. No approval rule changed.
+
+- rolled from NOW.md: Krish chose on 26 December 2026 to wait before admitting the revenue desk skill, which finds where a venture's money is stuck, until its first fourteen-day test has been scored. Until then it stays a switched-off candidate, and no growth engine may use it.
+
+- rolled from NOW.md: The contracts now say what every growth engine must do in two places: put a forecast beside its number, and start its opening line with the age when the reading is old. All six growth engines now carry both in their code. No live report carrying either has been checked yet.
+
+- rolled from NOW.md: Krish ruled on 26 December 2026 that one approval of a day's exact batch releases every post, pitch from Jonny's box and cold email in it, each with a receipt, and never one to anyone inside his own network. The rule is in the operating contract, the routing contract and the paragraph every repository carries.
+
+- rolled from NOW.md: The revenue desk skill, which finds where a venture's money is stuck, has been tested and corrected but is still a candidate, so get_skill does not serve it. It chose the right requests in all 33 routing cases and passed 26 of 27 behaviour cases, against 9 of 27 with no skill.
+
+- rolled from NOW.md: The standing rules that told sessions to stop, pause or shrink building are gone, and so is the return protocol, on what Krish typed on 26 December 2026. A number that is behind still goes first in every session; nothing else is paused for it.
+
+- rolled from NOW.md: skills/tool-router/SKILL.md, skills/tool-router/references/compositions.md, skills/tool-router/references/connector-write-limits.md and public-read-routes.md (re-checked against the live tools; eight statements corrected, with a table of what the file said before), evals/tool-router-behavior-cases.jsonl, evals/tool-router-trigger-cases.jsonl, adapters/cloud/account-routing.md, scripts/test-account-sync.mjs, scripts/test-skill-optimiser.mjs and scripts/skill-optimiser.mjs (the thin-suite tests use a fixture), docs/harness/skill-optimiser.md, .claude/workflows/compose.js, docs/proposals/2026-12-26-compose-tools-into-one-piece.md, brain/rules.yaml.
+
+- rolled from NOW.md: The weekly review had opened one change request four times since 2 November because it kept no memory of its own requests, and the word matching that counts repeated corrections found none of the 81 labelled repeats.
+
+- rolled from NOW.md: A read-only study found that this repository records his rulings within a day and ships a rule in minutes, and that no test shows a tool obeyed any ruling. The detector of repeated corrections found none where a hand reading found 92 of 241 (Rulings, Krish, 2026-12-26; docs/proposals/2026-12-26-closing-the-loops.md).
+
+- rolled from NOW.md: A session planned those three abilities as small on purpose, citing the smallest-move rule and Rule 6, and he corrected it (Ruling, Krish, 2026-12-26: "Don't make it small on purpose."). He gave the same correction to a second session that day.
+
+- rolled from NOW.md: contract/north-star-metric.md (two rows and a note), contract/krish-operating-contract.md (one sentence), skills/krish-principles/SKILL.md (one line, and section 5.5 removed), brain/rules.yaml, docs/proposals/2026-12-26-no-blanket-stop-building.md.
+
+## 2026-12-25
+
+- rolled from NOW.md: Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries.
+
+- rolled from NOW.md: The weekly question about a number that needs a new route now asks Krish for a new plan only, and the target keeps its size (contract/north-star-metric.md; Ruling, Krish, 2026-12-25: "Keep it, new date").
+
+- rolled from NOW.md: Krish answered nineteen questions on 25 December 2026 about the whole picture. The goals carry his own sizes and one line at the top, his name leads beside Mindmake, and a number that misses its date keeps its size and moves 13 weeks on.
+
+- rolled from NOW.md: The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged.
+
+- rolled from NOW.md: the rules now say what sits above every North Star (his Ikigai, then his goals) and what sits below it. Heartside, Full Time, Legibility and Pulse run on their own and are off the order that decides what is pushed to Krish. No number, target or date changed.
+
+- rolled from NOW.md: The words shown beside a North Star number now say how far there is to go and what comes next, and the old names for being off pace are retired; no level, number, target or date changed.
+
+- rolled from NOW.md: Every tool now starts from the first rule, that Krish can build anything he decides to build. It is a new section at the top of who-krish-is.md and one sentence in the paragraph every synced repository carries. No authority, number or decision rule changed.
+
+- rolled from NOW.md: a skill optimiser is built, reviewed once and has never called a model. `scripts/skill-optimiser.mjs` puts one skill's behaviour cases into fixed splits by a hash of each case's id, lets GEPA propose an edit, and accepts it only when it beats the current text on held-out cases in every pairing of two runs of each; otherwise it says not proven. Review found two blockers, both closed: one comparison could accept on a judge's good run, and GEPA's model command could start with no flag and no cap. SkillOpt's trainer is now refused because it has no dollar cap. It never edits `skills/`, no workflow runs it, and its costs are unknown. It moves nothing on the North Star number, which is still unmeasured; the miner remains the first job.
+
+- rolled from NOW.md: a target that does not match what is counted is still brought to him, as that mismatch and with its reason. The proposal page is docs/proposals/2026-12-25-a-new-plan-never-another-target.md.
+
+## 2026-12-24
+
+- rolled from NOW.md: `docs/QUALITY_MANUAL.md` gives each live part of the harness its bar, check, judge and last result, and the README lists every current document. Every pull request now fails when a skill has fewer cases than the quality standard asks for, or when the manual names a command that has moved. A pull request that changes a skill and no case is named in its summary and still passes.
+
 ## 2026-12-23
 
 - rolled from NOW.md: The Codex post-fix route now calls for verification-loop. On v2026.12.12.2 it matched once in three attempts. A fresh client result is still needed. The miner remains blocked and the week of 14 December is unmeasured. (2026-12-23)
