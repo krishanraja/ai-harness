@@ -27,7 +27,8 @@
       },
       {
         "note": "The header and the footer.",
-        "from": [{ "css": "src/styles.css", "want": "\\.(site-(bar|brand|nav|account|account-outline|footer)|public-header-(shell|desktop)|footer-(grid|brand|list))\\b", "drop": "account-bar|account-shell|#site-menu|site-bar-account" }]
+        "from": [{ "css": "src/styles.css", "want": "(\\.(site-(bar|bar-account|brand|nav|account|account-outline|footer)|public-header-(shell|desktop)|public-menu-toggle|footer-(grid|brand|list))\\b|#site-menu)", "drop": "account-bar(?!-)|account-shell" }],
+        "as": [["#site-menu", ".lg-menu"]]
       },
       {
         "note": "The check: the field joined to its button, and the result.",

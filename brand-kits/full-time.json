@@ -2105,10 +2105,10 @@
       "name": "morning-card-1080x1350",
       "file": {
         "drop": "morning-card-1080x1350.png",
-        "sha256": "526e3542bfe1022e9265d3f7912e73b7e959417e5e7b29652494afd481bbd4e1",
-        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+        "sha256": "bf7354d29316752a1ada5fcf3768bb4231cb3690a6d3f2f9cc70c8e2f82591b1",
+        "origin": "The approved morning card, revision 3, drawn again on 27 December 2026 by this kit’s own maker page, with the day after the match and the score as the website writes them"
       },
-      "where": "A tall post on the morning after a match",
+      "where": "A tall post on the morning after a match. The approved design, drawn again with the right day",
       "status": "approved",
       "maker": "Full Time’s own drawing code, for its approved social pictures",
       "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
@@ -2526,8 +2526,7 @@
     ]
   },
   "maker": {
-    "title": "A picture of a match",
-    "replaces": ["full-time-morning-card-1080x1350.pptx", "full-time-clip-opening-1080x1920.pptx"]
+    "title": "A picture of a match"
   },
   "templates": [
     {
@@ -2713,7 +2712,7 @@
     "The website adds a light grain over each cover on screen. The cover files here are flat.",
     "The club colours are public facts about the clubs, kept in the product’s own list. The board darkens some of them so that a name on them can be read.",
     "The mark and its disc are vectors, taken from the website’s own master drawing. The name exists only as a picture.",
-    "The approved social pictures are finished, and no word in them is changed. They differ from the website in two small ways. They write a score with a longer dash, where the website uses a hyphen. They write two clubs in full, Manchester City and Nottingham Forest, where the website writes Man City and Nott’m Forest. In anything new, write it as the website does.",
+    "The approved social pictures are finished, and no word in them is changed, with one exception. The morning card was drawn again on 27 December 2026, because the first one gave the day of the match as the morning after it. The others differ from the website in two small ways. They write a score with a longer dash, where the website uses a hyphen. They write two clubs in full, Manchester City and Nottingham Forest, where the website writes Man City and Nott’m Forest. Anything new is written as the website writes it, and the maker page does that by itself.",
     "The line on the clip guide that says “platform UI” means the buttons and captions an app lays over a clip.",
     "On a phone the heading “This match’s AI Pundit” is 23.8 pixels and not 27, because the website makes that longer line smaller until it fits."
   ],

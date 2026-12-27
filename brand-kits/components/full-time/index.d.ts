@@ -147,7 +147,8 @@ export function Notice(props: NoticeProps): JSX.Element;
 
 /** The places in Full Time, along the foot of a phone. */
 export interface TabBarProps {
-  tabs?: [name: string, href: string][];
+  /** Each place is its name and its address, or what it does when it is pressed. */
+  tabs?: [name: string, to: string | (() => void)][];
   current?: string;
   onPick?: (name: string, event: React.MouseEvent) => void;
 }

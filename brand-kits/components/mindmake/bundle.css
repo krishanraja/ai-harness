@@ -12,6 +12,8 @@
 @font-face{font-family:"Newsreader Variable";src:url("../fonts/web/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo Variable";src:url("../fonts/web/archivo-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
+/* The site has no sentence on its cream sheet, so its own rule leaves one in cream there. This is the site's own quiet ink for paper. */
+.mm-homepage-release .hs-traps .hs-lede{color:var(--hs-paper-ink-2)}
 /* What the site's own reset gives every page, so a piece keeps its size and its letters on a page that has none. Any rule of the page wins over the type. */
 *,*::before,*::after{box-sizing:border-box}
 :where(body){margin:0;background:var(--mm-bg);color:var(--mm-fg);font:400 17px/1.5 var(--font-serif);-webkit-font-smoothing:antialiased}

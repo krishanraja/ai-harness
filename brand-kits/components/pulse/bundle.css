@@ -46,6 +46,11 @@
 .pl-mark-note{padding:2px 4px;background:var(--paper)}
 .pu-scale.pl-plot{margin-top:0}.pu-scale .pl-field{border-bottom:2px solid var(--ink)}
 .pu-alone .pl-row{grid-template-columns:0 minmax(0,1fr);column-gap:0}
+/* Two buttons side by side, or one under the other on a phone. A space of your own wins over it. */
+:where(.pl-btn:has(+ .pl-btn)){margin-right:24px}
+@media (max-width:600px){:where(.pl-btn:has(+ .pl-btn)){margin-right:0;margin-bottom:24px}}
+/* A view that goes to an address looks like one that acts, on a page with class="pl-root" round it and on one without. */
+:where(.pl-top,.pl-thumb,.pl-foot) a{color:inherit}.pl-foot button{text-decoration:underline;text-underline-offset:auto}.pl-thumb a,.pl-views a{text-decoration:none}
 .pl-btn.is-pointed{background:var(--ink-lift);border-color:var(--ink-lift)}
 .pl-btn-line.is-pointed{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pl-btn-reverse.is-pointed{background:var(--tone);border-color:var(--tone)}

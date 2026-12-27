@@ -49,10 +49,17 @@
 /* The space between one piece and the next, and between two paragraphs. A rule of your own wins over it. */
 :where(* + .lg-piece,.lg-piece + *){margin-top:var(--block-space)}
 :where(p + p,p + .lg-button,.lg-error + *){margin-top:.75rem}
+/* The space the site leaves between the barcode at the top of a page and its headline. A band under it brings its own. */
+:where(.barcode-hero:not(:last-child):not(:has(+ .band))){margin-bottom:1.625rem}
+@media (min-width:701px){:where(.barcode-hero:not(:last-child):not(:has(+ .band))){margin-bottom:2.875rem}}
+/* A link that does something instead of going somewhere is a button, and looks like the link it stands beside. */
+.lg-go{cursor:pointer}.site-nav>.lg-go:not(.site-account){font-weight:600;text-decoration-line:underline;text-align:left}
+.public-header-desktop>.lg-go:not(.site-account){display:inline-flex;align-items:center;min-width:1.5rem;min-height:2.75rem}
+.site-footer .lg-go{text-decoration-line:underline;text-align:left}
 /* The button joined to a field keeps the field’s own height. */
 .check-joined .lg-button--large{padding-block:.5rem}
 /* On a phone a link in the footer is as tall as a finger, as on the site. */
-@media (pointer:coarse),(width <= 48rem){.site-footer li>a{display:inline-block;min-width:min(100%,2.75rem);min-height:2.75rem;padding-block:.5rem}}
+@media (pointer:coarse),(width <= 48rem){.site-footer li>:is(a,button){display:inline-block;min-width:min(100%,2.75rem);min-height:2.75rem;padding-block:.5rem}}
 /* The space the site leaves under a headline. A rule of your own wins over it. */
 :where(.lg-headline:not(:last-child)){margin-bottom:max(var(--headline-space),.36em)}
 :where(.lg-headline.check-intro:not(:last-child)){margin-bottom:max(var(--headline-space),min(2.6vw,48px))}

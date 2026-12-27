@@ -1,4 +1,4 @@
-<!-- @dsCard group="Foundations" height=810 subtitle="Three sizes, wiped in once by a bar" -->
+<!-- @dsCard group="Foundations" height=1526 subtitle="Five sizes, wiped in once by a bar" -->
 <style>
 .b{padding:36px 32px 24px}.b .again{margin-top:20px}.three .h-h1{max-width:5em}.sky{background:var(--sky);--sweep:var(--white)}.ink{background:var(--ink);color:var(--white)}.home{background:none}
 .n{margin-top:18px!important;font-size:17px}@media(max-width:700px){.b{padding:28px 16px 20px}}
@@ -16,5 +16,7 @@ function Band({ ground, size, text, note }) {
 ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null,
   h("div", { className: "three" }, h(Band, { ground: "sky", size: "hero", text: "Your AI Chief of Staff.", note: "hero, in three short lines on sky, where the bar is white. It opens the homepage." })),
   h(Band, { ground: "white", size: "section", text: "Your choice of engagement.", note: "section, on white, where the bar is sky" }),
+  h(Band, { ground: "sky", size: "profile-title", text: "AI keynote speaker for leaders.", note: "profile-title, once, at the top of any page that is not the homepage" }),
+  h(Band, { ground: "white", size: "profile-section", text: "Talks for your audience", note: "profile-section, every other heading on that page" }),
   h(Band, { ground: "sky", size: "ask", text: "Get in touch.", note: "ask, once, over the way to write to him at the foot of the homepage" })));
 </script>

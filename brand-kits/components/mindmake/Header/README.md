@@ -4,7 +4,7 @@ The masthead: the logo, the way to the AI brain, and the toolkit. It is on every
 
 ```jsx
 <Header />
-<Header action="start" onStart={open} />
+<Header action="start" onStart={startTheBrief} />
 ```
 
 - 66px tall, or 64px on a phone, near-black and slightly see-through, with a mint line under it.

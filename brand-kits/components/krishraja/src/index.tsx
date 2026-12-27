@@ -34,12 +34,12 @@ export function Button({ disabled, ...rest }: ButtonProps) {
 }
 export const Link = TextLink;
 
-const SIZE = { hero: 'h-h1', ask: 'h-ask', section: 'h-h2' } as const;
+const SIZE = { hero: 'h-h1', ask: 'h-ask', section: 'h-h2', 'profile-title': 'kr-title', 'profile-section': 'kr-section-head' } as const;
 /** The site's title. It is wiped in once, the first time it is seen. */
 export function Headline({ text, size = 'section', as, still, className = '' }: { text: string; size?: keyof typeof SIZE; as?: 'h1' | 'h2' | 'p' | 'span'; still?: boolean; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const cls = (SIZE[size] + ' ' + className).trim();
-  const Tag = as ?? (size === 'hero' ? 'h1' : 'h2');
+  const Tag = as ?? (size === 'hero' || size === 'profile-title' ? 'h1' : 'h2');
   useEffect(() => {
     const title = box.current?.querySelector('.h-blk');
     if (still || !title) return;
@@ -53,18 +53,28 @@ export function Headline({ text, size = 'section', as, still, className = '' }: 
 
 type Ground = 'white' | 'sky' | 'ink' | 'mist';
 /** One band of a page. */
-export function Section({ ground = 'white', title, lead, still, children }: { ground?: Ground; title?: string; lead?: React.ReactNode; still?: boolean; children?: React.ReactNode }) {
+export function Section({ ground = 'white', size, title, lead, still, children }: { ground?: Ground; size?: 'section' | 'profile-section'; title?: string; lead?: React.ReactNode; still?: boolean; children?: React.ReactNode }) {
   const tone = ground === 'ink' ? ' h-ink h-dark' : ground === 'white' ? '' : ' h-' + ground;
   return (
     <section className={'h-sec' + tone}>
       <div className="shell">
-        {title && <div className="h-sec-head"><Headline text={title} still={still} />{lead && <p className="h-lede">{lead}</p>}</div>}
+        {title && <div className="h-sec-head"><Headline text={title} size={size} still={still} />{lead && <p className="h-lede">{lead}</p>}</div>}
         {children}
       </div>
     </section>
   );
 }
 export function InkSection(props: Omit<React.ComponentProps<typeof Section>, 'ground'>) { return <Section {...props} ground="ink" />; }
+
+/** The line of type that opens a page other than the homepage: his name, and what the page is about. */
+export function Byline({ page, home = 'https://www.krishraja.com/' }: { page: string; home?: string }) {
+  return <p className="kr-byline"><a href={home}>Krish Raja</a><span aria-hidden="true">/</span>{page}</p>;
+}
+/** The mist panel beside the talks on a profile page. */
+export function Aside({ title, children }: { title: string; children?: React.ReactNode }) {
+  const id = useId();
+  return <aside className="kr-aside" aria-labelledby={id}><h2 id={id} className="h-disp">{title}</h2>{children}</aside>;
+}
 
 /** The filters above the articles. */
 export function Tabs({ label, options, value, onChange }: { label: string; options: { id: string; label: string }[]; value: string; onChange?: (id: string) => void }) {

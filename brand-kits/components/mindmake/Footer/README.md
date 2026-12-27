@@ -1,9 +1,9 @@
 # Footer
 
-The one footer, the same on every page.
+The one footer, for every page. On the live homepage it leaves out the link to our media channel and “Start building your AI brain”.
 
 ```jsx
-<Footer onStart={open} />
+<Footer onStart={startTheBrief} />
 ```
 
 - A 3px mint line, the logo, “Keep the final say on your best work.”, and the link to our media channel.

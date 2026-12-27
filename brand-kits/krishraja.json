@@ -99,8 +99,11 @@
         "text": "On a slide 1280 wide, the logo is 160 wide at the bottom right, 64 from the right edge and 48 from the foot. A slide that shows a photograph, or his name in type, goes without it."
       },
       {
-        "by": "kit",
-        "text": "In the header of a web page, the logo is 160 wide at the top left, 48 from the left edge and 28 from the top. On a phone it is 120 wide, 16 from the left edge and 18 from the top."
+        "text": "A web page carries no logo at its top. The homepage opens straight on its headline. A profile page opens with one line of type, 17px at weight 600: “Krish Raja / Speaking”. The name in it is at 800 and leads back to the homepage.",
+        "says": {
+          "in": "src/pages/discovery.css",
+          "text": "margin-bottom: 14px; font-size: 17px; font-weight: 600;"
+        }
       }
     ],
     "colour": [
@@ -126,7 +129,7 @@
       },
       {
         "by": "kit",
-        "text": "Set the space between words in Piazzolla .06em wider, or .08em wider in the opening headline and a profile page’s title. Set letters .02em closer in the opening headline and a profile page’s title, and .008em closer in every other heading. In a design tool this is tracking: minus 20 and minus 8."
+        "text": "Set the space between words in Piazzolla .06em wider, or .08em wider in the opening headline and a profile page’s title. Set letters .02em closer in the opening headline and a profile page’s title, and .008em closer in every other heading. In a design tool this is tracking: minus 20 and minus 8. PowerPoint cannot widen a space by itself, so on a slide leave the spaces as the font has them and set the letters of a title over 52 points .01em closer. The templates do that, and what you type keeps it."
       }
     ],
     "cut": [
@@ -197,7 +200,7 @@
       },
       {
         "by": "kit",
-        "text": "One photograph to a view. A portrait or a stage picture runs to the edges and carries the cut. A square headshot is shown whole, on sky, never on white."
+        "text": "One photograph to a view. The one that opens a page runs to three edges, behind the cut, even a square headshot. Beside a choice on the homepage it is square, with no cut. On a slide it may stand whole on sky, never on white."
       },
       {
         "by": "kit",
@@ -252,7 +255,7 @@
       },
       {
         "by": "kit",
-        "text": "A page asks for one thing, with the same words on every button: “Get in touch” on the homepage, and “Ask about a keynote” on the speaker page and anything about a talk."
+        "text": "A profile page says the same on both its buttons: “Ask about a keynote” for anything about a talk, “Discuss a role or advisory brief” on the executive profile. The homepage names each step, such as “Subscribe to Make Your Mind Up”, “Book an immersion session” and “Get in touch”."
       }
     ],
     "do": [
@@ -861,7 +864,7 @@
               "scope": ".home h1",
               "prop": "font-weight"
             },
-            "usage": "The title of a talk, or of any row in a ruled list.",
+            "usage": "The title of a talk, or of any row in a ruled list. On a phone a profile page sets it at 27px.",
             "sample": {
               "in": "public/ai-keynote-speaker.md",
               "text": "The Agentic Org Chart"
@@ -961,7 +964,7 @@
               "scope": ".home",
               "prop": "font-weight"
             },
-            "usage": "The sentence under a section heading.",
+            "usage": "The sentence under “Get in touch.”, at the foot of the homepage. Beside any other section heading the sentence is 20px, and 18px on a phone.",
             "sample": {
               "in": "src/content/discovery.ts",
               "text": "I show leadership teams what I give my agents at Mindmake and which decisions I keep."
@@ -1164,7 +1167,7 @@
     },
     {
       "name": "section-space",
-      "usage": "The space above and below what a section holds.",
+      "usage": "The space above and below what a section holds. The dark band that ends a profile page has 64px, and 40px on a phone.",
       "value": {
         "css": "src/components/home/home.css",
         "scope": ".home--d .h-sec",
@@ -1495,7 +1498,7 @@
       "file": "public/favicon.ico",
       "use": "A browser tab, on every browser",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1503,7 +1506,7 @@
       "file": "public/favicon-16x16.png",
       "use": "The code of a website, and nothing else",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1511,7 +1514,7 @@
       "file": "public/favicon-32x32.png",
       "use": "The code of a website, and nothing else",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1519,7 +1522,7 @@
       "file": "public/apple-touch-icon.png",
       "use": "The home screen of an iPhone or iPad",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1527,7 +1530,7 @@
       "file": "public/icon-192.png",
       "use": "The home screen of an Android phone, and any space too small for the name",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1535,7 +1538,7 @@
       "file": "public/icon-512.png",
       "use": "An app store or a large tile",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1543,7 +1546,7 @@
       "file": "public/icon-maskable-512.png",
       "use": "Android, where the phone cuts the shape",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     }
@@ -1555,7 +1558,7 @@
       "where": "The picture beside a shared link to krishraja.com",
       "status": "live",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The card was drawn by the site's own script",
-      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished card and never the figure by itself",
+      "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished picture and never the figure by itself",
       "people": "a cartoon of Krish Raja",
       "ends": "not known"
     },
@@ -1614,7 +1617,7 @@
       "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
       "people": "Krish Raja",
       "public": "https://www.krishraja.com/executive-profile",
-      "where": "A square photograph for a speaker page or a programme, up to 800 pixels, on sky",
+      "where": "The top of the executive profile, behind the cut, or whole on sky on a slide or in a programme. Up to 800 pixels",
       "alt": "Krish Raja in a black T-shirt on a bright terrace.",
       "rights": "not confirmed"
     },
@@ -1653,6 +1656,7 @@
       "why": "Those are private. Krish chooses which may leave his own folder."
     }
   ],
+  "windows": { "profile-section": "always the same", "gutter": "48px, and more in a window wider than 1632px", "under-heading": "always the same" },
   "office": {"text": "ink", "ground": "white", "text2": "quiet", "ground2": "mist", "link": "ink", "visited": "quiet", "accents": ["sky", "ink", "quiet", "mist", "ink-hover", "white"], "words": "body", "keep": ["^Krish(\\n| )Raja$", "^krish@mindmake\\.co$", "^krishraja\\.com"]},
   "owns": false,
   "templates": [
@@ -1704,7 +1708,7 @@
   },
   "retired": [
     "The look before 25 December 2026, and the dark palette that is still in the website’s code. Nothing on the site uses it.",
-    "“Operator-advisor”, and the two older descriptions listed in POSITIONING.md."
+    "“Operator-advisor”, as a word for what he does."
   ],
   "notes": [
     "The three photographs on the site have no photographer named anywhere in the website’s files, and nothing Krish has written says who took them. They were in the kit until 27 December 2026. To bring one back, give it \"allowed\", with his exact words and the day.",
@@ -1769,7 +1773,7 @@
     },
     {
       "job": "An email signature",
-      "text": "`Email/krishraja-signature.html` (proposed)."
+      "text": "`Email/krishraja-signature.html` (proposed). Open it in a browser, select all of it, copy it, and paste it into the signature box in your mail program’s settings. The banner is a separate picture, `Email/krishraja-email-banner-1040x160.png` (proposed): insert it under the signature in the same box, 520 pixels wide, and link it to krishraja.com/ai-keynote-speaker."
     },
     {
       "job": "Colours and type sizes",

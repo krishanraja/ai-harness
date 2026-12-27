@@ -20,9 +20,12 @@ const seen = (doc, c, alt) => {
   if (/undefined|NaN/.test(text)) bad.push('the picture says undefined')
   if (c.piece === 'finding') return bad
   const dd = [...doc.querySelectorAll('dd')].map((e) => e.textContent)
+  if (v.shows && doc.querySelector('[data-field=host]').textContent !== v.shows) bad.push(`the address says ${doc.querySelector('[data-field=host]').textContent}`)
+  if (v.at && !text.includes(v.at)) bad.push(`the time is not ${v.at}`)
   if (dd[0] !== v.evidence) bad.push(`the evidence says ${dd[0]}`); if (dd[1] !== v.verdict) bad.push(`the verdict says ${dd[1]}`)
   if (!alt.includes(v.evidence)) bad.push('the words for people who cannot see it leave the evidence out')
   const code = doc.querySelector('.barcode'), says = code?.querySelector('title')?.textContent
+  if (v.shows) return says === 'Barcode that reads xn--mnchen-mbel-yfb4e.de' ? bad : [...bad, `the barcode is ${says}`]
   if (v.host.length <= 44 ? says !== `Barcode that reads ${v.host}` : code) bad.push(`the barcode is ${says}`)
   const from = parseFloat(getComputedStyle(doc.querySelector('dd')).fontSize); if (from < 28) bad.push('the text is under 28px')
   return bad
@@ -35,6 +38,8 @@ export default { maker: {
     ...LINES.flatMap((l, i) => both(`line ${i + 1}: ${l[0]}`, set('legibility.io', l), l[0].length > 100 || i < 2)),
     ...SENT.flatMap(([l, v], i) => both(`line ${i + 1} sent on: ${l}`, set('legibility.io', [`${l} (redirected to www.example-of-a-long-shop-name.co.uk)`, v]), l.length > 110)),
     ...HOSTS.flatMap((host) => both(`the address ${host}`, set(host, ['3 og: tags', FOUND], { date: '2026-09-30', time: '23:59' }), true)),
+    ...both('an address with accents', set('münchen-möbel.de', ['2 JSON-LD blocks', FOUND], { shows: 'münchen-möbel.de' }), true),
+    ...both('a time with one figure', set('legibility.io', ['2 JSON-LD blocks', FOUND], { time: '9:05', at: ', 09:05 UTC' })),
     ...['js_shell', 'no_structured_data', 'blocked', 'robots_disallowed', 'timeout', 'error', 'product'].map((kind) => ({ says: `the finding ${kind}`, piece: 'finding', set: { kind } })),
   ],
   refuse: [
@@ -50,7 +55,7 @@ export default { maker: {
     { says: 'a number for an address', piece: 'result', set: { ...real, host: '10.0.0.1' }, why: /not an IP address/ },
     { says: 'a word for an address', piece: 'result', set: { ...real, host: 'legibility' }, why: /public domain/ },
     { says: 'a check from tomorrow', piece: 'result', set: { ...real, date: '2026-12-28' }, why: /not come yet/ },
-    { says: 'a time that is not one', piece: 'result', set: { ...real, time: '25:00' }, why: /four figures/ },
+    { says: 'a time that is not one', piece: 'result', set: { ...real, time: '25:00' }, why: /as the site does/ },
     { says: 'nothing filled in', piece: 'result-wide', set: {}, why: /The address/ },
     { says: 'no finding chosen', piece: 'finding', set: {}, why: /The finding/ },
   ],

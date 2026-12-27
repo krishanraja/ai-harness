@@ -78,7 +78,7 @@ const css = (k) => `
 .four{position:absolute;left:var(--journey-edge);right:var(--journey-edge);top:234px;display:grid;grid-template-columns:repeat(4,1fr)}
 .four span{font:400 14px/1.4 var(--font-mono);color:var(--soft)}
 
-.pairs{position:absolute;left:var(--journey-edge);right:var(--journey-edge);top:356px;display:grid;grid-template-columns:repeat(5,1fr);column-gap:18px}
+.pairs{position:absolute;left:var(--journey-edge);right:var(--journey-edge);top:262px;display:grid;grid-template-columns:repeat(5,1fr);column-gap:18px}
 .pairs .eg{height:160px;padding:16px 20px 18px;border-radius:3px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between}
 .pairs .eg b{display:block;font:300 32px/1.04 var(--font-serif);letter-spacing:-.04em}
 .pairs .eg i{display:block;height:1px;margin:14px 0 12px}
@@ -86,7 +86,7 @@ const css = (k) => `
 .pairs .job{font-size:17px;line-height:1.3;margin-top:14px;min-height:44px;text-wrap:balance}
 .pairs dl{display:grid;grid-template-columns:62px 1fr;font:400 13px/1.35 var(--font-mono);row-gap:7px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .pairs dt{color:var(--soft)}.pairs dd span{display:block;color:var(--soft)}
-.rule{position:absolute;left:var(--journey-edge);top:230px;width:1090px;font-size:20px;line-height:1.45;color:var(--soft)}
+.rule{position:absolute;left:650px;top:62px;width:728px;font-size:20px;line-height:1.45;color:var(--soft)}
 .grounds{position:absolute;left:var(--journey-edge);right:var(--journey-edge);display:grid;grid-template-columns:1fr repeat(3,226px)}
 .grounds>div{padding:0 14px 0 20px;display:flex;align-items:center;min-width:0;border-bottom:1px solid var(--cell)}
 .grounds .n{padding:12px 34px 13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:172px 1fr;align-items:center;column-gap:16px}
@@ -103,7 +103,7 @@ const css = (k) => `
 .stack .t b{display:block;font:400 27px/1.1 var(--font-serif);letter-spacing:-.02em;margin-bottom:6px}
 .stack .t span{display:block;font-size:15px;line-height:1.35;text-wrap:pretty}
 .stack .t span+span{font:400 14px/1.4 var(--font-mono);margin-top:6px}
-.stack .on{position:absolute;right:var(--journey-edge);top:20px;width:810px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:26px}
+.stack .on{position:absolute;right:var(--journey-edge);top:20px;width:868px;display:grid;grid-template-columns:198px 220px 252px 132px;column-gap:22px}
 .stack .on div{border-top:3px solid currentColor;padding-top:9px}
 .stack .on p{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.stack .on b{font:400 21px/1.1 var(--font-serif);letter-spacing:-.02em}.stack .on i{font:400 13px/1 var(--font-mono)}
 .stack .on span{display:block;font-size:15px;line-height:1.3;text-wrap:pretty}.stack .on span+span{font:400 13px/1.4 var(--font-mono);margin-top:4px}
@@ -114,7 +114,7 @@ const css = (k) => `
 .aa{position:absolute;left:770px;top:22px;font:200 500px/1 var(--font-serif);letter-spacing:.02em;white-space:nowrap;color:var(--lit)}
 .set{position:absolute;left:777px;right:var(--journey-edge);top:560px;font:300 34px/1.5 var(--font-serif)}
 .set span{display:block;white-space:nowrap}
-.faces{position:absolute;left:var(--journey-edge);top:278px;width:640px}
+.faces{position:absolute;left:var(--journey-edge);top:254px;width:640px}
 .faces div{border-top:1px solid var(--line);padding:18px 0 20px}
 .faces div:last-child{border-bottom:1px solid var(--line)}
 .faces b{display:block;font-weight:400;font-size:44px;line-height:1.1;letter-spacing:-.02em}
@@ -260,19 +260,19 @@ const book = {
     const cell = (c, t) => { const v = c.themes.find((x) => x.id === t.id) ?? c.themes[0]; return `<div style="background:${k.hex('mm-bg', t.id)};color:${k.hex('mm-fg', t.id)};--cell:${line[t.id]}"><i style="background:${v.hex}"></i><span class="v"><b>${v.hex}</b><span>${v.rgb}</span></span></div>` }
     const table = (list, top, more = '') => `<div class="grounds ${more}" style="top:${top}px"><div class="n"></div>${k.themes.map((t) => `<div class="h" style="background:${k.hex('mm-bg', t.id)};color:${k.hex('mm-fg', t.id)};--cell:${line[t.id]}">${t.name}</div>`).join('')}${list.map((c) => `<div class="n"><b>${c.name}</b><span>${k.esc(c.usage)}</span></div>${k.themes.map((t) => cell(c, t)).join('')}`).join('')}</div>`
     const words = ['mm-bg', 'mm-bg2', 'mm-fg', 'mm-fg2', 'mm-muted', 'mm-rule', 'mm-seam', 'mm-amber']
-    const on = (c, color) => `<div style="color:${color}"><p><b>${c.label}</b><i>${c.name}</i></p><span>${k.esc(c.usage)}</span><span>${/line/.test(c.name) ? `${c.themes[0].hex.slice(0, 7)} at ${Math.round((parseInt(c.themes[0].hex.slice(7), 16) / 255) * 100)}%` : `${c.themes[0].hex}, ${c.themes[0].rgb}`}</span></div>`
-    const L = { 'hs-cream': 'Cream words', 'hs-mint': 'Mint', 'hs-line': 'Lines', 'hs-paper-ink': 'Ink words', 'hs-mint-d': 'Dark mint', 'hs-line-d': 'Lines' }
+    const on = (c, color) => `<div style="color:${color}"><p><b>${c.label}</b><i>${c.name}</i></p><span>${k.esc(c.usage)}</span><span>${c.themes[0].hex.length > 7 ? `${c.themes[0].hex.slice(0, 7)} at ${Math.round((parseInt(c.themes[0].hex.slice(7), 16) / 255) * 100)}%` : `${c.themes[0].hex}, ${c.themes[0].rgb}`}</span></div>`
+    const L = { 'hs-cream': 'Cream words', 'hs-mint': 'Mint', 'hs-line': 'Lines', 'hs-paper-ink': 'Ink words', 'hs-mint-d': 'Dark mint', 'hs-line-d': 'Lines', 'hs-cream-2': 'Quiet words', 'hs-paper-ink-2': 'Quiet words' }
     const flat = (n, g) => { const hex = (x) => k.hex(x), c = hex(n), a = c.length > 7 ? parseInt(c.slice(7), 16) / 255 : 1, p = (x, i) => parseInt(x.slice(1 + i * 2, 3 + i * 2), 16); return `#${[0, 1, 2].map((i) => Math.round(p(c, i) * a + p(hex(g), i) * (1 - a)).toString(16).padStart(2, '0')).join('')}` }
     const lay = (n, top, name, inside) => { const c = home[n], ink = n !== 'hs-paper' ? home['hs-cream'].themes[0].hex : home['hs-paper-ink'].themes[0].hex; return `<section style="top:${top}px;bottom:0;background:${c.themes[0].hex};color:${ink}"><div class="t"><b>${name}</b><span>${k.esc(c.usage)}</span><span>${n} ${c.themes[0].hex}, ${c.themes[0].rgb}</span></div>${inside}</section>` }
     const three = (list, dark) => `<div class="on">${list.map((x) => on({ ...home[x], label: L[x] }, home[/line/.test(x) ? (dark ? 'hs-cream' : 'hs-paper-ink') : x].themes[0].hex)).join('')}</div>`
     const work = (rows, line2, press) => `<div class="work" style="--lit:var(--hs-mint)"><div><b>${rows.replace(/\*([^*]+)\*/, (_, w) => ul(w))}</b><p>${line2}</p></div><span class="btn" style="background:var(--hs-mint);border-color:var(--hs-mint);color:var(--hs-ink)">${press}</span></div>`
     return [
       sheet('ink', 'first', 'Colour', `${title(['Two sets of colour,', 'one to a *section*.'])}<p class="rule">${k.esc(k.uses.rule.text)}</p>
-        <div class="pairs">${k.uses.jobs.map((j) => { const hex = (n) => k.hex(n, j.theme), g = hex(j.ground), l = (n) => (hex(n).length > 7 ? flat(n, j.ground) : hex(n)); return `<div><div class="eg" style="background:${g};color:${hex(j.words)};--lit:${hex(j.accent)}"><b>Own ${ul('your')} judgement.</b><div><i style="background:${j.line ? l(j.line) : 'transparent'}"></i><span style="color:${hex(j.accent)}">The answer, in mint</span></div></div><p class="job">${j.job}</p><dl>${[['Ground', 'ground'], ['Words', 'words'], ['Mint', 'accent'], ['Lines', 'line']].filter(([, x]) => j[x]).map(([n, x]) => `<dt>${n}</dt><dd>${l(j[x])}<span>${j[x]}</span></dd>`).join('')}</dl></div>` }).join('')}</div>`),
+        <div class="pairs">${k.uses.jobs.map((j) => { const hex = (n) => k.hex(n, j.theme), g = hex(j.ground), l = (n) => (hex(n).length > 7 ? flat(n, j.ground) : hex(n)); return `<div><div class="eg" style="background:${g};color:${hex(j.words)};--lit:${hex(j.accent)}"><b>Own ${ul('your')} judgement.</b><div><i style="background:${j.line ? l(j.line) : 'transparent'}"></i><span style="color:${hex(j.accent)}">The answer, in mint</span></div></div><p class="job">${j.job}</p><dl>${[['Ground', 'ground'], ['Words', 'words'], ['Quiet words', 'quiet'], ['Mint', 'accent'], ['Lines', 'line']].filter(([, x]) => j[x]).map(([n, x]) => `<dt>${n}</dt><dd>${l(j[x])}<span>${j[x]}</span></dd>`).join('')}</dl></div>` }).join('')}</div>`),
       sheet('first', 'ink', 'Colour', `${title(['The page and *its words*.'])}<p class="lead">${k.esc(k.words.colour[1])} A colour keeps its name on every ground and changes its value.</p>${table(words.map((n) => base.find((c) => c.name === n)), 176, 'airy')}`),
       sheet('ink', 'first', 'Colour', `${title(['Mint, and *what it does*.'])}<p class="lead">${k.esc(k.words.colour[0])}</p>${table(base.filter((c) => !words.includes(c.name)), 164, 'close')}`),
       `<div class="under flat g-ink"></div><div class="stack g-ink"><div style="position:absolute;inset:0 0 auto;height:200px;z-index:1;--lit:var(--hs-mint)">${title(['The homepage lays', 'its own *four sheets*.'], 'sheets')}<p class="lead">They are a little warmer than the rest of the site. Cream words go on the three dark sheets and ink words on the cream one. Decks, posts and banners use them too.</p></div>
-        ${lay('hs-ink', 230, 'Ink', three(['hs-cream', 'hs-mint', 'hs-line'], true))}${lay('hs-sheet', 376, 'First sheet', work('Own *your* judgement.', 'Cream words, a mint button and one pen stroke.', 'Start building your AI brain'))}${lay('hs-sheet-green', 516, 'Green sheet', work('Keep the *final say*.', 'The same words and the same mint, one shade up.', 'Start building your AI brain'))}${lay('hs-paper', 656, 'Cream sheet', `${three(['hs-paper-ink', 'hs-mint-d', 'hs-line-d'], false)}<div class="g-cream" style="background:none">${rail(PARTS.indexOf('Colour'))}</div>`)}</div>`,
+        ${lay('hs-ink', 230, 'Ink', three(['hs-cream', 'hs-cream-2', 'hs-mint', 'hs-line'], true))}${lay('hs-sheet', 376, 'First sheet', work('Own *your* judgement.', 'Cream words, a mint button and one pen stroke.', 'Start building your AI brain'))}${lay('hs-sheet-green', 526, 'Green sheet', work('Keep the *final say*.', 'The same words and the same mint, one shade up.', 'Start building your AI brain'))}${lay('hs-paper', 662, 'Cream sheet', `${three(['hs-paper-ink', 'hs-paper-ink-2', 'hs-mint-d', 'hs-line-d'], false)}<div class="g-cream" style="background:none">${rail(PARTS.indexOf('Colour'))}</div>`)}</div>`,
     ]
   },
 
@@ -285,7 +285,7 @@ const book = {
     const files = k.files.filter((x) => /^fonts\/[^/]+\.ttf$/.test(x.path)).map((x) => x.path.slice(6))
     const phone = (s) => { const p = k.phones.get(s.name); return p ? k.whole(`${p.fontSize}, ${p.lineHeight}`) : 'the same' }
     return [
-      sheet('green', 'ink', 'Type', `<div class="aa">Aa</div><div class="set"><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>abcdefghijklmnopqrstuvwxyz</span><span>0123456789</span></div>${title(['Light for headlines,', 'regular for *reading*.'])}
+      sheet('green', 'ink', 'Type', `<div class="aa">Aa</div><div class="set"><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>abcdefghijklmnopqrstuvwxyz</span><span>0123456789</span></div>${title(['Light for sections, regular', 'to *open a page* and to read.'])}
         <div class="faces">${k.families.map((x) => `<div><b style="font-family:var(--font-${x.key});${x.key === 'grotesque' ? 'font-weight:700;letter-spacing:-.01em;' : x.key === 'mono' ? 'letter-spacing:0;font-size:38px;line-height:48px;' : 'font-weight:300;letter-spacing:-.035em;'}">${x.family}</b><p>${x.name}. ${k.esc(x.usage)}</p>${f(files.filter((n) => n.startsWith(x.family.replace(/ /g, ''))).join(', '))}</div>`).join('')}</div>`),
       sheet('cream', 'green', 'Type', `${title(['Headlines, at *real size*.'])}<p class="lead">Every line is drawn at the size it has on a computer. The sizes here are whole pixels, and tokens.json holds the exact ones.</p><div class="real dense">${heads.map((s) => `<div><div class="s"><span class="${s.name}">${show[s.name] ?? k.esc(s.sample)}</span></div>${about(s)}</div>`).join('')}</div>`),
       sheet('first', 'cream', 'Type', `${title(['Reading, buttons and *labels*.'])}<div class="real">${rest.map((s) => `<div><div class="s wrap">${s.name === 'button' ? `<span class="btn">${s.sample}</span>` : `<span class="${s.name}">${k.esc(s.sample)}</span>`}</div>${about(s)}</div>`).join('')}</div>`),
@@ -471,7 +471,7 @@ const slides = {
   'social-post-1080x1350': (k) => ({
     width: 1080, height: 1350,
     slides: [
-      { ground: k.hex('hs-paper'), boxes: [photo(k, 'study-prism-light', 0, 0, 1080, 760), head(k, 72, 818, 936, 230, 'One thought, set\nin two rows.', 112, .96, 'hs-paper-ink'), box(k, 72, 1072, 860, 110, 'One sentence that makes the reader want the rest.', 36, 1.35, 'hs-paper-ink', serif), logo(k, 'on-light', 72, 1236, 330)] },
+      { ground: k.hex('hs-paper'), boxes: [photo(k, 'study-prism-light', 0, 0, 1080, 720), head(k, 72, 774, 936, 230, 'One thought, set\nin two rows.', 112, .96, 'hs-paper-ink'), box(k, 72, 1026, 860, 110, 'One sentence that makes the reader want the rest.', 36, 1.35, 'hs-paper-ink', serif), logo(k, 'on-light', 72, 1236, 330)] },
       { ground: k.hex('hs-sheet'), boxes: [head(k, 72, 84, 936, 300, 'The answer,\nplainly.', 112, .96, 'hs-cream'), ...['First, what to do.', 'Then, what to check.', 'Last, what to keep.'].flatMap((t, i) => [{ x: 72, y: 470 + i * 210, w: 936, h: 1, fill: k.hex('mm-seam') }, box(k, 72, 510 + i * 210, 936, 60, t, 46, 1.2, 'hs-mint', serif), box(k, 72, 578 + i * 210, 860, 80, 'One plain sentence about it.', 34, 1.35, 'hs-cream', serif)]), logo(k, 'on-dark', 72, 1236, 330)] },
     ],
   }),

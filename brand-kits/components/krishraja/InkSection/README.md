@@ -13,5 +13,5 @@ The dark band of a page, where the figures and the episodes stand.
 - Words are `white`, dividers are 1px `line-on-ink`, marks and the keyboard ring are `sky`, and the button is `tone="white"`.
 - The heading sits on the left and one sentence about it on the right, level with its foot. On a phone they stack.
 - It is `section-space` above and below, and `gutter` at the sides.
-- `Section` is the same band on any ground: `white`, `sky`, `mist` or `ink`.
+- `Section` is the same band on any ground: `white`, `sky`, `mist` or `ink`. On a page that is not the homepage give it `size="profile-section"`.
 - Wrap a whole page once in `Site`. It turns the styles on and picks the laptop or the phone sizes.

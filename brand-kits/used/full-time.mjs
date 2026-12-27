@@ -10,6 +10,13 @@ export default {
   first: ['4E6B3C', '4F4868'], not: { any: 'FF8877', folHlink: '7DFA46' },
   slides: NAMES.map((n, i) => ({ template: 'deck', slide: 4 + i, says: `The ${n} says another line`, do: [{ box: 'The line', told: /One line/, what: 'the line', text: LINES[i] }, { box: 'Where the line is from', told: /published show/, what: 'the words that call it a sample', text: 'From a published show. Synthetic voice, written by AI.' }] })),
   // The pieces that stand on the page's umber are given it. The boards and the players bring their own, so they stand on a white page.
+  nav: {
+    examples: { TabBar: {} },
+    cases: [
+      { says: 'TabBar', all: ['Today', 'Teams', 'Settings'], current: 'Teams', of: (h, F, to) => h(F.TabBar, { current: 'Teams', tabs: ['Today', 'Teams', 'Settings'].map((t) => [t, to(t)]) }) },
+      { says: 'TabBar, with nothing given', ways: ['nothing given'], current: 'Today', of: (h, F) => h(F.TabBar) },
+    ],
+  },
   web: (h, F) => {
     const NAMES = ['Reporter', 'Gaffer', 'Numbers Guy', 'Romantic', 'Doomer', 'Wind-Up']
     const side = { padding: innerWidth < 768 ? '24px 18px' : '24px 40px', background: 'var(--ground)', color: 'var(--ink)' }

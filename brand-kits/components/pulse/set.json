@@ -16,7 +16,8 @@
     "parts": [
       {
         "note": "The sheet: type, links and the keyboard ring.",
-        "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-root", "drop": "pulse-overlay|pl-[a-z]+[^ ]* .*pl-root" }]
+        "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-root", "drop": "pulse-overlay|pl-[a-z]+[^ ]* .*pl-root" }],
+        "as": [[".pl-thumb button", ".pl-thumb :is(button,a)"]]
       },
       {
         "note": "Buttons, links, notices and the levels.",
@@ -28,7 +29,8 @@
       },
       {
         "note": "The page: the header, its menu, the main part, the bar at the thumb and the footer.",
-        "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(top|top-in|brand|wordmark|product|bandmark|views|resources|resources-page|menu|menu-button|main|foot|thumb)\\b", "drop": "pl-(index|warning|frame|offer|legal|login|skip)\\b" }]
+        "from": [{ "css": "src/pulse-look.css", "want": "\\.pl-(top|top-in|brand|wordmark|product|bandmark|views|resources|resources-page|menu|menu-button|main|foot|thumb)\\b", "drop": "pl-(index|warning|frame|offer|legal|login|skip)\\b" }],
+        "as": [[".pl-thumb button", ".pl-thumb :is(button,a)"], [".pl-views button", ".pl-views :is(button,a)"]]
       },
       {
         "note": "The citation.",

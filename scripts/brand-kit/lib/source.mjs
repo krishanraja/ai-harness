@@ -144,6 +144,8 @@ export class Sources {
       if (!hits.length || (hits.length > 1 && !ref.all) || hits.includes(undefined)) throw new Error(`${ref.code}: /${ref.match}/ matched ${hits.length} times and must match once, with one capture`)
       if (ref.times) { if (hits.length !== 1 || !/^[\d.]+$/.test(hits[0])) throw new Error(`${ref.code}: "times" needs one bare number, and /${ref.match}/ gave ${hits}`); return `${Number(hits[0]) * ref.times}px` }
       out = ref.all ? hits : hits[0]
+      // A rule in one file can point at names another file sets: "where" says where each of them is read from.
+      if (ref.where) out = resolveVars(out, [new Map(await Promise.all(Object.entries(ref.where).map(async ([n, r]) => [n, await this.value(r)])))])
     } else if (ref.json) {
       out = ref.key.split('.').reduce((o, k) => o?.[k], JSON.parse(await this.text(at(ref.json))))
       if (out === undefined || typeof out === 'object') throw new Error(`${ref.json} has no value at ${ref.key}`)

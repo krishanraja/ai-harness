@@ -1,8 +1,8 @@
-<!-- @dsCard group="Site" width="390" height=130 subtitle="At the foot of a phone, paper on ink" -->
+<!-- @dsCard group="Site" width="390" height=72 subtitle="At the foot of a phone, paper on ink" -->
 <div id="root" class="pl-root"></div>
 <script>
 const h = React.createElement, P = window.Pulse;
 ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
   h("p", { className: "pad say" }, innerWidth < 1024 ? "It stays at the foot of the window." : "It shows only in a window narrower than 1024 pixels."),
-  h(P.PhoneBar, { current: "Index" })));
+  h(P.PhoneBar, { current: "Index", views: ["Index", "My role", "Ask"].map((label) => ({ label, href: "https://pulse.fractionl.ai/" })) })));
 </script>

@@ -444,7 +444,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         for (const p of await press.examples(at)) { const to = join(stage, 'work', `made-${p.id}.png`); put(to, p.png); made.set(p.id, { ...p, bytes: p.png, png: undefined, url: pathToFileURL(to).href }) }
         /** One real example of each piece the maker page draws, as it saved it. */
         k.made = (id) => made.get(id) ?? (() => { throw new Error(`the maker page draws no "${id}": it has ${[...made.keys()].join(', ')}`) })()
-        m.maker = { ...recipe.maker, file: is.file, pieces: is.pieces, status: recipe.maker.status ?? 'proposed' }
+        m.maker = { ...recipe.maker, file: is.file, pieces: is.pieces, draws: is.draws, status: recipe.maker.status ?? 'proposed' }
       }
       for (const t of templates) {
         const about = { role: `template.${t.name}`, status: t.status, licence: t.licence }
@@ -513,7 +513,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
 /** Who laid a piece out, and on what terms. The sheet of logos for a printer can have words of its own, because it holds the marks themselves. */
 const laid = (recipe, role) => (role === 'logo.print' && recipe.laidOut?.print) || recipe.laidOut
 function rightsRow(f, from, channel, laidOut, who) {
-  const each = (get) => [...new Set(from.map(get).filter(Boolean))].join('. '), own = /^(Imagery|icons|logos)\//.test(f.path), piece = channel.find((c) => f.role === `channel.${c.name}`)
+  // Several pictures in one file often share a sentence, and it is said once.
+  const each = (get) => [...new Set(from.map(get).filter(Boolean).flatMap((t) => t.split(/(?<=[a-z])\. (?=[A-Z])/)))].join('. '), own = /^(Imagery|icons|logos)\//.test(f.path), piece = channel.find((c) => f.role === `channel.${c.name}`)
   const people = [...new Set(from.map((r) => r.people).filter((p) => p && !/^(none|nobody)\b/i.test(p)))]
   const ends = [...new Set(from.map((r) => (r.rights ? 'not known' : r.ends ?? 'none')))]
   return [f.path, laidOut ? laidOut.maker : each((r) => r.maker), laidOut ? laidOut.licence : each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? `${each((r) => r.where)}${from.some((r) => r.small || r.large) ? ` ${upTo(f.width)}` : ''}` : `${piece ? `${piece.where}. ` : ''}${/^template\..*(?<!preview)$/.test(f.role) ? `To edit for ${who}.` : 'Only as this finished piece.'}`, ends.includes('not known') ? 'not known' : ends.join(', ')]

@@ -11,9 +11,8 @@ import templates from 'site/social/templates'
 import checkArt, { BANNED } from 'site/social/check'
 
 const PUNDITS = [['zen', 'The Reporter'], ['gaffer', 'The Gaffer'], ['stats', 'The Numbers Guy'], ['romantic', 'The Romantic'], ['doomer', 'The Doomer'], ['banter', 'The Wind-Up']], named = Object.fromEntries(PUNDITS)
-/** The approved posts write three clubs out in full. */
-const LONG = { 'Man City': 'Manchester City', 'Man Utd': 'Manchester United', "Nott'm Forest": 'Nottingham Forest' }
-const plain = (c) => (c ?? '').replace(/\u2019/g, "'"), full = (c) => LONG[plain(c)] ?? plain(c)
+/** Clubs and scores are written the way the website writes them: Man City, Nott’m Forest, 3-1. */
+const plain = (c) => (c ?? '').replace(/\u2019/g, "'"), full = (c) => plain(c).replace(/'/g, '\u2019')
 const today = () => new Date(globalThis.makerNow ?? Date.now()).toLocaleDateString('en-CA', { timeZone: 'Europe/London' })
 const real = (d) => /^\d{4}-\d\d-\d\d$/.test(d ?? '') && new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d
 const day = (d, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace(',', '')
@@ -31,7 +30,7 @@ const fields = (v, p) => [
     ...(p.id === 'morning' ? [{ id: 'posted', kind: 'date', label: 'Day you will post it', hint: 'The line at the top is worked out from this day and the day of the match.' }] : []),
     { id: 'shows', kind: 'many', label: 'Which AI Pundits have a published show for this match?', hint: 'The others are dimmed in the strip.', options: PUNDITS.map(([id, label]) => ({ id, label })) },
     { id: 'pundit', kind: 'choice', label: 'Whose post is it?', options: PUNDITS.map(([id, label]) => ({ id, label })) },
-    ...(p.id === 'clip' ? [{ id: 'quote', kind: 'lines', rows: 2, label: 'The line', hint: '90 letters at most, spaces included, and a few less when the words are long. The page says so if it is too long. The quote marks are added for you.' }, { id: 'from', kind: 'choice', label: 'Where is the line from?', options: [{ id: 'show', label: 'It is said in the published show' }, { id: 'sample', label: 'It is only an example' }] }] : []),
+    ...(p.id === 'clip' ? [{ id: 'quote', kind: 'lines', rows: 2, label: 'The line', hint: 'Aim for 80 letters or fewer, spaces included. Up to 90 can fit when the words are short, and the page says so if a line is too long. The quote marks are added for you.' }, { id: 'from', kind: 'choice', label: 'Where is the line from?', options: [{ id: 'show', label: 'It is said in the published show' }, { id: 'sample', label: 'It is only an example' }] }] : []),
   ]),
   { id: 'show', label: 'The show’s own code, if you have it', hint: 'Paste any address of the show that has its long code in it. Then the ring and the cover match the website line for line. Without it they are drawn for this match by the same rules.' },
 ]
@@ -84,13 +83,16 @@ function social(v, p) {
     'assets/seal_m.svg': svg('-10 -10 220 220', sealPlate(art.seed) + sealWeave({ ...art, home: clubInks(v.home), away: away.swapped ? { weave: weaveInk(away.bg), weaveWidth: 0.42, thread: null, rim: null } : clubInks(v.away) }) + sealTrack()),
     [`assets/cover_${v.pundit}_m.svg`]: svg(`0 0 ${COVER_WIDTH} ${COVER_HEIGHT}`, coverArt(v.pundit, { ...art, homeColours: clubColours(v.home), awayColours: clubColours(v.away) })),
   }
+  // The locked template has a longer dash in a score. Everything new has the website’s hyphen.
+  const dash = html.split('\u2013').length - 1; if (!dash) throw new Error('the score has moved'); html = html.replace(/\u2013/g, '-')
+  if (p.id === 'morning' && v.shows.length === PUNDITS.length) { const was = html; html = html.replace(/<div class="abs cap t"[^>]*>Dimmed: no show for this match<\/div>/, ''); if (html === was) throw new Error('the line about the dimmed ones has moved') }
   html = html.replace(/src="(assets\/[^"]+)"/g, (all, f) => { if (!pictures[f]) throw new Error(`no picture for ${f}`); return `src="${pictures[f]}"` })
   // The template prints the day of the match beside "the morning after", which is the day before it. Here the day is the one it is posted on.
   if (p.id === 'morning') { const old = `${day(v.date)}, the morning after`; if (!html.includes(old)) throw new Error('the day line has moved'); html = html.replace(old, after(v) === 1 ? `${day(v.posted)}, the morning after` : `Played on ${day(v.date)}`) }
   return `<div class="social" id="root">${html}</div>`
 }
 const board = (v) => `<div class="board">${h(MatchSplit, { fixture: { homeTeam: plain(v.home), awayTeam: plain(v.away), homeScore: v.state === 'yes' ? goals(v.hs) : null, awayScore: v.state === 'yes' ? goals(v.as) : null }, seed: seed(v), crests: false })}</div>`
-const isBoard = (p) => p.id.startsWith('board'), words = (v) => (v.state === 'yes' ? `${full(v.home)} ${goals(v.hs)}, ${full(v.away)} ${goals(v.as)}` : `${full(v.home)} v ${full(v.away)}`).replace(/'/g, '’'), slug = (c) => plain(c).toLowerCase().replace(/[^a-z]+/g, '-')
+const isBoard = (p) => p.id.startsWith('board'), words = (v) => (v.state === 'yes' ? `${full(v.home)} ${goals(v.hs)}, ${full(v.away)} ${goals(v.as)}` : `${full(v.home)} v ${full(v.away)}`), slug = (c) => plain(c).toLowerCase().replace(/[^a-z]+/g, '-')
 
 export default {
   root: '', pieces, fields, check, misfits: () => [],
@@ -107,6 +109,6 @@ export default {
     return bad
   },
   example: (id) => ({ home: 'Tottenham', away: 'Coventry', date: data.example.date, state: 'yes', hs: '3', as: '1', show: data.drop, ...(id.startsWith('board') ? {} : { shows: ['zen'], pundit: 'zen' }), ...(id === 'morning' ? { posted: '2026-10-20' } : {}), ...(id === 'clip' ? { quote: data.quote, from: 'sample' } : {}) }),
-  alt: (v, p) => `${words(v)}. Premier League, ${long(v.date)}.${isBoard(p) ? '' : ` ${named[v.pundit]}, AI Pundit.${p.id === 'clip' ? ` “${said(v)}”` : ''} Pick your channel. Free pilot beta at fulltime.fm.`}`,
+  alt: (v, p) => `${words(v)}. Premier League, ${long(v.date)}.${isBoard(p) ? '' : ` ${named[v.pundit]}, AI Pundit.${p.id === 'clip' ? ` “${said(v)}”${v.from === 'sample' ? ' Sample line.' : ''}` : ''} Pick your channel. Free pilot beta at fulltime.fm.`}`,
   file: (v, p) => `full-time-${p.id}-${slug(v.home)}-${slug(v.away)}-${v.date}${isBoard(p) ? '' : `-${named[v.pundit].slice(4).toLowerCase().replace(/ /g, '-')}`}-${p.width}x${p.height}`,
 }

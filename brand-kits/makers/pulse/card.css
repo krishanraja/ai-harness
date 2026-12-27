@@ -9,7 +9,7 @@
 .mk-tall .mk-name{font-size:18px}.mk-tall .mk-foot{margin-top:auto;text-align:right;font-weight:700;font-size:18px}
 /* On a phone the site lets the feet of the number touch the two limits. A post has the room to part them. */
 .mk-tall .pl-reading{height:196px}.mk-tall .pl-num:not(.is-long){top:22px}.mk-tall .pl-plot-today .pl-sheet{height:241px}.mk-role .pl-plot-today .pl-sheet{height:172px}.mk-tall .pl-num.is-long{top:38px}
-.mk-tall .pl-asof{display:none}.mk-tall .pl-plot-today .pl-facts{padding-bottom:0}
+.mk .pl-asof{display:none}.mk-tall .pl-plot-today .pl-facts{padding-bottom:0}
 .mk-tall .pl-plot-today .pl-facts{column-gap:22px}
 .mk-role .pl-reading{height:172px}.mk-role .pl-reading::after{content:none}.mk-role .pl-row-strip{border:0}.mk-role .pl-row-strip .pl-c{display:none}.mk-role .pl-row-strip .pl-g{height:28px;min-height:0;padding:0}
 .mk-average{position:absolute;top:3px;left:calc(var(--v)*1%);transform:translateX(-50%);white-space:nowrap}.mk-average.is-first{left:0;transform:none}.mk-average.is-last{left:auto;right:0;transform:none}

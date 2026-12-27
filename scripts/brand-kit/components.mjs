@@ -59,7 +59,8 @@ export async function siteRules(settings, source) {
     const rules = [...(p.rules ?? [])]
     for (const r of p.from ?? []) rules.push(pick(await source.text(r.css), { skip, ...r }))
     if (!rules.length || rules.some((r) => !r)) throw new Error(`"${p.note}" finds no rules in the site's styles`)
-    list.push(`/* ${p.note} */\n${rules.join('\n')}`)
+    // "as" gives a site rule another name in the kit: a rule for one page's id becomes a class, and a rule for a button counts for a link too.
+    list.push(`/* ${p.note} */\n${(p.as ?? []).reduce((css, [was, now]) => { if (!css.includes(was)) throw new Error(`"${p.note}" has no ${was} to rename`); return css.replaceAll(was, now) }, rules.join('\n'))}`)
   }
   return least ? readable(list.join('\n\n'), least) : list.join('\n\n')
 }

@@ -8,6 +8,8 @@ export function Site(props: SiteProps): JSX.Element;
 /** One band of a page. */
 export interface SectionProps {
   ground?: "white" | "sky" | "ink" | "mist";
+  /** profile-section on any page that is not the homepage. */
+  size?: "section" | "profile-section";
   title?: string;
   /** One sentence about the title, set on its right. */
   lead?: React.ReactNode;
@@ -21,13 +23,25 @@ export function InkSection(props: InkSectionProps): JSX.Element;
 
 export interface HeadlineProps {
   text: string;
-  /** The homepage sizes. hero opens it, ask closes it, section is every other heading. */
-  size?: "hero" | "ask" | "section";
+  /** On the homepage hero opens it, ask closes it and section is every other heading. On any other page: profile-title and profile-section. */
+  size?: "hero" | "ask" | "section" | "profile-title" | "profile-section";
   as?: "h1" | "h2" | "p" | "span";
   still?: boolean;
   className?: string;
 }
 export function Headline(props: HeadlineProps): JSX.Element;
+
+/** The line of type that opens a page other than the homepage. */
+export interface BylineProps {
+  /** What the page is about, such as "Speaking". */
+  page: string;
+  /** Where his name leads. */
+  home?: string;
+}
+export function Byline(props: BylineProps): JSX.Element;
+/** A mist panel beside the main words, such as a short biography. */
+export interface AsideProps { title: string; children?: React.ReactNode }
+export function Aside(props: AsideProps): JSX.Element;
 
 export interface ButtonProps {
   /** Three or four words. In this piece, the homepage button, they never wrap. */

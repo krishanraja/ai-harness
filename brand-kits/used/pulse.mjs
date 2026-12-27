@@ -13,6 +13,8 @@ export default {
   // Figures stand on the printed scale, as they do on the site.
   over: ['The scale'],
   first: ['0A1B3D', 'F2CCC6'],
+  // The font has no round brackets, so a pasted citation takes a second face for them by hand, and the note says so.
+  mixed: [/\(band/, /\(FWI\)/],
   slides: [
     ...CITED.flatMap(([says, of]) => [['deck', 5], ['one-pager', 1]].map(([template, slide]) => ({ template, slide, says: `the citation of ${says}, pasted`, gone: [/27 December|2026-12-27/], do: cite(...of) }))),
     { template: 'deck', slide: 3, says: 'scores of 0, 100 and 38, and other weights', gone: [/27 December/], do: [
@@ -22,6 +24,16 @@ export default {
       ...[[0, 0, 6], [45, 41, 50], [60, 55, 64], [97, 91, 100], [100, 94, 100], null, [29, 24, 35]].flatMap((v, i) => [['Day', `${10 + i} September`, /the day/], ['Reading', v ? String(v[0]) : 'No reading', /No reading|the reading/], ['Band', v ? `${v[1]} to ${v[2]}` : ' ', /limits/], ['Level', v ? level(v[0]) : ' ', /level/i]].map(([n, text, told]) => ({ box: `${n}, row ${i + 1}`, told, what: n, text }))),
       { box: /27 December 2026/, told: /date at the foot/i, what: 'the date at the foot', to: (b) => ({ text: b.text.replace('27 December', '16 September') }) }] },
   ],
+  // Every view and link, at its address and as something to do. On a phone the views stand in PhoneBar and the rest in the header's menu.
+  nav: {
+    examples: { Header: {}, PhoneBar: { only: 'phone' }, Footer: {} },
+    cases: [
+      { says: 'Header and PhoneBar, with six views', all: ['Index', 'Roles', 'Signals', 'Days', 'Sources', 'Ask', 'Guide', 'Sign in'], current: 'Index', of: (h, P, to) => { const e = (label) => (typeof to(label) === 'string' ? { label, href: to(label) } : { label, onAct: to(label) }), views = ['Index', 'Roles', 'Signals', 'Days', 'Sources', 'Ask'].map(e); return h('div', null, h(P.Header, { views, links: ['Guide', 'Sign in'].map(e), current: 'Index' }), h('div', { style: { height: 300 } }), h(P.PhoneBar, { views, current: 'Index' })) } },
+      { says: 'Header and PhoneBar, with a view of the menu open', all: ['Index', 'Roles', 'Signals', 'Ask'], current: 'Signals', of: (h, P, to) => { const e = (label) => (typeof to(label) === 'string' ? { label, href: to(label) } : { label, onAct: to(label) }), views = ['Index', 'Roles', 'Signals', 'Ask'].map(e); return h('div', null, h(P.Header, { views, links: [], current: 'Signals' }), h('div', { style: { height: 300 } }), h(P.PhoneBar, { views, current: 'Signals' })) } },
+      { says: 'Header and PhoneBar, with nothing given', ways: ['nothing given'], current: 'Index', of: (h, P) => h('div', null, h(P.Header, { current: 'Index' }), h('div', { style: { height: 300 } }), h(P.PhoneBar, { current: 'Index' })) },
+      { says: 'Footer', all: ['Terms', 'Privacy'], of: (h, P, to) => h(P.Footer, { links: ['Terms', 'Privacy'].map((label) => (typeof to(label) === 'string' ? { label, href: to(label) } : { label, onAct: to(label) })) }) },
+    ],
+  },
   web: (h, P) => {
     const base = P.reading20261227, copy = (f) => { const d = JSON.parse(JSON.stringify(base)); f(d); return d }
     const at = (v, low, high, asOf, cov = 100) => copy((d) => { d.asOf = asOf; d.today.overall = v; d.today.range = { low, high }; d.today.delta30d = v > 50 ? 12.4 : -21.3; const last = d.days[d.days.length - 1]; last.date = asOf; last.overall = v; last.range = { low, high }; last.coverage = cov; d.days.forEach((x, i) => { if (i < d.days.length - 1) x.date = `2026-09-${String(10 + i).padStart(2, '0')}` }) })

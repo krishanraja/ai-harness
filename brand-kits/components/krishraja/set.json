@@ -29,6 +29,9 @@
       {"piece": "Button", "says": "white, as a link", "props": {"label": "Ask about a keynote", "tone": "white", "href": "https://mindmake.co"}, "on": ["ink"]},
       {"piece": "Link", "says": "", "props": {"label": "See the advisory practice", "href": "https://mindmake.co"}},
       {"piece": "Field", "says": "", "props": {"label": "Email"}, "on": ["white", "mist"]}
+    ],
+    "known": [
+      {"says": "touches “Krish Raja” over it", "why": "The live profile pages set the line this close to the title, and the kit keeps their spacing."}
     ]
   }
 }

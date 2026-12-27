@@ -1,7 +1,7 @@
 // Opens a finished PowerPoint file, changes it the way a person would, and says where every line of words lands once it is drawn.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 import { zip } from './pptx.mjs'
 
@@ -32,26 +32,26 @@ export function pieces(xml) {
     const [x, y, w, h] = place.slice(1).map((v) => Number(v) / PX), spPr = /<p:spPr>[\s\S]*?<\/p:spPr>/.exec(raw)?.[0] ?? '', line = spPr.indexOf('<a:ln')
     const body = /<p:txBody>[\s\S]*<\/p:txBody>/.exec(raw)?.[0], text = body && [...body.matchAll(/<a:p>[\s\S]*?<\/a:p>/g)].map((p) => [...p[0].matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => plain(t[1])).join('')).join('\n')
     const outline = [...spPr.matchAll(/<a:pt x="(-?\d+)" y="(-?\d+)"\/>/g)].map((p) => [x + Number(p[1]) / PX, y + Number(p[2]) / PX])
-    out.push({ raw, x, y, w, h, group, name: plain(/<p:cNvPr id="\d+" name="([^"]*)"/.exec(raw)[1]), kind: m[2] ?? 'sp', fill: /<a:solidFill><a:srgbClr val="([0-9A-F]{6})"/.exec(spPr.slice(0, line < 0 ? undefined : line))?.[1], guide: /prstDash/.test(spPr), round: /prst="ellipse"/.test(spPr), outline: outline.length ? outline : null, text: body ? text : undefined, size: Number(/ sz="(\d+)"/.exec(body ?? '')?.[1] ?? 0) / 75, font: /<a:rPr[^>]* b="\d"/.exec(body ?? '')?.[0].slice(-1) + (/<a:latin typeface="([^"]*)"/.exec(body ?? '')?.[1] ?? ''), colour: /<a:rPr[^>]*><a:solidFill><a:srgbClr val="([0-9A-F]{6})"/.exec(body ?? '')?.[1] })
+    out.push({ raw, x, y, w, h, group, name: plain(/<p:cNvPr id="\d+" name="([^"]*)"/.exec(raw)[1]), kind: m[2] ?? 'sp', fill: /<a:solidFill><a:srgbClr val="([0-9A-F]{6})"/.exec(spPr.slice(0, line < 0 ? undefined : line))?.[1], guide: /prstDash/.test(spPr), round: /prst="ellipse"/.test(spPr), outline: outline.length ? outline : null, text: body ? text : undefined, hands: new Set([...(body ?? '').matchAll(/(<a:rPr[\s\S]*?<\/a:rPr>)<a:t>[^<]/g)].map((r) => r[1])).size, size: Number(/ sz="(\d+)"/.exec(body ?? '')?.[1] ?? 0) / 75, font: /<a:rPr[^>]* b="\d"/.exec(body ?? '')?.[0].slice(-1) + (/<a:latin typeface="([^"]*)"/.exec(body ?? '')?.[1] ?? ''), colour: /<a:rPr[^>]*><a:solidFill><a:srgbClr val="([0-9A-F]{6})"/.exec(body ?? '')?.[1] })
   }
   return out
 }
 export const groundOf = (xml) => /<p:bg><p:bgPr><a:solidFill><a:srgbClr val="([0-9A-F]{6})"/.exec(xml)?.[1]
 export const noteOf = (files, n) => [...(files.get(`ppt/notesSlides/notesSlide${n}.xml`)?.toString('utf8') ?? '').matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => plain(t[1])).join('\n')
 
-/** New words in a box, in the hand of the ones it had: the same font, size, colour and spacing, line by line. */
+/** New words in a box as PowerPoint stores them when somebody types over the old ones. */
 export function retype(raw, text) {
   const paras = [...raw.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)], pPr = /<a:pPr[\s\S]*?<\/a:pPr>/.exec(paras[0][1])?.[0] ?? '', runs = [...paras[0][1].matchAll(/<a:r>(<a:rPr[\s\S]*?<\/a:rPr>)<a:t>([^<]*)<\/a:t><\/a:r>/g)]
-  // A space can be a run of its own, set wider. It keeps that.
-  const word = runs.find((r) => r[2] !== ' ')?.[1] ?? runs[0][1], space = runs.find((r) => r[2] === ' ')?.[1]
-  const run = (p, t) => `<a:r>${p}<a:t>${safe(t)}</a:t></a:r>`, line = (t) => `<a:p>${pPr}${space ? t.split(/( )/).filter(Boolean).map((w) => run(w === ' ' ? space : word, w)).join('') : run(word, t)}</a:p>`
+  // PowerPoint gives words typed over others the setting of the first letter that was there, and only that one.
+  const line = (t) => `<a:p>${pPr}<a:r>${runs[0][1]}<a:t>${safe(t)}</a:t></a:r></a:p>`
   return raw.slice(0, paras[0].index) + String(text).split('\n').map(line).join('') + raw.slice(paras.at(-1).index + paras.at(-1)[0].length)
 }
 /** Moves, resizes, recolours or takes away. Each is what a hand does in PowerPoint: a new size changes the size of the letters and nothing else. */
-export function change(raw, { text, size, fill, colour, bold, x, y, w, h, dx = 0, dy = 0 }) {
+export function change(raw, { text, size, fill, colour, bold, fixed, x, y, w, h, dx = 0, dy = 0 }) {
   let out = text === undefined ? raw : retype(raw, text)
   if (size) out = out.replace(/ sz="\d+"/g, ` sz="${Math.round(size * 100)}"`)
   if (colour) out = out.replace(/(<a:rPr[^>]*><a:solidFill><a:srgbClr val=")[0-9A-F]{6}/g, `$1${colour}`)
+  if (fixed) out = out.replace('<a:normAutofit/>', '<a:noAutofit/>')
   if (bold !== undefined) out = out.replace(/(<a:rPr[^>]*) b="[01]"/g, `$1 b="${bold ? 1 : 0}"`)
   if (fill) out = out.replace(/(<p:spPr>[\s\S]*?<a:solidFill><a:srgbClr val=")[0-9A-F]{6}/, `$1${fill}`)
   return out.replace(/<a:off x="(-?\d+)" y="(-?\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"/, (_, a, b, c, d) => `<a:off x="${Math.round(((x ?? Number(a) / PX) + dx) * PX)}" y="${Math.round(((y ?? Number(b) / PX) + dy) * PX)}"/><a:ext cx="${Math.round((w ?? Number(c) / PX) * PX)}" cy="${Math.round((h ?? Number(d) / PX) * PX)}"`)
@@ -80,6 +80,22 @@ export function draw(list, fonts, work) {
   for (let i = 0; i < list.length; i += 40) execFileSync('soffice', ['--headless', `-env:UserInstallation=file://${join(work, 'office')}`, '--convert-to', 'pdf', '--outdir', join(work, 'pdf'), ...list.slice(i, i + 40)], { env: { ...process.env, FONTCONFIG_FILE: conf }, stdio: 'ignore', timeout: 600_000 })
   return list.map((f) => { const pdf = join(work, 'pdf', basename(f).replace(/\.pptx$/, '.pdf')); if (!existsSync(pdf)) throw new Error(`LibreOffice drew nothing for ${basename(f)}`); return pdf })
 }
+/**
+ * How tall this computer's LibreOffice draws one line of each font, beside what the font itself says: { name: share }. Some builds give every font the same
+ * line. A share of a line then lands somewhere else than in a program that asks the font, so "asked" sets it to what the font says before anything is drawn.
+ */
+export function shares(faces, path, work) {
+  const { files, width, slides: [s] } = readSlides(path), at = join(work, 'probe'); mkdirSync(at, { recursive: true })
+  const text = (name) => `<p:sp><p:nvSpPr><p:cNvPr id="5" name="a"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="9000000" cy="5000000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0"/><a:lstStyle/>${['One', 'Two'].map((t) => `<a:p><a:r><a:rPr lang="en-GB" sz="3000"><a:latin typeface="${safe(name)}"/></a:rPr><a:t>${t}</a:t></a:r></a:p>`).join('')}</p:txBody></p:sp>`
+  const list = faces.map((f, i) => { const to = join(at, `probe-${i}.pptx`); writeFileSync(to, alone(files, s.n, s.xml.replace(/<p:(sp|pic|grpSp)>[\s\S]*<\/p:\1>/, () => text(f.name)))); return to }), pdfs = draw(list, dirname(faces[0].path), work)
+  return new Map(faces.map((f, i) => { const l = linesOf(pdfs[i], width); return [f.name, l.length === 2 ? f.tall / ((l[1].bottom - l[0].bottom) / 40) : 1] }))
+}
+export const asked = (xml, share) => xml.replace(/<a:p>[\s\S]*?<\/a:p>/g, (p) => { const k = share.get(plain(/<a:latin typeface="([^"]*)"/.exec(p)?.[1] ?? '')) ?? 1; return p.replace(/<a:spcPct val="(\d+)"\/>/, (_, v) => `<a:spcPct val="${Math.round(Number(v) * k)}"/>`) })
+/** The rows of words on a page, each as one run of letters with no spaces, and where it stands. */
+export const rowsIn = (lines) => { const out = []; for (const a of lines.toSorted((p, q) => p.bottom - q.bottom || p.left - q.left)) { const r = out.find((o) => Math.abs(o.bottom - a.bottom) < 3 && a.left - o.right < (a.bottom - a.top) * 0.9 && a.left >= o.left); if (r) { r.text += a.text; r.right = Math.max(r.right, a.right) } else out.push({ ...a }) } return out.map((r) => ({ ...r, text: r.text.replace(/\s+/g, '') })) }
+/** One page of a PDF, in a file of its own. */
+export const pageOf = (pdf, n, to) => { execFileSync('pdfseparate', ['-f', String(n), '-l', String(n), pdf, to], { stdio: 'ignore' }); return to }
+
 /** Every line of words on the one page of a PDF: where it is, in the slide's own pixels, its font and its colour. */
 export function linesOf(pdf, width) {
   const xml = execFileSync('pdftohtml', ['-xml', '-i', '-hidden', '-nodrm', '-stdout', '-fontfullname', '-zoom', '4', pdf], { maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8')

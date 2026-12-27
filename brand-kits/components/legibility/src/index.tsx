@@ -134,14 +134,30 @@ export function Notice({ tone = "note", title, children }) {
 
 const Brand = ({ className }) => <><Mark /><img src={WORD} width={574} height={166} alt="legibility" className={className} /></>;
 
-export function Header({ links = [["Check a site", "#"], ["The index", "#"], ["The findings", "#"], ["Docs", "#"], ["Pricing", "#"], ["MCP", "#"]], action = "Sign in", home = "/", onAct }) {
+/** A link where it is given an address, and a button where it is given something to do. */
+const Go = ({ to, className = "", then, children }) => typeof to === "function"
+  ? <button type="button" className={`${className} lg-go`.trim()} onClick={(e) => { then?.(); to(e); }}>{children}</button>
+  : <a href={to} className={className || undefined} onClick={then}>{children}</a>;
+
+const SITE = "https://legibility.io";
+export function Header({ links = [["Check a site", `${SITE}/#check`], ["The index", `${SITE}/readability`], ["The findings", `${SITE}/why`], ["Docs", `${SITE}/docs`], ["Pricing", `${SITE}/#pricing`], ["MCP", `${SITE}/docs/mcp`]], action = "Sign in", home = "/", onAct = `${SITE}/dashboard` }) {
+  const [menu, setMenu] = React.useState(false), toggle = React.useRef(null), id = React.useId(), close = () => setMenu(false);
+  React.useEffect(() => {
+    if (!menu) return;
+    const outside = (e) => { if (!toggle.current?.closest("header")?.contains(e.target)) setMenu(false); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [menu]);
+  const all = links.map(([text, to]) => <Go key={text} to={to} then={close}>{text}</Go>), account = <Go to={onAct} then={close} className="site-account">{action}</Go>;
   return (
-    <header className="public-header-shell">
+    <header className="public-header-shell" onKeyDown={(e) => { if (menu && e.key === "Escape") { setMenu(false); toggle.current?.focus(); } }}>
       <div className="site-bar">
         <a href={home} className="site-brand"><Brand /></a>
-        <nav className="public-header-desktop site-nav">{links.map(([text, href]) => <a key={text} href={href}>{text}</a>)}</nav>
-        <button type="button" className="site-account" onClick={onAct}>{action}</button>
+        <nav aria-label="Main" className="public-header-desktop site-nav">{all}{account}</nav>
+        <span className="site-bar-account">{account}</span>
+        <button type="button" ref={toggle} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls={menu ? id : undefined} onClick={() => setMenu(!menu)} className="public-menu-toggle"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={menu ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} /></svg></button>
       </div>
+      {menu && <nav id={id} aria-label="Main menu" className="site-nav lg-menu">{all}{account}</nav>}
     </header>
   );
 }
@@ -151,7 +167,7 @@ export function Footer({ line = "Whether a machine can read a website, and why w
     <footer className="site-footer band">
       <div className="wrap footer-grid">
         <div><div className="footer-brand"><Brand /></div><p className="lede">{line}</p>{children ? <p className="small-print">{children}</p> : null}</div>
-        {lists.map(([title, links]) => <div key={title} className="footer-list"><h2>{title}</h2><ul>{links.map(([text, href]) => <li key={text}>{href ? <a href={href}>{text}</a> : text}</li>)}</ul></div>)}
+        {lists.map(([title, links]) => <div key={title} className="footer-list"><h2>{title}</h2><ul>{links.map(([text, href]) => <li key={text}>{href ? <Go to={href}>{text}</Go> : text}</li>)}</ul></div>)}
       </div>
     </footer>
   );

@@ -3,7 +3,7 @@
 The way in, floating at the foot of the window once the page’s own button has gone out of sight.
 
 ```jsx
-<ActionBar onStart={open} fixed />
+<ActionBar onStart={startTheBrief} fixed />
 ```
 
 - One button and nothing else.

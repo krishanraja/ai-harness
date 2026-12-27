@@ -1960,8 +1960,7 @@
     ]
   },
   "maker": {
-    "title": "A picture with a result or a finding",
-    "replaces": ["legibility-result-card-1080x1080.pptx", "legibility-finding-card-1080x1350.pptx"]
+    "title": "A picture with a result or a finding"
   },
   "templates": [
     {

@@ -28,11 +28,15 @@ export function finding(host, typed) {
 }
 const hostOf = (v) => normaliseDomainInput(String(v.host ?? '')).host, foundOf = (v) => finding(hostOf(v), v.evidence)
 const labelOf = (f) => verdictLabel(f.readable, f.reason, f.detail), LABELS = ['Markup found', 'Markup found. Check the JSON-LD.', 'No usable markup', 'Product data needs a correction', 'Access restricted', 'Inconclusive']
-const moment = (v) => `${v.date}T${v.time}:00Z`, day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+/** The time as it is written in a day of 24 hours, from 20:57, 9:05 or 20:57 UTC. The site writes the day and the time as one line, and `heard` parts them. */
+const clock = (t) => { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?(?: ?UTC)?$/i.exec(straight(t)); return m && Number(m[1]) < 24 && Number(m[2]) < 60 ? `${m[1].padStart(2, '0')}:${m[2]}` : null }
+/** An address with accents has a coded form, which is what a barcode can hold and nobody knows by sight. The words take the letters somebody typed. */
+const nameOf = (v) => { const host = hostOf(v), own = straight(v.host).toLowerCase().normalize('NFC').replace(/^https?:\/\//, '').replace(/[/?#:].*$/, '').replace(/\.$/, ''); if (!host || own === host || !/^[a-z0-9.\-\u00df-\u017f]+$/.test(own)) return host; try { return new URL(`http://${own}`).hostname === host ? own : host } catch { return host } }
+const moment = (v) => `${v.date}T${clock(v.time)}:00Z`, day = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 const RESULT = [
   { id: 'host', label: 'Address', hint: 'The one that was checked, without https://.' },
-  { id: 'date', kind: 'date', label: 'Day of the check', half: true }, { id: 'time', label: 'Time, in UTC', half: true },
+  { id: 'date', kind: 'date', label: 'Day of the check', half: true }, { id: 'time', label: 'Time, in UTC', half: true, hint: 'Paste the site’s own line, such as 2026-12-27 20:57 UTC, and it fills in the day too.' },
   { id: 'evidence', kind: 'lines', rows: 3, label: 'Evidence', hint: 'Copy the line under “Evidence”, the whole of it and nothing else.' },
   { id: 'verdict', kind: 'choice', label: 'Verdict', hint: 'As the check gave it. The page compares it with the evidence.', options: LABELS.map((l) => ({ id: l, label: l })) },
 ]
@@ -49,7 +53,7 @@ function check(v, p) {
   const to = normaliseDomainInput(String(v.host ?? ''))
   if (!straight(v.host)) no('host', 'The address.', true); else if (to.error) no('host', to.error)
   if (!v.date) no('date', 'The day of the check.', true)
-  if (!straight(v.time)) no('time', 'The time of the check.', true); else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(straight(v.time))) no('time', 'Write the time as four figures, such as 09:05.')
+  if (!straight(v.time)) no('time', 'The time of the check.', true); else if (!clock(v.time)) no('time', 'Write the time as the site does, such as 20:57 or 09:05.')
   else if (v.date && moment(v) > now().toISOString()) no('date', 'This moment has not come yet.')
   if (!straight(v.evidence)) no('evidence', 'The evidence.', true)
   if (!v.verdict) no('verdict', 'The verdict.', true)
@@ -63,7 +67,7 @@ function check(v, p) {
 const foot = (says) => h('div', { className: 'lm-foot' }, h('img', { src: data.mark.gold, alt: '' }), h('b', null, 'legibility.io'), h('span', null, says))
 const result = (v, p, [head, text]) => { const host = hostOf(v), f = foundOf(v), coded = host.length <= LONGEST
   return h('div', { className: `lm${p.id === 'result-wide' ? ' lm-wide' : ''}${coded ? '' : ' no-code'}`, style: { '--h': `${head}px`, '--t': `${text}px` } }, coded ? h(Barcode, { text: host, className: 'lm-code' }) : null,
-    h('div', { className: 'lm-who' }, h('b', { 'data-field': 'host' }, host), h('span', null, `${day(v.date)}, ${v.time} UTC`)),
+    h('div', { className: 'lm-who' }, h('b', { 'data-field': 'host' }, nameOf(v)), h('span', null, `${day(v.date)}, ${clock(v.time)} UTC`)),
     h('div', { className: 'lm-body' }, h('h1', null, verdictHeadline(f.readable, f.reason, 'this homepage', f.detail)),
       h('dl', null, ...[['Evidence', raw(`<span data-field="evidence">${esc(f.detail).replace(/(\d+ (?:JSON-LD|og:)|robots\.txt)/g, '<span style="white-space:nowrap">$1</span>')}</span>`)], ['Verdict', labelOf(f)], ['What it covers', 'One homepage, before scripts run']].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b))))), foot('Check yours, free')) }
 const about = (v, [head, text]) => { const product = v.kind === 'product', title = product ? 'The product data needs a correction' : REASON_PAGES[v.kind].title
@@ -92,7 +96,8 @@ const slug = (s) => s.replace(/[^a-z0-9]+/g, '-')
 export default {
   root: '', pieces, fields: (v, p) => p.fields, check, misfits, draw,
   proof: (pen, v, p) => { const host = p.id !== 'finding' && hostOf(v); if (!host || host.length > LONGEST) return []; const wrong = [40, 75, 110].filter((y) => read(pen, p.width, y) !== host); return wrong.length ? [{ field: 'host', say: 'The barcode did not read back as this address, so nothing was saved.' }] : [] },
+  heard: (v, id) => { const m = id === 'time' && /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}:\d{2}(?::\d{2})?(?: ?UTC|Z)?)$/.exec(straight(v.time)); if (m) Object.assign(v, { date: m[1], time: clock(m[2].replace('Z', '')) ?? v.time }) },
   example: (id) => (id === 'finding' ? { kind: 'js_shell' } : { host: 'legibility.io', date: '2026-12-27', time: '10:28', evidence: '2 JSON-LD blocks', verdict: 'Markup found' }),
-  alt: (v, p) => { if (p.id === 'finding') return `${KINDS.find((k) => k.id === v.kind).label}. ${v.kind === 'product' ? PRODUCT_COPY : REASON_COPY[v.kind]} legibility.io`; const f = foundOf(v); return `${verdictHeadline(f.readable, f.reason, hostOf(v), f.detail)} Checked ${day(v.date)}, ${v.time} UTC. Evidence: ${f.detail}${/\.$/.test(f.detail) ? '' : '.'} Verdict: ${labelOf(f)}${/\.$/.test(labelOf(f)) ? '' : '.'} One homepage, before scripts run.` },
+  alt: (v, p) => { if (p.id === 'finding') return `${KINDS.find((k) => k.id === v.kind).label}. ${v.kind === 'product' ? PRODUCT_COPY : REASON_COPY[v.kind]} legibility.io`; const f = foundOf(v); return `${verdictHeadline(f.readable, f.reason, nameOf(v), f.detail)} Checked ${day(v.date)}, ${clock(v.time)} UTC. Evidence: ${f.detail}${/\.$/.test(f.detail) ? '' : '.'} Verdict: ${labelOf(f)}${/\.$/.test(labelOf(f)) ? '' : '.'} One homepage, before scripts run.` },
   file: (v, p) => (p.id === 'finding' ? `legibility-finding-${slug(v.kind)}-1080x1350` : `legibility-${p.id}-${slug(hostOf(v))}-${v.date}-${p.width}x${p.height}`),
 }

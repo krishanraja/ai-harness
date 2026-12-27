@@ -13,7 +13,8 @@ import { inputNames } from 'site/supabase/functions/_shared/input-names'
 import { ROLES } from 'site/supabase/functions/_shared/role-windows'
 
 const now = () => new Date(globalThis.makerNow ?? Date.now()), INPUTS = Object.keys(V2_SOURCES), VOTERS = INPUTS.length
-const whole = (t) => (/^\d{1,3}$/.test(String(t ?? '').trim()) && Number(t) <= 100 ? Number(t) : null)
+/** A whole number from 0 to 100, with or without the sign for per cent the site writes after it. */
+const whole = (t) => { const n = String(t ?? '').trim().replace(/\s*%$/, ''); return /^\d{1,3}$/.test(n) && Number(n) <= 100 ? Number(n) : null }
 const long = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 const CITE = /(\d{1,3}) \(band (\d{1,3}) to (\d{1,3})\), \w+,\s+as of (\d{1,2} \w+ \d{4})\.\s+Data coverage (\d{1,3})%/
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -92,7 +93,8 @@ function roleWrongs(v) {
 
 const name = (cls = '') => raw(`<p class="mk-name ${cls}"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 4.5h34v3H0zM0 0h3v12H0zM31 0h3v12h-3z"/><circle cx="19" cy="6" r="6"/></svg>Pulse by Fractionl</p>`)
 const nowrap = (d) => raw(`<span style="white-space:nowrap">${esc(d)}</span>`)
-const hero = (v, compact) => { const d = dataOf(v); return h(ReadingHero, { data: d, compact, isLoading: false, refreshing: false, level: label(d.today.overall), coverage: whole(v.coverage), carry: readingCopy({ ...d, receipt: d.receipt }).carry, onRefresh() {} }) }
+const hero = (v, compact) => { const d = dataOf(v); return h(ReadingHero, { data: d, compact, isLoading: false, refreshing: false, level: label(d.today.overall), coverage: whole(v.coverage), carry: readingCopy({ ...d, receipt: d.receipt }).carry?.replace(' See Sources for the dates.', '') ?? null, // a picture has no Sources to open
+    onRefresh() {} }) }
 const full = (v) => (whole(v.high) === 100 ? ' mk-hundred' : '')
 const past = (v) => !isDueReading(v.date, now())
 const draw = {

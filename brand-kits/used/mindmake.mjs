@@ -3,6 +3,12 @@ export default {
   first: ['9FF1C9'], over: ['Fade', 'Pen stroke, move it under the phrase you choose'],
   // The words on the guide slide stand where a network covers the banner, to say so.
   marks: [/covers\s+this/],
+  // The masthead and the footer go to the site's own pages, so their addresses are theirs. Rail is markup with a few lines of script.
+  nav: {
+    examples: { Header: {}, Footer: {} },
+    cases: [{ says: 'Header on the toolkit', ways: ['nothing given'], current: 'Toolkit', of: (h, M) => h(M.Header, { current: 'toolkit' }) }, { says: 'Footer', ways: ['nothing given'], of: (h, M) => h(M.Footer) }],
+    previews: ['Rail'],
+  },
   web: (h, M) => {
     const side = { padding: innerWidth < 760 ? '24px 18px' : '24px 32px' }, dark = { ...side, background: 'var(--mm-bg)', color: 'var(--mm-fg)' }, long = 'Keep the final say on the work that carries your name, and hand on the rest.'
     return [

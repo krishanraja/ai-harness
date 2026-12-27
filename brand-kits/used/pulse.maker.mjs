@@ -36,6 +36,7 @@ export default { maker: {
   draw: () => [
     ...data.days.flatMap((d, i) => both(`${d.date} with its inputs`, day(d), { save: i === 0 })),
     ...trace.flatMap(([date, score, low, high]) => both(`the published day ${date}`, flat(date, score, low, high), { save: false })),
+    { says: 'a coverage typed with its sign', piece: 'scale', set: change({ coverage: `${real.coverage}%` }), save: false },
     ...roles.roles.map((r) => ({ says: `the role ${r.label}`, piece: 'role', set: role(r), save: r.role === 'ceo' })),
   ],
   refuse: [

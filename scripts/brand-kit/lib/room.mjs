@@ -35,14 +35,17 @@ function tall(b, slide) {
 /** Runs in the page: the longest line of each sample that a width takes, or the most letters that wrap onto so many lines. */
 function fits({ asks, samples }) {
   const c = document.createElement('canvas').getContext('2d')
-  return asks.map(({ font, letters, gap, width, rows, flows }) => {
-    c.font = font; c.letterSpacing = letters; c.wordSpacing = gap
+  return asks.map(({ font, letters, width, rows, flows }) => {
+    c.font = font; c.letterSpacing = letters;
     const wide = (t) => c.measureText(t).width
     const lines = (t) => { let n = 1, on = ''; for (const w of t.split(' ')) { const next = on ? `${on} ${w}` : w; if (wide(next) > width && on) { n++; on = w } else on = next } return n }
     const ok = (t) => (flows ? lines(t) <= rows : wide(t) <= width)
-    return Math.min(...samples.map((s) => { const long = s.repeat(12); let n = 1; while (n < long.length && ok(long.slice(0, n + 1))) n++; return n }))
+    return Math.min(...samples.map((s) => { const long = s.repeat(12); let n = 1; while (n < long.length && ok(long.slice(0, n + 1).replace(/ $/, 's'))) n++; return n }))
   })
 }
+
+/** Runs in the page: how wide each figure is at 100 pixels. */
+function widths({ font, kinds }) { const c = document.createElement('canvas').getContext('2d'); c.font = font; return kinds.map((list) => list.map((t) => c.measureText(t).width)) }
 
 /** Measures every place for words in a deck and writes it on each box as "room": { rows, letters, flows }. */
 export async function measure(deck, press, page, keep) {
@@ -52,15 +55,22 @@ export async function measure(deck, press, page, keep) {
     const line = size * (b.line ?? 1.2), now = b.text.split('\n').length, flows = now === 1 && b.h > line * 1.7
     const room = Math.floor((tall(b, { ...s, height: deck.height }) + line * 0.2) / line), rows = smaller ? Math.max(1, room) : b.rows ?? Math.max(now, room)
     boxes.push([b, rows, flows && rows > 1, smaller && Math.round(size * 0.75)])
-    asks.push({ font: `${b.face.italic ? 'italic ' : ''}${b.face.weight} ${size}px ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}'`, letters: `${(b.letters ?? 0) * b.size}px`, gap: `${(b.gap ?? 0) * b.size}px`, width: b.w * 0.975, rows, flows: flows && rows > 1 })
+    asks.push({ font: `${b.face.italic ? 'italic ' : ''}${b.face.weight} ${size}px ${b.face.swap ? `'${b.face.swap.as}', ` : ''}'${b.face.family}'`, letters: `${(b.letters ?? 0) * b.size}px`, width: b.w * 0.975, rows, flows: flows && rows > 1 })
   }
   for (const s of deck.slides) for (const b of typed(s, keep)) { ask(b, s, b.size); for (const points of b.smaller ?? []) ask(b, s, points / 0.75, true) }
+  const giant = deck.slides.flatMap((s) => s.boxes.filter((b) => b.figures))
+  for (const b of giant) { const at = await press.ask(page(`<p style="font:${b.face.weight} 100px '${b.face.family}'">x</p>`), widths, { font: `${b.face.weight} 100px '${b.face.family}'`, kinds: b.figures.map(([, list]) => list) })
+    // The space between letters is a fixed amount in a slide, so it is counted at the full size. The narrowest room of a kind decides for all of it.
+    b.sizes = b.figures.map(([kind, list], i) => [kind, Math.floor(Math.min(b.size, ...list.map((t, n) => (b.w * 0.97 - (b.letters ?? 0) * b.size * t.length) / at[i][n] * 100)) * 0.75)]) }
   if (!asks.length) return
   const got = await press.ask(page(asks.map((a) => `<p style="font:${a.font.replace(/"/g, '')}">x</p>`).join('')), fits, { asks, samples: [...SAMPLES, ...WIDE].flatMap(turns) })
   boxes.forEach(([b, rows, flows, points], i) => { const is = { rows, letters: got[i], flows, ...(points ? { points } : {}) }; if (points) b.room.smaller.push(is); else b.room = { ...is, smaller: [] } })
 }
 
 const how = ({ rows, letters, flows, points }) => `${points ? `At ${points} points: ` : ''}${flows ? `${letters} letters in all, on up to ${rows} lines` : `${rows} line${rows > 1 ? 's' : ''} of ${letters} letters`}.`
+
+/** A sample longer than the length its own note promises fits because its letters are narrow. Somebody reading the note should not have to guess that. */
+const longer = ({ text, room }) => { const lines = text.split('\n').map((l) => l.trim().length), n = room.flows ? text.trim().length : Math.max(...lines); return n > room.letters ? ` The words there now have ${n}${room.flows || lines.length === 1 ? '' : ' in a line'}, and fit because their letters are narrow.` : '' }
 
 /** The lengths of one slide, as its note says them, a line to a place. Places that are alike and stand in one row or one column are said once. */
 export function said(slide) {
@@ -71,7 +81,8 @@ export function said(slide) {
     if (like) like.count++
     else groups.push({ how: all, first: b, name: called(b.text), count: 1 })
   }
-  return groups.length ? [START, ...groups.map((g) => `${g.first.name ? `${g.first.name}, now ` : ''}“${g.name}”${g.count > 1 ? `, and ${g.count - 1} more like it` : ''}: ${g.how}`), END].join('\n') : ''
+  const figures = slide.boxes.filter((b) => b.sizes).map((b) => `A longer figure than “${b.text}” gets smaller by itself, on one line. If your program does not do that, set the size yourself: ${b.sizes.map(([kind, points]) => `${kind}: ${points}`).join('; ')} points.`)
+  return [...figures, groups.length ? [START, ...groups.map((g) => `${g.first.name ? `${g.first.name}, now ` : ''}“${g.name}”${g.count > 1 ? `, and ${g.count - 1} more like it` : ''}: ${g.how}${longer(g.first)}`), END].join('\n') : ''].filter(Boolean).join('\n')
 }
 
 /** A length or a size that somebody typed into a note by hand, which nobody measured. */

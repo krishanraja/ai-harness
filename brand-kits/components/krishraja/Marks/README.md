@@ -9,7 +9,7 @@ The name:
 - Keep a clear space as tall as the capital K on every side. Never recolour it.
 - Never set it narrower than 120px. Below that use the icon.
 - On a slide 1280 wide it is 160 wide at the bottom right, 64 from the right edge and 48 from the foot. A slide with a photograph, or with his name in type, goes without it.
-- In a web page’s header it is 160 wide at the top left, 48 from the left edge and 28 from the top. On a phone it is 120 wide, 16 from the left edge and 18 from the top.
+- A web page has no logo at its top. The homepage opens straight on its headline, and a profile page opens with `Byline`, a line of type.
 - The logo is always one of these files. His name may also be plain words in a headline, and there it may be typed in Piazzolla 800 on two lines, with letters .02em closer and lines .9 of the size apart.
 
 The icon:

@@ -37,6 +37,6 @@ export default async function fullTime({ source, hex, own, recipe }) {
 ${rules.join('\n')}
 ${own('board.css')}`,
     theme: { ground: hex('ground'), ink: hex('ink'), soft: hex('ink-2'), line: hex('ink-3'), field: hex('raise'), act: hex('ink'), 'on-act': hex('ground'), error: hex('error'), font: '"Schibsted Grotesk",sans-serif', title: '760 clamp(40px,6vw,72px)/.95 "Ancizar Serif",serif', tight: '-.022em', scheme: 'dark' },
-    pieces: ['A post for the day after a match', 'The opening of a clip', 'The two clubs, wide', 'The two clubs, tall'],
+    pieces: ['A post for the day after a match', 'The opening of a clip', 'The match board, wide or tall'],
   }
 }

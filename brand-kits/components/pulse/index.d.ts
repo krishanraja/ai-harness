@@ -135,6 +135,7 @@ export interface BadgeProps {
 }
 export function Badge(props: BadgeProps): JSX.Element;
 
+/** Give each one an address, or something to do. With neither, pressing it does nothing. */
 export interface Entry { label: string; href?: string; onAct?: () => void }
 export interface HeaderProps {
   /** The views, in the site's order. The last one is Ask. */
@@ -146,7 +147,11 @@ export interface HeaderProps {
   back?: Entry;
 }
 export function Header(props: HeaderProps): JSX.Element;
-export interface PhoneBarProps { views?: Entry[]; current?: string }
+export interface PhoneBarProps {
+  /** The same list as the Header's. It takes the first two and the last, and the Header's menu has the rest. */
+  views?: Entry[];
+  current?: string;
+}
 /** Shown under 1024 pixels, fixed to the foot of the window. */
 export function PhoneBar(props: PhoneBarProps): JSX.Element;
 export interface FooterProps { links?: Entry[] }

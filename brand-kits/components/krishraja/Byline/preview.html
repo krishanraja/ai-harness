@@ -1,0 +1,10 @@
+<!-- @dsCard group="Foundations" height=290 subtitle="What opens a page that is not the homepage" -->
+<style>
+.b{padding:56px 48px 40px;background:var(--sky)}.home{background:none}@media(max-width:700px){.b{padding:14px 16px 28px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "b" },
+  h(K.Byline, { page: "Speaking" }), h(K.Headline, { size: "profile-title", text: "AI keynote speaker for leaders." }))));
+</script>

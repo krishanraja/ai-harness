@@ -8,6 +8,14 @@ export default {
   slides: [
     prices('deck', 5), prices('one-pager', 1),
   ],
+  nav: {
+    examples: { Header: {}, Footer: {} },
+    cases: [
+      { says: 'Header', all: ['Check a site', 'The index', 'Docs', 'Pricing', 'Sign in'], of: (h, L, to) => h('div', null, h(L.Header, { links: ['Check a site', 'The index', 'Docs', 'Pricing'].map((t) => [t, to(t)]), onAct: to('Sign in') }), h('div', { style: { height: 500 } })) },
+      { says: 'Header, with nothing given', ways: ['nothing given'], of: (h, L) => h('div', null, h(L.Header), h('div', { style: { height: 600 } })) },
+      { says: 'Footer', all: ['Terms', 'Privacy', 'Docs'], of: (h, L, to) => h(L.Footer, { lists: [['Legal', [['Terms', to('Terms')], ['Privacy', to('Privacy')]]], ['Product', [['Docs', to('Docs')]]]] }, 'Legibility is a Mindmaker LLC company.') },
+    ],
+  },
   web: (h, L) => {
     const LINES = ['312 characters of text before scripts run (fewer than 500)', 'HTTP 403 on one request. Inconclusive. We could not confirm a block.', 'The JSON-LD Product has no usable price. Add price and priceCurrency to its offer.', 'The JSON-LD Product contains invalid JSON, so its price and stock are lost. Check the quotes, brackets and commas.']
     const side = { padding: innerWidth < 701 ? '24px 18px' : '24px 40px' }, long = 'What stopped the read on the homepage of your website?'

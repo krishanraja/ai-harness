@@ -26,7 +26,7 @@ import { sha256 } from './brand-kit/lib/source.mjs'
 import { signed, trimmed } from './brand-kit/lib/press.mjs'
 import { called, heard, said, turns, typed, unmeasured, WIDE } from './brand-kit/lib/room.mjs'
 import { added, change, pieces as piecesOf, tagged, tagOf, unzip } from './brand-kit/lib/slides.mjs'
-import { faultsOf, slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
+import { faultsOf, nav as useNav, slides as useSlides, web as useWeb } from './brand-kit/used.mjs'
 import { american, curly, HEADINGS, introduced, listed, straight, untidy } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
@@ -100,12 +100,20 @@ test('fonts: a cut named for its optical size is still that family, and another 
 const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
 test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
 test('slides: a shape keeps its own outline and words their own spacing, in PowerPoint and in the preview', (() => {
-  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2 }, letters: -0.02, gap: 0.08 }] }] }
+  const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2 }, letters: -0.02 }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
   const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
   rmSync(dir, { recursive: true })
-  return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
+  return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one two</.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em/.test(page)
 })())
+{
+  const one = (more) => ({ title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 7, y: 9, w: 80, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2 }, ...more }] }] })
+  const part = (doc, name) => { const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc)); const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]).decode())', at, name], { encoding: 'utf8' }); rmSync(dir, { recursive: true }); return xml }
+  test('slides: a wider space between words is refused, because words typed over it would lose it', /which nobody can type/.test(throws(() => pptx(one({ gap: 0.06 })))))
+  const lay = part(one({ title: true }), 'ppt/slideLayouts/slideLayout1.xml')
+  test('slides: a slide somebody adds has its title where the ready ones have theirs', /type="title"[\s\S]*?<a:off x="66675" y="85725"\/>/.test(lay), lay.slice(0, 900))
+  test('slides: a giant figure gets smaller by itself, and nothing else does', /<a:normAutofit/.test(part(one({ figures: [['a', ['1']]] }), 'ppt/slides/slide1.xml')) && !/<a:normAutofit/.test(part(one({}), 'ppt/slides/slide1.xml')))
+}
 test('slides: characters that a second font stands in for are set in it, and the rest are not', (() => {
   const doc = { title: 'T', width: 100, height: 100, office: OFFICE, faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 90, h: 20, text: 'one (two)', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400, tall: 1.2, swap: { only: '()', name: 'B', as: 'B web' } } }] }] }
   const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
@@ -135,6 +143,9 @@ test('slides: notes reach PowerPoint, every part a file names is in it, and a de
   const slide = { boxes: [at('The point of\nthe whole deck', { rows: 3, letters: 17, smaller: [{ rows: 4, letters: 22, points: 60 }] }, { name: 'Title' }), at('The first thing', { rows: 1, letters: 25 }, { y: 50 }), at('The second thing', { rows: 1, letters: 25 }, { y: 90 }), at('One plain sentence that says why.', { rows: 2, letters: 84, flows: true }, { x: 5, y: 120 })] }
   const back = heard(`Swap the picture. ${said(slide)}`)
   test('lengths: what a note says about each place is read back exactly', JSON.stringify(back) === JSON.stringify([{ name: called(slide.boxes[0].text), count: 1, rows: 3, letters: 17, flows: false, smaller: [{ rows: 4, letters: 22, flows: false, points: 60 }] }, { name: 'The first thing', count: 2, rows: 1, letters: 25, flows: false }, { name: called(slide.boxes[3].text), count: 1, rows: 2, letters: 84, flows: true }]) && heard('Swap the picture.') === null, JSON.stringify(back))
+  const wide = said({ boxes: [at('lilting little lillies', { rows: 1, letters: 12 })] }), giant = said({ boxes: [at('7', null, { sizes: [['two figures', 300], ['three', 210]] })] })
+  test('lengths: words that are longer than their own note promises are explained, and only those', /The words there now have 22, and fit because their letters are narrow\./.test(wide) && !/The words there now/.test(said(slide)), wide)
+  test('lengths: the note of a giant figure says the size for each kind of longer one', /set the size yourself: two figures: 300; three: 210 points\./.test(giant), giant)
   test('lengths: a limit or a size typed into a note by hand is refused', unmeasured('A headline of up to 24 letters fits') === '24 letters' && unmeasured('Set it to 66 points.') === 'to 66 points' && !unmeasured('Change the two lines.'))
   test('lengths: the words that measure a place hold many capitals and wide letters', WIDE.every((s) => (s.match(/[WMwm]/g) ?? []).length > 14) && turns(WIDE[0]).every((s) => s.length === WIDE[0].length))
   test('lengths: a figure, a grouped piece, a line marked still and the words the brand keeps are not places to type in', typed({ boxes: [at('42'), at('One bar', null, { group: 'Bars' }), at('Safe area', null, { still: true }), at('Ferry'), at('Your words')] }, ['^Ferry$']).map((b) => b.text).join() === 'Your words')
@@ -278,6 +289,13 @@ try {
     test('components: a stylesheet that asks Claude for a picture is refused, because it breaks on every other page', /asks Claude for a picture/.test(got), got)
     kept('set.json', rules); kept('bundle.css', plain); await draw()
   }
+  {
+    const rules = readFileSync(join(set, 'set.json'), 'utf8'), bundle = () => readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')
+    kept('set.json', rules.replace('"note":"Headings.",', '"note":"Headings.","as":[["h1{","h1.top{"]],')); await draw(); const now = bundle()
+    kept('set.json', rules.replace('"note":"Headings.",', '"note":"Headings.","as":[["h9{","h1.top{"]],')); const got = await draw().then(() => 'it was written', (e) => e.message)
+    test('components: a rule of the site can be given to a second tag, and a name it does not have is refused', /h1\.top\{font-family/.test(now) && /h9/.test(got), `${got}\n${now}`)
+    kept('set.json', rules); await draw()
+  }
   test('components: how to load them is said once, before the rules on what never to do', readFileSync(join(sys, 'project/README.md'), 'utf8').split('Load `components/bundle.css`').length === 2 && /bundle\.css`\.\n\n## Never/.test(readFileSync(join(sys, 'project/README.md'), 'utf8')))
   test('components: the index says what they are loaded with', index(sys).namespace === 'Boat' && index(sys).libraries[0].name === 'react')
   {
@@ -385,6 +403,13 @@ try {
     const home = join(KEEP || join(work, 'full'), 'saltmarsh-ferry'), quiet = () => {}, spec = { first: ['14202B', 'F5B800'] }
     const use = (x = home) => useSlides(x, { spec, log: quiet }), whole = await use()
     test('used: every place in every template holds the words its note calls safe', whole.length === 0, whole.join('\n'))
+    {
+      // A file is read as it ships, before any word is changed: a line that turns over, and a preview that is a picture of something else.
+      const ships = async (from, to) => { const to2 = join(work, 'ships'); cpSync(home, to2, { recursive: true }); execFileSync('python3', ['-c', 'import sys,zipfile,shutil\np,a,b=sys.argv[1:]\nz=zipfile.ZipFile(p);l=[(i,z.read(i)) for i in z.infolist()];z.close()\nassert any(a.encode() in d for _,d in l)\nw=zipfile.ZipFile(p,"w",zipfile.ZIP_DEFLATED)\nfor i,d in l: w.writestr(i.filename,d.replace(a.encode(),b.encode()))\nw.close()', join(to2, KIT, 'Templates/saltmarsh-ferry-deck.pptx'), from, to]); const got = (await use(to2)).join('\n'); rmSync(to2, { recursive: true }); return got }
+      const other = await ships('the whole deck', 'the lower deck'), over = await ships('the whole deck', 'the whole deck and the harbour')
+      test('used: a preview that is not a picture of its template is a fault, before any word is changed', /as it comes[\s\S]*its preview has other words/.test(other), other)
+      test('used: a line that turns over in the file as it ships is a fault, before any word is changed', /as it comes[\s\S]*is drawn as \d/.test(over), over)
+    }
     const plain = join(work, 'plain'), pageOf = (html) => useWeb(plain, { spec: { pages: { 'a page': html } }, log: quiet })
     mkdirSync(join(plain, 'system/project/components'), { recursive: true }); writeFileSync(join(plain, 'system/components.json'), '{"namespace":"Boat"}'); writeFileSync(join(plain, 'system/project/tokens.css'), '')
     const good = '<div style="padding:24px;background:#fff;color:#111"><h1 style="margin:0 0 32px;font:700 60px/1 serif">Any page</h1><p style="margin:0">One plain sentence.</p></div>', clean = await pageOf(good)
@@ -393,6 +418,15 @@ try {
     test('used: a heading on a sheet that lies over the one before passes', sheets === '', sheets)
     for (const [name, change, words] of [['a heading that stands against the button over it', (h) => h.replace('</div>', '<a style="display:block;margin:20px 0 0;background:#14202b;color:#fff;height:48px">Go on</a><h2 style="margin:0;font:700 28px/1 serif">The next part</h2></div>'), /touches a line or a box over it/], ['a headline whose tails run into the words under it', (h) => h.replace('margin:0 0 32px', 'margin:0'), /touches|stand over/], ['words that are wider than a phone', (h) => h.replace('One plain', '<span style="white-space:nowrap">One plain long line that nobody can read on a phone at all</span> plain'), /outside the window/], ['words nobody can read on their ground', (h) => h.replace('color:#111', 'color:#eee'), /to 1 on its ground/], ['a figure that runs into a drawing beside it', (h) => h.replace('One plain', '<span style="display:inline-block;width:20px;white-space:nowrap">1,000,000</span><i style="display:inline-block;width:40px;height:20px;background:#a02020"></i> plain'), /runs over a drawing/], ['a picture that is not in the folder', (h) => h.replace('One plain', '<img src="/gone.png" alt=""> plain'), /not in the folder|did not load/]]) {
       const got = (await pageOf(change(good))).join('\n'); test(`used: finds ${name}`, words.test(got), got || 'nothing')
+    }
+    {
+      // A piece that takes a reader somewhere, pressed by a hand: right, and with each fault a hand would meet.
+      const boat = join(plain, 'system/project/components'); mkdirSync(join(boat, 'Nav'), { recursive: true }); writeFileSync(join(boat, 'bundle.css'), 'a,button{color:inherit;display:inline-block;padding:12px;font:16px serif;border:0}[aria-current]{border-bottom:3px solid #14202b}')
+      writeFileSync(join(boat, 'bundle.js'), 'window.Boat={Nav:({links,current})=>React.createElement("nav",null,links.map(([n,go])=>React.createElement(typeof go==="string"?"a":"button",{key:n,...(typeof go==="string"?{href:go}:{onClick:go}),"aria-current":n===current?"page":undefined},n)))}')
+      const tap = (jsx) => { writeFileSync(join(boat, 'Nav/README.md'), `# Nav\n\n\`\`\`jsx\n${jsx}\n\`\`\`\n`); return useNav(plain, { spec: { nav: { examples: { Nav: { all: ['Times', 'Fares'], current: 'Times' } } } }, log: quiet }) }
+      const right = await tap('<Nav current="Times" links={[["Times", "/times"], ["Fares", showFares]]} />')
+      test('used: a piece with one address and one action passes when both work', right.length === 0, right.join('\n'))
+      for (const [name, jsx, words, css] of [['a link that goes nowhere', '<Nav current="Times" links={[["Times", "/times"], ["Fares", "#"]]} />', /“Fares” goes nowhere/], ['a button that does nothing', '<Nav current="Times" links={[["Times", "/times"], ["Fares", () => {}]]} />', /pressing “Fares” does nothing/], ['a place nobody can reach', '<Nav current="Times" links={[["Times", "/times"]]} />', /nobody can reach “Fares”/], ['an open page nothing marks', '<Nav links={[["Times", "/times"], ["Fares", "/fares"]]} />', /nothing says that “Times” is open/], ['a link in the browser’s own blue', '<Nav current="Times" links={[["Times", "/times"], ["Fares", "/fares"]]} />', /“Fares” has no colour of its own/, 'a{padding:12px}']]) { if (css) writeFileSync(join(boat, 'bundle.css'), css); const got = (await tap(jsx)).join('\n'); test(`used: finds ${name}`, words.test(got), got || 'nothing') }
     }
     const same = await run(recipe(), { browser: true, out: join(work, 'full2') })
     const differ = full.files.filter((x, i) => x.sha256 !== same.files[i].sha256).map((x) => x.path)

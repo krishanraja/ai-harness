@@ -11,6 +11,23 @@
 :where(.home) :where(p + p) { margin-top: 1em; }
 :where(.home) :where(p + .h-btn) { margin-top: 24px; }
 
+/* ---- A link right after a button, 24px away. When it goes to the next line it starts at the margin. ---- */
+:where(.home) :where(.h-btn:has(+ .h-link)) { margin-right: 24px; }
+
+/* ---- A page that is not the homepage: its line of type, its title, its headings and the panel beside its talks. ---- */
+.kr-title { font-size: clamp(44px, 11.5vw, 60px); line-height: .92; letter-spacing: -.02em; word-spacing: .08em; max-width: 12em; }
+.home--d .kr-title { font-size: clamp(52px, 6.4vw, 92px); }
+.kr-section-head { font-size: 36px; line-height: 1; }
+.home--d .kr-section-head { font-size: 44px; }
+.kr-byline { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 17px; font-weight: 600; }
+.kr-byline a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: inherit; font-weight: 800; text-decoration: none; }
+.kr-byline a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.kr-aside { padding: 24px 20px; background: var(--mist); color: var(--ink); }
+.home--d .kr-aside { padding: 32px; }
+.kr-aside h2 { font-size: 27px; line-height: 1.1; }
+.kr-aside p { margin-top: 10px; }
+.kr-aside .h-link { margin-top: 6px; }
+
 /* ---- The keyboard ring: ink on sky, white and mist, sky on ink.
    The site has 2px on the homepage and 3px on the profile pages. This kit uses 3px everywhere. ---- */
 .home :focus-visible, .home .mr-dialog :focus-visible { outline: var(--ring) solid var(--ink); outline-offset: 3px; box-shadow: none; }
@@ -44,14 +61,14 @@
 .kr-slash > .kr-photo { height: 300px; }
 .kr-words { padding: 18px var(--gutter) 26px; }
 .kr-words .h-h1 { max-width: 5em; }
-.kr-words p { margin-top: 22px; font-size: 19px; font-weight: 600; line-height: 1.36; }
+.kr-words p:not(.kr-byline) { margin-top: 22px; font-size: 19px; font-weight: 600; line-height: 1.36; }
 .kr-words .h-btn { margin-top: 18px; }
 @media (min-width: 768px) and (max-width: 959px) { .kr-slash > .kr-photo { height: 52vw; } .kr-slash > .kr-photo > img { object-position: 50% 13%; } .home.home--d .kr-words .h-h1 { font-size: 76px; } .kr-words { padding-block: 28px 40px; } }
 @media (min-width: 960px) {
   .kr-slash { position: relative; display: block; aspect-ratio: 16 / 10; max-height: 900px; overflow: hidden; }
   .kr-slash > .kr-photo { position: absolute; inset: 0 0 0 auto; width: min(59.72%, 1200px); height: auto; }
   .kr-words { width: calc(100% - min(59.72%, 1200px) - 24px); padding: clamp(40px, 5.8vw, 84px) 0 28px var(--gutter); }
-  .kr-words p { font-size: clamp(19px, 1.6vw, 23px); margin-top: clamp(22px, 2.4vw, 34px); max-width: 470px; }
+  .kr-words p:not(.kr-byline) { font-size: clamp(19px, 1.6vw, 23px); margin-top: clamp(22px, 2.4vw, 34px); max-width: 470px; }
   .kr-words .h-btn { margin-top: 30px; }
   .home.home--d .kr-words .h-h1 { font-size: clamp(76px, 8.6vw, 124px); }
 }

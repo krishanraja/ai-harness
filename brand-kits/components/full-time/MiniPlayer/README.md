@@ -3,7 +3,7 @@
 The small player. It stays at the foot of a page while a show plays, above the tabs.
 
 ```jsx
-<MiniPlayer match={match} name="The Reporter" state="Playing" at={67} of={199} onToggle={toggle} onOpen={open} />
+<MiniPlayer match={match} name="The Reporter" state="Playing" at={67} of={199} onToggle={toggle} onOpen={openThePlayer} />
 ```
 
 - The line along its top is the progress. The state and the AI Pundit come first, then the match.

@@ -15,7 +15,12 @@
   "uses": {
     "rule": {
       "by": "kit",
-      "text": "The homepage, decks, posts and banners use the sheet colours, whose names start with hs-. Every other page of the site uses the site colours, whose names start with mm-. Never mix the two in one section. There is one exception: two sections of the AI brain page stand on the homepage's green sheets, with site colours on top."
+      "text": "The homepage, decks, posts and banners use the sheet colours, whose names start with hs-. Every other page of the site uses the site colours, whose names start with mm-. In new work, never mix the two in one section. The live site does so in three places, and only there: two sections of the AI brain page stand on the homepage's green sheets with site colours on top, the homepage's opening has the masthead's button and white on hs-ink, and its sheet of client words puts hs-mint and hs-cream on mm-bg."
+    },
+    "columns": {
+      "quiet": "Quiet words",
+      "accent": "Mint",
+      "line": "Lines"
     },
     "accent": "Mint",
     "then": "The five lines below are the site colours on ink.",
@@ -25,6 +30,7 @@
         "ground": "hs-sheet",
         "words": "hs-cream",
         "accent": "hs-mint",
+        "quiet": "hs-cream-2",
         "line": "hs-line"
       },
       {
@@ -32,6 +38,7 @@
         "ground": "hs-paper",
         "words": "hs-paper-ink",
         "accent": "hs-mint-d",
+        "quiet": "hs-paper-ink-2",
         "line": "hs-line-d"
       },
       {
@@ -39,6 +46,7 @@
         "ground": "mm-bg",
         "words": "mm-fg",
         "accent": "mm-mint",
+        "quiet": "mm-fg2",
         "line": "mm-rule"
       },
       {
@@ -46,6 +54,7 @@
         "ground": "mm-bg",
         "words": "mm-fg",
         "accent": "mm-mint",
+        "quiet": "mm-fg2",
         "line": "mm-rule",
         "theme": "paper"
       },
@@ -615,7 +624,7 @@
       },
       {
         "name": "hs-sheet",
-        "usage": "The homepage's first sheet and the sheet of client words. The first section of the AI brain page stands on it too.",
+        "usage": "The homepage's first sheet. The first section of the AI brain page stands on it too. The sheet of client words is another ground: it stands on mm-bg.",
         "value": {
           "css": "src/components/homepage-release/homepageSections.css",
           "scope": ".mm-homepage-release .hs-problem",
@@ -643,6 +652,15 @@
           "css": "src/components/homepage-release/homepageSections.css",
           "scope": ".mm-homepage-release .hs-section",
           "var": "--hs-cream"
+        }
+      },
+      {
+        "name": "hs-cream-2",
+        "usage": "The sentence under a headline on a dark sheet: cream at 78%.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-cream-2"
         }
       },
       {
@@ -687,6 +705,15 @@
           "css": "src/components/homepage-release/homepageSections.css",
           "scope": ".mm-homepage-release .hs-section",
           "var": "--hs-paper-ink"
+        }
+      },
+      {
+        "name": "hs-paper-ink-2",
+        "usage": "The sentence under a headline on cream: ink at 72%.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-paper-ink-2"
         }
       },
       {
@@ -893,7 +920,7 @@
           "scope": ":root",
           "var": "--mm-serif"
         },
-        "usage": "Light for headlines, regular for reading.",
+        "usage": "Light for section headlines, regular for reading. The line that opens a page is heavier: 400 on the homepage, 380 on any other page. In PowerPoint and Canva, use Regular for both.",
         "styles": [
           {
             "name": "hero",
@@ -962,7 +989,23 @@
               "within": "\\.mm-homepage-release \\.hs-section \\.hs-title \\{([^}]*)\\}",
               "match": "letter-spacing: ([^;]*);"
             },
-            "usage": "The headline of a homepage sheet, and of a section on the about, contact and leadership pages. One phrase takes the pen stroke.",
+            "phone": {
+              "fontSize": {
+                "code": "src/components/homepage-release/homepageSections.css",
+                "match": "font-size: (min\\(var\\(--journey-heading\\), calc\\(.*? / 11\\.6\\)\\));",
+                "where": {
+                  "--journey-heading": {
+                    "code": "src/styles/journey.css",
+                    "match": ":root \\{ --journey-heading: (clamp\\(.*?60px\\));"
+                  },
+                  "--hs-edge": {
+                    "code": "src/components/homepage-release/homepageSections.css",
+                    "match": "\\.hs-section \\{ --hs-edge: ([\\d.]+vw); \\}"
+                  }
+                }
+              }
+            },
+            "usage": "The headline of a homepage sheet, and of a section on the about, contact and leadership pages. One phrase takes the pen stroke. On a phone it is 30px on the homepage, and 34px on the about and leadership pages.",
             "sample": {
               "in": "project-documentation/01_CANON.md",
               "text": "Every new technology asks us to change how we think."
@@ -1078,7 +1121,7 @@
               "scope": ".mm-site h2",
               "prop": "letter-spacing"
             },
-            "usage": "The title of each idea in the list on the ideas page.",
+            "usage": "The title of each idea in the list at mindmake.co/blog.",
             "sample": {
               "in": "src/data/blogPosts.ts",
               "text": "Put AI inside clear business rules"

@@ -2,7 +2,7 @@
 /**
  * Uses a finished kit the way somebody will, and looks for what breaks.
  *
- *   node scripts/brand-kit/used.mjs <folder that build.mjs wrote to>/<brand> [--spec brand-kits/used/<brand>.mjs] [--shots <folder>] [--only slides|web]
+ *   node scripts/brand-kit/used.mjs <folder that build.mjs wrote to>/<brand> [--spec brand-kits/used/<brand>.mjs] [--shots <folder>] [--only slides|web|nav]
  *
  * A template looks right with its own words. This types other words into it: every place filled to the length its own note calls safe, every place
  * with one short word, and the cases in the brand's list: the longest name, 0 and 100%, another day or match, changing only what the note says to
@@ -10,8 +10,13 @@
  * words is found again on the page. It fails on words over words, words over a piece they did not touch before, words off the slide or its margins,
  * a colour left behind, a place with no stated length, and a colour or a font that is not the brand's.
  *
+ * Every file is also read exactly as it ships, before any word is changed: each template is drawn untouched and set beside its own preview PDF, line by
+ * line. Words that touch, a line that turns over, and a preview that is not a picture of its template are faults.
+ *
  * Then it builds the web pieces, with other words, into a plain page outside Claude, with nothing but the files in the system's own folder, at six
- * sizes of window. BRAND_KIT_PLAYWRIGHT and BRAND_KIT_MODULES are the same as for preview.mjs. The slides need soffice and pdftohtml.
+ * sizes of window. Then it presses its way round every piece that takes a reader somewhere: each README's own example, and the cases in "nav", with
+ * addresses and with actions, on a phone and on a computer. A link that goes nowhere, a button that does nothing, a place nobody can reach and an
+ * open page that looks like the others are faults. BRAND_KIT_PLAYWRIGHT and BRAND_KIT_MODULES are the same as for preview.mjs. The slides need soffice and pdftohtml.
  */
 import { look as readable } from './preview.mjs'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -23,7 +28,8 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { contrast, parseColour } from './lib/colour.mjs'
 import { SAMPLES, WIDE, called, cut, heard, turns } from './lib/room.mjs'
-import { added, alone, change, draw, groundOf, inkOf, linesOf, pieces, pointOf, readSlides, tagOf, tagged } from './lib/slides.mjs'
+import { readFont } from './lib/font.mjs'
+import { added, alone, asked, change, draw, groundOf, inkOf, linesOf, pageOf, pieces, pointOf, readSlides, rowsIn, shares, tagOf, tagged } from './lib/slides.mjs'
 
 const KIT = '1 Brand kit (permanent)'
 export const WINDOWS = [[390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]
@@ -44,6 +50,8 @@ const say = (t) => `“${t.trim().slice(0, 28)}”`
 /** What a piece is called when it is stood on. The parts of one drawing count as one. */
 const key = (p, j) => p.group ?? j
 
+/** How many lines were drawn. */
+const rowsOf = (mine, size) => { const feet = mine.map((l) => l.bottom).sort((a, b) => a - b); return feet.filter((f, n) => !n || f - feet[n - 1] > size * 0.4).length }
 /** What a slide looks like once it is drawn: for every box, its lines, and which pieces they stand on. */
 function seen(boxes, pdf, width) {
   const ink = inkOf(pdf), lines = linesOf(pdf, width).map((l) => { const box = tagOf(l.colour), q = box < 0 ? null : ink(box, l.top, l.bottom); const tall = l.bottom - l.top, lost = !q ? null : l.right - q.right > tall * 0.6 ? (l.right + q.right) / 2 : q.left - l.left > tall * 0.6 ? (l.left + q.left) / 2 : null; return { ...l, ...q, box, hidden: !q, lost } })
@@ -77,6 +85,7 @@ export function faultsOf({ boxes, now, was, width, height, brand, safe, ground, 
   for (const [n, a] of lines.entries()) for (const b of lines.slice(n + 1)) if (a.i !== b.i) {
     const [p, q] = [a, b], over = Math.min(p.right, q.right) - Math.max(p.left, q.left), deep = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top)
     if (over > 3 && deep > 1) bad.push(`${say(a.text)} and ${say(b.text)} stand over each other`)
+    else if (over > 3 && deep > -Math.min(boxes[a.i].size, boxes[b.i].size) * 0.12) bad.push(`${say(a.text)} touches ${say(b.text)} under it`)
     else if (deep > 4 && over > -5 && over <= 3) bad.push(`${say(a.text)} and ${say(b.text)} touch`)
   }
   return [...new Set(bad)]
@@ -88,12 +97,19 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
   const brand = [...new Set(execFileSync('fc-scan', ['--format', '%{family[0]}\n', join(kit, 'fonts')]).toString('utf8').split('\n').filter(Boolean).map(flat))], { safeBox } = await import('./build.mjs')
   const own = new Set(tokens.color.tokens.flatMap((t) => (typeof t.value === 'string' ? [t.value] : Object.values(t.value))).map((v) => { const c = parseColour(v); return c && [0, 1, 2].map((i) => Math.round(c.rgb[i] * (c.rgb.some((n) => n > 1) ? 1 : 255)).toString(16).padStart(2, '0')).join('') }))
   try {
-    for (const f of readdirSync(join(kit, 'Templates')).filter((n) => n.endsWith('.pptx')).sort()) {
+    const decks = readdirSync(join(kit, 'Templates')).filter((n) => n.endsWith('.pptx')).sort(), faces = readdirSync(join(kit, 'fonts')).filter((n) => /\.[ot]tf$/.test(n)).map((n) => { const path = join(kit, 'fonts', n), is = readFont(readFileSync(path)); return { path, name: is.menuFamily, tall: is.tall } }).filter((a, i, all) => all.findIndex((b) => b.name === a.name) === i)
+    const share = decks.length ? shares(faces, join(kit, 'Templates', decks[0]), work) : new Map(), same = [...share].filter(([, k]) => Math.abs(k - 1) > 0.02).map(([n]) => n)
+    if (same.length) log(`this LibreOffice does not ask ${same.join(', ')} how tall a line is, so the templates are drawn both ways`)
+    for (const f of decks) {
       const name = f.slice(manifest.brand.length + 1, -5), { files, width, height, slides: all } = readSlides(join(kit, 'Templates', f)), safe = /banner|header/.test(name) ? safeBox({ name, width, height }) : null
+      // A slide somebody adds has its title where the ready ones have theirs.
+      const plan = pieces(files.get('ppt/slideLayouts/slideLayout1.xml').toString('utf8'))[0], titles = all.flatMap((s) => pieces(s.xml).filter((b) => /<p:ph type="title"/.test(b.raw)))
+      if (titles.length && (!titles.some((t) => Math.abs(t.x - plan.x) < 1 && Math.abs(t.y - plan.y) < 1) || !/<a:bodyPr lIns="0" tIns="0"/.test(plan.raw))) faults.push(`${name}: the title of a slide somebody adds stands at ${Math.round(plan.x)} by ${Math.round(plan.y)}, where no other title does`)
       for (const { n, xml, note } of all) {
         const boxes = pieces(xml), about = `${name}, slide ${n}`, base = { about, name, n, files, xml, width, height, safe, ground: groundOf(xml), note }
         const put = (says, steps, extra = {}) => cases.push({ ...base, says, steps, boxes, ...extra })
-        put('as it comes', new Map())
+        const whole = new Set(); put('as it comes', new Map(), { whole, page: join(kit, 'Templates', f.replace(/\.pptx$/, '-preview.pdf')) }); if (same.length) put('as it comes, where every font has the same line', new Map(), { plain: true })
+        for (const b of boxes) if (b.hands > 1 && !(spec.mixed ?? []).some((r) => r.test(b.text))) faults.push(`${about}: ${say(b.text)} is set in ${b.hands} ways, and words typed over it take only the first`)
         // Every place filled to the length its note gives, in two sets of words, and then with one short word.
         const places = boxes.map((b, i) => [b, i]).filter(([b]) => b.text !== undefined && !b.group && /[a-z]{2}/i.test(b.text)), told = heard(note)
         if (!told) {
@@ -110,11 +126,21 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
             for (const m of more) left.splice(left.indexOf(m), 1)
             for (const m of [first, ...more]) list.push([...m, t])
           }
+          for (const [, i, t] of list) if (!t.flows) whole.add(i)
           // Ordinary words, and then words with many wide letters and capitals, at every size the note offers. Only the size of the letters changes, as it does for a person.
           const fill = (t, sample) => (t.flows ? cut(sample, t.letters) : Array.from({ length: t.rows }, (_, n) => cut(turns(sample)[n % 3], t.letters)).join('\n'))
           for (const [j, sample] of [SAMPLES[0], SAMPLES[3], ...WIDE].entries()) put(`filled to its safe lengths, ${['words 1', 'words 2', 'wide words', 'wide capitals'][j]}`, new Map(list.map(([, i, t]) => [i, { text: fill(t, sample) }])), { rows: new Map(list.filter(([, , t]) => !t.flows).map(([, i, t]) => [i, t.rows])) })
           for (let n = 0; list.some(([, , t]) => t.smaller?.[n]); n++) for (const [what, sample] of [['wide words', WIDE[0]], ['wide capitals', WIDE[1]]]) { const some = list.filter(([, , t]) => t.smaller?.[n]); put(`at the smaller size ${n + 1}, ${what}`, new Map(some.map(([, i, t]) => [i, { text: fill(t.smaller[n], sample), size: t.smaller[n].points }])), { rows: new Map(some.filter(([, , t]) => !t.smaller[n].flows).map(([, i, t]) => [i, t.smaller[n].rows])) }) }
           put('one short word in each place', new Map(list.map(([, i]) => [i, { text: 'Go' }])))
+        }
+        // A giant figure holds whatever number somebody types, in a program that makes it smaller by itself and, at the size the note gives, in one that does not.
+        for (const [i, b] of boxes.entries()) if (b.raw.includes('<a:normAutofit')) {
+          const sizes = [...(/set the size yourself: (.*? points)\./.exec(note)?.[1] ?? '').matchAll(/: (\d+)(?=;| points)/g)].map((m) => Number(m[1]))
+          if (sizes.length !== 3) faults.push(`${about}: its note gives no sizes for a longer figure`)
+          for (const [text, kind] of [['12', 0], ['7', 0], ['61%', 1], ['100', 1], ['$29', 1], ['9/20', 2], ['100%', 2], ['1,000', 2], ['$999', 2]]) {
+            put(`the figure ${text}, typed over`, new Map([[i, { text }]]), { rows: new Map([[i, 1]]), broken: [text] })
+            if (sizes[kind]) put(`the figure ${text}, at the size the note gives`, new Map([[i, { text, size: sizes[kind], fixed: true }]]), { rows: new Map([[i, 1]]), broken: [text] })
+          }
         }
         if (all.findIndex((s) => groundOf(s.xml) === groundOf(xml)) + 1 === n) put('a new shape and a new text box', new Map(), { fresh: true })
         for (const c of (spec.slides ?? []).filter((x) => x.template === name && (x.slide ?? 1) === n)) {
@@ -124,17 +150,22 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
             if (!hit.length) { if (!d.maybe) faults.push(`${about}, ${c.says}: there is no “${d.group ?? d.box}”`); continue }
             // Only what the note says to change is changed. What it forgets stays as it was, as it would for a person.
             if (d.told && !d.told.test(note)) { silent.push(d.what ?? d.group ?? d.box); continue }
-            hit.forEach(([b, i], k) => steps.set(i, { ...steps.get(i), ...(d.to ? d.to(b, k, hit.length) : d) }))
+            // `fits`: the first size the note offers that takes these words, turned over between words and never inside one.
+            const size = d.fits && (() => { const t = heard(note)?.find((t) => t.name === called(hit[0][0].text)), all = d.text.split(' '); return t && [t, ...(t.smaller ?? [])].find((s) => all.every((w) => w.length <= s.letters) && all.reduce(([rows, at], w) => (at && at + 1 + w.length > s.letters ? [rows + 1, w.length] : [rows, at + (at ? 1 : 0) + w.length]), [1, 0])[0] <= s.rows) })()
+            if (d.fits && !size) { faults.push(`${about}, ${c.says}: no size in the note takes these words`); continue }
+            if (d.fits) c.broken = d.text.split(' ')
+            hit.forEach(([b, i], k) => steps.set(i, { ...steps.get(i), ...(d.to ? d.to(b, k, hit.length) : { ...d, ...(size?.points ? { size: size.points } : {}) }) }))
+            if (size) (c.most ??= new Map()).set(hit[0][1], size.rows)
           }
           if (silent.length) faults.push(`${about}, ${c.says}: the note never says to change ${[...new Set(silent)].join(', ')}`)
-          put(c.says, steps, { gone: c.gone, left: c.left })
+          put(c.says, steps, { gone: c.gone, left: c.left, broken: c.broken, ...(c.most ? { rows: c.most } : {}) })
         }
       }
     }
     mkdirSync(join(work, 'in'), { recursive: true })
     const list = cases.map((c, i) => {
       c.now = c.boxes.map((b, j) => (c.steps.get(j)?.drop ? null : c.steps.has(j) ? change(b.raw, c.steps.get(j)) : b.raw))
-      const write = (as, tag) => { let xml = c.xml; c.boxes.forEach((b, j) => { xml = xml.replace(b.raw, () => (c.now[j] === null ? '' : tag ? tagged(c.now[j], j) : c.now[j])) }); if (c.fresh) xml = xml.replace('</p:spTree>', `${added(c.width * 0.3, c.height * 0.2, c.width * 0.3, c.height * 0.2)}</p:spTree>`); const at = join(work, 'in', `${as}.pptx`); writeFileSync(at, alone(c.files, c.n, xml)); return at }
+      const write = (as, tag) => { let xml = c.xml; c.boxes.forEach((b, j) => { xml = xml.replace(b.raw, () => (c.now[j] === null ? '' : tag ? tagged(c.now[j], j) : c.now[j])) }); if (c.fresh) xml = xml.replace('</p:spTree>', `${added(c.width * 0.3, c.height * 0.2, c.width * 0.3, c.height * 0.2)}</p:spTree>`); const at = join(work, 'in', `${as}.pptx`); writeFileSync(at, alone(c.files, c.n, c.plain ? xml : asked(xml, share))); return at }
       if (shots) c.look = write(`look-${String(i).padStart(3, '0')}`, false)
       return write(`case-${String(i).padStart(3, '0')}`, true)
     })
@@ -156,9 +187,19 @@ export async function slides(home, { spec = {}, shots, log = () => {} }) {
         for (const [k, v] of Object.entries(spec.not ?? {})) if (scheme[k] === v.toLowerCase() || (k === 'any' && offered.includes(v.toLowerCase()))) bad.push(`${k === 'folHlink' ? 'a link that has been visited turns' : 'PowerPoint offers'} #${v}, which has another job`)
       } else {
         bad.push(...faultsOf({ boxes, now: as, was: c.files.first[c.n], width: c.width, height: c.height, brand, safe: c.safe, ground: c.ground, over: spec.over, marks: spec.marks }))
+        // The file as it ships: a line of its own words that turns over where nobody broke it. A note's length for lines says which places those are.
+        if (c.says === 'as it comes') for (const [j, b] of boxes.entries()) if (c.whole.has(j) && b.text?.trim()) { const want = b.text.split('\n').filter((l) => l.trim()).length, drawn = rowsOf(as[j].mine, b.size); if (drawn > want) bad.push(`${say(b.text)} is ${want} line${want > 1 ? 's' : ''} and is drawn as ${drawn}`) }
+        // Its preview is a picture of it: the same words on the same lines, as far apart.
+        if (c.page) {
+          const one = pageOf(c.page, c.n, join(work, 'page.pdf')), here = rowsIn(linesOf(pdf, c.width).filter((l) => l.left < c.width && l.right > 0)), there = rowsIn(linesOf(one, c.width))
+          const gone = there.filter((r) => !here.some((q) => q.text === r.text)), extra = here.filter((r) => !there.some((q) => q.text === r.text)), all = (l) => l.map((r) => r.text).join('')
+          if ([...all(here)].sort().join('') !== [...all(there)].sort().join('')) bad.push(`its preview has other words: ${say(all(gone))} and not ${say(all(extra))}`)
+          else for (const [j, b] of boxes.entries()) if (c.whole.has(j) && b.text?.trim()) for (const l of b.text.split('\n').map((t) => t.replace(/\s+/g, '')).filter(Boolean)) if (gone.some((r) => r.text.includes(l) || l.includes(r.text)) && !here.some((r) => r.text.includes(l))) bad.push(`its preview breaks ${say(l)} somewhere else`)
+        }
         // A line that breaks where nobody broke it is a promise the note did not keep, even when nothing is overrun.
-        for (const [j, rows] of c.rows ?? []) { const feet = as[j].mine.map((l) => l.bottom).sort((a, b) => a - b), drawn = feet.filter((f, n) => !n || f - feet[n - 1] > boxes[j].size * 0.4).length; if (drawn > rows) bad.push(`${say(boxes[j].text)} was promised ${rows} line${rows > 1 ? 's' : ''} and took more`) }
+        for (const [j, rows] of c.rows ?? []) { if (rowsOf(as[j].mine, boxes[j].size) > rows) bad.push(`${say(boxes[j].text)} was promised ${rows} line${rows > 1 ? 's' : ''} and took more`) }
         const words = as.flatMap((a) => a.mine.map((l) => l.text)).join('\n')
+        for (const w of c.broken ?? []) if (!words.split(/\s+/).includes(w)) bad.push(`“${w}” is broken or missing`)
         for (const g of c.gone ?? []) { const m = g.exec(words); if (m) bad.push(`still says “${m[0]}”`) }
         for (const old of c.left ?? []) for (const [j, raw] of c.now.entries()) if (raw?.includes(`val="${old}"`)) bad.push(`#${old} is left behind on ${c.boxes[j].name ? `“${c.boxes[j].name}”` : 'a piece'}`)
       }
@@ -263,12 +304,92 @@ ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).rend
   return faults
 }
 
+/** Runs inside a page: everything that can be pressed and seen, in order, with its words, where it leads and whether it looks like the ones beside it. */
+function pressable() {
+  const seen = (el) => { const s = getComputedStyle(el), q = el.getBoundingClientRect(); return q.width > 2 && q.height > 2 && s.visibility !== 'hidden' && !el.disabled && !el.closest('[inert]') }
+  const face = (el) => [el, ...el.querySelectorAll('*')].map((x) => [null, '::before', '::after'].map((p) => { const s = getComputedStyle(x, p); return p && s.content === 'none' ? '' : [s.fontWeight, s.borderBottomWidth, s.borderBottomColor, s.backgroundColor, s.color, s.textDecorationLine, p ? s.height : ''].join() }).join()).join('|')
+  const list = [...document.querySelectorAll('#root a,#root button')].filter(seen)
+  return list.map((el) => ({ label: (el.getAttribute('aria-label') || el.textContent).replace(/\s+/g, ' ').trim(), menu: el.getAttribute('aria-expanded') === 'false', here: el.hasAttribute('aria-current'), blue: [el, ...el.querySelectorAll('*')].some((x) => getComputedStyle(x).color === 'rgb(0, 0, 238)'), like: el.hasAttribute('aria-current') && list.some((o) => o !== el && o.closest('nav,ul,ol') === el.closest('nav,ul,ol') && !o.hasAttribute('aria-current') && face(o) === face(el)) }))
+}
+
+/** Presses every link and button of the pieces that take a reader somewhere, the way a hand does it. */
+export async function nav(home, { spec = {}, shots, log = () => {} }) {
+  if (!spec.nav) { log('no piece that takes a reader somewhere'); return [] }
+  const { chromium } = createRequire(join(resolve(process.env.BRAND_KIT_PLAYWRIGHT ?? 'node_modules'), 'x.js'))('playwright')
+  const need = createRequire(join(resolve(process.env.BRAND_KIT_MODULES ?? 'node_modules'), 'x.js')), umd = (n, f) => readFileSync(join(need.resolve(`${n}/package.json`), '..', 'umd', f), 'utf8')
+  const project = join(home, 'system/project'), { namespace } = JSON.parse(readFileSync(join(home, 'system/components.json'), 'utf8')), cases = [], faults = []
+  // An example is run as it stands on its page. A name the example does not explain, such as signIn, is something to do, and says when it is done.
+  for (const [piece, own] of Object.entries(spec.nav.examples ?? {})) {
+    const text = readFileSync(join(project, 'components', piece, 'README.md'), 'utf8'), blocks = [...text.matchAll(/```jsx\n([\s\S]*?)```/g)].map((m) => m[1])
+    if (!blocks.length) faults.push(`${piece}: its page has no example`)
+    for (const [i, b] of blocks.entries()) cases.push({ says: `${piece}, the example on its page${blocks.length > 1 ? ` ${i + 1}` : ''}`, ...own, run: need('esbuild').transformSync(`(<>${b}</>)`, { loader: 'jsx', jsxFactory: 'h', jsxFragment: 'React.Fragment' }).code.replace(/;\s*$/, ''), scope: own.scope })
+  }
+  for (const c of spec.nav.cases ?? []) for (const way of c.ways ?? ['addresses', 'actions']) cases.push({ ...c, says: `${c.says}, with ${way}`, way, of: String(c.of) })
+  for (const p of spec.nav.previews ?? []) cases.push({ says: `${p}, as its preview draws it`, html: /<\/style><\/head><body>\n?([\s\S]*)<\/body>/.exec(readFileSync(join(project, 'components', p, 'preview.html'), 'utf8'))[1] })
+  const page = (c) => `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>A page</title><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/components/bundle.css"></head><body style="margin:0"><div id="root">${c.html ?? ''}</div>
+<script>${umd('react', 'react.production.min.js')}</script><script>${umd('react-dom', 'react-dom.production.min.js')}</script><script src="/components/bundle.js"></script><script>
+window.done=[];document.addEventListener('click',(e)=>{const a=e.target.closest('a');if(a){e.preventDefault();done.push(a.getAttribute('href')??'')}},true);
+${c.html === undefined ? `const h=React.createElement,K=window[${JSON.stringify(namespace)}],act=(n)=>()=>{done.push('does '+n)},to=(n)=>${JSON.stringify(c.way)}==='actions'?act(n):'/'+n.toLowerCase().replace(/\\W+/g,'-'),own=${JSON.stringify(c.scope ?? {})};
+const scope=new Proxy({},{has:(_,k)=>typeof k==='string'&&(k in own||k in K||k==='h'||!(k in window)),get:(_,k)=>typeof k!=='string'?undefined:k in own?own[k]:k==='h'?h:k in K?K[k]:act(k)});
+const make=()=>${c.run ? `new Function('s','with(s){return '+${JSON.stringify(c.run).replace(/</g, '\\u003c')}+'}')(scope)` : `(${c.of})(h,K,to)`};let root,n=0;
+window.again=()=>{root??=ReactDOM.createRoot(document.getElementById('root'));ReactDOM.flushSync(()=>root.render((${spec.root ?? '(h,K,x)=>x'})(h,K,h('div',{key:n++},make()))))};again()` : 'const was=document.getElementById("root").innerHTML;window.again=()=>{}'}</script></body></html>`
+  const server = createServer((q, s) => {
+    const u = decodeURIComponent(q.url.split('?')[0]), n = /^\/nav-(\d+)\.html$/.exec(u)
+    if (n) { s.writeHead(200, { 'content-type': 'text/html' }); return void s.end(page(cases[n[1]])) }
+    const f = join(project, u); if (!existsSync(f) || !extname(f)) { s.writeHead(404); return void s.end() }
+    s.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'text/plain' }); s.end(readFileSync(f))
+  })
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }); let pressed = 0
+  try {
+    for (const [i, c] of cases.entries()) for (const [width, height] of [[390, 844], [1440, 900]]) {
+      const at = `${c.says}, ${width} wide`, tab = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage(), say = (t) => { if (!faults.includes(`${at}: ${t}`)) faults.push(`${at}: ${t}`) }
+      tab.on('pageerror', (e) => say(String(e).slice(0, 160)))
+      const load = async () => { await tab.goto(`http://127.0.0.1:${server.address().port}/nav-${i}.html`, { waitUntil: 'load' }); await tab.evaluate(() => document.fonts.ready) }, again = () => (c.html === undefined ? tab.evaluate(() => again()) : load()); await load()
+      const press = async (k) => {
+        const find = () => tab.evaluate((k) => { const seen = (el) => { const s = getComputedStyle(el), q = el.getBoundingClientRect(); return q.width > 2 && q.height > 2 && s.visibility !== 'hidden' && !el.disabled && !el.closest('[inert]') }, el = [...document.querySelectorAll('#root a,#root button')].filter(seen)[k]; if (!el) return null; el.scrollIntoView({ block: 'center' }); const q = el.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, top = document.elementFromPoint(x, y); return { x, y, free: !!top && (el.contains(top) || top.contains(el) && top !== document.body && top !== document.documentElement), was: document.getElementById('root').innerHTML } }, k)
+        // A panel that slides open is not there at once.
+        let p; for (let n = 0; !(p = await find()) && n < 40; n++) await tab.waitForTimeout(50)
+        if (!p) { say('a link was there and then it was not'); return { free: true, did: [], moved: true } }
+        const before = await tab.evaluate(() => done.length); await tab.mouse.click(p.x, p.y); await tab.waitForTimeout(30); pressed++
+        return { free: p.free, did: await tab.evaluate((n) => done.slice(n), before), moved: await tab.evaluate((w) => document.getElementById('root').innerHTML !== w, p.was) }
+      }
+      const reached = new Map(), all = await tab.evaluate(pressable), menus = all.flatMap((x, k) => (x.menu ? [k] : []))
+      const judge = (x, r) => {
+        if (!r.free) say(`something lies over “${x.label}”`)
+        if (!r.did.length && !r.moved && !x.here) say(`pressing “${x.label}” does nothing`)
+        if (r.did.some((d) => d === '' || /^#?$/.test(d))) say(`“${x.label}” goes nowhere`)
+        reached.set(x.label, [...(reached.get(x.label) ?? []), ...r.did])
+      }
+      if (!all.length && !c.only) say('there is nothing to press')
+      for (const [k, x] of all.entries()) { judge(x, await press(k)); await again() }
+      const opened = []
+      for (const m of menus) {
+        await press(m); const now = await tab.evaluate(pressable), fresh = now.flatMap((x, k) => (!all.some((o) => o.label === x.label) || now.length > all.length && k > m ? [k] : [])); opened.push(...now)
+        if (shots) { mkdirSync(shots, { recursive: true }); await tab.screenshot({ path: join(shots, `nav-${i}-${flat(c.says).slice(0, 30)}-${width}-open.png`) }) }
+        for (const k of fresh) { await again(); await press(m); judge(now[k], await press(k)) }
+        await again()
+      }
+      if (shots) { mkdirSync(shots, { recursive: true }); await tab.screenshot({ path: join(shots, `nav-${i}-${flat(c.says).slice(0, 30)}-${width}.png`) }) }
+      for (const x of [...all, ...opened]) if (x.blue) say(`“${x.label}” has no colour of its own, so the browser draws it blue`)
+      for (const x of [...all, ...opened]) if (x.like) say(`“${x.label}” is the one that is open, and looks like the others`)
+      const shown = !(c.only === 'phone' && width > 1000) && !(c.only === 'computer' && width < 1000)
+      if (shown) for (const l of c.all ?? []) { const did = reached.get(l), want = c.way === 'actions' ? `does ${l}` : `/${l.toLowerCase().replace(/\W+/g, '-')}`; if (!did) say(`nobody can reach “${l}”`); else if (c.way && !did.includes(want)) say(`“${l}” leads to ${did[0] ?? 'nothing'} and not to ${want}`) }
+      if (shown && c.current && ![...all, ...opened].some((x) => x.here && x.label === c.current)) say(`nothing says that “${c.current}” is open`)
+      await tab.context().close()
+    }
+  } finally { await browser.close(); server.close() }
+  log(`${cases.length} pieces and examples pressed ${pressed} times, on a phone and on a computer: ${faults.length} faults`)
+  return faults
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), flag = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1] }
   const from = flag('spec'), shots = flag('shots'), only = flag('only')
-  if (args.length !== 1) { console.error('usage: used.mjs <folder>/<brand> [--spec <brand.mjs>] [--shots <folder>] [--only slides|web]'); process.exitCode = 2 } else {
+  if (args.length !== 1) { console.error('usage: used.mjs <folder>/<brand> [--spec <brand.mjs>] [--shots <folder>] [--only slides|web|nav]'); process.exitCode = 2 } else {
     const at = resolve(from ?? join(dirname(fileURLToPath(import.meta.url)), '../../brand-kits/used', `${basename(resolve(args[0]))}.mjs`)), spec = existsSync(at) ? (await import(pathToFileURL(at).href)).default : {}
-    const faults = [...(only === 'web' ? [] : await slides(resolve(args[0]), { spec, shots, log: console.log })), ...(only === 'slides' ? [] : await web(resolve(args[0]), { spec, shots, log: console.log }))]
+    const parts = Object.entries({ slides, web, nav }).filter(([n]) => !only || n === only), faults = []
+    for (const [, run] of parts) faults.push(...await run(resolve(args[0]), { spec, shots, log: console.log }))
     for (const f of faults) console.log(`  ${f}`)
     if (faults.length) process.exitCode = 1
   }

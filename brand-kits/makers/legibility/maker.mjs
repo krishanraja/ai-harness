@@ -24,6 +24,6 @@ export default async function legibility({ source, hex, own, picture }) {
     data: { answers: answers(await source.text('src/routes/api/check.ts')), mark: { gold: mark('on-colour-gold'), ink: mark('on-dark') } },
     css: `${kit('bundle.css').replace(/@font-face\{[^}]*\}/g, '').replace('{{site}}', await siteRules(JSON.parse(kit('set.json')), source))}\n${own('card.css')}`,
     theme: { ground: hex('white'), ink: hex('ink'), soft: hex('stone'), line: hex('ink'), field: hex('white'), act: hex('ink'), 'on-act': hex('white'), error: hex('destructive'), font: '"Encode Sans",sans-serif', title: '850 clamp(38px,5vw,64px)/1.04 "Encode Sans"', tight: '-.04em' },
-    pieces: ['A post with the result of a check', 'The result, wide', 'A post about one finding'],
+    draws: 'three pictures: ', pieces: ['A square result', 'A wide result', 'A tall finding'],
   }
 }

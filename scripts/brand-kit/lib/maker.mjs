@@ -71,5 +71,5 @@ ${readFileSync(join(SHELL, 'shell.css'), 'utf8').trim()}</style></head><body>
 <script type="text/plain" id="brand">${held(`${code}\nwindow.MAKER=MAKER.default`)}</script>
 <script type="module">${held(shell)}</script></body></html>
 `
-  return { file: `${recipe.brand}-maker.html`, title: d.title, html, pieces: d.pieces }
+  return { file: `${recipe.brand}-maker.html`, title: d.title, html, pieces: d.pieces, draws: d.draws }
 }

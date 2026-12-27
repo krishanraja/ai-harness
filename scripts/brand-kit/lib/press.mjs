@@ -135,6 +135,8 @@ function turn(source) {
 
 /** Runs inside the page. Returns what is wrong with it, in words. */
 function audit({ faces = [], least = 13, must = [], safe = null }) {
+  // Less clear space than this share of the smaller letters, between two pieces of text, and they touch.
+  const TOUCH = 0.12
   const faults = [], seen = new Set()
   const say = (what, el) => { const line = `${what}${el ? `: "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)}"` : ''}`; if (!seen.has(line)) { seen.add(line); faults.push(line) } }
   const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -144,7 +146,7 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
   if (pages.length && document.documentElement.scrollWidth > innerWidth + 1) say(`something runs ${document.documentElement.scrollWidth - innerWidth}px past the right edge, and printing would shrink every page to fit it`)
   pages.forEach((page, i) => {
     const box = page.getBoundingClientRect()
-    const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT), lines = []
+    const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT), lines = [], ink = []
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
       const el = node.parentElement
       if (!node.data.trim() || el.closest('style, script, svg, [hidden]')) continue
@@ -155,6 +157,10 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
       if (safe) for (const r of range.getClientRects()) { const slack = Math.max(0, (r.height - size) / 2), is = [r.left, r.top + slack, r.right, r.bottom - slack].map((v) => Math.round(v)); if (r.width && (is[0] < safe[0] || is[1] < safe[1] || is[2] > safe[2] || is[3] > safe[3])) { say(`${where}, words from ${is[0]} to ${is[2]} across and ${is[1]} to ${is[3]} down leave the safe area, which is ${safe[0]} to ${safe[2]} and ${safe[1]} to ${safe[3]}`, el); break } }
       // The letters of each line, without the space above and below them.
       for (const r of range.getClientRects()) if (r.width > 2 && Number(css.opacity) > 0.3) { const slack = Math.max(0, (r.height - size) / 2) + size * 0.12; lines.push({ el, size, left: r.left, right: r.right, top: r.top + slack, bottom: r.bottom - slack }) }
+      // And where the ink of each word is, tails and all, to see whether two pieces of text touch.
+      ctx.font = `${css.fontStyle} ${css.fontWeight} ${css.fontSize} ${css.fontFamily}`
+      if (Number(css.opacity) > 0.3) for (const m of node.data.matchAll(/\S+/g)) { range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length); const t = ctx.measureText(m[0]); for (const r of range.getClientRects()) if (r.width > 2) { // A slide shown small on a page is drawn at a share of its size, and the canvas knows only the whole one.
+          const k = r.height / (t.fontBoundingBoxAscent + t.fontBoundingBoxDescent), base = r.top + t.fontBoundingBoxAscent * k; ink.push({ el, size: size * k, word: m[0], left: r.left, right: r.right, top: base - t.actualBoundingBoxAscent * k, bottom: base + t.actualBoundingBoxDescent * k }) } }
       const face = css.fontFamily.split(',')[0].replace(/["']/g, '').trim()
       const own = faces.filter((f) => f.family === face), heavy = Number(css.fontWeight)
       if (faces.length && !own.length) say(`${where}, set in ${face}, which is not this brand's font`, el)
@@ -173,9 +179,17 @@ function audit({ faces = [], least = 13, must = [], safe = null }) {
     }
     // Two pieces of text over each other, or a line of a table drawn through words.
     // One headline set as several lines may be as tight as its brand sets it.
-    const one = (a, b) => a.size === b.size && (a.el.parentElement === b.el.parentElement || a.el.parentElement.parentElement === b.el.parentElement.parentElement)
+    const one = (a, b) => Math.abs(a.size - b.size) < a.size * 0.03 && (a.el.parentElement === b.el.parentElement || a.el.parentElement.parentElement === b.el.parentElement.parentElement)
     const across = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 4
     for (const [n, a] of lines.entries()) for (const b of lines.slice(n + 1)) if (a.el !== b.el && !a.el.contains(b.el) && !b.el.contains(a.el) && !one(a, b) && across(a, b) && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) say(`page ${i + 1}, stands over “${a.el.textContent.trim().slice(0, 40)}”`, b.el)
+    // Two pieces of text that touch look like one mistake, even when no letter is covered.
+    // The lines of one heading or one sentence are the font's own, however many pieces a designer cut them into.
+    const whole = (el) => el.closest('h1,h2,h3,h4,p,li,dt,dd,figcaption')
+    for (const [n, a] of ink.entries()) for (const b of ink.slice(n + 1)) if (a.el !== b.el && !a.el.contains(b.el) && !b.el.contains(a.el) && !one(a, b) && !(whole(a.el) && whole(a.el) === whole(b.el)) && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1) {
+      // Words that lie over each other are named above.
+      const clear = Math.max(a.top, b.top) - Math.min(a.bottom, b.bottom)
+      if (clear > -1 && clear < Math.min(a.size, b.size) * TOUCH) say(`page ${i + 1}, “${a.word}” touches “${b.word}”`, b.el)
+    }
     for (const el of page.querySelectorAll('*')) { if (el.closest('svg')) continue; const s = getComputedStyle(el), r = el.getBoundingClientRect(); if (r.width < 60) continue; for (const [side, y] of [['Top', r.top], ['Bottom', r.bottom]]) { const w = parseFloat(s[`border${side}Width`]); if (w > 0 && w <= 4 && s[`border${side}Style`] !== 'none') for (const l of lines) if (across(l, r) && y > l.top + 1 && y < l.bottom - 1) say(`page ${i + 1}, a line is drawn through these words`, l.el) } }
     for (const el of page.querySelectorAll('*')) if (!el.closest('svg') && ['hidden', 'clip'].includes(getComputedStyle(el).overflow) && el !== page && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && el.textContent.trim()) say(`page ${i + 1}, words are cut off`, el)
   })

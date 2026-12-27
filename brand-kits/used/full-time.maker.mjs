@@ -30,7 +30,8 @@ const seen = (doc, c) => {
     return bad
   }
   if (doc.querySelectorAll('.tab.off').length !== 6 - v.shows.length) bad.push('the strip dims the wrong AI Pundits')
-  if (!doc.querySelector('.seal .sc').textContent.includes(`${v.hs}–${v.as}`)) bad.push('the ring has another score')
+  if (!doc.querySelector('.seal .sc').textContent.includes(`${v.hs}-${v.as}`) || /\u2013|Manchester|Nottingham/.test(text)) bad.push('the score or a club is not written as the website writes it')
+  if (c.piece === 'morning' && text.includes('Dimmed') !== (v.shows.length < 6)) bad.push('the line about the dimmed ones is wrong')
   if (![...doc.images].every((i) => i.src.startsWith('data:image/'))) bad.push('a picture is not inside the page')
   if (doc.images.length !== 3) bad.push(`${doc.images.length} pictures, not the ring, the cover and the mark`)
   if (c.day && !text.includes(c.day)) bad.push(`the day line is not “${c.day}”`)

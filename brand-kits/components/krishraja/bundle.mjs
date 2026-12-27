@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
-const NAMES = ['Headline', 'Button', 'Link', 'Tabs', 'Row', 'Field', 'Notice', 'SlashPortrait', 'TalkRow', 'InkSection', 'Receipt']
+const NAMES = ['Headline', 'Button', 'Link', 'Tabs', 'Row', 'Field', 'Notice', 'SlashPortrait', 'TalkRow', 'InkSection', 'Receipt', 'Byline', 'Aside']
 const SITE = ['src/components/home/shared.tsx', 'src/components/home/BlockTitle.tsx', 'src/components/Receipts.tsx']
 const SHEETS = ['src/components/home/home.css', 'src/components/home/hero-routes.css']
 /** The class names these components use. A rule that needs any other class is left behind. */

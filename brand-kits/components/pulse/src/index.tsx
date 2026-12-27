@@ -113,15 +113,17 @@ export function Badge({ reading, size = 'line' }: { reading: number | null; size
 }
 
 type Entry = { label: string; href?: string; onAct?: () => void }
-const VIEWS: Entry[] = ['Index', 'My role', 'Signals', 'Interpret', 'Sources', 'Ask'].map((label) => ({ label }))
-const LINKS: Entry[] = [{ label: 'Citation guide', href: '/answers/how-to-cite-the-fractional-working-index' }, { label: 'Partner access', href: '/pricing#partner' }, { label: 'Sign in', href: '/login' }]
+const SITE = 'https://pulse.fractionl.ai'
+const VIEWS: Entry[] = [['Index', '/'], ['My role', '/?view=role'], ['Signals', '/?view=signals'], ['Interpret', '/?view=insights'], ['Sources', '/?view=data'], ['Ask', '/#pulse-ask-question']].map(([label, path]) => ({ label, href: SITE + path }))
+const LINKS: Entry[] = [['Citation guide', '/answers/how-to-cite-the-fractional-working-index'], ['Partner access', '/pricing#partner'], ['Sign in', '/login']].map(([label, path]) => ({ label, href: SITE + path }))
+/** A link where it has an address, a button where it has something to do. */
 const One = ({ label, href, onAct, current }: Entry & { current?: boolean }) => href
-  ? <a href={href} onClick={onAct} aria-current={current ? 'page' : undefined}>{label}</a>
+  ? <a href={href} onClick={onAct} aria-current={current ? 'page' : undefined}><span>{label}</span></a>
   : <button type="button" onClick={onAct} aria-current={current ? 'page' : undefined}><span>{label}</span></button>
 
 /** The top of every page: Fractionl, Pulse, the views and the links. On a phone the views stand in PhoneBar and the rest in a menu. */
 export function Header({ views = VIEWS, links = LINKS, current, back }: { views?: Entry[]; links?: Entry[]; current?: string; back?: Entry }) {
-  const [open, setOpen] = useState(false), id = useId()
+  const [open, setOpen] = useState(false), id = useId(), shut = (e: Entry): Entry => ({ ...e, onAct: () => { setOpen(false); e.onAct?.() } })
   return (
     <header className="pl-top">
       <div className="pl-top-in">
@@ -135,14 +137,15 @@ export function Header({ views = VIEWS, links = LINKS, current, back }: { views?
           <button type="button" className="pl-menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={open ? id : undefined} aria-label={open ? 'Close navigation' : 'Open navigation'}><i aria-hidden="true" /></button>
         </>}
       </div>
-      {open && !back && <nav id={id} className="pl-menu" aria-label="More navigation">{[...views.slice(2, -1), ...links].map((l) => <One key={l.label} {...l} />)}</nav>}
+      {open && !back && <nav id={id} className="pl-menu" aria-label="More navigation">{[...views.slice(2, -1), ...links].map((l) => <One key={l.label} {...shut(l)} current={l.label === current} />)}</nav>}
     </header>
   )
 }
 
-/** The three views at the thumb, on a phone only. */
-export function PhoneBar({ views = [VIEWS[0], VIEWS[1], VIEWS[5]], current }: { views?: Entry[]; current?: string }) {
-  return <nav className="pl-thumb" aria-label="Views at the thumb">{views.slice(0, 3).map((v) => <button key={v.label} type="button" onClick={v.onAct} aria-current={v.label === current ? 'page' : undefined}><span>{v.label}</span></button>)}</nav>
+/** Up to three views at the thumb, on a phone only. Given the Header's whole list, it takes the first two and the last, and the Header's menu has the rest. */
+export function PhoneBar({ views = VIEWS, current }: { views?: Entry[]; current?: string }) {
+  const thumb = views.length > 3 ? [views[0], views[1], views[views.length - 1]] : views
+  return <nav className="pl-thumb" aria-label="Views at the thumb" style={thumb.length === 3 ? undefined : { gridTemplateColumns: `repeat(${thumb.length}, 1fr)` }}>{thumb.map((v) => <One key={v.label} {...v} current={v.label === current} />)}</nav>
 }
 
 /** The foot of every page: whose Pulse is, and the two legal pages. */

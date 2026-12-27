@@ -7,7 +7,7 @@ A list with an ink rule above each row, and no box round anything.
   <Row title="Email me directly" detail="krish@mindmake.co" href="mailto:krish@mindmake.co" />
 </Rows>
 <Rows kind="saying">
-  <SayingRow talk="The Agentic Org Chart" line="Never let a worker grade its own homework." onOpen={open} />
+  <SayingRow talk="The Agentic Org Chart" line="Never let a worker grade its own homework." onOpen={openTheLine} />
 </Rows>
 ```
 

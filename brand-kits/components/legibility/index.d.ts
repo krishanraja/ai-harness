@@ -3,11 +3,12 @@ import * as React from "react";
 
 /** The top of a page: the logo, the links and one account button. */
 export interface HeaderProps {
-  /** Each link is its words and its address. */
-  links?: [text: string, href: string][];
+  /** Each link is its words and its address, or what it does when it is pressed. */
+  links?: [text: string, to: string | (() => void)][];
   action?: string;
   home?: string;
-  onAct?: () => void;
+  /** What the account button does, or the address it goes to. */
+  onAct?: string | (() => void);
 }
 export function Header(props: HeaderProps): JSX.Element;
 
@@ -15,7 +16,7 @@ export function Header(props: HeaderProps): JSX.Element;
 export interface FooterProps {
   line?: string;
   /** Each list is its name and its links. Leave out the address for words that go nowhere. */
-  lists?: [title: string, links: [text: string, href?: string][]][];
+  lists?: [title: string, links: [text: string, to?: string | (() => void)][]][];
   children?: React.ReactNode;
 }
 export function Footer(props: FooterProps): JSX.Element;

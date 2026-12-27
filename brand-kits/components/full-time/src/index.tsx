@@ -183,10 +183,10 @@ export function Notice({ title, error, children, action }) {
   );
 }
 
-export function TabBar({ tabs = [["Today", "#"], ["Teams", "#"], ["Settings", "#"]], current = "Today", onPick }) {
+export function TabBar({ tabs = [["Today", "/"], ["Teams", "/following"], ["Settings", "/settings"]], current = "Today", onPick }) {
   return (
     <nav aria-label="Primary" className="ft-tabs">
-      <ul>{tabs.map(([t, href]) => <li key={t}><a href={href} aria-current={t === current ? "page" : undefined} onClick={(e) => onPick?.(t, e)}><span>{t}</span></a></li>)}</ul>
+      <ul>{tabs.map(([t, to]) => { const own = { "aria-current": t === current ? "page" : undefined, onClick: (e) => { onPick?.(t, e); if (typeof to === "function") to(e); } }; return <li key={t}>{typeof to === "string" ? <a href={to} {...own}><span>{t}</span></a> : <button type="button" {...own}><span>{t}</span></button>}</li>; })}</ul>
     </nav>
   );
 }
