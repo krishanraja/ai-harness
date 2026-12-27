@@ -46,8 +46,8 @@ test('every agent is told the hard rules first and the outcome last, as quoted w
   assert.equal(calls[0].options.label, 'guard', 'the guard is proved before anything else runs')
   assert.doesNotMatch(calls[0].prompt, /refused by compose-guard/, 'a helper without the guard is never told what its refusal says')
   for (const { prompt, options } of calls.slice(1)) {
-    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Every call in this run is a read on the compose guard\'s list.'), options.label)
-    assert.match(prompt, /A run approves nothing: what waits for Krish's yes is rule authority\.never-publish-post-send/)
+    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Every call you make is a read on the compose guard\'s list.'), options.label)
+    assert.match(prompt, /What waits for Krish's yes is rule authority\.never-publish-post-send of his operating contract, and nothing here gives that yes/)
     assert.ok(prompt.trimEnd().endsWith(JSON.stringify(sly)), `${options.label} ends with the outcome as data`)
     assert.ok(options.schema && options.phase, `${options.label} answers in a fixed shape`)
   }
@@ -78,7 +78,7 @@ test('a chain nobody checked is never called checked', async () => {
 test('the written steps carry every rule the agents get, and no words that only a helper would understand', async () => {
   const steps = read(STEPS)
   const { calls } = await runCompose(source, OUTCOME, standIn)
-  for (const wall of ['Every call in this run is a read on the compose guard\'s list', 'A run approves nothing', 'No tool on the list can also spend, not even with a flag that makes it show its price first', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
+  for (const wall of ['a read on the compose guard\'s list', 'nothing here gives that yes', 'No tool on the list can also spend, not even with a flag that makes it show its price first', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
     assert.ok(steps.includes(wall), wall)
     assert.ok(calls.some((c) => c.prompt.includes(wall)), `the script still says: ${wall}`)
   }
@@ -110,7 +110,7 @@ test('the render stops when the script tells a helper something the written step
   await refuses('if (!standing.length && !unchecked.length) return', 'if (false) return', /with every chain broken/)
   await refuses('plan: CHAIN,', "plan: { type: 'object', properties: { name: { type: 'string' } } },", /no longer written in the shape of a chain/)
   const steps = read(STEPS)
-  for (const says of ['A fresh helper has read nothing, so hand each one, word for word: the rules for every step below', 'Leave every broken chain out of step 4', '- `plan`. The one plan, with every field a chain has in step 2']) assert.ok(steps.includes(says), says)
+  for (const says of ['A fresh helper has read nothing, so hand each one, word for word: the rules below', 'Leave every broken chain out of step 4', '- `plan`. The one plan, with every field a chain has in step 2']) assert.ok(steps.includes(says), says)
 })
 
 test('every operation a chain shape names is known, and one that costs money or reaches somebody says it waits', () => {
@@ -171,7 +171,7 @@ test('nothing starts unless the guard has just refused a call', async () => {
 })
 
 test('the guard lets a fixed list of reads through and refuses everything else', () => {
-  const call = (tool_name, tool_input = {}) => refusal({ tool_name, tool_input })
+  const call = (tool_name, tool_input = {}) => refusal({ tool_name, tool_input }, { today: READS_SEEN })
   for (const free of ['ToolSearch', 'Read', 'Grep', 'Glob', 'StructuredOutput']) assert.equal(call(free), null, free)
   for (const ours of ['mcp__Control_Center__get_skill', 'mcp__claude_ai_Control_Center__get_skill', 'mcp__ElevenLabs__creative_list_voices', 'mcp__Higgsfield__balance']) assert.equal(call(ours), null, ours)
   for (const never of ['Bash', 'Write', 'Edit', 'WebFetch', 'Agent', 'Task', 'Skill', 'Workflow', 'NotebookEdit', 'SendMessage', 'mcp__', 'mcp__x', 'mcp__Buffer__create_post', 'mcp__Gmail__send_message', 'mcp__Gmail__create_draft',
@@ -187,7 +187,16 @@ test('a tool that can spend is refused whatever flag comes with it', () => {
   for (const [tool_name, tool_input] of [['mcp__ElevenLabs__creative_generate_speech', { text: 'x', estimate_only: true }], ['mcp__ElevenLabs__creative_transcribe_audio', { estimate_only: true }], ['mcp__Higgsfield__canvas_run', { confirm: false }]]) {
     assert.match(refusal({ tool_name, tool_input }), /not on the list of reads/, tool_name)
   }
-  assert.equal(refusal({ tool_name: 'mcp__Higgsfield__estimate_image_cost' }), null, 'a tool that can only estimate goes through')
+  assert.equal(refusal({ tool_name: 'mcp__Higgsfield__estimate_image_cost' }, { today: READS_SEEN }), null, 'a tool that can only estimate goes through')
+})
+
+test('once the list is past its date, only the reads of Control Center go through', () => {
+  const on = (today) => (tool_name) => refusal({ tool_name }, { today })
+  const after = new Date(Date.parse(READS_AGAIN_BY) + 864e5).toISOString().slice(0, 10)
+  assert.equal(on(READS_AGAIN_BY)('mcp__Higgsfield__balance'), null, 'the last day still counts')
+  assert.match(on(after)('mcp__Higgsfield__balance'), /had to be read again by/)
+  for (const still of ['mcp__Control_Center__get_skill', 'mcp__claude_ai_Control_Center__get_tool_value_catalog', 'ToolSearch', 'Read']) assert.equal(on(after)(still), null, still)
+  assert.match(on(after)('mcp__Control_Center__register_krish_action'), /not on the list/)
 })
 
 test('the list of reads is the one checked list, and holds nothing that changes, spends or sends', () => {
