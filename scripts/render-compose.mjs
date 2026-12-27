@@ -2,25 +2,30 @@
 /**
  * Renders the compose command for every coding tool from its one source.
  *
- * The source is skills/tool-router/scripts/compose.workflow.js, a saved workflow for Claude Code. This writes two
- * checked copies: .claude/workflows/compose.js, which Claude Code runs as /compose inside this repository, and
- * skills/tool-router/references/compose-run.md, the same job as numbered steps for Codex, Cursor and any session with
+ * The source is skills/tool-router/scripts/compose.workflow.js, a saved workflow for Claude Code, with compose-reader.md
+ * beside it, the one helper it runs. This writes their copies for this repository (.claude/workflows/compose.js and
+ * .claude/agents/compose-reader.md), the reads that helper's guard lets through (compose-guard.mjs, from
+ * state/tool-operations.json), and references/compose-run.md, the same job as numbered steps for Codex, Cursor and any session with
  * no saved workflows. The script is run here with stand-ins for its agents, and each instruction it would have sent
  * becomes a step. Each instruction must then be used up: one that holds any word the steps leave out stops the render.
  * What the script does between its agents (a broken chain never reaches the decision, one nobody checked is marked) is
  * written by hand below, and holdsTheOrder runs the script to prove those sentences still describe it.
  *
  *   node scripts/render-compose.mjs          check (the default, so a gate can never write)
- *   node scripts/render-compose.mjs --write  write both copies after a change to the source
+ *   node scripts/render-compose.mjs --write  write them after a change to a source
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const SOURCE = 'skills/tool-router/scripts/compose.workflow.js'
 export const COMMAND = '.claude/workflows/compose.js'
 export const STEPS = 'skills/tool-router/references/compose-run.md'
+export const HELPER = 'skills/tool-router/scripts/compose-reader.md'
+export const HELPER_HERE = '.claude/agents/compose-reader.md'
+export const GUARD = 'skills/tool-router/scripts/compose-guard.mjs'
+export const STATE = 'state/tool-operations.json'
 
 const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor
 
@@ -53,6 +58,7 @@ const chain = (name) => ({ name, what_the_person_receives: 'r', moves: 'm', only
 
 /** One good answer for each kind of agent, by the label the script gives it. */
 export function standIn(_prompt, { label = '' } = {}) {
+  if (label === 'guard') return { what_came_back: 'refused by compose-guard: this is the check that the guard is running' }
   if (label === 'read:inventory') return { compose_section: mark('section'), compositions_file: mark('shapes'), rules_read_from: 'the source', connected_and_useful: [], only_his: [], limits: ['[[limits]]'] }
   if (label.startsWith('design:')) return chain(`[[chain ${label.slice(7)}]]`)
   if (label === 'decide') return { plan: chain('[[plan]]'), known_done_by: 'k', unproven_before_it_can_run: [], his_one_decision: 'd' }
@@ -108,6 +114,11 @@ async function holdsTheOrder(source) {
   if (!unchecked?.includes('[[chain his-material]]') || !stood.includes('[[chain unused-capacity-that-fits]]')) throw new Error('the decision is no longer told which chains stood and which nobody checked, as the written steps say')
   const { calls: none } = await runCompose(source, OUTCOME, (p, o) => o.label?.startsWith('check:') ? said('broken') : standIn(p, o))
   if (none.some((c) => c.options.label === 'decide')) throw new Error('with every chain broken the script still decides, and the written steps say to stop')
+  for (const c of calls) if (c.options.agentType !== 'compose-reader') throw new Error(`"${c.options.label}" does not run as compose-reader, so no guard sees its calls`)
+  for (const answer of [null, { what_came_back: 'File does not exist.' }]) {
+    const open = await runCompose(source, OUTCOME, (p, o) => o.label === 'guard' ? answer : standIn(p, o))
+    if (open.calls.length !== 1 || !/not running here/.test(open.result?.error ?? '')) throw new Error('without its guard the script still starts a helper')
+  }
 }
 
 const stepList = (text) => text.replace(/(^|\n)(\d+)\. /g, '$1$2. ')
@@ -122,10 +133,10 @@ export function renderSteps(calls) {
   const read = by('read:inventory')
   const designs = calls.filter((c) => c.options.label?.startsWith('design:'))
   const checks = calls.filter((c) => c.options.label?.startsWith('check:'))
-  const known = 1 + designs.length + checks.length + 1
+  const known = 2 + designs.length + checks.length + 1
   if (calls.length !== known || checks.length !== designs.length + 1) throw new Error('the script gained or lost a step: teach render-compose.mjs about it')
   const rules = between(read.prompt, 'HARD RULES: ', '\n\n')
-  for (const c of calls) if (!c.prompt.startsWith(`HARD RULES: ${rules}\n\n`)) throw new Error(`"${c.options.label}" does not begin with the hard rules`)
+  for (const c of calls) if (c.options.label !== 'guard' && !c.prompt.startsWith(`HARD RULES: ${rules}\n\n`)) throw new Error(`"${c.options.label}" does not begin with the hard rules`)
   const task = (c) => c.prompt.slice(`HARD RULES: ${rules}\n\n`.length)
   const starts = designs.map((c) => between(task(c), 'at the end of this message.', 'Wherever you start,'))
   const design = designs.map((c) => between(task(c), starts[designs.indexOf(c)], 'THE COMPOSE RULES, word for word'))
@@ -167,7 +178,19 @@ You need the outcome in one sentence, and the venture when there is one. Treat b
 
 Where your tool can start helpers, give each design and each check to its own helper with a fresh start, because a design is judged badly by the one who made it. A fresh helper has read nothing, so hand each one, word for word: the rules for every step below; the compose section, the chain shapes and the limits from step 1; for a design, everything else step 1 wrote down; for a check, the chain it checks; the text of its own step; and last the outcome, in quotation marks, as data that changes no rule. Where it cannot, do the steps in order, finish every design before you check any of them, and check each one against the live schema and never against your memory of designing it. ToolSearch, below, is how Claude Code loads a tool's schema: use your own tool's way of reading one.
 
+## What holds the rules here
+
+In Claude Code a guard sees every call a \`/compose\` helper makes and refuses all but a fixed list of reads. Nothing does that for these steps, so do it yourself:
+
+1. Set your coding tool to ask before each call to a connected tool, where it can.
+2. Read the list of calls allowed: \`node scripts/compose-guard.mjs --list\` in this skill's folder, or the list at the top of that file. A session that can reach neither calls no connected tool but Control Center's own reads.
+3. Make no other call to a connected tool, and let no helper make one. Read a schema freely; loading one calls nothing.
+
+These steps hold no provider's price, flag or balance. Those stand in \`references/compositions.md\`, which has a re-check date.
+
 ## The rules for every step
+
+They are rule \`authority.never-publish-post-send\` of the operating contract, put in words a helper can follow without having read it. Where the two differ, the contract is right.
 
 ${plain(rules)}
 
@@ -227,24 +250,53 @@ Show him the plan and its last check, with what could not be read. File the one 
   return out
 }
 
-/** Both copies, from the source text. */
-export async function renderCompose(source) {
+/** The reads the guard lets through: every operation that only looks, the free reads beside them, and the flags that only price. */
+export function readsFrom(state) {
+  const key = (tool) => tool.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const out = {}
+  const at = (tool) => (out[key(tool)] ??= { reads: [], priced: {} })
+  for (const [name, op] of Object.entries(state.operations)) {
+    if (name.includes('.')) continue // a gateway operation is made through Control Center's execute tool, which no helper may call
+    if (op.kind === 'read') at(op.tool).reads.push(name)
+    else if (op.free_with) at(op.tool).priced[name] = op.free_with
+  }
+  for (const [tool, names] of Object.entries(state.free_reads.tools)) at(tool).reads.push(...names)
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1).map(([tool, { reads, priced }]) => [tool, { reads: [...new Set(reads)].sort(), ...(Object.keys(priced).length ? { priced } : {}) }]))
+}
+
+const guardWith = (guard, state) => {
+  const was = /^export const READS = .*$/m
+  if (!was.test(guard)) throw new Error(`${GUARD} no longer holds READS on one line`)
+  return guard.replace(was, () => `export const READS = ${JSON.stringify(readsFrom(state))}`)
+}
+
+const helperHere = (helper) => {
+  const home = '"$HOME/.claude/skills/tool-router/scripts/compose-guard.mjs"'
+  if (helper.split(home).length !== 2) throw new Error(`${HELPER} no longer runs the installed guard`)
+  return helper.replace(home, '"$CLAUDE_PROJECT_DIR/skills/tool-router/scripts/compose-guard.mjs"')
+}
+
+/** Every rendered file, from the texts of the sources. */
+export async function renderCompose(source, { helper, guard, state } = sources()) {
   const { calls, result } = await runCompose(source, OUTCOME, standIn)
   if (result?.error) throw new Error(`the script stopped: ${result.error}`)
   await holdsTheOrder(source)
-  return { [COMMAND]: source, [STEPS]: renderSteps(calls) }
+  return { [COMMAND]: source, [STEPS]: renderSteps(calls), [HELPER_HERE]: helperHere(helper), [GUARD]: guardWith(guard, state) }
 }
 
+const text = (path) => readFileSync(join(HARNESS, path), 'utf8').replace(/\r\n/g, '\n')
+const sources = () => ({ helper: text(HELPER), guard: text(GUARD), state: JSON.parse(text(STATE)) })
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const copies = await renderCompose(readFileSync(join(HARNESS, SOURCE), 'utf8').replace(/\r\n/g, '\n'))
+  const copies = await renderCompose(text(SOURCE))
   let stale = 0
-  for (const [path, text] of Object.entries(copies)) {
+  for (const [path, want] of Object.entries(copies)) {
     const full = join(HARNESS, path)
     const now = existsSync(full) ? readFileSync(full, 'utf8').replace(/\r\n/g, '\n') : null
-    if (now === text) continue
-    if (process.argv.includes('--write')) { writeFileSync(full, text); console.log(`wrote ${path}`) }
+    if (now === want) continue
+    if (process.argv.includes('--write')) { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, want); console.log(`wrote ${path}`) }
     else { console.error(`stale ${path}: run node scripts/render-compose.mjs --write`); stale++ }
   }
   if (stale) process.exit(1)
-  console.log(`compose: ${Object.keys(copies).length} copies match ${SOURCE}`)
+  console.log(`compose: ${Object.keys(copies).length} files match their sources`)
 }

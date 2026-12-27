@@ -118,6 +118,24 @@ Operation names are as the schemas gave them on 26 December 2026.
 
 Run a handoff test with files that already exist, at zero or near zero credits, before a plan depends on one. A test that writes anywhere is a write and waits for his yes.
 
+## What this file said before 27 December 2026
+
+Each line below stood in this file from 26 to 27 December 2026, when every operation it names was classed by the most it can do. It is kept so that the earlier claim, and the day it stopped being this file's word, stay readable. Follow the text above, never this table.
+
+| Where | Said until 27 December 2026 | Why it was replaced |
+|---|---|---|
+| The five places, Check | `divergent_score` checks sameness, with no condition. | Without the obvious answers passed in, or with its judge on, it calls a paid model, so it waits for his yes. |
+| Rules of assembly, 3 | `canvas_run` with confirm false is a free estimate. | Still true. With confirm true the same call generates, and waits for his yes, which the line did not say. |
+| A narrated piece | `creative_transcribe_audio` returns word timings, with no price. | Its schema prices each run, so it waits for his yes. |
+| A narrated piece | `creative_create_app` turns a tested flow into an app, with no limit named. | With `publish_current_flow` on it publishes to everybody the flow is shared with, so it waits for his yes. |
+| Rows into cards | Without `saveToDraft`, `create_post` publishes, and the line stopped there. | Publishing waits for his yes, and the line now says so. |
+| Music cut to the piece | `EditRecording` cuts to length, with no price named. | Its schema does not say whether an edit is charged, so it waits for his yes until one has been measured. |
+| Motion built in code | 21st Dev `create` and `more` were named with their plan limits only. | One spends AI credits for a component and can open a link to anyone, the other can publish to his public profile. Each waits for his yes. |
+| Motion built in code | `generate_image` and layer separation were named with no price. | They are paid from credits, and each waits for his yes. |
+| A voice agent | `agents_generate` was the way to make the agent, and `agents_run_tests` was named with no price. | A model writes the first at a cost its schema does not give, and the second is charged for each simulated conversation. Each waits for his yes. |
+| Evidence before words | `search_transcripts` and `search_podcasts` were named as reserved for two engines only. | They also draw on a paid allowance, so any other session waits for his yes. |
+| Tracked delivery | `make_send_link` was followed by an email with "his approval of the exact words". | The same rule, now in the words the check looks for: it waits for his yes. |
+
 ## When a chain has run
 
 Add the date, what ran and what was measured to the shape above through a pull request, and move the handoff out of the unproven list once it has been seen working. Measured unit costs belong in Control Center's catalogue, their one home, not here.

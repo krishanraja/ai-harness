@@ -1,5 +1,5 @@
 {
-  "_about": "Each operation that skills/tool-router/references/compositions.md names, by the most it can do. kind: read looks only and costs nothing; make builds or records something and can neither cost money nor reach anyone; paid can draw on credits, points or money, or its schema does not say; outward can reach a person or the public. when: the use that makes it paid or outward, where only some uses are. seen: the day a session last saw the name in its live tool list. Kept by scripts/check-compositions.mjs. It grants nothing.",
+  "_about": "Each operation that skills/tool-router/references/compositions.md names, by the most it can do. kind: read looks only and costs nothing; make builds or records something and can neither cost money nor reach anyone; paid can draw on credits, points or money, or its schema does not say; outward can reach a person or the public. when: the use that makes it paid or outward, where only some uses are. free_with: the flag that makes a paid one show its price and do nothing. seen: the day a session last saw the name in its live tool list. free_reads: other reads a compose helper may make, by tool, all last seen on their own day; each looks only, and costs nothing. scripts/render-compose.mjs writes the reads and the flags into the guard that holds those helpers (skills/tool-router/scripts/compose-guard.mjs). Kept by scripts/check-compositions.mjs. It grants nothing.",
   "not_operations": [
     "authority.never-publish-post-send",
     "board_press",
@@ -133,6 +133,9 @@
     "canvas_run": {
       "tool": "Higgsfield",
       "kind": "paid",
+      "free_with": {
+        "confirm": false
+      },
       "seen": "2026-12-27"
     },
     "check_voice": {
@@ -165,6 +168,9 @@
     "creative_generate_speech": {
       "tool": "ElevenLabs",
       "kind": "paid",
+      "free_with": {
+        "estimate_only": true
+      },
       "seen": "2026-12-27"
     },
     "creative_list_voices": {
@@ -180,6 +186,9 @@
     "creative_transcribe_audio": {
       "tool": "ElevenLabs",
       "kind": "paid",
+      "free_with": {
+        "estimate_only": true
+      },
       "seen": "2026-12-27"
     },
     "describe_capabilities": {
@@ -413,6 +422,92 @@
       "tool": "Riverside",
       "kind": "outward",
       "seen": "2026-12-27"
+    }
+  },
+  "free_reads": {
+    "seen": "2026-12-27",
+    "tools": {
+      "Buffer": [
+        "get_account",
+        "list_channels"
+      ],
+      "Canva": [
+        "get-export-formats",
+        "get-video-production-guide",
+        "help",
+        "list-brand-kits",
+        "search-brand-templates"
+      ],
+      "Claude artifacts": [
+        "describe_type",
+        "guide",
+        "list_types"
+      ],
+      "Control Center": [
+        "get_ai_answers",
+        "get_api_gateway_catalog",
+        "get_apify_learnings",
+        "get_drive_home",
+        "get_engine_brief",
+        "get_engine_credits",
+        "get_piece_board",
+        "get_route_gaps",
+        "get_service_economics_snapshot",
+        "get_skill",
+        "get_tool_value_catalog",
+        "get_venture_state",
+        "get_work_context",
+        "list_krish_actions",
+        "read_piece_material"
+      ],
+      "ElevenLabs": [
+        "account_get_usage",
+        "agents_calculate_llm_usage",
+        "agents_get_usage_limits",
+        "agents_list_llms",
+        "creative_get_flow_node_types",
+        "creative_get_guide",
+        "creative_get_model_guide",
+        "creative_get_model_schema"
+      ],
+      "Epidemic Sound": [
+        "GetAdaptationEntitlements",
+        "SearchSoundEffects"
+      ],
+      "HeyGen": [
+        "find_skill",
+        "get_account_info",
+        "get_image_models",
+        "get_video_models",
+        "get_video_voice_capabilities"
+      ],
+      "Higgsfield": [
+        "apps_describe",
+        "apps_search",
+        "balance",
+        "editing_room_get_prices",
+        "editing_room_list_presets",
+        "get_presets",
+        "list_voices",
+        "models_explore",
+        "show_plans_and_credits",
+        "show_usage_limits",
+        "workspace_credits"
+      ],
+      "Podchaser": [
+        "get_reference",
+        "get_usage"
+      ],
+      "Riverside": [
+        "editing_get_captions_presets",
+        "editing_get_editing_guide",
+        "editing_list_layouts",
+        "platform_get_credit_balance"
+      ],
+      "Suno": [
+        "account-usage",
+        "visuals-models"
+      ]
     }
   }
 }

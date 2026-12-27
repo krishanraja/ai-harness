@@ -4694,28 +4694,34 @@ skill_sections:
   - id: tool-router.discover-what-this-session
     file: skills/tool-router/SKILL.md
     heading: "Discover what this session can actually do"
-    text_sha: "0bf45204ef9b"
+    text_sha: "da4324466939"
     first_seen: "2026-10-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
-      sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
+      ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
+      sha256: "D928142076054A55B8175D9CA7E7F4086BE66347D947C0A559B0A086077D9E39"
     history:
       - text_sha: "1ad60f33b624"
         valid_until: "2026-12-26"
         source:
           kind: ruling
           ref: "666252d3b25f"
+      - text_sha: "0bf45204ef9b"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-compose-tools-into-one-piece.md"
+          sha256: "AB638197E99806779C385DC8071AE4CC485E56D0464CEF12FE207937700B0E30"
     status: live
   - id: tool-router.compose-when-something-is
     file: skills/tool-router/SKILL.md
     heading: "Compose when something is made or delivered"
-    text_sha: "1390f0fd1fcc"
+    text_sha: "f09f6265df40"
     first_seen: "2026-12-26"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "18BE9915AE6E32AA1EB6BBA9901CE23F06847D921205135326D1ACFC9EB46292"
+      sha256: "D928142076054A55B8175D9CA7E7F4086BE66347D947C0A559B0A086077D9E39"
     history:
       - text_sha: "abe655fc1ea9"
         valid_until: "2026-12-27"

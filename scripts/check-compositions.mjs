@@ -74,6 +74,12 @@ export function compositionProblems(text, state, { today = null } = {}) {
     if (!KINDS.includes(op.kind)) out.push(`${n}: kind is one of ${KINDS.join(', ')}`)
     if (!day.test(op.seen ?? '')) out.push(`${n}: seen is the day it was last read in a live list`)
   }
+  const beside = state.free_reads ?? {}
+  if (!day.test(beside.seen ?? '')) out.push('free_reads: seen is the day they were last read in a live list')
+  for (const [tool, names] of Object.entries(beside.tools ?? {})) for (const n of names) {
+    if (Object.values(ops).some((op) => op.tool === tool && op === ops[n])) out.push(`${n} is both an operation a chain shape names and a free read: keep it once`)
+  }
+  for (const [n, op] of Object.entries(ops)) if (op.free_with && op.kind !== 'paid') out.push(`${n}: free_with is for an operation that is otherwise paid`)
   for (const n of state.not_operations ?? []) if (!text.includes(`\`${n}\``)) out.push(`${n} is listed as not an operation and is no longer in ${REFERENCE}`)
   for (const shape of text.split(/^(?=###? )/m)) {
     const title = shape.split('\n', 1)[0].replace(/^#+ /, '')
@@ -85,7 +91,7 @@ export function compositionProblems(text, state, { today = null } = {}) {
   const by = recheckBy(text)
   if (!by) out.push(`${REFERENCE} no longer says "Re-check by <day> <month> <year>"`)
   else {
-    const oldest = Object.values(ops).map((op) => op.seen).filter((d) => day.test(d ?? '')).sort()[0]
+    const oldest = [...Object.values(ops).map((op) => op.seen), beside.seen].filter((d) => day.test(d ?? '')).sort()[0]
     if (oldest && by > daysAfter(oldest, LOOK_LASTS)) out.push(`${REFERENCE} says "Re-check by" ${by}, more than ${LOOK_LASTS} days after ${oldest}, the oldest day an operation in ${STATE} was seen: look again before moving that date`)
   }
   if (by && today && today > by) out.push(`${REFERENCE} was to be checked again by ${by}: read each operation in the live schemas, then run this with --seen`)
@@ -108,7 +114,9 @@ export function recordSeen(state, live, on) {
     missing.push(n)
     return [n, op]
   }))
-  return { state: { ...state, operations }, missing }
+  const beside = state.free_reads
+  const gone = Object.entries(beside?.tools ?? {}).flatMap(([tool, names]) => names.filter((n) => !have.has(`${server(tool)} ${n}`)))
+  return { state: { ...state, operations, ...(beside ? { free_reads: gone.length ? beside : { ...beside, seen: on } } : {}) }, missing: [...missing, ...gone] }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
