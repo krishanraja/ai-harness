@@ -5,8 +5,8 @@
  * Claude Code runs it before every call a helper makes, with the call on standard input. It lets a fixed list of reads
  * through and refuses everything else: exit code 2 stops the call, and any fault in here stops it too. A read that is
  * missing from the list is refused as well, which costs a plan one fact and never costs money. No tool that can make,
- * change, spend or send anything is on the list, not even one that would only show its price: that price is read by
- * the session that brings Krish the plan.
+ * change, spend or send anything is on the list, not even one that would only show its price: a plan
+ * calls that price unknown.
  *
  * READS, the day they were last read in the live tools and the day they must be read again (the re-check date of
  * references/compositions.md, which the nightly audit watches) are written by scripts/render-compose.mjs of krishanraja/ai-harness from state/tool-operations.json. Change it there.

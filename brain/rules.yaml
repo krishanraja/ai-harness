@@ -4701,7 +4701,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     history:
       - text_sha: "1ad60f33b624"
         valid_until: "2026-12-26"
@@ -4723,7 +4723,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     history:
       - text_sha: "abe655fc1ea9"
         valid_until: "2026-12-27"
@@ -4807,12 +4807,12 @@ skill_sections:
   - id: tool-router.references-compositions-md-rules
     file: skills/tool-router/references/compositions.md
     heading: "references/compositions.md, Rules of assembly"
-    text_sha: "f465a4c7cffb"
+    text_sha: "3626b41c03e9"
     first_seen: "2026-12-26"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     history:
       - text_sha: "dbd373234f6b"
         valid_until: "2026-12-27"
@@ -4824,12 +4824,12 @@ skill_sections:
   - id: tool-router.references-compose-run-md
     file: skills/tool-router/references/compose-run.md
     heading: "references/compose-run.md"
-    text_sha: "37d10aaec0f9"
+    text_sha: "38eb3c611474"
     first_seen: "2026-12-27"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     status: live
   - id: tool-router.scripts-compose-reader-md
     file: skills/tool-router/scripts/compose-reader.md
@@ -4839,17 +4839,17 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     status: live
   - id: tool-router.scripts-compose-guard-mjs
     file: skills/tool-router/scripts/compose-guard.mjs
     heading: "scripts/compose-guard.mjs"
-    text_sha: "88205dd8f6bd"
+    text_sha: "0420525dcac0"
     first_seen: "2026-12-27"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-27-compose-in-every-coding-tool.md"
-      sha256: "7FB68C056E4F3E5F45262AA4A69302F97C9C9A0E9547814E5501CDE91F3E7224"
+      sha256: "64C5C1FE1D34B07F0A828703D27AB434D71D2355A2608A81FB81843C57F24E18"
     status: live
   - id: tools-access.non-negotiable-rules
     file: skills/tools-access/SKILL.md

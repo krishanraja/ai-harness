@@ -14,7 +14,7 @@ In Claude Code a guard sees every call a `/compose` helper makes and refuses all
 
 1. Set your coding tool to ask before each call to a connected tool, where it can.
 2. Read the list of calls allowed: `node scripts/compose-guard.mjs --list` in this skill's folder, or the list at the top of that file. A session that can reach neither, or that finds the list past the day it had to be read again, calls no connected tool but Control Center's own reads.
-3. Make no other call to a connected tool before step 6, and let no helper make one at any time. Step 6 names the only others: the prices you read yourself, and the one ask you file.
+3. Make no other call to a connected tool but the one exception named in the rules below, and let no helper make any.
 
 These steps hold no provider's price, flag or balance. Those stand in `references/compositions.md`, which has a re-check date.
 
@@ -22,7 +22,7 @@ These steps hold no provider's price, flag or balance. Those stand in `reference
 
 The operating contract is right wherever these words differ from it.
 
-Read and propose only. In steps 1 to 5 every call you make to a connected tool is a read on the compose guard's list, and step 6 names the only calls beyond it. Load any tool's schema freely (ToolSearch "select:<exact tool name>"); loading one calls nothing. What waits for Krish's yes is rule authority.never-publish-post-send of his operating contract, and nothing here gives that yes. No tool on the list can also spend, not even with a flag that makes it show its price first, so write such a price as "not read": the session that shows Krish the plan reads it. Name no retired route. Write no record of this run; step 6 writes the ones that are due, once. Never copy private content (notes, transcripts, contacts, message bodies) into your answer. Write every sentence so that someone who has never heard of Krish or this project would understand it: whole plain sentences, no shorthand, no long dashes.
+Read and propose only. Every call you make to a connected tool is a read on the compose guard's list, with one exception: when the plan is finished, step 6 files the one ask and the records that are due in Control Center. Load any tool's schema freely (ToolSearch "select:<exact tool name>"); loading one calls nothing. What waits for Krish's yes is rule authority.never-publish-post-send of his operating contract, and nothing here gives that yes. No tool on the list can also spend, not even with a flag that makes it show its price first, so write such a price as "not read". Name no retired route. Write no record of this run; step 6 writes the ones that are due, once. Never copy private content (notes, transcripts, contacts, message bodies) into your answer. Write every sentence so that someone who has never heard of Krish or this project would understand it: whole plain sentences, no shorthand, no long dashes.
 
 ## Step 1. Read
 
@@ -126,4 +126,4 @@ The plan was put together from several chains and has not been checked as a whol
 
 ## Step 6. Bring it to Krish
 
-This step is yours and no helper's: you are the session that shows him the plan. First read each price it left as not read. Here, beyond the guard's list, you may make both kinds of price read in rule 3 of `references/compositions.md` ("Price before anything is spent"), the way that rule says and no other. A price you still cannot read is unknown, and you say so. Show him the plan and its last check, with what could not be read. File the one ask as `tool-router`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
+This step is yours and no helper's: you are the session that shows him the plan. Show it with its last check and with what could not be read. A price marked not read is unknown, and you say so in the plan's own words about its cost. File the one ask as `tool-router`'s compose section says, and write the records that are due, once. A yes to the plan starts the free and reversible work and nothing else.
