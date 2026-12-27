@@ -16,8 +16,8 @@ A photograph of Krish whose left edge is one straight cut, 10.3 degrees off vert
 - Leave out the children and it is the photograph alone. Give the box around it a height of 100px or more.
 - Keep his hair and chin inside the frame. Move the photograph with `position`, such as `"50% 13%"`.
 - On a phone, the photograph comes first at full width and the words follow it.
-- Use only the three photographs in the Imagery group. Never show one wider than its own file: 1024px for the portrait, 800px for the headshot and 700px for the white chair.
-- The cut goes on the portrait or the white chair. The headshot is shown whole and square, on `sky`.
-- The rights to all three are not confirmed. Until Krish says who took them and agrees, nobody else may publish one, or a piece that shows one.
+- This system holds no photograph of him yet, because nobody has recorded who took the three on krishraja.com. The figure in the preview is a stand-in, never to be published. Until Krish says who took one and that you may use it, use a flat `ink` panel with the same cut from the Shapes group.
+- Never show a photograph wider than its own file.
+- The cut goes on a portrait or a stage picture. A square headshot is shown whole, on `sky`.
 - The button says “Get in touch” on the homepage and “Ask about a keynote” on the speaker page.
 - On the homepage the corner also peels back to show a drawing of a brain. That stays on the homepage and is not in this component.

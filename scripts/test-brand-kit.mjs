@@ -61,6 +61,13 @@ test('slides: a shape keeps its own outline and words their own spacing, in Powe
   rmSync(dir, { recursive: true })
   return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
 })())
+test('slides: boxes that share a group become one named group, every id is its own, and a deck with no groups has none', (() => {
+  const bar = (n, group) => ({ x: 10 + n * 10, y: 20, w: 10, h: 30, fill: '#101010', group, name: `Bar ${n}` }), dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx')
+  const read = (boxes) => { writeFileSync(at, pptx({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes }] })); return execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }) }
+  const two = read([bar(0, 'White bars'), bar(1, 'White bars'), bar(2), bar(3, 'Sky bars')]), none = read([bar(0), bar(1)]); rmSync(dir, { recursive: true })
+  const ids = [...two.matchAll(/<p:cNvPr id="(\d+)"/g)].map((m) => m[1])
+  return (two.match(/<p:grpSp>/g) ?? []).length === 2 && /name="White bars"\/>.*?<a:off x="95250" y="190500"\/><a:ext cx="190500" cy="285750"\/><a:chOff x="95250" y="190500"\/>.*?name="Bar 0".*?name="Bar 1".*?<\/p:grpSp><p:sp>.*?name="Bar 2"/.test(two) && new Set(ids).size === ids.length && !/<p:grpSp>/.test(none)
+})())
 test('slides: notes reach PowerPoint, every part a file names is in it, and a deck with no notes has no notes pages', (() => {
   const deck = (notes) => ({ title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [], notes }, { ground: '#ffffff', boxes: [] }] })
   const dir = mkdtempSync(join(tmpdir(), 'notes-')), at = join(dir, 'a.pptx')
@@ -212,7 +219,12 @@ try {
   await refuses('a banned font under an innocent file name', (r) => { r.fonts[0].desktop = { drop: 'SuezOne-Regular.ttf', sha256: sha256(swap) } }, /which Krish has ruled out/)
   await refuses('a maker with no licence', (r) => { r.icons[0].maker = 'Somebody' }, /names a maker and no licence/)
   // What is waiting for a yes, and whose picture is in what, are read back out of the finished pages.
-  const doubt = recipe(); Object.assign(doubt.imagery[0], { rights: 'not confirmed' }); doubt.marks[0].variants['on-light'] = { ...doubt.marks[0].variants['on-light'], proposed: true }
+  const back = recipe(); Object.assign(back.imagery[0], { rights: 'not confirmed', called: 'the harbour at dawn' }); back.classPrefix = 'sf-'; back.bios[0].waits = 'Do not use this one yet.'
+  const without = await run(back, { out: join(work, 'back') }), reads = (p) => readFileSync(join(without.kit, p), 'utf8')
+  test('kit: a picture whose rights are not confirmed stays out until Krish says it may ship, and START HERE names it', !JSON.parse(reads('manifest.json')).files.some((f) => f.path.startsWith('Imagery/') && f.path !== 'Imagery/RIGHTS.csv') && /Left out: A photograph from the site: the harbour at dawn\. Nobody has recorded who took it\./.test(reads('00 START HERE.md')))
+  test('kit: its own tokens.css can carry a prefix, and the Claude system keeps the plain names', /^\.sf-/m.test(reads('colours/tokens.css')) && !/^\.(?!sf-)[a-z]/m.test(reads('colours/tokens.css')) && !/sf-/.test(reads('../system/project/tokens.css')))
+  test('kit: a biography that waits says so above its words', reads('Channel art/bios-and-descriptions.txt').includes(`\nDo not use this one yet.\n`))
+  const doubt = recipe(); Object.assign(doubt.imagery[0], { rights: 'not confirmed', allowed: { words: 'ship it as it is', on: '2026-12-01' } }); doubt.marks[0].variants['on-light'] = { ...doubt.marks[0].variants['on-light'], proposed: true }
   const unsure = await run(doubt, { out: join(work, 'unsure') }), its = JSON.parse(readFileSync(join(unsure.kit, 'manifest.json'), 'utf8')), rightsFile = readFileSync(join(unsure.kit, 'Imagery/RIGHTS.csv'), 'utf8'), pages = ['00 START HERE.md', '../system/project/README.md'].map((p) => listed(readFileSync(join(unsure.kit, p), 'utf8')))
   const wait = its.files.filter((f) => f.status === 'proposed').map((f) => f.path).sort().join()
   test('kit: the list of what is proposed is the manifest\'s own, a logo included, in both places', wait.includes('logos/') && pages.every((p) => p.paths.sort().join() === wait && p.count === wait.split(',').length), JSON.stringify(pages))

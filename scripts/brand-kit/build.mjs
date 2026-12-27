@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -218,7 +218,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     channel.push({ ...c, ...size, bytes, from, status: c.status ?? recipe.look.status, file: `${c.name}${is.type === 'image/png' ? '.png' : '.jpg'}` })
   })
   if (channel.length && !recipe.bios?.length) problems.push('there is channel art and no "bios" for its profiles')
-  const imagery = []
+  // A picture whose rights nobody has confirmed stays out, and START HERE says so, until the recipe holds Krish's own words that it may ship ("allowed").
+  const imagery = [], held = []
   for (const p of recipe.imagery ?? []) await attempt(`picture ${p.name}`, async () => {
     for (const k of ['maker', 'licence', 'people', 'where', 'alt']) if (!p[k]) throw new Error(`has no "${k}": a picture whose rights are not known stays out (list it in "leftOut")`)
     if (/unknown|unclear|not sure|\?/i.test(p.licence + p.maker)) throw new Error('has unknown rights: list it in "leftOut"')
@@ -230,6 +231,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     // The site serves a small copy. Where the maker still has a larger one, the kit gives that too, for a slide or a tall post.
     let large
     if (p.large) { const got = await sources.file(p.large), its = sizeOf(got.bytes); if (!(its.width > is.width) || Math.abs(its.width / its.height - is.width / is.height) > 0.01) throw new Error(`"large" is ${its.width} by ${its.height}, and has to be the same picture as the ${is.width} by ${is.height} one, larger`); large = { ...got, ...its, file: `${recipe.brand}-${p.name}-large-${its.width}w.jpg` } }
+    if (p.allowed && !(p.allowed.words && /^\d{4}-\d\d-\d\d$/.test(p.allowed.on ?? ''))) throw new Error('"allowed" needs Krish\'s exact "words" and the day he said them, "on"')
+    if (p.rights && !p.allowed) { if (!p.called) throw new Error('is held back, because its rights are not confirmed: it needs "called", what START HERE names it'); held.push({ ...p, bytes: undefined, ...is }); return }
     imagery.push({ ...p, large, bytes, from, ...is, file: `${recipe.brand}-${p.name}-${is.width}x${is.height}.${ext}`, web: `${recipe.brand}-${p.name}-web-${Math.min(1600, is.width)}w.${is.alpha ? 'png' : 'jpg'}` })
   })
   for (const l of recipe.leftOut ?? []) if (!l.what || !l.why) problems.push('"leftOut" lines need "what" and "why"')
@@ -260,7 +263,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (m.variants.some((v) => v.raster)) missing.push([`${m.title} as a vector`, 'no vector exists. The largest true picture is here, and it is never traced or enlarged'])
   }
   for (const n of Object.keys(ICONS)) if (!icons.some((i) => i.name === n) && !reasons.has('icons')) lacks(n)
-  for (const [f, list] of [['icons', icons], ['Channel art', channel], ['Imagery', imagery], ['Templates', templates], ['Email', email], ['Music', music]]) if (!list.length) lacks(f)
+  for (const [f, list] of [['icons', icons], ['Channel art', channel], ['Imagery', imagery], ['Templates', templates], ['Email', email], ['Music', music]]) if (!list.length && !(f === 'Imagery' && held.length)) lacks(f)
   for (const f of fonts) if (f.noDesktop && !fonts.some((x) => x.family === f.family && x.desktop && !x.printOnly)) missing.push([`${f.family} for a computer`, f.noDesktop])
   for (const k of reasons.keys()) problems.push(`"none" explains "${k}", which this kit does not lack`)
   for (const k of SECTIONS) if (typeof layout?.book?.[k] !== 'function') problems.push(`the layout has no book.${k}`)
@@ -299,7 +302,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const showing = (o, url, names) => Object.defineProperty(o, 'url', { enumerable: true, configurable: true, get: () => { for (const n of names) seen.add(n); return url } })
   const press = new Press(join(stage, 'work'), roots)
   try {
-    const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, icons, leftOut: recipe.leftOut ?? [], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
+    const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
     for (const f of fonts) {
       const folder = f.printOnly ? 'fonts/print only/' : 'fonts/', note = `font.${f.family.toLowerCase().replace(/\s+/g, '-')}`, licence = `${f.licence.kind}, ${f.licence.name}`
       if (f.desktop) add(`${folder}${f.desktop.name}`, f.desktop.bytes, { role: `${note}.${f.weight.replace(' ', '-')}.${f.style}.desktop`, from: f.desktop.from, licence })
@@ -308,7 +311,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     }
     const tokensJson = `${JSON.stringify(tokens.json(), null, 2)}\n`
     add('colours/tokens.json', tokensJson, { role: 'colour.tokens' })
-    add('colours/tokens.css', tokens.css(recipe.name, '../fonts/web/'), { role: 'colour.css' })
+    add('colours/tokens.css', tokens.css(recipe.name, '../fonts/web/', false, recipe.classPrefix), { role: 'colour.css' })
     add('colours/palette.txt', curly(paletteText(m, recipe)), { role: 'colour.palette.text' })
     for (const i of icons) add(`icons/${i.name}`, i.bytes, { role: `icon.${i.name}`, from: i.from, status: i.status, holds: [`icons/${i.name}`] })
 
@@ -324,7 +327,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       esc, url, face, date, brand: recipe.brand, name: recipe.name, is: recipe.is.text, look: recipe.look, recipe,
       hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, usage: tokens.usages.get(s.name) ?? s.usage, grows: tokens.grows.get(s.name), group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
       families: recipe.type.families, spacing: tokens.lists.spacing?.tokens ?? [], radius: tokens.lists.radius?.tokens ?? [], shadow: tokens.lists.shadow?.tokens ?? [],
-      words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing,
+      words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing, held,
       icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, whole: (v) => rounded(recipe, v), slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
       mark: (thing, ground, attrs = '') => { const v = m.marks.find((x) => x.thing === thing)?.variants.find((x) => x.ground === ground); if (!v) throw new Error(`the layout asks for the ${thing} ${ground}, which is not in the kit`); return `<img ${attrs} src="${url(`logos/${v.svg ?? v.png[0]}`)}" alt="${esc(v.title)}">` },
       picture: (path) => { const p = imagery.find((x) => [x.file, x.web, x.large?.file].includes(basename(path))); if (p) seen.add(p.name); return readFileSync(join(kit, path)) },
@@ -446,7 +449,7 @@ function rightsRow(f, from, channel) {
   const each = (get) => [...new Set(from.map(get).filter(Boolean))].join('. '), own = /^(Imagery|icons)\//.test(f.path), piece = channel.find((c) => f.role === `channel.${c.name}`)
   const people = [...new Set(from.map((r) => r.people).filter((p) => p && !/^(none|nobody)\b/i.test(p)))]
   const ends = [...new Set(from.map((r) => (r.rights ? 'not known' : r.ends ?? 'none')))]
-  return [f.path.replace(/^Imagery\//, ''), each((r) => r.maker), each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? `${each((r) => r.where)}${from.some((r) => r.small || r.large) ? ` ${upTo(f.width)}` : ''}` : `${piece ? `${piece.where}. ` : ''}Only as this finished piece.`, ends.includes('not known') ? 'not known' : ends.join(', ')]
+  return [f.path, each((r) => r.maker), each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? `${each((r) => r.where)}${from.some((r) => r.small || r.large) ? ` ${upTo(f.width)}` : ''}` : `${piece ? `${piece.where}. ` : ''}Only as this finished piece.`, ends.includes('not known') ? 'not known' : ends.join(', ')]
 }
 
 async function attemptPage(what, fn) { try { return await fn() } catch (e) { throw new Error(`${what}: ${e.message}`) } }
@@ -468,7 +471,7 @@ export function prove(kit, system, files, uploads) {
   // What is waiting for a yes is said in two places, and both have to be the manifest's own list.
   const waiting = files.filter((f) => f.status === 'proposed').map((f) => f.path).sort(), all = files.every((f) => f.status !== 'live' && f.status !== 'approved')
   if (!all) for (const [where, text] of [['00 START HERE.md', readFileSync(join(kit, '00 START HERE.md'), 'utf8')], ['the Claude README', readFileSync(join(system, 'project/README.md'), 'utf8')]]) { const { count, paths } = listed(text); if (count !== waiting.length || paths.sort().join('\n') !== waiting.join('\n')) wrong.push(`${where} says ${count} files are proposed and names ${paths.length}; the manifest has ${waiting.length}: ${waiting.filter((p) => !paths.includes(p)).join(', ')}`) }
-  for (const f of files.filter((x) => x.rights)) if (!readFileSync(join(kit, 'Imagery/RIGHTS.csv'), 'utf8').includes(f.path.replace(/^Imagery\//, ''))) wrong.push(`${f.path} shows a picture and has no line in RIGHTS.csv`)
+  for (const f of files.filter((x) => x.rights)) if (!readFileSync(join(kit, 'Imagery/RIGHTS.csv'), 'utf8').includes(f.path)) wrong.push(`${f.path} shows a picture and has no line in RIGHTS.csv`)
   if (sha256(readFileSync(join(kit, 'colours/tokens.json'))) !== sha256(readFileSync(join(system, 'project/tokens.json')))) wrong.push('the two copies of tokens.json differ')
   if (wrong.length) throw new Error(`the finished kit does not hold:\n  ${wrong.join('\n  ')}`)
 }

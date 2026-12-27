@@ -175,14 +175,15 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     ...lists,
   })
 
-  /** tokens.css, laid out as the design system type compiles it. fontBase is where the web fonts sit beside this copy. "still" gives each growing size as measured, for a page that is not a window. */
-  const css = (title, fontBase, still) => {
+  /** tokens.css, laid out as the design system type compiles it. fontBase is where the web fonts sit beside this copy. "still" gives each growing size as measured, for a page that is not a window. "prefix" goes in front of every type class, for a copy that is added to a website with classes of its own; the design system's own copy keeps the plain names it compiles. */
+  const css = (title, fontBase, still, prefix = '') => {
+    const cls = (n) => `.${prefix}${n.replace(/\./g, '\\.')}`
     const sizeOf = (name, s) => (!still && grows.get(name)?.css) || s.fontSize
     const value = (v) => (/^\{.+\}$/.test(v) ? `var(${cssName(v.slice(1, -1))})` : v)
     const tokens = listed.map((t) => ({ name: t.name, value: shown(t) }))
     const block = (sel, lines) => `${sel} {\n${lines.map((l) => `  ${l}`).join('\n')}\n}`
     // The type compiles this exact first line, dash included.
-    const out = [`/* ${title}: generated from tokens.json */`]
+    const out = [`/* ${title}: generated from tokens.json */`, ...(prefix ? [`/* Each type style is a class that starts with ${prefix}, such as .${prefix}${types.groups[0].styles[0].name}, so it cannot restyle a page that is already there. The colours, spaces and fonts are variables on :root. If your page has a variable of the same name, the file loaded last wins. */`] : [])]
     const shadow = (lists.shadow?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)
     out.push(block(`:root, [data-theme="${first}"]`, [...tokens.map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[first] ?? Object.values(t.value)[0])};`), ...shadow]))
     for (const { id } of themes.slice(1)) {
@@ -190,10 +191,10 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       if (own.length) out.push(block(`[data-theme="${id}"]`, own))
     }
     out.push(block(':root', [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)), ...Object.entries(types.families).map(([k, v]) => `--font-${k}: ${v};`)]))
-    for (const g of types.groups) for (const s of g.styles) out.push(block(`.${s.name.replace(/\./g, '\\.')}`, [`font-family: var(--font-${g.family});`, `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
+    for (const g of types.groups) for (const s of g.styles) out.push(block(cls(s.name), [`font-family: var(--font-${g.family});`, `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
     if (phone) {
       const own = [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `${cssName(t.name)}: var(${cssName(`${t.name}-phone`)});`))]
-      const inner = [...(own.length ? [block(':root', own)] : []), ...types.groups.flatMap((g) => g.styles.filter((s) => phones.get(s.name)).map((s) => { const p = phones.get(s.name); return block(`.${s.name.replace(/\./g, '\\.')}`, [`font-size: ${sizeOf(`${s.name}-phone`, p)};`, `line-height: ${p.lineHeight};`, ...(p.fontWeight !== s.fontWeight ? [`font-weight: ${p.fontWeight};`] : []), ...(p.letterSpacing && p.letterSpacing !== s.letterSpacing ? [`letter-spacing: ${p.letterSpacing};`] : []), ...(p.wordSpacing && p.wordSpacing !== s.wordSpacing ? [`word-spacing: ${p.wordSpacing};`] : [])]) }))]
+      const inner = [...(own.length ? [block(':root', own)] : []), ...types.groups.flatMap((g) => g.styles.filter((s) => phones.get(s.name)).map((s) => { const p = phones.get(s.name); return block(cls(s.name), [`font-size: ${sizeOf(`${s.name}-phone`, p)};`, `line-height: ${p.lineHeight};`, ...(p.fontWeight !== s.fontWeight ? [`font-weight: ${p.fontWeight};`] : []), ...(p.letterSpacing && p.letterSpacing !== s.letterSpacing ? [`letter-spacing: ${p.letterSpacing};`] : []), ...(p.wordSpacing && p.wordSpacing !== s.wordSpacing ? [`word-spacing: ${p.wordSpacing};`] : [])]) }))]
       if (inner.length) out.push(`@media (max-width: ${phone.below}) {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
     }
     for (const f of web) out.push(block('@font-face', [`font-family: "${f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, `font-style: ${f.style};`, 'font-display: swap;']))

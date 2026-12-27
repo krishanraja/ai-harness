@@ -49,7 +49,9 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `shows`, on a colour | The grounds a ring, a line or a sign has to be seen on, measured at 3:1 |
    | `smallest` | The one rule for the smallest logo, printed in START HERE and the README |
    | `use`, on an icon | The job of that one file. An icon made from somebody else's artwork also takes `maker`, `licence`, `people` and `ends`, and gets a line in `RIGHTS.csv` |
-   | `rights`, on a picture | `"not confirmed"` when nobody has recorded who made it. The kit then says so beside the picture, in START HERE and on the line of every file that shows it. Leave the picture out instead unless Krish has said it may ship |
+   | `rights`, on a picture | `"not confirmed"` when nobody has recorded who made it. The picture then stays out of the kit, and START HERE says so in the words of its `called`. A layout finds it in `k.held`, with its size and no file. To ship it as it is, add `"allowed": { "words": "<Krish's exact words>", "on": "2026-12-27" }`. The kit then says the rights are not confirmed beside the picture, in START HERE and on the line of every file that shows it |
+   | `waits`, on a biography | A line printed above it, for words that must not be used yet: what is wrong with them and what to use instead |
+   | `classPrefix` | `"kr-"` puts that in front of every type class in the kit's own `tokens.css`, so adding it to a website cannot restyle the site's own `.row` or `.button`. The Claude system's copy keeps the plain names, because the page compiles those itself |
    | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
    | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
@@ -73,7 +75,7 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
 | `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
-| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. A slide's `notes` become its speaker notes |
+| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. Boxes in a row that share a `group` name become one named group. A slide's `notes` become its speaker notes |
 | `email` | HTML for each email piece |
 
 ## The component pages

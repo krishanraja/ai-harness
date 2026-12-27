@@ -73,6 +73,14 @@ const sizesText = (m, r) => { const { phone, phones, types, lists, grows, usages
 /** What the kit does not hold, and why. A line kept for the maker, or one that only says a file has another name, stays in the manifest. */
 const gaps = (m, brief) => [...m.missing.filter(([, why]) => !brief || !/which is here$/.test(why)).map(([what, why]) => `- ${what}: ${why.replace(/\.$/, '')}.`), ...m.leftOut.filter((l) => !brief || !l.manifestOnly).map((l) => `- ${l.never ? '' : 'Left out: '}${l.what}. ${l.why}`)]
 const kitCommit = (m) => `Built from ${m.repos.map((x) => `github.com/${x.name} at ${x.commit.slice(0, 7)}`)[0]}.`
+/** A wide table of what goes on what is for the palette and the README. START HERE stays short enough to read at once. */
+const together = (r) => `${r.uses.rule.text} \`colours/palette.txt\` and the brand book say which colours go on each ground.${r.uses.then ? ` ${r.uses.then}` : ''}`
+const fiveLines = (m, r, brief) => { const { hexOf, jobs } = m.tokens, name = (j) => (typeof jobs[j] === 'string' ? `\`${jobs[j]}\` ${hexOf(jobs[j])}` : `none (${jobs[j].none})`), type = r.type.families.map((f) => `${f.name}: ${f.family}.${f.usage ? ` ${brief ? sentence(f.usage.split('. ')[0]) : f.usage}` : ''}`).join(' ')
+  return `1. Ground: ${name('ground')}. Text: ${name('text')}.
+2. Quiet text: ${name('quiet text')}. ${r.uses?.columns?.thin ? 'Thin dividers' : 'Lines'}: ${name('line')}.
+3. Main action: ${name('main action')}, with ${name('text on the main action')} on it.
+4. Warning: ${name('warning')}.
+5. ${type}` }
 /** START HERE on one page, for a recipe that names the jobs people do most ("start"). Everything else is in WHICH FILE GOES WHERE. */
 function onePage(m, r) {
   const { hexOf, jobs } = m.tokens
@@ -97,9 +105,15 @@ ${r.start.map((j) => `- **${j.job}.** ${j.text}`).join('\n')}
 
 Every other file is listed with its job in \`Channel art/00 WHICH FILE GOES WHERE.txt\`.
 
-## Colours and type
+${r.uses?.columns ? `## Colours and type in five lines
+
+${together(r)}
+
+${fiveLines(m, r, true)}
+
+` : `## Colours and type
 ${usesTable(m, r)}
-A warning is \`${jobs.warning}\` ${hexOf(jobs.warning)}. ${r.type.families.map((f) => `${f.name}: ${f.family}.`).join(' ')} Every size is in the brand book and in \`colours/palette.txt\`.
+A warning is \`${jobs.warning}\` ${hexOf(jobs.warning)}. ${r.type.families.map((f) => `${f.name}: ${f.family}.`).join(' ')} `}Every size is in the brand book and in \`colours/palette.txt\`.
 
 ## Never
 
@@ -125,8 +139,6 @@ ${r.retired?.length ? bullets(r.retired) : '- Nothing yet.'}
 
 export function startHere(m, r) {
   if (r.start) return onePage(m, r)
-  const { hexOf, jobs } = m.tokens
-  const name = (j) => (typeof jobs[j] === 'string' ? `\`${jobs[j]}\` ${hexOf(jobs[j])}` : `none (${jobs[j].none})`)
   const said = (v) => (v.status === m.look ? '' : ` (${v.status})`)
   const pngs = (v) => (v.png?.length ? ` or \`${v.png[0]}\`` : '')
   const one = (k) => { const at = (g) => k.variants.find((v) => v.ground === g), line = (what, v) => v && `  - ${what}: \`${v.svg ?? v.png[0]}\`${v.svg ? pngs(v) : ''}${said(v)}.`; const inks = ['black', 'white'].map(at).filter(Boolean)
@@ -136,8 +148,6 @@ export function startHere(m, r) {
   const shapes = main.filter((k) => k.shape), logos = main.filter((k) => !k.shape)
   const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${logos.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}${shapes.length ? `\n\n**A shape, not a logo.** ${shapes.map((k) => `${k.shape} Its files are in \`logos/\` too: ${k.variants.map((v) => `\`${v.svg ?? v.png[0]}\` ${groundWords(v.ground)}${said(v)}`).join(', ')}.`).join(' ')}` : ''}\n`
   const iconUses = [...new Set(m.icons.map((i) => i.use).filter(Boolean))].map((use) => [use, m.icons.filter((i) => i.use === use)])
-  // A wide table of what goes on what is for the palette and the README. This page stays short enough to read at once.
-  const together = r.uses && `${r.uses.rule.text} \`colours/palette.txt\` and the brand book say which colours go on each ground.${r.uses.then ? ` ${r.uses.then}` : ''}`
   const has = (folder) => m.files.some((f) => f.path.startsWith(`${folder}/`))
   const unsure = m.files.filter((f) => f.rights)
   const jobsList = [
@@ -153,7 +163,6 @@ export function startHere(m, r) {
     ...m.templates.map((t) => `- **${t.title}.** \`Templates/${t.file}\`${t.status === m.look ? '' : ` (${t.status})`}.`),
     ...m.email.map((e) => `- **${e.title}.** \`Email/${e.file}\`. ${e.live ? 'Live today.' : `${e.status === 'proposed' ? 'Proposed' : 'Not live yet'}.`}`),
   ].filter(Boolean)
-  const type = r.type.families.map((f) => `${f.name}: ${f.family}.${f.usage ? ` ${f.usage}` : ''}`).join(' ')
   const missing = gaps(m)
   return `# ${r.name} brand kit, made ${day(m.date)}
 
@@ -172,12 +181,8 @@ ${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : 
 ${jobsList.join('\n')}
 
 ## Colours and type in five lines
-${r.uses?.columns ? `\n${together}\n` : `${usesTable(m, r)}${r.uses?.then ? `\n${r.uses.then}\n` : ''}`}
-1. Ground: ${name('ground')}. Text: ${name('text')}.
-2. Quiet text: ${name('quiet text')}. ${r.uses?.columns?.thin ? 'Thin dividers' : 'Lines'}: ${name('line')}.
-3. Main action: ${name('main action')}, with ${name('text on the main action')} on it.
-4. Warning: ${name('warning')}.
-5. ${type}
+${r.uses?.columns ? `\n${together(r)}\n` : `${usesTable(m, r)}${r.uses?.then ? `\n${r.uses.then}\n` : ''}`}
+${fiveLines(m, r)}
 ${m.tokens.phone ? '\nEvery size, on a computer and on a phone, is in `colours/palette.txt`. The brand book shows each at true size.\n' : ''}
 ## Never
 
@@ -253,5 +258,5 @@ const CROP_WORDS = 'how-they-crop.jpg shows what each network hides.'
 export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}${r.start ? elsewhere(m, r) : ''}`
 /** The files outside this folder that START HERE has no room for, each with its job. */
 const elsewhere = (m, r) => { const lines = (list) => list.map(([file, job]) => `${file}\n  ${sentence(job)}`).join('\n\n')
-  return `\n\nThe logos folder\n\n${lines(m.marks.map((k) => [`${stem(k)}`, `${k.title}. ${k.smallest.text}`]))}\n\nThe end of each name says what the version is for: ${m.marks[0].variants.map((v) => `-${v.ground} ${groundWords(v.ground)}`).join(', ')}. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${r.brand}-logos-print.pdf\n  Every logo as shapes, for a printer. Its colours are screen colours, and a printer will ask to convert them.\n\n\nThe icons folder\n\n${lines(m.icons.map((i) => [i.name, i.use ?? 'The site’s own icon']))}\n\n\nThe colours folder\n\n${lines([['palette.pdf', 'Every colour, its job and the words that read on it'], ['palette.txt', 'The same colours and every type size, to copy from'], ['tokens.css', 'For a website'], ['tokens.json', 'For a design tool']])}\n\n\nThe Templates and Email folders\n\n${lines([...m.templates.map((t) => [t.file, t.title]), ...m.email.map((e) => [e.file, e.title])])}\n` }
-export const bios = (r) => `${r.name}: the words for each profile\n\n${r.bios.map((b) => `${b.where}${b.limit ? ` (up to ${b.limit} characters)` : ''}\n${b.text}`).join('\n\n')}\n`
+  return `\n\nThe logos folder\n\n${lines(m.marks.map((k) => [`${stem(k)}`, `${k.title}. ${k.shape ? `${k.shape} ` : ''}${k.smallest.text}`]))}\n\nThe end of each name says what the version is for: ${m.marks[0].variants.map((v) => `-${v.ground} ${groundWords(v.ground)}`).join(', ')}. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${r.brand}-logos-print.pdf\n  Every logo as shapes, for a printer. Its colours are screen colours, and a printer will ask to convert them.\n\n\nThe icons folder\n\n${lines(m.icons.map((i) => [i.name, i.use ?? 'The site’s own icon']))}\n\n\nThe colours folder\n\n${lines([['palette.pdf', 'Every colour, its job and the words that read on it'], ['palette.txt', 'The same colours and every type size, to copy from'], ['tokens.css', r.classPrefix ? `For a website. Each type style is a class that starts with ${r.classPrefix}, such as .${r.classPrefix}${m.tokens.types.groups[0].styles[0].name}` : 'For a website'], ['tokens.json', 'For a design tool']])}\n\n\nThe Templates and Email folders\n\n${lines([...m.templates.map((t) => [t.file, t.title]), ...m.email.map((e) => [e.file, e.title])])}\n` }
+export const bios = (r) => `${r.name}: the words for each profile\n\n${r.bios.map((b) => `${b.where}${b.limit ? ` (up to ${b.limit} characters)` : ''}\n${b.waits ? `${b.waits}\n` : ''}${b.text}`).join('\n\n')}\n`

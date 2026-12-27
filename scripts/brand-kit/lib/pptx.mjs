@@ -50,6 +50,7 @@ const outline = (b) => { if (!b.points) return `<a:prstGeom prst="${b.round ? 'e
  * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], colours: [12 hex], faces: { headline, text } }
  * A box is { x, y, w, h } with one of: fill (a flat shape), fade (a shape that thins out), guide (a dashed outline with a note), text (with size, colour,
  * face, line, align, anchor, title, and letters and gap: how much wider to set the letters and the spaces, in em) or picture (bytes, alt, and crop: how much to trim off the left, top, right and bottom, as shares of the picture).
+ * Boxes that follow each other and share a "group" name become one group in PowerPoint, so they move and scale as one piece.
  * "points" gives a fill or a picture an outline of its own instead of a rectangle: [[x, y], ...] in pixels from the box's top left corner.
  */
 export function pptx(doc) {
@@ -59,7 +60,7 @@ export function pptx(doc) {
   const notesPh = (body) => `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Notes"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr>${place({ x: 72, y: 432, w: 576, h: 456 })}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>${body}</p:txBody></p:sp>`
   const slides = doc.slides.map((s, i) => {
     const links = [['rId1', 'slideLayout', '../slideLayouts/slideLayout1.xml']]
-    const shapes = s.boxes.map((b, j) => {
+    const drawn = s.boxes.map((b, j) => {
       const id = j + 2, name = x(b.name ?? (b.text ? 'Text' : b.picture ? 'Picture' : 'Shape'))
       if (b.picture) {
         const key = b.picture.toString('base64', 0, 60) + b.picture.length
@@ -70,6 +71,14 @@ export function pptx(doc) {
       }
       const box = b.text !== undefined
       return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}${outline(b)}${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
+    })
+    let last = s.boxes.length + 1
+    const shapes = drawn.map((one, j) => { const g = s.boxes[j].group
+      if (!g) return one
+      if (s.boxes[j - 1]?.group === g) return ''
+      let n = j; while (s.boxes[n]?.group === g) n++
+      const all = s.boxes.slice(j, n), l = Math.min(...all.map((b) => b.x)), t = Math.min(...all.map((b) => b.y)), at = `x="${emu(l)}" y="${emu(t)}"`, size = `cx="${emu(Math.max(...all.map((b) => b.x + b.w)) - l)}" cy="${emu(Math.max(...all.map((b) => b.y + b.h)) - t)}"`
+      return `<p:grpSp><p:nvGrpSpPr><p:cNvPr id="${++last}" name="${x(g)}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off ${at}/><a:ext ${size}/><a:chOff ${at}/><a:chExt ${size}/></a:xfrm></p:grpSpPr>${drawn.slice(j, n).join('')}</p:grpSp>`
     }).join('')
     files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`])
     if (s.notes) {

@@ -126,7 +126,7 @@
       },
       {
         "by": "kit",
-        "text": "Open the space between words in Piazzolla by .06em, and by .08em in the opening headline. Letters close by .008em and .02em. A design tool calls the second one tracking: minus 8 and minus 20."
+        "text": "Set the space between words in Piazzolla .06em wider, or .08em wider in the opening headline and a profile page’s title. Set letters .02em closer in the opening headline and a profile page’s title, and .008em closer in every other heading. In a design tool this is tracking: minus 20 and minus 8."
       }
     ],
     "cut": [
@@ -146,7 +146,7 @@
       },
       {
         "by": "kit",
-        "text": "It is the left edge of a photograph of Krish. Where there is no photograph, it may be the left edge of one flat panel: ink on sky or on white, or sky on ink."
+        "text": "It is the left edge of a photograph of Krish, or of one flat panel: ink on sky or on white, or sky on ink."
       },
       {
         "text": "The small bars that count a figure lean by the same angle. They are the only other slanted thing.",
@@ -193,15 +193,15 @@
     "pictures": [
       {
         "by": "kit",
-        "text": "Real photographs of Krish, with his hair and chin inside the frame."
+        "text": "Use real photographs of Krish, with his hair and chin inside the frame, and only once he has said who took one and that you may use it."
       },
       {
         "by": "kit",
-        "text": "One photograph to a view. The portrait and the stage picture run to the edges and carry the cut. The headshot is shown whole and square, on sky, never on white."
+        "text": "One photograph to a view. A portrait or a stage picture runs to the edges and carries the cut. A square headshot is shown whole, on sky, never on white."
       },
       {
         "by": "kit",
-        "text": "These three are the largest files the site has, and they are small. Show none of them wider than its own file: 700 pixels for the white chair, 800 for the headshot and 1024 for the portrait."
+        "text": "Never show one wider than its own file. A stage screen needs at least 1920 pixels."
       }
     ],
     "motion": [
@@ -262,7 +262,7 @@
       },
       {
         "by": "kit",
-        "text": "Put the photograph on the right, behind the cut, and the words on flat sky at the left."
+        "text": "Put the panel or the photograph on the right, behind the cut, and the words on flat sky at the left."
       },
       {
         "by": "kit",
@@ -321,7 +321,7 @@
       },
       {
         "by": "kit",
-        "text": "Never show a photograph wider than its own file: 700 pixels for the white chair, 800 for the headshot, 1024 for the portrait. They go soft."
+        "text": "Never use a photograph of Krish until he has said who took it and that you may use it."
       }
     ]
   },
@@ -533,7 +533,7 @@
           "css": "src/index.css",
           "var": "--font-display"
         },
-        "usage": "Always at weight 800. Never in italics and never for a sentence of reading. Set the space between words .06em wider than the font does, and .08em in the opening headline.",
+        "usage": "Always at weight 800. Never in italics and never for a sentence of reading. Set the space between words .06em wider than the font does, or .08em in the two largest titles.",
         "styles": [
           {
             "name": "hero",
@@ -817,7 +817,7 @@
               "scope": ".home h1",
               "prop": "font-weight"
             },
-            "usage": "One line taken from a talk, in a ruled list.",
+            "usage": "One line taken from a talk, in a ruled list on white or mist. On sky, one may fill a whole slide.",
             "sample": {
               "in": "src/content/deck.ts",
               "text": "Never let a worker grade its own homework."
@@ -1133,8 +1133,8 @@
             },
             "usage": "A caption, a date, the foot of a page. This kit sets nothing smaller. The site goes lower only in notes and small controls, mostly at 16px and 15px.",
             "sample": {
-              "in": "docs/NORTH_STAR.md",
-              "text": "one way to ask"
+              "in": "src/content/appearances.ts",
+              "text": "Adobe Symposium, Sydney Opera House"
             },
             "phone": {
               "fontSize": {
@@ -1496,49 +1496,56 @@
       "use": "A browser tab, on every browser",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/favicon-16x16.png",
       "use": "The code of a website, and nothing else",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/favicon-32x32.png",
       "use": "The code of a website, and nothing else",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/apple-touch-icon.png",
       "use": "The home screen of an iPhone or iPad",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/icon-192.png",
       "use": "The home screen of an Android phone, and any space too small for the name",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/icon-512.png",
       "use": "An app store or a large tile",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "file": "public/icon-maskable-512.png",
       "use": "Android, where the phone cuts the shape",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The site serves these exact files",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished icon and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     }
   ],
   "channel": [
@@ -1549,11 +1556,8 @@
       "status": "live",
       "maker": "The figure was made with Bitmoji, which belongs to Snap. The card was drawn by the site's own script",
       "licence": "Live on krishraja.com. Snap sets the terms for the figure, so use the finished card and never the figure by itself",
-      "people": "a cartoon of Krish Raja", "ends": "not known"
-    },
-    {
-      "name": "profile-picture-1080",
-      "where": "The profile picture on LinkedIn, X and Substack"
+      "people": "a cartoon of Krish Raja",
+      "ends": "not known"
     },
     {
       "name": "linkedin-personal-banner-1584x396",
@@ -1585,12 +1589,14 @@
     {
       "where": "Business biography, for a board pack or an article",
       "in": "src/content/site.ts",
-      "text": "Krish Raja is an AI-native commercial strategy leader and the founder of Mindmake. Sixteen years scaling commercial businesses across Microsoft, Nine Entertainment, SingTel and Captify. He now builds the AI systems that run commercial engines in content, media and IP businesses."
+      "text": "Krish Raja is an AI-native commercial strategy leader and the founder of Mindmake. Sixteen years scaling commercial businesses across Microsoft, Nine Entertainment, SingTel and Captify. He now builds the AI systems that run commercial engines in content, media and IP businesses.",
+      "waits": "Do not use this one yet. Its second sentence is waiting for Krish to correct it. Until he does, use the speaker biography above."
     }
   ],
   "imagery": [
     {
       "name": "portrait",
+      "called": "the portrait that opens the site",
       "file": "src/assets/krish-portrait.webp",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
       "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
@@ -1602,6 +1608,7 @@
     },
     {
       "name": "headshot",
+      "called": "the square headshot on the executive profile",
       "file": "public/media/home/krish-headshot.jpg",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
       "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
@@ -1613,6 +1620,7 @@
     },
     {
       "name": "white-chair",
+      "called": "Krish in a white chair, on the keynote page",
       "file": "public/media/home/stage.jpg",
       "maker": "The site does not record who took it. Krish Raja has it on his own website",
       "licence": "Used by Krish Raja on krishraja.com. The rights are not confirmed, so nobody else may print or publish it until he says who took it and agrees",
@@ -1624,6 +1632,10 @@
     }
   ],
   "leftOut": [
+    {
+      "what": "A profile picture for LinkedIn, X and Substack",
+      "why": "It has to be a photograph of him, so it waits for the same answer."
+    },
     {
       "what": "The cartoon of Krish by itself",
       "why": "Snap owns the Bitmoji drawing. It is here only inside the icons and the share card that are already live."
@@ -1646,23 +1658,25 @@
       "name": "speaker-deck",
       "title": "A talk, in seven slides",
       "called": "Krish Raja: a talk in seven slides",
-      "note": "The title slide uses the portrait, which is 1024 pixels wide. It is sharp on a laptop. Ask Krish for the larger original before it goes on a stage screen"
+      "note": "It has no photograph yet. The speaker notes say how to put one in"
     },
     {
       "name": "speaker-one-sheet",
       "title": "One page for an event organiser: the biography, three talks and how to ask",
-      "called": "Krish Raja: one page for an event organiser"
+      "called": "Krish Raja: one page for an event organiser",
+      "note": "It has no photograph yet. The speaker notes say how to put one in"
     },
     {
       "name": "intro-slide",
       "title": "The slide an organiser shows while Krish walks on",
       "called": "Krish Raja: walk-on slide",
-      "note": "It uses the portrait, which is 1024 pixels wide. It is sharp on a laptop. Ask Krish for the larger original before it goes on a stage screen"
+      "note": "It has no photograph yet. The speaker notes say how to put one in"
     },
     {
       "name": "linkedin-post-1080x1350",
       "title": "A tall post that announces a talk",
-      "called": "Krish Raja: a post that announces a talk"
+      "called": "Krish Raja: a post that announces a talk",
+      "note": "It has no photograph yet. The speaker notes say how to put one in"
     },
     {
       "name": "linkedin-personal-banner-1584x396",
@@ -1691,18 +1705,73 @@
     "“Operator-advisor”, and the two older descriptions listed in POSITIONING.md."
   ],
   "notes": [
-    "The three photographs have no photographer named anywhere in the repository. The portrait is 1024 pixels wide and the site shows it up to 1200. The white chair photograph is 700 pixels wide and the site shows it up to 800.",
+    "The three photographs on the site have no photographer named anywhere in its repository, and nothing Krish has written says who took them. They were in the kit until 27 December 2026. To bring one back, give it \"allowed\", with his exact words and the day.",
     "The share card and the icons use a Bitmoji. Snap’s terms cover it, and nobody has checked them for paid speaking work.",
     "The site has a 2px keyboard ring on the homepage and a 3px one on the profile pages. This kit gives 3px.",
-    "The business biography is the site’s own words, kept as they are until Krish answers the question in 00 START HERE.md."
+    "The business biography is the site’s own words, kept as they are until Krish answers the question in 00 START HERE.md.",
+    "The one-sheet says “the decisions Krish still makes himself” where the site says “the decisions I still make myself”, because the rest of that page speaks of him as “he”. That waits for Krish."
   ],
   "claude": "https://claude.ai/artifact/UF3aKt8JUDMSWmAZ8X5g9H",
   "drive": "https://drive.google.com/drive/folders/10FZYljZmwLgvbKyp6skYtBvG12TbSyed",
   "questions": [
-    "Who took each of the three photographs, and may anyone else print them? Until he says, only Krish may publish them, or a piece that shows one. `Imagery/RIGHTS.csv` names every such file.",
-    "Has he larger originals of the portrait (1024 pixels wide here) and the white chair picture (700)?",
+    "Who took the three photographs of him on the site, and may other people publish and print them? If they may, are there larger originals? Until he says, none is in this kit.",
     "Do Snap’s terms let the Bitmoji cartoon, in the icons and the share card, stand for paid speaking work?",
     "May the business biography say “He has spent sixteen years scaling commercial businesses across Microsoft, Nine, SingTel and Captify”? The site’s own sentence has no verb.",
+    "May the one-sheet say “see the decisions Krish still makes himself”? The site says “I still make myself”.",
     "Would he like a second icon with an ink disc, for use on sky?"
+  ],
+  "oldGroups": {
+    "Imagery": { "drop": ["krishraja-portrait-web-1024w.jpg", "krishraja-headshot-web-800w.jpg", "krishraja-white-chair-web-700w.jpg"] }
+  },
+  "classPrefix": "kr-",
+  "start": [
+    {
+      "job": "His name, as the logo",
+      "text": "`logos/krishraja-name-on-light.svg` on a light ground, `logos/krishraja-name-on-dark.svg` on a dark one and `logos/krishraja-name-on-colour-sky.svg` on sky. PowerPoint and Canva take the PNG beside each."
+    },
+    {
+      "job": "A space under 120 pixels wide",
+      "text": "`icons/icon-192.png`, on white, mist or ink. Never on sky. A browser tab takes `icons/favicon.ico`. The brand book has the other sizes on page 5."
+    },
+    {
+      "job": "The cut",
+      "text": "A shape, not a logo. Page 7 of the brand book shows how to use it."
+    },
+    {
+      "job": "A talk",
+      "text": "`Templates/krishraja-speaker-deck.pptx` (proposed)."
+    },
+    {
+      "job": "One page for an event organiser",
+      "text": "`Templates/krishraja-speaker-one-sheet.pptx` (proposed)."
+    },
+    {
+      "job": "The slide for his walk to the stage",
+      "text": "`Templates/krishraja-intro-slide.pptx` (proposed)."
+    },
+    {
+      "job": "A post that announces a talk",
+      "text": "`Templates/krishraja-linkedin-post-1080x1350.pptx` (proposed)."
+    },
+    {
+      "job": "A LinkedIn banner or an X header",
+      "text": "`Channel art/linkedin-personal-banner-1584x396.png` and `Channel art/x-header-1500x500.png` (both proposed)."
+    },
+    {
+      "job": "The picture on a link to the site",
+      "text": "`Channel art/share-card-1200x630.png`."
+    },
+    {
+      "job": "A biography",
+      "text": "`Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "An email signature",
+      "text": "`Email/krishraja-signature.html` (proposed)."
+    },
+    {
+      "job": "Colours and type sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` or `colours/tokens.json` for code."
+    }
   ]
 }

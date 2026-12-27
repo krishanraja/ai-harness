@@ -1,11 +1,13 @@
-<!-- @dsCard group="Signature" height=750 width=1200 subtitle="The portrait and the one cut, 10.3 degrees off vertical" -->
+<!-- @dsCard group="Signature" height=750 width=1200 subtitle="Where the photograph stands, behind the one cut" -->
 <style>
 .home{background:none}
 </style>
 <div id="root"></div>
 <script>
+// A stand-in for the photograph: a plain head and shoulders, so the framing can be seen while the kit holds no photograph.
+const figure = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><rect width="1000" height="1000" fill="{{token behind}}"/><path d="M500 195c110 0 180 82 180 205 0 95-38 177-95 217v65c0 25 15 40 42 50l155 55c100 35 150 110 160 213H58c10-103 60-178 160-213l155-55c27-10 42-25 42-50v-65c-57-40-95-122-95-217 0-123 70-205 180-205z" fill="{{token quiet}}"/></svg>`);
 const h = React.createElement, K = window.KrishRaja;
-ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h(K.SlashPortrait, { src: "{{file Imagery/krishraja-portrait-web-1024w.jpg}}", alt: "Krish Raja" },
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h(K.SlashPortrait, { src: figure, alt: "Where the photograph goes" },
   h(K.Headline, { size: "hero", text: "Your AI Chief of Staff." }),
   h("p", null, "AI-Native Commercial Strategy Leader"),
   h(K.Button, { label: "Get in touch", href: "https://krishraja.com/#contact" }))));
