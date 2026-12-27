@@ -8,7 +8,7 @@
  *   node scripts/brand-kit/build.mjs index <folder>/<brand>/system [--onto <index.json>]    the Claude index, once the pictures are up
  *
  * --repos <a,b>     folders that hold checkouts (default: beside this repository, and the folder above that)
- * --drop <folder>   files the recipe says are handed over
+ * --drop <folder>   files the recipe says are handed over and that are not in brand-kits/files/<brand>/
  * --date <day>      the day the kit is made (default today)
  * --no-browser      everything that needs no browser, for a quick look and for CI; not a kit to ship
  *
@@ -26,7 +26,7 @@ import { pptx, slidePages } from './lib/pptx.mjs'
 import { Press } from './lib/press.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
 import { readTokens } from './lib/tokens.mjs'
-import { FOLDERS, GROUPS, bios, csv, curly, paletteText, readme, startHere, straight, whichFile } from './lib/words.mjs'
+import { FOLDERS, GROUPS, bios, csv, curly, listed, paletteText, readme, startHere, straight, whichFile } from './lib/words.mjs'
 
 export const KIT = '1 Brand kit (permanent)'
 const HERE = dirname(fileURLToPath(import.meta.url)), HARNESS = resolve(HERE, '../..')
@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -50,6 +50,16 @@ const CROPS = {
   'linkedin-personal-banner-1584x396': { hide: [48, 180, 400, 400], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [60, 134, 524, 524], round: true, says: 'On a phone the picture is larger and covers more.' } },
   'linkedin-company-banner-1128x191': { hide: [24, 90, 150, 150], says: 'The company logo covers the lower left, as a square.', phone: { hide: [46, 84, 210, 210], says: 'On a phone the logo is larger and covers more.' } },
 }
+/** What is left for words once every network has covered or trimmed its part, in the file's own pixels. */
+function safeOf(c) {
+  const r = cropOf(c.name)
+  if (!r) return ''
+  if (r.circle) return 'Keep everything that matters inside the circle that touches all four edges.'
+  const views = [r, r.phone].filter(Boolean), box = views.map((v) => v.keep ?? v.show).filter(Boolean), hides = views.filter((v) => v.hide).map((v) => v.hide)
+  if (hides.length) { const edge = Math.max(...hides.map((h) => h[0] + h[2])), from = Math.ceil((edge + c.width * 0.035) / 20) * 20; return `Safe area: keep every word between ${from} and ${c.width - 40} pixels from the left, and ${Math.max(0, ...views.map((v) => v.bar ?? 0)) || 20} pixels or more from the top. The picture on the profile covers everything up to ${edge}.` }
+  const [l, t, right, bottom] = [Math.max(...box.map((b) => b[0])), Math.max(...box.map((b) => b[1])), Math.min(...box.map((b) => b[0] + b[2])), Math.min(...box.map((b) => b[1] + b[3]))]
+  return `Safe area: keep every word between ${l} and ${right} pixels from the left, and between ${t} and ${bottom} from the top.`
+}
 const cropOf = (name) => CROPS[name.replace(/-line(?=-\d+x\d+$)/, '')]
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -62,7 +72,7 @@ async function readFonts(recipe, sources, attempt) {
   const out = []
   for (const f of recipe.fonts ?? []) await attempt(`font ${f.family} ${f.weight}`, async () => {
     const style = f.style ?? 'normal', printOnly = f.printOnly
-    if (!/^\d{3}( \d{3})?$/.test(f.weight ?? '')) throw new Error('needs "weight": "400", or "300 800" for a variable font')
+    if (!/^\d{1,4}( \d{1,4})?$/.test(f.weight ?? '')) throw new Error('needs "weight": "400", or "300 800" for a variable font')
     const kind = LICENCES[f.licence?.kind]
     if (!f.licence?.file) throw new Error('has no licence file')
     if (!kind) throw new Error(`has the licence "${f.licence.kind}"; this tool knows ${Object.keys(LICENCES).join(', ')}`)
@@ -131,6 +141,9 @@ async function readMarks(recipe, sources, tokens, attempt) {
 }
 const where = (f) => { if (f.row) return where(f.row.of[0].from); const r = f.svg ?? f.markup ?? f.font ?? f.shapes?.map((s) => Object.values(s).flatMap((v) => [v, ...Object.values(v?.values ?? {})]).find((v) => v?.code)).find(Boolean) ?? f.viewBox; return typeof r === 'string' ? r : r.path ?? r.code ?? r.url ?? r.npm ?? r.drop }
 
+/** Files a recipe needs that no repository or package serves, such as a fixed cut of a variable font, are kept beside the recipes. */
+const kept = (recipePath, recipe) => join(dirname(resolve(recipePath)), 'files', recipe.brand)
+
 export async function build(recipePath, { out, repos, drop, date = new Date().toISOString().slice(0, 10), browser = true, log = () => {} } = {}) {
   const recipe = JSON.parse(readFileSync(recipePath, 'utf8'))
   const problems = []
@@ -145,7 +158,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   for (const k of WORDS) if (!recipe.words?.[k]?.length) problems.push(`"words.${k}" is empty, and the README and the brand book need it`)
   halt()
   const roots = repos ?? [resolve(HARNESS, '..'), resolve(HARNESS, '../..')]
-  const sources = new Sources({ repos: { '': recipe.repo, ...recipe.repos }, roots, drop, cache: join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'brand-kit') })
+  const sources = new Sources({ repos: { '': recipe.repo, ...recipe.repos }, roots, drop: [drop, kept(recipePath, recipe)], cache: join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'brand-kit') })
   const layoutFile = resolve(dirname(recipePath), recipe.layout)
   if (!existsSync(layoutFile)) throw new Problems(recipe.name, [`no layout at ${recipe.layout}`])
   const layout = (await import(`${pathToFileURL(layoutFile).href}?${statSync(layoutFile).mtimeMs}`)).default
@@ -178,7 +191,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   if (recipe.smallest) await attempt('"smallest"', () => quote('smallest', recipe.smallest))
   if (recipe.uses) await attempt('"uses"', async () => {
     await quote('which colours', recipe.uses.rule)
-    for (const j of recipe.uses.jobs) for (const [what, need] of [['words', 4.5], ['accent', 3]]) if (j[what]) { const r = contrast(tokens.colour(j[what], j.theme), tokens.colour(j.ground, j.theme)); if (r < need) throw new Error(`${j.job}: ${j[what]} on ${j.ground} is ${r.toFixed(2)}:1 and needs ${need}:1`) }
+    for (const j of recipe.uses.jobs) for (const [what, need] of [['words', 4.5], ['accent', 3], ['button', 3], ['ring', 3]]) if (j[what]) { const r = contrast(tokens.colour(j[what], j.theme), tokens.colour(j.ground, j.theme)); if (r < need) throw new Error(`${j.job}: ${j[what]} on ${j.ground} is ${r.toFixed(2)}:1 and needs ${need}:1`) }
   })
   for (const m of marks) for (const k of ['clearSpace', 'smallest']) await attempt(`mark ${m.thing} ${k}`, () => quote(k, m[k]))
   for (const b of recipe.bios ?? []) await attempt(`bio ${b.where}`, async () => { await quote('bio', b); if (b.limit && [...b.text].length > b.limit) throw new Error(`is ${[...b.text].length} characters and the limit is ${b.limit}`) })
@@ -189,7 +202,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (!is.type) throw new Error('is not a picture')
     const got = is.sizes ?? [is.width]
     if (want && ![want].flat().every((n) => got.includes(n))) throw new Error(`is ${got.join(', ')} pixels and should be ${[want].flat().join(', ')}`)
-    icons.push({ name, bytes, from, ...is, use: i.use, status: i.status })
+    if (i.maker && !i.licence) throw new Error('names a maker and no licence')
+    icons.push({ name, bytes, from, ...is, use: i.use, status: i.status, maker: i.maker, licence: i.licence, people: i.people, ends: i.ends, rights: i.rights })
   })
   const channel = []
   for (const c of recipe.channel ?? []) await attempt(`channel art ${c.name}`, async () => {
@@ -269,11 +283,17 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (/\.(md|txt|csv|html|css|json|svg)$/.test(path) && SECRET.test(bytes.toString('utf8'))) throw new Error(`${path} holds something shaped like a password or key`)
     put(join(kit, path), bytes)
     const size = is.type?.startsWith('image/') && is.width ? { width: is.width, height: is.height } : {}
-    files.push({ path, role: about.role, status: about.status ?? recipe.look.status, ...size, bytes: bytes.length, sha256: sha256(bytes), licence: about.licence ?? recipe.owner, source: about.from ?? made })
+    // A piece that shows somebody else's picture carries that picture's licence, whoever drew the piece.
+    const holds = [...new Set(about.holds ?? [])].filter((n) => rights.has(n)), theirs = holds.map((n) => rights.get(n))
+    files.push({ path, role: about.role, status: about.status ?? recipe.look.status, ...size, bytes: bytes.length, sha256: sha256(bytes), licence: about.licence ?? ([...new Set(theirs.map((r) => r.licence))].join('. ') || recipe.owner), ...(holds.length ? { holds } : {}), ...(theirs.some((r) => r.rights) ? { rights: theirs.find((r) => r.rights).rights } : {}), source: about.from ?? made })
     return bytes
   }
   const upload = (group, name, path) => { const f = files.find((x) => x.path === path); put(join(system, 'uploads', group, name), readFileSync(join(kit, path))); uploads.push({ group, name, file: `uploads/${group}/${name}`, type: sizeOf(readFileSync(join(kit, path))).type, size: f.bytes, sha256: f.sha256, blob: null }) }
 
+  // Whose pictures are in what: every picture with a maker, and which of them each finished file shows, noted as the layout reaches for them.
+  const rights = new Map([...imagery.map((p) => [p.name, p]), ...icons.filter((i) => i.maker).map((i) => [`icons/${i.name}`, { ...i, where: `${i.use ?? 'The site’s own icon'}` }]), ...channel.filter((c) => c.maker).map((c) => [c.name, c])])
+  const seen = new Set(), watched = async (fn) => { seen.clear(); const out = await fn(); return [out, [...seen]] }
+  const showing = (o, url, names) => Object.defineProperty(o, 'url', { enumerable: true, configurable: true, get: () => { for (const n of names) seen.add(n); return url } })
   const press = new Press(join(stage, 'work'), roots)
   try {
     const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, icons, leftOut: recipe.leftOut ?? [], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
@@ -287,7 +307,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     add('colours/tokens.json', tokensJson, { role: 'colour.tokens' })
     add('colours/tokens.css', tokens.css(recipe.name, '../fonts/web/'), { role: 'colour.css' })
     add('colours/palette.txt', curly(paletteText(m, recipe)), { role: 'colour.palette.text' })
-    for (const i of icons) add(`icons/${i.name}`, i.bytes, { role: `icon.${i.name}`, from: i.from, status: i.status })
+    for (const i of icons) add(`icons/${i.name}`, i.bytes, { role: `icon.${i.name}`, from: i.from, status: i.status, holds: [`icons/${i.name}`] })
 
     const url = (path) => pathToFileURL(join(kit, path)).href
     const face = (family, weight, style = 'normal') => {
@@ -299,14 +319,14 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     }
     const k = {
       esc, url, face, date, brand: recipe.brand, name: recipe.name, is: recipe.is.text, look: recipe.look, recipe,
-      hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
+      hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, usage: tokens.usages.get(s.name) ?? s.usage, grows: tokens.grows.get(s.name), group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
       families: recipe.type.families, spacing: tokens.lists.spacing?.tokens ?? [], radius: tokens.lists.radius?.tokens ?? [], shadow: tokens.lists.shadow?.tokens ?? [],
       words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing,
-      icons: icons.map((i) => ({ ...i, bytes: undefined, url: url(`icons/${i.name}`) })), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
+      icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
       mark: (thing, ground, attrs = '') => { const v = m.marks.find((x) => x.thing === thing)?.variants.find((x) => x.ground === ground); if (!v) throw new Error(`the layout asks for the ${thing} ${ground}, which is not in the kit`); return `<img ${attrs} src="${url(`logos/${v.svg ?? v.png[0]}`)}" alt="${esc(v.title)}">` },
-      picture: (path) => readFileSync(join(kit, path)),
+      picture: (path) => { const p = imagery.find((x) => [x.file, x.web].includes(basename(path))); if (p) seen.add(p.name); return readFileSync(join(kit, path)) },
     }
-    const css = `${tokens.css(recipe.name, `${url('fonts/web')}/`)}\n*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:geometricPrecision;font-synthesis:none}img,svg{display:block}\n`
+    const css = `${tokens.css(recipe.name, `${url('fonts/web')}/`, true)}\n*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:geometricPrecision;font-synthesis:none}img,svg{display:block}\n`
     const doc = (title, body, extra = '') => `<!doctype html><html lang="en" data-theme="${tokens.themes[0].id}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}${extra}</style></head><body>${body}</body></html>`
     // A printer's page is a whole number of 1/300 inch. A page drawn a hair shorter than its paper leaves a thin line along the foot, so each is drawn to the edge and press.mjs trims the sliver.
     const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
@@ -330,26 +350,25 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         }
         vs.push(is)
       }
-      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
+      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, shape: mark.shape, clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
     }
-    k.pictures = imagery.map((p) => ({ ...p, bytes: undefined, url: url(`Imagery/${p.file}`) }))
+    k.pictures = imagery.map((p) => showing({ ...p, bytes: undefined }, url(`Imagery/${p.file}`), [p.name]))
     for (const p of imagery) {
-      const about = { role: `picture.${p.name}`, from: p.from, licence: p.licence, status: p.status }
+      const about = { role: `picture.${p.name}`, from: p.from, licence: p.licence, holds: [p.name], status: p.status ?? (p.rights ? `on the site, rights ${p.rights}` : undefined) }
       add(`Imagery/${p.file}`, p.bytes, about)
       const w = Math.min(1600, p.width), h = Math.round((w * p.height) / p.width)
       if (browser) add(`Imagery/${p.web}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${h}px}</style><img alt="" src="${url(`Imagery/${p.file}`)}">`, w, h, p.alpha ? { clear: true } : { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.web`, from: { ...made, picture: p.file } })
     }
-    if (imagery.length) add('Imagery/RIGHTS.csv', csv([['file', 'maker or source', 'licence', 'people shown', 'where it may be used', 'end date'], ...imagery.flatMap((p) => [p.file, p.web].map((f) => [f, p.maker, p.licence, p.people, p.where, p.ends ?? 'none'])), ...channel.filter((c) => c.maker).map((c) => [`Channel art/${c.file ?? `${c.name}.png`}`, c.maker, c.licence, c.people ?? 'none', `${c.where}. Only as this finished piece.`, c.ends ?? 'none'])]), { role: 'picture.rights' })
     for (const s of music) add(`Music/${s.file}`, s.bytes, { role: `music.${s.name}`, from: s.from, licence: s.licence })
 
     if (browser) {
-      const each = marks.flatMap((x) => m.marks.find((y) => y.thing === x.thing).variants.filter((v) => v.svg).map((v) => `<section class="page" style="background:${v.under};display:grid;place-items:center">${k.mark(x.thing, v.ground, `style="width:${x.kind === 'wide' ? 560 : 300}px;height:300px;object-fit:contain"`)}</section>`))
+      const each = marks.flatMap((x) => m.marks.find((y) => y.thing === x.thing).variants.filter((v) => v.svg).map((v) => `<section class="page" style="background:${v.under};display:grid;place-items:center">${x.shape ? k.mark(x.thing, v.ground, 'style="position:absolute;right:0;top:0;height:100%"') : k.mark(x.thing, v.ground, `style="width:${x.kind === 'wide' ? 560 : 300}px;height:300px;object-fit:contain"`)}</section>`))
       if (each.length) add(`logos/${recipe.brand}-logos-print.pdf`, await press.pdf(doc(`${recipe.name} logos`, each.join(''), sheet({ width: 794, height: 559 })), 794, 559, { rules: { least: 0 }, sheets: each.length, date }), { role: 'logo.print' })
       const draw = async (what, c) => { try { return await press.shot(doc(c.name, `<div class="page">${layout.art[c.name](k)}</div>`, `${sheet(c)}${layout.artCss?.(k) ?? ''}`), c.width, c.height, { rules: { ...rulesOfType, least: 0 } }) } catch (e) { throw new Error(`${what} ${c.name}: ${e.message}`) } }
       for (const c of channel) {
-        const bytes = c.drawn ? await draw('channel art', c) : c.bytes, file = c.file ?? `${c.name}.png`
-        add(`Channel art/${file}`, bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence })
-        m.channel.push({ name: c.name, file, where: c.where, status: c.status, width: c.width, height: c.height, url: url(`Channel art/${file}`) })
+        const [bytes, inside] = c.drawn ? await watched(() => draw('channel art', c)) : [c.bytes, []], file = c.file ?? `${c.name}.png`, holds = [...inside, c.name]
+        add(`Channel art/${file}`, bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence, holds })
+        m.channel.push(showing({ name: c.name, file, where: c.where, status: c.status, width: c.width, height: c.height, safe: safeOf(c) }, url(`Channel art/${file}`), holds))
       }
       // Copies at the size the book prints them, so a book full of pictures still fits through the connector.
       const small = new Map()
@@ -358,34 +377,37 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         if (!p) throw new Error(`the layout wants a small copy of ${name}, which is not in the kit`)
         const h = Math.round((width * p.height) / p.width), file = join(stage, 'work', `small-${name}.${on ? 'jpg' : 'png'}`)
         put(file, await press.shot(`<!doctype html><style>html,body{margin:0;background:${on ?? 'transparent'}}img{display:block;width:${width}px;height:${h}px}</style><img alt="" src="${p.url}">`, width, h, on ? { type: 'jpeg', quality: 84 } : { clear: true }))
-        small.set(name, pathToFileURL(file).href)
+        small.set(name, [pathToFileURL(file).href, () => p.url])
       }
-      k.small = (name) => small.get(name) ?? (() => { throw new Error(`the layout uses a small copy of ${name} it never asked for`) })()
+      k.small = (name) => { const [href, note] = small.get(name) ?? (() => { throw new Error(`the layout uses a small copy of ${name} it never asked for`) })(); note(); return href }
       const cropped = m.channel.filter((c) => cropOf(c.name))
-      if (cropped.length) { m.crops = true; const s = cropSheet(cropped, k, layout.crop?.(k) ?? ''); add('Channel art/how-they-crop.jpg', await press.shot(doc('How they crop', s.body, s.css), s.width, s.height, { type: 'jpeg', quality: 90, rules: { ...rulesOfType, least: 0 } }), { role: 'channel.crops' }) }
+      if (cropped.length) { m.crops = true; const [s, holds] = await watched(() => cropSheet(cropped, k, layout.crop?.(k) ?? '')); add('Channel art/how-they-crop.jpg', await press.shot(doc('How they crop', s.body, s.css), s.width, s.height, { type: 'jpeg', quality: 90, rules: { ...rulesOfType, least: 0 } }), { role: 'channel.crops', holds }) }
       for (const t of templates) {
         const about = { role: `template.${t.name}`, status: t.status, licence: t.licence }
         if (t.ready) { add(`Templates/${t.file}`, t.ready.bytes, { ...about, from: t.ready.from }); add(`Templates/${t.preview}`, t.sheet.bytes, { ...about, role: `${about.role}.preview`, from: t.sheet.from }); continue }
-        const deck = layout.slides[t.name](k), heads = recipe.type.families
+        const [deck, holds] = await watched(() => layout.slides[t.name](k)), heads = recipe.type.families
+        about.holds = holds
         const shade = [...['text', 'ground', 'quiet text', 'line', 'main action', 'text on the main action', 'warning'].map((j) => k.jobs[j]).filter((x) => typeof x === 'string').map((x) => k.hex(x)), ...m.swatches.map((s) => s.themes[0].hex)].filter((c, i, a) => a.indexOf(c) === i)
-        Object.assign(deck, { title: `${recipe.name} ${t.title.toLowerCase()}`, colours: Array.from({ length: 12 }, (_, i) => shade[i % shade.length]), faces: { headline: heads[0].family, text: heads.at(-1).family } })
+        Object.assign(deck, { title: t.called ?? `${recipe.name}: ${t.title}`, colours: Array.from({ length: 12 }, (_, i) => shade[i % shade.length]), faces: { headline: heads[0].family, text: heads.at(-1).family } })
         add(`Templates/${t.file}`, pptx(deck), about)
-        k.templates.push({ ...t, ready: undefined, sheet: undefined, slides: deck })
+        k.templates.push(Object.defineProperty({ ...t, ready: undefined, sheet: undefined }, 'slides', { enumerable: true, get: () => { for (const n of holds) seen.add(n); return deck } }))
         const pics = new Map(), pages = slidePages(deck, esc, (b) => { const n = sha256(b).slice(0, 16); if (!pics.has(n)) { const at = join(stage, 'work', `${n}.${sizeOf(b).type === 'image/jpeg' ? 'jpg' : 'png'}`); put(at, b); pics.set(n, pathToFileURL(at).href) } return pics.get(n) })
         add(`Templates/${t.preview}`, await attemptPage(`template ${t.name}`, () => press.pdf(doc(deck.title, pages.join(''), sheet(deck)), deck.width, deck.height, { rules: { ...rulesOfType, least: 0 }, sheets: pages.length, date })), { ...about, role: `${about.role}.preview` })
       }
       for (const e of email) {
         const about = { role: `email.${e.name}`, status: e.status, licence: e.licence }
-        add(`Email/${e.file}`, e.got ? e.got.bytes : e.size ? await draw('email', { ...e, ...e.size }) : `${curly(layout.email[e.name](k).trim())}\n`, { ...about, from: e.got?.from })
+        const [body, holds] = e.got ? [e.got.bytes, []] : await watched(() => (e.size ? draw('email', { ...e, ...e.size }) : `${curly(layout.email[e.name](k).trim())}\n`))
+        add(`Email/${e.file}`, body, { ...about, holds, from: e.got?.from })
       }
-      const book = {}
-      for (const s of [...SECTIONS, ...Object.keys(layout.book).filter((x) => !SECTIONS.includes(x))]) book[s] = [layout.book[s](k)].flat()
+      const book = {}, inBook = {}
+      for (const s of [...SECTIONS, ...Object.keys(layout.book).filter((x) => !SECTIONS.includes(x))]) { const [pages, holds] = await watched(() => layout.book[s](k)); book[s] = [pages].flat(); inBook[s] = holds }
       const order = [...SECTIONS.slice(0, -1), ...Object.keys(book).filter((s) => !SECTIONS.includes(s)), 'rules'].flatMap((s) => book[s])
       const say = m.swatches.flatMap((s) => s.themes.map((t) => t.hex.slice(0, 7))), aside = asides.flatMap((a) => [a.name, ...a.colours.map((c) => c.hex)])
       const print = (what, pages, must) => attemptPage(what, () => press.pdf(doc(`${recipe.name} ${what}`, pages.map((p) => `<section class="page">${p}</section>`).join(''), `${sheet(layout.page)}${layout.css(k)}`), layout.page.width, layout.page.height, { rules: rulesOfType, must, sheets: pages.length, date }))
-      add('brand-book.pdf', await print('brand book', order, [...say, ...aside, recipe.is.text, ...recipe.type.families.map((f) => f.family), ...k.words.do, ...k.words.never, ...m.marks.flatMap((x) => [x.title, x.clearSpace.text, x.smallest.text])]), { role: 'book' })
-      add('colours/palette.pdf', await print('palette', book.colours, [...say, ...m.swatches.flatMap((s) => [s.usage, ...s.themes.map((t) => t.rgb)])]), { role: 'colour.palette' })
-    } else for (const c of channel) { if (c.bytes) add(`Channel art/${c.file}`, c.bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence }); m.channel.push({ ...c, file: c.file ?? `${c.name}.png`, bytes: undefined }) }
+      add('brand-book.pdf', await print('brand book', order, [...say, ...aside, recipe.is.text, ...recipe.type.families.map((f) => f.family), ...k.words.do, ...k.words.never, ...m.marks.flatMap((x) => [x.title, x.clearSpace.text, x.smallest.text])]), { role: 'book', holds: Object.values(inBook).flat() })
+      add('colours/palette.pdf', await print('palette', book.colours, [...say, ...m.swatches.flatMap((s) => [s.usage, ...s.themes.map((t) => t.rgb)])]), { role: 'colour.palette', holds: inBook.colours })
+    } else for (const c of channel) { if (c.bytes) add(`Channel art/${c.file}`, c.bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence, holds: [c.name] }); m.channel.push({ ...c, file: c.file ?? `${c.name}.png`, bytes: undefined, safe: safeOf(c) }) }
+    if (files.some((f) => f.holds)) add('Imagery/RIGHTS.csv', csv([['file', 'maker or source', 'licence', 'people shown', 'where it may be used', 'end date'], ...files.filter((f) => f.holds).map((f) => rightsRow(f, f.holds.map((n) => rights.get(n)), channel))]), { role: 'picture.rights' })
     if (channel.length) {
       add('Channel art/00 WHICH FILE GOES WHERE.txt', curly(whichFile(m, recipe)), { role: 'channel.guide' })
       add('Channel art/bios-and-descriptions.txt', curly(bios(recipe)), { role: 'channel.bios' })
@@ -398,7 +420,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     put(join(system, 'project/tokens.css'), tokens.css(recipe.name, 'fonts/web/'))
     put(join(system, 'project/README.md'), curly(readme(m, recipe)))
     for (const f of fonts.filter((x) => x.web)) { put(join(system, 'project/fonts/web', f.web.name), f.web.bytes); put(join(system, 'project/fonts', f.licence.name), f.licence.bytes) }
-    const take = { Logos: /^logos\/.*\.(svg|png)$/, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-web-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
+    const shapes = m.marks.filter((x) => x.shape).flatMap((x) => x.variants.flatMap((v) => [v.svg, ...v.png])).filter(Boolean), isShape = { test: (p) => shapes.includes(basename(p)) }
+    const take = { Logos: { test: (p) => /^logos\/.*\.(svg|png)$/.test(p) && !isShape.test(p) }, Shapes: isShape, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-web-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
     for (const [group, re] of Object.entries(take)) {
       for (const f of files.filter((x) => re.test(x.path) && !(group === 'Brand book' && x.path.startsWith('Templates/')))) upload(group, basename(f.path), f.path)
       if (group === 'Templates') for (const t of files.filter((x) => /^Templates\/.*\.pptx$/.test(x.path))) put(join(system, 'project/assets/Templates', basename(t.path)), readFileSync(join(kit, t.path)))
@@ -414,6 +437,14 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   renameSync(stage, home)
   log(`${files.length} files in ${join(home, KIT)}`)
   return { home, kit: join(home, KIT), system: join(home, 'system'), files, uploads, measured: tokens.measured }
+}
+
+/** One line of RIGHTS.csv. A piece made from somebody's picture has the picture's line, and may be used only as the finished piece. */
+function rightsRow(f, from, channel) {
+  const each = (get) => [...new Set(from.map(get).filter(Boolean))].join('. '), own = /^(Imagery|icons)\//.test(f.path), piece = channel.find((c) => f.role === `channel.${c.name}`)
+  const people = [...new Set(from.map((r) => r.people).filter((p) => p && !/^(none|nobody)\b/i.test(p)))]
+  const ends = [...new Set(from.map((r) => (r.rights ? 'not known' : r.ends ?? 'none')))]
+  return [f.path.replace(/^Imagery\//, ''), each((r) => r.maker), each((r) => r.licence), people.join(', ') || each((r) => r.people) || 'none', own ? each((r) => r.where) : `${piece ? `${piece.where}. ` : ''}Only as this finished piece.`, ends.includes('not known') ? 'not known' : ends.join(', ')]
 }
 
 async function attemptPage(what, fn) { try { return await fn() } catch (e) { throw new Error(`${what}: ${e.message}`) } }
@@ -432,6 +463,10 @@ export function prove(kit, system, files, uploads) {
     ...JSON.parse(readFileSync(join(kit, 'colours/tokens.json'), 'utf8')).type.fonts.filter((f) => !there.includes(f.file)).map((f) => `tokens.json names ${f.file}, which is not there`),
     ...uploads.filter((u) => !files.some((f) => f.sha256 === u.sha256)).map((u) => `${u.name} is in the Claude system and not in the kit`),
   ]
+  // What is waiting for a yes is said in two places, and both have to be the manifest's own list.
+  const waiting = files.filter((f) => f.status === 'proposed').map((f) => f.path).sort(), all = files.every((f) => f.status !== 'live' && f.status !== 'approved')
+  if (!all) for (const [where, text] of [['00 START HERE.md', readFileSync(join(kit, '00 START HERE.md'), 'utf8')], ['the Claude README', readFileSync(join(system, 'project/README.md'), 'utf8')]]) { const { count, paths } = listed(text); if (count !== waiting.length || paths.sort().join('\n') !== waiting.join('\n')) wrong.push(`${where} says ${count} files are proposed and names ${paths.length}; the manifest has ${waiting.length}: ${waiting.filter((p) => !paths.includes(p)).join(', ')}`) }
+  for (const f of files.filter((x) => x.rights)) if (!readFileSync(join(kit, 'Imagery/RIGHTS.csv'), 'utf8').includes(f.path.replace(/^Imagery\//, ''))) wrong.push(`${f.path} shows a picture and has no line in RIGHTS.csv`)
   if (sha256(readFileSync(join(kit, 'colours/tokens.json'))) !== sha256(readFileSync(join(system, 'project/tokens.json')))) wrong.push('the two copies of tokens.json differ')
   if (wrong.length) throw new Error(`the finished kit does not hold:\n  ${wrong.join('\n  ')}`)
 }
@@ -492,7 +527,7 @@ export function index(system, { onto, now = new Date().toISOString(), log = () =
 export async function check(recipePath, { repos, drop, log = () => {} } = {}) {
   const recipe = JSON.parse(readFileSync(recipePath, 'utf8')), roots = repos ?? [resolve(HARNESS, '..'), resolve(HARNESS, '../..')]
   const at = async (pick) => {
-    const s = new Sources({ repos: { '': recipe.repo, ...recipe.repos }, roots, drop, cache: join(tmpdir(), 'brand-kit-check') })
+    const s = new Sources({ repos: { '': recipe.repo, ...recipe.repos }, roots, drop: [drop, kept(recipePath, recipe)], cache: join(tmpdir(), 'brand-kit-check') })
     if (pick) for (const [key, r] of Object.entries(s.repos)) s.repos[key] = { ...r, commit: s.git(s.dir(key), ['rev-parse', pick]).toString().trim() }
     s.dirs.clear()
     const faults = [], attempt = async (what, fn) => { try { return await fn() } catch (e) { faults.push(`${what}: ${e.message}`) } }

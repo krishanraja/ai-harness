@@ -28,9 +28,9 @@ function untar(tgz, path) {
 }
 
 export class Sources {
-  /** repos: { '': {name, commit}, other: {name, commit} }; roots: folders that hold checkouts; drop: a folder of handed-over files. */
+  /** repos: { '': {name, commit}, other: {name, commit} }; roots: folders that hold checkouts; drop: folders of handed-over files, looked in one after another. */
   constructor({ repos, roots, drop, cache }) {
-    Object.assign(this, { repos, roots, drop, cache, used: new Map(), sheets: new Map(), dirs: new Map() })
+    Object.assign(this, { repos, roots, drop: [drop ?? []].flat().filter(Boolean), cache, used: new Map(), sheets: new Map(), dirs: new Map() })
   }
 
   dir(key) {
@@ -77,8 +77,8 @@ export class Sources {
       from = { package: s.npm, path: s.path }
     } else if (s.url) { bytes = await this.fetched(s.url); from = { url: s.url } }
     else if (s.drop) {
-      const at = this.drop && join(this.drop, s.drop)
-      if (!at || !existsSync(at)) throw new Error(`${s.drop} was to be handed over with --drop and is not there`)
+      const at = this.drop.map((d) => join(d, s.drop)).find((p) => existsSync(p))
+      if (!at) throw new Error(`${s.drop} is not in brand-kits/files, and was not handed over with --drop`)
       bytes = readFileSync(at); from = { handedOver: s.drop, ...(s.origin ? { origin: s.origin } : {}) }
     } else if (s.path) {
       const key = s.repo ?? ''

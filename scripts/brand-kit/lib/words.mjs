@@ -24,19 +24,43 @@ const markFiles = (marks) => { const vs = alike(marks); return vs && `${marks.ma
 export const groundWords = (g) => GROUND[g] ?? `on ${g.replace(/^on-colour-?/, '') || 'colour'}`
 const capital = (s) => s[0].toUpperCase() + s.slice(1)
 const STATUS = { live: 'This look is live.', approved: 'This look is approved and not live yet.', proposed: 'This look is proposed. Krish has not approved it yet.' }
+/** Every file that waits for a yes, by folder, so one list can be read by a person and checked against the manifest by listed(). */
+const waitingList = (files) => {
+  const waiting = files.filter((f) => f.status === 'proposed'), by = new Map()
+  for (const f of waiting) { const cut = f.path.lastIndexOf('/') + 1, at = f.path.slice(0, cut) || 'this folder'; by.set(at, [...by.get(at) ?? [], f.path.slice(cut)]) }
+  return waiting.length ? `**Proposed means Krish has not approved it yet. Do not publish these until Krish says yes.** ${waiting.length === 1 ? 'This 1 file is' : `These ${waiting.length} files are`} proposed:\n\n${[...by].map(([at, names]) => `- \`${at}\`: ${names.map((n) => `\`${n}\``).join(', ')}`).join('\n')}\n` : ''
+}
+/** The same list, read back out of a finished page. */
+export function listed(text) {
+  const block = /(\d+) files? (?:is|are) proposed:\n\n((?:- .+\n)+)/.exec(text)
+  return { count: Number(block?.[1] ?? 0), paths: [...(block?.[2] ?? '').matchAll(/^- `([^`]+)`: (.+)$/gm)].flatMap(([, at, names]) => [...names.matchAll(/`([^`]+)`/g)].map(([, n]) => (at === 'this folder' ? n : at + n))) }
+}
+const Proposed = (v, look) => (v.status === look ? '' : `${v.status[0].toUpperCase()}${v.status.slice(1)}`)
+const sentence = (s) => `${s.replace(/\.$/, '')}.`
 const bullets = (list) => list.map((x) => `- ${x.text ?? x}`).join('\n')
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 export const csv = (rows) => `${rows.map((r) => r.map((x) => curly(x ?? '')).map((c) => (/[",\n]/.test(c ?? '') ? `"${String(c).replace(/"/g, '""')}"` : c ?? '')).join(',')).join('\r\n')}\r\n`
 
 /** Which colours go together, for the jobs that come up most. */
-export const usesTable = (m, r) => { const u = r.uses; if (!u) return ''; // A see-through line is given as the plain colour it makes on its ground, which is what a design tool needs.
-  const c = (n, j) => { if (!n) return 'none'; const v = m.tokens.colour(n, j.theme); return `${hex(v.a < 1 ? over(v, m.tokens.colour(j.ground, j.theme)) : v)} \`${n}\`` }
-  return `\n${u.rule.text}\n\n| What you are making | Ground | Words | Mint | Lines |\n|---|---|---|---|---|\n${u.jobs.map((j) => `| ${j.job} | ${[j.ground, j.words, j.accent, j.line].map((n) => c(n, j)).join(' | ')} |`).join('\n')}\n`.replace('| Mint |', `| ${u.accent ?? 'Accent'} |`) }
+export const usesTable = (m, r) => { const u = r.uses; if (!u) return ''
+  // Every token has one value here, the one in tokens.css. A see-through one also says what it looks like on its ground, which is what a design tool needs. A cell may hold a size after the name: "ink 2px".
+  const c = (cell, j) => { if (!cell) return 'none'; const [n, ...size] = cell.split(' '), v = m.tokens.colour(n, j.theme); return `${hex(v)} \`${n}\`${v.a < 1 ? `, which looks ${hex(over(v, m.tokens.colour(j.ground, j.theme)))} there` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
+  const columns = Object.entries({ ground: 'Ground', words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } })
+  return `\n${u.rule.text}\n\n| What you are making | ${columns.map(([, h]) => h).join(' | ')} |\n|---|${columns.map(() => '---|').join('')}\n${u.jobs.map((j) => `| ${j.job} | ${columns.map(([k]) => c(j[k], j)).join(' | ')} |`).join('\n')}\n` }
 /** Every size that changes on a phone, both values side by side. */
 export const sizesTable = (m) => { const { phone, phones, types, lists } = m.tokens; if (!phone) return ''; const twin = (n, of) => (phones.get(n) ? of(phones.get(n)) : 'the same')
-  const size = (s) => `${s.fontSize} on ${s.lineHeight}`
+  const size = (s) => `${s.fontSize} on ${s.lineHeight}`, { grows } = m.tokens, wide = [...grows.values()].find((g) => g.at !== phone.at)?.at
+  // Where the site lets a size grow with the window, the measured size is one example of it, so the least and the most are given too.
+  if (wide) { const range = (n) => { const g = grows.get(n); return g?.least ? `${g.least} to ${g.most}` : g ? 'follows the window' : 'always the same' }
+    return `| Name | In a window ${wide[0]} wide, as an example | Least to most, over ${phone.below} wide | On a phone ${phone.at[0]} wide |\n|---|---|---|---|\n${types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${range(s.name)} | ${twin(s.name, size)}${grows.get(`${s.name}-phone`)?.least ? `, from ${range(`${s.name}-phone`)}` : ''} |`).join('\n')}\n${['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | always the same | ${phones.get(t.name)} |`)).join('\n')}` }
   return `| Name | On a computer | On a phone, up to ${phone.below} wide |\n|---|---|---|\n${[...types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${twin(s.name, size)} |`), ...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${phones.get(t.name)} |`))].join('\n')}` }
-const phoneLine = (m) => (m.tokens.phone ? `\nSizes change on a phone. The computer sizes are measured on a screen ${m.sizesAt ?? '1440 by 900'}, the phone sizes on one ${m.tokens.phone.at.join(' by ')}.\n\n${sizesTable(m)}\n` : '')
+/** The same sizes for a plain text file: one line to a name. */
+const sizesText = (m) => { const { phone, phones, types, lists, grows, usages } = m.tokens, out = ['Type and spaces', '']
+  const line = (s, g) => `${s.fontSize}, line height ${s.lineHeight}${g?.least ? `. It grows with the window, from ${g.least} to ${g.most}` : ''}`
+  for (const s of types.groups.flatMap((g) => g.styles)) { if (phone && !phones.has(s.name)) continue
+    const own = phones.get(s.name); out.push(s.name, `  ${usages.get(s.name) ?? s.usage}`, `  ${grows.get(s.name) ? `In a window ${grows.get(s.name).at.join(' by ')}: ` : ''}${line(s, grows.get(s.name))}.`, ...(own ? [`  On a phone ${phone.at.join(' by ')}: ${line(own, grows.get(`${s.name}-phone`))}.`] : []), `  Weight ${s.fontWeight}${s.letterSpacing ? `, letters ${s.letterSpacing}` : ''}${s.wordSpacing ? `, words ${s.wordSpacing}` : ''}.`, '') }
+  for (const t of ['spacing', 'radius'].flatMap((k) => lists[k]?.tokens ?? [])) { if (phone && !phones.has(t.name)) continue; out.push(`${t.name}: ${t.value}${phones.get(t.name) ? `, and ${phones.get(t.name)} on a phone` : ''}`, `  ${t.usage}`) }
+  return out }
 
 export function startHere(m, r) {
   const { hexOf, jobs } = m.tokens
@@ -47,24 +71,26 @@ export function startHere(m, r) {
     return [`- **${k.title}.**`, line('On a dark ground', at('on-dark')), line('On a light ground', at('on-light')), ...k.variants.filter((v) => /^on-colour|^transparent/.test(v.ground)).map((v) => line(capital(groundWords(v.ground)), v)), inks.length && `  - In one ink: ${inks.map((v) => `\`${v.svg ?? v.png[0]}\``).join(' or ')}.`].filter(Boolean).join('\n') }
   // The logo is spelled out. Drawings that share its versions are named once, with the endings that finish each name.
   const small = m.marks.filter((k) => k.kind === 'symbol'), set = small.length > 1 ? small : [], main = m.marks.filter((k) => !set.includes(k))
-  const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${main.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}\n`
+  const shapes = main.filter((k) => k.shape), logos = main.filter((k) => !k.shape)
+  const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${logos.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}${shapes.length ? `\n\n**A shape, not a logo.** It is in \`logos/\` too. ${[...new Set(shapes.map((k) => k.shape))].join(' ')}\n\n${shapes.map(one).join('\n')}` : ''}\n`
+  const iconUses = [...new Set(m.icons.map((i) => i.use).filter(Boolean))].map((use) => [use, m.icons.filter((i) => i.use === use)])
   const has = (folder) => m.files.some((f) => f.path.startsWith(`${folder}/`))
+  const unsure = m.files.filter((f) => f.rights)
   const jobsList = [
     marks,
     `- **Printing a logo.** \`logos/${r.brand}-logos-print.pdf\`. Its colours are screen colours; a printer will ask to convert them.`,
-    ...m.icons.filter((i) => i.use).map((i) => `- **${i.use}.** \`icons/${i.name}\`.`),
-    has('icons') && !m.icons.every((i) => i.use) && '- **A browser tab, a phone or an app store.** `icons/`, under the names the site uses.',
-    '- **Canva, Figma or a printer asking for colours.** `colours/palette.txt` to copy from, `colours/palette.pdf` to look at.',
+    ...iconUses.map(([use, list]) => `- **${use}.** ${list.map((i) => `\`icons/${i.name}\``).join(', ')}.`),
+    has('icons') && !iconUses.length && '- **A browser tab, a phone or an app store.** `icons/`, under the names the site uses.',
+    '- **Canva, Figma or a printer asking for colours, and every type size.** `colours/palette.txt` to copy from, `colours/palette.pdf` to look at.',
     '- **Code.** `colours/tokens.css`, or `colours/tokens.json` for a tool.',
     '- **Setting type on a computer.** Install the files in `fonts/` first, before you open a template. A website uses `fonts/web/`.',
     ...m.channel.map((c) => `- **${c.where}.** \`Channel art/${c.file}\`${c.status === m.look ? '' : ` (${c.status})`}.`),
-    has('Imagery') && '- **A picture.** `Imagery/`. Read its line in `Imagery/RIGHTS.csv` before you use it.',
-    ...m.templates.map((t) => `- **${t.title}.** \`Templates/${t.file}\`${t.status === m.look ? '' : ` (${t.status})`}. Install the fonts first.`),
-    ...m.email.map((e) => `- **${e.title}.** \`Email/${e.file}\`. ${e.live ? 'Live today.' : 'Not live yet.'}`),
+    has('Imagery') && '- **A picture.** `Imagery/`. Read its line in `Imagery/RIGHTS.csv` before you use it.' + (unsure.length ? ' **The rights are not confirmed.**' : ''),
+    ...m.templates.map((t) => `- **${t.title}.** \`Templates/${t.file}\`${t.status === m.look ? '' : ` (${t.status})`}.`),
+    ...m.email.map((e) => `- **${e.title}.** \`Email/${e.file}\`. ${e.live ? 'Live today.' : `${e.status === 'proposed' ? 'Proposed' : 'Not live yet'}.`}`),
   ].filter(Boolean)
   const type = r.type.families.map((f) => `${f.name}: ${f.family}.${f.usage ? ` ${f.usage}` : ''}`).join(' ')
   const missing = [...m.missing.map(([what, why]) => `- ${what}: ${why.replace(/\.$/, '')}.`), ...m.leftOut.map((l) => `- Left out: ${l.what}. ${l.why}`)]
-  const waiting = m.files.filter((f) => f.status === 'proposed' && !/^logos\//.test(f.path))
   return `# ${r.name} brand kit, made ${day(m.date)}
 
 This folder holds everything needed to make something that looks like ${r.name}. Start with \`brand-book.pdf\` to see it.
@@ -76,7 +102,7 @@ ${r.is.text}
 ## Is this look live
 
 ${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}
-${waiting.length && m.look !== 'proposed' ? `\n**Proposed means Krish has not approved it yet. Do not publish it until its status says live.** ${waiting.length === 1 ? 'One file is' : `These ${waiting.length} files are`} proposed:\n\n${waiting.map((f) => `- \`${f.path}\``).join('\n')}\n` : ''}
+${m.look !== 'proposed' && waitingList(m.files) ? `\n${waitingList(m.files)}` : ''}${r.questions?.length ? `\nQuestions only Krish can answer:\n\n${bullets(r.questions)}\n` : ''}
 ## Which file for which job
 
 ${jobsList.join('\n')}
@@ -88,7 +114,7 @@ ${usesTable(m, r)}${r.uses?.then ? `\n${r.uses.then}\n` : ''}
 3. Main action: ${name('main action')}, with ${name('text on the main action')} on it.
 4. Warning: ${name('warning')}.
 5. ${type}
-${phoneLine(m)}
+${m.tokens.phone ? '\nSizes change on a phone, and some grow with the window. Every one is in `colours/palette.txt`, and the brand book shows them at true size.\n' : ''}
 ## Never
 
 ${bullets(r.words.never)}
@@ -121,7 +147,7 @@ export function paletteText(m, r) {
     out.push('')
   }
   for (const a of m.asides ?? []) out.push(`${a.name}, kept apart from the colours above`, `  ${a.where}.`, ...a.colours.map((c) => `  ${c.name}: ${c.hex.toUpperCase()}   RGB ${c.rgb}   ${c.usage}`), '')
-  return out.join('\n')
+  return [...out, ...sizesText(m)].join('\n')
 }
 
 export function readme(m, r) {
@@ -131,12 +157,12 @@ export function readme(m, r) {
   const use = (list) => list.map((t) => `- \`${t.name}\` ${t.value}. ${t.usage}`).join('\n')
   const rest = m.swatches.filter((s) => !s.job)
   const parts = {
-    'Look status': `${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}`,
+    'Look status': `${STATUS[m.look]}${r.look.line ? ` ${r.look.line}` : ''}${m.look !== 'proposed' && waitingList(m.files) ? `\n\n${waitingList(m.files).trimEnd()}\n\nThis list is for the whole kit. ${m.email.length ? `The email files are in ${r.drive ? `[the brand kit folder in Drive](${r.drive})` : 'the brand kit folder in Drive'}, not here.` : ''}` : ''}${m.files.some((f) => f.rights) ? `\n\nThe rights to these pictures are not confirmed, so only Krish may publish them, or anything that shows one: ${m.imagery.filter((p) => p.rights).map((p) => p.name.replace(/-/g, ' ')).join(', ')}.` : ''}`,
     'Who it is for': said('who'),
     'Voice and words': said('voice'),
-    Logo: `${markFiles(m.marks) || m.marks.map((k) => `**${k.title}.** ${k.variants.map((v) => `${capital(groundWords(v.ground))}, use \`${v.svg ?? v.png[0]}\`.`).join(' ')}`).join('\n\n')}\n\n${bullets([...new Set([...(r.smallest ? [r.smallest.text] : []), ...m.marks.flatMap((k) => [k.clearSpace.text, k.smallest.text])])])}${r.words.logo?.length ? `\n${said('logo')}` : ''}`,
+    Logo: `${markFiles(m.marks) || m.marks.map((k) => `**${k.title}${k.shape ? ', a shape and not a logo' : ''}.** ${k.shape ? `${k.shape} ` : ''}${k.variants.map((v) => `${capital(groundWords(v.ground))}, use \`${v.svg ?? v.png[0]}\`${v.status === m.look ? '' : ` (${v.status})`}.`).join(' ')}`).join('\n\n')}\n\n${bullets([...new Set([...(r.smallest ? [r.smallest.text] : []), ...m.marks.flatMap((k) => [k.clearSpace.text, k.smallest.text])])])}${r.words.logo?.length ? `\n${said('logo')}` : ''}`,
     Colour: `${usesTable(m, r).trim()}${r.uses ? '\n\n' : ''}| Job | Token | ${m.tokens.themes.map((t) => t.name).join(' | ')} |\n|---|---|${m.tokens.themes.map(() => '---|').join('')}\n${Object.entries(jobs).map(([j, t]) => (typeof t === 'string' ? `| ${j} | \`${t}\` | ${m.tokens.themes.map(({ id }) => hexOf(t, id)).join(' | ')} |` : `| ${j} | none: ${t.none} |${m.tokens.themes.map(() => ' |').join('')}`)).join('\n')}${rest.length ? `\n\n${rest.map((s) => `- \`${s.name}\`: ${s.usage}`).join('\n')}` : ''}${r.words.colour?.length ? `\n\n${said('colour')}` : ''}${(m.asides ?? []).map((a) => `\n\n**${a.name}, kept apart.** ${a.where}. ${a.colours.map((c) => `${c.name} ${c.hex}`).join(', ')}.`).join('')}`,
-    Type: `${r.type.families.map((f) => `- **${f.name}.** Set in ${f.family} (\`--font-${f.key}\`).${f.usage ? ` ${f.usage}` : ''}`).join('\n')}\n\n${sizesTable(m)}${m.tokens.phone ? '\n\n' : ''}${tokens.type.groups.flatMap((g) => g.styles).filter((s) => !m.tokens.phones.get(s.name.replace(/-phone$/, '')) || !s.name.endsWith('-phone')).map((s) => `- \`${s.name}\`: ${s.fontSize} on ${s.lineHeight}, weight ${s.fontWeight}. ${s.usage}`).join('\n')}`,
+    Type: `${r.type.families.map((f) => `- **${f.name}.** Set in ${f.family} (\`--font-${f.key}\`).${f.usage ? ` ${f.usage}` : ''}`).join('\n')}\n\n${sizesTable(m)}${m.tokens.phone ? '\n\n' : ''}${tokens.type.groups.flatMap((g) => g.styles).filter((s) => !m.tokens.phones.get(s.name.replace(/-phone$/, '')) || !s.name.endsWith('-phone')).map((s) => `- \`${s.name}\`: ${s.fontSize} on ${s.lineHeight}, weight ${s.fontWeight}${s.wordSpacing ? `, words ${s.wordSpacing} further apart` : ''}. ${m.tokens.usages.get(s.name) ?? s.usage}`).join('\n')}`,
     'Layout and shape': [said('layout'), ...['spacing', 'radius', 'shadow'].filter((k) => tokens[k]).map((k) => use(tokens[k].tokens))].join('\n\n'),
     Pictures: said('pictures'), Motion: said('motion'), Components: said('components'),
     Never: said('never'),
@@ -144,15 +170,18 @@ export function readme(m, r) {
   return `${HEADINGS.map((h) => `## ${h}\n\n${parts[h]}`).join('\n\n')}\n`
 }
 
+const markLines = (k, m) => k.variants.map((v) => `- \`${v.svg ?? v.png[0]}\`: ${k.title.toLowerCase()} ${groundWords(v.ground)}.${Proposed(v, m.look) ? ` ${Proposed(v, m.look)}.` : ''}`).join('\n')
+
 export const GROUPS = {
-  Logos: (m) => (markFiles(m.marks) || m.marks.map((k) => `- **${k.title}.** ${k.variants.map((v) => `\`${v.svg ?? v.png[0]}\` ${groundWords(v.ground)}`).join('; ')}.`).join('\n')) + '\n\nUse the SVG. Use a PNG only where SVG is refused. Never recolour, stretch or redraw one.',
-  Icons: (m) => `${m.icons.filter((i) => i.use).map((i) => `- \`${i.name}\`: ${i.use}.`).join('\n')}${m.icons.some((i) => i.use) ? '\n\n' : ''}Copy these with the names they have. They are the exact files the site serves.`,
-  'Channel art': (m) => m.channel.map((c) => `- \`${c.file}\`: ${c.where}.${c.status === m.look ? '' : ` ${c.status[0].toUpperCase()}${c.status.slice(1)}.`}`).join('\n'),
-  Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`: ${p.alt} Licence: ${p.licence}. ${p.where}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
-  Templates: (m) => m.templates.map((t) => `- \`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.`).join('\n'),
+  Logos: (m) => { const ks = m.marks.filter((k) => !k.shape); return `${markFiles(ks) || ks.map((k) => markLines(k, m)).join('\n')}\n\nUse the SVG. Use a PNG only where SVG is refused. Never recolour, stretch or redraw one.` },
+  Shapes: (m) => `${m.marks.filter((k) => k.shape).map((k) => `${k.shape}\n\n${markLines(k, m)}`).join('\n\n')}\n\nThese are shapes and not logos. Never set one floating by itself, as a badge or beside the name.`,
+  Icons: (m) => `${m.icons.map((i) => `- \`${i.name}\`${i.use ? `: ${i.use}` : ''}.`).join('\n')}\n\nCopy these with the names they have. They are the exact files the site serves.${m.icons.find((i) => i.maker) ? ` ${sentence(m.icons.find((i) => i.maker).maker)} ${sentence(m.icons.find((i) => i.maker).licence)}` : ''}`,
+  'Channel art': (m) => `${m.channel.map((c) => `- \`${c.file}\`: ${c.where}.${Proposed(c, m.look) ? ` ${Proposed(c, m.look)}.` : ''}`).join('\n')}${m.crops ? '\n- `how-they-crop.jpg`: what each network hides on a computer and on a phone. To look at, never to post.' : ''}`,
+  Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
+  Templates: (m, r) => `${m.templates.map((t) => `- ${Proposed(t, m.look) ? `${Proposed(t, m.look)}. ` : ''}\`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.`).join('\n')}\n\n${r.drive ? `The files to edit are in \`Templates\`, in [the ${r.name} brand kit folder in Drive](${r.drive}).` : `The files to edit are in \`Templates\`, in the ${r.name} brand kit folder in Drive.`} Install the fonts first.`,
   'Brand book': (m, r) => `- \`brand-book.pdf\`: the whole look on paper.\n- \`palette.pdf\`: every colour, its job and the text that reads on it.\n- \`${r.brand}-logos-print.pdf\`: every logo as shapes, for a printer.`,
 }
 
 const CROP_WORDS = 'how-they-crop.jpg shows what each network hides.'
-export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}`
+export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}`
 export const bios = (r) => `${r.name}: the words for each profile\n\n${r.bios.map((b) => `${b.where}${b.limit ? ` (up to ${b.limit} characters)` : ''}\n${b.text}`).join('\n\n')}\n`

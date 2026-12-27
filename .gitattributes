@@ -7,9 +7,11 @@
 *.jpeg -text
 *.gif -text
 *.pdf -text
+*.ttf -text
 
 # Font licences are kept exactly as their makers wrote them.
 scripts/brand-kit/fixture/source/fonts/OFL-*.txt -whitespace
+brand-kits/files/*/OFL-*.txt -whitespace
 
 # Append-only ledgers written by several workflows at once: keep both sides'
 # lines on a merge or rebase instead of conflicting.

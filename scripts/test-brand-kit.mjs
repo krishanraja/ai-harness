@@ -11,7 +11,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build, check, index, KIT } from './brand-kit/build.mjs'
+import { build, check, index, KIT, prove } from './brand-kit/build.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
@@ -20,7 +20,7 @@ import { sizeOf } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
 import { trimmed } from './brand-kit/lib/press.mjs'
-import { curly, HEADINGS } from './brand-kit/lib/words.mjs'
+import { curly, HEADINGS, listed } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -106,7 +106,8 @@ try {
   test('kit: a colour kept to one page is in the palette and the README, and never in the tokens', kit('colours/palette.txt').includes('Regatta day, kept apart') && kit('colours/palette.txt').includes('#8A2F5A') && !kit('colours/tokens.json').includes('8a2f5a'))
   test('kit: the night mark is fixed and drawn from the same shapes', kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('#e8eef0') && kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('M0 0H58L0 58Z'))
   const style = (n) => tokens.type.groups.flatMap((g) => g.styles).find((x) => x.name === n)
-  test('kit: a size that changes on a phone has both values, and one that does not has one', style('next-boat').fontSize === '86.4px' && style('next-boat-phone').fontSize === '44px' && !style('reading-phone') && tokens.spacing.tokens.find((t) => t.name === 'berth-phone').value === '24px' && kit('colours/tokens.css').includes('@media (max-width: 700px)') && /\| `next-boat` \| 86\.4px on 0\.98 \| 44px on 0\.98 \|/.test(kit('00 START HERE.md')))
+  test('kit: a size that changes on a phone has both values, and one that does not has one', style('next-boat').fontSize === '86.4px' && style('next-boat-phone').fontSize === '44px' && !style('reading-phone') && tokens.spacing.tokens.find((t) => t.name === 'berth-phone').value === '24px' && kit('colours/tokens.css').includes('@media (max-width: 700px)') && /\| `next-boat` \| 86\.4px on 0\.98 \| 44px to 88px \| 44px on 0\.98/.test(read('system/project/README.md')))
+  test('kit: a size that grows with the window keeps the site\'s own rule, its least and most, and its space between words', /\.next-boat \{[^}]*font-size: clamp\(44px, 6vw, 88px\);[^}]*word-spacing: 0\.05em;/.test(kit('colours/tokens.css')) && style('next-boat').wordSpacing === '0.05em' && /never under 44px or over 88px/.test(style('next-boat').usage) && /from 44px to 88px/.test(kit('colours/palette.txt')), kit('colours/tokens.css'))
   test('kit: every role in the manifest names one file', new Set(manifest.files.map((f) => f.role)).size === manifest.files.length)
   test('kit: every font path in tokens.json leads to a file', tokens.type.fonts.every((f) => manifest.files.some((x) => x.path === f.file)))
   test('kit: START HERE gives each job its colours', /\| The board at night \| #0f1a23 `fog` \| #e8eef0 `ink` \|/.test(kit('00 START HERE.md')))
@@ -170,6 +171,18 @@ try {
   for (let i = swap.indexOf('Suez One', 0, 'latin1'); i >= 0; i = swap.indexOf('Suez One', i, 'latin1')) swap.write('Poppins ', i, 'latin1') // font-rule: names only
   writeFileSync(join(work, 'drop/SuezOne-Regular.ttf'), swap)
   await refuses('a banned font under an innocent file name', (r) => { r.fonts[0].desktop = { drop: 'SuezOne-Regular.ttf', sha256: sha256(swap) } }, /which Krish has ruled out/)
+  await refuses('a maker with no licence', (r) => { r.icons[0].maker = 'Somebody' }, /names a maker and no licence/)
+  // What is waiting for a yes, and whose picture is in what, are read back out of the finished pages.
+  const doubt = recipe(); Object.assign(doubt.imagery[0], { rights: 'not confirmed' }); doubt.marks[0].variants['on-light'] = { ...doubt.marks[0].variants['on-light'], proposed: true }
+  const unsure = await run(doubt, { out: join(work, 'unsure') }), its = JSON.parse(readFileSync(join(unsure.kit, 'manifest.json'), 'utf8')), rightsFile = readFileSync(join(unsure.kit, 'Imagery/RIGHTS.csv'), 'utf8'), pages = ['00 START HERE.md', '../system/project/README.md'].map((p) => listed(readFileSync(join(unsure.kit, p), 'utf8')))
+  const wait = its.files.filter((f) => f.status === 'proposed').map((f) => f.path).sort().join()
+  test('kit: the list of what is proposed is the manifest\'s own, a logo included, in both places', wait.includes('logos/') && pages.every((p) => p.paths.sort().join() === wait && p.count === wait.split(',').length), JSON.stringify(pages))
+  test('kit: a picture whose rights are not confirmed says so, and claims no end date', its.files.filter((f) => f.rights === 'not confirmed').length > 0 && /not known/.test(rightsFile) && its.files.filter((f) => f.rights).every((f) => f.status !== 'live'), rightsFile)
+  {
+    const record = { path: 'manifest.json', status: 'live', sha256: sha256(readFileSync(join(unsure.kit, 'manifest.json'))) }
+    const start = join(unsure.kit, '00 START HERE.md'), short = readFileSync(start, 'utf8').replace(/(This|These) \d+ files? (is|are) proposed/, 'These 9 files are proposed'); writeFileSync(start, short)
+    test('kit: a list that leaves out a proposed file is caught', /says 9 files are proposed/.test(throws(() => prove(unsure.kit, unsure.system, its.files.map((f) => (f.path === '00 START HERE.md' ? { ...f, sha256: sha256(Buffer.from(short)) } : f)).concat(record), []))), throws(() => prove(unsure.kit, unsure.system, its.files.concat(record), [])))
+  }
   test('a refused kit leaves the last good one alone', sha256(kit('manifest.json')) === before)
 
   // ---- the look moves ---------------------------------------------------------------------------------------------------
@@ -184,7 +197,7 @@ try {
     writeFileSync(at, JSON.stringify(recipe()))
     const full = await run(recipe(), { browser: true, out: KEEP || join(work, 'full') }), f = (p) => full.files.find((x) => x.path === p)
     test('whole kit: the PDFs and pictures are there at their true size', ['brand-book.pdf', 'colours/palette.pdf', 'logos/saltmarsh-ferry-logos-print.pdf', 'Templates/saltmarsh-ferry-deck.pptx', 'Channel art/how-they-crop.jpg'].every(f) && f('logos/saltmarsh-ferry-flag-on-dark-1024.png').width === 1024 && f('logos/saltmarsh-ferry-wordmark-black-2400w.png').width === 2400 && f('Email/saltmarsh-ferry-email-banner-1040x160.png').height === 160)
-    test('whole kit: START HERE lists what is proposed and says not to publish it', /Do not publish it until its status says live\.\*\* These \d+ files are proposed:/.test(readFileSync(join(KEEP || join(work, 'full'), 'saltmarsh-ferry', KIT, '00 START HERE.md'), 'utf8')))
+    test('whole kit: START HERE lists what is proposed and says not to publish it', /Do not publish these until Krish says yes\.\*\* These \d+ files are proposed:/.test(readFileSync(join(KEEP || join(work, 'full'), 'saltmarsh-ferry', KIT, '00 START HERE.md'), 'utf8')))
     const same = await run(recipe(), { browser: true, out: join(work, 'full2') })
     const differ = full.files.filter((x, i) => x.sha256 !== same.files[i].sha256).map((x) => x.path)
     test('whole kit: made twice, it is the same', differ.length === 0, differ.join(', '))

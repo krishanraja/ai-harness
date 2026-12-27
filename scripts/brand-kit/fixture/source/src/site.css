@@ -27,7 +27,7 @@
   --distress: #ff9d8c;
 }
 
-h1 { font-family: var(--headline); font-size: clamp(44px, 6vw, 88px); line-height: .98; font-weight: 400; letter-spacing: -.01em; }
+h1 { font-family: var(--headline); font-size: clamp(44px, 6vw, 88px); line-height: .98; font-weight: 400; letter-spacing: -.01em; word-spacing: .05em; }
 h2 { font-family: var(--headline); font-size: 34px; line-height: 38px; font-weight: 400; }
 p { font-size: 18px; line-height: 1.5; font-weight: normal; }
 .time { font-family: var(--headline); font-size: 28px; line-height: 32px; font-weight: 400; }
