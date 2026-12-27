@@ -19,7 +19,8 @@ import { Sources } from './lib/source.mjs'
 const HARNESS = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 /** Files that say how the pages are made and are not pages themselves. */
 const OWN = new Set(['set.json', 'page.css', 'bundle.mjs', 'extra.css', 'content-stub.ts'])
-const walk = (dir, under = '') => readdirSync(join(dir, under), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(dir, join(under, e.name)) : [join(under, e.name)])).sort()
+/** Every file under a folder, its path written with / on every system, as a design system names its files. */
+const walk = (dir, under = '') => readdirSync(join(dir, under), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(dir, `${under}${e.name}/`) : [under + e.name])).sort()
 
 /** The set kept for a brand: its folder, its settings and every file in it. */
 export function setOf(recipePath) {
