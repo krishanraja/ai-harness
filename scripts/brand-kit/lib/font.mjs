@@ -77,7 +77,7 @@ export function ruling(family) {
 }
 
 /** A word drawn from a static font's own outlines: { d, width, box }, in font units, y down, with the font's own kerning. */
-export function outline(bytes, text, spacing = 0) {
+export function outline(bytes, text, spacing = 0, words = 0) {
   const { format, out: t } = tables(bytes)
   if (!t.glyf || format === 'woff2') throw new Error('outlines are read from a static TTF or WOFF with TrueType shapes: name that file')
   if (t.fvar) throw new Error('is a variable font: name the static file of the weight the brand uses')
@@ -89,7 +89,7 @@ export function outline(bytes, text, spacing = 0) {
   ids.forEach((g, i) => {
     if (i) x += kerning(t, ids[i - 1], g) + spacing * unit
     for (const ring of rings(t.glyf, loc, g)) d += trace(ring.map((p) => ({ ...p, x: p.x + x, y: -p.y })), box)
-    x += t.hmtx.readUInt16BE(Math.min(g, metrics - 1) * 4)
+    x += t.hmtx.readUInt16BE(Math.min(g, metrics - 1) * 4) + (text[i] === ' ' ? words * unit : 0)
   })
   return { d, width: x, box, unit }
 }

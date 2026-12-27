@@ -36,14 +36,21 @@ const TREE = '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:
 const ALIGN = { left: 'l', center: 'ctr', right: 'r' }, ANCHOR = { top: 't', middle: 'ctr', bottom: 'b' }
 
 function words(b) {
-  const run = (t) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}" b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(b.face.name)}"/><a:ea typeface="${x(b.face.name)}"/><a:cs typeface="${x(b.face.name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
-  return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${run(line)}</a:p>`).join('')
+  // PowerPoint has no setting for the space between words, so each space becomes a run of its own with that much more after it.
+  const spaced = b.letters || b.gap, runs = (line) => (b.gap ? line.split(/( )/).filter(Boolean).map((t) => run(t, t === ' ' ? b.gap : 0)).join('') || run('') : run(line))
+  const run = (t, gap = 0) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}"${spaced ? ` spc="${Math.round(((b.letters ?? 0) + gap) * b.size * 75)}"` : ''} b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(b.face.name)}"/><a:ea typeface="${x(b.face.name)}"/><a:cs typeface="${x(b.face.name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
+  return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${runs(line)}</a:p>`).join('')
 }
+
+/** The outline of a box: a rectangle, a circle or its own points. It stays a real shape, so a picture swapped in PowerPoint keeps its edge. */
+const outline = (b) => { if (!b.points) return `<a:prstGeom prst="${b.round ? 'ellipse' : 'rect'}"><a:avLst/></a:prstGeom>`; const at = ([px, py]) => `<a:pt x="${emu(px)}" y="${emu(py)}"/>`, [first, ...rest] = b.points
+  return `<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="${emu(b.w)}" h="${emu(b.h)}"><a:moveTo>${at(first)}</a:moveTo>${rest.map((p) => `<a:lnTo>${at(p)}</a:lnTo>`).join('')}<a:close/></a:path></a:pathLst></a:custGeom>` }
 
 /**
  * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], colours: [12 hex], faces: { headline, text } }
  * A box is { x, y, w, h } with one of: fill (a flat shape), fade (a shape that thins out), guide (a dashed outline with a note), text (with size, colour,
- * face, line, align, anchor, title) or picture (bytes, alt, and crop: how much to trim off the left, top, right and bottom, as shares of the picture).
+ * face, line, align, anchor, title, and letters and gap: how much wider to set the letters and the spaces, in em) or picture (bytes, alt, and crop: how much to trim off the left, top, right and bottom, as shares of the picture).
+ * "points" gives a fill or a picture an outline of its own instead of a rectangle: [[x, y], ...] in pixels from the box's top left corner.
  */
 export function pptx(doc) {
   const media = new Map(), files = []
@@ -56,10 +63,10 @@ export function pptx(doc) {
         if (!media.has(key)) media.set(key, { name: `image${media.size + 1}.${jpeg(b.picture) ? 'jpg' : 'png'}`, bytes: b.picture })
         const rid = `rId${links.length + 1}`
         links.push([rid, 'image', `../media/${media.get(key).name}`])
-        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/>${b.crop ? `<a:srcRect ${["l", "t", "r", "b"].map((e, n) => `${e}="${Math.round(b.crop[n] * 100000)}"`).join(" ")}/>` : ""}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`
+        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/>${b.crop ? `<a:srcRect ${["l", "t", "r", "b"].map((e, n) => `${e}="${Math.round(b.crop[n] * 100000)}"`).join(" ")}/>` : ""}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}${outline(b)}</p:spPr></p:pic>`
       }
       const box = b.text !== undefined
-      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}<a:prstGeom prst="${b.round ? 'ellipse' : 'rect'}"><a:avLst/></a:prstGeom>${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
+      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}${outline(b)}${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
     }).join('')
     files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`])
     files.push([`ppt/slides/_rels/slide${i + 1}.xml.rels`, rels(links)])
@@ -90,11 +97,11 @@ export function pptx(doc) {
 /** The same slides as pages, for the PDF preview: one description, so the two cannot drift. */
 export function slidePages(doc, esc, url) {
   return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.map((b) => {
-    const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;`
+    const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;${b.points ? `clip-path:polygon(${b.points.map(([x, y]) => `${x}px ${y}px`).join(',')});` : ''}`
     if (b.crop) { const [l, t, r, d] = b.crop, W = b.w / (1 - l - r), H = b.h / (1 - t - d); return `<div style="${at}overflow:hidden"><img style="position:absolute;left:${-l * W}px;top:${-t * H}px;width:${W}px;height:${H}px" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}"></div>` }
     if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
     if (b.text === undefined) return `<div style="${at}${b.fade ? `background:linear-gradient(90deg,${b.fade.map(([p, c, a = 1]) => `${c.slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')} ${p * 100}%`).join(',')})` : b.fill ? `background:${b.fill}` : ''}${b.guide ? `;border:2px dashed ${b.guide}` : ''}${b.round ? ';border-radius:50%' : ''}"></div>`
     const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
-    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
+    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';${b.letters ? `letter-spacing:${b.letters}em;` : ''}${b.gap ? `word-spacing:${b.gap}em;` : ''}color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
   }).join('')}</section>`)
 }

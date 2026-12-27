@@ -62,7 +62,7 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
 | `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
-| `slides` | Text boxes, flat shapes, pictures (with `crop`), a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview |
+| `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview |
 | `email` | HTML for each email piece |
 
 ## What stops a build
@@ -85,7 +85,8 @@ The tool stops at the folder. To publish, a session with the right to do so:
 ## Limits
 
 - Colours are screen colours. The print PDF holds shapes, and a printer converts the colours.
-- `letters` needs a static TTF or WOFF of the exact weight. It applies the font's own pair kerning and no ligatures.
+- `letters` needs a static TTF or WOFF of the exact weight. It applies the font's own pair kerning and no ligatures, with the brand's own `spacing` between letters and `wordSpacing` between words.
+- A shape in `shapes` may be plain numbers with one read from the source: `{ "fill": "{cut},0 1000,0 1000,1000 0,1000", "values": { "cut": { "code": ..., "match": ..., "times": 1000 } } }`.
 - One web file a font weight. For a font split by language, name the Latin file.
 - The crop sheet shows roughly what each network covers, on a computer and on a phone. LinkedIn and X publish no exact figures. Check each network's current sizes on the day.
 - A blurred shadow in the book is kept by the PDF as a large picture. Draw it as a gradient when the book grows past 7 MB.

@@ -12,9 +12,9 @@ export async function drawing(from, sources) {
   if (from.markup) return clean(await sources.value(from.markup))
   if (from.letters) {
     const { bytes } = await sources.file(from.font)
-    const spacing = from.spacing ? parseFloat(await sources.value(from.spacing)) : 0
+    const [spacing, words] = await Promise.all([from.spacing, from.wordSpacing].map(async (ref) => (ref ? parseFloat(await sources.value(ref)) : 0)))
     let word
-    try { word = outline(bytes, from.letters, spacing) } catch (e) { throw new Error(`the font for "${from.letters}" ${e.message}`) }
+    try { word = outline(bytes, from.letters, spacing, words) } catch (e) { throw new Error(`the font for "${from.letters}" ${e.message}`) }
     const [x, y, r, b] = word.box
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${[x, y, r - x, b - y].map((n) => +n.toFixed(2)).join(' ')}"><path fill="currentColor" d="${word.d}"/></svg>`
   }
@@ -22,14 +22,22 @@ export async function drawing(from, sources) {
     let out = ''
     for (const { tag, each, ...attrs } of from.shapes) {
       const read = {}
-      for (const [k, v] of Object.entries(attrs)) read[k] = typeof v === 'object' ? await sources.value(v) : v
+      for (const [k, v] of Object.entries(attrs)) read[k] = typeof v !== 'object' ? v : v.fill ? await filled(v, sources) : await sources.value(v)
       const lists = Object.values(read).filter(Array.isArray)
       for (let i = 0; i < (lists[0]?.length ?? 1); i++) out += `<${tag} ${Object.entries(read).map(([k, v]) => `${k}="${esc(Array.isArray(v) ? v[i] : v)}"`).join(' ')}/>`
     }
-    return clean(`<svg viewBox="${await sources.value(from.viewBox)}">${out}</svg>`)
+    return clean(`<svg viewBox="${from.viewBox.fill ? await filled(from.viewBox, sources) : await sources.value(from.viewBox)}">${out}</svg>`)
   }
   if (from.row) return row(from.row, sources)
   throw new Error('"from" must name an svg, markup, letters, shapes or row')
+}
+
+/** Plain numbers with one or more read from the source: "{cut},0 1000,0" with "values": { "cut": { "code": ..., "match": ..., "times": 1000 } }. */
+async function filled({ fill, values }, sources) {
+  let out = fill
+  for (const [name, { times = 1, ...ref }] of Object.entries(values ?? {})) { const n = parseFloat(await sources.value(ref)) * times; if (!Number.isFinite(n)) throw new Error(`{${name}} is not a number`); out = out.replaceAll(`{${name}}`, String(+n.toFixed(4))) }
+  if (!Object.keys(values ?? {}).length || /[{}]/.test(out)) throw new Error('a filled shape needs "values" that say where its numbers are read from')
+  return out
 }
 
 /** Several of the brand's own drawings side by side, centred on one line, at the widths and the gap its own page sets. */

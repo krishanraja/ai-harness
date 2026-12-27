@@ -133,6 +133,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
   const lists = {}
   for (const kind of ['spacing', 'radius', 'shadow']) for (const t of recipe[kind] ?? []) await attempt(`${kind} ${t.name}`, async () => {
     claim(t.name)
+    if (types.groups.some((g) => g.styles.some((s) => s.name === t.name))) throw new Error('has the same name as a type style, so nobody could tell which size is meant')
     if (!t.usage) throw new Error('has no usage line')
     const raw = zero(await sources.value(t.value ?? { ...recipe[`${kind}From`] ?? themes[0].from, var: t.var ?? `--${t.name}` }))
     if (kind !== 'shadow' && !/^-?[\d.]+(px|rem|em|%)?$/.test(raw)) throw new Error(`is "${raw}", which is not a length`)

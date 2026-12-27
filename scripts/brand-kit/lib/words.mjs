@@ -46,7 +46,7 @@ export function startHere(m, r) {
   const one = (k) => { const at = (g) => k.variants.find((v) => v.ground === g), line = (what, v) => v && `  - ${what}: \`${v.svg ?? v.png[0]}\`${v.svg ? pngs(v) : ''}${said(v)}.`; const inks = ['black', 'white'].map(at).filter(Boolean)
     return [`- **${k.title}.**`, line('On a dark ground', at('on-dark')), line('On a light ground', at('on-light')), ...k.variants.filter((v) => /^on-colour|^transparent/.test(v.ground)).map((v) => line(capital(groundWords(v.ground)), v)), inks.length && `  - In one ink: ${inks.map((v) => `\`${v.svg ?? v.png[0]}\``).join(' or ')}.`].filter(Boolean).join('\n') }
   // The logo is spelled out. Drawings that share its versions are named once, with the endings that finish each name.
-  const set = m.marks.filter((k) => k.kind === 'symbol'), main = m.marks.filter((k) => !set.includes(k))
+  const small = m.marks.filter((k) => k.kind === 'symbol'), set = small.length > 1 ? small : [], main = m.marks.filter((k) => !set.includes(k))
   const marks = `The logos are in \`logos/\`. Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.\n\n${main.map(one).join('\n')}${set.length ? `\n- **${r.symbols ?? 'The small drawings'}.** ${markFiles(set) ? `${set.map((k) => `\`${stem(k)}\``).join(', ')}. Add ${set[0].variants.map((v) => `\`-${v.ground}.svg\` ${groundWords(v.ground)}`).join(', ')}.` : set.map((k) => `${k.title}, \`${k.variants[0].svg ?? k.variants[0].png[0]}\``).join('. ')}` : ''}${r.smallest ? `\n\n${r.smallest.text}` : ''}\n`
   const has = (folder) => m.files.some((f) => f.path.startsWith(`${folder}/`))
   const jobsList = [

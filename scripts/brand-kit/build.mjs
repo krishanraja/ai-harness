@@ -129,7 +129,7 @@ async function readMarks(recipe, sources, tokens, attempt) {
   })
   return out
 }
-const where = (f) => { if (f.row) return where(f.row.of[0].from); const r = f.svg ?? f.markup ?? f.font ?? f.shapes?.map((s) => Object.values(s).find((v) => v?.code)).find(Boolean) ?? f.viewBox; return typeof r === 'string' ? r : r.path ?? r.code ?? r.url ?? r.npm ?? r.drop }
+const where = (f) => { if (f.row) return where(f.row.of[0].from); const r = f.svg ?? f.markup ?? f.font ?? f.shapes?.map((s) => Object.values(s).flatMap((v) => [v, ...Object.values(v?.values ?? {})]).find((v) => v?.code)).find(Boolean) ?? f.viewBox; return typeof r === 'string' ? r : r.path ?? r.code ?? r.url ?? r.npm ?? r.drop }
 
 export async function build(recipePath, { out, repos, drop, date = new Date().toISOString().slice(0, 10), browser = true, log = () => {} } = {}) {
   const recipe = JSON.parse(readFileSync(recipePath, 'utf8'))

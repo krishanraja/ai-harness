@@ -17,6 +17,7 @@ import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
 import { sizeOf } from './brand-kit/lib/picture.mjs'
+import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
 import { trimmed } from './brand-kit/lib/press.mjs'
 import { curly, HEADINGS } from './brand-kit/lib/words.mjs'
@@ -48,6 +49,14 @@ test('fonts: the ones he only watches are allowed', LIST.watch.every((f) => ruli
 test('fonts: a cut named for its optical size is still that family, and another family is not', sameFamily('Newsreader 16pt 16pt', 'Newsreader') && !sameFamily('Newsreader 16pt', 'Newsreader Display') && !sameFamily('Suez One', 'Actor'))
 const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
 test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
+test('slides: a shape keeps its own outline and words their own spacing, in PowerPoint and in the preview', (() => {
+  const doc = { title: 'T', width: 100, height: 100, colours: Array(12).fill('#101010'), faces: { headline: 'A', text: 'A' }, slides: [{ ground: '#ffffff', boxes: [{ x: 0, y: 0, w: 100, h: 100, fill: '#101010', points: [[18, 0], [100, 0], [100, 100], [0, 100]] }, { x: 0, y: 0, w: 90, h: 20, text: 'one two', size: 20, colour: '#101010', face: { name: 'A', family: 'A', weight: 400 }, letters: -0.02, gap: 0.08 }] }] }
+  const dir = mkdtempSync(join(tmpdir(), 'slides-')), at = join(dir, 'a.pptx'); writeFileSync(at, pptx(doc))
+  const xml = execFileSync('python3', ['-c', 'import sys,zipfile;print(zipfile.ZipFile(sys.argv[1]).read("ppt/slides/slide1.xml").decode())', at], { encoding: 'utf8' }), page = slidePages(doc, String, String)[0]
+  rmSync(dir, { recursive: true })
+  return /<a:custGeom>.*<a:pt x="171450" y="0"\/>/.test(xml) && /spc="-30"[^>]*>.*?<a:t>one<.*spc="90"[^>]*>.*?<a:t> </.test(xml) && /polygon\(18px 0px/.test(page) && /letter-spacing:-0.02em;word-spacing:0.08em/.test(page)
+})())
+test('letters: the space between words can be widened, and nothing else moves', (() => { const f = file('fonts/SuezOne-Regular.ttf'), [a, b] = [0, 0.1].map((w) => outline(f, 'A B', 0, w)); return Math.round(b.width - a.width) === Math.round(a.unit * 0.1) && a.box[0] === b.box[0] })())
 const svgOf = (s) => drawing({ svg: 'x' }, { text: async () => s })
 const two = await svgOf('<svg viewBox="0 0 9 9"><style>.a{fill:#ff0000}@media(prefers-color-scheme:dark){.a{fill:#fff}}</style><path class="a" d="M0 0H4V9Z"/><path d="M5 0H9V9Z" fill="var(--ink,#00f)"/></svg>')
 const brand = (n) => ({ ink: '#14202b' })[n] ?? (() => { throw new Error(`names the colour "${n}"`) })()

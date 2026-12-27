@@ -95,6 +95,7 @@ function audit({ faces = [], least = 13, must = [] }) {
   const rgba = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); const d = ctx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }
   const light = (c) => { const [r, g, b] = c.map((v) => { const n = v / 255; return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
   const pages = [...document.querySelectorAll('.page')]
+  if (pages.length && document.documentElement.scrollWidth > innerWidth + 1) say(`something runs ${document.documentElement.scrollWidth - innerWidth}px past the right edge, and printing would shrink every page to fit it`)
   pages.forEach((page, i) => {
     const box = page.getBoundingClientRect()
     const walk = document.createTreeWalker(page, NodeFilter.SHOW_TEXT)
