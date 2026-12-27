@@ -23,7 +23,7 @@
 
 schema_version: 1
 
-# 158 rules across the two contracts and the canon block.
+# 159 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -565,12 +565,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "05502ec65619"
+    text_sha: "f4d5310df7f6"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
-      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
+      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
+      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -672,6 +672,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-12-activity-kinds-contract.md"
           sha256: "D901FFC3D0DC404A57665E59D8B17C0E9E9C8887BABE03FBF01E95B7C97D166B"
+      - text_sha: "05502ec65619"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+          sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -714,6 +720,15 @@ contract_rules:
       kind: proposal
       ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
       sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
+    status: live
+  - id: authority.one-press-may-approve
+    file: contract/krish-operating-contract.md
+    text_sha: "3fae4f90d5b1"
+    first_seen: "2026-12-27"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
+      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     status: live
   - id: authority.drafts-may-be-created
     file: contract/krish-operating-contract.md
@@ -1609,12 +1624,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "6d2b5e73915c"
+    text_sha: "610c9691323b"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
-      sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
+      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
+      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1645,6 +1660,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-07-merge-rule-tidy-ups.md"
           sha256: "A6D3130A894EE3B7C5F576F21E05E90700A73A67D0701EBF734F69332553B88E"
+      - text_sha: "6d2b5e73915c"
+        valid_until: "2026-12-27"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
+          sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
