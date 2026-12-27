@@ -1,0 +1,11 @@
+<!-- @dsCard group="Signature" height=486 width=1200 subtitle="One figure, one bar for each unit, and the sentence that proves it" -->
+<style>
+.b{background:var(--ink);color:var(--white);padding:12px 48px 32px}.home{background:none}@media(max-width:767px){.b{padding:8px 16px 24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "b h-ink" },
+  h(K.Receipt, { figure: "18 People → 14 Agents", units: [18, 14], title: "Team → Agent Fleet", context: "From human team to autonomous OS" }, "Led an 18-person org across three continents. Now I run a 14-agent fleet across the ventures, and help leaders envisage the path to theirs."),
+  h(K.Receipt, { figure: "$55M P&L", units: [55], title: "P&L Leadership", context: "Data & Automation" }, "Ran the full P&L for a data and automation division at 22% EBITDA. Guided M&A and portfolio transformation."))));
+</script>

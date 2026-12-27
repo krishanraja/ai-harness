@@ -1,0 +1,26 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><style>
+html,body{margin:0;height:288px;background:var(--hs-ink);overflow:hidden}
+.w{position:relative;width:960px;height:288px}svg{position:absolute;left:0;top:0}
+.green{fill:var(--hs-sheet-green)}.mint{fill:var(--mm-mint-bright)}.amber{fill:var(--mm-amber)}.paper{fill:var(--hs-paper)}
+.t{stroke:var(--hs-ink);stroke-width:2;stroke-linecap:round;fill:none}.n{stroke:var(--hs-ink);stroke-width:5;stroke-linecap:round}.hub{fill:var(--hs-ink)}
+.txt{position:absolute;left:40px;bottom:36px;max-width:440px}
+.name{margin:0;font-family:var(--font-serif);font-weight:300;font-size:80px;line-height:.95;letter-spacing:-.05em;color:var(--hs-cream)}
+.tag{margin:12px 0 0;font-family:var(--font-serif);font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--hs-cream) 82%,var(--hs-ink))}
+</style></head><body><div class="w">
+<!--
+blocks: hs-paper 480x72 (the cream sheet), hs-sheet-green 72x216, mm-mint-bright a half dial of radius 216 (the answer, largest), mm-amber 72x72 (what moved)
+arrangement: one row of paper over a dial that fills the height below it, between two side columns, all flush from x=480
+pattern: 25 ticks on a half circle and one needle, from the gauge instrument: "Each instrument has one meaning and one mint part"
+steps and radii: 72px module (a quarter of the height), ticks 7.5 degrees apart, no rounded corners
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<rect class="green" x="480" y="72" width="480" height="216"/>
+<rect class="paper" x="480" y="0" width="480" height="72"/>
+<path class="mint" d="M504 288A216 216 0 0 1 936 288Z"/>
+<rect class="amber" x="888" y="72" width="72" height="72"/>
+<path class="t" d="M544.0 288.0L514.0 288.0"/><path class="t" d="M531.6 263.2L515.8 261.1"/><path class="t" d="M536.5 238.8L521.0 234.7"/><path class="t" d="M544.5 215.3L529.7 209.2"/><path class="t" d="M555.5 193.0L541.6 185.0"/><path class="t" d="M569.3 172.3L556.6 162.6"/><path class="t" d="M595.5 163.5L574.3 142.3"/><path class="t" d="M604.3 137.3L594.6 124.6"/><path class="t" d="M625.0 123.5L617.0 109.6"/><path class="t" d="M647.3 112.5L641.2 97.7"/><path class="t" d="M670.8 104.5L666.7 89.0"/><path class="t" d="M695.2 99.6L693.1 83.8"/><path class="t" d="M720.0 112.0L720.0 82.0"/><path class="t" d="M744.8 99.6L746.9 83.8"/><path class="t" d="M769.2 104.5L773.3 89.0"/><path class="t" d="M792.7 112.5L798.8 97.7"/><path class="t" d="M815.0 123.5L823.0 109.6"/><path class="t" d="M835.7 137.3L845.4 124.6"/><path class="t" d="M844.5 163.5L865.7 142.3"/><path class="t" d="M870.7 172.3L883.4 162.6"/><path class="t" d="M884.5 193.0L898.4 185.0"/><path class="t" d="M895.5 215.3L910.3 209.2"/><path class="t" d="M903.5 238.8L919.0 234.7"/><path class="t" d="M908.4 263.2L924.2 261.1"/><path class="t" d="M896.0 288.0L926.0 288.0"/>
+<path class="n" d="M720 288L790.4 155.6"/><circle class="hub" cx="720" cy="288" r="17"/>
+</svg>
+<div class="txt"><p class="name">mind/make</p><p class="tag">Keep the final say on your best work.</p></div>
+</div></body></html>

@@ -491,7 +491,8 @@ function cropSheet(list, k, extra) {
 /**
  * Writes project/design-system.json, the index the Claude system reads and the last file to send. Each line of
  * uploads.json must first be given the id its upload came back with ("blob"). --onto keeps what a live index already
- * holds: its birth mark, its components, and any group this kit does not make.
+ * holds: its birth mark, its components, and any group this kit does not make. A system never changes its namespace once
+ * work has been made with it, so a set of component pages for a live system names the one it already has.
  */
 export function index(system, { onto, now = new Date().toISOString(), log = () => {} } = {}) {
   const uploads = JSON.parse(readFileSync(join(system, 'uploads.json'), 'utf8')), kit = JSON.parse(readFileSync(join(system, '..', KIT, 'manifest.json'), 'utf8'))
@@ -512,9 +513,11 @@ export function index(system, { onto, now = new Date().toISOString(), log = () =
     if (drop.length && !Object.keys(files).length) continue
     others.push(name); assetGroups[name] = { ...was, name, ...(was.order ? { order: was.order.filter((n) => !drop.includes(n)) } : {}), files }
   }
+  // components.mjs says what its pages are loaded with. Without it, a live system keeps what it has.
+  const at = join(system, 'components.json'), pages = existsSync(at) ? JSON.parse(readFileSync(at, 'utf8')) : {}
   const body = {
     ...live, v: 3, layout: 'files', editing: 'code', ...(live.createdOnFiles || live.convertedFrom ? {} : { createdOnFiles: { v: 1, at: now } }),
-    title: kit.name, namespace: live.namespace ?? kit.brand.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(''), libraries: live.libraries ?? [], sections: live.sections ?? {},
+    title: kit.name, namespace: pages.namespace ?? live.namespace ?? kit.brand.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(''), libraries: pages.libraries ?? live.libraries ?? [], sections: live.sections ?? {},
     groups: [...ours, ...others], assetGroups, blobs: live.blobs ?? {}, docs: live.docs ?? { readme: 'project/README.md', sections: [] },
     lastChange: { by: 'Claude', via: `${TOOL}@${kit.sources[0].commit.slice(0, 7)}`, at: now, note: `Rebuilt from ${kit.sources[0].name}` },
   }

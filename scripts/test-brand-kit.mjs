@@ -12,15 +12,17 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, check, index, KIT, prove } from './brand-kit/build.mjs'
+import { components, page, setOf } from './brand-kit/components.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
+import { pick } from './brand-kit/lib/pick.mjs'
 import { sizeOf } from './brand-kit/lib/picture.mjs'
 import { pptx, slidePages } from './brand-kit/lib/pptx.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
 import { trimmed } from './brand-kit/lib/press.mjs'
-import { curly, HEADINGS, listed } from './brand-kit/lib/words.mjs'
+import { curly, HEADINGS, listed, straight } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -39,6 +41,8 @@ test('css: the last rule wins, a media rule stays apart, comments and quotes are
 test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) === '4px' && resolveVars('var(--c)', [root]) === '3px')
 test('css: a var() that leads nowhere, or in a circle, is refused', /not set/.test(throws(() => resolveVars('var(--q)', [root]))) && /back at itself/.test(throws(() => resolveVars('var(--l)', [root]))))
 test('lengths: clamp and calc are worked out at the size the recipe names', lengthOf('clamp(44px, 6vw, 88px)', [1440, 900]) === '86.4px' && lengthOf('calc(1rem + 2 * 4px)', [1, 1]) === '24px' && /depends on the screen/.test(throws(() => lengthOf('6vw'))))
+
+test('site rules: taken by selector, without comments, whole conditions or a class nobody asked for', pick('/* .a{} */ .a, .b:is(.a, .c) { color : red; } @media print{.a{x:y}} @media (max-width:9px){.a::after{content:"}"}.c{x:y}} @keyframes a-in{to{x:y}} .c{x:y}', { want: '\\.a\\b|a-in', drop: 'is\\(', skip: 'print' }) === '.a{color : red}\n@media (max-width:9px){.a::after{content:"}"}}\n@keyframes a-in{to{x:y}}')
 
 // ---- fonts and marks -------------------------------------------------------------------------------------------------
 const file = (p) => readFileSync(join(FIXTURE, 'source', p))
@@ -139,6 +143,26 @@ try {
   writeFileSync(join(work, 'live.json'), JSON.stringify({ v: 3, layout: 'files', convertedFrom: { v: 2 }, groups: ['Old', 'Logos'], assetGroups: { Logos: { files: {} }, Old: { name: 'Old', order: ['moved.png', 'kept.png'], files: { a: { name: 'moved.png' }, b: { name: 'kept.png' } } } } }))
   const renamed = index(sys, { onto: join(work, 'live.json') }), last = renamed.assetGroups['Old, do not use']; writeFileSync(home, was)
   test('system: an old group goes last under its warning, without the picture that moved out', renamed.groups.at(-1) === 'Old, do not use' && !renamed.assetGroups.Old && last.order.join() === 'kept.png' && Object.keys(last.files).join() === 'b')
+
+  // The component pages: a small set for the ferry, filled in from the kit, and each fault that stops it.
+  const set = join(brandDir, 'components/saltmarsh-ferry'), kept = (f, text) => { mkdirSync(dirname(join(set, f)), { recursive: true }); writeFileSync(join(set, f), text) }
+  const lettered = uploads.findIndex((u) => u.group === 'Logos'), called = `${uploads[lettered].group}/${uploads[lettered].name}`
+  kept('set.json', JSON.stringify({ namespace: 'Boat', libraries: [{ name: 'react', version: '18' }], readme: ['- Load `components/bundle.css`.'], site: { skip: 'print', parts: [{ note: 'Headings. src/site.css', from: [{ css: 'src/site.css', want: '^h1$' }] }] } }))
+  kept('page.css', 'p{margin:0}\n'); kept('bundle.css', '/* {{commit}} */\n{{site}}\n'); kept('index.d.ts', '{{types Sign}}'); kept('Sign/README.md', '# Sign\n'); kept('Sign/Sign.d.ts', 'import * as React from "react";\nexport function Sign(): void;\n')
+  const sign = `<!-- @dsCard height=9 -->\n<style>\nb{color:{{token ink night}}}\n</style>\n<img src="{{file ${called}}}" alt=""><i>{{aside Regatta day: Bunting}}</i>\n`
+  kept('Sign/preview.html', sign)
+  const draw = () => components(at, { out: dirname(again.home), repos: opts.repos }), page1 = join(sys, 'project/components/Sign/preview.html')
+  await draw(); await draw()
+  const shown = readFileSync(page1, 'utf8')
+  test('components: a page is filled in from the kit and set in its frame', shown.includes(`<title>Sign</title><style>\np{margin:0}\nb{color:${tokens.color.tokens.find((t) => t.name === 'ink').value.night}}</style>`) && shown.includes(`src="/_blob/made-up-${lettered}"`) && shown.includes('<i>#8a2f5a</i>') && shown.endsWith('</body></html>\n'), shown)
+  test('components: the site\'s own rules and the types of each piece are gathered', /Headings\. src\/site\.css \*\/\nh1\{font-family/.test(readFileSync(join(sys, 'project/components/bundle.css'), 'utf8')) && readFileSync(join(sys, 'project/components/index.d.ts'), 'utf8') === 'export function Sign(): void;\n')
+  test('components: how to load them is said once, before the rules on what never to do', readFileSync(join(sys, 'project/README.md'), 'utf8').split('Load `components/bundle.css`').length === 2 && /bundle\.css`\.\n\n## Never/.test(readFileSync(join(sys, 'project/README.md'), 'utf8')))
+  test('components: the index says what they are loaded with', index(sys).namespace === 'Boat' && index(sys).libraries[0].name === 'react')
+  for (const [name, bad, words] of [['a picture the kit does not have', '{{file Logos/none.svg}}', /no picture "Logos\/none\.svg"/], ['a token it does not have', '{{token ink dusk}}', /no token "ink dusk"/], ['a colour the recipe does not have', '{{aside Regatta day: Rope}}', /no colour "Regatta day: Rope"/]]) {
+    kept('Sign/preview.html', sign + bad)
+    const got = await draw().then(() => 'it was written', (e) => e.message)
+    test(`components: refuses ${name}, and leaves the last good pages alone`, words.test(got) && readFileSync(page1, 'utf8') === shown, got)
+  }
   test('kit: the same recipe gives the same bytes', again.files.every((f, i) => f.sha256 === made.files[i].sha256))
 
   // ---- each fault, planted, stops the kit and says what is wrong --------------------------------------------------------
@@ -229,6 +253,11 @@ for (const { f, r } of recipes) {
   const lines = new Set(readFileSync(join(BOOKS, r.layout), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.length > 30))
   for (const [other, theirs] of pieces) { const same = [...lines].filter((l) => theirs.has(l)).length / Math.min(lines.size, theirs.size); test(`${f}: its pages are not ${other}'s with new colours`, same < 0.35, `${Math.round(same * 100)}% of the lines are the same`) }
   pieces.set(f, lines)
+  if (!existsSync(join(BOOKS, 'components', r.brand))) continue
+  const set = setOf(join(BOOKS, f)), text = (x) => readFileSync(join(set.dir, x), 'utf8'), own = set.files.filter((x) => /^[^/]+\/preview\.html$/.test(x)).map((x) => x.split('/')[0])
+  test(`${f}: every component page has its card line, and all but the cover have their rules beside them`, own.length > 0 && own.every((n) => page(n, text(`${n}/preview.html`), text('page.css')) && (n === 'Cover' || set.files.includes(`${n}/README.md`))))
+  test(`${f}: its component pages name pictures by file, never by an upload's id`, !set.files.some((x) => /_blob\/|\/tmp\/|claude\.ai/.test(text(x))), set.files.filter((x) => /_blob\/|\/tmp\/|claude\.ai/.test(text(x))))
+  test(`${f}: no em dash and no straight quote in what a designer reads`, set.files.filter((x) => x.endsWith('.md')).every((x) => !text(x).includes('\u2014') && !straight(text(x))), set.files.filter((x) => x.endsWith('.md') && (text(x).includes('\u2014') || straight(text(x)))).map((x) => `${x}: ${straight(text(x))}`))
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)

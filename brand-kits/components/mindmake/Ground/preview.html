@@ -1,0 +1,10 @@
+<!-- @dsCard group="Site" height=240 subtitle="Three grounds that recolour what is on them" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(3,1fr)}.g section{padding:28px 28px 30px;min-height:240px;display:flex;flex-direction:column;align-items:flex-start}h3{margin:0 0 8px;font:300 32px/1.05 var(--font-serif);letter-spacing:-.035em}.g p{color:var(--mm-fg2);margin-bottom:auto;text-wrap:pretty;padding-bottom:18px}@media(max-width:700px){.g{grid-template-columns:1fr}}
+</style>
+<div id="root" class="mm-site"></div><script>
+const h = React.createElement, NS = window.MindmakeDesignSystem_059e25;
+const { Brand, Instrument, Header, Footer, ActionBar, SkipLink, Button, Link, SubscribeCta, Ground, Claim } = NS;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" }, [["ink", "Ink", "The page."], ["raise", "Raised ink", "Every other band, so a new section is a new surface."], ["paper", "Paper", "How we work, or a document. Never a whole page."]].map(([t, n, s]) =>
+  h(Ground, { key: t, tone: t, padded: false }, h("h3", null, n), h("p", null, s), h(Button, { size: "small", variant: "quiet" }, "See how it works")))));
+</script>

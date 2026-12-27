@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=337 subtitle="Sent, not sent, and what happens next" -->
+<style>
+.b{padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}.b>:first-child{grid-row:span 2}.home{background:none}.kr-panel{width:100%}@media(max-width:860px){.b{grid-template-columns:1fr;padding:24px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "b" },
+  h(K.Panel, null, h(K.Notice, { kind: "done", title: "Your enquiry is on its way." })),
+  h(K.Panel, null, h(K.Notice, { kind: "problem" }, "Delivery could not be confirmed. You can retry or send the same message from your email app. ", h("a", { href: "mailto:krish@mindmake.co" }, "Open in email"), ".")),
+  h(K.Panel, null, h(K.Notice, { kind: "note" }, "Press Send in your email app to finish.")))));
+</script>

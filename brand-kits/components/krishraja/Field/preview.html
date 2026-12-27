@@ -1,0 +1,12 @@
+<!-- @dsCard group="Forms" height=398 subtitle="Mist, with one ink rule under it" -->
+<style>
+.b{padding:32px}.home{background:none}.kr-panel{border:0;width:100%;max-width:640px}.kr-panel .mr-panel{padding:0}.f{outline:var(--ring) solid var(--ink);outline-offset:2px}@media(max-width:700px){.b{padding:24px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "b" }, h(K.Panel, null, h("form", { onSubmit: (e) => e.preventDefault() },
+  h(K.Field, { label: "Your name", name: "name", autoComplete: "off" }),
+  h(K.Field, { label: "Your email, reached by keyboard", name: "email", type: "email", autoComplete: "off", className: "f", defaultValue: "name@company.com" }),
+  h(K.Field, { label: "What do you have in mind?", name: "message", lines: 3 }))))));
+</script>

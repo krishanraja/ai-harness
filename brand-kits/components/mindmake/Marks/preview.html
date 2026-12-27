@@ -1,0 +1,17 @@
+<!-- @dsCard group="Foundations" height=640 subtitle="Every logo on every ground it is allowed on" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:290px 230px 120px}
+.s{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:44px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.s span{display:grid;justify-items:center;align-content:end;gap:10px;height:76px}.s i{font:400 15px/1.2 var(--font-serif)}
+.c{position:relative;display:grid;place-items:center;padding:20px 20px 40px}.c p{position:absolute;left:20px;bottom:14px;font-size:15px;line-height:1.3}
+.wide{grid-column:span 2}.ink{background:var(--hs-ink);color:{{token mm-fg2 ink}}}.paper{background:{{token mm-bg paper}};color:{{token mm-fg2 paper}}}.white{background:#fff;color:{{token mm-fg2 paper}}}.black{background:#000;color:{{token mm-fg2 ink}}}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:172px}.wide img{height:44px!important}.s{gap:26px}.white img,.black img{height:19px!important}}
+</style>
+<div class="g">
+<div class="c ink wide"><img src="{{file Logos/mindmake-logo-on-dark.svg}}" alt="mind/make logo on a dark ground" style="height:54px"><p>On ink</p></div>
+<div class="c paper wide"><img src="{{file Logos/mindmake-logo-on-light.svg}}" alt="mind/make logo on a light ground" style="height:54px"><p>On paper</p></div>
+<div class="c white"><img src="{{file Logos/mindmake-logo-black.svg}}" alt="mind/make logo in black" style="height:27px"><p>One colour, black</p></div>
+<div class="c black"><img src="{{file Logos/mindmake-logo-white.svg}}" alt="mind/make logo in white" style="height:27px"><p>One colour, white</p></div>
+<div class="c ink"><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="The mark alone" style="height:64px"><p>The mark alone</p></div>
+<div class="c paper"><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="The mark alone on paper" style="height:64px"><p>The same greens on paper</p></div>
+<div class="s ink"><span><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="" style="width:40px"><i>40px</i></span><span><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="" style="width:24px"><i>24px</i></span><span><img src="{{file Icons/favicon.svg}}" alt="" style="width:16px"><i>16px, the icon</i></span></div><div class="s paper"><span><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="" style="width:40px"><i>40px</i></span><span><img src="{{file Logos/mindmake-mark-on-light.svg}}" alt="" style="width:24px"><i>24px</i></span><span><img src="{{file Icons/favicon.svg}}" alt="" style="width:16px"><i>16px, the icon</i></span></div>
+</div>

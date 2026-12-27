@@ -1,0 +1,17 @@
+{
+  "namespace": "KrishRaja",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "readme": [
+    "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.KrishRaja`.",
+    "- Wrap a page once in `Site`. It turns the styles on and picks the laptop or the phone sizes."
+  ]
+}

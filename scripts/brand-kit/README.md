@@ -10,6 +10,7 @@ Both carry the same `tokens.json`, byte for byte. The tool writes to a local fol
 ```
 node scripts/brand-kit/build.mjs brand-kits/<brand>.json --out <folder>
 node scripts/brand-kit/build.mjs check brand-kits/<brand>.json
+node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder>
 node scripts/brand-kit/build.mjs index <folder>/<brand>/system
 node scripts/test-brand-kit.mjs
 ```
@@ -70,6 +71,39 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. A slide's `notes` become its speaker notes |
 | `email` | HTML for each email piece |
 
+## The component pages
+
+Each piece in the Claude system (a button, a heading, a form field) has a page that shows it and a page of rules. They are kept in `brand-kits/components/<brand>/`, in the folders the system uses. After a build, and once the pictures have their upload ids, this writes them into `system/project/`:
+
+```
+node scripts/brand-kit/components.mjs brand-kits/<brand>.json --out <folder> [--ids <file>]
+```
+
+`--ids` takes a saved answer of the Claude `list_assets` tool and fills in the ids that are missing from `uploads.json`. It matches pictures by their bytes. From the same recipe commit and the same pictures, the pages come out byte for byte the same.
+
+| File | What it is |
+|---|---|
+| `<Name>/README.md` | The rules for one piece. Its first line is the name |
+| `<Name>/preview.html` | Its `@dsCard` line, its own styles between `<style>` and `</style>`, and its body. The rest of the page is added. A page that has to be whole, such as the cover, starts with `<!DOCTYPE` after the card line and is copied as it is |
+| `<Name>/<Name>.d.ts`, `index.d.ts` | What a piece can be given |
+| `page.css` | The styles that every preview starts with |
+| `bundle.css`, `bundle.js` | The pieces themselves. Where they are built from the site's own components, `bundle.mjs` makes both. It needs esbuild and postcss, from `BRAND_KIT_MODULES` (a `node_modules` folder) or a checkout beside this one that has them |
+| `set.json` | The system's name for code, the libraries it loads, lines for its README and the site's rules to copy |
+| `project/` | Pages that belong elsewhere in the system |
+
+Nothing that can be read is typed. Write these in any of the files:
+
+| Write | It becomes |
+|---|---|
+| `{{file Logos/mindmake-logo-on-dark.svg}}` | the address of that uploaded picture |
+| `{{token mm-bg paper}}` | a token's value, in one theme when it has several |
+| `{{aside Creative Brain: Cream}}` | a colour from the recipe's `asides` |
+| `{{site}}` | the site's own rules that `set.json` names, by selector |
+| `{{types Brand Header}}` | the types of those pieces, in that order |
+| `{{commit}}` | the commit the recipe reads |
+
+A picture, token or colour the kit does not have stops the run, and the last good pages stay as they were.
+
 ## What stops a build
 
 A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
@@ -84,8 +118,8 @@ The tool stops at the folder. To publish, a session with the right to do so:
 
 1. adds each file to the brand's kit folder in Drive and reads its size back;
 2. uploads the pictures listed in `system/uploads.json` to the Claude system, and writes the id and the size each one came back with into its `"blob"` and `"size"` (the store tidies an SVG, so its size changes);
-3. writes the components and previews, which are the brand's own work and are not made here;
-4. runs `index` (with `--onto <file>` for a system that is already live, so its components and older groups stay), and sends `project/design-system.json` last.
+3. runs `components.mjs`, for a brand that has component pages, opens each page that changed, and sends them;
+4. runs `index` (with `--onto <file>` for a system that is already live, so its older groups stay), and sends `project/design-system.json` last.
 
 ## Limits
 

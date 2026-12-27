@@ -1,0 +1,12 @@
+<!-- @dsCard group="Signature" height=750 width=1200 subtitle="The portrait and the one cut, 10.3 degrees off vertical" -->
+<style>
+.home{background:none}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h(K.SlashPortrait, { src: "{{file Imagery/krishraja-portrait-web-1024w.jpg}}", alt: "Krish Raja" },
+  h(K.Headline, { size: "hero", text: "Your AI Chief of Staff." }),
+  h("p", null, "AI-Native Commercial Strategy Leader"),
+  h(K.Button, { label: "Get in touch", href: "https://krishraja.com/#contact" }))));
+</script>

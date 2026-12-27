@@ -1,0 +1,9 @@
+<!-- @dsCard group="Core" height=120 subtitle="A quiet way on, with a line that grows" -->
+<style>
+.row{display:flex;flex-wrap:wrap;gap:12px 44px}.is-over{background-size:100% 1px!important}
+</style>
+<div id="root" class="mm-site"></div><script>
+const h = React.createElement, NS = window.MindmakeDesignSystem_059e25;
+const { Brand, Instrument, Header, Footer, ActionBar, SkipLink, Button, Link, SubscribeCta, Ground, Claim } = NS;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad row" }, h(Link, { href: "#", arrow: true }, "Read the story"), h(Link, { href: "#", arrow: "\u2197", className: "is-over" }, "Our media channel"), h(Link, { arrow: true }, "Start building your AI brain")));
+</script>

@@ -1,6 +1,6 @@
 # One builder for every brand's library and Claude design system
 
-Status: built and tested on an invented brand, then used for its first real one, mind/make. Admitted when this change merges.
+Status: built, tested on an invented brand, and used for two real ones, mind/make and krishraja.com. Admitted when this change merges.
 
 Ruling (Krish, 2026-12-26): every brand gets a refreshed Claude design system and one standard brand library in its venture folder.
 
@@ -18,7 +18,8 @@ Each venture's library was made by hand at a different time. Colours were copied
 |---|---|
 | `scripts/brand-kit/` | The builder. Node, with no packages added. It uses the Playwright a neighbouring checkout already has |
 | `scripts/brand-kit/fixture/` | An invented rowing ferry that proves it, with two openly licensed fonts. It is never uploaded |
-| `brand-kits/` | Where each brand's recipe and pages go. Empty today except for its README |
+| `brand-kits/` | Each brand's recipe and the pages of its brand book. mind/make and krishraja.com are there |
+| `brand-kits/components/` | The pages that show each piece in those two Claude design systems, kept as plain files. `scripts/brand-kit/components.mjs` fills them in from the kit |
 | `scripts/test-brand-kit.mjs` | The test, now run on every pull request by `validate.yml` |
 | `README.md`, `docs/QUALITY_MANUAL.md` | A pointer, and an entry that says how to judge a kit |
 
@@ -31,6 +32,9 @@ Make Your Mind Up keeps its own builder.
 - `node scripts/test-brand-kit.mjs`, and the same with `--browser`, pass. The second makes the kit twice and finds the same bytes.
 - Every page, picture and slide of the invented brand was opened and looked at. The slides were also opened in LibreOffice and match their previews.
 - The readers were tried, read only, on real files from eight ventures' repositories. That found two faults the invented brand had hidden. Bars in one mark lost their size, and some web fonts name themselves "Thin". Both are fixed, and the first has a test.
+- mind/make: 218 files in Google Drive and a refreshed Claude design system. krishraja.com: 72 files and a new, private system. Each was read by people who did not make it, and their findings were fixed and made again.
+- The component pages were written again from this repository and compared with the two live systems on 27 December. All 101 files, 68 and 33, have the same sha256.
+- Both kits were built again the same day. krishraja.com came out the same in all 72 files. mind/make came out the same in 202 of 218. The other 16 say more than the copies in Drive, because the builder was improved while krishraja.com was made: safe areas for each banner, picture rights for finished pieces, and the site's own rule for a size that grows with the window. Those 16 still have to be sent.
 
 ## What it does not change
 

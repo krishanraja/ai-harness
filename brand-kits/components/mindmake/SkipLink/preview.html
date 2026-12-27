@@ -1,0 +1,9 @@
+<!-- @dsCard group="Site" height=110 subtitle="Shown as the keyboard finds it" -->
+<style>
+.stage{height:110px}.mm-skip{position:absolute!important;transform:none!important;top:32px!important;left:32px!important}
+</style>
+<div id="root" class="mm-site"></div><script>
+const h = React.createElement, NS = window.MindmakeDesignSystem_059e25;
+const { Brand, Instrument, Header, Footer, ActionBar, SkipLink, Button, Link, SubscribeCta, Ground, Claim } = NS;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "stage" }, h(SkipLink)));
+</script>

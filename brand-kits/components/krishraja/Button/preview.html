@@ -1,0 +1,15 @@
+<!-- @dsCard group="Actions" height=398 subtitle="Ink on sky, white and mist. White on ink." -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr}.b{padding:32px}.ink{background:var(--ink);color:var(--white)}.home{background:none}
+.r{display:flex;flex-wrap:wrap;gap:22px 28px;align-items:start}.r div{display:grid;gap:12px;justify-items:start}.r p{font-size:17px}
+.hov{background:var(--ink-hover)!important}.hovw{background:var(--sky)!important}.foc{outline:var(--ring) solid var(--ink);outline-offset:3px}.focw{outline:var(--ring) solid var(--sky);outline-offset:3px}
+@media(max-width:700px){.g{grid-template-columns:1fr}.b{padding:24px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+const One = (words, props) => h("div", null, h(K.Button, { label: props && props.tone ? "Ask about a keynote" : "Get in touch", ...props }), h("p", null, words));
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "g" },
+  h("div", { className: "b" }, h("div", { className: "r" }, One("At rest"), One("Pointed at", { className: "hov" }), One("By keyboard", { className: "foc" }), One("While it sends", { disabled: true }))),
+  h("div", { className: "b ink h-ink" }, h("div", { className: "r" }, One("At rest", { tone: "white" }), One("Pointed at", { tone: "white", className: "hovw" }), One("By keyboard", { tone: "white", className: "focw" }))))));
+</script>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Core" height=373 subtitle="Five states, on ink and on paper" -->
+<style>
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.states{margin-top:26px;padding-top:24px;border-top:1px solid var(--mm-rule);gap:30px;align-items:flex-start}
+figure{margin:0}.paper .states{margin-top:0;padding-top:0;border-top:0}figcaption{margin-top:12px;font-size:15px;color:var(--mm-fg2)}
+.is-hover{background:var(--mm-button-hover)!important;box-shadow:0 0 0 4px var(--mm-mint-wash)}.is-press{background:var(--mm-mint-dim)!important;transform:translateY(1px)}.is-focus{outline:2px solid var(--mm-focus);outline-offset:3px}
+@media(max-width:700px){.pad{padding:20px}.states{display:grid;grid-template-columns:repeat(2,max-content);gap:16px 24px}.states figcaption{margin-top:7px}}
+</style>
+<div id="root" class="mm-site"></div><script>
+const h = React.createElement, NS = window.MindmakeDesignSystem_059e25;
+const { Brand, Instrument, Header, Footer, ActionBar, SkipLink, Button, Link, SubscribeCta, Ground, Claim } = NS;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, h("div", { className: "pad" },
+  h("div", { className: "row" }, h(Button, { arrow: true }, "Start building your AI brain"), h(Button, { variant: "quiet" }, "Save a copy"), h(Button, { size: "small" }, "Send"), h(Button, { size: "small", variant: "quiet" }, "Cancel")),
+  h("div", { className: "row states" },
+    h("figure", null, h(Button, null, "Open in email"), h("figcaption", null, "At rest")),
+    h("figure", null, h(Button, { className: "is-hover" }, "Open in email"), h("figcaption", null, "Pointed at")),
+    h("figure", null, h(Button, { className: "is-press" }, "Open in email"), h("figcaption", null, "Pressed")),
+    h("figure", null, h(Button, { className: "is-focus" }, "Open in email"), h("figcaption", null, "Reached by keyboard")),
+    h("figure", null, h(Button, { disabled: true }, "Open in email"), h("figcaption", null, "Not ready")))), h(Ground, { tone: "paper", padded: false, className: "pad paper" }, h("div", { className: "row states" },
+    h("figure", null, h(Button, null, "Open in email"), h("figcaption", null, "At rest")),
+    h("figure", null, h(Button, { className: "is-hover" }, "Open in email"), h("figcaption", null, "Pointed at")),
+    h("figure", null, h(Button, { className: "is-press" }, "Open in email"), h("figcaption", null, "Pressed")),
+    h("figure", null, h(Button, { className: "is-focus" }, "Open in email"), h("figcaption", null, "Reached by keyboard")),
+    h("figure", null, h(Button, { disabled: true }, "Open in email"), h("figcaption", null, "Not ready"))))));
+</script>
