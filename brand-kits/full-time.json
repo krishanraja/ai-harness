@@ -23,7 +23,7 @@
     "club-name": "grows with the board",
     "claim": "always the same",
     "link": "always the same",
-    "label": "15px up to 767, then 16px"
+    "label": "always the same"
   },
   "claude": "https://claude.ai/artifact/4FEBGoE2YzFGNDy41G2rV1",
   "drive": "https://drive.google.com/drive/folders/1VKcpaFNEtw-g4gXulj9c-eV3QRqE0lH6",
@@ -36,12 +36,13 @@
   },
   "wholeSizes": true,
   "classPrefix": "ft-",
+  "edition": 2,
   "phone": {
     "at": [
       390,
       844
     ],
-    "below": "768px"
+    "below": "767.98px"
   },
   "words": {
     "who": [
@@ -113,7 +114,7 @@
         }
       },
       {
-        "text": "Lime belongs to the logo alone. Never use it for a button, a tab, a link or a progress bar.",
+        "text": "Lime belongs to the logo alone. Never use it for a button, a tab, a link or a progress bar. The one exception is the pause sign and progress line in the approved social clips.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "not on buttons, tabs, selection, progress or links"
@@ -129,6 +130,10 @@
       {
         "by": "kit",
         "text": "Put it on umber. On a light page, set it on an umber panel, because lime on white is too faint to read."
+      },
+      {
+        "by": "kit",
+        "text": "On an AI Pundit’s paper or a club colour, use the white wordmark in place of the lime logo."
       }
     ],
     "colour": [
@@ -159,11 +164,19 @@
           "in": "docs/01-brand.md",
           "text": "This is decoration, never a claim about which kit was worn."
         }
+      },
+      {
+        "by": "kit",
+        "text": "On an AI Pundit’s paper, words of 24 pixels or more are cream and smaller words are white. Cream is too faint for small words on The Romantic’s paper."
+      },
+      {
+        "by": "kit",
+        "text": "For another match, use SplitBoard in the Claude design system. Give it two clubs and the score, and it picks the colours."
       }
     ],
     "board": [
       {
-        "text": "The home club is on the left in its first colour. The away club is on the right.",
+        "text": "The home club is on the left in its first colour. Newcastle is the exception and starts on its white. The away club is on the right.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "The home club always takes its first colour."
@@ -230,10 +243,17 @@
         }
       },
       {
-        "text": "Everything is upright and in sentence case. Nothing is letter-spaced.",
+        "text": "Everything is upright and in sentence case. Never spread letters apart. Names and headings are set 2% closer.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "Nothing is letter-spaced, and no text is under 14 pixels"
+        }
+      },
+      {
+        "text": "A name or a page title takes no full stop. A headline that is a sentence, or a pair of short lines, does: One real match. Six AI Pundits.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "One real match. Six AI Pundits."
         }
       },
       {
@@ -269,6 +289,10 @@
           "in": "src/styles.css",
           "text": "The app is one screen."
         }
+      },
+      {
+        "by": "kit",
+        "text": "That rule is for the app only. A longer page, such as an article or a landing page, scrolls like any other. Its headline is up to 48 pixels and each section heading is 28. Leave 40 pixels above each section, and keep a line of reading text to 640 pixels wide."
       }
     ],
     "pictures": [
@@ -327,6 +351,10 @@
       },
       {
         "by": "kit",
+        "text": "The one main action on a page is a cream bar, at least 48 pixels tall, with umber words in semibold at 16 pixels. Use one on a page."
+      },
+      {
+        "by": "kit",
         "text": "Every other action is an underlined word, or a square outline when it is one of several choices."
       },
       {
@@ -352,7 +380,7 @@
       },
       {
         "by": "kit",
-        "text": "The button that sends a form is a cream bar with umber words."
+        "text": "The button that sends a form is the same cream bar."
       }
     ],
     "do": [
@@ -387,7 +415,7 @@
         "text": "A club badge, a league logo, a sponsor or a player’s face in anything made from this kit."
       },
       {
-        "text": "Lime outside the logo.",
+        "text": "Lime outside the logo. The one exception is the pause sign and progress line in the approved social clips.",
         "says": {
           "in": "docs/01-brand.md",
           "text": "Lime is the logo's green and stays on the brand mark alone"
@@ -409,7 +437,7 @@
       },
       {
         "by": "kit",
-        "text": "Rounded corners, shadows, glows, gradients or a floodlight."
+        "text": "Rounded corners, shadows, glows or gradients on anything you build around the pictures: pages, cards and buttons. The covers and the tab icon are finished drawings, so leave them as they are."
       },
       {
         "text": "Filler such as game-changing, next-generation or unmissable.",
@@ -454,6 +482,14 @@
           "ground-2",
           "raise",
           "seal-ground"
+        ],
+        "large": [
+          "paper-reporter",
+          "paper-gaffer",
+          "paper-numbers-guy",
+          "paper-romantic",
+          "paper-doomer",
+          "paper-wind-up"
         ]
       },
       {
@@ -560,80 +596,90 @@
       },
       {
         "name": "lime",
-        "usage": "The logo, and nothing else. The logo files hold #6BFF46, so use a file.",
+        "usage": "The logo. The one exception is the pause sign and progress line in the approved social clips. The logo files hold #6BFF46, so use a file.",
         "value": {
           "css": "src/styles.css",
           "scope": ":root",
           "var": "--lime"
         },
-        "on": [
+        "shows": [
           "ground"
         ]
+      },
+      {
+        "name": "white",
+        "usage": "Small words on an AI Pundit’s paper, under 24 pixels, and nothing else.",
+        "value": {
+          "code": "src/lib/pundit/share-card.server.ts",
+          "match": "const INK = \"(#FFFFFF)\""
+        },
+        "on": [
+          "paper-reporter",
+          "paper-gaffer",
+          "paper-numbers-guy",
+          "paper-romantic",
+          "paper-doomer",
+          "paper-wind-up"
+        ]
+      },
+      {
+        "name": "paper-reporter",
+        "usage": "Behind The Reporter, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  zen: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-gaffer",
+        "usage": "Behind The Gaffer, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  gaffer: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-numbers-guy",
+        "usage": "Behind The Numbers Guy, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  stats: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-romantic",
+        "usage": "Behind The Romantic, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  romantic: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-doomer",
+        "usage": "Behind The Doomer, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  doomer: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-wind-up",
+        "usage": "Behind The Wind-Up, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  banter: \"(#[0-9A-F]{6})\""
+        }
       }
     ]
   },
   "asides": [
     {
-      "name": "The six papers",
-      "where": "Only behind the AI Pundit each one belongs to",
-      "colours": [
-        {
-          "name": "The Reporter",
-          "usage": "The Reporter’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  zen: \"(#[0-9A-F]{6})\""
-          }
-        },
-        {
-          "name": "The Gaffer",
-          "usage": "The Gaffer’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  gaffer: \"(#[0-9A-F]{6})\""
-          }
-        },
-        {
-          "name": "The Numbers Guy",
-          "usage": "The Numbers Guy’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  stats: \"(#[0-9A-F]{6})\""
-          }
-        },
-        {
-          "name": "The Romantic",
-          "usage": "The Romantic’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  romantic: \"(#[0-9A-F]{6})\""
-          }
-        },
-        {
-          "name": "The Doomer",
-          "usage": "The Doomer’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  doomer: \"(#[0-9A-F]{6})\""
-          }
-        },
-        {
-          "name": "The Wind-Up",
-          "usage": "The Wind-Up’s paper.",
-          "value": {
-            "code": "src/lib/pundit-cover.ts",
-            "match": "\\n  banter: \"(#[0-9A-F]{6})\""
-          }
-        }
-      ]
-    },
-    {
       "name": "The clubs’ first colours",
-      "where": "Only for that club, on a split board or in the seal. The board darkens some of these so that a name can be read on them",
+      "where": "Only for that club, on a split board or in the seal. The board darkens some of these so that a name can be read. The colour it uses is beside each club in palette.txt, in the Drive kit. In the Claude design system, SplitBoard draws any two of them. Newcastle starts on its white",
       "colours": [
         {
           "name": "Arsenal",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #C00306, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Arsenal\"?: \\[\"(#[0-9A-F]{6})\""
@@ -641,7 +687,7 @@
         },
         {
           "name": "Aston Villa",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #670E36, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Aston Villa\"?: \\[\"(#[0-9A-F]{6})\""
@@ -649,7 +695,7 @@
         },
         {
           "name": "Bournemouth",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #C00701, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Bournemouth\"?: \\[\"(#[0-9A-F]{6})\""
@@ -657,7 +703,7 @@
         },
         {
           "name": "Brentford",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #BF030E, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Brentford\"?: \\[\"(#[0-9A-F]{6})\""
@@ -665,7 +711,7 @@
         },
         {
           "name": "Brighton",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #0057B8, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Brighton\"?: \\[\"(#[0-9A-F]{6})\""
@@ -673,7 +719,7 @@
         },
         {
           "name": "Chelsea",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #034694, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Chelsea\"?: \\[\"(#[0-9A-F]{6})\""
@@ -681,7 +727,7 @@
         },
         {
           "name": "Coventry",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #59B7E6, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Coventry\"?: \\[\"(#[0-9A-F]{6})\""
@@ -689,7 +735,7 @@
         },
         {
           "name": "Crystal Palace",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #1B458F, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Crystal Palace\"?: \\[\"(#[0-9A-F]{6})\""
@@ -697,7 +743,7 @@
         },
         {
           "name": "Everton",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #003399, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Everton\"?: \\[\"(#[0-9A-F]{6})\""
@@ -705,7 +751,7 @@
         },
         {
           "name": "Fulham",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Fulham\"?: \\[\"(#[0-9A-F]{6})\""
@@ -713,7 +759,7 @@
         },
         {
           "name": "Hull City",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #F5A12D, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Hull City\"?: \\[\"(#[0-9A-F]{6})\""
@@ -721,7 +767,7 @@
         },
         {
           "name": "Ipswich",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #0044A9, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Ipswich\"?: \\[\"(#[0-9A-F]{6})\""
@@ -729,7 +775,7 @@
         },
         {
           "name": "Leeds",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Leeds\"?: \\[\"(#[0-9A-F]{6})\""
@@ -737,7 +783,7 @@
         },
         {
           "name": "Liverpool",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #C00129, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Liverpool\"?: \\[\"(#[0-9A-F]{6})\""
@@ -745,7 +791,7 @@
         },
         {
           "name": "Man City",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #6CABDD, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Man City\"?: \\[\"(#[0-9A-F]{6})\""
@@ -753,7 +799,7 @@
         },
         {
           "name": "Man Utd",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #C00701, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Man Utd\"?: \\[\"(#[0-9A-F]{6})\""
@@ -761,7 +807,7 @@
         },
         {
           "name": "Newcastle",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Newcastle\"?: \\[\"(#[0-9A-F]{6})\""
@@ -769,7 +815,7 @@
         },
         {
           "name": "Nott’m Forest",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #C00402, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Nott'm Forest\"?: \\[\"(#[0-9A-F]{6})\""
@@ -777,7 +823,7 @@
         },
         {
           "name": "Sunderland",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #BF041E, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Sunderland\"?: \\[\"(#[0-9A-F]{6})\""
@@ -785,7 +831,7 @@
         },
         {
           "name": "Tottenham",
-          "usage": "First colour.",
+          "usage": "First colour. On the board it is #132257, with the name in #FFF7EA.",
           "value": {
             "code": "src/lib/club-colours.ts",
             "match": "(?:^|\\n)\\s+\"?Tottenham\"?: \\[\"(#[0-9A-F]{6})\""
@@ -986,6 +1032,28 @@
         "words": "ink",
         "accent": "ink",
         "line": "hairline"
+      },
+      {
+        "job": "One AI Pundit speaking",
+        "ground": {
+          "text": "that AI Pundit’s paper, such as `paper-reporter`"
+        },
+        "words": {
+          "text": "`ink` at 24 pixels or more, and `white` below that"
+        },
+        "accent": "ink"
+      },
+      {
+        "job": "One match",
+        "ground": {
+          "text": "the two clubs’ board colours, from the list of clubs in `palette.txt`"
+        },
+        "words": {
+          "text": "`on-dark` or `on-light`, as listed beside each club"
+        },
+        "accent": {
+          "text": "the seal"
+        }
       }
     ]
   },
@@ -1024,6 +1092,10 @@
               "at": [
                 1440,
                 397.5
+              ],
+              "window": [
+                1440,
+                900
               ]
             },
             "usage": "A club at the foot of its half of the board. It grows with the board, so 90 is the size in a window 1440 by 900.",
@@ -1109,10 +1181,10 @@
               "prop": "font-size",
               "at": [
                 1440,
-                760
+                900
               ]
             },
-            "usage": "The title of a page such as Teams or Settings.",
+            "usage": "The title of a page such as Teams or Settings. The site measures it against the height of the settings area, and any other page against the window.",
             "sample": {
               "in": "src/routes/settings.tsx",
               "text": "Settings"
@@ -1147,7 +1219,7 @@
             "usage": "A heading inside a page.",
             "sample": {
               "in": "docs/01-brand.md",
-              "text": "Pick your AI Pundit."
+              "text": "Pick your AI Pundit"
             },
             "lineHeight": {
               "css": "src/styles.css",
@@ -1313,7 +1385,7 @@
               "scope": "@utility eyebrow >> @media (min-width: 48rem)",
               "prop": "font-size"
             },
-            "usage": "The line above a headline, and the name of a field.",
+            "usage": "The name of a field, and short words beside a control.",
             "sample": {
               "in": "src/routes/settings.tsx",
               "text": "How Full Time works"
@@ -1395,6 +1467,7 @@
     {
       "name": "play-button",
       "usage": "The side of the play button. It is square.",
+      "phoneUsage": "The side of the play button. In a window 600 pixels tall or less it is 52.",
       "value": {
         "css": "src/styles.css",
         "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
@@ -1611,7 +1684,7 @@
       "kind": "wide",
       "clearSpace": {
         "by": "kit",
-        "text": "Keep a clear space around the logo as tall as the letters of the name."
+        "text": "Keep a clear space around the logo as tall as the name, including the underscore. That is a tenth of the logo’s width."
       },
       "smallest": {
         "by": "kit",
@@ -1701,13 +1774,11 @@
       "use": "A browser tab, on older browsers"
     },
     {
-      "name": "favicon-16x16.png",
       "size": 16,
       "file": "public/favicon-16.png",
       "use": "A browser tab, drawn at 16 pixels"
     },
     {
-      "name": "favicon-32x32.png",
       "size": 32,
       "file": "public/favicon-32.png",
       "use": "A browser tab on a sharper screen"
@@ -1833,8 +1904,8 @@
         "sha256": "e2c69bfa8f661a07cfb115d59c6363a5e516d19b504d97578ebca38e7afed38b",
         "origin": "The approved social board, revision 2, rendered by its own script in krishanraja/growth-full-time (brand/social-kit)"
       },
-      "where": "A guide to look at, never to post. It marks the parts of a vertical clip that an app covers",
-      "status": "approved"
+      "where": "It marks the parts of a vertical clip that an app covers",
+      "status": "guide"
     },
     {
       "name": "morning-card-1080x1350",
@@ -1894,7 +1965,7 @@
     },
     {
       "name": "linkedin-company-banner-1512x256",
-      "where": "The top of a LinkedIn company page"
+      "where": "The top of a LinkedIn company page. LinkedIn’s own help page asks for 1512 by 256 pixels, checked on 27 December 2026"
     }
   ],
   "bios": [
@@ -1908,12 +1979,22 @@
       "where": "X, Instagram, TikTok and any short description",
       "limit": 150,
       "by": "kit",
-      "text": "One real match. Six AI Pundits. Every show is written by AI from checked match data and read by a synthetic voice. Free beta at fulltime.fm"
+      "text": "One real match. Six AI Pundits. Every show is written by AI from checked match data and read by a synthetic voice. Free pilot beta at fulltime.fm"
     },
     {
       "where": "YouTube, a podcast app, and the foot of a press note",
       "by": "kit",
-      "text": "Full Time makes football shows with six AI Pundits. Each one makes a complete show about the same real match from the same checked facts, so you can hear The Numbers Guy count it and The Romantic fall for it. Scripts are written by AI and the voices are synthetic. No broadcast audio is used and no living pundit is imitated. All six are free to hear during the beta, at fulltime.fm."
+      "text": "Full Time makes football shows with six AI Pundits. Each one makes a complete show about the same real match from the same checked facts, so you can hear The Numbers Guy count it and The Romantic fall for it. Scripts are written by AI and the voices are synthetic. No broadcast audio is used and no living pundit is imitated. Free pilot beta at fulltime.fm."
+    },
+    {
+      "where": "The invitation, on anything new",
+      "by": "kit",
+      "text": "Pick your AI Pundit. Free pilot beta at fulltime.fm"
+    },
+    {
+      "where": "Why the approved social posts say “Pick your channel”",
+      "by": "kit",
+      "text": "In a social post each AI Pundit is a numbered channel. CH 1 is The Reporter, CH 2 The Gaffer, CH 3 The Numbers Guy, CH 4 The Romantic, CH 5 The Doomer and CH 6 The Wind-Up."
     }
   ],
   "imagery": [
@@ -2133,6 +2214,11 @@
       "name": "x-header-1500x500",
       "title": "The X header, to change its words",
       "called": "Full Time: X header"
+    },
+    {
+      "name": "linkedin-company-banner-1512x256",
+      "title": "The LinkedIn company banner, to change its words",
+      "called": "Full Time: LinkedIn company banner"
     }
   ],
   "none": {
@@ -2149,7 +2235,7 @@
   "start": [
     {
       "job": "The logo",
-      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`."
+      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber. On a light page, put it on an umber panel that leaves the logo’s clear space on every side. On a paper or a club colour, use `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`."
     },
     {
       "job": "A space too small for the logo",
@@ -2157,7 +2243,15 @@
     },
     {
       "job": "A social post",
-      "text": "`Channel art/` holds an approved example of every kind. To change the words on one, edit `Templates/full-time-morning-card-1080x1350.pptx` or `Templates/full-time-clip-opening-1080x1920.pptx` (both proposed). A real post is made by the social kit in the growth-full-time code, which draws the match for you."
+      "text": "`Channel art/` holds an approved example of every kind. To change the words on one, edit `Templates/full-time-morning-card-1080x1350.pptx` or `Templates/full-time-clip-opening-1080x1920.pptx` (both proposed). For a real post about a match, ask Krish: Full Time’s own tool draws the match, the seal and the cover."
+    },
+    {
+      "job": "The main action on a page",
+      "text": "One cream bar, at least 48 pixels tall, with umber words in Schibsted Grotesk SemiBold at 16 pixels. Everything else is an underlined word. `brand-book.pdf` shows it on a page."
+    },
+    {
+      "job": "A longer page, such as a landing page",
+      "text": "It may scroll. The page headline is up to 48 pixels, a section heading is 28, and there are 40 pixels above each section. `brand-book.pdf` has one worked example."
     },
     {
       "job": "A deck, or one page to send",
@@ -2169,11 +2263,15 @@
     },
     {
       "job": "A profile or the podcast",
-      "text": "`Channel art/podcast-cover-3000.png`, `Channel art/profile-picture-1080.png` and the banners beside them, all proposed. The words are in `Channel art/bios-and-descriptions.txt`."
+      "text": "`Channel art/podcast-cover-3000.png`, `Channel art/profile-picture-1080.png` and the banners beside them, all proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "The words that invite people",
+      "text": "“Pick your AI Pundit. Free pilot beta at fulltime.fm”. The approved social posts say “Pick your channel” because each AI Pundit is a numbered channel there. The six numbers are in `Channel art/bios-and-descriptions.txt`."
     },
     {
       "job": "A match, a seal or a cover",
-      "text": "`Imagery/` has examples from real matches. The website draws a new one for every match, so ask for the match you need."
+      "text": "`Imagery/` has examples from real matches. For another match, use SplitBoard in the Claude design system, linked below. Give it two clubs and the score. The website adds a light grain over each cover on screen. The cover files here are flat."
     },
     {
       "job": "Colours and sizes",
@@ -2181,8 +2279,10 @@
     }
   ],
   "questions": [
-    "May the proposed files listed above be used? The podcast cover matters most: the one in use today has a see-through background.",
-    "Do you want a logo drawn for white pages? Today there is none, so the rule is to put the logo on an umber panel."
+    "May the proposed files listed above be used? One yes clears them all. Until then, use a template only for a draft to show Krish. The podcast cover matters most: the one in use today has a see-through background.",
+    "Do you want a logo drawn for white pages? Today there is none, so the rule is to put the logo on an umber panel.",
+    "The approved clips have a lime pause sign and progress line. Keep them, or redraw them in cream?",
+    "The approved social posts say “Pick your channel”. Keep that, or change it to “Pick your AI Pundit”?"
   ],
   "retired": [
     "The look before 26 December 2026: the lime play button, the floodlight behind the score, rounded corners and Instrument Serif.",
@@ -2203,8 +2303,46 @@
       "what": "The social board’s contact sheets, its long-name tests and its clip with a timing map",
       "why": "They are for the people who run the social kit, and stay with it.",
       "manifestOnly": true
+    },
+    {
+      "what": "A LinkedIn banner for a person, 1584 by 396",
+      "why": "Full Time has a company page to fill and no personal profile.",
+      "never": true
     }
   ],
+  "kinds": {
+    "note": "The website adds a light grain over each cover on screen. The cover files here are flat.",
+    "list": [
+      {
+        "starts": "cover",
+        "job": "One AI Pundit’s cover for Tottenham 3, Coventry 1. Use it beside that AI Pundit’s name"
+      },
+      {
+        "starts": "board",
+        "job": "The split board, wide. Use it only beside words about that match"
+      },
+      {
+        "starts": "board-tall",
+        "job": "The same board in a tall shape, for a phone or a tall post"
+      },
+      {
+        "starts": "seal-tottenham",
+        "job": "The seal with its score, on a clear ground. Use it only for that match"
+      },
+      {
+        "starts": "seal-ring-tottenham",
+        "job": "The same seal with no score, for a template where the score is typed"
+      },
+      {
+        "starts": "seal-ring-neutral",
+        "job": "The empty seal that suits any match. Type the score on top"
+      }
+    ]
+  },
+  "laidOut": {
+    "maker": "Laid out by the brand-kit builder from Full Time’s own drawings",
+    "licence": "Owned by Mindmaker LLC and Mindmaker Ltd. No photograph, no image model, no club badge. Free to use for Full Time"
+  },
   "notes": [
     "The website adds a light grain over each cover on screen. The cover files here are flat.",
     "The club colours are public facts about the clubs, kept in the product’s own list. The board darkens some of them so that a name on them can be read.",

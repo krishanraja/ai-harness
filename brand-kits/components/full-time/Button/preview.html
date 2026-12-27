@@ -1,12 +1,16 @@
-<!-- @dsCard group="Actions" height=197 subtitle="For a form, or for one of several choices" -->
+<!-- @dsCard group="Actions" height=302 subtitle="The main action, a form, or one of several choices" -->
 <style>
-.g{display:grid;grid-template-columns:auto auto;justify-content:start;gap:40px 88px;padding:32px 40px}.r{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px}.r p{margin-top:10px;font-size:16px;color:var(--ink-2)}
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.g{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px 48px;padding:32px 40px}.r{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}.r p{margin-top:10px;font-size:16px;color:var(--ink-2)}
 @media(max-width:800px){.g{grid-template-columns:1fr;padding:24px 18px;gap:32px}}
 </style>
 <div id="root"></div>
 <script>
 const h = React.createElement, F = window.FullTime;
 ReactDOM.createRoot(document.getElementById("root")).render((() => { const One = (w, p) => h("div", { key: w }, h(F.Button, p), h("p", null, w)); return h("div", { className: "g" },
+  h("div", null, h(F.Headline, { size: "part" }, "The main action"), h("div", { className: "r" }, One("One on a page", { label: "Pick your AI Pundit", href: "https://fulltime.fm" }))),
   h("div", null, h(F.Headline, { size: "part" }, "Send"), h("div", { className: "r" }, One("At rest", { label: "Email me a sign-in link" }), One("By keyboard", { label: "Email me a sign-in link", className: "ft-ring" }), One("Working", { label: "Sending…", disabled: true }))),
   h("div", null, h(F.Headline, { size: "part" }, "Choose"), h("div", { className: "r" }, One("Not chosen", { label: "No, thanks", variant: "choice", pressed: false }), One("Chosen", { label: "Allow", variant: "choice", pressed: true })))); })());
 </script>

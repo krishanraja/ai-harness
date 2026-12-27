@@ -43,27 +43,30 @@ export function PunditCover({ name, match, width = 200, height, className, style
   );
 }
 
-export function PunditPicker({ match, value, onPick, label = "This match’s AI Pundit" }) {
-  const [own, setOwn] = React.useState("The Reporter"), chosen = pundit(value ?? own);
+export function PunditPicker({ match, value, onPick, available, label }) {
+  const has = (name: string) => !available || available.includes(name), first = PERSONALITIES.find((p) => has(p.name)) ?? PERSONALITIES[0];
+  const [own, setOwn] = React.useState(first.name), [missed, setMissed] = React.useState(""), chosen = pundit(value ?? own);
+  const heading = label ?? (available?.length === 1 ? "This match’s AI Pundit" : "Pick your AI Pundit");
   return (
     <section className="ft-picker">
-      <h2 className="serif ft-picker-label">{label}</h2>
-      <div role="group" aria-label={label} className="ft-covers">
+      <h2 className="serif ft-picker-label">{heading}</h2>
+      <div role="group" aria-label={heading} className="ft-covers">
         {PERSONALITIES.map((p) => (
-          <button key={p.id} type="button" aria-pressed={p.name === chosen.name} aria-label={p.name} onClick={() => { setOwn(p.name); onPick?.(p.name); }}>
-            <SiteCover punditId={p.id} seed={match ? seedOf(match) : "settings"} fixture={match ? fixture(match) : null} />
+          <button key={p.id} type="button" aria-pressed={p.name === chosen.name} aria-disabled={!has(p.name)} aria-label={has(p.name) ? p.name : `${p.name}, no show for this match`}
+            onClick={() => { if (!has(p.name)) return setMissed(p.name); setMissed(""); setOwn(p.name); onPick?.(p.name); }}>
+            <SiteCover punditId={p.id} seed={match ? seedOf(match) : "settings"} fixture={match ? fixture(match) : null} className={has(p.name) ? undefined : "ft-no-show"} />
           </button>
         ))}
       </div>
       <div className="ft-voice" aria-live="polite">
         <p className="serif">{chosen.name}</p>
-        <p>{chosen.tag}</p>
+        <p>{missed ? `No show from ${missed} for this match.` : chosen.tag}</p>
       </div>
     </section>
   );
 }
 
-export function PlayButton({ playing = false, size = 76, className, style, ...rest }) {
+export function PlayButton({ playing = false, size = "var(--play-button)", className, style, ...rest }) {
   return (
     <button type="button" aria-label={playing ? "Pause" : "Play"} className={classes("ft-play", className)} style={{ width: size, height: size, ...style }} {...rest}>
       {playing ? <PauseGlyph /> : <PlayGlyph />}

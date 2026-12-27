@@ -36,19 +36,23 @@ export interface PunditCoverProps extends React.HTMLAttributes<HTMLSpanElement> 
 }
 export function PunditCover(props: PunditCoverProps): JSX.Element;
 
-/** Six covers in a row, with the chosen name and line. Without a value it keeps its own choice. */
+/** Six covers in a row, with the chosen name and line. Without a value it keeps its own choice, starting with the first AI Pundit who has a show. */
 export interface PunditPickerProps {
   match?: Match;
   value?: Pundit;
   onPick?: (name: Pundit) => void;
+  /** The AI Pundits with a show for this match. The others are dark and cannot be picked. All six unless you say. */
+  available?: Pundit[];
+  /** Unless you say, "This match’s AI Pundit" for one show and "Pick your AI Pundit" for more. */
   label?: string;
 }
 export function PunditPicker(props: PunditPickerProps): JSX.Element;
 
-/** The main action. 76 pixels unless you say. */
+/** Play and pause. Unless you say, it takes `--play-button` from tokens.css: 76 pixels in a window 900 tall, 62 on a phone. */
 export interface PlayButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   playing?: boolean;
-  size?: number;
+  /** In pixels, or any CSS size. */
+  size?: number | string;
 }
 export function PlayButton(props: PlayButtonProps): JSX.Element;
 
@@ -56,7 +60,7 @@ export function PlayButton(props: PlayButtonProps): JSX.Element;
 export interface ProgressProps {
   at: number;
   of: number;
-  state?: string;
+  state?: "Ready" | "Loading" | "Playing" | "Paused" | "Resume" | "Retry" | "Replay";
   label?: string;
   onSeek?: (seconds: number) => void;
 }
@@ -99,7 +103,7 @@ export interface HeadlineProps extends React.HTMLAttributes<HTMLHeadingElement> 
 }
 export function Headline(props: HeadlineProps): JSX.Element;
 
-/** Sends a form, or is one of several choices. */
+/** The one main action on a page, the button that sends a form, or one of several choices. */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
   variant?: "send" | "choice";

@@ -1,5 +1,8 @@
 <!-- @dsCard group="Content" height=204 subtitle="What happened, and what to do next" -->
 <style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:32px 40px;align-items:start}
 @media(max-width:900px){.g{grid-template-columns:1fr;padding:24px 18px;gap:24px}}
 </style>

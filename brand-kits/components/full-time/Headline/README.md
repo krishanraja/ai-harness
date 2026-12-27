@@ -11,6 +11,8 @@ One heavy serif for names, scores and headings.
 
 - Ancizar Serif at weight 760, set 0.022em closer than normal, with a line height of 0.95. In a program that has only named weights, use Bold.
 - Let one name or one score be much larger than everything else on the screen.
-- Write names and headings in sentence case with no full stop.
+- Use sentence case. A name or a page title takes no full stop. A headline that is a sentence, or a pair of short lines, does: “One real match. Six AI Pundits.”
+- `pundit`, `page` and `part` grow with the window, as they do on the site. `page` is `clamp(32px, 7cqh, 50px)` at every width. Inside a box that has `container-type: size` it is measured against that box, and anywhere else against the window.
+- On a longer page, such as an article, the page headline is up to 48 pixels and a section heading is 28. `LongerPage` shows one.
 - Never set it in italics, in capitals or in a colour. Anything that is not a name, a score or a heading is in Schibsted Grotesk.
 - Never put a small label above it.

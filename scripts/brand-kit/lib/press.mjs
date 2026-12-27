@@ -52,6 +52,8 @@ export class Press {
       out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
       out = Buffer.from(trimmed(out.toString('latin1'), width * 0.75, height * 0.75), 'latin1')
       const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
+      const stray = strayFonts(out, rules.faces)
+      if (stray.length) throw new Error(`a character is set in ${stray.join(' and ')}, which is not one of the brand's typefaces: the brand's own font files have no such character, so write it another way`)
       if (sheets && printed !== sheets) throw new Error(`printed ${printed} pages and should be ${sheets}: something runs past its page`)
       return out
     } finally { await page.close() }
@@ -69,6 +71,13 @@ export class Press {
   }
 
   async close() { await this.browser?.close(); this.browser = null }
+}
+
+/** The fonts a finished PDF carries that are none of the brand's: the browser borrows one, without a word, for a character the brand's files lack. */
+export function strayFonts(pdf, faces) {
+  if (!faces?.length) return []
+  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ''), own = faces.map((f) => plain(f.family))
+  return [...new Set([...pdf.toString('latin1').matchAll(/\/(?:FontName|BaseFont) *\/(?:[A-Z]{6}\+)?([A-Za-z0-9._-]+)/g)].map((m) => m[1]))].filter((n) => !own.some((o) => plain(n).startsWith(o)))
 }
 
 /** A printer's page is a whole number of 1/300 inch, so a page is drawn to the next one up. */

@@ -1,5 +1,6 @@
 // The files a person reads: START HERE, the palette and channel notes, the picture rights, and the README skeleton.
 import { hex, over } from './colour.mjs'
+import { phoneWidth } from './tokens.mjs'
 
 /** Straight quotes and apostrophes, turned the way a printer sets them. Anything in backticks, a tag or a link's address is left alone. */
 export function curly(text) {
@@ -47,12 +48,13 @@ export const csv = (rows) => `${rows.map((r) => r.map((x) => curly(x ?? '')).map
 /** Which colours go together, for the jobs that come up most. */
 export const usesTable = (m, r) => { const u = r.uses; if (!u) return ''
   // Every token has one value here, the one in tokens.css. A see-through one also says what it looks like on its ground, which is what a design tool needs. A cell may hold a size after the name: "ink 2px".
-  const c = (cell, j) => { if (!cell) return 'none'; const [n, ...size] = cell.split(' '), v = m.tokens.colour(n, j.theme); return `${hex(v)} \`${n}\`${v.a < 1 ? `, which looks ${hex(over(v, m.tokens.colour(j.ground, j.theme)))} there` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
+  // A cell may also be a sentence of its own, { "text": ... }, where the answer is not one colour: a match takes its two clubs' colours.
+  const c = (cell, j) => { if (!cell) return 'none'; if (cell.text) return cell.text; const [n, ...size] = cell.split(' '), v = m.tokens.colour(n, j.theme); return `${hex(v)} \`${n}\`${v.a < 1 ? `, which looks ${hex(over(v, m.tokens.colour(j.ground, j.theme)))} there` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
   const columns = Object.entries({ ground: 'Ground', words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } })
   return `\n${u.rule.text}\n\n| What you are making | ${columns.map(([, h]) => h).join(' | ')} |\n|---|${columns.map(() => '---|').join('')}\n${u.jobs.map((j) => `| ${j.job} | ${columns.map(([k]) => c(j[k], j)).join(' | ')} |`).join('\n')}\n` }
 /** The same choices for a plain text file, one job to a paragraph. */
 const usesText = (m, r) => { const u = r.uses; if (!u) return []
-  const columns = Object.entries({ words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } }), named = (cell, j) => { const [n, ...size] = cell.split(' '); return `${n} ${hex(m.tokens.colour(n, j.theme)).slice(0, 7).toUpperCase()}${m.tokens.colour(n, j.theme).a < 1 ? ` at ${Math.round(m.tokens.colour(n, j.theme).a * 100)}%` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
+  const columns = Object.entries({ words: 'Words', ...u.columns ?? { accent: u.accent ?? 'Accent', line: 'Lines' } }), named = (cell, j) => { if (cell.text) return cell.text.replace(/`/g, ''); const [n, ...size] = cell.split(' '); return `${n} ${hex(m.tokens.colour(n, j.theme)).slice(0, 7).toUpperCase()}${m.tokens.colour(n, j.theme).a < 1 ? ` at ${Math.round(m.tokens.colour(n, j.theme).a * 100)}%` : ''}${size.length ? `, ${size.join(' ')}` : ''}` }
   return ['Which colours go together', '', u.rule.text, ...(u.then ? [u.then] : []), '', ...u.jobs.flatMap((j) => [j.job, `  Ground: ${named(j.ground, j)}`, ...columns.filter(([k]) => j[k]).map(([k, h]) => `  ${h}: ${named(j[k], j)}`), ''])] }
 /** The widths where one size changes, in words, or '' where this tool could not read them all: silence is better than "always the same". */
 export const stepWords = (tokens, n) => { const is = tokens.steps.get(n); if (!is) return ''
@@ -69,8 +71,8 @@ const sizesOf = (m, r) => { const { phone, phones, types, lists } = m.tokens; if
   const size = (s) => `${s.fontSize} on ${s.lineHeight}`, { grows } = m.tokens, wide = [...grows.values()].find((g) => g.at !== phone.at)?.at, says = (n) => { const w = phoneSteps(m.tokens, n); return w ? `, and ${w}` : '' }
   // Where the site lets a size grow with the window, the measured size is one example of it, so the least and the most are given too.
   if (wide) { const range = (n) => { const g = grows.get(n); return steps(m.tokens, n) ? stepWords(m.tokens, n) : g?.least ? `${g.least} to ${g.most}` : / to /.test(stepWords(m.tokens, n)) ? stepWords(m.tokens, n) : g ? 'follows the window' : m.tokens.steps.has(n) ? 'always the same' : r.windows?.[n] ?? 'not read, so check it on the site' }
-    return `| Name | In a window ${wide[0]} wide, as an example | ${[...m.tokens.steps.keys()].some((n) => steps(m.tokens, n)) ? 'How it steps with the window' : 'Least to most'}, over ${phone.below} wide | On a phone ${phone.at[0]} wide |\n|---|---|---|---|\n${types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${range(s.name)} | ${twin(s.name, size)}${grows.get(`${s.name}-phone`)?.least ? `, from ${range(`${s.name}-phone`)}` : says(s.name)} |`).join('\n')}\n${['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${range(t.name)} | ${phones.get(t.name)}${says(t.name)} |`)).join('\n')}` }
-  return `| Name | On a computer | On a phone, up to ${phone.below} wide |\n|---|---|---|\n${[...types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${twin(s.name, size)} |`), ...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${phones.get(t.name)} |`))].join('\n')}` }
+    return `| Name | In a window ${wide[0]} wide, as an example | ${[...m.tokens.steps.keys()].some((n) => steps(m.tokens, n)) ? 'How it steps with the window' : 'Least to most'}, ${phoneWidth(phone).wide} | On a phone ${phone.at[0]} wide |\n|---|---|---|---|\n${types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${range(s.name)} | ${twin(s.name, size)}${grows.get(`${s.name}-phone`)?.least ? `, from ${range(`${s.name}-phone`)}` : says(s.name)} |`).join('\n')}\n${['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${range(t.name)} | ${phones.get(t.name)}${says(t.name)} |`)).join('\n')}` }
+  return `| Name | On a computer | On a phone, ${phoneWidth(phone).narrow} |\n|---|---|---|\n${[...types.groups.flatMap((g) => g.styles).filter((s) => phones.has(s.name)).map((s) => `| \`${s.name}\` | ${size(s)} | ${twin(s.name, size)} |`), ...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `| \`${t.name}\` | ${t.value} | ${phones.get(t.name)} |`))].join('\n')}` }
 /** The same sizes for a plain text file: one line to a name. */
 const sizesText = (m, r) => { const { phone, phones, types, lists, grows, usages } = m.tokens, out = ['Type and spaces', '', ...(r.wholeSizes ? [ROUNDED, ''] : [])]
   const line = (s, g) => `${s.fontSize}, line height ${s.lineHeight}${g?.least ? `. It grows with the window, from ${g.least} to ${g.most}` : ''}`
@@ -90,6 +92,8 @@ const fiveLines = (m, r, brief) => { const { hexOf, jobs } = m.tokens, name = (j
 3. Main action: ${name('main action')}, with ${name('text on the main action')} on it.
 4. Warning: ${name('warning')}.
 5. ${type}` }
+/** The guide to every file. It stood in Channel art, where nobody looking for a font would open it; edition 2 puts it beside START HERE. */
+export const guidePath = (r) => (r.edition === 2 ? '01 WHICH FILE GOES WHERE.txt' : 'Channel art/00 WHICH FILE GOES WHERE.txt')
 /** START HERE on one page, for a recipe that names the jobs people do most ("start"). Everything else is in WHICH FILE GOES WHERE. */
 function onePage(m, r) {
   const { hexOf, jobs } = m.tokens
@@ -112,7 +116,7 @@ Install the files in \`fonts/\` before you open a template.
 
 ${r.start.map((j) => `- **${j.job}.** ${j.text}`).join('\n')}
 
-Every other file is listed with its job in \`Channel art/00 WHICH FILE GOES WHERE.txt\`. That guide covers every folder of the kit, not only Channel art.
+${r.edition === 2 ? `Every other file is listed with its job in \`${guidePath(r)}\`, beside this page.` : 'Every other file is listed with its job in `Channel art/00 WHICH FILE GOES WHERE.txt`. That guide covers every folder of the kit, not only Channel art.'}
 
 ${r.uses?.columns ? `## Colours and type in five lines
 
@@ -221,7 +225,7 @@ export function paletteText(m, r) {
     out.push(`${s.name}${s.job ? ` (${s.job})` : ''}`, `  ${s.usage}`)
     // A colour that is the same on every ground is said once.
     const fixed = s.themes.every((t) => t.hex === s.themes[0].hex)
-    for (const t of fixed ? s.themes.slice(0, 1) : s.themes) out.push(`  ${m.tokens.themes.length > 1 ? `${fixed ? 'Everywhere' : t.name}: ` : ''}${t.hex.slice(0, 7).toUpperCase()}${t.hex.length > 7 ? ` at ${Math.round((parseInt(t.hex.slice(7), 16) / 255) * 100)}%` : ''}   RGB ${t.rgb}${t.sits.length ? `   Words on it: ${t.sits.map((x) => `${x.name} ${x.hex.toUpperCase()}`).join(', ')}` : ''}`)
+    for (const t of fixed ? s.themes.slice(0, 1) : s.themes) out.push(`  ${m.tokens.themes.length > 1 ? `${fixed ? 'Everywhere' : t.name}: ` : ''}${t.hex.slice(0, 7).toUpperCase()}${t.hex.length > 7 ? ` at ${Math.round((parseInt(t.hex.slice(7), 16) / 255) * 100)}%` : ''}   RGB ${t.rgb}${t.large ? `   Large words on it, 24 pixels or more: ${t.large.map((x) => `${x.name} ${x.hex.toUpperCase()}`).join(', ')}` : ''}${t.sits.length ? `   ${t.large ? 'Small words' : 'Words'} on it: ${t.sits.map((x) => `${x.name} ${x.hex.toUpperCase()}`).join(', ')}` : ''}`)
     out.push('')
   }
   for (const a of m.asides ?? []) out.push(`${a.name}, kept apart from the colours above`, `  ${a.where}.`, ...a.colours.map((c) => `  ${c.name}: ${c.hex.toUpperCase()}   RGB ${c.rgb}   ${c.usage}`), '')
@@ -254,11 +258,11 @@ const markLines = (k, m) => k.variants.map((v) => `- \`${v.svg ?? v.png[0]}\`: $
 export const upTo = (width) => `For a space up to ${width} pixels wide.`
 
 export const GROUPS = {
-  Logos: (m) => { const ks = m.marks.filter((k) => !k.shape); return `${markFiles(ks) || ks.map((k) => markLines(k, m)).join('\n')}\n\nUse the SVG. Use a PNG only where SVG is refused. ${m.marks.some((k) => k.stretches) ? 'Never recolour or redraw one, and never stretch a logo. Only the barcode may be made wider or lower. Scan it again afterwards.' : 'Never recolour, stretch or redraw one.'}` },
+  Logos: (m) => { const ks = m.marks.filter((k) => !k.shape); return `${markFiles(ks) || ks.map((k) => markLines(k, m)).join('\n')}\n\n${!drawn(m) ? 'These are pictures. No vector exists. Use the largest PNG and never trace or enlarge it.' : 'Use the SVG. Use a PNG only where SVG is refused.'} ${m.marks.some((k) => k.stretches) ? 'Never recolour or redraw one, and never stretch a logo. Only the barcode may be made wider or lower. Scan it again afterwards.' : 'Never recolour, stretch or redraw one.'}` },
   Shapes: (m) => `${m.marks.filter((k) => k.shape).map((k) => `${k.shape}\n\n${markLines(k, m)}`).join('\n\n')}\n\nThese are shapes and not logos. Never set one floating by itself, as a badge or beside the name.`,
   Icons: (m) => `${m.icons.map((i) => `- \`${i.name}\`${i.use ? `: ${i.use}` : ''}.`).join('\n')}\n\nCopy these with the names they have. They are the exact files the site serves.${m.icons.find((i) => i.maker) ? ` ${sentence(m.icons.find((i) => i.maker).maker)} ${sentence(m.icons.find((i) => i.maker).licence)}` : ''}`,
   'Channel art': (m) => `${m.channel.map((c) => `- \`${c.file}\`: ${c.where}.${Proposed(c, m.look) ? ` ${Proposed(c, m.look)}.` : ''}`).join('\n')}${m.crops ? '\n- `how-they-crop.jpg`: what each network hides on a computer and on a phone. To look at, never to post.' : ''}`,
-  Imagery: (m) => m.imagery.map((p) => `- \`${p.web}\`${p.large ? `, and \`${p.large.file}\` for a larger space` : ''}: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.small ? ` ${upTo(p.width)}` : ''}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n'),
+  Imagery: (m, r) => `${r?.kinds?.note ? `${r.kinds.note}\n\n` : ''}${m.imagery.map((p) => `- \`${p.web}\`${p.large ? `, and \`${p.large.file}\` for a larger space` : ''}: ${p.alt}${p.rights ? ` Rights ${p.rights}.` : ''} Licence: ${p.licence}. ${p.where}${p.small ? ` ${upTo(p.width)}` : ''}${p.ends ? ` Until ${p.ends}.` : ''}`).join('\n')}`,
   Templates: (m, r) => `${m.templates.map((t) => `- ${Proposed(t, m.look) ? `${Proposed(t, m.look)}. ` : ''}\`${t.file}\`: ${t.title}, to edit. \`${t.preview}\` shows how it should look.${t.note ? ` ${sentence(t.note)}` : ''}`).join('\n')}\n\n${r.drive ? `The files to edit are in \`Templates\`, in [the ${r.name} brand kit folder in Drive](${r.drive}).` : `The files to edit are in \`Templates\`, in the ${r.name} brand kit folder in Drive.`} Install the fonts first.`,
   'Brand book': (m, r) => `- \`brand-book.pdf\`: the whole look on paper.\n- \`palette.pdf\`: every colour, its job and the text that reads on it.${drawn(m) ? `\n- \`${r.brand}-logos-print.pdf\`: ${lower(asShapes(m))}` : ''}`,
 }
@@ -269,7 +273,12 @@ const lower = (t) => t[0].toLowerCase() + t.slice(1)
 /** A brand with no vector has no sheet for a printer, and no SVG to point at. */
 const drawn = (m) => m.marks.some((k) => k.variants.some((v) => v.svg)), USE_SVG = ' Use the SVG wherever you can, and the PNG where only a PNG works, such as PowerPoint or Canva.'
 const asShapes = (m) => { const flat = m.marks.filter((k) => k.variants.every((v) => !v.svg)).map((k) => lower(k.title)); return flat.length ? `For a printer, every logo that exists as shapes. ${flat.join(' and ').replace(/^./, (c) => c.toUpperCase())} ${flat.length > 1 ? 'are pictures' : 'is a picture'} only, so not in it.` : 'Every logo as shapes, for a printer.' }
-export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}${r.start ? elsewhere(m, r) : ''}`
+export const whichFile = (m, r) => `${r.name}: which file goes where\n\n${r.edition === 2 ? `${kindsOf(m, r)}The Channel art folder\n\n` : ''}${m.channel.map((c) => `${c.file}\n  ${c.where}. ${c.status === 'live' ? 'Live today.' : c.status === 'approved' ? 'Approved, not live yet.' : c.status === 'guide' ? 'A guide to look at, never to post.' : 'Proposed, waiting for a yes.'}${c.safe ? `\n  ${c.safe}` : ''}`).join('\n\n')}\n\nThe words for each profile are in bios-and-descriptions.txt.\n${m.crops ? `${CROP_WORDS}\n` : ''}${r.start ? elsewhere(m, r) : ''}`
+/** Each kind of picture in the Imagery folder, once, with when to use it. A picture no line covers stops the build. */
+const kindsOf = (m, r) => { if (!m.imagery.length) return ''
+  const kinds = r.kinds?.list ?? [], of = (p) => kinds.filter((x) => p.name.startsWith(x.starts)).sort((a, b) => b.starts.length - a.starts.length)[0]
+  for (const p of m.imagery) if (!of(p)) throw new Error(`"kinds" has no line for the picture ${p.name}, so the guide would leave it out`)
+  return `The Imagery folder\n\n${kinds.map((x) => { const all = m.imagery.filter((p) => of(p) === x); if (!all.length) throw new Error(`"kinds" names ${x.starts}, and there is no such picture`); return `${all.length === 1 ? all[0].file : `${r.brand}-${x.starts}..., ${all.length} files`}\n  ${sentence(x.job)}` }).join('\n\n')}\n\nThe file that ends in its size is the large one, for a slide, a post or print. The one with web in its name is smaller, for a website or an email.${r.kinds?.note ? ` ${r.kinds.note}` : ''}\nRIGHTS.csv says who made each picture and where it may be used.\n\n\n` }
 /** Two endings that hold the very same picture, said once, so nobody compares them looking for a difference. */
 const twins = (m) => {
   const sum = (v) => m.files.find((f) => f.path === `logos/${v.svg ?? v.png[0]}`)?.sha256, pairs = new Map()

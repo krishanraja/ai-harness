@@ -4,6 +4,11 @@ import { lengthOf, resolveVars, stepsOf } from './css.mjs'
 import { usesIn } from '../../fonts/font-rule.mjs'
 import { curly } from './words.mjs'
 
+/** Where a phone ends, in words. "700px" is a width a phone may still have. A figure such as "767.98px" stands for every width under 768, for a site that changes at 768 itself. */
+export const phoneWidth = (phone) => { const from = Math.floor(parseFloat(phone.below)) + 1, under = /\./.test(phone.below); return { from, narrow: under ? `under ${from}px wide` : `up to ${phone.below} wide`, wide: under ? `from ${from}px wide` : `over ${phone.below} wide` } }
+/** What a phone's size is for, in the words of the token it belongs to: "The space at the sides of a page, on a phone." */
+const phoneJob = (usage) => { const [first, ...rest] = usage.split(/(?<=[.])\s+/); return [`${first.replace(/\.$/, '')}, on a phone.`, ...rest.filter((s) => !/\bclamp\(|\b1440\b/.test(s))].join(' ') }
+
 export const JOBS = ['ground', 'text', 'quiet text', 'line', 'main action', 'text on the main action', 'warning']
 const NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/
 const cssName = (n) => `--${n.replace(/\./g, '\\.')}`
@@ -11,7 +16,7 @@ const zero = (v) => String(v).replace(/^(-?)\./, '$10.')
 /** A size that grows with the window, kept as the site writes it: the rule itself, and the least and most it can come to. */
 function growing(raw, view) {
   const v = raw.trim(), m = /^clamp\((.+)\)$/.exec(v)
-  if (!/\d(vw|s?d?l?vh|cqi)\b/.test(v) || /env\(/.test(v)) return null
+  if (!/\d(vw|s?d?l?vh|cq[ih])\b/.test(v) || /env\(/.test(v)) return null
   let depth = 0, cut = []
   if (m) for (let i = 0; i < m[1].length; i++) { const c = m[1][i]; if (c === '(') depth++; if (c === ')') depth--; if (c === ',' && !depth) cut.push(i) }
   return { css: v, ...(cut.length === 2 ? { least: lengthOf(m[1].slice(0, cut[0]), view), most: lengthOf(m[1].slice(cut[1] + 1), view) } : {}) }
@@ -124,6 +129,8 @@ export async function readTokens(recipe, sources, fonts, attempt) {
   for (const t of listed) for (const g of t.on ?? []) pairs.push([t.name, g])
   // A ring, a line or a sign has to be seen, not read: 3:1.
   for (const t of listed) for (const g of t.shows ?? []) pairs.push([t.name, g, 3])
+  // Words of 24 pixels or more: 3:1 too, and the palette names them apart from the small ones.
+  for (const t of listed) for (const g of t.large ?? []) pairs.push([t.name, g, 3, 'large'])
   const measured = []
   for (const [text, ground, need = 4.5] of pairs) await attempt(`${text} on ${ground}`, () => {
     for (const { id, name } of themes) {
@@ -136,12 +143,12 @@ export async function readTokens(recipe, sources, fonts, attempt) {
 
   // What changes on a phone gets a twin called <name>-phone: a design system holds one plain length to a token, so two sizes are two tokens.
   const phone = recipe.phone ?? null, phones = new Map(), claimPhone = (name, value) => { phones.set(name, value || null) }
-  if (phone && (!Array.isArray(phone.at) || !/^\d+px$/.test(phone.below ?? ''))) await attempt('"phone"', () => { throw new Error('needs "at": [390, 844] and "below": "700px"') })
+  if (phone && (!Array.isArray(phone.at) || !/^\d+(\.\d+)?px$/.test(phone.below ?? ''))) await attempt('"phone"', () => { throw new Error('needs "at": [390, 844] and "below": "700px"') })
   const types = { families: {}, groups: [] }
   // What a design system's own format has no field for: the size as the site writes it, and the usage line before those facts are added to it.
   const grows = new Map(), usages = new Map(), steps = new Map()
   // Where each size changes between a phone and a wide window. A size that does not come to the measured one is not told at all.
-  const wideFrom = phone && /^\d+px$/.test(phone.below ?? '') ? parseInt(phone.below) + 1 : 0
+  const wideFrom = phone && /^\d+(\.\d+)?px$/.test(phone.below ?? '') ? phoneWidth(phone).from : 0, second = recipe.edition === 2
   const stepsFor = async (name, wide, small, is, own, said) => {
     if (!phone || !wideFrom) return
     const high = 900, at = 1440, got = await stepping(sources, { ...wide, over: wideFrom, height: high, boxes: recipe.boxes })
@@ -170,6 +177,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     const styles = []
     for (const s of f.styles ?? []) await attempt(`type style ${s.name}`, async () => {
       if (!NAME.test(s.name) || types.groups.some((g) => g.styles.some((x) => x.name === s.name))) throw new Error('is not a usable name, or is named twice')
+      // A size measured against a box is worked out in the box ("at"), and said to a reader as the window that gives the box that size ("window").
       const at = s.fontSize?.at ?? s.from?.at
       // The same style read once for a computer and once for a phone. "phone" names only what the site sets apart there.
       const measure = async (own, view) => {
@@ -179,7 +187,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
         }
         const raw = resolveVars(await read('fontSize', 'font-size', true), []), size = zero(lengthOf(raw, view ?? at))
         const more = growing(raw, view ?? at), gap = await read('wordSpacing', 'word-spacing')
-        if (more) grows.set(view ? `${s.name}-phone` : s.name, { ...more, at: view ?? at })
+        if (more) grows.set(view ? `${s.name}-phone` : s.name, { ...more, at: view ?? s.fontSize?.window ?? at })
         const height = zero(await read('lineHeight', 'line-height', true))
         const weight = String(await read('fontWeight', 'font-weight', true)).replace('normal', '400').replace('bold', '700')
         const spacing = await read('letterSpacing', 'letter-spacing')
@@ -198,7 +206,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       if (!phone) return
       const small = await measure(s.phone ?? {}, phone.at)
       claimPhone(s.name, JSON.stringify(small) !== JSON.stringify(wide) && small)
-      if (phones.get(s.name)) styles.push({ name: `${s.name}-phone`, ...small, sample, usage: curly(`${s.name} on a phone, up to ${phone.below} wide.${facts(`${s.name}-phone`, small)}`) })
+      if (phones.get(s.name)) styles.push({ name: `${s.name}-phone`, ...small, sample, usage: curly(`${second ? phoneJob(s.usage) : `${s.name} on a phone, ${phoneWidth(phone).narrow}.`}${facts(`${s.name}-phone`, small)}`) })
       else grows.delete(`${s.name}-phone`)
       const ref = (own, key, prop) => own?.[key] ?? s[key] ?? (s.from && { ...s.from, prop })
       const from = (key, prop, own) => (own ? ref(s.phone, key, prop) : s.steps ? { ...s.steps, prop } : ref(null, key, prop))
@@ -215,12 +223,15 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     const raw = zero(await sources.value(t.value ?? { ...recipe[`${kind}From`] ?? themes[0].from, var: t.var ?? `--${t.name}` }))
     if (kind !== 'shadow' && !/^-?[\d.]+(px|rem|em|%)?$/.test(raw)) throw new Error(`is "${raw}", which is not a length`)
     if (kind === 'shadow' && /var\(|url\(/.test(raw)) throw new Error(`is "${raw}", which a design system cannot hold`)
-    ;(lists[kind] ??= { tokens: [] }).tokens.push({ name: t.name, value: raw, usage: curly(t.usage) })
+    ;// A space the site lets grow with the window keeps its rule for tokens.css, and its usage line says so.
+    const rule = second && kind !== 'shadow' && t.value?.at ? growing(resolveVars(await sources.value({ ...t.value, at: undefined }), []), t.value.at) : null
+    if (rule) grows.set(t.name, { ...rule, at: t.value.at })
+    ;(lists[kind] ??= { tokens: [] }).tokens.push({ name: t.name, value: raw, usage: curly(`${t.usage}${rule ? ` This is its size in a window ${t.value.at.join(' by ')}. It is ${rule.css}.` : ''}`) })
     if (!phone || kind === 'shadow') return
     if (!t.phone) return void claimPhone(t.name, null)
     const small = zero(lengthOf(await sources.value({ ...(t.phone === true ? t.value : t.phone), at: undefined }), phone.at))
     claimPhone(t.name, small !== raw && small)
-    if (phones.get(t.name)) { claim(`${t.name}-phone`); lists[kind].tokens.push({ name: `${t.name}-phone`, value: small, usage: curly(`${t.name} on a phone, up to ${phone.below} wide.`) }) }
+    if (phones.get(t.name)) { claim(`${t.name}-phone`); lists[kind].tokens.push({ name: `${t.name}-phone`, value: small, usage: curly(second ? phoneJob(t.phoneUsage ?? t.usage) : `${t.name} on a phone, ${phoneWidth(phone).narrow}.`) }) }
     await stepsFor(t.name, { size: t.steps ?? t.value ?? { ...recipe[`${kind}From`] ?? themes[0].from, var: t.var ?? `--${t.name}` } }, { size: t.phone === true ? t.value : t.phone }, raw, phones.get(t.name))
   })
 
@@ -253,7 +264,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       const own = tokens.filter((t) => (typeof t.value === 'string' ? /^\{/.test(t.value) : t.value[id])).map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[id])};`)
       if (own.length) out.push(block(`[data-theme="${id}"]`, own))
     }
-    out.push(block(':root', [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)), ...Object.entries(types.families).map(([k, v]) => `--font-${k}: ${v};`)]))
+    out.push(block(':root', [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).map((t) => `${cssName(t.name)}: ${(!still && grows.get(t.name)?.css) || t.value};`)), ...Object.entries(types.families).map(([k, v]) => `--font-${k}: ${v};`)]))
     for (const g of types.groups) for (const s of g.styles) out.push(block(cls(s.name), [`font-family: ${s.fontStretch ? `"${recipe.type.families.find((f) => f.key === g.family).wide}", ` : ''}var(--font-${g.family});`, ...(s.fontStretch ? [`font-stretch: ${s.fontStretch};`] : []), `font-size: ${sizeOf(s.name, s)};`, `line-height: ${s.lineHeight};`, `font-weight: ${s.fontWeight};`, ...(s.letterSpacing ? [`letter-spacing: ${s.letterSpacing};`] : []), ...(s.wordSpacing ? [`word-spacing: ${s.wordSpacing};`] : [])]))
     if (phone) {
       const own = [...['spacing', 'radius'].flatMap((k) => (lists[k]?.tokens ?? []).filter((t) => phones.get(t.name)).map((t) => `${cssName(t.name)}: var(${cssName(`${t.name}-phone`)});`))]
@@ -263,6 +274,9 @@ export async function readTokens(recipe, sources, fonts, attempt) {
         const own = [...(inPixels(step.css) !== inPixels(s.fontSize) && step.css !== grows.get(s.name)?.css ? [`font-size: ${step.css};`] : []), ...(step.line && step.line !== String(s.lineHeight) ? [`line-height: ${step.line};`] : [])]
         if (own.length) out.push(`@media (min-width: ${from}px)${to ? ` and (max-width: ${to}px)` : ''} {\n${block(cls(s.name), own).replace(/^/gm, '  ')}\n}`)
       }
+      if (!still && second) { const at = new Map()
+        for (const k of ['spacing', 'radius']) for (const t of lists[k]?.tokens ?? []) for (const [from, to, step] of bands(steps.get(t.name))) if (inPixels(step.css) !== inPixels(t.value) && step.css !== grows.get(t.name)?.css) { const range = `(min-width: ${from}px)${to ? ` and (max-width: ${to}px)` : ''}`; at.set(range, [...at.get(range) ?? [], `${cssName(t.name)}: ${step.css};`]) }
+        for (const [range, lines] of at) out.push(`@media ${range} {\n${block(':root', lines).replace(/^/gm, '  ')}\n}`) }
       if (inner.length) out.push(`@media (max-width: ${phone.below}) {\n${inner.join('\n').replace(/^/gm, '  ')}\n}`)
     }
     for (const f of web) out.push(block('@font-face', [`font-family: "${f.family}";`, `src: url("${fontBase}${encodeURIComponent(f.web.name)}") format("${f.web.format === 'ttf' ? 'truetype' : f.web.format === 'otf' ? 'opentype' : f.web.format}");`, `font-weight: ${f.weight};`, ...(f.web.axes.wdth ? [`font-stretch: ${f.web.axes.wdth.map((n) => `${n}%`).join(' ')};`] : []), `font-style: ${f.style};`, 'font-display: swap;']))
@@ -276,7 +290,8 @@ export async function readTokens(recipe, sources, fonts, attempt) {
       themes: themes.filter(({ id }) => values.get(t.name)[id]).map(({ id, name }) => {
         const c = colour(t.name, id), base = typeof jobs.ground === 'string' ? colour(jobs.ground, id) : c, solid = c.a < 1 ? over(c, base) : c
         const sits = [...new Set(pairs.filter(([, g, need]) => g === t.name && !need).map(([x]) => x))].map((x) => ({ name: x, hex: hex(colour(x, id)), ratio: contrast(colour(x, id), solid) })).filter((x) => x.ratio >= 4.5).sort((a, b) => b.ratio - a.ratio)
-        return { id, name, hex: hex(c), rgb: toBytes(c).join(', '), raw: values.get(t.name)[id].raw, sits: sits.filter((x, i) => sits.findIndex((y) => y.hex === x.hex) === i) }
+        const large = pairs.filter(([, g, , how]) => g === t.name && how).map(([x]) => ({ name: x, hex: hex(colour(x, id)) }))
+        return { id, name, hex: hex(c), rgb: toBytes(c).join(', '), raw: values.get(t.name)[id].raw, ...(large.length ? { large } : {}), sits: sits.filter((x, i) => sits.findIndex((y) => y.hex === x.hex) === i) }
       }),
     }))
   }

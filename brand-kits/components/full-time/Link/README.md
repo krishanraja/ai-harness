@@ -1,6 +1,6 @@
 # Link
 
-The quiet action. Almost everything that is not Play is a link.
+The quiet action. A page has one main action, `PlayButton` in the app or a cream `Button` elsewhere. Every other action is a link, unless it is one of several choices.
 
 ```jsx
 <Link href="/legal/privacy">Privacy</Link>

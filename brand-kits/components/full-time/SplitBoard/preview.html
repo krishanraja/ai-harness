@@ -1,5 +1,8 @@
 <!-- @dsCard group="Match" height=851 subtitle="Two halves, two clubs, one score" -->
 <style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
 .g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:0 40px 32px;align-items:start}.g p{margin-top:14px;color:var(--ink-2);font-size:16px}.first{margin-bottom:40px}
 @media(max-width:800px){.g{grid-template-columns:1fr;padding:0 18px 24px;gap:28px}.first{margin-bottom:24px}}
 </style>
