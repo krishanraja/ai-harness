@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T01:28:25.217Z",
+  "generated_at": "2026-12-27T05:49:43.858Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -52,13 +52,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "d2bbea18413b17dc9c0bcf299941c864f07ac07c",
+      "base": "e450f0ed4157398c557ed2677180bfa36cd1abbb",
       "brain_revision": "155b79828fb7",
-      "before": 33508,
-      "after": 33508,
+      "before": 33977,
+      "after": 33977,
       "files": [],
       "skipped": [],
-      "source_seal": "b37c8e5f170f65b26245494824eb947f3670308a23ccb2f350a949d2f87ccb9c",
+      "source_seal": "f5f505ac906e7dd7cb82e9ef65d8fc1d2fe7fce8830edac002e27caa9ab8e142",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -70,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "1b765813fb5e629e552e384ba2bcd67f8d1fd92f",
+      "base": "5e1c4d4ea9d844d44a5f13c82bac4e3a1e1002b9",
       "brain_revision": "ba41f521a760",
-      "before": 180866,
-      "after": 180866,
+      "before": 184873,
+      "after": 184873,
       "files": [],
       "skipped": [],
-      "source_seal": "0cf41650eda2311b4cd9635ce0dc68a4b4d764ec2afad17006e4f88fe17c24e3",
+      "source_seal": "c428200d29a8f59bbd63568458c37d5118aaea9bd043bed4760a8fdbf23cbef6",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -114,13 +114,13 @@
     },
     {
       "repository": "full-time",
-      "base": "04ca05e16d400e932b95b4d4907dd9743a24797f",
+      "base": "5e67f463b4884aaf5252b84a5cc8d80a85726987",
       "brain_revision": "cd43facd0779",
-      "before": 48103,
-      "after": 48103,
+      "before": 48087,
+      "after": 48087,
       "files": [],
       "skipped": [],
-      "source_seal": "21936b59f473b39b647b1086d8c9c706c112973d76a96d647bbeafdd1eccd63f",
+      "source_seal": "d22d971bf2fd15837428685a8f9d8d99786115ca7f392509ab2d0ebcb77b977e",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -226,13 +226,13 @@
     },
     {
       "repository": "krishraja-site",
-      "base": "b49f13984e42488cb757791d3a333c07084842eb",
+      "base": "5050acca86434713b87e9db3c15848ad27b05f9b",
       "brain_revision": "0946b0ad59b3",
-      "before": 69258,
-      "after": 69258,
+      "before": 69276,
+      "after": 69276,
       "files": [],
       "skipped": [],
-      "source_seal": "137ede29c42139cde9d1fad435502524669dba2f6718b379caea236f12d65fd8",
+      "source_seal": "4e540733a6274bbaa59160188e5e7d0bdbd083ea910f1f21cb830ccfd7bfac4a",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
