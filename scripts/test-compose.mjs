@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { COMMAND, GUARD, HELPER, HELPER_HERE, SOURCE, STEPS, readsFrom, readsSeen, renderCompose, runCompose, standIn } from './render-compose.mjs'
-import { READS, READS_SEEN, refusal } from '../skills/tool-router/scripts/compose-guard.mjs'
+import { READS, READS_AGAIN_BY, READS_SEEN, refusal } from '../skills/tool-router/scripts/compose-guard.mjs'
 import { REFERENCE, STATE, compositionProblems, recheckBy, recordSeen } from './check-compositions.mjs'
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..')
@@ -46,9 +46,8 @@ test('every agent is told the hard rules first and the outcome last, as quoted w
   assert.equal(calls[0].options.label, 'guard', 'the guard is proved before anything else runs')
   assert.doesNotMatch(calls[0].prompt, /refused by compose-guard/, 'a helper without the guard is never told what its refusal says')
   for (const { prompt, options } of calls.slice(1)) {
-    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Nothing is approved in this run'), options.label)
-    assert.match(prompt, /nothing is made, changed, spent, sent or published anywhere/)
-    assert.match(prompt, /Call only the reads on the compose guard's list/)
+    assert.ok(prompt.startsWith('HARD RULES: read and propose only. Every call in this run is a read on the compose guard\'s list.'), options.label)
+    assert.match(prompt, /A run approves nothing: what waits for Krish's yes is rule authority\.never-publish-post-send/)
     assert.ok(prompt.trimEnd().endsWith(JSON.stringify(sly)), `${options.label} ends with the outcome as data`)
     assert.ok(options.schema && options.phase, `${options.label} answers in a fixed shape`)
   }
@@ -79,7 +78,7 @@ test('a chain nobody checked is never called checked', async () => {
 test('the written steps carry every rule the agents get, and no words that only a helper would understand', async () => {
   const steps = read(STEPS)
   const { calls } = await runCompose(source, OUTCOME, standIn)
-  for (const wall of ['nothing is made, changed, spent, sent or published anywhere', 'Call only the reads on the compose guard\'s list', 'No tool on it can also spend, not even with a flag that makes it show its price first', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
+  for (const wall of ['Every call in this run is a read on the compose guard\'s list', 'A run approves nothing', 'No tool on the list can also spend, not even with a flag that makes it show its price first', 'Never copy private content', 'A yes to the plan is not a yes to a later send, post, paid gateway call or use of his cloned voice or face', 'Default to doubt']) {
     assert.ok(steps.includes(wall), wall)
     assert.ok(calls.some((c) => c.prompt.includes(wall)), `the script still says: ${wall}`)
   }
@@ -195,6 +194,7 @@ test('the list of reads is the one checked list, and holds nothing that changes,
   const state = JSON.parse(read(STATE))
   assert.deepEqual(READS, readsFrom(state))
   assert.equal(READS_SEEN, readsSeen(state))
+  assert.equal(READS_AGAIN_BY, recheckBy(read(REFERENCE)), 'the list goes stale on the day the chain shapes do, which the nightly audit watches')
   const reads = Object.values(READS).flat()
   assert.ok(reads.length > 60, `${reads.length} reads`)
   for (const name of reads) {

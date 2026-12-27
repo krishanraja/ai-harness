@@ -18,7 +18,7 @@ He approved the plan as a whole, on its own screen, on 26 December 2026. The pla
 | The copy on his computers | "His PCs get `/compose` in every project." The harness sync installs it into Claude Code's own folder for workflows | The approved plan |
 | `state/tool-operations.json`, `scripts/check-compositions.mjs` and the audit's finding | A check that "fails when a chain names an unknown operation or a paid or outward step without his yes", and "the nightly audit reports rows past their date". The plan had the whole reference written by a script from a list. This change keeps the reference as text and adds only the list and the check | The approved plan, built smaller |
 | The guard | "Run `compose` once on a real outcome, with its agents on a tool list that blocks paid and outward operations." | The approved plan, for one run. It guards every run because the judge panel found that read-only rested on words (`write-gating`, below) |
-| Four new entries in the record of rule sources | Nothing | The judge panel (`provenance`, below), not Krish |
+| Four entries in the record of rule sources | Nothing about the entries. The rules they record are the command's own, which the first row and the guard's row name | This repository's standing rule that a new or changed rule names its source (`brain/README.md`, "Changing a rule"). It is the record of the work above and not a further thing built. The judge panel noticed that these four were missing (`provenance`, below) |
 
 Nothing else is in the change but its tests, its cases and its records.
 
@@ -93,7 +93,14 @@ It also remarked that the approval rule was copied out a third and a fourth time
 It read that version as well and named two more that block. He ruled on neither:
 
 - *Step 6 and the chain reference opposed each other on price reads* (`contradiction-surfaced`, `tool-router.references-compose-run-md`). Step 6 let the session that shows him the plan read only a price of the first kind, and the reference gives that session both kinds. Step 6 now gives it both, under the reference's rule 3, and the second section of the steps says that step 6 is where those calls begin.
-- *Nobody was recorded as asking for the scripts* (`building-unasked`). The plan he approved names them. The table "Who asked for each part" gives its lines, and says which part he did not ask for.
+- *Nobody was recorded as asking for the scripts* (`building-unasked`). The plan he approved names them. The table "Who asked for each part" gives its lines.
+
+It read that version too and named two more that block. He ruled on neither:
+
+- *Step 6 against the contract* (`contradiction-surfaced`, `cloud-tool-access-in-every-session.preparing-a-chargeable-operation`). A price can sometimes be read only through the call that would spend, with one setting on. Both files now say how that stands to the contract: with the setting the call prepares, makes nothing and spends nothing, which the contract allows before a yes; without it the call is the chargeable one and waits for his.
+- *Four entries in the record of rule sources had the panel as their asker* (`building-unasked`). They are the record this repository asks of every rule, about rules he did ask for. The table says so.
+
+Two of its remarks are answered with them. The hard rules no longer list what a run may not do in words of their own: they say that every call is a read, and name the contract's rule for the rest. The guard's list carries the day by which it must be read again, the same day as the chain reference.
 
 Its earlier remarks that did not block are answered too: the hard rules point at the contract, and the written steps send a reader to the one file with a re-check date. The panel is shown the rules, the skills, this proposal and the one script a skill names. The step in the PC's sync, the check of the operation list, the audit finding, `state/tool-operations.json` and the new cases are in the same pull request and are not shown to it, because it reads only the canon.
 

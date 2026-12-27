@@ -20,6 +20,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { recheckBy, REFERENCE } from './check-compositions.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const SOURCE = 'skills/tool-router/scripts/compose.workflow.js'
@@ -160,7 +161,7 @@ export function renderSteps(calls) {
   if (new Set(checks.map((c) => JSON.stringify(c.options.schema))).size !== 1 || new Set(designs.map((c) => JSON.stringify(c.options.schema))).size !== 1) throw new Error('two helpers with one job no longer answer in one shape')
   // The words that only make sense to a helper started by the script, each with what to say to a reader of the steps.
   const swaps = [
-    ['read and propose only. Nothing is approved', 'Read and propose only. Nothing is approved'],
+    ['read and propose only. Every call', 'Read and propose only. Every call'],
     ['the session that started this workflow writes the ones that are due, once', 'step 6 writes the ones that are due, once'],
     ['Follow the compose rules below.', 'Follow the compose rules read in step 1.'],
     ['Check it against the rules and limits below', 'Check it against the rules and limits read in step 1'],
@@ -244,7 +245,7 @@ The plan was put together from several chains and has not been checked as a whol
 
 ## Step 6. Bring it to Krish
 
-You are the session that shows him the plan, so first read each price it left as not read. Both kinds of price read that rule 3 of \`references/compositions.md\` ("Price before anything is spent") names are yours here, and you follow that rule: a call that would spend unless one setting is right is made only with that setting, after you have found it in the tool's live schema. A price you still cannot read is unknown, and you say so. Show him the plan and its last check, with what could not be read. File the one ask as \`tool-router\`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
+You are the session that shows him the plan, so first read each price it left as not read. Both kinds of price read that rule 3 of \`references/compositions.md\` ("Price before anything is spent") names are yours here, and you follow that rule: a call that would spend unless one setting is right is made only with that setting, after you have found it in the tool's live schema. With it the call prepares and shows a price, which the contract's rule \`cloud-tool-access-in-every-session.preparing-a-chargeable-operation\` allows before a yes. Without it the call is the chargeable one, and it waits for his. A price you still cannot read is unknown, and you say so. Show him the plan and its last check, with what could not be read. File the one ask as \`tool-router\`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
 `
   const unused = swaps.find(([was]) => !used.has(was))
   if (unused) throw new Error(`the script no longer says "${unused[0]}": change the swap in render-compose.mjs`)
@@ -270,10 +271,11 @@ export function readsFrom(state) {
 /** The oldest day one of those reads was seen in a live tool list. */
 export const readsSeen = (state) => [state.free_reads.seen, ...Object.values(state.operations).filter((op) => op.kind === 'read').map((op) => op.seen)].sort()[0]
 
-const guardWith = (guard, state) => {
-  const was = /^export const READS = .*\nexport const READS_SEEN = .*$/m
-  if (!was.test(guard)) throw new Error(`${GUARD} no longer holds READS and READS_SEEN on two lines`)
-  return guard.replace(was, () => `export const READS = ${JSON.stringify(readsFrom(state))}\nexport const READS_SEEN = '${readsSeen(state)}'`)
+/** One date for both: the list is made from the operations the chain shapes name, so it is read again when they are. */
+const guardWith = (guard, state, shapes) => {
+  const was = /^export const READS = .*\nexport const READS_SEEN = .*\nexport const READS_AGAIN_BY = .*$/m
+  if (!was.test(guard)) throw new Error(`${GUARD} no longer holds READS, READS_SEEN and READS_AGAIN_BY on three lines`)
+  return guard.replace(was, () => `export const READS = ${JSON.stringify(readsFrom(state))}\nexport const READS_SEEN = '${readsSeen(state)}'\nexport const READS_AGAIN_BY = '${recheckBy(shapes)}'`)
 }
 
 const helperHere = (helper) => {
@@ -283,15 +285,15 @@ const helperHere = (helper) => {
 }
 
 /** Every rendered file, from the texts of the sources. */
-export async function renderCompose(source, { helper, guard, state } = sources()) {
+export async function renderCompose(source, { helper, guard, state, shapes } = sources()) {
   const { calls, result } = await runCompose(source, OUTCOME, standIn)
   if (result?.error) throw new Error(`the script stopped: ${result.error}`)
   await holdsTheOrder(source)
-  return { [COMMAND]: source, [STEPS]: renderSteps(calls), [HELPER_HERE]: helperHere(helper), [GUARD]: guardWith(guard, state) }
+  return { [COMMAND]: source, [STEPS]: renderSteps(calls), [HELPER_HERE]: helperHere(helper), [GUARD]: guardWith(guard, state, shapes) }
 }
 
 const text = (path) => readFileSync(join(HARNESS, path), 'utf8').replace(/\r\n/g, '\n')
-const sources = () => ({ helper: text(HELPER), guard: text(GUARD), state: JSON.parse(text(STATE)) })
+const sources = () => ({ helper: text(HELPER), guard: text(GUARD), state: JSON.parse(text(STATE)), shapes: text(REFERENCE) })
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const copies = await renderCompose(text(SOURCE))
