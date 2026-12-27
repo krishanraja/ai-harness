@@ -2,7 +2,7 @@
 
 A tool that proposes an edit to one skill and then tries to prove, on behaviour cases the proposer never saw, that the edit is better. It is run by hand. It never edits `skills/`. Its usual honest answer is "not proven".
 
-The proposal that introduced it is [2026-12-25-skill-optimiser.md](../proposals/2026-12-25-skill-optimiser.md). Nothing here has been run against a model yet, so every cost below is a worst case worked out from caps, never a measurement.
+The proposal that introduced it is [2026-12-25-skill-optimiser.md](../proposals/2026-12-25-skill-optimiser.md). It has been run against a model once, on 27 December 2026, and only as far as scoring the current `verification-loop` skill: about 0.20 US dollars for two runs of 16 held-out cases, and a verdict of not proven ([what it found](../proposals/2026-12-25-skill-optimiser.md#what-the-first-run-found-27-december-2026)). No optimiser has yet run with a real model, so every other cost below is a worst case worked out from caps.
 
 ## What it is not
 
@@ -99,6 +99,8 @@ Each was read live on 2026-12-25. "Run offline" means the real package was insta
 [gepa-ai/gepa](https://github.com/gepa-ai/gepa), package `gepa` 0.1.4. The runner calls `optimize_anything` with the skill text as the seed, the train split as `dataset`, validation as `valset`, a `batch_evaluator` that sends every score back through this repository's scorer, and a `reflection_lm` that is a command the operator names (prompt on stdin, reply on stdout). It sets `max_metric_calls` and `max_candidate_proposals` from the two required caps.
 
 Run offline, end to end, with the real package and a local file standing in for the reflection model: GEPA asked for a proposal through the `reflect` step, which reserved it in the ledger; it scored the proposal through the sealed scorer and kept it, and the gate accepted it. With a dollar cap that covered one reflection call it was refused the second, stopped, and returned the starting text.
+
+The tool starts the Python runner in UTF-8 mode. Without that, on Windows, a reply holding a curly quote stopped the runner in a rehearsal on 27 December, at the point where a real run has already paid for scoring the current skill.
 
 Not checked: a real reflection model. GEPA takes the new text from between the first and last code fence of the reply and strips it, so a reply that does not wrap the whole document in one fence will be cut wrongly where the skill has code blocks of its own. The runner restores the final newline; it cannot repair a badly fenced reply. The bounded-edit check and the gate would reject the result, at the price of the run.
 

@@ -361,7 +361,7 @@ const input = JSON.parse(fs.readFileSync(arg('--input'), 'utf8'))
 const call = (cmd, stdin) => spawnSync(cmd[0], cmd.slice(1), { input: stdin, encoding: 'utf8' })
 const scoreCmd = JSON.parse(arg('--score-cmd'))
 const reflectCmd = JSON.parse(arg('--reflection-cmd'))
-const log = { flags: argv.filter((a) => a.startsWith('--')), reflections: [], scores: [] }
+const log = { flags: argv.filter((a) => a.startsWith('--')), utf8: process.env.PYTHONUTF8, reflections: [], scores: [] }
 const mode = fs.readFileSync(${JSON.stringify(join(dir, 'mode'))}, 'utf8').trim()
 if (mode === 'tamper') {
   const sessionPath = scoreCmd[scoreCmd.indexOf('--session') + 1]
@@ -402,6 +402,7 @@ fs.writeFileSync(arg('--output'), JSON.stringify({ candidate_text: candidate, pr
   test('each reflection call is counted and its stated cost reserved in the ledger before the model command starts', twoProposals.error === null && twoProposals.modelCalls === 2 && twoProposals.spent.proposals === 2 && twoProposals.spent.usd_reserved === 1 && twoProposals.spent.model_calls === 2, JSON.stringify([twoProposals.error?.message, twoProposals.spent, twoProposals.log]))
   test('the reflection call past the cap on proposals is refused and the model command is not started', twoProposals.log.reflections[2].status === 2 && /budget_exhausted/.test(twoProposals.log.reflections[2].stderr) && twoProposals.modelCalls === 2)
   test('the outside route ends at the same gate: the proposed text is scored on held-out by the parent and accepted', twoProposals.result.report.gate.verdict === 'accepted' && twoProposals.result.candidateText === texts.better && twoProposals.log.flags.includes('--allow-model-calls'))
+  test('the Python runner is started in UTF-8 mode, so a curly quote in a reply cannot stop a paid run on Windows', twoProposals.log.utf8 === '1', String(twoProposals.log.utf8))
   const smallCap = await outside('plain', { capUsd: 0.75, maxProposals: 3 })
   test('the reflection call that would pass the dollar cap is refused and the model command is not started', smallCap.modelCalls === 1 && smallCap.spent.usd_reserved === 0.5 && smallCap.spent.proposals === 1 && /budget_exhausted/.test(smallCap.log.reflections[1].stderr), JSON.stringify([smallCap.spent, smallCap.log]))
   const peeking = await outside('peek', { capUsd: 5 })
