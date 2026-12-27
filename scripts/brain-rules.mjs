@@ -93,6 +93,23 @@ export function ruleLines(text) {
  */
 export const CANON_BLOCK = 'contract/templates/canon-block.md'
 
+/**
+ * Files beside a SKILL.md whose words bind a session, each with its own entry.
+ *
+ * A reference file that only explains needs none. These do more: they say what
+ * a session may call, or how a plan is made. Without an entry an edit to one
+ * carried no source, which the judge panel found in the compose command
+ * (pull request 464). `chapter` names one `## ` chapter; without it the entry
+ * covers the whole file. compose-run.md holds every instruction the script
+ * compose.workflow.js gives (its render fails otherwise), so one entry covers both.
+ */
+export const RULE_FILES = [
+  { file: 'skills/tool-router/references/compositions.md', chapter: 'Rules of assembly' },
+  { file: 'skills/tool-router/references/compose-run.md' },
+  { file: 'skills/tool-router/scripts/compose-reader.md' },
+  { file: 'skills/tool-router/scripts/compose-guard.mjs' },
+]
+
 export function canonClauses(text) {
   const out = []
   const lines = text.split('\n')
@@ -149,7 +166,8 @@ export function idFor(section, text, taken) {
 }
 
 /**
- * Every rule in both contracts, plus every `## ` section of every skill.
+ * Every rule in both contracts, plus every `## ` section of every skill and
+ * the rule files a skill keeps beside its SKILL.md (RULE_FILES).
  *
  * `root` is a parameter so the test suite can run the whole extractor against a
  * fixture tree. A checker that can only be pointed at the live repository can
@@ -198,6 +216,18 @@ export function extract(root = HARNESS) {
         text_sha: textSha(body.join('\n').trim()),
       })
     }
+    for (const { file, chapter } of RULE_FILES.filter((r) => r.file.startsWith(`skills/${name}/`))) {
+      if (!existsSync(join(root, file))) continue
+      const all = read(file, root).split('\n')
+      const at = chapter ? all.indexOf(`## ${chapter}`) : 0
+      if (at < 0) throw new Error(`${file} has no chapter "${chapter}", which RULE_FILES names`)
+      const end = chapter ? all.findIndex((l, i) => i > at && l.startsWith('## ')) : -1
+      const text = all.slice(chapter ? at + 1 : 0, end < 0 ? undefined : end).join('\n').trim()
+      const heading = `${file.slice(`skills/${name}/`.length)}${chapter ? `, ${chapter}` : ''}`
+      const id = idFor(slug(name), heading, sTaken)
+      sTaken.add(id)
+      skillSections.push({ id, file, line: at + 1, heading, needle: chapter ? `## ${chapter}` : all[0], text_sha: textSha(text) })
+    }
   }
   return { contractRules, skillSections }
 }
@@ -238,8 +268,9 @@ function toYaml({ contractRules, skillSections }, prior, noGit = false) {
   L.push('# Provenance for every rule in the canon.')
   L.push('#')
   L.push('# Written by scripts/brain-rules.mjs, checked by scripts/validate-surfaces.mjs.')
-  L.push('# One entry per top-level rule in the two contracts, and one per chapter of')
-  L.push('# every skill. text_sha is the sha256 of the rule text (first 12 hex), so an')
+  L.push('# One entry per top-level rule in the two contracts, one per chapter of every')
+  L.push('# skill, and one per rule file a skill keeps beside it (RULE_FILES in that')
+  L.push('# script). text_sha is the sha256 of the rule text (first 12 hex), so an')
   L.push('# edit without a new source is arithmetic to detect rather than a judgement.')
   L.push('#')
   L.push('# source.kind:')

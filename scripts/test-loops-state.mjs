@@ -30,7 +30,8 @@ export const NOT_CHECKED = 'not checked here'
 export const CHECKS = [
   { part: 'A search over the public record', files: ['scripts/recall.mjs', 'scripts/lib/recall.mjs', 'scripts/test-recall.mjs', 'evals/recall-cases.jsonl', 'docs/harness/recall.md'] },
   { part: 'The judge panel reads the code of a fix', built: (root) => readFileSync(join(root, 'scripts/judge.mjs'), 'utf8').includes(MARK) },
-  { part: 'The count that holds the weekly sample', files: ['scripts/session-sample.mjs', 'scripts/lib/session-sample.mjs', 'scripts/test-session-sample.mjs', 'docs/harness/session-sample.md'] },
+  { part: 'The count that holds the weekly sample', files: ['scripts/session-sample.mjs', 'scripts/lib/session-sample.mjs', 'scripts/lib/inside-repository.mjs', 'scripts/test-session-sample.mjs', 'docs/harness/session-sample.md'] },
+  { part: 'The check of a ruling line', files: ['scripts/ruling-check.mjs', 'scripts/lib/ruling-check.mjs', 'scripts/lib/inside-repository.mjs', 'scripts/test-ruling-check.mjs', 'state/ruling-attestations.jsonl', 'docs/harness/ruling-check.md'] },
 ]
 
 /** The first rows, by the words each began with. They may be closed and never removed. */

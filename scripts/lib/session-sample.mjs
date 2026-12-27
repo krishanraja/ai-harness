@@ -6,15 +6,17 @@
  * decides which sessions may be read, refuses input that could hold his exact
  * words, and counts the corrections for which the ledger has no record.
  *
- * Everything here is pure except loadRegistry and insideRepository, which only read.
+ * Everything here is pure except loadRegistry, which only reads.
  */
 
 import { createHash } from 'node:crypto'
-import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { CLASSES, HIS_WORDS, buildIndex, provenance, search } from './recall.mjs'
 import { leaks } from './redact.mjs'
 import { parseYaml } from './yaml.mjs'
+
+export { insideRepository } from './inside-repository.mjs'
 
 // what may be read
 export const DROPPED = {
@@ -259,23 +261,4 @@ export function renderCount(r) {
       `   ${m.closest ? `The closest record within a day is ${m.closest.id} (${m.closest.class}, ${m.closest.dated}). Read it before sending this one: it may be the same lesson.` : 'No record within a day is close to it.'}`)
   }
   return out.join('\n') + '\n'
-}
-
-// where it may read and write
-/**
- * Whether a path, once every link is followed, sits inside a git checkout or
- * under `root`. A path that does not exist yet is judged by its nearest folder
- * that does.
- */
-export function insideRepository(path, root) {
-  let at = resolve(path)
-  // A link to a file that is not there yet would be created wherever it points, so it is refused outright.
-  if (!existsSync(at) && lstatSync(at, { throwIfNoEntry: false })) return true
-  while (!existsSync(at)) at = dirname(at)
-  at = realpathSync(at)
-  const home = realpathSync(root)
-  for (;; at = dirname(at)) {
-    if (at === home || existsSync(join(at, '.git'))) return true
-    if (dirname(at) === at) return false
-  }
 }

@@ -19,6 +19,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { unlisted } from './run-unlisted-tests.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const yml = readFileSync(join(HARNESS, '.github/workflows/harness-steward.yml'), 'utf8')
@@ -89,6 +90,13 @@ test('no script holds a branch name as an expression, only an environment line d
 test('the judge records a harness/judge status', /context="harness\/judge"/.test(judge) && /statuses: write/.test(judge))
 test('a judge status reads measured only on exit 0', /0\) state=success; desc="measured/.test(judge) && !/\*\) state=success/.test(judge))
 test('the observer suite runs on every push', /node scripts\/test-observe\.mjs/.test(surfaces))
+test('every test file no workflow names is run on every push', /\n        run: node scripts\/run-unlisted-tests\.mjs\n/.test(surfaces))
+{
+  const files = ['scripts/test-new.mjs', 'scripts/deep/test-new.mjs', 'scripts/test-named.mjs', 'scripts/test-looped.mjs', 'scripts/new.mjs']
+  const flow = "      # node scripts/test-new.mjs is only mentioned\n        run: node scripts/test-named.mjs\n          foreach ($suite in 'looped') {\n"
+  test('a new test is found, one a step names is not, and a comment runs nothing', unlisted(files, [flow]).join() === 'scripts/deep/test-new.mjs,scripts/test-new.mjs')
+  test('a test whose name only starts like a named one is found', unlisted(['scripts/test-name.mjs', 'scripts/test-named.mjs'], [flow]).join() === 'scripts/test-name.mjs')
+}
 test('this suite runs on every push', /node scripts\/test-steward-workflow\.mjs/.test(surfaces))
 test('every pull request reports its always-on context change', /node scripts\/context-budget\.mjs --base/.test(surfaces))
 
@@ -101,7 +109,8 @@ test('the model may only read and write under changes/', /--allowedTools "Read,G
 test('the model step never sees the fleet token', draftStep.length > 0 && !/FLEET_TOKEN/.test(draftStep))
 test('only the guarded opening step holds the fleet token', propose.split('\n').filter((l) => /FLEET_TOKEN/.test(l)).length === 1 && /open-changes\.mjs/.test(propose))
 test('housekeeping runs nightly and decides the digest', /node scripts\/steward-housekeeping\.mjs/.test(housekeeping) && /state\/digest/.test(housekeeping))
-for (const t of ['test-change-guard', 'test-digest', 'test-kept-branches', 'test-codex-thread-copies', 'test-process-review', 'test-redact', 'test-session-miner', 'test-intake-observations', 'test-register-release', 'test-machine-heartbeat', 'test-recall', 'test-session-sample', 'test-loops-state']) test(`${t} runs on every push`, new RegExp(`node scripts/${t}\\.mjs`).test(surfaces))
+for (const t of ['test-change-guard', 'test-digest', 'test-kept-branches', 'test-codex-thread-copies', 'test-process-review', 'test-redact', 'test-session-miner', 'test-intake-observations', 'test-register-release', 'test-machine-heartbeat', 'test-recall', 'test-session-sample', 'test-ruling-check', 'test-loops-state']) test(`${t} runs on every push`, new RegExp(`node scripts/${t}\\.mjs`).test(surfaces))
+test('every pull request is held to adding rows that git agrees with, against the whole history', /if: github\.event_name == 'pull_request'\n        run: node scripts\/ruling-check\.mjs --check --base HEAD\^1 --head HEAD\n/.test(surfaces) && /fetch-depth: 0/.test(surfaces.slice(0, surfaces.indexOf('setup-node'))))
 test('the observer counts the overdue skill reviews', /node scripts\/skill-reviews\.mjs --bump --write/.test(observe))
 test('the observer commits the skill review dates it moved', /git add [^\n]*state\/skill-registry\.yaml/.test(observe) && /git status --porcelain -- [^\n]*state\/skill-registry\.yaml/.test(observe))
 test('the observer reads full history for the review rulings', /fetch-depth: 0/.test(observe))

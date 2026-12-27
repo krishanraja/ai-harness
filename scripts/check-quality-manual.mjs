@@ -22,6 +22,10 @@ const FIELDS = ['Bar', 'Good', 'Bad', 'Check', 'Judge', 'Last result', 'Raise it
 const STATES = ['Blocks the merge:', 'Runs after the merge:', 'Run by hand:', 'None yet:'];
 const HOMES = ['docs/QUALITY_MANUAL.md', 'docs/current/quality-manual.md', 'project-documentation/08_QUALITY_MANUAL.md',
   'project-documentation/QUALITY_MANUAL.md', 'docs-internal/QUALITY_MANUAL.md', 'QUALITY_MANUAL.md'];
+// The parts this repository's manual must always hold. A new part may be added without touching this list.
+const REQUIRED_PARTS = ['The skills', 'The skill optimiser', 'The contract and the canon block', 'Routing and canaries', 'Release and install',
+  'The judge panel', 'The voice list and the font rule', 'Capture and weekly proposals', 'The search over past rulings', 'The North Star count',
+  'The docs steward, the audit and the watchdog', 'The brain and repository guides', 'Closeout and merging', 'Files other repositories copy'];
 const RUNNER = /^(?:npm|npx|node|python|pytest|bash|sh|deno|pnpm|yarn|make|uv)$/;
 
 const ticks = (text) => [...text.matchAll(/`([^`\n]+)`/g)].map((m) => m[1].trim());
@@ -124,7 +128,7 @@ function workflows(root, scripts) {
   return { pull: all(onPull, RUNS.pull), main: all(onMain, RUNS.main) };
 }
 
-export function check(root, rel) {
+export function check(root, rel, required = []) {
   const problems = [];
   const file = join(root, rel);
   if (!existsSync(file)) return [`${rel}: there is no quality manual here`];
@@ -152,6 +156,8 @@ export function check(root, rel) {
   const end = rest.search(/^## /m);
   const parts = (end < 0 ? rest : rest.slice(0, end)).split(/^### /m).slice(1);
   if (!parts.length) problems.push('lists no parts');
+  const present = parts.map((part) => part.split('\n', 1)[0].trim());
+  for (const name of required) if (!present.includes(name)) problems.push(`is missing the required part "${name}"`);
   for (const part of parts) {
     const name = part.split('\n', 1)[0].trim();
     const field = (label) => part.match(new RegExp(`^- \\*\\*${label}\\.\\*\\*\\s*([\\s\\S]*?)(?=^- \\*\\*|(?![\\s\\S]))`, 'm'))?.[1].trim();
@@ -253,7 +259,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   let root = dirname(fileURLToPath(import.meta.url));
   while (!existsSync(join(root, '.git')) && dirname(root) !== root) root = dirname(root);
   const rel = process.argv[2] ?? HOMES.find((h) => existsSync(join(root, h))) ?? HOMES[0];
-  const problems = check(root, rel);
+  const problems = check(root, rel, REQUIRED_PARTS);
   for (const p of problems) console.error(p);
   if (problems.length) process.exit(1);
   console.log(`${rel}: every part is complete, every path and script it names exists, and every check runs when it says`);

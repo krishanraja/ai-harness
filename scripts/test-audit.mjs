@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
@@ -27,6 +28,14 @@ if (output.includes('**session-feed.**')) {
 if (!output.includes('**claude-secondary-cloud.** No release has ever been recorded for this surface')) {
   failures.push('A governed surface with no recorded release does not open a surface-parity finding.')
 }
+
+// The chain reference sets its own re-check date. On the day it is quiet; a day past it the audit says so.
+const audited = (today) => execFileSync(process.execPath, ['scripts/audit-harness.mjs', '--today', today], { cwd: harness, encoding: 'utf8' })
+const { REFERENCE, recheckBy } = await import('./check-compositions.mjs')
+const due = recheckBy(readFileSync(resolve(harness, REFERENCE), 'utf8'))
+const after = new Date(Date.parse(`${due}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+if (audited(due).includes('was to be checked again by')) failures.push('The chain reference is called out of date on the day it is due.')
+if (!audited(after).includes(`was to be checked again by ${due}`)) failures.push('A chain reference past its own re-check date opens no finding.')
 
 if (failures.length) {
   console.error(`AUDIT TEST FAILED:\n- ${failures.join('\n- ')}`)
