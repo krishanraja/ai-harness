@@ -119,6 +119,13 @@ are the rules nobody has ever had to defend.
   provenance record that survives an edit by name while pointing at different
   text is worse than no record. `scripts/test-brain-rules.mjs` asserts this
   directly.
+- **A document that was ruled on keeps its text.** Each entry records the
+  sha256 of the proposal it cites. A later note goes in that file between
+  `<!-- note added after the ruling -->` and `<!-- end of note -->`, followed by
+  one blank line. `scripts/brain-rules.mjs --check` takes the note out and
+  compares the rest, so a marked note passes and any other edit fails. 19 older
+  live rules already did not match when this began on 27 December 2026. They are
+  named in `UNMATCHED_BEFORE_THE_CHECK`, a list that only gets shorter.
 - **Hashes are quoted.** A twelve character hex hash can be all digits, and the
   YAML reader turns a bare all-digit scalar into a number, which never compares
   equal to its own identical string. Unquoted, such an entry fails forever and

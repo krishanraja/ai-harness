@@ -22,6 +22,9 @@
  *   node scripts/brain-rules.mjs --check            compare the contracts to the ledger
  *   node scripts/brain-rules.mjs --revise --kind proposal --ref docs/proposals/<file>.md
  *                                                   record a reviewed change in place
+ *   node scripts/brain-rules.mjs --repin --ref docs/proposals/<file>.md
+ *                                                   record the text again after editing a proposal
+ *                                                   that has not merged; refuses one that has
  *
  * --backfill is lossy for a changed entry (it rewrites the source as founding);
  * use --revise for any change made after the ledger exists.
@@ -335,6 +338,57 @@ function toYaml({ contractRules, skillSections }, prior, noGit = false) {
   return L.join('\n')
 }
 
+// cited documents
+/**
+ * A proposal is ruled on as it stands that day, and its entry keeps the digest
+ * of that text. Later a dated note may have to say what has been replaced. The
+ * note goes between these two markers, followed by one blank line, so that
+ * taking it out gives back the exact text that was ruled on. Any other edit
+ * changes the digest, and --check refuses it.
+ */
+export const NOTE_START = '<!-- note added after the ruling -->'
+export const NOTE_END = '<!-- end of note -->'
+export function ruledText(doc) {
+  const out = []
+  let rest = String(doc).replace(/\r\n/g, '\n')
+  for (;;) {
+    const from = rest.indexOf(`${NOTE_START}\n`)
+    const to = from === -1 ? -1 : rest.indexOf(`${NOTE_END}\n\n`, from)
+    if (to === -1) return out.join('') + rest
+    out.push(rest.slice(0, from))
+    rest = rest.slice(to + NOTE_END.length + 2)
+  }
+}
+const digestOf = (path) => createHash('sha256').update(ruledText(readFileSync(path, 'utf8'))).digest('hex').toUpperCase()
+
+/**
+ * Live rules whose recorded digest already did not match on 27 December 2026,
+ * when this comparison was added. Their documents were edited before they
+ * merged or gained a note with no markers. Named so that they stay visible:
+ * take a line out when its rule is next revised, and never add one.
+ */
+export const UNMATCHED_BEFORE_THE_CHECK = [
+  'who-krish-is.his-name-and-mindmake E47CA7113395',
+  'north-star.only-krish-changes-a 75C18E612C80',
+  'authority.record-harness-observation-is 7667907102EC',
+  'collision-rules.krish-voice-owns-final 69C799D293C7',
+  'collision-rules.krishanraja-ghostwriter-is-the 69C799D293C7',
+  'collision-rules.words-a-synthetic-krish C129AB717094',
+  'collision-rules.krishanraja-strategist-builds-a 3A3F47537464',
+  'ctrl-standards-chain.ctrl-capture-stage-9 B7F826167323',
+  'canon.voice C129AB717094',
+  'council.run-it 89D03BBD3388',
+  'council.stop 89D03BBD3388',
+  'ctrl-capture.change-and-history-invariants B7F826167323',
+  'harness-maintainer.maintenance-workflow B7F826167323',
+  'insight-desk.engines 6F2D37CB9C40',
+  'krish-principles.who-krish-is E47CA7113395',
+  'krish-voice.place-in-the-harness 69C799D293C7',
+  'krish-voice.who-reads-this-and C129AB717094',
+  'krish-voice.mandatory-scenario-safeguards 9E62A69C8E5C',
+  'krish-voice.kill-list 660FB6E09F43',
+]
+
 // check
 /**
  * The gate. Every rule needs an entry, every entry needs a rule, and an entry
@@ -370,6 +424,15 @@ export function check(ledgerText, root = HARNESS) {
       }
       if (e.source?.kind === 'proposal' && !existsSync(join(root, String(e.source?.ref || '').split('#')[0]))) {
         problems.push(`${r.id} cites ${e.source.kind} ${e.source.ref}, but that repository artifact does not exist`)
+      }
+      const cited = e.source?.sha256 ? join(root, String(e.source.ref).split('#')[0]) : null
+      if (cited && existsSync(cited)) {
+        const matches = digestOf(cited) === String(e.source.sha256)
+        const listed = UNMATCHED_BEFORE_THE_CHECK.includes(`${r.id} ${String(e.source.sha256).slice(0, 12)}`)
+        if (!matches && !listed) {
+          problems.push(`${r.id} cites ${e.source.ref}, whose text is no longer the text that was ruled on (sha256 ${String(e.source.sha256).slice(0, 12)}). If it has merged, restore it and put any later note between "${NOTE_START}" and "${NOTE_END}". If it has not, run --repin --ref ${e.source.ref}.`)
+        }
+        if (matches && listed) problems.push(`${r.id} matches its recorded digest again; take it out of UNMATCHED_BEFORE_THE_CHECK`)
       }
       for (const h of e.history || []) {
         if (!h.text_sha || !h.valid_until || !h.source?.kind || !h.source?.ref) {
@@ -492,7 +555,7 @@ export function revise(ledgerText, root = HARNESS, { kind, ref, today = TODAY, s
   // 2026-11-18), so a later edit to the proposal cannot change what authorised this text. Other kinds carry none.
   const refPath = join(root, ref)
   const source = kind === 'proposal' && existsSync(refPath)
-    ? { kind, ref, sha256: createHash('sha256').update(readFileSync(refPath)).digest('hex').toUpperCase() }
+    ? { kind, ref, sha256: digestOf(refPath) }
     : { kind, ref }
   const mergedInto = {}
   for (const [oldId, newId] of Object.entries(supersedes)) (mergedInto[newId] = mergedInto[newId] || []).push(oldId)
@@ -582,6 +645,26 @@ export function revise(ledgerText, root = HARNESS, { kind, ref, today = TODAY, s
   return { text, changed, added, superseded }
 }
 
+// repin
+/**
+ * A proposal is often edited between its first --revise and its merge. This
+ * records its text again in the entries that cite it. A digest already on main
+ * is what was ruled on, so it is refused, never rewritten.
+ */
+export function repin(ledgerText, mainLedgerText, root, ref) {
+  const now = digestOf(join(root, ref))
+  const pins = new RegExp(`(ref: ${q(ref).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n +sha256: ")([0-9A-F]{64})(")`, 'g')
+  const onMain = new Set([...mainLedgerText.matchAll(pins)].map((m) => m[2]))
+  let moved = 0
+  const text = ledgerText.replace(pins, (all, head, was, tail) => {
+    if (was === now) return all
+    if (onMain.has(was)) throw new Error(`repin: ${ref} was ruled on with sha256 ${was.slice(0, 12)}, which is on main. Restore its text and put a later note between the markers.`)
+    moved++
+    return head + now + tail
+  })
+  return { text, moved }
+}
+
 // main
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
@@ -617,8 +700,15 @@ if (isMain) {
     if (!has('--dry-run')) writeFileSync(abs, r.text)
     console.log(`revised brain/rules.yaml${has('--dry-run') ? ' (dry run)' : ''}: ${r.changed.length} changed, ${r.added.length} added, ${r.superseded.length} superseded`)
     for (const id of [...r.changed, ...r.added, ...r.superseded]) console.log(`  ${id}`)
+  } else if (has('--repin')) {
+    const abs = join(HARNESS, 'brain/rules.yaml')
+    if (!flag('--ref')) throw new Error('repin: --ref docs/proposals/<file>.md is required')
+    const main = execFileSync('git', ['show', 'origin/main:brain/rules.yaml'], { cwd: HARNESS, encoding: 'utf8', maxBuffer: 1 << 26 })
+    const r = repin(readFileSync(abs, 'utf8'), main, HARNESS, flag('--ref'))
+    writeFileSync(abs, r.text)
+    console.log(`recorded the text of ${flag('--ref')} again in ${r.moved} place(s)`)
   } else {
-    console.error('usage: brain-rules.mjs [--extract | --backfill [--out <path>] | --check | --revise --kind <kind> --ref <ref> [--supersedes old=new,...] [--dry-run]]')
+    console.error('usage: brain-rules.mjs [--repin --ref <ref> | --extract | --backfill [--out <path>] | --check | --revise --kind <kind> --ref <ref> [--supersedes old=new,...] [--dry-run]]')
     process.exit(2)
   }
 }
