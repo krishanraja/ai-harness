@@ -18,7 +18,8 @@ import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
 import { sizeOf } from './brand-kit/lib/picture.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
-import { HEADINGS } from './brand-kit/lib/words.mjs'
+import { trimmed } from './brand-kit/lib/press.mjs'
+import { curly, HEADINGS } from './brand-kit/lib/words.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FIXTURE = join(HERE, 'brand-kit/fixture')
 const BROWSER = process.argv.includes('--browser'), KEEP = process.argv.includes('--keep') && resolve(process.argv[process.argv.indexOf('--keep') + 1])
@@ -95,6 +96,14 @@ try {
   test('kit: a rule the kit wrote is marked as such', manifest.rules.some((r) => r.setBy) && manifest.rules.some((r) => r.from === 'docs/brand.md'))
   test('kit: a colour kept to one page is in the palette and the README, and never in the tokens', kit('colours/palette.txt').includes('Regatta day, kept apart') && kit('colours/palette.txt').includes('#8A2F5A') && !kit('colours/tokens.json').includes('8a2f5a'))
   test('kit: the night mark is fixed and drawn from the same shapes', kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('#e8eef0') && kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('M0 0H58L0 58Z'))
+  const style = (n) => tokens.type.groups.flatMap((g) => g.styles).find((x) => x.name === n)
+  test('kit: a size that changes on a phone has both values, and one that does not has one', style('next-boat').fontSize === '86.4px' && style('next-boat-phone').fontSize === '44px' && !style('reading-phone') && tokens.spacing.tokens.find((t) => t.name === 'berth-phone').value === '24px' && kit('colours/tokens.css').includes('@media (max-width: 700px)') && /\| `next-boat` \| 86\.4px on 0\.98 \| 44px on 0\.98 \|/.test(kit('00 START HERE.md')))
+  test('kit: every role in the manifest names one file', new Set(manifest.files.map((f) => f.role)).size === manifest.files.length)
+  test('kit: every font path in tokens.json leads to a file', tokens.type.fonts.every((f) => manifest.files.some((x) => x.path === f.file)))
+  test('kit: START HERE gives each job its colours', /\| The board at night \| #0f1a23 `fog` \| #e8eef0 `ink` \|/.test(kit('00 START HERE.md')))
+  test('kit: notes for the maker are in the manifest and not in START HERE', manifest.notes.length === 1 && !kit('00 START HERE.md').includes('one day a year') && !/[0-9a-f]{40}/.test(kit('00 START HERE.md')))
+  test('kit: every quote mark a person reads is curly', ['00 START HERE.md', 'Channel art/bios-and-descriptions.txt', 'colours/palette.txt'].every((f) => !/["']/.test(kit(f).replace(/`[^`]*`/g, ''))) && curly(`"It's here," he said, 'now'.`) === '\u201cIt\u2019s here,\u201d he said, \u2018now\u2019.')
+  test('print: a page is trimmed to its size in the same number of bytes', trimmed('MediaBox [0 0 1080 675.12]', 1080, 675.12, 1080, 675) === 'MediaBox[0 .1 1080 675.1] ' && /should be/.test(throws(() => trimmed('MediaBox [0 0 1080 700]', 1080, 700, 1080, 675))))
   test('system: the README has the eleven headings in order, and no title', [...read('system/project/README.md').matchAll(/^#+ (.+)$/gm)].map((m) => m[1]).join('|') === HEADINGS.join('|'))
   const uploads = JSON.parse(read('system/uploads.json'))
   test('system: every picture to upload is the kit\'s own bytes', uploads.length > 10 && uploads.every((u) => manifest.files.some((f) => f.sha256 === u.sha256) && sha256(readFileSync(join(made.home, 'system', u.file))) === u.sha256))
@@ -106,6 +115,12 @@ try {
   const fresh = index(sys), onto = index(sys, { onto: join(work, 'live.json') })
   test('system: the index names every upload, in the standard\'s order', fresh.groups.join('|') === 'Logos|Icons|Channel art|Imagery' && fresh.createdOnFiles && Object.values(fresh.assetGroups).flatMap((g) => Object.values(g.files)).length === uploads.length, fresh.groups.join('|'))
   test('system: a live index keeps its birth mark, its name for code and its other groups', onto.convertedFrom && !onto.createdOnFiles && onto.namespace === 'Boat' && onto.sections.a === 'b' && onto.groups.at(-1) === 'Old' && !onto.assetGroups.Logos.files.gone)
+  test('system: the index says the pages come from code', fresh.editing === 'code' && onto.editing === 'code')
+  const home = join(sys, '..', '1 Brand kit (permanent)/manifest.json'), was = readFileSync(home, 'utf8')
+  writeFileSync(home, JSON.stringify({ ...JSON.parse(was), oldGroups: { Old: { name: 'Old, do not use', drop: ['moved.png'] } } }))
+  writeFileSync(join(work, 'live.json'), JSON.stringify({ v: 3, layout: 'files', convertedFrom: { v: 2 }, groups: ['Old', 'Logos'], assetGroups: { Logos: { files: {} }, Old: { name: 'Old', order: ['moved.png', 'kept.png'], files: { a: { name: 'moved.png' }, b: { name: 'kept.png' } } } } }))
+  const renamed = index(sys, { onto: join(work, 'live.json') }), last = renamed.assetGroups['Old, do not use']; writeFileSync(home, was)
+  test('system: an old group goes last under its warning, without the picture that moved out', renamed.groups.at(-1) === 'Old, do not use' && !renamed.assetGroups.Old && last.order.join() === 'kept.png' && Object.keys(last.files).join() === 'b')
   test('kit: the same recipe gives the same bytes', again.files.every((f, i) => f.sha256 === made.files[i].sha256))
 
   // ---- each fault, planted, stops the kit and says what is wrong --------------------------------------------------------
@@ -124,6 +139,8 @@ try {
   await refuses('an alias that is another colour', (r) => { paint(r, 'deck').alias = 'deep' }, /meant to be the same as deep/)
   await refuses('text under 4.5:1 on its stated ground', (r) => { paint(r, 'buoy').on = ['fog'] }, /buoy on fog: text is 1\.\d+:1 in Day; it needs 4\.5:1/)
   await refuses('a job in a theme where it cannot be read', (r) => { r.jobs['text on the main action'] = 'ink' }, /ink on deck: text is .* in Night/)
+  await refuses('a line that cannot be seen on its stated ground', (r) => { paint(r, 'buoy').shows = ['fog'] }, /it needs 3:1/)
+  await refuses('a job given words that cannot be read there', (r) => { r.uses.jobs[0].words = 'buoy' }, /A page by day: buoy on fog/)
   await refuses('a font with no licence', (r) => { delete r.fonts[0].licence }, /Suez One 400: has no licence file/)
   await refuses('a licence file that is something else', (r) => { r.fonts[0].licence.file = 'docs/brand.md' }, /not OFL-1\.1/)
   await refuses('a font file that is another font', (r) => { r.fonts[0].web = 'fonts/Actor-Regular.woff2' }, /says it is "Actor"/)
@@ -158,6 +175,7 @@ try {
     writeFileSync(at, JSON.stringify(recipe()))
     const full = await run(recipe(), { browser: true, out: KEEP || join(work, 'full') }), f = (p) => full.files.find((x) => x.path === p)
     test('whole kit: the PDFs and pictures are there at their true size', ['brand-book.pdf', 'colours/palette.pdf', 'logos/saltmarsh-ferry-logos-print.pdf', 'Templates/saltmarsh-ferry-deck.pptx', 'Channel art/how-they-crop.jpg'].every(f) && f('logos/saltmarsh-ferry-flag-on-dark-1024.png').width === 1024 && f('logos/saltmarsh-ferry-wordmark-black-2400w.png').width === 2400 && f('Email/saltmarsh-ferry-email-banner-1040x160.png').height === 160)
+    test('whole kit: START HERE lists what is proposed and says not to publish it', /Do not publish it until its status says live\.\*\* These \d+ files are proposed:/.test(readFileSync(join(KEEP || join(work, 'full'), 'saltmarsh-ferry', KIT, '00 START HERE.md'), 'utf8')))
     const same = await run(recipe(), { browser: true, out: join(work, 'full2') })
     const differ = full.files.filter((x, i) => x.sha256 !== same.files[i].sha256).map((x) => x.path)
     test('whole kit: made twice, it is the same', differ.length === 0, differ.join(', '))

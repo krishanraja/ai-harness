@@ -1,5 +1,6 @@
 // Writes a small, honest PowerPoint file: real text boxes in the brand's own font and colours that anyone can edit.
 import { crc32, deflateRawSync } from 'node:zlib'
+import { curly } from './words.mjs'
 
 /** A zip with fixed dates, so the same kit gives the same bytes. */
 export function zip(files) {
@@ -25,6 +26,9 @@ const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmln
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 const emu = (px) => Math.round(px * 9525)
+const jpeg = (b) => b[0] === 0xff && b[1] === 0xd8
+/** A fade across a shape: stops of [how far across, colour, how solid], from left to right. */
+const fade = (stops) => `<a:gradFill rotWithShape="1"><a:gsLst>${stops.map(([at, c, a = 1]) => `<a:gs pos="${Math.round(at * 100000)}"><a:srgbClr val="${c.slice(1, 7).toUpperCase()}"><a:alpha val="${Math.round(a * 100000)}"/></a:srgbClr></a:gs>`).join('')}</a:gsLst><a:lin ang="0" scaled="0"/></a:gradFill>`
 const ink = (h) => `<a:solidFill><a:srgbClr val="${h.slice(1, 7).toUpperCase()}"/></a:solidFill>`
 const rels = (list) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`
 const place = (b) => `<a:xfrm><a:off x="${emu(b.x)}" y="${emu(b.y)}"/><a:ext cx="${emu(b.w)}" cy="${emu(b.h)}"/></a:xfrm>`
@@ -33,12 +37,13 @@ const ALIGN = { left: 'l', center: 'ctr', right: 'r' }, ANCHOR = { top: 't', mid
 
 function words(b) {
   const run = (t) => `<a:r><a:rPr lang="en-GB" sz="${Math.round(b.size * 75)}" b="${b.face.bold ? 1 : 0}" i="${b.face.italic ? 1 : 0}" dirty="0">${ink(b.colour)}<a:latin typeface="${x(b.face.name)}"/><a:ea typeface="${x(b.face.name)}"/><a:cs typeface="${x(b.face.name)}"/></a:rPr><a:t>${x(t)}</a:t></a:r>`
-  return b.text.split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${run(line)}</a:p>`).join('')
+  return curly(b.text).split('\n').map((line) => `<a:p><a:pPr algn="${ALIGN[b.align ?? 'left']}"><a:lnSpc><a:spcPts val="${Math.round(b.size * (b.line ?? 1.2) * 75)}"/></a:lnSpc><a:buNone/></a:pPr>${run(line)}</a:p>`).join('')
 }
 
 /**
  * doc: { title, width, height, slides: [{ ground, notes?, boxes: [...] }], colours: [12 hex], faces: { headline, text } }
- * A box is { x, y, w, h } with one of: fill (a flat shape), text (with size, colour, face, line, align, anchor, title) or picture (bytes, alt).
+ * A box is { x, y, w, h } with one of: fill (a flat shape), fade (a shape that thins out), guide (a dashed outline with a note), text (with size, colour,
+ * face, line, align, anchor, title) or picture (bytes, alt, and crop: how much to trim off the left, top, right and bottom, as shares of the picture).
  */
 export function pptx(doc) {
   const media = new Map(), files = []
@@ -48,13 +53,13 @@ export function pptx(doc) {
       const id = j + 2, name = x(b.name ?? (b.text ? 'Text' : b.picture ? 'Picture' : 'Shape'))
       if (b.picture) {
         const key = b.picture.toString('base64', 0, 60) + b.picture.length
-        if (!media.has(key)) media.set(key, { name: `image${media.size + 1}.png`, bytes: b.picture })
+        if (!media.has(key)) media.set(key, { name: `image${media.size + 1}.${jpeg(b.picture) ? 'jpg' : 'png'}`, bytes: b.picture })
         const rid = `rId${links.length + 1}`
         links.push([rid, 'image', `../media/${media.get(key).name}`])
-        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`
+        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${name}" descr="${x(b.alt ?? '')}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/>${b.crop ? `<a:srcRect ${["l", "t", "r", "b"].map((e, n) => `${e}="${Math.round(b.crop[n] * 100000)}"`).join(" ")}/>` : ""}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`
       }
       const box = b.text !== undefined
-      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${b.fill ? ink(b.fill) : '<a:noFill/>'}<a:ln><a:noFill/></a:ln></p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
+      return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr${box ? ' txBox="1"' : ''}/><p:nvPr>${b.title ? '<p:ph type="title"/>' : ''}</p:nvPr></p:nvSpPr><p:spPr>${place(b)}<a:prstGeom prst="${b.round ? 'ellipse' : 'rect'}"><a:avLst/></a:prstGeom>${b.fade ? fade(b.fade) : b.fill ? ink(b.fill) : '<a:noFill/>'}${b.guide ? `<a:ln w="19050">${ink(b.guide)}<a:prstDash val="dash"/></a:ln>` : '<a:ln><a:noFill/></a:ln>'}</p:spPr>${box ? `<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${ANCHOR[b.anchor ?? 'top']}"><a:noAutofit/></a:bodyPr><a:lstStyle/>${words(b)}</p:txBody>` : ''}</p:sp>`
     }).join('')
     files.push([`ppt/slides/slide${i + 1}.xml`, `${HEAD}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${ink(s.ground)}<a:effectLst/></p:bgPr></p:bg><p:spTree>${TREE}${shapes}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`])
     files.push([`ppt/slides/_rels/slide${i + 1}.xml.rels`, rels(links)])
@@ -68,7 +73,7 @@ export function pptx(doc) {
   const titlePh = `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:spPr>${place({ x: doc.width * 0.06, y: doc.height * 0.08, w: doc.width * 0.88, h: doc.height * 0.2 })}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-GB"/><a:t>Title</a:t></a:r></a:p></p:txBody></p:sp>`
   const level = (n, f) => `<a:lvl1pPr algn="l"><a:buNone/><a:defRPr sz="${n}"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+${f}-lt"/></a:defRPr></a:lvl1pPr>`
   const base = [
-    ['[Content_Types].xml', `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>${type('/ppt/presentation.xml', 'presentationml.presentation.main')}${type('/ppt/slideMasters/slideMaster1.xml', 'presentationml.slideMaster')}${type('/ppt/slideLayouts/slideLayout1.xml', 'presentationml.slideLayout')}${type('/ppt/theme/theme1.xml', 'theme')}${slides.map((n) => type(`/ppt/slides/slide${n}.xml`, 'presentationml.slide')).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+    ['[Content_Types].xml', `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/>${type('/ppt/presentation.xml', 'presentationml.presentation.main')}${type('/ppt/slideMasters/slideMaster1.xml', 'presentationml.slideMaster')}${type('/ppt/slideLayouts/slideLayout1.xml', 'presentationml.slideLayout')}${type('/ppt/theme/theme1.xml', 'theme')}${slides.map((n) => type(`/ppt/slides/slide${n}.xml`, 'presentationml.slide')).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
     ['_rels/.rels', `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
     ['docProps/core.xml', `${HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${x(doc.title)}</dc:title></cp:coreProperties>`],
     ['ppt/presentation.xml', `${HEAD}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((n) => `<p:sldId id="${255 + n}" r:id="rId${n + 2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${emu(doc.width)}" cy="${emu(doc.height)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`],
@@ -86,9 +91,10 @@ export function pptx(doc) {
 export function slidePages(doc, esc, url) {
   return doc.slides.map((s) => `<section class="page" style="background:${s.ground}">${s.boxes.map((b) => {
     const at = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;`
+    if (b.crop) { const [l, t, r, d] = b.crop, W = b.w / (1 - l - r), H = b.h / (1 - t - d); return `<div style="${at}overflow:hidden"><img style="position:absolute;left:${-l * W}px;top:${-t * H}px;width:${W}px;height:${H}px" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}"></div>` }
     if (b.picture) return `<img style="${at}" src="${url(b.picture)}" alt="${esc(b.alt ?? '')}">`
-    if (b.text === undefined) return `<div style="${at}background:${b.fill}"></div>`
+    if (b.text === undefined) return `<div style="${at}${b.fade ? `background:linear-gradient(90deg,${b.fade.map(([p, c, a = 1]) => `${c.slice(0, 7)}${Math.round(a * 255).toString(16).padStart(2, '0')} ${p * 100}%`).join(',')})` : b.fill ? `background:${b.fill}` : ''}${b.guide ? `;border:2px dashed ${b.guide}` : ''}${b.round ? ';border-radius:50%' : ''}"></div>`
     const anchor = { top: 'start', middle: 'center', bottom: 'end' }[b.anchor ?? 'top']
-    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';color:${b.colour}">${b.text.split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
+    return `<div style="${at}${b.fill ? `background:${b.fill};` : ''}display:grid;align-content:${anchor};text-align:${b.align ?? 'left'};font:${b.face.italic ? 'italic ' : ''}${b.face.weight} ${b.size}px/${b.line ?? 1.2} '${b.face.family}';color:${b.colour}">${curly(b.text).split('\n').map((t) => `<div>${esc(t) || '&nbsp;'}</div>`).join('')}</div>`
   }).join('')}</section>`)
 }

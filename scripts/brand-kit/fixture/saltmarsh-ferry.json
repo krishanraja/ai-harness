@@ -55,6 +55,16 @@
     ]
   },
   "asides": [{ "name": "Regatta day", "where": "Only on the regatta poster", "colours": [{ "name": "Bunting", "usage": "The flags on the rope.", "value": { "css": "src/site.css", "scope": ".regatta", "var": "--bunting" } }] }],
+  "uses": {
+    "rule": { "by": "kit", "text": "Every page uses these colours. The board turns over after dark." },
+    "accent": "Button",
+    "jobs": [
+      { "job": "A page by day", "ground": "fog", "words": "ink", "line": "tideline" },
+      { "job": "The board at night", "ground": "fog", "words": "ink", "line": "tideline", "theme": "night" }
+    ]
+  },
+  "phone": { "at": [390, 844], "below": "700px" },
+  "notes": ["The regatta colour is used on one day a year."],
   "jobs": { "ground": "fog", "text": "ink", "quiet text": "slack", "line": "tideline", "main action": "deck", "text on the main action": "on-deck", "warning": "distress" },
   "type": {
     "families": [
@@ -74,7 +84,7 @@
   },
   "spacing": [
     { "name": "step", "usage": "Every gap is a whole number of these." },
-    { "name": "berth", "value": { "css": "src/site.css", "var": "--berth", "at": [1440, 900] }, "usage": "The margin of a page on a computer." }
+    { "name": "berth", "value": { "css": "src/site.css", "var": "--berth", "at": [1440, 900] }, "phone": { "css": "src/site.css", "var": "--berth" }, "usage": "The margin of a page on a computer." }
   ],
   "radius": [{ "name": "square", "usage": "Every corner." }],
   "fonts": [

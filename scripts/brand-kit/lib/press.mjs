@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { curly } from './words.mjs'
 
 /** Playwright from BRAND_KIT_PLAYWRIGHT (a node_modules folder), or from a checkout beside this one that already has it. */
 function playwright(roots) {
@@ -32,6 +33,7 @@ export class Press {
     page.on('requestfailed', (r) => lost.push(r.url())); page.on('request', (r) => { if (/^https?:/.test(r.url())) lost.push(r.url()) })
     await page.goto(pathToFileURL(file).href)
     await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => { throw new Error(`${i.src} did not load`) }))) })
+    await page.evaluate(turn, curly.toString())
     if (lost.length) throw new Error(`a page asked for ${lost[0]}, which is not in the kit`)
     return page
   }
@@ -45,6 +47,7 @@ export class Press {
       let out = await page.pdf({ width: `${width}px`, height: `${height}px`, printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
       const stamp = `D:${date.replace(/-/g, '')}000000+00'00'`
       out = Buffer.from(out.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]*\)/g, (m, k) => `/${k} (${stamp})`.padEnd(m.length).slice(0, m.length)), 'latin1')
+      out = Buffer.from(out.toString('latin1').replace(/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g, (m, w, h) => trimmed(m, Number(w), Number(h), width * 0.75, height * 0.75)), 'latin1')
       const printed = (out.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length
       if (sheets && printed !== sheets) throw new Error(`printed ${printed} pages and should be ${sheets}: something runs past its page`)
       return out
@@ -63,6 +66,25 @@ export class Press {
   }
 
   async close() { await this.browser?.close(); this.browser = null }
+}
+
+/** A page's box cut to the size asked for, in the same number of bytes, since a PDF finds its parts by counting. The sliver goes from the foot. */
+export function trimmed(box, w, h, wide, high) {
+  if (Math.abs(w - wide) > 1 || h < high || h - high > 1) throw new Error(`a page came out ${w} by ${h} points and should be ${wide} by ${high}`)
+  const top = Math.floor(h * 10) / 10, say = (n) => String(Math.round(n * 100) / 100).replace(/^0\./, '.'), cut = `MediaBox[0 ${say(Math.max(0, top - high))} ${say(Math.min(w, wide))} ${say(top)}]`
+  return cut.length <= box.length ? cut.padEnd(box.length) : box
+}
+
+/** Runs inside the page. Turns every straight quote in the words, block by block, so a quote that opens in one element closes in the next. */
+function turn(source) {
+  const curly = new Function(`return ${source}`)(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), blocks = new Map()
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.parentElement.closest('style, script')) continue
+    let b = n.parentElement
+    while (b.parentElement && getComputedStyle(b).display.startsWith('inline')) b = b.parentElement
+    blocks.set(b, [...(blocks.get(b) ?? []), n])
+  }
+  for (const nodes of blocks.values()) { const all = nodes.map((n) => n.data).join(''); if (!/["']/.test(all)) continue; const done = curly(all.replace(/[`<>]/g, ' ')); let at = 0; for (const n of nodes) { const end = at + n.length; n.data = n.data.replace(/["']/g, (_, i) => done[at + i]); at = end } }
 }
 
 /** Runs inside the page. Returns what is wrong with it, in words. */
@@ -88,6 +110,7 @@ function audit({ faces = [], least = 13, must = [] }) {
       else if (own.length && !own.some((f) => heavy >= f.low && heavy <= f.high && f.style === (css.fontStyle === 'italic' ? 'italic' : 'normal'))) say(`${where}, asks for ${face} at ${heavy}${css.fontStyle === 'italic' ? ' italic' : ''}, which the kit has no file for, so the browser would fake it`, el)
       if (size < least) say(`${where}, ${size}px is under ${least}px`, el)
       if (css.textTransform === 'uppercase' && size < 20) say(`${where}, tiny capital label`, el)
+      if (/["']/.test(node.data)) say(`${where}, a straight quote`, el)
       if (/[\u2013\u2014]/.test(node.data)) say(`${where}, a dash that should be a comma, a colon or a full stop`, el)
       let under = null
       for (let a = el; a && !under; a = a.parentElement) { const s = getComputedStyle(a); if (s.backgroundImage !== 'none' || a.dataset.over) break; const c = rgba(s.backgroundColor); if (c[3] > 0.99) under = c }

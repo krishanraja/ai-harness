@@ -67,12 +67,12 @@ export function resolveVars(value, scopes, trail = []) {
 }
 
 const PLAIN = /^-?(\d*\.)?\d+(px|rem|em|%)?$/
-/** A length the way a design tool can use it. Plain ones stay as written; clamp(), min(), max() and calc() are worked out at one screen size. */
+/** A length the way a design tool can use it. Plain ones stay as written; clamp(), min(), max() and calc() are worked out at one screen size; a block's own width (cqi) is taken as the screen's. */
 export function lengthOf(value, view) {
-  const v = String(value).trim()
+  const v = String(value).trim().replace(/env\([^()]*\)/g, '0px') // the space a phone's notch takes: none, on the screens measured here
   if (PLAIN.test(v)) return v
   if (!view) throw new Error(`"${v}" depends on the screen: say which one with "at": [1440, 900]`)
-  const words = v.replace(/calc/g, '').match(/clamp|min|max|(\d*\.)?\d+(px|rem|vw|s?d?l?vh)?|[()+\-*/,]/g) ?? []
+  const words = v.replace(/calc/g, '').match(/clamp|min|max|(\d*\.)?\d+(px|rem|vw|cqi|s?d?l?vh)?|[()+\-*/,]/g) ?? []
   if (words.join('') !== v.replace(/calc|\s/g, '')) throw new Error(`"${v}" is not a length this tool can work out`)
   let i = 0
   const atom = () => {
@@ -87,7 +87,7 @@ export function lengthOf(value, view) {
       return w === 'min' ? Math.min(...list) : w === 'max' ? Math.max(...list) : Math.max(list[0], Math.min(list[1], list[2]))
     }
     const n = parseFloat(w)
-    return /rem$/.test(w) ? n * 16 : /vw$/.test(w) ? (n * view[0]) / 100 : /vh$/.test(w) ? (n * view[1]) / 100 : n
+    return /rem$/.test(w) ? n * 16 : /(vw|cqi)$/.test(w) ? (n * view[0]) / 100 : /vh$/.test(w) ? (n * view[1]) / 100 : n
   }
   const product = () => { let n = atom(); while (words[i] === '*' || words[i] === '/') n = words[i++] === '*' ? n * atom() : n / atom(); return n }
   const sum = () => { let n = product(); while (words[i] === '+' || words[i] === '-') n = words[i++] === '+' ? n + product() : n - product(); return n }

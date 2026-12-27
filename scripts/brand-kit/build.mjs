@@ -26,7 +26,7 @@ import { pptx, slidePages } from './lib/pptx.mjs'
 import { Press } from './lib/press.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
 import { readTokens } from './lib/tokens.mjs'
-import { FOLDERS, GROUPS, bios, csv, paletteText, readme, startHere, whichFile } from './lib/words.mjs'
+import { FOLDERS, GROUPS, bios, csv, curly, paletteText, readme, startHere, straight, whichFile } from './lib/words.mjs'
 
 export const KIT = '1 Brand kit (permanent)'
 const HERE = dirname(fileURLToPath(import.meta.url)), HARNESS = resolve(HERE, '../..')
@@ -36,17 +36,21 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
-/** What each network covers or trims, as boxes on the file: [x, y, width, height]. */
+/**
+ * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
+ * YouTube publishes its safe strip. LinkedIn and X publish no exact figures, so theirs are the nearest known and the sheet says so.
+ */
 const CROPS = {
   'profile-picture-1080': { circle: true, says: 'Most networks show the circle and hide the corners.' },
-  'youtube-banner-2560x1440': { keep: [507, 508, 1546, 424], says: 'Only the middle strip shows on every screen. A television shows all of it.' },
-  'facebook-cover-1640x856': { keep: [59, 116, 1522, 624], says: 'Computers trim the top and bottom, phones trim the sides.' },
-  'x-header-1500x500': { hide: [40, 330, 340, 170], says: 'The profile picture covers the lower left.' },
-  'linkedin-personal-banner-1584x396': { hide: [48, 180, 400, 216], says: 'The profile picture covers the lower left.' },
-  'linkedin-company-banner-1128x191': { hide: [24, 90, 150, 101], says: 'The company logo covers the lower left.' },
+  'youtube-banner-2560x1440': { keep: [0, 508, 2560, 424], says: 'A computer shows this strip. A television shows all of it.', phone: { show: [507, 508, 1546, 424], says: 'A phone shows only the middle of that strip.' } },
+  'facebook-cover-1640x856': { keep: [0, 116, 1640, 624], says: 'A computer trims the top and bottom.', phone: { show: [59, 0, 1522, 856], says: 'A phone trims the sides.' } },
+  'x-header-1500x500': { hide: [40, 330, 340, 340], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [58, 330, 330, 330], round: true, says: 'On a phone the top edge also sits behind the clock and the back button.', bar: 170 } },
+  'linkedin-personal-banner-1584x396': { hide: [48, 180, 400, 400], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [60, 134, 524, 524], round: true, says: 'On a phone the picture is larger and covers more.' } },
+  'linkedin-company-banner-1128x191': { hide: [24, 90, 150, 150], says: 'The company logo covers the lower left, as a square.', phone: { hide: [46, 84, 210, 210], says: 'On a phone the logo is larger and covers more.' } },
 }
+const cropOf = (name) => CROPS[name.replace(/-line(?=-\d+x\d+$)/, '')]
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export class Problems extends Error {
@@ -162,12 +166,20 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const rules = []
   const quote = async (kind, q) => {
     if (typeof q !== 'object' || !q.text) throw new Error('must be { text, in } or { text, by: "kit" }')
+    // A number in a rule is read from the source like any other value: "{name}px" with "values": { "name": where it is }.
+    for (const [name, { times = 1, ...ref }] of Object.entries(q.values ?? {})) { if (!q.text.includes(`{${name}}`)) throw new Error(`has no {${name}} to fill`); const n = parseFloat(await sources.value(ref)) * times; if (!Number.isFinite(n)) throw new Error(`{${name}} is not a number`); q.text = q.text.replaceAll(`{${name}}`, String(Math.round(n))) }
     if (/[\u2013\u2014]/.test(q.text)) throw new Error(`"${q.text.slice(0, 50)}" has a long dash: quote another line`)
-    if (q.by !== 'kit') await sources.proves(q)
-    rules.push({ kind, text: q.text, ...(q.by === 'kit' ? { setBy: 'this kit' } : { from: q.repo ? `${sources.repos[q.repo].name}:${q.in}` : q.in }) })
+    if (q.says) await sources.proves(q.says)
+    else if (q.by !== 'kit') await sources.proves(q)
+    rules.push({ kind, text: q.text, ...(q.says ? { from: q.says.repo ? `${sources.repos[q.says.repo].name}:${q.says.in}` : q.says.in, saysThere: q.says.text } : q.by === 'kit' ? { setBy: 'this kit' } : { from: q.repo ? `${sources.repos[q.repo].name}:${q.in}` : q.in }) })
   }
   await attempt('"is"', () => quote('what it is', recipe.is))
   for (const [k, list] of Object.entries(recipe.words)) for (const q of list) await attempt(`words.${k}`, () => quote(k, q))
+  if (recipe.smallest) await attempt('"smallest"', () => quote('smallest', recipe.smallest))
+  if (recipe.uses) await attempt('"uses"', async () => {
+    await quote('which colours', recipe.uses.rule)
+    for (const j of recipe.uses.jobs) for (const [what, need] of [['words', 4.5], ['accent', 3]]) if (j[what]) { const r = contrast(tokens.colour(j[what], j.theme), tokens.colour(j.ground, j.theme)); if (r < need) throw new Error(`${j.job}: ${j[what]} on ${j.ground} is ${r.toFixed(2)}:1 and needs ${need}:1`) }
+  })
   for (const m of marks) for (const k of ['clearSpace', 'smallest']) await attempt(`mark ${m.thing} ${k}`, () => quote(k, m[k]))
   for (const b of recipe.bios ?? []) await attempt(`bio ${b.where}`, async () => { await quote('bio', b); if (b.limit && [...b.text].length > b.limit) throw new Error(`is ${[...b.text].length} characters and the limit is ${b.limit}`) })
 
@@ -177,7 +189,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (!is.type) throw new Error('is not a picture')
     const got = is.sizes ?? [is.width]
     if (want && ![want].flat().every((n) => got.includes(n))) throw new Error(`is ${got.join(', ')} pixels and should be ${[want].flat().join(', ')}`)
-    icons.push({ name, bytes, from, ...is, status: i.status })
+    icons.push({ name, bytes, from, ...is, use: i.use, status: i.status })
   })
   const channel = []
   for (const c of recipe.channel ?? []) await attempt(`channel art ${c.name}`, async () => {
@@ -232,7 +244,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   }
   for (const n of Object.keys(ICONS)) if (!icons.some((i) => i.name === n) && !reasons.has('icons')) lacks(n)
   for (const [f, list] of [['icons', icons], ['Channel art', channel], ['Imagery', imagery], ['Templates', templates], ['Email', email], ['Music', music]]) if (!list.length) lacks(f)
-  for (const f of fonts) if (f.noDesktop) missing.push([`${f.family} for a computer`, f.noDesktop])
+  for (const f of fonts) if (f.noDesktop && !fonts.some((x) => x.family === f.family && x.desktop && !x.printOnly)) missing.push([`${f.family} for a computer`, f.noDesktop])
   for (const k of reasons.keys()) problems.push(`"none" explains "${k}", which this kit does not lack`)
   for (const k of SECTIONS) if (typeof layout?.book?.[k] !== 'function') problems.push(`the layout has no book.${k}`)
   if (!layout?.page?.width || !layout?.page?.height || typeof layout?.css !== 'function') problems.push('the layout needs page (width, height) and css')
@@ -252,6 +264,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const add = (path, body, about) => {
     const bytes = Buffer.isBuffer(body) ? body : Buffer.from(body), is = sizeOf(bytes.length > 24 ? bytes : Buffer.alloc(24))
     if (files.some((f) => f.path.toLowerCase() === path.toLowerCase())) throw new Error(`two files would be called ${path}`)
+    if (files.some((f) => f.role === about.role)) throw new Error(`${path} and ${files.find((f) => f.role === about.role).path} would both be "${about.role}"`)
     if (bytes.length > 7_000_000) throw new Error(`${path} is ${(bytes.length / 1e6).toFixed(1)} MB; Drive takes 7 MB a file through the connector`)
     if (/\.(md|txt|csv|html|css|json|svg)$/.test(path) && SECRET.test(bytes.toString('utf8'))) throw new Error(`${path} holds something shaped like a password or key`)
     put(join(kit, path), bytes)
@@ -263,7 +276,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
 
   const press = new Press(join(stage, 'work'), roots)
   try {
-    const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, leftOut: recipe.leftOut ?? [], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
+    const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, icons, leftOut: recipe.leftOut ?? [], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
     for (const f of fonts) {
       const folder = f.printOnly ? 'fonts/print only/' : 'fonts/', note = `font.${f.family.toLowerCase().replace(/\s+/g, '-')}`, licence = `${f.licence.kind}, ${f.licence.name}`
       if (f.desktop) add(`${folder}${f.desktop.name}`, f.desktop.bytes, { role: `${note}.${f.weight.replace(' ', '-')}.${f.style}.desktop`, from: f.desktop.from, licence })
@@ -273,8 +286,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     const tokensJson = `${JSON.stringify(tokens.json(), null, 2)}\n`
     add('colours/tokens.json', tokensJson, { role: 'colour.tokens' })
     add('colours/tokens.css', tokens.css(recipe.name, '../fonts/web/'), { role: 'colour.css' })
-    add('colours/palette.txt', paletteText(m, recipe), { role: 'colour.palette.text' })
-    for (const i of icons) add(`icons/${i.name}`, i.bytes, { role: `icon.${i.name.replace(/\.[a-z]+$/, '')}`, from: i.from, status: i.status })
+    add('colours/palette.txt', curly(paletteText(m, recipe)), { role: 'colour.palette.text' })
+    for (const i of icons) add(`icons/${i.name}`, i.bytes, { role: `icon.${i.name}`, from: i.from, status: i.status })
 
     const url = (path) => pathToFileURL(join(kit, path)).href
     const face = (family, weight, style = 'normal') => {
@@ -286,30 +299,32 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     }
     const k = {
       esc, url, face, date, brand: recipe.brand, name: recipe.name, is: recipe.is.text, look: recipe.look, recipe,
-      hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, group: g.name, stack: tokens.types.families[g.family] }))),
+      hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
       families: recipe.type.families, spacing: tokens.lists.spacing?.tokens ?? [], radius: tokens.lists.radius?.tokens ?? [], shadow: tokens.lists.shadow?.tokens ?? [],
       words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing,
-      icons: icons.map((i) => ({ ...i, bytes: undefined, url: url(`icons/${i.name}`) })), pictures: [], channel: m.channel,
+      icons: icons.map((i) => ({ ...i, bytes: undefined, url: url(`icons/${i.name}`) })), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
       mark: (thing, ground, attrs = '') => { const v = m.marks.find((x) => x.thing === thing)?.variants.find((x) => x.ground === ground); if (!v) throw new Error(`the layout asks for the ${thing} ${ground}, which is not in the kit`); return `<img ${attrs} src="${url(`logos/${v.svg ?? v.png[0]}`)}" alt="${esc(v.title)}">` },
       picture: (path) => readFileSync(join(kit, path)),
     }
     const css = `${tokens.css(recipe.name, `${url('fonts/web')}/`)}\n*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:geometricPrecision;font-synthesis:none}img,svg{display:block}\n`
     const doc = (title, body, extra = '') => `<!doctype html><html lang="en" data-theme="${tokens.themes[0].id}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}${extra}</style></head><body>${body}</body></html>`
-    const sheet = ({ width, height }) => `@page{size:${width}px ${height}px;margin:0}.page{width:${width}px;height:${height}px;position:relative;overflow:hidden;break-after:page}.page:last-child{break-after:auto}`
+    // A printer's page is a whole number of 1/300 inch. A page drawn a hair shorter than its paper leaves a thin line along the foot, so each is drawn to the edge and press.mjs trims the sliver.
+    const paper = (n) => Math.ceil(n * 3.125 - 1e-6) / 3.125
+    const sheet = ({ width, height }) => `@page{size:${paper(width)}px ${paper(height)}px;margin:0}.page{width:${paper(width)}px;height:${paper(height)}px;position:relative;overflow:hidden;break-after:page}.page:last-child{break-after:auto}`
     const rulesOfType = { faces: fonts.filter((f) => f.web).map((f) => { const [low, high = low] = f.weight.split(' ').map(Number); return { family: f.family, low, high, style: f.style } }), least: layout.least ?? 13 }
 
     // Logos: a fixed-colour SVG of each, true-size PNGs, and one PDF of shapes for a printer.
     for (const mark of marks) {
       const vs = []
       for (const v of mark.variants) {
-        const stem = `${recipe.brand}-${mark.thing}-${v.ground}`, role = `logo.${mark.thing}.${v.ground}`, about = { role, status: v.status, from: v.from ?? v.raster?.from }
+        const stem = `${recipe.brand}-${mark.thing}-${v.ground}`, role = `logo.${mark.thing}.${v.ground}`, about = { status: v.status, from: v.from ?? v.raster?.from }
         const is = { ground: v.ground, title: mark.title, under: hex(v.under), status: v.status, png: [] }
-        if (v.raster) { is.png.push(`${stem}-${v.raster.width}w.png`); add(`logos/${is.png[0]}`, v.raster.bytes, about); Object.assign(is, { width: v.raster.width, height: v.raster.height }) } else {
+        if (v.raster) { is.png.push(`${stem}-${v.raster.width}w.png`); add(`logos/${is.png[0]}`, v.raster.bytes, { ...about, role: `${role}.png-${v.raster.width}` }); Object.assign(is, { width: v.raster.width, height: v.raster.height }) } else {
           is.svg = `${stem}.svg`; is.width = v.box[2]; is.height = v.box[3]
-          add(`logos/${is.svg}`, v.svg, about)
+          add(`logos/${is.svg}`, v.svg, { ...about, role: `${role}.svg` })
           if (browser) for (const [w, h] of KINDS[mark.kind]) {
             const height = h ?? Math.round((w * v.box[3]) / v.box[2]), name = `${stem}-${h ? w : `${w}w`}.png`
-            add(`logos/${name}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${height}px;object-fit:contain}</style><img alt="" src="${url(`logos/${is.svg}`)}">`, w, height, { clear: true }), about)
+            add(`logos/${name}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${height}px;object-fit:contain}</style><img alt="" src="${url(`logos/${is.svg}`)}">`, w, height, { clear: true }), { ...about, role: `${role}.png-${w}` })
             is.png.push(name)
           }
         }
@@ -324,7 +339,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       const w = Math.min(1600, p.width), h = Math.round((w * p.height) / p.width)
       if (browser) add(`Imagery/${p.web}`, await press.shot(`<!doctype html><style>html,body{margin:0;background:transparent}img{display:block;width:${w}px;height:${h}px}</style><img alt="" src="${url(`Imagery/${p.file}`)}">`, w, h, p.alpha ? { clear: true } : { type: 'jpeg', quality: 86 }), { ...about, role: `picture.${p.name}.web`, from: { ...made, picture: p.file } })
     }
-    if (imagery.length) add('Imagery/RIGHTS.csv', csv([['file', 'maker or source', 'licence', 'people shown', 'where it may be used', 'end date'], ...imagery.flatMap((p) => [p.file, p.web].map((f) => [f, p.maker, p.licence, p.people, p.where, p.ends ?? 'none']))]), { role: 'picture.rights' })
+    if (imagery.length) add('Imagery/RIGHTS.csv', csv([['file', 'maker or source', 'licence', 'people shown', 'where it may be used', 'end date'], ...imagery.flatMap((p) => [p.file, p.web].map((f) => [f, p.maker, p.licence, p.people, p.where, p.ends ?? 'none'])), ...channel.filter((c) => c.maker).map((c) => [`Channel art/${c.file ?? `${c.name}.png`}`, c.maker, c.licence, c.people ?? 'none', `${c.where}. Only as this finished piece.`, c.ends ?? 'none'])]), { role: 'picture.rights' })
     for (const s of music) add(`Music/${s.file}`, s.bytes, { role: `music.${s.name}`, from: s.from, licence: s.licence })
 
     if (browser) {
@@ -346,7 +361,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         small.set(name, pathToFileURL(file).href)
       }
       k.small = (name) => small.get(name) ?? (() => { throw new Error(`the layout uses a small copy of ${name} it never asked for`) })()
-      const cropped = m.channel.filter((c) => CROPS[c.name])
+      const cropped = m.channel.filter((c) => cropOf(c.name))
       if (cropped.length) { m.crops = true; const s = cropSheet(cropped, k, layout.crop?.(k) ?? ''); add('Channel art/how-they-crop.jpg', await press.shot(doc('How they crop', s.body, s.css), s.width, s.height, { type: 'jpeg', quality: 90, rules: { ...rulesOfType, least: 0 } }), { role: 'channel.crops' }) }
       for (const t of templates) {
         const about = { role: `template.${t.name}`, status: t.status, licence: t.licence }
@@ -355,42 +370,43 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         const shade = [...['text', 'ground', 'quiet text', 'line', 'main action', 'text on the main action', 'warning'].map((j) => k.jobs[j]).filter((x) => typeof x === 'string').map((x) => k.hex(x)), ...m.swatches.map((s) => s.themes[0].hex)].filter((c, i, a) => a.indexOf(c) === i)
         Object.assign(deck, { title: `${recipe.name} ${t.title.toLowerCase()}`, colours: Array.from({ length: 12 }, (_, i) => shade[i % shade.length]), faces: { headline: heads[0].family, text: heads.at(-1).family } })
         add(`Templates/${t.file}`, pptx(deck), about)
-        const pics = new Map(), pages = slidePages(deck, esc, (b) => { const n = sha256(b).slice(0, 16); if (!pics.has(n)) { put(join(stage, 'work', `${n}.png`), b); pics.set(n, pathToFileURL(join(stage, 'work', `${n}.png`)).href) } return pics.get(n) })
+        k.templates.push({ ...t, ready: undefined, sheet: undefined, slides: deck })
+        const pics = new Map(), pages = slidePages(deck, esc, (b) => { const n = sha256(b).slice(0, 16); if (!pics.has(n)) { const at = join(stage, 'work', `${n}.${sizeOf(b).type === 'image/jpeg' ? 'jpg' : 'png'}`); put(at, b); pics.set(n, pathToFileURL(at).href) } return pics.get(n) })
         add(`Templates/${t.preview}`, await attemptPage(`template ${t.name}`, () => press.pdf(doc(deck.title, pages.join(''), sheet(deck)), deck.width, deck.height, { rules: { ...rulesOfType, least: 0 }, sheets: pages.length, date })), { ...about, role: `${about.role}.preview` })
       }
       for (const e of email) {
         const about = { role: `email.${e.name}`, status: e.status, licence: e.licence }
-        add(`Email/${e.file}`, e.got ? e.got.bytes : e.size ? await draw('email', { ...e, ...e.size }) : `${layout.email[e.name](k).trim()}\n`, { ...about, from: e.got?.from })
+        add(`Email/${e.file}`, e.got ? e.got.bytes : e.size ? await draw('email', { ...e, ...e.size }) : `${curly(layout.email[e.name](k).trim())}\n`, { ...about, from: e.got?.from })
       }
       const book = {}
       for (const s of [...SECTIONS, ...Object.keys(layout.book).filter((x) => !SECTIONS.includes(x))]) book[s] = [layout.book[s](k)].flat()
       const order = [...SECTIONS.slice(0, -1), ...Object.keys(book).filter((s) => !SECTIONS.includes(s)), 'rules'].flatMap((s) => book[s])
-      const say = m.swatches.flatMap((s) => s.themes.map((t) => t.hex)), aside = asides.flatMap((a) => [a.name, ...a.colours.map((c) => c.hex)])
+      const say = m.swatches.flatMap((s) => s.themes.map((t) => t.hex.slice(0, 7))), aside = asides.flatMap((a) => [a.name, ...a.colours.map((c) => c.hex)])
       const print = (what, pages, must) => attemptPage(what, () => press.pdf(doc(`${recipe.name} ${what}`, pages.map((p) => `<section class="page">${p}</section>`).join(''), `${sheet(layout.page)}${layout.css(k)}`), layout.page.width, layout.page.height, { rules: rulesOfType, must, sheets: pages.length, date }))
       add('brand-book.pdf', await print('brand book', order, [...say, ...aside, recipe.is.text, ...recipe.type.families.map((f) => f.family), ...k.words.do, ...k.words.never, ...m.marks.flatMap((x) => [x.title, x.clearSpace.text, x.smallest.text])]), { role: 'book' })
       add('colours/palette.pdf', await print('palette', book.colours, [...say, ...m.swatches.flatMap((s) => [s.usage, ...s.themes.map((t) => t.rgb)])]), { role: 'colour.palette' })
     } else for (const c of channel) { if (c.bytes) add(`Channel art/${c.file}`, c.bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence }); m.channel.push({ ...c, file: c.file ?? `${c.name}.png`, bytes: undefined }) }
     if (channel.length) {
-      add('Channel art/00 WHICH FILE GOES WHERE.txt', whichFile(m, recipe), { role: 'channel.guide' })
-      add('Channel art/bios-and-descriptions.txt', bios(recipe), { role: 'channel.bios' })
+      add('Channel art/00 WHICH FILE GOES WHERE.txt', curly(whichFile(m, recipe)), { role: 'channel.guide' })
+      add('Channel art/bios-and-descriptions.txt', curly(bios(recipe)), { role: 'channel.bios' })
       add('Channel art/MANIFEST.sha256', `${files.filter((f) => f.path.startsWith('Channel art/')).map((f) => `${f.sha256}  ${basename(f.path)}`).sort((a, b) => (a.slice(66) < b.slice(66) ? -1 : 1)).join('\n')}\n`, { role: 'channel.checksums' })
     }
-    add('00 START HERE.md', startHere(m, recipe), { role: 'start' })
+    add('00 START HERE.md', curly(startHere(m, recipe)), { role: 'start' })
 
     // 5. The Claude design system's files. Pictures are the kit's own bytes, listed for upload; the index goes last.
     put(join(system, 'project/tokens.json'), tokensJson)
-    put(join(system, 'project/tokens.css'), tokens.css(recipe.name, 'fonts/'))
-    put(join(system, 'project/README.md'), readme(m, recipe))
-    for (const f of fonts.filter((x) => x.web)) { put(join(system, 'project/fonts', f.web.name), f.web.bytes); put(join(system, 'project/fonts', f.licence.name), f.licence.bytes) }
+    put(join(system, 'project/tokens.css'), tokens.css(recipe.name, 'fonts/web/'))
+    put(join(system, 'project/README.md'), curly(readme(m, recipe)))
+    for (const f of fonts.filter((x) => x.web)) { put(join(system, 'project/fonts/web', f.web.name), f.web.bytes); put(join(system, 'project/fonts', f.licence.name), f.licence.bytes) }
     const take = { Logos: /^logos\/.*\.(svg|png)$/, Icons: /^icons\//, 'Channel art': /^Channel art\/.*\.(png|jpg)$/, Imagery: browser ? /^Imagery\/.*-web-\d+w\.(jpg|png)$/ : /^Imagery\/.*\.(png|jpg|webp)$/, Templates: /^Templates\/.*\.pdf$/, 'Brand book': /\.pdf$/ }
     for (const [group, re] of Object.entries(take)) {
       for (const f of files.filter((x) => re.test(x.path) && !(group === 'Brand book' && x.path.startsWith('Templates/')))) upload(group, basename(f.path), f.path)
       if (group === 'Templates') for (const t of files.filter((x) => /^Templates\/.*\.pptx$/.test(x.path))) put(join(system, 'project/assets/Templates', basename(t.path)), readFileSync(join(kit, t.path)))
-      if (uploads.some((u) => u.group === group)) put(join(system, `project/assets/${group}/README.md`), `${GROUPS[group](m, recipe)}\n`)
+      if (uploads.some((u) => u.group === group)) put(join(system, `project/assets/${group}/README.md`), `${curly(GROUPS[group](m, recipe))}\n`)
     }
     put(join(system, 'uploads.json'), `${JSON.stringify(uploads, null, 2)}\n`)
 
-    add('manifest.json', `${JSON.stringify({ brand: recipe.brand, name: recipe.name, made: date, by: TOOL, look: recipe.look, claude: recipe.claude ?? null, sources: Object.values(sources.repos), browser, files: [...files].sort((a, b) => (a.path < b.path ? -1 : 1)), rules, missing: missing.map(([what, why]) => ({ what, why })), leftOut: m.leftOut }, null, 2)}\n`, { role: 'manifest' })
+    add('manifest.json', `${JSON.stringify({ brand: recipe.brand, name: recipe.name, made: date, by: TOOL, look: recipe.look, claude: recipe.claude ?? null, sources: Object.values(sources.repos), browser, files: [...files].sort((a, b) => (a.path < b.path ? -1 : 1)), notes: recipe.notes ?? [], oldGroups: recipe.oldGroups ?? {}, rulesWrittenForThisKit: new Set(rules.filter((r) => r.setBy).map((r) => r.text)).size, rules: rules.filter((r, i) => rules.findIndex((x) => x.kind === r.kind && x.text === r.text) === i), missing: missing.map(([what, why]) => ({ what, why })), leftOut: m.leftOut }, null, 2)}\n`, { role: 'manifest' })
     prove(kit, system, files, uploads)
   } finally { await press.close() }
   rmSync(join(stage, 'work'), { recursive: true, force: true })
@@ -411,25 +427,30 @@ export function prove(kit, system, files, uploads) {
     ...files.filter((f) => !there.includes(f.path) || sha256(readFileSync(join(kit, f.path))) !== f.sha256).map((f) => `${f.path} is not what the manifest says`),
     ...there.filter((p) => p.includes('/') && !FOLDERS.includes(p.split('/')[0])).map((p) => `${p} is in a folder the standard does not have`),
     ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p) && /[\u2013\u2014]/.test(readFileSync(join(kit, p), 'utf8'))).map((p) => `${p} has a long dash in it`),
+    ...there.filter((p) => /\.(md|txt|csv|html)$/.test(p) && !/^fonts\//.test(p)).map((p) => [p, straight(p.endsWith('.csv') ? readFileSync(join(kit, p), 'utf8').replace(/(^|,)"|"(?=,|\r?$)/gm, ' ') : readFileSync(join(kit, p), 'utf8'))]).filter(([, q]) => q).map(([p, q]) => `${p} has a straight quote left in it, near ${q}`),
+    ...walk(system).filter((p) => /README\.md$/.test(p)).map((p) => [p, straight(readFileSync(join(system, p), 'utf8'))]).filter(([, q]) => q).map(([p, q]) => `the Claude system's ${p} has a straight quote left in it, near ${q}`),
+    ...JSON.parse(readFileSync(join(kit, 'colours/tokens.json'), 'utf8')).type.fonts.filter((f) => !there.includes(f.file)).map((f) => `tokens.json names ${f.file}, which is not there`),
     ...uploads.filter((u) => !files.some((f) => f.sha256 === u.sha256)).map((u) => `${u.name} is in the Claude system and not in the kit`),
   ]
   if (sha256(readFileSync(join(kit, 'colours/tokens.json'))) !== sha256(readFileSync(join(system, 'project/tokens.json')))) wrong.push('the two copies of tokens.json differ')
   if (wrong.length) throw new Error(`the finished kit does not hold:\n  ${wrong.join('\n  ')}`)
 }
 
-/** One sheet that shows what each network hides, drawn over the real files. */
+/** One sheet that shows what each network hides, drawn over the real files: one row to a file, a computer beside a phone. */
 function cropSheet(list, k, extra) {
-  const W = 1600, gap = 64, col = (W - gap * 3) / 2
-  const tiles = list.map((c) => {
-    const w = col, scale = Math.min(w / c.width, 460 / c.height), cw = c.width * scale, ch = c.height * scale, r = CROPS[c.name]
-    const box = (b) => `left:${b[0] * scale}px;top:${b[1] * scale}px;width:${b[2] * scale}px;height:${b[3] * scale}px`
-    const veil = 'outline:2000px solid rgba(20,20,20,.62);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #141414'
-    const over = r.circle ? `<i style="inset:0;border-radius:50%;${veil}"></i>` : r.keep ? `<i style="${box(r.keep)};${veil}"></i>` : `<i style="${box(r.hide)};background:rgba(20,20,20,.72);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #141414"></i>`
-    return `<figure><div class="art" style="width:${cw}px;height:${ch}px"><img src="${c.url}" alt="" style="width:${cw}px;height:${ch}px">${over}</div><figcaption><b>${esc(c.file)}</b><span>${esc(r.says)}</span></figcaption></figure>`
-  })
-  const text = k.families.at(-1), ground = typeof k.jobs.ground === 'string' ? k.hex(k.jobs.ground) : '#ffffff', ink = k.hex(k.jobs.text)
-  const height = gap + Math.ceil(list.length / 2) * (460 + 96 + gap)
-  return { width: W, height, body: `<div class="page crop">${tiles.join('')}</div>`, css: `.page{position:relative;width:${W}px;height:${height}px;overflow:hidden}.crop{background:${ground};color:${ink};font:400 20px/28px var(--font-${text.key});padding:${gap}px;display:grid;grid-template-columns:1fr 1fr;gap:${gap}px;align-content:start}.crop figure{height:556px;display:flex;flex-direction:column;justify-content:flex-end}.crop .art{position:relative;overflow:hidden}.crop i{position:absolute;display:block}.crop figcaption{height:96px;padding-top:20px}.crop b,.crop span{display:block;font-weight:inherit}.crop span{opacity:1}${extra}` }
+  const pad = 64, gap = 48, says = 330, wide = 1000, small = 390, W = pad * 2 + says + wide + small + gap * 2
+  const mark = 'box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #141414', dark = 'rgba(20,20,20,.72)'
+  /** The file, or the part of it that shows, at one width, with what the network lays over it. */
+  const view = (c, r, width) => {
+    const [x, y, w, h] = r.show ?? [0, 0, c.width, c.height], s = width / w, box = (b) => `left:${(b[0] - x) * s}px;top:${(b[1] - y) * s}px;width:${b[2] * s}px;height:${b[3] * s}px`
+    const over = r.circle ? `<i style="inset:0;border-radius:50%;outline:2000px solid rgba(20,20,20,.62);${mark}"></i>` : r.keep ? `<i style="${box(r.keep)};outline:2000px solid rgba(20,20,20,.62);${mark}"></i>` : r.hide ? `<i style="${box(r.hide)};background:${dark};${mark}${r.round ? ';border-radius:50%' : ''}"></i>` : ''
+    return `<div class="art" style="width:${width}px;height:${Math.round(h * s)}px"><img src="${c.url}" alt="" style="position:absolute;left:${-x * s}px;top:${-y * s}px;width:${c.width * s}px;height:${c.height * s}px">${over}${r.bar ? `<i style="left:0;top:0;width:100%;height:${r.bar * s}px;background:rgba(20,20,20,.45)"></i>` : ''}</div>`
+  }
+  const rows = list.map((c) => { const r = cropOf(c.name), at = r.circle ? 300 : wide; return { c, r, big: view(c, r, at), tiny: r.circle ? view(c, r, 96) : r.phone ? view(c, r.phone, small) : '', height: Math.max(170, Math.round((r.circle ? 1 : c.height / c.width) * at)) } })
+  const text = k.families.at(-1).key, read = k.families[0].key, ground = typeof k.jobs.ground === 'string' ? k.hex(k.jobs.ground) : '#ffffff', ink = k.hex(k.jobs.text)
+  const head = 92, foot = 96, height = pad * 2 + head + foot + rows.reduce((n, r) => n + r.height + gap + 1, 0)
+  const row = ({ c, r, big, tiny, height: h }) => `<div class="row" style="height:${h + gap + 1}px"><div class="say"><b>${esc(c.file)}</b><span>${esc(r.says)}</span>${r.phone ? `<span>${esc(r.phone.says)}</span>` : r.circle ? '<span>On the right, the size it has beside a post.</span>' : ''}</div><div>${big}</div><div>${tiny}</div></div>`
+  return { width: W, height, body: `<div class="page crop"><div class="row head" style="height:${head}px"><div>What each network hides</div><div>On a computer</div><div>On a phone</div></div>${rows.map(row).join('')}<p>LinkedIn and X do not publish exact figures, so what they cover is the nearest we know. Look at your own page on a computer and on a phone before you tell anyone it is ready.</p></div>`, css: `.page{position:relative;width:${W}px;height:${height}px;overflow:hidden}.crop{background:${ground};color:${ink};font:400 20px/28px var(--font-${read});padding:${pad}px}.crop .row{display:grid;grid-template-columns:${says}px ${wide}px ${small}px;column-gap:${gap}px;align-items:start;border-top:1px solid currentColor;padding-top:${gap / 2}px}.crop .head{border:0;padding:0;font-size:30px;line-height:36px}.crop .art{position:relative;overflow:hidden}.crop i{position:absolute;display:block}.crop .say b{display:block;font:400 17px/24px var(--font-${text});overflow-wrap:anywhere;margin-bottom:10px}.crop .say span{display:block;margin-bottom:6px;text-wrap:pretty}.crop p{border-top:1px solid currentColor;padding-top:24px;width:1100px;text-wrap:pretty}${extra}` }
 }
 
 /**
@@ -449,10 +470,15 @@ export function index(system, { onto, now = new Date().toISOString(), log = () =
     const key = (n) => [...Buffer.from(n)].map((b) => (/[A-Za-z0-9_./-]/.test(String.fromCharCode(b)) ? String.fromCharCode(b) : `~${b.toString(16).padStart(2, '0')}`)).join('')
     assetGroups[g] = { name: g, tile: 'l', order: mine.map((u) => u.name), files: Object.fromEntries(mine.map((u) => [key(u.name), { name: u.name, blob: u.blob, size: u.size, type: u.type }])) }
   }
-  const others = (live.groups ?? []).filter((g) => !ours.includes(g))
-  for (const g of others) assetGroups[g] = live.assetGroups[g]
+  // A group this kit does not make stays, last, under the name the recipe gives it: "do not use" belongs in the name, where a person browsing sees it.
+  const old = kit.oldGroups ?? {}, others = []
+  for (const g of (live.groups ?? []).filter((x) => !ours.includes(x))) {
+    const { name = g, drop = [] } = old[g] ?? {}, was = live.assetGroups[g], files = Object.fromEntries(Object.entries(was.files).filter(([, f]) => !drop.includes(f.name)))
+    if (drop.length && !Object.keys(files).length) continue
+    others.push(name); assetGroups[name] = { ...was, name, ...(was.order ? { order: was.order.filter((n) => !drop.includes(n)) } : {}), files }
+  }
   const body = {
-    ...live, v: 3, layout: 'files', ...(live.createdOnFiles || live.convertedFrom ? {} : { createdOnFiles: { v: 1, at: now } }),
+    ...live, v: 3, layout: 'files', editing: 'code', ...(live.createdOnFiles || live.convertedFrom ? {} : { createdOnFiles: { v: 1, at: now } }),
     title: kit.name, namespace: live.namespace ?? kit.brand.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(''), libraries: live.libraries ?? [], sections: live.sections ?? {},
     groups: [...ours, ...others], assetGroups, blobs: live.blobs ?? {}, docs: live.docs ?? { readme: 'project/README.md', sections: [] },
     lastChange: { by: 'Claude', via: `${TOOL}@${kit.sources[0].commit.slice(0, 7)}`, at: now, note: `Rebuilt from ${kit.sources[0].name}` },
