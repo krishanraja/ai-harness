@@ -102,7 +102,7 @@ function turn(source) {
 }
 
 /** Runs inside the page. Returns what is wrong with it, in words. */
-function audit({ faces = [], least = 13, must = [] }) {
+function audit({ faces = [], least = 13, must = [], safe = null }) {
   const faults = [], seen = new Set()
   const say = (what, el) => { const line = `${what}${el ? `: "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)}"` : ''}`; if (!seen.has(line)) { seen.add(line); faults.push(line) } }
   const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -119,6 +119,8 @@ function audit({ faces = [], least = 13, must = [] }) {
       const css = getComputedStyle(el), size = parseFloat(css.fontSize), where = `page ${i + 1}`
       const range = document.createRange(); range.selectNodeContents(node)
       for (const r of range.getClientRects()) if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1)) { say(`${where}, words run off the page`, el); break }
+      // A banner's words stand clear of what the network covers. The box round a line is taller than its letters, so it is cut to the size of the type.
+      if (safe) for (const r of range.getClientRects()) { const slack = Math.max(0, (r.height - size) / 2), is = [r.left, r.top + slack, r.right, r.bottom - slack].map((v) => Math.round(v)); if (r.width && (is[0] < safe[0] || is[1] < safe[1] || is[2] > safe[2] || is[3] > safe[3])) { say(`${where}, words from ${is[0]} to ${is[2]} across and ${is[1]} to ${is[3]} down leave the safe area, which is ${safe[0]} to ${safe[2]} and ${safe[1]} to ${safe[3]}`, el); break } }
       const face = css.fontFamily.split(',')[0].replace(/["']/g, '').trim()
       const own = faces.filter((f) => f.family === face), heavy = Number(css.fontWeight)
       if (faces.length && !own.length) say(`${where}, set in ${face}, which is not this brand's font`, el)

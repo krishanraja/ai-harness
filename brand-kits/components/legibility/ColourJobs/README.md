@@ -12,6 +12,6 @@ Choose the band first. Its colour decides every other colour on it.
 | Thick line, 3px | `ink` | `white` | `ink` |
 | Thin line, 1px | `hairline` | none | none |
 
-- Use `gold` for a whole band or for the one main button. Never use it for words or a thin line on `white`, where it measures 1.88 to 1.
-- Use `stone` on `white` and `surface` only.
+- Use `gold` for a whole band, once on a page or twice at most, or for the one main button. Never use it for words or a thin line on `white`, where it measures 1.88 to 1.
+- Stone is for white and for the pale grey `surface`, never on `gold` or `ink`.
 - Use `destructive` only for something that went wrong, on `white`.

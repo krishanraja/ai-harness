@@ -6,7 +6,8 @@
   ],
   "readme": [
     "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Legibility`.",
-    "- `components/bundle.css` also sets plain headings, paragraphs and links the way the website does, so a page made with it starts in the brand’s type."
+    "- `components/bundle.css` also sets plain headings, paragraphs and links the way the website does, so a page made with it starts in the brand’s type.",
+    "- The `archived/` folder holds the cream look Legibility retired in December 2026. Never use anything in it."
   ],
   "site": {
     "skip": "scripting|animation-timeline",

@@ -11,11 +11,11 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build, check, index, KIT, prove } from './brand-kit/build.mjs'
+import { build, check, index, KIT, prove, safeBox } from './brand-kit/build.mjs'
 import { components, page, readable, setOf } from './brand-kit/components.mjs'
 import { code128 } from './brand-kit/lib/barcode.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
-import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
+import { lengthOf, resolveVars, rulesOf, scopeOf, stepsOf } from './brand-kit/lib/css.mjs'
 import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
 import { pick } from './brand-kit/lib/pick.mjs'
@@ -54,6 +54,10 @@ test('css: the last rule wins, a media rule stays apart, comments and quotes are
 test('css: var() resolves, with its fallback', resolveVars('var(--b)', [root]) === '4px' && resolveVars('var(--c)', [root]) === '3px')
 test('css: a var() that leads nowhere, or in a circle, is refused', /not set/.test(throws(() => resolveVars('var(--q)', [root]))) && /back at itself/.test(throws(() => resolveVars('var(--l)', [root]))))
 test('lengths: clamp and calc are worked out at the size the recipe names', lengthOf('clamp(44px, 6vw, 88px)', [1440, 900]) === '86.4px' && lengthOf('calc(1rem + 2 * 4px)', [1, 1]) === '24px' && /depends on the screen/.test(throws(() => lengthOf('6vw'))))
+
+const stepped = stepsOf(rulesOf('.t{font-size:92px} @media (max-width: 1199px){.t{font-size:72px}} @media (width <= 56.25rem){.t{font-size:56px}} @media print{.t{font-size:1px}} @container list (max-width: 50rem){.t{font-size:48px}} @container list (min-width: 60rem){.t{font-size:99px}}'), { over: 701, touches: (s) => s === '.t' }, (look) => look('.t').get('font-size') ?? null)
+test('css: a size that steps at a width is read at every width, and a box is kept apart from the window', JSON.stringify(stepped.steps) === '[{"from":701,"value":"56px"},{"from":901,"value":"72px"},{"from":1200,"value":"92px"}]' && stepped.boxes.at(-1).name === 'list' && stepped.boxes.at(-1).from === 960 && stepped.boxes.at(-1).steps.every((x) => x.value === '99px'), JSON.stringify(stepped))
+test('pictures: the safe area leaves out what the profile picture covers, and ends 20 above the bottom', safeBox({ name: 'linkedin-company-banner-1512x256', width: 1512, height: 256 }).join() === '400,20,1472,236' && safeBox({ name: 'profile-picture-1080', width: 1080, height: 1080 }) === null, safeBox({ name: 'linkedin-company-banner-1512x256', width: 1512, height: 256 }))
 
 test('site rules: a small label in capitals becomes a readable one, and nothing else changes', readable('a{font:500 max(11px, calc(var(--f) * .0086))/1 x;letter-spacing:.1em;text-transform:uppercase}b{font-size: clamp(9px, .68vw, 11px); margin:10px}c{font-size:clamp(16px,2vw,20px);letter-spacing:-.02em}', 13) === 'a{font:500 max(13px, calc(var(--f) * .0086))/1 x;letter-spacing:.02em}b{font-size: 13px; margin:10px}c{font-size:clamp(16px,2vw,20px);letter-spacing:-.02em}')
 test('site rules: taken by selector, without comments, whole conditions or a class nobody asked for', pick('/* .a{} */ .a, .b:is(.a, .c) { color : red; } @media print{.a{x:y}} @media (max-width:9px){.a::after{content:"}"}.c{x:y}} @keyframes a-in{to{x:y}} .c{x:y}', { want: '\\.a\\b|a-in', drop: 'is\\(', skip: 'print' }) === '.a{color : red}\n@media (max-width:9px){.a::after{content:"}"}}\n@keyframes a-in{to{x:y}}')
@@ -141,6 +145,9 @@ try {
   const style = (n) => tokens.type.groups.flatMap((g) => g.styles).find((x) => x.name === n)
   test('kit: a size that changes on a phone has both values, and one that does not has one', style('next-boat').fontSize === '86.4px' && style('next-boat-phone').fontSize === '44px' && !style('reading-phone') && tokens.spacing.tokens.find((t) => t.name === 'berth-phone').value === '24px' && kit('colours/tokens.css').includes('@media (max-width: 700px)') && /\| `next-boat` \| 86\.4px on 0\.98 \| 44px to 88px \| 44px on 0\.98/.test(read('system/project/README.md')))
   test('kit: a size that grows with the window keeps the site\'s own rule, its least and most, and its space between words', /\.next-boat \{[^}]*font-size: clamp\(44px, 6vw, 88px\);[^}]*word-spacing: 0\.05em;/.test(kit('colours/tokens.css')) && style('next-boat').wordSpacing === '0.05em' && /never under 44px or over 88px/.test(style('next-boat').usage) && /from 44px to 88px/.test(kit('colours/palette.txt')), kit('colours/tokens.css'))
+  test('kit: a size that steps at a width says every step, everywhere it is written', /\| `board-time` \| 28px on 32px \| 24px from 701, 28px from 1001 \| 20px on 32px/.test(read('system/project/README.md')) && /By the width of the window: 24px from 701, 28px from 1001\./.test(kit('colours/palette.txt')) && /@media \(min-width: 701px\) and \(max-width: 1000px\) \{[^@]*\.board-time \{[^}]*font-size: 24px/.test(kit('colours/tokens.css')), `${/.*board-time.*/.exec(read('system/project/README.md'))}\n${kit('colours/tokens.css')}`)
+  test('kit: a phone size the recipe forgot stops the build', /board-time: is 20px on a phone/.test(await run((() => { const r = recipe(); delete r.type.families[0].styles[2].phone; return r })()).then(() => '', (e) => e.message)))
+  test('kit: a size that never changes says so', /\| `heading` \| 34px on 38px \| always the same \|/.test(read('system/project/README.md')), /.*`heading`.*/.exec(read('system/project/README.md')))
   test('kit: every role in the manifest names one file', new Set(manifest.files.map((f) => f.role)).size === manifest.files.length)
   test('kit: every font path in tokens.json leads to a file', tokens.type.fonts.every((f) => manifest.files.some((x) => x.path === f.file)))
   test('kit: START HERE gives each job its colours', /\| The board at night \| #0f1a23 `fog` \| #e8eef0 `ink` \|/.test(kit('00 START HERE.md')))

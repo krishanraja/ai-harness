@@ -46,6 +46,8 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | Key | What it does |
    |---|---|
    | `phone` | `{ "at": [390, 844], "below": "700px" }`. Every type style is then measured at both sizes. Where the site sets a phone apart, give the style its own `"phone": { "fontSize": ... }`. A space or a corner that changes takes `"phone": <where the value is>`, or `true` to measure the same value on a phone. The second size becomes a token called `<name>-phone` |
+   | `steps`, on a style or a space | Where the site changes this size at a width, when that is another rule than the one the value is read from. Most need nothing: the tool reads every `min-width`, `max-width` and container rule for the same selector, and prints each step in the README, `palette.txt` and `tokens.css`. The steps have to arrive at the measured size. Where they do not, the README says that the size was not read, and never that it is always the same. A phone size the sheet changes and the recipe does not name stops the build |
+   | `boxes` | For a size that follows a container and not the window: `{ "plans": { "is": "the list of plans", "window": 1280 } }` gives the container's name in the stylesheet a name in plain words, and the window at which it reaches that width |
    | `uses` | Which colours each common job takes. `rule` says it in words and each job names a ground, words, an accent and a line. The pairs are measured. When a button and its keyboard ring, or a thick rule and a thin divider, take different colours, name the columns in `columns` and give each job its own `button`, `ring`, `rule` and `thin`. `then` is a sentence printed under the table |
    | `shows`, on a colour | The grounds a ring, a line or a sign has to be seen on, measured at 3:1 |
    | `smallest` | The one rule for the smallest logo, printed in START HERE and the README |
@@ -54,6 +56,9 @@ It needs Node, git, a checkout of the brand's repository beside this one (or `--
    | `waits`, on a biography | A line printed above it, for words that must not be used yet: what is wrong with them and what to use instead |
    | `classPrefix` | `"kr-"` puts that in front of every type class in the kit's own `tokens.css`, so adding it to a website cannot restyle the site's own `.row` or `.button`. The Claude system's copy keeps the plain names, because the page compiles those itself |
    | `shape`, on a mark | A sentence, for a drawing that is part of the look and is not a logo. It is listed apart from the logos everywhere, and the print PDF shows it filling its page |
+   | `label`, `note` and `stretches`, on a mark | What a screen reader says for the picture, one more sentence for the guide, and `true` for a drawing that may be made wider or lower, such as a barcode |
+   | `use`, on a font | The job of that one file, printed in the guide |
+   | `onTheWeb`, on a type family | How to set it on a website, where the ready-made class and the variable do not give the same letters |
    | `called` and `note`, on a template | The title a PDF viewer or a browser tab shows, and one line for whoever opens the file |
    | `wide`, on a type family | For a headline set at another width of a variable font. `family` is then the font that is wide by itself, for design tools, and `wide` names the family whose web file has the width axis. Each style reads its `fontStretch` from the site. `tokens.css` sets both |
    | `drive` | The address of the kit's folder in Drive, so the Claude system can say where the editable files are |
@@ -74,7 +79,7 @@ One default export. Each function is handed the kit (`k`): `k.mark(thing, ground
 | Part | What it is |
 |---|---|
 | `page`, `css(k)` | The size of a page of the brand book, and its styles |
-| `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
+| `book` | `cover`, `logo`, `colours`, `type`, `shape`, `pictures` and `rules`, each returning a page or a list of pages. Any other name is an extra section before the rules. `k.bands(name)` gives the widths where a size steps, as `[from, to, step]`. `colours` is also printed as `palette.pdf`, so it has to show each colour's use and RGB |
 | `small(k)` | Optional: how wide each picture is printed in the book, as `{ name: { width, on } }`. Pages then use `k.small(name)`. A book over 7 MB cannot be uploaded, and full-size pictures reach that quickly. Leave out `on` for a picture with a clear ground |
 | `art` | One drawing for each channel picture the recipe gives no file for |
 | `slides` | Text boxes, flat shapes, pictures (with `crop`), either of those cut to an outline of its own (`points`), words with their own `letters` and `gap` spacing, a shape that thins out (`fade`) and a dashed outline for a safe area (`guide`), made into an editable PowerPoint file and its PDF preview. Boxes in a row that share a `group` name become one named group. A slide's `notes` become its speaker notes |
@@ -115,7 +120,7 @@ A picture, token or colour the kit does not have stops the run, and the last goo
 
 ## What stops a build
 
-A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A straight quote mark: the tool turns every one, and stops if one is left, except inside `<pre>`, where a command is kept as typed. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
+A missing file. A typed value. An alias that leads nowhere. Text under 4.5:1 on its stated ground, in any theme. A font Krish has ruled out, read from the name inside the file. A font with no licence. A picture with no rights line, or showing a person with no live page that already shows them. A recoloured mark with no proof. A quote its document does not hold. A page where words run off, are cut off, are too small or too faint, use another font, use a weight the kit has no file for, or leave one short word alone on a line. A banner whose words leave the safe area that the kit prints beside it. A straight quote mark: the tool turns every one, and stops if one is left, except inside `<pre>`, where a command is kept as typed. Two files with the same role. A list of proposed files in START HERE that differs from the manifest. A font path in `tokens.json` that leads nowhere. A brand book that leaves out a colour, a mark or a rule.
 
 A font that is ruled out for design and still needed for print goes in with `"printOnly": "<why>"`, into `fonts/print only/`, and never into the tokens. Fonts on the "never" list cannot go in at all.
 
@@ -136,7 +141,7 @@ The tool stops at the folder. To publish, a session with the right to do so:
 - `letters` needs a static TTF or WOFF of the exact weight. It applies the font's own pair kerning and no ligatures, with the brand's own `spacing` between letters and `wordSpacing` between words.
 - A shape in `shapes` may be plain numbers with one read from the source: `{ "fill": "{cut},0 1000,0 1000,1000 0,1000", "values": { "cut": { "code": ..., "match": ..., "times": 1000 } } }`.
 - One web file a font weight. For a font split by language, name the Latin file.
-- The crop sheet shows roughly what each network covers, on a computer and on a phone. LinkedIn and X publish no exact figures. Check each network's current sizes on the day.
+- The crop sheet shows roughly what each network covers, on a computer and on a phone. LinkedIn and X publish no exact figures for what they cover, though LinkedIn’s help page gives the size of a banner. Check each network's current sizes on the day.
 - Chromium prints a page a fraction smaller than its sheet, which leaves a thin line down the edge. The builder prints each page slightly over size and trims the sheet to it, so every page's own colour reaches the last pixel.
 - A blurred shadow in the book is kept by the PDF as a large picture. Draw it as a gradient when the book grows past 7 MB.
 - Office programs cannot use a variable font. Give them fixed cuts, each named so that the family is found.

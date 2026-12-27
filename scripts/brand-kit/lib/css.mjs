@@ -95,3 +95,49 @@ export function lengthOf(value, view) {
   if (!Number.isFinite(px) || i !== words.length) throw new Error(`"${v}" is not a length this tool can work out`)
   return `${Math.round(px * 100) / 100}px`
 }
+
+// ---- how a value steps as the window grows
+const pixels = (n, unit) => (unit === 'px' ? Number(n) : Number(n) * 16)
+const splitTop = (s, at) => { const out = ['']; let depth = 0; for (const c of s) { if (c === '(') depth++; if (c === ')') depth--; if (c === at && !depth) out.push(''); else out[out.length - 1] += c } return out.map((x) => x.trim()) }
+/** One condition as a range of widths, or null when it can never hold in an ordinary window: a dark room, a printer, a phone on its side. */
+function widthsOf(condition, height) {
+  let from = 0, to = Infinity
+  for (const part of condition.replace(/^(only )?(screen|all) and /, '').split(/ and /)) {
+    const m = /^\(\s*(?:(min|max)-(width|height|inline-size)\s*:|(width|height|inline-size)\s*(<=|>=|<|>))\s*([\d.]+)(px|r?em)\s*\)$/.exec(part.trim())
+    if (!m) return null
+    const [, side, a, b, sign, n, unit] = m, v = pixels(n, unit), low = side === 'min' || sign?.[0] === '>', open = sign === '<' || sign === '>'
+    if ((a ?? b) === 'height') { if (low ? height < v : height > v) return null } else if (low) from = Math.max(from, open ? v + 1 : v); else to = Math.min(to, open ? v - 1 : v)
+  }
+  return [from, to]
+}
+/**
+ * Every value one selector gives one property in an ordinary window, from "over" to "to" wide, read from the whole sheet: each
+ * min-width, max-width and container rule that touches it. Answers { steps, boxes }: steps is a list of { from, value } by window
+ * width, and boxes the same list again for each container rule, which answers to the width of a box and not of the window, as
+ * { name, from, steps }. "read" is given a way to look up a scope at one width and answers the value there, or null.
+ */
+export function stepsOf(rules, { over = 0, to = 3840, height = 900, touches }, read) {
+  const windows = [], boxes = []
+  for (const { path } of rules) {
+    if (!touches(path.at(-1) ?? '')) continue
+    for (const at of path) {
+      if (at.startsWith('@media')) for (const c of splitTop(at.slice(6).trim(), ',')) { const w = widthsOf(c, height); if (w) windows.push(w[0], w[1] + 1) }
+      const box = /^@container ([\w-]+ )?(\(.+\))$/.exec(at), w = box && widthsOf(box[2], height)
+      if (w && w[0] && !boxes.some((b) => b.at === at)) boxes.push({ at, name: (box[1] ?? '').trim(), from: w[0] })
+    }
+  }
+  const cuts = [...new Set([over, ...windows.map(Math.ceil).filter((n) => n > over && n <= to)])].sort((a, b) => a - b)
+  const seen = (width, open) => (selector) => {
+    const found = new Map(), want = tidy(selector)
+    for (const { path, decls } of rules) {
+      const own = path.at(-1)
+      if (!own || own.startsWith('@') || !(own === want || own.split(', ').includes(want))) continue
+      const holds = path.slice(0, -1).every((at) => (at.startsWith('@layer') || at.startsWith('@supports') ? true : at.startsWith('@container') ? open.includes(at) : at.startsWith('@media') ? splitTop(at.slice(6).trim(), ',').some((c) => { const w = widthsOf(c, height); return w && width >= w[0] && width <= w[1] }) : false))
+      if (holds) for (const [k, v] of decls) { found.delete(k); found.set(k, v) }
+    }
+    return found
+  }
+  const walk = (open) => { const out = []; cuts.forEach((from, i) => { const value = read(seen(from, open), from, (cuts[i + 1] ?? to + 1) - 1); if (value === null || value === undefined) return void out.push({ from, value: null }); if (out.at(-1)?.value !== value) out.push({ from, value }) }); return out }
+  boxes.sort((a, b) => a.from - b.from)
+  return { steps: walk([]), boxes: boxes.map((b, i) => ({ name: b.name, from: b.from, steps: walk(boxes.slice(0, i + 1).map((x) => x.at)) })) }
+}

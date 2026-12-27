@@ -25,7 +25,7 @@ import { sizeOf } from './lib/picture.mjs'
 import { pptx, slidePages } from './lib/pptx.mjs'
 import { paper, Press } from './lib/press.mjs'
 import { Sources, sha256 } from './lib/source.mjs'
-import { readTokens } from './lib/tokens.mjs'
+import { bands, readTokens } from './lib/tokens.mjs'
 import { FOLDERS, GROUPS, bios, csv, curly, listed, paletteText, readme, rounded, startHere, straight, upTo, whichFile } from './lib/words.mjs'
 
 export const KIT = '1 Brand kit (permanent)'
@@ -36,7 +36,7 @@ const ICONS = { 'favicon.svg': 0, 'favicon.ico': [16, 32, 48], 'favicon-16x16.pn
 const KINDS = { icon: [[1024, 1024], [512, 512]], square: [[1080, 1080]], wide: [[2400, null]], symbol: [[512, 512]] }
 const WORDS = ['who', 'voice', 'layout', 'pictures', 'motion', 'components', 'do', 'never']
 const SECTIONS = ['cover', 'logo', 'colours', 'type', 'shape', 'pictures', 'rules']
-const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix']
+const KEYS = ['$note', 'brand', 'name', 'layout', 'repo', 'repos', 'is', 'look', 'owner', 'claude', 'words', 'colour', 'asides', 'jobs', 'type', 'spacing', 'spacingFrom', 'radius', 'radiusFrom', 'shadow', 'shadowFrom', 'fonts', 'marks', 'icons', 'channel', 'bios', 'imagery', 'leftOut', 'templates', 'email', 'music', 'none', 'retired', 'phone', 'uses', 'smallest', 'symbols', 'notes', 'oldGroups', 'drive', 'questions', 'start', 'wholeSizes', 'classPrefix', 'boxes']
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(ghp|gho|ghs|github_pat|sk|rk|xox[abp])[-_][A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 /**
  * What each network covers or trims, as boxes on the file: [x, y, width, height]. "round" is a profile picture shown as a circle.
@@ -48,17 +48,25 @@ const CROPS = {
   'facebook-cover-1640x856': { keep: [0, 116, 1640, 624], says: 'A computer trims the top and bottom.', phone: { show: [59, 0, 1522, 856], says: 'A phone trims the sides.' } },
   'x-header-1500x500': { hide: [40, 330, 340, 340], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [58, 330, 330, 330], round: true, says: 'On a phone the top edge also sits behind the clock and the back button.', bar: 170 } },
   'linkedin-personal-banner-1584x396': { hide: [48, 180, 400, 400], round: true, says: 'The profile picture covers the lower left.', phone: { hide: [60, 134, 524, 524], round: true, says: 'On a phone the picture is larger and covers more.' } },
+  // The size LinkedIn's own help page asks for since 2026: linkedin.com/help/linkedin/answer/a563309, read on 27 December 2026. The same shape as the older 1128 by 191.
+  'linkedin-company-banner-1512x256': { hide: [32, 121, 201, 201], says: 'The company logo covers the lower left, as a square.', phone: { hide: [62, 113, 282, 282], says: 'On a phone the logo is larger and covers more.' } },
   'linkedin-company-banner-1128x191': { hide: [24, 90, 150, 150], says: 'The company logo covers the lower left, as a square.', phone: { hide: [46, 84, 210, 210], says: 'On a phone the logo is larger and covers more.' } },
 }
-/** What is left for words once every network has covered or trimmed its part, in the file's own pixels. */
-function safeOf(c) {
+/** What is left for words once every network has covered or trimmed its part, in the file's own pixels: [left, top, right, bottom], or null. */
+export function safeBox(c) {
   const r = cropOf(c.name)
+  if (!r || r.circle) return null
+  const views = [r, r.phone].filter(Boolean), box = views.map((v) => v.keep ?? v.show).filter(Boolean), hides = views.filter((v) => v.hide).map((v) => v.hide)
+  if (hides.length) { const edge = Math.max(...hides.map((h) => h[0] + h[2])), from = Math.ceil((edge + c.width * 0.035) / 20) * 20; return [from, Math.max(0, ...views.map((v) => v.bar ?? 0)) || 20, c.width - 40, c.height - 20] }
+  return [Math.max(...box.map((b) => b[0])), Math.max(...box.map((b) => b[1])), Math.min(...box.map((b) => b[0] + b[2])), Math.min(...box.map((b) => b[1] + b[3]))]
+}
+/** The same, in words. The build measures every banner it draws against it (press.mjs, "safe"). */
+function safeOf(c) {
+  const r = cropOf(c.name), box = safeBox(c)
   if (!r) return ''
   if (r.circle) return 'Keep everything that matters inside the circle that touches all four edges.'
-  const views = [r, r.phone].filter(Boolean), box = views.map((v) => v.keep ?? v.show).filter(Boolean), hides = views.filter((v) => v.hide).map((v) => v.hide)
-  if (hides.length) { const edge = Math.max(...hides.map((h) => h[0] + h[2])), from = Math.ceil((edge + c.width * 0.035) / 20) * 20; return `Safe area: keep every word between ${from} and ${c.width - 40} pixels from the left, and ${Math.max(0, ...views.map((v) => v.bar ?? 0)) || 20} pixels or more from the top. The picture on the profile covers everything up to ${edge}.` }
-  const [l, t, right, bottom] = [Math.max(...box.map((b) => b[0])), Math.max(...box.map((b) => b[1])), Math.min(...box.map((b) => b[0] + b[2])), Math.min(...box.map((b) => b[1] + b[3]))]
-  return `Safe area: keep every word between ${l} and ${right} pixels from the left, and between ${t} and ${bottom} from the top.`
+  const covered = [r, r.phone].filter((v) => v?.hide).map((v) => v.hide[0] + v.hide[2])
+  return `Safe area: keep every word between ${box[0]} and ${box[2]} pixels from the left, and between ${box[1]} and ${box[3]} from the top.${covered.length ? ` The picture on the profile covers everything up to ${Math.max(...covered)}.` : ''}`
 }
 const cropOf = (name) => CROPS[name.replace(/-line(?=-\d+x\d+$)/, '')]
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -124,14 +132,14 @@ async function readMarks(recipe, sources, tokens, attempt) {
         return void variants.push({ ground, under, status, raster: rasters[0], rasters })
       }
       let from, svg
-      if (v.svg) { ({ from } = await sources.file(v.svg)); svg = variant(await drawing({ svg: v.svg }, sources), paint && !['black', 'white'].includes(ground) ? paint : v.paint ?? 'as drawn', (n) => tokens.hexOf(n, v.on?.theme), m.title) } else {
+      if (v.svg) { ({ from } = await sources.file(v.svg)); svg = variant(await drawing({ svg: v.svg }, sources), paint && !['black', 'white'].includes(ground) ? paint : v.paint ?? 'as drawn', (n) => tokens.hexOf(n, v.on?.theme), m.label ?? m.title) } else {
         if (!drawn) throw new Error('has neither a drawing ("from") nor a file of its own')
         if (!paint) throw new Error('says nothing about its paint ("as drawn", or which paint becomes which colour)')
         if (paint !== 'as drawn' && !['black', 'white'].includes(ground) && !v.proposed) {
           if (!v.usedIn) throw new Error('is a recolouring: name where the brand already uses it ("usedIn"), or mark it "proposed"')
           if (!(await sources.text(v.usedIn.in)).includes(v.usedIn.has)) throw new Error(`${v.usedIn.in} does not hold "${v.usedIn.has}"`)
         }
-        svg = variant(drawn, paint, (n) => tokens.hexOf(n, v.on?.theme), m.title, { ...m.vars, ...v.vars })
+        svg = variant(drawn, paint, (n) => tokens.hexOf(n, v.on?.theme), m.label ?? m.title, { ...m.vars, ...v.vars })
         from = { repo: sources.repos[''].name, commit: sources.repos[''].commit, path: where(m.from) }
       }
       const best = Math.max(...[...svg.matchAll(/(?:fill|stroke|stop-color)="(#[0-9a-f]+)"/g)].map(([, c]) => contrast(parseColour(c), under)))
@@ -307,7 +315,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
   const showing = (o, url, names) => Object.defineProperty(o, 'url', { enumerable: true, configurable: true, get: () => { for (const n of names) seen.add(n); return url } })
   const press = new Press(join(stage, 'work'), roots)
   try {
-    const m = { date, look: recipe.look.status, tokens, marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
+    const m = { date, look: recipe.look.status, tokens, fonts: fonts.filter((f) => f.desktop).map((f) => ({ desktop: f.desktop.name, family: f.family, weight: f.weight, style: f.style, use: f.use })), marks: [], channel: [], imagery, templates, email, files, missing, icons, held, leftOut: [...(held.length ? [{ what: `${held.length === 1 ? 'A photograph' : `${['', '', 'Two', 'Three', 'Four', 'Five'][held.length] ?? held.length} photographs`} from the site: ${held.map((p) => p.called).join('; ')}`, why: `Nobody has recorded who took ${held.length === 1 ? 'it' : 'them'}. ${held.length === 1 ? 'It joins' : 'They join'} this kit once Krish says who did, and that other people may use ${held.length === 1 ? 'it' : 'them'}.` }] : []), ...recipe.leftOut ?? []], rules, repos: Object.values(sources.repos), swatches: tokens.swatches(), asides, crops: false }
     for (const f of fonts) {
       const folder = f.printOnly ? 'fonts/print only/' : 'fonts/', note = `font.${f.family.toLowerCase().replace(/\s+/g, '-')}`, licence = `${f.licence.kind}, ${f.licence.name}`
       if (f.desktop) add(`${folder}${f.desktop.name}`, f.desktop.bytes, { role: `${note}.${f.weight.replace(' ', '-')}.${f.style}.desktop`, from: f.desktop.from, licence })
@@ -333,7 +341,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       hex: tokens.hexOf, jobs: tokens.jobs, themes: tokens.themes, colours: m.swatches, asides, styles: tokens.types.groups.flatMap((g) => g.styles.map((s) => ({ ...s, usage: tokens.usages.get(s.name) ?? s.usage, grows: tokens.grows.get(s.name), group: g.name, stack: tokens.types.families[g.family] }))).filter((s) => !(s.name.endsWith('-phone') && tokens.phones.get(s.name.slice(0, -6)))),
       families: recipe.type.families, spacing: tokens.lists.spacing?.tokens ?? [], radius: tokens.lists.radius?.tokens ?? [], shadow: tokens.lists.shadow?.tokens ?? [],
       words: Object.fromEntries(Object.entries(recipe.words).map(([n, l]) => [n, l.map((q) => q.text)])), marks: m.marks, missing, held,
-      icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, whole: (v) => rounded(recipe, v), slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
+      icons: icons.map((i) => showing({ ...i, bytes: undefined }, url(`icons/${i.name}`), [`icons/${i.name}`])), pictures: [], channel: m.channel, templates: [], files, uses: recipe.uses, phone: tokens.phone, phones: tokens.phones, bands: (n) => bands(tokens.steps.get(n)).map(([from, to, is]) => ({ from, to, size: rounded(recipe, is.size) })), whole: (v) => rounded(recipe, v), slidePages: (deck) => slidePages(deck, esc, (b) => `data:${sizeOf(b).type};base64,${b.toString('base64')}`),
       mark: (thing, ground, attrs = '') => { const v = m.marks.find((x) => x.thing === thing)?.variants.find((x) => x.ground === ground); if (!v) throw new Error(`the layout asks for the ${thing} ${ground}, which is not in the kit`); return `<img ${attrs} src="${url(`logos/${v.svg ?? v.png[0]}`)}" alt="${esc(v.title)}">` },
       picture: (path) => { const p = imagery.find((x) => [x.file, x.web, x.large?.file].includes(basename(path))); if (p) seen.add(p.name); return readFileSync(join(kit, path)) },
     }
@@ -347,7 +355,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       const vs = []
       for (const v of mark.variants) {
         const stem = `${recipe.brand}-${mark.thing}-${v.ground}`, role = `logo.${mark.thing}.${v.ground}`, about = { status: v.status, from: v.from ?? v.raster?.from }
-        const is = { ground: v.ground, title: mark.title, under: hex(v.under), status: v.status, png: [] }
+        const is = { ground: v.ground, title: mark.label ?? mark.title, under: hex(v.under), status: v.status, png: [] }
         if (v.raster) {
           for (const p of v.rasters) { is.png.push(`${stem}-${p.width}w.png`); add(`logos/${is.png.at(-1)}`, p.bytes, { ...about, from: p.from, role: `${role}.png-${p.width}` }) }
           Object.assign(is, { width: v.raster.width, height: v.raster.height }) } else {
@@ -361,7 +369,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
         }
         vs.push(is)
       }
-      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, shape: mark.shape, clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
+      m.marks.push({ thing: mark.thing, title: mark.title, kind: mark.kind, shape: mark.shape, stretches: mark.stretches, note: mark.note, clearSpace: mark.clearSpace, smallest: mark.smallest, variants: vs })
     }
     k.pictures = imagery.map((p) => showing({ ...p, bytes: undefined }, url(`Imagery/${p.file}`), [p.name]))
     for (const p of imagery) {
@@ -376,7 +384,7 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
     if (browser) {
       const each = marks.flatMap((x) => m.marks.find((y) => y.thing === x.thing).variants.filter((v) => v.svg).map((v) => `<section class="page" style="background:${v.under};display:grid;place-items:center">${x.shape ? k.mark(x.thing, v.ground, 'style="position:absolute;right:0;top:0;height:100%"') : k.mark(x.thing, v.ground, `style="width:${x.kind === 'wide' ? 560 : 300}px;height:300px;object-fit:contain"`)}</section>`))
       if (each.length) add(`logos/${recipe.brand}-logos-print.pdf`, await press.pdf(doc(`${recipe.name} logos`, each.join(''), sheet({ width: 794, height: 559 })), 794, 559, { rules: { least: 0 }, sheets: each.length, date }), { role: 'logo.print' })
-      const draw = async (what, c) => { try { return await press.shot(doc(c.name, `<div class="page">${layout.art[c.name](k)}</div>`, `${sheet(c)}${layout.artCss?.(k) ?? ''}`), c.width, c.height, { rules: { ...rulesOfType, least: 0 } }) } catch (e) { throw new Error(`${what} ${c.name}: ${e.message}`) } }
+      const draw = async (what, c) => { try { return await press.shot(doc(c.name, `<div class="page">${layout.art[c.name](k)}</div>`, `${sheet(c)}${layout.artCss?.(k) ?? ''}`), c.width, c.height, { rules: { ...rulesOfType, least: 0, safe: what === 'channel art' ? safeBox(c) : null } }) } catch (e) { throw new Error(`${what} ${c.name}: ${e.message}`) } }
       for (const c of channel) {
         const [bytes, inside] = c.drawn ? await watched(() => draw('channel art', c)) : [c.bytes, []], file = c.file ?? `${c.name}.png`, holds = [...inside, c.name]
         add(`Channel art/${file}`, bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence, holds })

@@ -412,13 +412,13 @@ const LINE = ['AI can copy', 'almost anything', 'except *your* taste.'], LINE2 =
 /** The banners a person can edit too: where the picture starts, which part of it shows, how the ink thins over it, and where the logo sits. */
 const BANNERS = {
   'linkedin-personal-banner-1584x396': { width: 1584, height: 396, film: [484, 1100, 50, 74], fade: [[0, 1], [0.32, 1], [0.74, 0.1], [1, 0]], logo: [64, 36, 380], cover: [48, 134, 536, true] },
-  'linkedin-company-banner-1128x191': { width: 1128, height: 191, film: [500, 628, 50, 80], fade: [[0, 1], [0.45, 1], [0.7, 0.1], [1, 0]], logo: [292, 63, 300], cover: [24, 84, 232, false] },
+  'linkedin-company-banner-1128x191': { width: 1128, height: 191, film: [500, 628, 50, 80], fade: [[0, 1], [0.45, 1], [0.7, 0.1], [1, 0]], logo: [300, 63, 300], cover: [24, 84, 232, false] },
 }
 const banner = (k, n, more = '') => { const b = BANNERS[n]; return `${ground(k)}${film(k, `left:${b.film[0]}px;top:0;width:${b.film[1]}px;height:${b.height}px;object-position:${b.film[2]}% ${b.film[3]}%;filter:brightness(1.18)`)}${shade('90deg', b.fade.map(([at, a]) => `${INK(a)} ${at * 100}%`).join(','))}${more}${k.mark('logo', 'on-dark', `style="position:absolute;left:${b.logo[0]}px;top:${b.logo[1]}px;width:${b.logo[2]}px"`)}` }
 /** The banners that carry a line. The finished picture and the PowerPoint file are both drawn from these numbers, so they cannot differ: every word is on the dark side, and the picture starts where the words have ended. */
 const LINED = {
   'linkedin-personal-banner-1584x396': { rows: LINE, film: [1064, 520, 44, 78], fade: [[0, 1], [0.68, 1], [0.86, 0.1], [1, 0]], logo: [640, 44, 260], line: [640, 140, 72] },
-  'linkedin-company-banner-1128x191': { rows: LINE2, film: [720, 408, 62, 80], fade: [[0, 1], [0.65, 1], [0.88, 0.1], [1, 0]], logo: [292, 28, 200], line: [292, 88, 40] },
+  'linkedin-company-banner-1128x191': { rows: LINE2, film: [720, 408, 62, 80], fade: [[0, 1], [0.65, 1], [0.88, 0.1], [1, 0]], logo: [300, 28, 200], line: [300, 88, 40] },
 }
 const lined = (k, n) => { const b = LINED[n]; return `${ground(k)}${film(k, `left:${b.film[0]}px;top:0;width:${b.film[1]}px;height:${BANNERS[n].height}px;object-position:${b.film[2]}% ${b.film[3]}%;filter:brightness(1.18)`)}${shade('90deg', b.fade.map(([at, a]) => `${INK(a)} ${at * 100}%`).join(','))}${line(k, b.rows, `left:${b.line[0]}px;top:${b.line[1]}px;font-size:${b.line[2]}px`)}${k.mark('logo', 'on-dark', `style="position:absolute;left:${b.logo[0]}px;top:${b.logo[1]}px;width:${b.logo[2]}px"`)}` }
 const art = {

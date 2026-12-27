@@ -31,6 +31,8 @@ h1 { font-family: var(--headline); font-size: clamp(44px, 6vw, 88px); line-heigh
 h2 { font-family: var(--headline); font-size: 34px; line-height: 38px; font-weight: 400; }
 p { font-size: 18px; line-height: 1.5; font-weight: normal; }
 .time { font-family: var(--headline); font-size: 28px; line-height: 32px; font-weight: 400; }
+@media (max-width: 1000px) { .time { font-size: 24px; } }
+@media (max-width: 700px) { .time { font-size: 20px; } }
 
 /* The regatta poster has one colour of its own, for one day. */
 .regatta { --bunting: #8a2f5a; }

@@ -98,11 +98,16 @@ export class Sources {
   async text(ref) { return (await this.file(ref)).bytes.toString('utf8') }
 
   async scope(ref, scope) {
-    const key = JSON.stringify(ref)
-    if (!this.sheets.has(key)) this.sheets.set(key, rulesOf(await this.text(ref)))
-    const found = scopeOf(this.sheets.get(key), scope)
+    const found = scopeOf(await this.rules(ref), scope)
     if (!found) throw new Error(`${ref.path ?? ref} has no rule "${scope}"`)
     return found
+  }
+
+  /** The whole sheet a scope was read from, rule by rule. */
+  async rules(ref) {
+    const key = JSON.stringify(ref)
+    if (!this.sheets.has(key)) this.sheets.set(key, rulesOf(await this.text(ref)))
+    return this.sheets.get(key)
   }
 
   /**

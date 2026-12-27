@@ -73,7 +73,7 @@
         "styles": [
           { "name": "next-boat", "from": { "css": "src/site.css", "scope": "h1", "at": [1440, 900] }, "usage": "The time of the next boat, once on a page.", "sample": { "in": "docs/brand.md", "text": "high water at ten past four" } },
           { "name": "heading", "from": { "css": "src/site.css", "scope": "h2" }, "usage": "The top of a section.", "sample": { "in": "docs/brand.md", "text": "The crossing board" } },
-          { "name": "board-time", "from": { "css": "src/site.css", "scope": ".time" }, "usage": "A time on the crossing board.", "sample": { "in": "docs/brand.md", "text": "ten past four" } }
+          { "name": "board-time", "from": { "css": "src/site.css", "scope": ".time" }, "phone": { "fontSize": { "css": "src/site.css", "scope": "@media (max-width: 700px) >> .time", "prop": "font-size" } }, "usage": "A time on the crossing board.", "sample": { "in": "docs/brand.md", "text": "ten past four" } }
         ]
       },
       {
