@@ -8,6 +8,20 @@ Krish, 26 December 2026, in the first message of a Claude Code cloud session: "I
 
 Later that day the session put a choice to him on a question card. He chose all three parts of it, one of which was that every coding tool gets one command. The choice is his; the wording of the card, and every word of this change, is the session's. He then approved the written plan that holds this part.
 
+### Who asked for each part
+
+He approved the plan as a whole, on its own screen, on 26 December 2026. The plan is a file of that session and its words are the session's, so its lines are given here:
+
+| Part | What the plan he approved says | Asked by |
+|---|---|---|
+| The command inside the skill, `scripts/render-compose.mjs` and the written steps | "The workflow moves inside the skill, to `skills/tool-router/scripts/compose.workflow.js`, so releases and `get_skill` carry it. `scripts/render-compose.mjs` writes the project copy and `references/compose-run.md`, the same job as numbered steps for Codex and Cursor, which have no workflow feature." | The approved plan |
+| The copy on his computers | "His PCs get `/compose` in every project." The harness sync installs it into Claude Code's own folder for workflows | The approved plan |
+| `state/tool-operations.json`, `scripts/check-compositions.mjs` and the audit's finding | A check that "fails when a chain names an unknown operation or a paid or outward step without his yes", and "the nightly audit reports rows past their date". The plan had the whole reference written by a script from a list. This change keeps the reference as text and adds only the list and the check | The approved plan, built smaller |
+| The guard | "Run `compose` once on a real outcome, with its agents on a tool list that blocks paid and outward operations." | The approved plan, for one run. It guards every run because the judge panel found that read-only rested on words (`write-gating`, below) |
+| Four new entries in the record of rule sources | Nothing | The judge panel (`provenance`, below), not Krish |
+
+Nothing else is in the change but its tests, its cases and its records.
+
 ## What was missing
 
 The compose command turns one outcome into one chain of connected tools, checked step by step, and returns one plan. It was merged on 26 December as a file that Claude Code finds only inside this repository. In any other project, and in Codex and Cursor, it did not exist. The release that reaches his computer did not carry it either.
@@ -76,12 +90,17 @@ It read that version too, found both answered, and named one more (`contradictio
 
 It also remarked that the approval rule was copied out a third and a fourth time. The hard rules are shorter now: they name the contract's rule, say that nothing is approved in a run, and send the reader to the guard's list, where they used to list tools and verbs of their own.
 
+It read that version as well and named two more that block. He ruled on neither:
+
+- *Step 6 and the chain reference opposed each other on price reads* (`contradiction-surfaced`, `tool-router.references-compose-run-md`). Step 6 let the session that shows him the plan read only a price of the first kind, and the reference gives that session both kinds. Step 6 now gives it both, under the reference's rule 3, and the second section of the steps says that step 6 is where those calls begin.
+- *Nobody was recorded as asking for the scripts* (`building-unasked`). The plan he approved names them. The table "Who asked for each part" gives its lines, and says which part he did not ask for.
+
 Its earlier remarks that did not block are answered too: the hard rules point at the contract, and the written steps send a reader to the one file with a re-check date. The panel is shown the rules, the skills, this proposal and the one script a skill names. The step in the PC's sync, the check of the operation list, the audit finding, `state/tool-operations.json` and the new cases are in the same pull request and are not shown to it, because it reads only the canon.
 
 ## What it does not change
 
 - No approval rule. The command and the written steps read and propose only. Their hard rules name `authority.never-publish-post-send`, say how a run keeps it, and say that the contract wins where the two differ.
-- How often he is asked. One run ends in one question, about one plan, after he has typed the command or a session is about to make something. It adds no schedule and no reminder.
+- How often he is asked. One run ends in one question, about one plan, after he has typed the command or a session is about to make something. It adds no schedule and no reminder. The 12 or 13 presses counted above belong to one piece of work with a client, and not to this command. Reading the chain reference again before 26 January 2027 is work for a session, and the nightly audit asks for it. The sync puts the copy on his computer by itself.
 - Cloud sessions on other repositories do not get `/compose` by name. The Claude Code documentation read on 27 December says that a user's own skills, agents and commands folders do not reach a cloud session and names a repository's `.claude` folder as the way. It says nothing about a user's own workflows folder there. They have the written steps through Control Center's `get_skill`. Sending the command to the other repositories is a separate step and needs Krish's yes.
 
 ## How to roll it back

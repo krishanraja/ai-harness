@@ -14,7 +14,7 @@ In Claude Code a guard sees every call a `/compose` helper makes and refuses all
 
 1. Set your coding tool to ask before each call to a connected tool, where it can.
 2. Read the list of calls allowed: `node scripts/compose-guard.mjs --list` in this skill's folder, or the list at the top of that file. A session that can reach neither calls no connected tool but Control Center's own reads.
-3. Make no other call to a connected tool, and let no helper make one.
+3. Make no other call to a connected tool before step 6, and let no helper make one at any time. Step 6 names the only others: the prices you read yourself, and the one ask you file.
 
 These steps hold no provider's price, flag or balance. Those stand in `references/compositions.md`, which has a re-check date.
 
@@ -126,4 +126,4 @@ The plan was put together from several chains and has not been checked as a whol
 
 ## Step 6. Bring it to Krish
 
-First read each price the plan left as not read, where the tool's live schema has a way to show a price and do nothing else. Show him the plan and its last check, with what could not be read. File the one ask as `tool-router`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
+You are the session that shows him the plan, so first read each price it left as not read. Both kinds of price read that rule 3 of `references/compositions.md` ("Price before anything is spent") names are yours here, and you follow that rule: a call that would spend unless one setting is right is made only with that setting, after you have found it in the tool's live schema. A price you still cannot read is unknown, and you say so. Show him the plan and its last check, with what could not be read. File the one ask as `tool-router`'s compose section says. A yes to the plan starts the free and reversible work and nothing else.
