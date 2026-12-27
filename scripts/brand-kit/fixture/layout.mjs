@@ -55,8 +55,8 @@ const book = {
     <div style="position:absolute;left:56px;top:128px;width:264px"><p>The step is ${k.spacing[0].value}, and the margin of a page is ${k.spacing[1].value}.</p></div>
     <div class="steps">${[1, 2, 3, 5, 7, 14, 24].map((n) => `<i style="height:${n * 8}px"></i>`).join('')}</div>
     <div class="list">${k.words.layout.map((t) => `<p>${k.esc(t)}</p>`).join('')}</div>`,
-  pictures: (k) => `<img class="sea" src="${k.pictures[0].url}" alt="${k.esc(k.pictures[0].alt)}"><div style="position:absolute;left:56px;top:616px;width:760px"><h1 style="font:400 34px/38px var(--font-headline);margin-bottom:12px">The creek</h1><p>${k.esc(k.words.pictures[0])}</p></div><div class="foot">6</div>`,
-  rules: (k) => `<div class="rules" style="top:56px"><div><h2>Do</h2>${k.words.do.map((t) => `<p>${k.esc(t)}</p>`).join('')}</div><div><h2>Never</h2>${k.words.never.map((t) => `<p>${k.esc(t)}</p>`).join('')}</div></div><div style="position:absolute;left:56px;bottom:40px;width:760px"><p>${k.esc(k.is)}</p></div><div class="foot">7</div>`,
+  pictures: (k) => `<img class="sea" src="${k.small(k.pictures[0].name)}" alt="${k.esc(k.pictures[0].alt)}"><div style="position:absolute;left:56px;top:616px;width:760px"><h1 style="font:400 34px/38px var(--font-headline);margin-bottom:12px">The creek</h1><p>${k.esc(k.words.pictures[0])}</p></div><div class="foot">6</div>`,
+  rules: (k) => `<div class="rules" style="top:56px"><div><h2>Do</h2>${k.words.do.map((t) => `<p>${k.esc(t)}</p>`).join('')}</div><div><h2>Never</h2>${k.words.never.map((t) => `<p>${k.esc(t)}</p>`).join('')}</div></div><div style="position:absolute;left:56px;bottom:40px;width:760px"><p>${k.esc(k.is)}</p>${k.asides.map((a) => `<p class="quiet">${a.name}: ${a.colours.map((c) => `${c.name.toLowerCase()} ${c.hex}`).join(', ')}. ${k.esc(a.where)}.</p>`).join('')}</div><div class="foot">7</div>`,
 }
 
 const slab = (k, w, h, body) => `<div style="position:absolute;inset:0;background:${k.hex('buoy')}"></div><div style="position:absolute;inset:0;background:${k.hex('ink')};clip-path:polygon(100% 0,100% 100%,0 100%)"></div>${body}`
@@ -84,4 +84,6 @@ const email = {
   signature: (k) => `<table role="presentation" cellpadding="0" cellspacing="0" style="font:400 16px/24px Actor,'Trebuchet MS',sans-serif;color:${k.hex('ink')}"><tr><td style="border-top:4px solid ${k.hex('buoy')};padding-top:12px">Your name<br><span style="color:${k.hex('slack')}">${k.name}</span></td></tr></table>`,
 }
 
-export default { page, css, book, art, slides, email }
+const small = (k) => ({ [k.pictures[0].name]: { width: 1120, on: k.hex('ink') } })
+
+export default { page, css, small, book, art, slides, email }

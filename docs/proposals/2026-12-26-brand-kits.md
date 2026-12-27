@@ -1,6 +1,6 @@
 # One builder for every brand's library and Claude design system
 
-Status: built and tested on an invented brand. No real brand has been made with it yet. Admitted when this change merges.
+Status: built and tested on an invented brand, then used for its first real one, mind/make. Admitted when this change merges.
 
 Ruling (Krish, 2026-12-26): every brand gets a refreshed Claude design system and one standard brand library in its venture folder.
 

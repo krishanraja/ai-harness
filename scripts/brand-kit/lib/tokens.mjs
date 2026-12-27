@@ -145,7 +145,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
     const tokens = listed.map((t) => ({ name: t.name, value: shown(t) }))
     const block = (sel, lines) => `${sel} {\n${lines.map((l) => `  ${l}`).join('\n')}\n}`
     // The type compiles this exact first line, dash included.
-    const out = [`/* ${title} \u2014 generated from tokens.json */`]
+    const out = [`/* ${title}: generated from tokens.json */`]
     const shadow = (lists.shadow?.tokens ?? []).map((t) => `${cssName(t.name)}: ${t.value};`)
     out.push(block(`:root, [data-theme="${first}"]`, [...tokens.map((t) => `${cssName(t.name)}: ${value(typeof t.value === 'string' ? t.value : t.value[first] ?? Object.values(t.value)[0])};`), ...shadow]))
     for (const { id } of themes.slice(1)) {

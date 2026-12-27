@@ -28,7 +28,26 @@ export async function drawing(from, sources) {
     }
     return clean(`<svg viewBox="${await sources.value(from.viewBox)}">${out}</svg>`)
   }
-  throw new Error('"from" must name an svg, markup, letters or shapes')
+  if (from.row) return row(from.row, sources)
+  throw new Error('"from" must name an svg, markup, letters, shapes or row')
+}
+
+/** Several of the brand's own drawings side by side, centred on one line, at the widths and the gap its own page sets. */
+async function row({ of, gap }, sources) {
+  const px = async (ref) => { const n = parseFloat(await sources.value(ref)); if (!(n > 0)) throw new Error('a row needs its widths and its gap in pixels'); return n }
+  const parts = [], ids = new Set()
+  for (const { from, width } of of) {
+    const svg = await drawing(from, sources), [x, y, w, h] = boxOf(svg), scale = (await px(width)) / w
+    for (const [, id] of svg.matchAll(/ id="([^"]+)"/g)) { if (ids.has(id)) throw new Error(`two drawings in the row both use the id "${id}"`); ids.add(id) }
+    parts.push({ x, y, w: w * scale, h: h * scale, scale, inside: svg.replace(/^<svg([^>]*)>|<\/svg>$/g, (_, at) => (at === undefined ? '</g>' : `<g${at.replace(/ (xmlns|viewBox)="[^"]*"/g, '')}>`)) })
+  }
+  const space = await px(gap), tall = Math.max(...parts.map((p) => p.h)), n = (v) => +v.toFixed(4)
+  let left = 0, out = ''
+  for (const p of parts) {
+    out += `<g transform="translate(${n(left - p.x * p.scale)} ${n((tall - p.h) / 2 - p.y * p.scale)}) scale(${+p.scale.toFixed(6)})">${p.inside}</g>`
+    left += p.w + space
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(left - space)} ${n(tall)}">${out}</svg>`
 }
 
 const KEBAB = { fillRule: 'fill-rule', clipRule: 'clip-rule', strokeWidth: 'stroke-width', strokeLinecap: 'stroke-linecap', strokeLinejoin: 'stroke-linejoin', strokeMiterlimit: 'stroke-miterlimit', stopColor: 'stop-color', clipPath: 'clip-path', fillOpacity: 'fill-opacity', strokeOpacity: 'stroke-opacity' }

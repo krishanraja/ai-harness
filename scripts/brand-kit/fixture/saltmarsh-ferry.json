@@ -54,6 +54,7 @@
       { "name": "deep", "usage": "Water in a drawing. Never a ground for the page." }
     ]
   },
+  "asides": [{ "name": "Regatta day", "where": "Only on the regatta poster", "colours": [{ "name": "Bunting", "usage": "The flags on the rope.", "value": { "css": "src/site.css", "scope": ".regatta", "var": "--bunting" } }] }],
   "jobs": { "ground": "fog", "text": "ink", "quiet text": "slack", "line": "tideline", "main action": "deck", "text on the main action": "on-deck", "warning": "distress" },
   "type": {
     "families": [

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { build, check, index, KIT } from './brand-kit/build.mjs'
 import { bytes, contrast, hex, parseColour } from './brand-kit/lib/colour.mjs'
 import { lengthOf, resolveVars, rulesOf, scopeOf } from './brand-kit/lib/css.mjs'
-import { outline, readFont, ruling } from './brand-kit/lib/font.mjs'
+import { outline, readFont, ruling, sameFamily } from './brand-kit/lib/font.mjs'
 import { drawing, variant } from './brand-kit/lib/mark.mjs'
 import { sizeOf } from './brand-kit/lib/picture.mjs'
 import { sha256 } from './brand-kit/lib/source.mjs'
@@ -44,6 +44,7 @@ test('fonts: the name comes from the file itself, in a TTF and in a WOFF2', ['fo
 const LIST = JSON.parse(readFileSync(join(HERE, '../skills/krish-design/references/fonts.json'), 'utf8'))
 test('fonts: every font Krish ruled out is caught, however it is spelled', LIST.banned.every((f) => ruling(f) === 'banned' && ruling(f.replace(/ /g, '')) === 'banned') && LIST.never.every((f) => ruling(f) === 'never'))
 test('fonts: the ones he only watches are allowed', LIST.watch.every((f) => ruling(f) === null), LIST.watch.filter((f) => ruling(f)))
+test('fonts: a cut named for its optical size is still that family, and another family is not', sameFamily('Newsreader 16pt 16pt', 'Newsreader') && !sameFamily('Newsreader 16pt', 'Newsreader Display') && !sameFamily('Suez One', 'Actor'))
 const word = outline(file('fonts/SuezOne-Regular.ttf'), 'Ferry')
 test('letters: outlines come from the font, kerned, and an unknown letter is refused', word.d.startsWith('M') && word.width > 0 && word.box[2] > word.box[0] && /has no/.test(throws(() => outline(file('fonts/SuezOne-Regular.ttf'), '\u4e00'))))
 const svgOf = (s) => drawing({ svg: 'x' }, { text: async () => s })
@@ -57,7 +58,13 @@ test('marks: a fade is one paint, kept as drawn or replaced whole', variant(fade
 test('marks: two paints are never flattened into one without saying so', /could hide its shape/.test(throws(() => variant(two, { '*': 'black' }, brand, 'T'))))
 test('marks: a paint the drawing does not have, or a colour the brand does not have, is refused', /no paint "#123456"/.test(throws(() => variant(two, { '#123456': 'black', '*': 'black' }, brand, 'T'))) && /names the colour/.test(throws(() => variant(two, { '#ff0000': 'rust' }, brand, 'T'))))
 for (const [what, s] of [['live text', '<text>Hi</text>'], ['a picture inside', '<image href="a.png"/>'], ['shapes worked out in code', '{list.map(draw)}']]) test(`marks: ${what} is refused`, await svgOf(`<svg viewBox="0 0 1 1">${s}</svg>`).then(() => false, () => true))
+const pair = (b) => ({ gap: 2, of: [{ from: { markup: 'a' }, width: 8 }, { from: { markup: b }, width: 8 }] }), art = { a: '<svg viewBox="0 0 4 4"><path fill="#111" d="M0 0H4V4Z"/></svg>', b: '<svg viewBox="2 0 8 4"><path fill="#222" d="M2 0H10V4Z"/></svg>', c: '<svg viewBox="0 0 4 4"><defs><linearGradient id="g"/></defs><path fill="url(#g)" d="M0 0H4V4Z"/></svg>' }
+const rowOf = (row) => drawing({ row }, { value: async (r) => art[r] ?? r })
+test('marks: two drawings stand in a row at the widths and the gap the page sets, centred', (await rowOf(pair('b'))) === '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 8"><g transform="translate(0 0) scale(2)"><g><path fill="#111" d="M0 0H4V4Z"/></g></g><g transform="translate(8 2) scale(1)"><g><path fill="#222" d="M2 0H10V4Z"/></g></g></svg>', await rowOf(pair('b')))
+test('marks: a row whose drawings share a fade id is refused, so neither wears the other\'s colours', await rowOf({ gap: 2, of: [{ from: { markup: 'c' }, width: 8 }, { from: { markup: 'c' }, width: 8 }] }).then(() => false, (e) => /both use the id "g"/.test(e.message)))
 test('pictures: size is read from the file', (() => { const p = sizeOf(file('public/share-card.png')), j = sizeOf(file('pictures/creek-at-slack-water.jpg')), i = sizeOf(file('public/favicon.ico')); return p.width === 1200 && p.height === 630 && j.width === 1800 && i.sizes.join() === '16,32,48' })())
+const vp8x = (flag) => { const b = Buffer.alloc(32); b.write('RIFF', 0); b.write('WEBPVP8X', 8); b[20] = flag; return sizeOf(b).alpha }
+test('pictures: a clear ground is noticed, so its copy for the web keeps it', vp8x(16) === true && vp8x(0) === false)
 
 // ---- the invented brand, in a repository of its own --------------------------------------------------------------------
 const work = mkdtempSync(join(tmpdir(), 'brand-kit-test-')), repo = join(work, 'repos/saltmarsh-ferry'), brandDir = join(work, 'brand')
@@ -86,6 +93,7 @@ try {
   test('kit: START HERE keeps its fixed order', (() => { const h = [...kit('00 START HERE.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]); return h.join('|') === 'What Saltmarsh Ferry is|Is this look live|Which file for which job|Colours and type in five lines|Never|What does not exist, and why|The Claude design system|Where this comes from|What is retired' })())
   test('kit: START HERE says what is missing and what was left out', kit('00 START HERE.md').includes('Music: the brand has no licensed music') && kit('00 START HERE.md').includes('Left out: The harbour postcard. Nobody knows who took it.'))
   test('kit: a rule the kit wrote is marked as such', manifest.rules.some((r) => r.setBy) && manifest.rules.some((r) => r.from === 'docs/brand.md'))
+  test('kit: a colour kept to one page is in the palette and the README, and never in the tokens', kit('colours/palette.txt').includes('Regatta day, kept apart') && kit('colours/palette.txt').includes('#8A2F5A') && !kit('colours/tokens.json').includes('8a2f5a'))
   test('kit: the night mark is fixed and drawn from the same shapes', kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('#e8eef0') && kit('logos/saltmarsh-ferry-flag-on-dark.svg').includes('M0 0H58L0 58Z'))
   test('system: the README has the eleven headings in order, and no title', [...read('system/project/README.md').matchAll(/^#+ (.+)$/gm)].map((m) => m[1]).join('|') === HEADINGS.join('|'))
   const uploads = JSON.parse(read('system/uploads.json'))

@@ -1,11 +1,11 @@
-// What a picture file is and how big it is, read from its own first bytes.
+// What a picture file is, how big it is and whether its ground can be clear (alpha), read from its own first bytes.
 export function sizeOf(b) {
   const tag = (at, n) => b.toString('latin1', at, at + n)
   if (tag(1, 3) === 'PNG') return { type: 'image/png', width: b.readUInt32BE(16), height: b.readUInt32BE(20), alpha: [4, 6].includes(b[25]) }
   if (tag(0, 3) === 'GIF') return { type: 'image/gif', width: b.readUInt16LE(6), height: b.readUInt16LE(8) }
   if (tag(8, 4) === 'WEBP') {
-    if (tag(12, 4) === 'VP8X') return { type: 'image/webp', width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 }
-    if (tag(12, 4) === 'VP8L') { const n = b.readUInt32LE(21); return { type: 'image/webp', width: (n & 16383) + 1, height: ((n >> 14) & 16383) + 1 } }
+    if (tag(12, 4) === 'VP8X') return { type: 'image/webp', width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1, alpha: Boolean(b[20] & 16) }
+    if (tag(12, 4) === 'VP8L') { const n = b.readUInt32LE(21); return { type: 'image/webp', width: (n & 16383) + 1, height: ((n >> 14) & 16383) + 1, alpha: Boolean((n >> 28) & 1) } }
     return { type: 'image/webp', width: b.readUInt16LE(26) & 16383, height: b.readUInt16LE(28) & 16383 }
   }
   if (b.readUInt32BE(0) === 0x00000100) {

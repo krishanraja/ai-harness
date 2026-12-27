@@ -67,7 +67,9 @@ export function readFont(bytes) {
 }
 
 const fold = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
-export const sameFamily = (a, b) => fold(a) === fold(b)
+/** A web cut of a font with an optical-size axis calls itself by the size it was cut from ("Newsreader 16pt 16pt"). */
+const uncut = (s) => String(s ?? '').replace(/(\s+\d+pt)+$/i, '')
+export const sameFamily = (a, b) => fold(uncut(a)) === fold(uncut(b))
 /** 'never', 'banned' or null for a family name, read from Krish's list (krish-design/references/fonts.json). */
 export function ruling(family) {
   const hit = (list) => list.some((f) => pattern(f).test(family) || pattern(f).test(family.replace(/([a-z])([A-Z])/g, '$1 $2')))
