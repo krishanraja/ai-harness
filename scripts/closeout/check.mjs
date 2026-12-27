@@ -25,7 +25,8 @@
  *       Next: <the single next action>
  *       North Star check (YYYY-MM-DD): holds.
  *
- *     and optionally `Changed: <the why, for "What changed recently">`. When
+ *     and optionally `Changed: <the why, for "What changed recently">`, a title
+ *     on the first line, and a reason after "holds". When
  *     the note reaches main, the `fold` job of the same check workflow runs
  *     this file with --fold, which writes it into NOW.md and deletes it. Two
  *     pull requests therefore never edit NOW.md at once, and never conflict
@@ -121,32 +122,48 @@ export function northStarCheck(text) {
 export const asOf = (text) => String(text || '').match(/^as_of:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1] ?? null
 
 const LABELS = ['Status', 'Changed', 'Next']
-const NOTE_CHECK = /^North Star check \((\d{4}-\d{2}-\d{2})\): (holds\.|recalibration proposed\.\s+\S.*)$/
+// Sessions keep writing a reason after "holds", and the note was then refused on main, after the merge. The reason is kept:
+// the fold writes the bare verdict on the North Star line and carries the reason in the status.
+// A reason after "holds" that asks for a recalibration would be filed as nothing to decide.
+const RECALIBRATE = /(?<!\bno )\brecalibration(?::| (?:is )?(?:proposed|needed|required|suggested|recommended)\b)|\b(?:propos|need|requir|suggest|recommend)\w* (?:an? |the )?recalibrat/i
+const NOTE_CHECK = /^North Star check \((\d{4}-\d{2}-\d{2})\): (?:holds(?:[.,;:](?:\s+(\S.*))?)?|recalibration proposed[.,;:]\s+(\S.*))$/
 
 /**
  * A closeout note, parsed: { date, status, changed, next, check, problems }.
  * Each label starts a line; its text runs on until the next label or a blank
- * line. Anything else in the note is a problem, so a note can only say what
- * the fold knows where to put.
+ * line. One title line at the top is allowed and left out, since the file's
+ * name says the same. Anything else in the note is a problem, so a note can
+ * only say what the fold knows where to put.
  */
 export function parseNote(path, text) {
   const date = path.match(NOTE)?.[1] ?? null
   const note = { path, date, status: null, changed: null, next: null, check: null, problems: [] }
   if (!date) { note.problems.push(`${path} is not named ${NOTES}/YYYY-MM-DD-<slug>.md (lowercase letters, digits and hyphens).`); return note }
-  let field = null
+  let field = null, reason = '', started = false
   for (const raw of String(text ?? '').split(/\r?\n/)) {
     const line = raw.trim()
     if (!line) { field = null; continue }
+    const title = !started && /^#\s+(?!(?:Status|Changed|Next):|North Star check)\S/.test(line)
+    started = true
+    if (title) continue
     const label = LABELS.find((l) => line.startsWith(`${l}:`))
     const check = line.match(NOTE_CHECK)
     if (label) { field = label.toLowerCase(); note[field] = line.slice(label.length + 1).trim() }
-    else if (check) { field = null; note.check = { date: check[1], text: line } }
+    else if (check) {
+      const [, on, holds, why] = check
+      if (note.check) note.problems.push(`${path} has two North Star check lines; keep one.`)
+      field = holds || why ? 'check' : null
+      reason = holds || ''
+      note.check = { date: on, text: `North Star check (${on}): ${why ? `recalibration proposed. ${why}` : 'holds.'}` }
+    } else if (field === 'check') { if (reason) reason += ` ${line}`; else note.check.text += ` ${line}` }
     else if (field) note[field] = `${note[field]} ${line}`.trim()
     else note.problems.push(`${path} has a line the fold cannot place: "${line.slice(0, 60)}". Use only Status:, Changed:, Next: and the North Star check line.`)
   }
   if (!note.status || note.status.length < 20) note.problems.push(`${path} needs "Status: <what is true now that this work changed>" (a sentence, not a word).`)
   if (!note.next || note.next.length < 5) note.problems.push(`${path} needs "Next: <the single next action>".`)
   if (!note.check) note.problems.push(`${path} needs one line "North Star check (${date}): holds." or "...: recalibration proposed. <why>".`)
+  if (RECALIBRATE.test(reason)) note.problems.push(`${path} says "holds" and then speaks of a recalibration being needed or proposed. To propose one, write "recalibration proposed. <why>"; otherwise leave those words out.`)
+  if (reason && note.status) note.status = `${note.status} On the North Star: ${reason}`
   if (/\u2014/.test(String(text))) note.problems.push(`${path} contains an em dash; NOW.md never does.`)
   return note
 }
