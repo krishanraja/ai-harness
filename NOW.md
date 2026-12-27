@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-14","week_target":12,"current":null,"current_as_of":"2026-12-21","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-14 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 0 from the taste ledger, 0 from the harness's own corrections seen so far), checked 2026-12-21. New ladder: 12 in the week of 4 January 2027, 0 by 15 February 2027. Measuring it is the first job.
 
+- The first code fix by internal-auditor's sealed fixer in this repository, pull request 460, passed the judge panel and was held by a test of ours that failed on every branch the fixer uses. That test now leaves out what GitHub says about the pull request it runs on. Every test file that no workflow names is now run on each pull request, so a test that arrives with a fix keeps counting after the merge. (2026-12-27)
 - **Release, surfaces and credentials.** Read the latest approved release from `state/skill-registry.yaml` and the surface table from `CURRENT.md`, not from this line; read `state/heartbeats.json` before trusting a sync. The two supervised Claude accounts need the one-time setup, Codex Cloud an environment refresh, and `claude-secondary-cloud` is unknown. The credential exposure opened 2026-09-12 is in approved remediation, not closed (`state/credential-exposure-2026-09-12.md`). (2026-11-15)
 - <!-- skill-review-state {"as_of":"2026-12-27","overdue":17,"total":35,"oldest":[{"name":"apify","days":76},{"name":"n8n-operator","days":76},{"name":"decision-ledger","days":75},{"name":"design-intelligence-search","days":75}]} --> **Skill review dates.** Written by `scripts/skill-reviews.mjs` from `state/skill-registry.yaml` on 2026-12-27: 17 of 35 skills are past their freshness SLA, led by `apify` (76 days), `n8n-operator` (76 days), `decision-ledger` (75 days), `design-intelligence-search` (75 days). A date moves only when a change to the skill carries Krish's ruling.
 
@@ -45,13 +46,13 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Give one cloud session that did not write these ruling lines the prompt in `docs/harness/ruling-check.md`, and check that its pull request changes only `state/ruling-attestations.jsonl` and holds none of his words.
+- Next (2026-12-27): Bring pull request 460 up to date with main once this has merged, and read whether it merges by itself.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`); both still undecided on 2026-12-23.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-26): holds.
+- North Star check (2026-12-27): holds.
 
 ## Read next
 
