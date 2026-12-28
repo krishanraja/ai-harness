@@ -54,9 +54,10 @@ export function look({ pieces }) {
     if ((sides.length || s.backgroundColor !== 'rgba(0, 0, 0, 0)') && !/underline/.test(s.textDecorationLine) && seen < least) bad.push(`${where}: its edge is ${seen.toFixed(2)} to 1 on the ground and needs ${least}`)
     const was = s.borderTopColor; el.focus({ focusVisible: true })
     const f = getComputedStyle(el), wrap = [...document.querySelectorAll(':focus-within')].filter((x) => el.closest('[data-piece]').contains(x) && x !== el.closest('[data-piece]')).map((x) => getComputedStyle(x)).find((x) => x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) > 0)
+    // A ring drawn inside a filled box stands on that box, not on the page.
     const ring = f.outlineStyle !== 'none' && parseFloat(f.outlineWidth) > 0 ? f : wrap
     // Some fields answer the keyboard with their own edge, which has to change and be seen.
-    if (!ring && f.borderTopColor !== was && parseFloat(f.borderTopWidth) > 0) { const r = ratio(over(f.borderTopColor, g), g); if (r < 3) bad.push(`${where}: its edge is ${r.toFixed(2)} to 1 when the keyboard reaches it and needs 3`) } else if (!ring) bad.push(`${where}: shows no ring when the keyboard reaches it`); else { const r = ratio(over(ring.outlineColor, g), g); if (r < 3) bad.push(`${where}: its keyboard ring is ${r.toFixed(2)} to 1 on the ground and needs 3`) }
+    if (!ring && f.borderTopColor !== was && parseFloat(f.borderTopWidth) > 0) { const r = ratio(over(f.borderTopColor, g), g); if (r < 3) bad.push(`${where}: its edge is ${r.toFixed(2)} to 1 when the keyboard reaches it and needs 3`) } else if (!ring) bad.push(`${where}: shows no ring when the keyboard reaches it`); else { const on = ring === f && parseFloat(f.outlineOffset) <= -parseFloat(f.outlineWidth) ? ground(el) ?? g : g, r = ratio(over(ring.outlineColor, on), on); if (r < 3) bad.push(`${where}: its keyboard ring is ${r.toFixed(2)} to 1 on the ground and needs 3`) }
     el.blur()
   }
   return { height: Math.ceil(document.body.getBoundingClientRect().bottom + scrollY), wide: document.documentElement.scrollWidth, bad: [...new Set(bad)] }

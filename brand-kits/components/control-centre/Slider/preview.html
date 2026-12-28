@@ -1,0 +1,8 @@
+<!-- @dsCard group="Actions" height=251 subtitle="A share or an amount, with its figure always in view" -->
+<div id="root" class="cc-root"></div>
+<script>
+const h = React.createElement, C = window.ControlCentre, { useState } = React, no = (e) => e.preventDefault();
+const part = (theme, ...c) => h("div", { "data-theme": theme, className: "part" }, ...c), both = (f) => h("div", { className: "two" }, ["black", "paper"].map((t) => h(React.Fragment, { key: t }, part(t, f(t))))), stack = (...c) => h("div", { className: "cc-stack" }, ...c), line = (...c) => h("div", { className: "line" }, ...c), say = (t) => h("p", { className: "cc-label cc-quiet" }, t);
+const Shares = () => { const [a, A] = useState(60), [b, B] = useState(25); return stack(h(C.Slider, { label: "Good news", value: a, onChange: A, hint: "The share of the week’s posts." }), h(C.Slider, { label: "Guests", value: b, onChange: B })); };
+ReactDOM.createRoot(document.getElementById("root")).render(both(() => h(Shares)));
+</script>
