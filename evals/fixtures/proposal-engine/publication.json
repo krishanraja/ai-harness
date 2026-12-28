@@ -1,0 +1,215 @@
+{
+  "venture": "publication",
+  "brand": "The Field Letter",
+  "recipient": "Aster Tools",
+  "theme": "crimson",
+  "mode": "example",
+  "type": "sponsorship",
+  "title": "A field guide for first-time operators",
+  "decision": "Sponsor the guide and measure qualified interest",
+  "next": "Choose a topic and name the person who will review the sponsor message.",
+  "sections": [
+    {
+      "title": "Reach readers while they make a buying decision",
+      "exhibit": "Editorial premise",
+      "implication": "Put one relevant invitation beside the checklist. Keep the editorial verdict independent.",
+      "refs": [
+        "s1.1",
+        "s1.2",
+        "s1.3"
+      ],
+      "gaps": []
+    },
+    {
+      "title": "Judge the placement by opt-in responses",
+      "exhibit": "Reporting plan",
+      "implication": "Review the results before booking a repeat placement. No audience volume is guaranteed.",
+      "refs": [
+        "s2.1",
+        "s2.2",
+        "s2.3"
+      ],
+      "gaps": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "s1.1",
+      "venture": "publication",
+      "claim": "Reader need",
+      "text": "New operators are comparing ways to manage their first supplier relationships.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.2",
+      "venture": "publication",
+      "claim": "Useful format",
+      "text": "A buying checklist gives readers a practical way to compare tools.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.3",
+      "venture": "publication",
+      "claim": "Sponsor role",
+      "text": "A clearly labelled note invites interested readers to request a walkthrough.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.1",
+      "venture": "publication",
+      "claim": "Before",
+      "text": "Agree a dedicated destination and define a qualified response together.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.2",
+      "venture": "publication",
+      "claim": "During",
+      "text": "Use a tagged link and keep newsletter subscribers private.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.3",
+      "venture": "publication",
+      "claim": "After",
+      "text": "Compare clicks with qualified enquiries reported by the sponsor.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "o0",
+      "venture": "publication",
+      "claim": "Placement",
+      "text": "A labelled sponsor note and a click report.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o0",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p0",
+      "venture": "publication",
+      "claim": "Placement terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p0",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 950
+    },
+    {
+      "id": "o1",
+      "venture": "publication",
+      "claim": "Guide partner",
+      "text": "Add a dedicated checklist placement and a joint review.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p1",
+      "venture": "publication",
+      "claim": "Guide partner terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p1",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 2100
+    },
+    {
+      "id": "o2",
+      "venture": "publication",
+      "claim": "Series",
+      "text": "Add follow-up placements and a comparison of response quality.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p2",
+      "venture": "publication",
+      "claim": "Series terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p2",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 3900
+    }
+  ],
+  "options": [
+    {
+      "label": "Placement",
+      "scope": "o0",
+      "price": "p0",
+      "cost": 400
+    },
+    {
+      "label": "Guide partner",
+      "scope": "o1",
+      "price": "p1",
+      "cost": 950
+    },
+    {
+      "label": "Series",
+      "scope": "o2",
+      "price": "p2",
+      "cost": 1900
+    }
+  ],
+  "currency": "GBP",
+  "internal": {
+    "qualification": "Pursue",
+    "rationale": "Good subject fit",
+    "risk": "Pressure for editorial control",
+    "trade": "Offer an extra review",
+    "walkAway": "No reader list access",
+    "owner": "Editor",
+    "test": "Test landing page before booking"
+  },
+  "recommended": "Guide partner"
+}

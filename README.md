@@ -106,3 +106,13 @@ For an existing installation, [plan against the last complete deployment record]
 After validation passes on `main`, [automatic release](.github/workflows/harness-auto-release.yml) compares `skills/` and `contract/templates/canon-block.md` with the last release. Changes there trigger a [repeat build, installer test, immutable publication and registration](.github/workflows/release.yml). An approved release becomes eligible for automatic installation on the PCs. Review this effect before merging.
 
 Check [the release and each client separately](docs/harness/MACHINE-JOB.md#after-a-release). A skill archive excludes the repository adapter and helper scripts. Cloud uploads remain supervised. See the [cross-client design](architecture/CROSS_CLIENT_RELEASE_SYSTEM.md) for the full approval and rollback process.
+
+## Proposal and presentation production
+
+For a client, partner or investor use [proposal-engine](skills/proposal-engine/SKILL.md). For a standalone executive exhibit, deck or outline use [strategy-decks](skills/strategy-decks/SKILL.md). Both use Strategist for the argument. Keep working data and recipient drafts outside the repository. The three fictional briefs live in evals/fixtures/proposal-engine, outside the installed skills.
+
+With [the pinned dependency](skills/strategy-decks/UPSTREAM.md), a Strategist checkout after npm ci and LibreOffice on PATH, run the offline acceptance suite from this directory.
+
+    python -B scripts/test-proposal-packs.py /path/strategist /path/hire-your-mck
+
+It rebuilds every example, reopens the Office files, compares chart data with the brief and workbook, checks the PDF text and page counts, and verifies that private walk-away conditions stayed private. The authored trigger and behaviour suites are separate from this automated check.

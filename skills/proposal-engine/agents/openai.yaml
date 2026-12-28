@@ -1,0 +1,6 @@
+interface:
+  display_name: "Proposal Engine"
+  short_description: "Build a sourced commercial proposal for a venture"
+  default_prompt: "Use $proposal-engine to build a sourced commercial proposal for a venture."
+policy:
+  allow_implicit_invocation: false

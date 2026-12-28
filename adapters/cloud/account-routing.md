@@ -13,6 +13,7 @@ Before making or delivering anything (a film, a page, a deck, an audio piece, a 
 
 Use the narrowest owner:
 - Research: evidence-research. Final decisions: decision-ledger. A council read, when I ask for the council or name one of its seats, or when the strategist convenes it as my weekly board or on a U5: council.
+- Commercial proposals, partnerships and RFPs use proposal-engine with a strategist brief. Executive decks, exhibits and ghost decks use strategy-decks. Keep sources and negotiation details private.
 - A venture's strategy argument and its test (positioning, a value proposition, an offer or price, an MVP or idea to qualify, a stalled number), small or large: the strategist repository. Attach krishanraja/strategist and follow its AGENTS.md: `npx tsx src/cli.ts route "<the job>"` names the methods, and every MVP passes its `qualify check` before a week of build. When the job needs new ideas, its router calls insight-desk first. It proposes and judges; strategy-brief still plans the session, and the producers below write and design. A design-only or copy-only job goes straight to its producer.
 - Commercial Mindmake: mindmake. OS, fleet, Supabase and live state: mindmake-os.
 - Prospecting and growth for a product: its growth engine's repository, read with get_venture_state (growth-mindmake for Mindmake, growth-makeyourmindup for makeyourmindup); the product repositories build the product only.
