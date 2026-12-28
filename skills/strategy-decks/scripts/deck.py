@@ -1,6 +1,7 @@
 """Compile a validated public brief or standalone upstream specification."""
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -12,31 +13,29 @@ PIN = "a246c09152489aaa2f24324f9332f97f16692600"
 
 
 def load_renderer(repo, root):
-    # Read committed blobs alone, never the working tree or generated plugin.
-    paths = subprocess.check_output(
-        [
-            "git",
-            "-C",
-            repo,
-            "ls-tree",
-            "-r",
-            "--name-only",
-            PIN,
-            "renderer",
-            "templates/themes.json",
-            "tools/spec/check.py",
-            "docs/spec/storyline.schema.json",
-        ],
-        text=True,
-    )
-    for name in paths.splitlines():
-        if name.startswith("renderer/examples/"):
-            continue
-        target = root / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(
-            subprocess.check_output(["git", "-C", repo, "show", PIN + ":" + name])
+    # Enforce the reviewed import boundary before loading any upstream module.
+    manifest = Path(__file__).with_name("renderer-files.json")
+    for name, checksum in json.loads(manifest.read_text(encoding="utf-8")).items():
+        target = (root / name).resolve()
+        if not target.is_relative_to(root.resolve()):
+            raise ValueError("Unsafe renderer path")
+        data = subprocess.check_output(
+            [
+                "git",
+                "--no-replace-objects",
+                "-C",
+                repo,
+                "cat-file",
+                "blob",
+                PIN + ":" + name,
+            ]
         )
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError("Unreviewed renderer file: " + name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    if "renderer" in sys.modules:
+        raise RuntimeError("Run each build in a fresh interpreter")
     sys.path.insert(0, str(root))
 
 
@@ -164,7 +163,7 @@ def proposal(b):
             )
         )
     else:
-        slides[-1]["footnotes"].append("Terms outstanding. "+b["next"])
+        slides[-1]["footnotes"].append("Terms outstanding. " + b["next"])
     return dict(
         meta=dict(
             title=b["title"],
@@ -241,7 +240,11 @@ def render(spec, output, evidence=()):
     for ws in wb:
         for row in ws:
             for c in row:
-                if c.data_type == "f" and ws.title != "Calculations":
+                if c.data_type == "f" and not (
+                    ws.title == "Calculations"
+                    and c.column == 3
+                    and re.fullmatch(r"=[C0-9+*/^(). -]+", c.value)
+                ):
                     c.data_type = "s"
                 if c.hyperlink and not re.match(
                     r"^(https?://|#)", c.hyperlink.target or ""
@@ -256,13 +259,21 @@ def main():
     parser.add_argument("spec", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    import jsonschema  # Fail closed if the upstream checker would skip schema validation
+
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         load_renderer(args.repo, root)
-        subprocess.run(
-            [sys.executable, root / "tools/spec/check.py", args.spec], check=True
-        )
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        schema = json.loads(
+            (root / "docs/spec/storyline.schema.json").read_text(encoding="utf-8")
+        )
+        jsonschema.Draft202012Validator(schema).validate(spec)
+        snapshot = root / "input.json"
+        snapshot.write_text(json.dumps(spec), encoding="utf-8")
+        subprocess.run(
+            [sys.executable, root / "tools/spec/check.py", snapshot], check=True
+        )
         args.output.mkdir(parents=True, exist_ok=False)
         render(spec, args.output)
 

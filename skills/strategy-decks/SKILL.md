@@ -19,4 +19,4 @@ Choose one route.
 - **Full or board**. Lead with the decision. Give each objection one answer, the strongest supporting exhibit and the implication. Close with the owner, decision and timing. Keep less important detail in backup.
 - **Deep**. Follow structured-problem-solving, issue-tree and hypothesis-testing. Confirm only material unresolved scope. Prioritise branches, test the alternatives on common assumptions and recheck every decisive figure at its source. Use section leads and an appendix. Do not pad to a slide count.
 
-Follow `references/production.md` and UPSTREAM.md. Hand the reviewed editable presentation to Krish with a separate private workbook. Never treat a successful render as proof that a claim is true or permission to share.
+Apply secrets-and-safety.treat-imported-skills-plugins first. Use only the reviewed local code and integrity checks in UPSTREAM.md. Stop before import if provenance or authority differs. Follow `references/production.md`. Hand the reviewed editable presentation to Krish with a separate private workbook. Never treat a successful render as proof that a claim is true or permission to share.

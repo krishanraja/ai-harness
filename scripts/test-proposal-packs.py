@@ -1,10 +1,12 @@
 """End-to-end offline acceptance. Pass a Strategist checkout and the pinned upstream checkout."""
 
 import json
+import runpy
 import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from docx import Document
@@ -73,6 +75,15 @@ def check(pack, brief):
 if __name__ == "__main__":
     strategist, repo = map(Path, sys.argv[1:3])
     with TemporaryDirectory() as tmp:
+        deck = runpy.run_path(str(ROOT.parent / "strategy-decks/scripts/deck.py"))
+        with patch("subprocess.check_output", return_value=b"unreviewed blob"):
+            try:
+                deck["load_renderer"](repo, Path(tmp) / "untrusted")
+            except ValueError as exc:
+                assert "Unreviewed renderer file" in str(exc)
+            else:
+                raise AssertionError("Unexpected renderer bytes were accepted")
+        assert "renderer" not in sys.modules
         for path in sorted((ROOT / "examples").glob("*.json")):
             out = Path(tmp) / path.stem
             subprocess.run(

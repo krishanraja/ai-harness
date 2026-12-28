@@ -1444,7 +1444,7 @@ contract_rules:
     status: live
   - id: collision-rules.krishanraja-strategist-builds-a
     file: contract/skill-routing-contract.md
-    text_sha: "a4922f91f22c"
+    text_sha: "8bfef962b5f1"
     first_seen: "2026-11-28"
     source:
       kind: proposal
@@ -4738,7 +4738,7 @@ skill_sections:
   - id: strategy-decks.select-the-exhibit-workflow
     file: skills/strategy-decks/SKILL.md
     heading: "Select the exhibit workflow"
-    text_sha: "d46fdaa9c085"
+    text_sha: "b077bd6338f3"
     first_seen: "2026-12-28"
     source:
       kind: proposal
