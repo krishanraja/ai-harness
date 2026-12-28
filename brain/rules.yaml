@@ -1444,14 +1444,13 @@ contract_rules:
     status: live
   - id: collision-rules.strategy-and-artifact-handoffs
     file: contract/skill-routing-contract.md
-    text_sha: "660c892026e4"
+    text_sha: "5858ac9f27ef"
     first_seen: "2026-12-28"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
-    supersedes: [collision-rules.krishanraja-strategist-builds-a]
   - id: collision-rules.krishanraja-strategist-builds-a
     file: contract/skill-routing-contract.md
     text_sha: "40a5686c99a8"
@@ -4630,17 +4629,17 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.agents-openai-yaml
     file: skills/proposal-engine/agents/openai.yaml
     heading: "agents/openai.yaml"
-    text_sha: "357f987d9338"
+    text_sha: "c6eca7f48935"
     first_seen: "2026-12-28"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.references-commercial-rules-md
     file: skills/proposal-engine/references/commercial-rules.md
@@ -4650,7 +4649,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.references-production-md
     file: skills/proposal-engine/references/production.md
@@ -4660,7 +4659,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.references-venture-resolution-md
     file: skills/proposal-engine/references/venture-resolution.md
@@ -4670,7 +4669,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.scripts-pack-py
     file: skills/proposal-engine/scripts/pack.py
@@ -4680,7 +4679,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-business-case-md
     file: skills/proposal-engine/templates/business-case.md
@@ -4690,7 +4689,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-consulting-md
     file: skills/proposal-engine/templates/consulting.md
@@ -4700,7 +4699,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-enterprise-md
     file: skills/proposal-engine/templates/enterprise.md
@@ -4710,7 +4709,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-investment-md
     file: skills/proposal-engine/templates/investment.md
@@ -4720,7 +4719,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-partnership-md
     file: skills/proposal-engine/templates/partnership.md
@@ -4730,7 +4729,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-pilot-md
     file: skills/proposal-engine/templates/pilot.md
@@ -4740,7 +4739,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-retainer-md
     file: skills/proposal-engine/templates/retainer.md
@@ -4750,7 +4749,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-rfp-md
     file: skills/proposal-engine/templates/rfp.md
@@ -4760,7 +4759,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-services-md
     file: skills/proposal-engine/templates/services.md
@@ -4770,7 +4769,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: proposal-engine.templates-sponsorship-md
     file: skills/proposal-engine/templates/sponsorship.md
@@ -4780,7 +4779,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-brief.scale-the-brief
     file: skills/strategy-brief/SKILL.md
@@ -4897,7 +4896,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.third-party-notices-md
     file: skills/strategy-decks/THIRD_PARTY_NOTICES.md
@@ -4907,7 +4906,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.upstream-md
     file: skills/strategy-decks/UPSTREAM.md
@@ -4917,17 +4916,17 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.agents-openai-yaml
     file: skills/strategy-decks/agents/openai.yaml
     heading: "agents/openai.yaml"
-    text_sha: "7bfd7167df19"
+    text_sha: "8d3cedc14f1d"
     first_seen: "2026-12-28"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.references-production-md
     file: skills/strategy-decks/references/production.md
@@ -4937,7 +4936,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.requirements-txt
     file: skills/strategy-decks/requirements.txt
@@ -4947,7 +4946,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.scripts-deck-py
     file: skills/strategy-decks/scripts/deck.py
@@ -4957,7 +4956,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: strategy-decks.scripts-renderer-files-json
     file: skills/strategy-decks/scripts/renderer-files.json
@@ -4967,7 +4966,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
-      sha256: "50E32FCA11C2637BA7AE871D7D678A8A8A92C7A8F8606238FD0BBF5371266FCA"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
   - id: take-the-brief.exclusion-gate
     file: skills/take-the-brief/SKILL.md

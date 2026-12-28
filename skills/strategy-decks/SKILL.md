@@ -1,6 +1,6 @@
 ---
 name: strategy-decks
-description: "Use for a board pack, strategy presentation, single executive exhibit, evidence workbook, editable PowerPoint, ghost deck or restyling approved analysis. Use proposal-engine first when constructing a commercial offer. Excludes unrelated image design, internal decisions without slides and writing new terms."
+description: "Only on explicit invocation or a named Strategist handoff after a matching request. Use for a board pack, strategy presentation, single executive exhibit, evidence workbook, editable PowerPoint, ghost deck or restyling approved analysis. Use proposal-engine first when constructing a commercial offer. Excludes unrelated image design, internal decisions without slides and writing new terms."
 ---
 
 # Strategy Decks

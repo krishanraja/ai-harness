@@ -1,6 +1,6 @@
 ---
 name: proposal-engine
-description: "Use when asked to prepare, revise or pressure-test a commercial proposal, partnership, sponsorship package, pilot offer, enterprise pitch, RFP response, investment proposal or internal business case for any venture. Owns the recipient pack and negotiation brief. For a board presentation without an offer use strategy-decks. For pricing advice alone use Strategist. Excludes Control Center engine proposals, legal execution, publishing, sending and recording a sale."
+description: "Only on explicit invocation or a named Strategist handoff after a matching request. Use when asked to prepare, revise or pressure-test a commercial proposal, partnership, sponsorship package, pilot offer, enterprise pitch, RFP response, investment proposal or internal business case for any venture. Owns the recipient pack and negotiation brief. For a board presentation without an offer use strategy-decks. For pricing advice alone use Strategist. Excludes Control Center engine proposals, legal execution, publishing, sending and recording a sale."
 ---
 
 # Proposal Engine

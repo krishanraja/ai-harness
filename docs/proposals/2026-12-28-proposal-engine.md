@@ -14,4 +14,4 @@ For the harness this serves the job of selling without repeated corrections. A p
 
 ## Trigger boundaries
 
-The approved natural-language request route requires catalogue discovery. Both producers are first-party curated skills. Each requires an explicit output request within the named route. The generic marketplace rule remains in force. Test data belongs under evals/fixtures, outside the installed packages. No fixture fee is a commercial fact.
+Strategist routes the natural-language request. The harness explicitly loads the named producer, even where implicit client discovery is disabled. Both producers are first-party curated skills. Each requires an explicit output request within the named route. The generic marketplace rule remains in force. Test data belongs under evals/fixtures, outside the installed packages. No fixture fee is a commercial fact.
