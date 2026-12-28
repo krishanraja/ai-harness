@@ -26,9 +26,24 @@ The miner had two faults that nobody had seen, because it was stopped. It read e
 
 No approval rule changes. The miner's route and its limits stay as they are.
 
+## How each store was read
+
+Read on 28 December 2026, against the shared Supabase database and the private archive. No size is given, because this repository is public. Anyone with access can run each check again.
+
+| Store | Check | Result |
+|---|---|---|
+| `judge_verdicts` | `select max(occurred_at)::date, min(occurred_at) filter (where occurred_at > '2026-09-09')::date, count(distinct occurred_at::date) filter (where occurred_at >= '2026-12-14') from judge_verdicts` | 28 December, 24 September, 15 of 15 days |
+| `panel_runs` | the same with `started_at`, and `select distinct gate, subject_table from panel_runs where started_at >= '2026-12-14'` | the same dates and days; `idea`, `content_ideas` |
+| `taste-ledger` | `select max(decided_at)::date from mindmake_studio_learning_proposals`, beside the rows with `status = 'proposed'` | the last answer was on 24 November, and proposals wait |
+| `feedback-cues` | `select count(*) from feedback_cues where used_in is not null and used_in::text not in ('[]', '{}', 'null')` | none |
+| `harness-event-inbox` | the newest inbox row beside the newest row of `state/observations/` | both current to 28 December |
+| `session-archive` | `node scripts/sort-archive.mjs --archive <checkout> --since 2026-10-23 --out <private file>` | 9 captures, 1,626 transcripts, none with a missing piece |
+
 ## Which part of the North Star it moves
 
 The number is how often Krish gives the same correction twice in a week. It has had no reading since the miner stopped. This makes the miner safe to start again, which the reading needs. It has not moved the number.
+
+It serves the system's own work of learning from him, and no venture directly.
 
 ## Not done here
 

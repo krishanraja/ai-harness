@@ -65,7 +65,7 @@ function wantedLines(bytes) {
 
 /** Likely corrections in the captures filed on or after `since`, from turns sent on or after it. */
 export function sortArchive({ archive, since, registry, docs }) {
-  const counts = { captures: 0, transcripts: 0, unread: 0, turns: 0, dropped: {} }
+  const counts = { captures: 0, transcripts: 0, unread: 0, turns: 0, long: 0, other: 0, dropped: {} }
   const found = new Map()
   const pieces = new Map()
   const read = (name, bytes, parse) => {
@@ -76,7 +76,10 @@ export function sortArchive({ archive, since, registry, docs }) {
       if (t.role !== 'user' || !t.at || t.at.slice(0, 10) < since) continue
       const id = t.source_event_id || `${t.session}|${t.at}`
       if (found.has(id)) continue
-      found.set(id, t.text.length <= MAX_TURN && scoreTurn(t.text).score >= 3 ? t : null)
+      const long = t.text.length > MAX_TURN
+      const likely = !long && scoreTurn(t.text).score >= 3
+      if (!likely) counts[long ? 'long' : 'other']++
+      found.set(id, likely ? t : null)
     }
   }
   for (const [root, parse] of Object.entries(SOURCES)) {
@@ -112,6 +115,7 @@ export function render({ counts, list }, since) {
     `Captures read: ${counts.captures}, holding ${counts.transcripts} transcripts. Transcripts with a missing piece, not read: ${counts.unread}.`,
     `Turns left out unread: ${dropped}.`,
     `Turns sent in work sessions since ${since}: ${counts.turns}. Likely corrections among them: ${list.length}.`,
+    `Not listed: ${counts.other} that do not read like a correction, ${counts.long} longer than ${MAX_TURN} characters.`,
   ].join('\n')
 }
 

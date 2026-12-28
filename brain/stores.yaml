@@ -178,6 +178,7 @@ stores:
     disposition: feed
     owner: claude-archive
     first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
     holds: Whole AI chat and coding sessions from every tool he uses.
     sorted_by: scripts/sort-archive.mjs, for Claude Code and Codex on his computer. Nothing sorts the chat exports.
     turns_into: Redacted lessons in state/observations/, sent one at a time by a session that read the list.
@@ -192,6 +193,7 @@ stores:
     disposition: feed
     owner: control-center
     first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
     holds: Lessons that sessions record as they happen, through record_harness_observation.
     sorted_by: scripts/import-harness-events.mjs, then the weekly brief.
     turns_into: Rows in state/observations/, then change requests to the skills and contracts.
@@ -334,13 +336,17 @@ stores:
     disposition: retire
     rows: 2
     retired_at: 2026-09-09
+    retired_covers: rows written before 2026-09-09, see reused_by_another_system
     retirement_evidence: >
       Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
     reused_by_another_system: >
-      Read 2026-12-28: the table of this name is in daily use again, by the
-      operating system's own judge panels, and Control Center reads it. What was
-      retired above is the old rows. The live table is not this repository's, and
-      nothing here may treat it as dead.
+      This closes the retirement above for the table and leaves it standing for
+      the old rows only. Read 2026-12-28 with the query in
+      docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each
+      store was read": the table of this name has had new rows on every day since
+      14 December, the first after the retirement on 2026-09-24. They judge
+      content ideas. The table is not this repository's, and nothing here may
+      treat it as dead.
     action: >
       A judge concept existed here before this one and ran twice. Read the two
       rows before trusting the new panel, because whatever stopped that one is
@@ -351,13 +357,17 @@ stores:
     disposition: retire
     rows: 1
     retired_at: 2026-09-09
+    retired_covers: rows written before 2026-09-09, see reused_by_another_system
     retirement_evidence: >
       Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
     reused_by_another_system: >
-      Read 2026-12-28: the table of this name is in daily use again, by the
-      operating system's own judge panels, and Control Center reads it. What was
-      retired above is the old rows. The live table is not this repository's, and
-      nothing here may treat it as dead.
+      This closes the retirement above for the table and leaves it standing for
+      the old rows only. Read 2026-12-28 with the query in
+      docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each
+      store was read": the table of this name has had new rows on every day since
+      14 December, the first after the retirement on 2026-09-24. They judge
+      content ideas. The table is not this repository's, and nothing here may
+      treat it as dead.
     action: See judge_verdicts. One run, then nothing.
 
   - id: memory
@@ -440,7 +450,11 @@ stores:
     disposition: reference
     owner: taste-engine
     first_seen: "2026-12-28"
-    holds: What Krish saves, rejects and says about form, and the rules proposed from it.
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: >
+      How things should look and sound: what Krish saves, rejects and says about
+      form, and the rules proposed from it. What a piece should be about goes to
+      feedback-cues.
     sorted_by: taste-engine's daily and weekly jobs.
     turns_into: Rules he approves, served by get_approved_taste.
     stuck_when: Proposals wait and he has answered none for 14 days.
@@ -453,7 +467,11 @@ stores:
     disposition: reference
     owner: taste-engine
     first_seen: "2026-12-28"
-    holds: His words about a subject, each marked with what it is for, such as a future piece or a brief.
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: >
+      What to make: his words about a subject, each marked with what it is for,
+      such as a future piece or a brief. Never a rule about form, which goes to
+      taste-ledger.
     sorted_by: taste-engine files them. content-engine's Sunday gather is meant to read them.
     turns_into: Ideas and briefs for pieces.
     stuck_when: No cue has been marked as used for 28 days.

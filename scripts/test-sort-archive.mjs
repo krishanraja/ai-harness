@@ -67,7 +67,7 @@ try {
   assert.match(run(out).stdout, /Nothing was measured/, 'An empty archive is never a zero')
   const split = Buffer.from(lines([claude('No, stop. The pieces were joined.', work)]).join('\n'))
   file('claude-code-transcripts/pc/2026-12-21/a.zip', [
-    ['p/work.jsonl', lines([claude(said, work), claude('Old one, do not list it.', work, { timestamp: '2026-11-01T10:00:00Z' }), claude('thanks', work)]).join('\n')],
+    ['p/work.jsonl', lines([claude(said, work), claude('Old one, do not list it.', work, { timestamp: '2026-11-01T10:00:00Z' }), claude('thanks', work), claude(`No, that is wrong. ${'x'.repeat(2500)}`, work)]).join('\n')],
     ['p/private.jsonl', lines([claude('No, PRIVATE, never do that.', secret)]).join('\n')],
     ['p/big.jsonl.part-000-of-002', split.subarray(0, 90)]])
   file('claude-code-transcripts/pc/2026-12-21/b.zip', [['p/big.jsonl.part-001-of-002', split.subarray(90)], ['p/lost.jsonl.part-000-of-002', 'x']])
@@ -77,7 +77,8 @@ try {
   assert.doesNotMatch(done.stdout, /asking me|PRIVATE/, 'Only counts are printed')
   assert.match(done.stdout, /missing piece, not read: 1\./)
   assert.match(done.stdout, /personal 1/)
-  assert.match(done.stdout, /: 3\. Likely corrections among them: 2\./, 'The same turn in two captures counts once')
+  assert.match(done.stdout, /: 4\. Likely corrections among them: 2\./, 'The same turn in two captures counts once')
+  assert.match(done.stdout, /Not listed: 1 that do not read like a correction, 1 longer/, 'Every turn left off the list is counted')
   const list = readFileSync(out, 'utf8')
   assert.match(list, /asking me first/); assert.match(list, /pieces were joined/); assert.doesNotMatch(list, /PRIVATE|Old one/)
   const inside = run(join(HARNESS, 'sort-archive-test-output.txt'))

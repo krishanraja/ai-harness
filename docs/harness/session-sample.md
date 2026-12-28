@@ -61,7 +61,7 @@ The weekly count sees cloud sessions only. Claude Code and Codex sessions on his
 node scripts/sort-archive.mjs --archive <claude-archive checkout> --since 2026-12-21 --out <private file>
 ```
 
-It reads the captures filed on or after the date, keeps work sessions only, skips prompts that a tool wrote, and prints counts. The list of likely corrections goes to the private file, redacted, each beside the three closest records in the ledger. A session reads the list. It sends a lesson that no record holds with `record_harness_observation`, in its own words and under step 5 of the prompt below, and then deletes the file. A preference about voice or design goes to `report_to_taste_engine` instead. No job runs this on a schedule yet.
+It reads the captures filed on or after the date, keeps work sessions only, skips prompts that a tool wrote, and prints counts. The list of likely corrections goes to the private file, redacted, each beside the three closest records in the ledger. A session reads the list. It sends a lesson that no record holds with `record_harness_observation`, in its own words and under step 5 of the prompt below, and then deletes the file. A lesson that holds for one venture only says which one, so it is never read as a rule for the others. A preference about voice or design goes to `report_to_taste_engine` instead. No job runs this on a schedule yet.
 
 The rule for what may be read is `scripts/lib/session-scope.mjs`, and the session miner on his computer uses it too. A folder decides: a transcript with one turn in a private project is dropped whole, and a folder that no work repository is named after is left unread.
 
