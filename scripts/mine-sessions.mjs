@@ -8,7 +8,8 @@
  * week (scripts/Invoke-SessionMiner.ps1); it can also run in a cloud scheduled
  * task over exported cloud sessions. It:
  *
- *   1. reads new lines using a private cursor; cloud progress also has opaque GitHub receipts;
+ *   1. reads new lines using a private cursor; cloud progress also has opaque GitHub receipts.
+ *      On his PC it reads work sessions only (scripts/lib/session-scope.mjs);
  *   2. picks a few excerpts deterministically: Krish correcting, preferring,
  *      repeating himself, or naming a skill that should have fired;
  *   3. redacts each excerpt (scripts/lib/redact.mjs) BEFORE any model sees it;
@@ -48,6 +49,8 @@ import { observationId } from './import-harness-events.mjs'
 import { eventReceipt, ledgerRows, missingReceipts, monthFile, receiptMap, uniqueEvents } from './lib/miner-receipts.mjs'
 import { evidenceJson } from './lib/evidence-json.mjs'
 import { legacyGap, localProgress, positions, prefixes } from './lib/miner-source.mjs'
+import { loadRegistry } from './lib/session-sample.mjs'
+import { workTurns } from './lib/session-scope.mjs'
 import { validUtcTime } from './lib/heartbeat-evidence.mjs'
 import { replaceEvidenceFile } from './lib/evidence-file.mjs'
 import { isLocal, pendingState, sealBatch, stateBytes, unchanged, validateCursor, validateEvents } from './lib/miner-state.mjs'
@@ -101,6 +104,8 @@ export function parseClaudeCode(lines, { strict = false } = {}) {
   for (const [source_index, line] of lines.entries()) {
     const o = transcriptRow(line, strict)
     if (!o || (o.type !== 'user' && o.type !== 'assistant') || o.isMeta) continue
+    // A helper agent's prompt, a compaction summary and a message from another session are not Krish.
+    if (o.isSidechain || o.isCompactSummary || (o.type === 'user' && o.origin?.kind && o.origin.kind !== 'human')) continue
     const role = o.message?.role || o.type
     if (strict && role !== o.type) throw new Error('invalid_miner_input')
     const text = messageText(o.message?.content, strict)
@@ -118,6 +123,7 @@ export function parseCodex(lines, { strict = false } = {}) {
   for (const [source_index, line] of lines.entries()) {
     const o = transcriptRow(line, strict)
     if (o?.type === 'session_meta') { cwd = o.payload?.cwd || cwd; session = o.payload?.id || session; continue }
+    if (o?.type === 'turn_context') { cwd = o.payload?.cwd || cwd; continue }
     const p = o?.type === 'response_item' ? o.payload : o
     if (strict && (typeof p?.type !== 'string' || (p.type === 'message' && typeof p.role !== 'string'))) throw new Error('invalid_miner_input')
     if (!p || p.type !== 'message' || (p.role !== 'user' && p.role !== 'assistant')) continue
@@ -862,6 +868,7 @@ if (isMain) {
     validateCursor(cursor, source)
   } catch (error) { stop(error) }
   let turns = []
+  const leftOut = {}
   let nextCursor = structuredClone(cursor)
   const input = createHash('sha256').update(JSON.stringify([contextHash, cursor]))
   const readSource = (path) => {
@@ -888,13 +895,18 @@ if (isMain) {
       const transcripts = discover()
       if (!transcripts.length) throw new Error('missing_miner_source')
       progress.requireTails(cursor, transcripts)
+      const registry = loadRegistry(HARNESS)
       for (const f of transcripts.sort()) {
         const lines = readSource(f).split('\n').filter(Boolean)
         const from = cursor[f] || 0
         progress.observe(f, lines, cursor)
         const baseline = from > 0 && !cursor[prefixes]?.[f]
         if (lines.length === from && !baseline) continue
-        const parsed = (source === 'codex' ? parseCodex : parseClaudeCode)(lines, { strict: true })
+        // Work sessions only (contract/closing-the-loops.md, section 3): a private project is never read, and
+        // neither is a folder that cannot be placed. Its lines still count as passed, so they are never read later.
+        const read = workTurns((source === 'codex' ? parseCodex : parseClaudeCode)(lines, { strict: true }), registry)
+        const parsed = read.turns
+        for (const [why, n] of Object.entries(read.dropped)) leftOut[why] = (leftOut[why] || 0) + n
         // An old integer offset cannot prove that the original scan saw
         // the same content. Never silently re-extract prior conversations.
         if (baseline) for (const t of parsed) {
@@ -940,6 +952,7 @@ if (isMain) {
         r = await mineAsync(turns, { surface, names, extractionPolicy, extract })
       } else r = mine(turns, { surface, names, extract: claudeExtractor({ cwd: excludeCwd }) })
     } catch (error) { const reason = /^session_extraction_[a-z_]{1,80}$/.test(error?.message || '') ? error.message : 'session_extraction_preflight_unavailable'; console.error(`::error::API extraction privacy/approval preflight unavailable (${reason}); nothing sent and no cursor advanced.`); process.exit(1) }
+    if (Object.keys(leftOut).length) console.log(`Turns left out unread: ${Object.entries(leftOut).map(([why, n]) => `${why} ${n}`).join(', ')}.`)
     console.log(`session miner (${source}): ${turns.length} new turns, ${r.excerpts.length} excerpt(s), ${r.envelopes.length} lesson(s), ${r.rejected.length} rejected.`)
   }
   // Leave an unprocessed suffix replayable. A bounded run must not advance past episodes it did not read.

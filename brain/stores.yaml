@@ -168,6 +168,36 @@ stores:
     read_by: audit-harness.mjs and observe.mjs
     written_by: machines, through a pull request
 
+  # The stores below were found on 2026-12-28, when Krish asked that what the
+  # fleet collects be sorted and used, not only kept. `sorted_by` names what
+  # reads the store, `turns_into` where the good part of it goes, and
+  # `stuck_when` how to tell that it has become a pile. Sizes are private and
+  # are never written here.
+  - id: session-archive
+    where: the private repository krishanraja/claude-archive
+    disposition: feed
+    owner: claude-archive
+    first_seen: "2026-12-28"
+    holds: Whole AI chat and coding sessions from every tool he uses.
+    sorted_by: scripts/sort-archive.mjs, for Claude Code and Codex on his computer. Nothing sorts the chat exports.
+    turns_into: Redacted lessons in state/observations/, sent one at a time by a session that read the list.
+    stuck_when: A capture is older than 14 days and no sort has covered it.
+    action: >
+      Run the sort after each weekly capture (docs/harness/session-sample.md).
+      The chat exports mix work with private life and carry no project name, so
+      they stay unread until Krish says how to tell the two apart.
+
+  - id: harness-event-inbox
+    where: supabase
+    disposition: feed
+    owner: control-center
+    first_seen: "2026-12-28"
+    holds: Lessons that sessions record as they happen, through record_harness_observation.
+    sorted_by: scripts/import-harness-events.mjs, then the weekly brief.
+    turns_into: Rows in state/observations/, then change requests to the skills and contracts.
+    stuck_when: The newest row in the inbox is more than two days newer than the newest one in the ledger.
+    action: Working on 2026-12-28. This is the main route, and the others check it.
+
   # ---------------------------------------------------------------- migrate
   - id: canon_documents.krish-canon
     where: supabase
@@ -306,6 +336,11 @@ stores:
     retired_at: 2026-09-09
     retirement_evidence: >
       Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
+    reused_by_another_system: >
+      Read 2026-12-28: the table of this name is in daily use again, by the
+      operating system's own judge panels, and Control Center reads it. What was
+      retired above is the old rows. The live table is not this repository's, and
+      nothing here may treat it as dead.
     action: >
       A judge concept existed here before this one and ran twice. Read the two
       rows before trusting the new panel, because whatever stopped that one is
@@ -318,6 +353,11 @@ stores:
     retired_at: 2026-09-09
     retirement_evidence: >
       Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
+    reused_by_another_system: >
+      Read 2026-12-28: the table of this name is in daily use again, by the
+      operating system's own judge panels, and Control Center reads it. What was
+      retired above is the old rows. The live table is not this repository's, and
+      nothing here may treat it as dead.
     action: See judge_verdicts. One run, then nothing.
 
   - id: memory
@@ -394,6 +434,33 @@ stores:
       Reference by id; read through Control Center, never copied. Rows
       cannot change after insert; only Krish's tap writes a ruling. Never feeds
       the canon, and never ranked by his approvals or taste.
+
+  - id: taste-ledger
+    where: supabase
+    disposition: reference
+    owner: taste-engine
+    first_seen: "2026-12-28"
+    holds: What Krish saves, rejects and says about form, and the rules proposed from it.
+    sorted_by: taste-engine's daily and weekly jobs.
+    turns_into: Rules he approves, served by get_approved_taste.
+    stuck_when: Proposals wait and he has answered none for 14 days.
+    action: >
+      Stuck on 2026-12-28 at the last step. The jobs run, and the rules they
+      propose wait for his answer. More collecting does not help until he answers.
+
+  - id: feedback-cues
+    where: supabase
+    disposition: reference
+    owner: taste-engine
+    first_seen: "2026-12-28"
+    holds: His words about a subject, each marked with what it is for, such as a future piece or a brief.
+    sorted_by: taste-engine files them. content-engine's Sunday gather is meant to read them.
+    turns_into: Ideas and briefs for pieces.
+    stuck_when: No cue has been marked as used for 28 days.
+    action: >
+      Stuck on 2026-12-28. None has ever been marked as used. Find out in
+      content-engine whether the gather reads them and does not say so, or does not
+      read them.
 
   - id: client-native-memory
     where: each machine
