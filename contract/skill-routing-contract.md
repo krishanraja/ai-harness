@@ -24,6 +24,8 @@ This file decides which skill runs, in what order, and which apparent matches mu
 
 | Request | Context | Primary producer | Verification |
 |---|---|---|---|
+| Client or partner proposal, sponsorship, RFP, commercial offer document or business case | Venture canon and strategist commercial brief | `proposal-engine` coordinates one writer and invokes `strategy-decks` for slides | Confirm scope, pricing, disclosure, render and approval boundary |
+| Executive presentation, single exhibit, ghost deck or restyle of an approved analysis | Strategist storyline or frozen source | `strategy-decks` | Reconcile source workbook and inspect rendered slides |
 | Explicit pre-work interview or materially ambiguous end-to-end task handoff | `take-the-brief` elicits task intent; then relevant domain context | `strategy-brief`, then the narrow task producer | Clear-win criteria pass to `verification-loop` |
 | mind/make OS architecture, fleet, Control Center, Supabase, OpenClaw, or reconciliation | `mindmake-os` | Task-specific tool or skill | Live-state check plus revision/hash |
 | n8n workflow design, execution diagnosis, or runtime operation | `mindmake-os` first only for Krish's existing OS fleet | `n8n-operator` | Live definition, execution, downstream outcome, and rollback readback |

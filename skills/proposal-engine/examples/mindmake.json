@@ -1,0 +1,219 @@
+{
+  "venture": "mindmake",
+  "brand": "mind/make",
+  "recipient": "Harbour & Field",
+  "theme": "forest",
+  "mode": "example",
+  "type": "pilot",
+  "title": "A faster route from enquiry to quote",
+  "decision": "Start with a pilot on the trade desk",
+  "next": "Nominate a desk lead and choose a week of anonymised enquiries for the baseline.",
+  "sections": [
+    {
+      "title": "The queue starts before estimating",
+      "exhibit": "Trade enquiries",
+      "implication": "Test whether earlier checks can cut delays without missing a requirement.",
+      "refs": [
+        "s1.1",
+        "s1.2",
+        "s1.3"
+      ],
+      "gaps": []
+    },
+    {
+      "title": "Keep the estimator in charge",
+      "exhibit": "Proposed pilot",
+      "implication": "Expand only if review time falls and missed requirements do not increase.",
+      "refs": [
+        "s2.1",
+        "s2.2",
+        "s2.3"
+      ],
+      "gaps": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "s1.1",
+      "venture": "mindmake",
+      "claim": "Intake",
+      "text": "Requests arrive by email with drawings and delivery notes attached.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.2",
+      "venture": "mindmake",
+      "claim": "Rework",
+      "text": "Estimators chase missing dimensions before they can price a job.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.3",
+      "venture": "mindmake",
+      "claim": "Decision",
+      "text": "The desk lead needs a reliable way to spot incomplete requests early.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.1",
+      "venture": "mindmake",
+      "claim": "Replay",
+      "text": "Compare the current process with a checklist built from past enquiries.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.2",
+      "venture": "mindmake",
+      "claim": "Review",
+      "text": "Show the source passage for every extracted requirement. Flag uncertainty.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.3",
+      "venture": "mindmake",
+      "claim": "Measure",
+      "text": "Track elapsed time, missing details and corrections with the desk lead.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "o0",
+      "venture": "mindmake",
+      "claim": "Diagnostic",
+      "text": "Map the queue and agree a baseline. No software changes.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o0",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p0",
+      "venture": "mindmake",
+      "claim": "Diagnostic terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p0",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 1800
+    },
+    {
+      "id": "o1",
+      "venture": "mindmake",
+      "claim": "Desk pilot",
+      "text": "Add a supervised replay and a results review. No live integrations.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p1",
+      "venture": "mindmake",
+      "claim": "Desk pilot terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p1",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 4800
+    },
+    {
+      "id": "o2",
+      "venture": "mindmake",
+      "claim": "Extended pilot",
+      "text": "Repeat the test on a second desk and provide a rollout plan.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p2",
+      "venture": "mindmake",
+      "claim": "Extended pilot terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p2",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 7600
+    }
+  ],
+  "options": [
+    {
+      "label": "Diagnostic",
+      "scope": "o0",
+      "price": "p0",
+      "cost": 950
+    },
+    {
+      "label": "Desk pilot",
+      "scope": "o1",
+      "price": "p1",
+      "cost": 2850
+    },
+    {
+      "label": "Extended pilot",
+      "scope": "o2",
+      "price": "p2",
+      "cost": 4950
+    }
+  ],
+  "currency": "GBP",
+  "internal": {
+    "qualification": "Narrow",
+    "rationale": "Desk owner interested. Confirm budget.",
+    "risk": "Access to samples",
+    "trade": "Reduce desks before discounting",
+    "walkAway": "No autonomous quotes",
+    "owner": "Desk lead",
+    "test": "Replay redacted requests within seven days"
+  },
+  "recommended": "Desk pilot",
+  "palette": {
+    "primary": "#113D30",
+    "highlight": "#2F6F51"
+  }
+}

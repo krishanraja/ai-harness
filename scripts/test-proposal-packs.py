@@ -1,0 +1,85 @@
+"""End-to-end offline acceptance. Pass a Strategist checkout and the pinned upstream checkout."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from docx import Document
+from openpyxl import load_workbook
+from pptx import Presentation
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[1] / "skills/proposal-engine"
+
+
+def check(pack, brief):
+    review = pack / "review"
+    private = pack / "private"
+    records = {e["id"]: e for e in brief["evidence"]}
+    fees = [records[o["price"]]["amount"] for o in brief["options"]]
+    ppt = Presentation(review / "presentation.pptx")
+    assert len(ppt.slides) == len(brief["sections"]) + 2
+    charts = [
+        shape.chart for slide in ppt.slides for shape in slide.shapes if shape.has_chart
+    ]
+    assert len(charts) == 1 and list(charts[0].series[0].values) == fees
+    book = load_workbook(private / "sources.xlsx")
+    assert book["Claim register"].max_row == len(records) + 1
+    for n, section in enumerate(brief["sections"], 1):
+        sheet = book[f"p{n + 1} (slide {n})"]
+        assert [r[10].value for r in list(sheet.rows)[4:]] == [
+            records[i]["locator"] for i in section["refs"]
+        ]
+    assert [r[1].value for r in list(book.worksheets[-3].rows)[4:]] == fees
+    for name in ["proposal", "one-page", "presentation"]:
+        pdf = PdfReader(review / (name + ".pdf"))
+        if name == "one-page":
+            assert len(pdf.pages) == 1
+        if name == "presentation":
+            assert len(pdf.pages) == len(ppt.slides)
+        text = " ".join(p.extract_text() for p in pdf.pages)
+        assert all(f"{value:,.2f}" in text for value in fees)
+        assert "Fictional example" in text
+        if name != "presentation":
+            doc = Document(review / (name + ".docx"))
+            assert brief["next"] in [p.text for p in doc.paragraphs]
+    for f in review.iterdir():
+        if f.suffix == ".pdf":
+            raw = " ".join(p.extract_text() for p in PdfReader(f).pages)
+        else:
+            with ZipFile(f) as z:
+                raw = " ".join(
+                    z.read(n).decode(errors="ignore")
+                    for n in z.namelist()
+                    if n.endswith("xml")
+                )
+        assert brief["internal"]["walkAway"] not in raw
+    notes = json.loads((private / "deal.json").read_text())
+    assert [e["contribution"] for e in notes["economics"]] == [
+        fee - o["cost"] for fee, o in zip(fees, brief["options"])
+    ]
+    assert brief["next"] in (private / "email.txt").read_text()
+
+
+if __name__ == "__main__":
+    strategist, repo = map(Path, sys.argv[1:3])
+    with TemporaryDirectory() as tmp:
+        for path in sorted((ROOT / "examples").glob("*.json")):
+            out = Path(tmp) / path.stem
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    ROOT / "scripts/pack.py",
+                    path,
+                    strategist,
+                    repo,
+                    out,
+                ],
+                check=True,
+            )
+            check(out, json.loads(path.read_text()))
+            print("PASS", path.stem)
