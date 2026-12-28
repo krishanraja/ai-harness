@@ -16,11 +16,15 @@ They are in `contract/krish-operating-contract.md`, Authority.
 1. internal-auditor's merger, a program that goes round Krish's projects every hour and joins finished pull requests to their main code, covers every project he owns. In a project off the map, which means one that the registry leaves out, calls personal or calls dormant, it merges, or updates a branch that is merely behind, and does nothing else.
 2. In a fleet project other than ai-harness, a pull request that conflicts with the main code gets a repair ticket, as one with a failing check already does.
 3. Outside ai-harness, the check on session notes does not hold a pull request when its only complaint is an exact copy of a file that ai-harness's main approves.
-4. A session never asks him whether a finished pull request may merge. A draft is for unfinished work only, and says what is missing.
+4. A session marks a finished pull request ready. A draft is for unfinished work only, and says what is missing. The shared rules (`contract/templates/canon-block.md`) already say that no session asks him to merge a finished one, so the contract does not repeat it.
 
 ai-harness keeps its own merge program and this panel. Failing code never merges, and nor does a pull request from a stranger or from a copy that somebody else owns.
 
-The words are shorter than in the first version, and two sentences are gone. One listed two more labels that some programs obey and others do not, which made the hold less clear. The other was about a spending limit in one project, which belongs in that project.
+The words are shorter than in the first version. Its sentence about two more labels, `do-not-merge` and `wip`, is gone from the contract, and nothing about those labels changes: the merge programs here (`HOLD_LABELS` in `scripts/merge-bot-prs.mjs`) and internal-auditor's merger still leave such a pull request alone. The merge jobs that some projects have of their own read `keep` only, so `keep` is the one label the contract tells a session to use.
+
+## Which part of the North Star it moves
+
+The number is corrections Krish had to give twice in a week. He has given this one four times, and programs now carry it out in every project. It serves the goal that the North Star here names, "Mindmake runs from day to day without him". None of the five jobs in his Ikigai is about joining finished work to a project, so this file claims none of them.
 
 ## The merge that publishes, sends or spends
 
@@ -70,7 +74,7 @@ Each says so at the limit itself.
 It read two earlier versions, in pull request 484 before that one became the guard alone.
 
 - *Older limits still read as current.* Repaired, as above.
-- *The rule list names one proposal by two fingerprints.* The first version of the proposal is back byte for byte, so the fingerprint that ten rows give for it matches the file, and the terms cite this file.
+- *The rule list names one proposal by two fingerprints.* `docs/proposals/2026-12-28-everything-merges-itself.md` is back byte for byte, so the fingerprint that ten rows of the list give for that file matches it again. The rule on merging cites this file.
 - *The guard on steps that push was put off, and the corrections went unread.* The guard came first, and the table above shows the corrections.
 - *A claim about control-center had no source.* It is out.
 - *The comment above the panel's criteria lost its source.* That comment is no longer changed.
@@ -78,7 +82,7 @@ It read two earlier versions, in pull request 484 before that one became the gua
 
 ## What it costs
 
-1,606 characters in the operating contract, which every session reads. No model is called and nothing is spent.
+1,564 characters in the operating contract, which every session reads. No model is called and nothing is spent.
 
 ## Rollback
 
