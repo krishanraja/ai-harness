@@ -1,0 +1,23 @@
+<!-- @dsCard group="Foundations" height=747 subtitle="A match, a voice or the page: choose the ground first" -->
+<style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.part{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;padding:32px 40px;border-top:1px solid var(--hairline)}.part:first-child{border-top:0}
+.part p{margin-top:12px;color:var(--ink-2)}
+.papers{display:grid;grid-template-columns:repeat(6,1fr)}.papers div{height:190px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}.papers p{margin:0;color:var(--ink);font:760 25px/1 var(--font-headline);letter-spacing:-.022em}.papers small{display:block;height:44px;margin-top:10px;color:var(--white);font-size:16px;line-height:1.35}.papers span{display:inline-block;white-space:nowrap}
+.page{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.page i{display:block;height:64px;border:1px solid var(--hairline);margin-bottom:10px}.page b{font-weight:600}.page p{margin:0;font-size:16px;line-height:1.35}
+@media(max-width:1099.98px){.part{grid-template-columns:minmax(0,1fr);gap:20px}.papers{grid-template-columns:repeat(3,minmax(0,1fr))}.papers div{height:150px}}@media(max-width:800px){.part{padding:24px 18px}.papers{grid-template-columns:repeat(2,1fr)}.papers div{height:130px}.page{grid-template-columns:1fr 1fr}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const palace = { home: "Crystal Palace", away: "Nott'm Forest", score: [3, 1], seed: "4e640fad-e3ea-400e-9e1f-e8481ff9a182" };
+const papers = [["The Reporter", "reporter", "First with the facts."], ["The Gaffer", "gaffer", "Spots the choices."], ["The Numbers Guy", "numbers-guy", "Counts everything."], ["The Romantic", "romantic", "Finds the magic."], ["The Doomer", "doomer", "Sees the wobble."], ["The Wind-Up", "wind-up", "Starts arguments."]];
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "part" }, h("div", null, h(F.Headline, { size: "part" }, "A match"), h("p", null, "The two clubs’ own colours, one half each, and nothing else.")), h(F.SplitBoard, { match: palace, height: 220 })),
+  h("div", { className: "part" }, h("div", null, h(F.Headline, { size: "part" }, "A voice"), h("p", null, "Each AI Pundit has one paper. Words of 24 pixels or more are cream, and smaller words are white.")),
+    h("div", { className: "papers" }, papers.map(([name, paper, line]) => h("div", { key: name, style: { background: `var(--paper-${paper})` } }, h("p", null, name.split(" ").flatMap((w, i) => [i ? " " : "", h("span", { key: w }, w)])), h("small", null, line))))),
+  h("div", { className: "part" }, h("div", null, h(F.Headline, { size: "part" }, "Everything else"), h("p", null, "Umber and cream. The play button is cream too.")),
+    h("div", { className: "page" }, [["ground", "The page"], ["ink", "Words, the play button and progress"], ["ink-2", "Quieter words"], ["raise", "A sheet, or a field"]].map(([t, w]) => h("div", { key: t }, h("i", { style: { background: `var(--${t})` } }), h("b", null, t), h("p", null, w)))))));
+</script>

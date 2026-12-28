@@ -1,0 +1,83 @@
+/* ---- The page itself. Any rule of your own wins, because these count for nothing. ---- */
+:where(body) { margin: 0; background: var(--white); color: var(--ink); font: 500 17px/1.44 var(--font-body); -webkit-font-smoothing: antialiased; }
+/* ---- What the site gets from its base styles, for these components only. ---- */
+:where(.home) :where(*, *::before, *::after) { box-sizing: border-box; }
+:where(.home) :where(h1, h2, h3, p, ul, ol, figure) { margin: 0; padding: 0; }
+:where(.home) :where(img) { display: block; max-width: 100%; height: auto; }
+:where(.home) :where(a) { color: inherit; }
+:where(.home) :where(button, input, textarea) { font: inherit; color: inherit; }
+.whitespace-nowrap { white-space: nowrap; }
+/* ---- The space between one paragraph and the next, and between words and the button under them. ---- */
+:where(.home) :where(p + p) { margin-top: 1em; }
+:where(.home) :where(p + .h-btn) { margin-top: 24px; }
+
+/* ---- A link right after a button, 24px away. When it goes to the next line it starts at the margin. ---- */
+:where(.home) :where(.h-btn:has(+ .h-link)) { margin-right: 24px; }
+
+/* ---- A page that is not the homepage: its line of type, its title, its headings and the panel beside its talks. ---- */
+.kr-title { font-size: clamp(44px, 11.5vw, 60px); line-height: .92; letter-spacing: -.02em; word-spacing: .08em; max-width: 12em; }
+.home--d .kr-title { font-size: clamp(52px, 6.4vw, 92px); }
+.kr-section-head { font-size: 36px; line-height: 1; }
+.home--d .kr-section-head { font-size: 44px; }
+.kr-byline { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 17px; font-weight: 600; }
+.kr-byline a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: inherit; font-weight: 800; text-decoration: none; }
+.kr-byline a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.kr-aside { padding: 24px 20px; background: var(--mist); color: var(--ink); }
+.home--d .kr-aside { padding: 32px; }
+.kr-aside h2 { font-size: 27px; line-height: 1.1; }
+.kr-aside p { margin-top: 10px; }
+.kr-aside .h-link { margin-top: 6px; }
+
+/* ---- The keyboard ring: ink on sky, white and mist, sky on ink.
+   The site has 2px on the homepage and 3px on the profile pages. This kit uses 3px everywhere. ---- */
+.home :focus-visible, .home .mr-dialog :focus-visible { outline: var(--ring) solid var(--ink); outline-offset: 3px; box-shadow: none; }
+.home .h-ink :focus-visible { outline: var(--ring) solid var(--sky); outline-offset: 3px; }
+
+/* ---- The last heading on a page, one size up from a section heading. ---- */
+.h-ask { font-size: 60px; line-height: .9; }
+.home--d .h-ask { font-size: clamp(64px, 6.4vw, 92px); }
+
+/* ---- What stands under a headline stays clear of its last line, whatever size it is. Inside a band or the portrait the room is set there. ---- */
+.kr-headline:not(:last-child) { margin-bottom: clamp(24px, 2.8vw, 40px); }
+:is(.h-sec-head, .kr-words) > .kr-headline { margin-bottom: 0; }
+
+/* ---- A figure too long for its column takes a second line and never runs into its bars. ---- */
+.h-rc .h-fig.long { white-space: normal; text-wrap: balance; line-height: 1.08; }
+
+/* ---- The enquiry panel, standing in the page. ---- */
+.kr-panel { margin: 0; max-width: 100%; max-height: none; overflow: visible; }
+.kr-panel h2 { letter-spacing: -.008em; }
+.kr-panel > .mr-panel > * + :is(label, .h-btn, form) { margin-top: 18px; }
+
+.kr-field { display: grid; gap: 5px; font-size: 17px; font-weight: 700; }
+.home .kr-field > :is(input, textarea) { width: 100%; box-sizing: border-box; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: var(--mist); color: var(--ink); padding: 10px 12px; font: 500 18px/1.44 var(--font-body); }
+.kr-field > textarea { resize: vertical; min-height: 76px; }
+.kr-field > :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---- The portrait and its cut. .1817 is the tangent of 10.3 degrees. ---- */
+.kr-photo { container-type: size; position: relative; height: 100%; }
+.kr-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; background: var(--behind); clip-path: polygon(calc(100cqh * .1817) 0, 100% 0, 100% 100%, 0 100%); }
+.kr-slash { display: flex; flex-direction: column; background: var(--sky); --sweep: var(--white); }
+.kr-slash > .kr-photo { height: 300px; }
+.kr-words { padding: 18px var(--gutter) 26px; }
+.kr-words .h-h1 { max-width: 5em; }
+.kr-words p:not(.kr-byline) { margin-top: 22px; font-size: 19px; font-weight: 600; line-height: 1.36; }
+.kr-words .h-btn { margin-top: 18px; }
+@media (min-width: 768px) and (max-width: 959px) { .kr-slash > .kr-photo { height: 52vw; } .kr-slash > .kr-photo > img { object-position: 50% 13%; } .home.home--d .kr-words .h-h1 { font-size: 76px; } .kr-words { padding-block: 28px 40px; } }
+@media (min-width: 960px) {
+  .kr-slash { position: relative; display: block; aspect-ratio: 16 / 10; max-height: 900px; overflow: hidden; }
+  .kr-slash > .kr-photo { position: absolute; inset: 0 0 0 auto; width: min(59.72%, 1200px); height: auto; }
+  .kr-words { width: calc(100% - min(59.72%, 1200px) - 24px); padding: clamp(40px, 5.8vw, 84px) 0 28px var(--gutter); }
+  .kr-words p:not(.kr-byline) { font-size: clamp(19px, 1.6vw, 23px); margin-top: clamp(22px, 2.4vw, 34px); max-width: 470px; }
+  .kr-words .h-btn { margin-top: 30px; }
+  .home.home--d .kr-words .h-h1 { font-size: clamp(76px, 8.6vw, 124px); }
+}
+
+/* ---- Nothing in this kit is set smaller than 17px. The site's notes are 16px. ---- */
+.home .mr-note, .home .mr-context, .home .mr-check, .home .mr-emailto, .home .mr-formfoot { font-size: 17px; }
+
+/* ---- Less motion. ---- */
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home *::before, .home *::after { animation: none; transition: none; }
+  .blk-t { opacity: 1; }
+}

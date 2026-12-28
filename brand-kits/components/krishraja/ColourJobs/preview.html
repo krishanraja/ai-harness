@@ -1,0 +1,25 @@
+<!-- @dsCard group="Foundations" height=665 subtitle="Four grounds, and what goes on each" -->
+<style>
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.b{padding:28px 24px 32px}.sky{background:var(--sky)}.ink{background:var(--ink);color:var(--white)}.white{background:var(--white)}.mist{background:var(--mist)}
+.b h3{margin:0;font:800 27px/1.1 var(--font-display);letter-spacing:-.008em;word-spacing:.06em}.b p{margin-top:10px;min-height:5.8em}
+.b hr{border:0;border-top:var(--rule) solid var(--ink);margin:18px 0}.ink hr{border-top:1px solid var(--line-on-ink)}
+.b .h-btn{margin-top:4px}.k{outline:var(--ring) solid var(--ink);outline-offset:3px}.ink .k{outline-color:var(--sky)}.b small{display:block;font-size:17px;margin:22px 0 10px}
+.home{background:none}.t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;padding:32px 24px}
+.t div{display:grid;grid-template-columns:56px 116px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:var(--rule) solid var(--ink)}
+.t i{height:32px;box-shadow:inset 0 0 0 1px var(--line)}.t b{font:800 21px/1.1 var(--font-display)}
+@media(max-width:900px){.g{grid-template-columns:1fr 1fr}.b p{min-height:2.9em}.t{grid-template-columns:1fr}}@media(max-width:460px){.g{grid-template-columns:1fr}.b p{min-height:0}.t{padding:24px 16px}.t div{grid-template-columns:40px minmax(0,1fr)}.t span{grid-column:2;margin-top:-10px}.b{padding-inline:16px}}
+</style>
+<div class="home home--m"><div class="g">
+<div class="b sky"><h3>Sky</h3><p>The top of any page, and the end of the homepage, where it asks.</p><hr><span class="h-btn">Get in touch</span><small>By keyboard</small><span class="h-btn k">Get in touch</span></div>
+<div class="b white"><h3>White</h3><p>Anything to be read. Words, rules and buttons in ink.</p><hr><span class="h-btn">Get in touch</span><small>By keyboard</small><span class="h-btn k">Get in touch</span></div>
+<div class="b ink"><h3>Ink</h3><p>Proof, and the end of a profile page, where it asks. The words and the button turn white.</p><hr><span class="h-btn h-btn--white">Ask about a keynote</span><small>By keyboard</small><span class="h-btn h-btn--white k">Ask about a keynote</span></div>
+<div class="b mist"><h3>Mist</h3><p>An aside, or the inside of a form field. Words in ink.</p><hr><span class="h-btn">Ask about a keynote</span><small>By keyboard</small><span class="h-btn k">Ask about a keynote</span></div>
+</div><div class="t">
+<div><i style="background:var(--quiet)"></i><b>quiet</b><span>A hint beside the main words, on white, sky or mist</span></div>
+<div><i style="background:var(--behind)"></i><b>behind</b><span>Behind a photograph while it loads</span></div>
+<div><i style="background:var(--ink-hover)"></i><b>ink-hover</b><span>The ink button, pointed at</span></div>
+<div><i style="background:var(--error)"></i><b>error</b><span>A form that could not be sent, on white only</span></div>
+<div><i style="background:var(--line)"></i><b>line</b><span>A 1px divider between small things</span></div>
+<div><i style="background:linear-gradient(var(--line-on-ink),var(--line-on-ink)),var(--ink)"></i><b>line-on-ink</b><span>The same divider on ink</span></div>
+</div></div>

@@ -1,0 +1,64 @@
+{
+  "namespace": "Legibility",
+  "libraries": [
+    { "name": "react", "version": "18" },
+    { "name": "react-dom", "version": "18" }
+  ],
+  "readme": [
+    "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.Legibility`.",
+    "- A page is one `Band` under another. Inside a band, pieces that follow each other stand `block-space` apart and paragraphs 12 pixels. Set a margin of your own and yours is used.",
+    "- `components/bundle.css` also sets the page’s ground, and plain headings, paragraphs and links, the way the website does, so a page made with it starts in the brand’s colour and type.",
+    "- The `archived/` folder holds the cream look Legibility retired in December 2026. Never use anything in it."
+  ],
+  "site": {
+    "skip": "scripting|animation-timeline",
+    "parts": [
+      {
+        "note": "Headings, reading and links.",
+        "from": [{ "css": "src/styles.css", "want": "^(h1|h2|h3|p|li|dt|dd|td|figcaption|time|b|strong|code|kbd|samp|pre|a|::selection|\\*)$" }]
+      },
+      {
+        "note": "Bands, headlines and the page's edges.",
+        "from": [{ "css": "src/styles.css", "want": "\\.(wrap|band|band-ink|band-gold|band-rule|headline-band|headline-row|lede|small-print|label-line)\\b", "drop": "where|docs-layout|focus-visible|^\\.band-ink a$" }]
+      },
+      {
+        "note": "The barcode.",
+        "from": [{ "css": "src/styles.css", "want": "\\.barcode(-letters|-hero|-result)?\\b" }]
+      },
+      {
+        "note": "The header and the footer.",
+        "from": [{ "css": "src/styles.css", "want": "(\\.(site-(bar|bar-account|brand|nav|account|account-outline|footer)|public-header-(shell|desktop)|public-menu-toggle|footer-(grid|brand|list))\\b|#site-menu)", "drop": "account-bar(?!-)|account-shell" }],
+        "as": [["#site-menu", ".lg-menu"]]
+      },
+      {
+        "note": "The check: the field joined to its button, and the result.",
+        "from": [{ "css": "src/styles.css", "want": "\\.(check-label|check-joined|check-intro|hero-two|result-card|result-meta)\\b", "drop": "noscript|hero-result" }]
+      },
+      {
+        "note": "The very large figure, the plans, the questions and the lists.",
+        "from": [{ "css": "src/styles.css", "want": "\\.(method|method-fig|method-side|method-rest|plan-(rows|intro|row|price|action|blocks)|faq-list|disclosure|figure|rows|facts|code-block|command|api-command)\\b" }]
+      },
+      {
+        "note": "The keyboard ring.",
+        "from": [{ "css": "src/styles.css", "want": "^(:focus-visible|\\.band-ink :focus-visible|button:enabled|summary)$" }]
+      }
+    ]
+  },
+  "grounds": {
+    "on": {
+      "white": {"style": "background:var(--white)"},
+      "gold": {"class": "band-gold", "style": "background:var(--gold)"},
+      "ink": {"class": "band-ink", "style": "background:var(--ink);color:var(--white)"}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "gold", "props": {"label": "Check homepage", "variant": "gold"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "gold, as a link", "props": {"label": "Check homepage", "variant": "gold", "href": "https://legibility.io/"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "ink", "props": {"label": "Check homepage"}, "on": ["white", "gold", "ink"]},
+      {"piece": "Button", "says": "ink, as a link", "props": {"label": "Check homepage", "href": "https://legibility.io/"}, "on": ["white", "gold", "ink"]},
+      {"piece": "Button", "says": "outline", "props": {"label": "Copy the command", "variant": "outline"}, "on": ["white", "ink"]},
+      {"piece": "Button", "says": "outline, as a link", "props": {"label": "Create a free account", "variant": "outline", "href": "https://legibility.io/"}, "on": ["white", "ink"]},
+      {"piece": "Link", "says": "", "props": {"href": "https://legibility.io/"}, "words": "See the plans"},
+      {"piece": "Field", "says": "", "props": {"label": "Homepage address", "placeholder": "https://yourcompany.com", "hint": "We read the public page."}, "on": ["white"]}
+    ]
+  }
+}

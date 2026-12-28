@@ -1,0 +1,6 @@
+<!-- @dsCard group="Actions" height=144 subtitle="Underlined, in the color of the words around it" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, box(h("p", null, "One photo is enough. ", h(H.Link, { href: "https://heartside.io/" }, "How it works"))), h("div", { className: "hs-on-stamp" }, box(h("p", null, "One photo is enough. ", h(H.Link, { href: "https://heartside.io/" }, "How it works"))))));
+</script>

@@ -1,0 +1,11 @@
+<!-- @dsCard group="Core" height=589 subtitle="The contact form, with one mistake shown" -->
+<style>
+.mm-contact-form{max-width:640px;margin:0 auto}
+</style>
+<div class="mm-site pad"><form class="mm-contact-form" onsubmit="return false" novalidate>
+<label for="contact-name">Name</label><input id="contact-name" value="Ada">
+<label for="contact-email">Email</label><input id="contact-email" type="email" aria-invalid="true" aria-describedby="contact-email-error" value="ada@">
+<p id="contact-email-error" class="mm-form-error">Enter an email address we can reply to.</p>
+<label for="contact-message">Message</label><textarea id="contact-message" rows="4"></textarea>
+<button class="mm-button" type="submit">Open in email <span aria-hidden="true">→</span></button>
+<small>Your email app will open. Nothing is sent until you press Send.</small></form></div>

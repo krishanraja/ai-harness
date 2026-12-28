@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=319 subtitle="A paler box with a 2 pixel ink edge" -->
+<style>
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;align-items:start}@media(max-width:700px){.pad{grid-template-columns:1fr}}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad" },
+  h(P.Field, { label: "Email", type: "email", autoComplete: "off" }),
+  h(P.Field, { label: "Password", type: "password", autoComplete: "off", hint: "Use at least eight characters." }),
+  h(P.Field, { label: "Email", id: "wrong", type: "email", defaultValue: "name@", error: "Enter a full email address." }),
+  h(P.Field, { label: "Your decision", placeholder: "What are you deciding?", ask: "Ask the Index" })));
+</script>

@@ -58,6 +58,12 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Failed suite $suite" }
           }
 
+      - name: Check the brand-kit builder on its invented brand
+        shell: pwsh
+        run: |
+          node scripts/test-brand-kit.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'The brand-kit test failed.' }
+
       - name: Validate and prove deterministic packages
         shell: pwsh
         run: |

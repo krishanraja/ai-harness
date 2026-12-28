@@ -1,0 +1,9 @@
+<!-- @dsCard group="Shop" height=377 subtitle="One gift, with its picture first" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(box(side(
+  h(H.GiftCard, { name: "Your Dog’s Illustrated Mug", picture: "{{file Imagery/heartside-gift-mug-held-web-1080w.jpg}}", alt: "A mug with a goldendoodle painted around it", facts: "Painted all the way around.", chosen: true }),
+  h(H.GiftCard, { name: "Your Dog’s Personality Blanket", picture: "{{file Imagery/heartside-gift-blanket-home-web-1080w.jpg}}", alt: "A blanket covered in paintings of a golden retriever", facts: "Covered in one dog." }),
+  h(H.GiftCard, { name: "Your Dog’s Portrait", picture: "{{file Imagery/heartside-gift-portrait-home-web-1080w.jpg}}", alt: "A framed painting of a black Labrador on a wall", facts: "With a frame, or without one." }))));
+</script>

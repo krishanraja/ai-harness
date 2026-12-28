@@ -1,0 +1,17 @@
+<!-- @dsCard group="Actions" width="1200" height=436 subtitle="Square, with a 3 pixel ink border" -->
+<style>
+.b{padding:32px 40px}.r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.r p{margin-top:10px;font-size:16px}.r+.r{margin-top:28px}
+.duo{display:grid;grid-template-columns:1fr 1fr}.duo .r{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.r{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}}@media(max-width:700px){.b{padding:24px 18px}}@media(max-width:520px){.r,.duo .r{grid-template-columns:1fr}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render((() => { const One = (words, props) => h("div", null, h(L.Button, props), h("p", null, words)); return h("div", null,
+  h("div", { className: "b" },
+    h("div", { className: "r" }, One("Gold, at rest", { label: "Check homepage", variant: "gold" }), One("Pointed at", { label: "Check homepage", variant: "gold", className: "is-pointed" }), One("By keyboard", { label: "Check homepage", variant: "gold", className: "lg-ring" }), One("Cannot be pressed", { label: "Reading…", variant: "gold", disabled: true })),
+    h("div", { className: "r" }, One("Outline, at rest", { label: "Create an account", variant: "outline" }), One("Pointed at", { label: "Create an account", variant: "outline", className: "is-pointed" }), One("Smaller, inside a page", { label: "Copy the command", size: "small", variant: "outline" }), One("Ink, smaller", { label: "Sign in", size: "small" }))),
+  h("div", { className: "duo" },
+    h("div", { className: "b band-ink" }, h("div", { className: "r" }, One("On ink, as a link", { label: "Read the docs", variant: "gold", href: "https://legibility.io/docs" }), One("By keyboard", { label: "Read the docs", variant: "gold", className: "lg-ring" }))),
+    h("div", { className: "b band-gold" }, h("div", { className: "r" }, One("On gold", { label: "Review Starter" }), One("By keyboard", { label: "Review Starter", className: "lg-ring" }))))); })());
+</script>

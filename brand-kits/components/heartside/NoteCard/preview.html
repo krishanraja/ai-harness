@@ -1,0 +1,8 @@
+<!-- @dsCard group="Shop" height=185 subtitle="The dog’s own words, on paper" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(box(side(
+  h(H.NoteCard, { dog: "Maple" }, h("p", null, "I wait by the door so I’m the first thing you see."), h("p", null, "Our walks are my favorite thing on the calendar.")),
+  h(H.NoteCard, { dog: "Bao" }, h("p", null, "I took your side of the bed, and I’ve filed the paperwork.")))));
+</script>

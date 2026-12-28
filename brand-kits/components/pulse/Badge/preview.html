@@ -1,0 +1,11 @@
+<!-- @dsCard group="Signature" height=164 subtitle="The reading on someone else’s page" -->
+<style>
+html,body{background:#fff}.p{padding:32px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;color:#222}.p p{margin:0 0 14px;font-size:16px;line-height:1.5}.a{font-family:Georgia,"Liberation Serif",serif}.b{font-family:Arial,"Liberation Sans",sans-serif}
+@media(max-width:900px){.p{grid-template-columns:1fr;padding:24px 16px;gap:28px}}
+</style>
+<div class="p"><div class="a"><p>On a page set in a serif, on one line.</p><div id="line"></div></div><div class="b"><p>On a page set in a sans, as the larger card.</p><div id="card"></div></div></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("line")).render(h(P.Badge, { reading: 47 }));
+ReactDOM.createRoot(document.getElementById("card")).render(h(P.Badge, { reading: 47, size: "card" }));
+</script>

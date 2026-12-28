@@ -1,0 +1,49 @@
+{
+  "namespace": "FullTime",
+  "libraries": [
+    { "name": "react", "version": "18" },
+    { "name": "react-dom", "version": "18" }
+  ],
+  "readme": [
+    "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.FullTime`.",
+    "- `bundle.css` colours the page and sets its words. A page that scrolls, such as an article, goes inside `<article class=\"ft-article\">`, which brings the width and every space.",
+    "- `SplitBoard`, `MatchSeal` and `PunditCover` run the website’s own drawing code, so give them a real match and they draw what the website draws. They leave out the club badges."
+  ],
+  "site": {
+    "skip": "scripting|forced-colors",
+    "parts": [
+      {
+        "note": "The split board",
+        "from": [{ "css": "src/styles.css", "want": "\\.match-split(-half|-name|-seal)?\\b", "drop": "crest-disc|today|^span\\.|^\\.match-split-crest" }]
+      },
+      {
+        "note": "An AI Pundit's cover, with a little grain",
+        "from": [{ "css": "src/styles.css", "want": "\\.pundit-plate\\b" }]
+      },
+      {
+        "note": "The progress bar",
+        "from": [{ "css": "src/styles.css", "want": "\\.today-progress\\b" }]
+      }
+    ]
+  },
+  "grounds": {
+    "on": {
+      "ground": {"style": "background:var(--ground);color:var(--ink)"},
+      "raise": {"style": "background:var(--raise);color:var(--ink)"}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "", "props": {"label": "Email me a sign-in link"}},
+      {"piece": "Button", "says": "as a link", "props": {"label": "Pick your AI Pundit", "href": "https://fulltime.fm"}},
+      {"piece": "Button", "says": "a choice", "props": {"label": "Allow", "variant": "choice", "pressed": false}},
+      {"piece": "Button", "says": "the chosen one", "props": {"label": "Allow", "variant": "choice", "pressed": true}},
+      {"piece": "Link", "says": "", "props": {"href": "https://fulltime.fm"}, "words": "How it works"},
+      {"piece": "Link", "says": "a button", "props": {}, "words": "Sign out"},
+      {"piece": "Field", "says": "", "props": {"label": "Email", "placeholder": "you@example.com"}},
+      {"piece": "Field", "says": "with an error", "props": {"label": "Email", "error": "Enter your email address."}}
+    ],
+    "known": [
+      {"says": "its edge is 1.39 to 1", "why": "The live site draws a box with this faint line, and the name above it says where it is."},
+      {"says": "its edge is 1.43 to 1", "why": "The same line, on a sheet."}
+    ]
+  }
+}

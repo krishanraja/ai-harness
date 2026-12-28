@@ -1,0 +1,15 @@
+<!-- @dsCard group="Content" height=562 subtitle="Ruled rows: ways to reach him, and lines from his talks" -->
+<style>
+.b{padding:32px}.mist{background:var(--mist)}.home{background:none}@media(max-width:700px){.b{padding:24px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null,
+  h("div", { className: "b" }, h(K.Rows, null,
+    h(K.Row, { title: "Email me directly", detail: "krish@mindmake.co", href: "mailto:krish@mindmake.co" }),
+    h(K.Row, { title: "See the advisory practice", detail: "mindmake.co", href: "https://mindmake.co", external: true }))),
+  h("div", { className: "b mist" }, h(K.Rows, { kind: "saying" },
+    h(K.SayingRow, { talk: "The Agentic Org Chart", line: "Never let a worker grade its own homework." }),
+    h(K.SayingRow, { talk: "The Economics of AI", line: "It behaves like an electricity bill and arrives looking like a rent bill." })))));
+</script>

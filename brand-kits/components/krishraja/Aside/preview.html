@@ -1,0 +1,10 @@
+<!-- @dsCard group="Content" height=264 width=520 subtitle="A short biography, beside the talks" -->
+<style>
+.b{padding:24px}.home{background:none}@media(max-width:430px){.b{padding:16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "b" },
+  h(K.Aside, { title: "A short speaker bio" }, h("p", null, "Krish Raja is the founder of Mindmake and a commercial strategy leader who has built media and technology businesses at Nine, Captify and Nexxen."), h(K.Link, { label: "Read the Adobe Symposium interview", href: "https://www.krishraja.com/ai-keynote-speaker", external: true })))));
+</script>

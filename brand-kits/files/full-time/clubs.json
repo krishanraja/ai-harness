@@ -1,0 +1,470 @@
+[
+ {
+  "name": "Arsenal",
+  "colours": [
+   "#EF0107",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#C00306",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.17
+ },
+ {
+  "name": "Aston Villa",
+  "colours": [
+   "#670E36",
+   "#95BFE5"
+  ],
+  "grounds": [
+   {
+    "bg": "#670E36",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#95BFE5",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 4.51
+ },
+ {
+  "name": "Bournemouth",
+  "colours": [
+   "#DA291C",
+   "#000000"
+  ],
+  "grounds": [
+   {
+    "bg": "#C00701",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#0B0908",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 5.77
+ },
+ {
+  "name": "Brentford",
+  "colours": [
+   "#E30613",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#BF030E",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 4.03
+ },
+ {
+  "name": "Brighton",
+  "colours": [
+   "#0057B8",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#0057B8",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.67
+ },
+ {
+  "name": "Burnley",
+  "colours": [
+   "#6C1D45",
+   "#99D6EA"
+  ],
+  "grounds": [
+   {
+    "bg": "#6C1D45",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#99D6EA",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.3
+ },
+ {
+  "name": "Chelsea",
+  "colours": [
+   "#034694",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#034694",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.21
+ },
+ {
+  "name": "Coventry",
+  "colours": [
+   "#59B7E6",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#59B7E6",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.79
+ },
+ {
+  "name": "Crystal Palace",
+  "colours": [
+   "#1B458F",
+   "#C4122E"
+  ],
+  "grounds": [
+   {
+    "bg": "#1B458F",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#BF042A",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 5.8
+ },
+ {
+  "name": "Everton",
+  "colours": [
+   "#003399",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#003399",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.29
+ },
+ {
+  "name": "Fulham",
+  "colours": [
+   "#FFFFFF",
+   "#000000"
+  ],
+  "grounds": [
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#0B0908",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 3.23
+ },
+ {
+  "name": "Hull City",
+  "colours": [
+   "#F5A12D",
+   "#000000"
+  ],
+  "grounds": [
+   {
+    "bg": "#F5A12D",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#0B0908",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 3.73
+ },
+ {
+  "name": "Ipswich",
+  "colours": [
+   "#0044A9",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#0044A9",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.32
+ },
+ {
+  "name": "Leeds",
+  "colours": [
+   "#FFFFFF",
+   "#1D428A"
+  ],
+  "grounds": [
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#1D428A",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 2.4
+ },
+ {
+  "name": "Leicester",
+  "colours": [
+   "#003090",
+   "#FDBE11"
+  ],
+  "grounds": [
+   {
+    "bg": "#003090",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FDBE11",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.71
+ },
+ {
+  "name": "Liverpool",
+  "colours": [
+   "#C8102E",
+   "#00B2A9"
+  ],
+  "grounds": [
+   {
+    "bg": "#C00129",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#00B2A9",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.9299999999999997
+ },
+ {
+  "name": "Man City",
+  "colours": [
+   "#6CABDD",
+   "#1C2C5B"
+  ],
+  "grounds": [
+   {
+    "bg": "#6CABDD",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#1C2C5B",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 3.82
+ },
+ {
+  "name": "Man Utd",
+  "colours": [
+   "#DA291C",
+   "#FBE122"
+  ],
+  "grounds": [
+   {
+    "bg": "#C00701",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBE122",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 3.71
+ },
+ {
+  "name": "Newcastle",
+  "colours": [
+   "#241F20",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#0B0908",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 4.26
+ },
+ {
+  "name": "Nott’m Forest",
+  "colours": [
+   "#DD0000",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#C00402",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 5.6499999999999995
+ },
+ {
+  "name": "Sheffield Utd",
+  "colours": [
+   "#EE2737",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#BF0121",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 5.3999999999999995
+ },
+ {
+  "name": "Southampton",
+  "colours": [
+   "#D71920",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#C10114",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 5.68
+ },
+ {
+  "name": "Sunderland",
+  "colours": [
+   "#EB172B",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#BF041E",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 4.819999999999999
+ },
+ {
+  "name": "Tottenham",
+  "colours": [
+   "#132257",
+   "#FFFFFF"
+  ],
+  "grounds": [
+   {
+    "bg": "#132257",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#FBF7EF",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 4.6499999999999995
+ },
+ {
+  "name": "West Ham",
+  "colours": [
+   "#7A263A",
+   "#1BB1E7"
+  ],
+  "grounds": [
+   {
+    "bg": "#7A263A",
+    "ink": "#FFF7EA"
+   },
+   {
+    "bg": "#1BB1E7",
+    "ink": "#14100C"
+   }
+  ],
+  "em": 4.39
+ },
+ {
+  "name": "Wolves",
+  "colours": [
+   "#FDB913",
+   "#231F20"
+  ],
+  "grounds": [
+   {
+    "bg": "#FDB913",
+    "ink": "#14100C"
+   },
+   {
+    "bg": "#0B0908",
+    "ink": "#FFF7EA"
+   }
+  ],
+  "em": 3.0999999999999996
+ }
+]

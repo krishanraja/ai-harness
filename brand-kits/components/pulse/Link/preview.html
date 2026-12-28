@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=220 subtitle="Always underlined" -->
+<style>
+.pad{display:grid;gap:20px}
+</style>
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "pad" },
+  h("p", { className: "say" }, "The band shows how much the reading depends on which sources voted. ", h(P.Link, { href: "#" }, "See every source"), "."),
+  h("div", null, h(P.Link, { href: "#", action: true }, "View methodology")),
+  h("div", null, h(P.Link, { href: "#", className: "pu-ring" }, "Citation guide"))));
+</script>

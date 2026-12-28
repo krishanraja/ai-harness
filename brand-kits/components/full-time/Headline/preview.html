@@ -1,0 +1,20 @@
+<!-- @dsCard group="Type" height=627 subtitle="Ancizar Serif, heavy and set close" -->
+<style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.b{padding:32px 40px}.b+.b{border-top:1px solid var(--hairline)}.g{display:grid;grid-template-columns:1fr 1fr;gap:40px}.b p{margin-top:12px;color:var(--ink-2);font-size:16px}
+@media(max-width:700px){.b{padding:24px 18px}.g{grid-template-columns:1fr;gap:24px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h("div", { className: "b" }, h(F.Headline, { size: "club" }, "Tottenham"), h("p", null, "Club. The foot of its half of the board. It grows and shrinks with the board.")),
+  h("div", { className: "b" }, h(F.Headline, { size: "pundit" }, "The Numbers Guy"), h("p", null, "Pundit. Who is about to speak.")),
+  h("div", { className: "b g" },
+    h("div", null, h(F.Headline, { size: "page" }, "Settings"), h("p", null, "Page. The title of a page.")),
+    h("div", null, h(F.Headline, { size: "part" }, "Pick your AI Pundit"), h("p", null, "Part. A heading inside a page.")),
+    h("div", null, h(F.Headline, { size: "article" }, "One real match. Six AI Pundits."), h("p", null, "Article. The headline of a longer page.")),
+    h("div", null, h(F.Headline, { size: "section", style: { marginTop: 0 } }, "How a show is made"), h("p", null, "Section. A heading inside a longer page. It brings 40 pixels above it.")))));
+</script>

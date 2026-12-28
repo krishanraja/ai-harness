@@ -1,0 +1,9 @@
+<!-- @dsCard group="Site" width="1440" height=220 subtitle="Fractionl, Pulse, the views and the links" -->
+<div id="root" class="pl-root"></div>
+<script>
+const h = React.createElement, P = window.Pulse;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  h(P.Header, { current: "Index" }),
+  h("p", { className: "pad say" }, "A page outside the index has only the way back."),
+  h(P.Header, { back: { label: "Back to the index", href: "https://pulse.fractionl.ai/" } })));
+</script>

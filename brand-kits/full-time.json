@@ -1,0 +1,2722 @@
+{
+  "$note": "fulltime.fm in the look that went live on 26 December 2026: umber, cream, and each match in its two clubs’ own colours.",
+  "brand": "full-time",
+  "name": "Full Time",
+  "layout": "full-time.layout.mjs",
+  "repo": {
+    "name": "krishanraja/full-time",
+    "commit": "5f2a29c425a22ea66ece1b7d6c095bf91f37014e"
+  },
+  "repos": {
+    "growth": {
+      "name": "krishanraja/growth-full-time",
+      "commit": "0b27c70d3d99704ca00be2d0456ca4d78df08378"
+    }
+  },
+  "is": {
+    "text": "Full Time makes AI Pundit football shows from checked match data. Pick one of six AI Pundits and play a complete show about one real match.",
+    "says": {
+      "in": "src/routes/legal.terms.tsx",
+      "text": "Full Time is a beta service that makes AI Pundit football shows from checked structured match data."
+    }
+  },
+  "look": {
+    "status": "live",
+    "line": "It has been the look of fulltime.fm since 26 December 2026. The logo, the side-eye football, has been on the site since 27 December 2026. Krish approved the social pictures with it on the same day.",
+    "guests": "It has been the look of fulltime.fm since 26 December 2026. The logo, the side-eye football, has been on the site since 27 December 2026. The social pictures with it are approved."
+  },
+  "owner": "Mindmaker LLC and Mindmaker Ltd",
+  "windows": {
+    "club-name": "grows with the board",
+    "claim": "always the same",
+    "label": "always the same"
+  },
+  "claude": "https://claude.ai/artifact/4FEBGoE2YzFGNDy41G2rV1",
+  "drive": "https://drive.google.com/drive/folders/1VKcpaFNEtw-g4gXulj9c-eV3QRqE0lH6",
+  "oldGroups": {
+    "Logos": {
+      "drop": [
+        "README.md"
+      ]
+    }
+  },
+  "wholeSizes": true,
+  "classPrefix": "ft-",
+  "edition": 2,
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "767.98px"
+  },
+  "words": {
+    "who": [
+      {
+        "text": "For anyone who likes football and wants to hear one real match argued out by a character they enjoy.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Full Time is a playful AI football toy with serious facts underneath."
+        }
+      },
+      {
+        "text": "Write so that a ten-year-old can follow it.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Primary copy should work for a ten-year-old"
+        }
+      }
+    ],
+    "voice": [
+      {
+        "text": "Use short, concrete words and give one idea at a time.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "one idea at a time;"
+        }
+      },
+      {
+        "text": "Use the football words people already use.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "football language people already use;"
+        }
+      },
+      {
+        "text": "Add a warm joke where it helps, and never fake excitement.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "no fake certainty or fake excitement."
+        }
+      },
+      {
+        "text": "Say AI Pundit, always. Never call the show a human podcast.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Do not describe the product as a human podcast, a replacement pundit, or a voice skin."
+        }
+      },
+      {
+        "text": "Name a wobble, a miss or a limit plainly.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Names a wobble, miss, or limit honestly"
+        }
+      },
+      {
+        "text": "On the website, tell people the voice is synthetic and that no broadcast audio is used.",
+        "says": {
+          "in": "src/components/ExpandedPlayer.tsx",
+          "text": "Synthetic voice. No broadcast audio."
+        }
+      }
+    ],
+    "logo": [
+      {
+        "text": "The name is Full Time, two words, each with a capital. Only the logo is written FULL_TIME.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "The wordmark renders `FULL_TIME`; the underscore belongs to the mark."
+        }
+      },
+      {
+        "text": "Lime belongs to the logo alone. Never use it for a button, a tab, a link or a progress bar. The one exception is the pause sign and progress line in the social clips.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "not on buttons, tabs, selection, progress or links"
+        }
+      },
+      {
+        "text": "Never recolour, stretch, outline, bevel or animate the logo. Never give the mark a smile, horns, limbs or a wide-open eye.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "do not recolor, stretch, outline, bevel, or animate the logo."
+        }
+      },
+      {
+        "text": "The mark is lime on a dark ground and umber on a light one. Lime on white is too faint to read, so on a light page set the whole logo on an umber panel.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "On a light ground it is umber (#1c1611), never lime, which is close to invisible there."
+        }
+      },
+      {
+        "text": "On an AI Pundit’s paper or a club’s colour, use the mark on its dark disc, or the white wordmark. Lime alone glares there and the eye is lost.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "use the version on the umber disc, because lime alone glares there and the eye is lost."
+        }
+      }
+    ],
+    "colour": [
+      {
+        "text": "The page is umber and the words are cream. Everything bright comes from the two clubs or from an AI Pundit’s paper.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Colour beyond cream comes from the clubs and the AI Pundits’ papers, never from the shell."
+        }
+      },
+      {
+        "text": "Play, pause and progress are cream with an umber icon.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "play, pause and progress are cream with an umber icon"
+        }
+      },
+      {
+        "text": "The ground is flat. No gradient and no grain.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "flat: no gradient and no grain"
+        }
+      },
+      {
+        "text": "Colour never claims which kit a club wore.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "This is decoration, never a claim about which kit was worn."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "On an AI Pundit’s paper, words of 24 pixels or more are cream and smaller words are white. Cream is too faint for small words on The Romantic’s paper."
+      },
+      {
+        "by": "kit",
+        "text": "For another match, never pick the colours by eye. Use the maker page in the Templates folder, or SplitBoard on a web page. Give it two clubs and the score, and it picks the colours."
+      }
+    ],
+    "board": [
+      {
+        "text": "The home club is on the left in its first colour. Newcastle is the exception and starts on its white. The away club is on the right.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "The home club always takes its first colour."
+        }
+      },
+      {
+        "text": "The away club changes to its second colour only when the two would look alike.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "only when the two grounds would be too alike to tell apart"
+        }
+      },
+      {
+        "text": "Each name sits at the foot of its half, in cream or near-black, whichever reads at 6 to 1 or better.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "in an ink that reads on that ground (contrast 6:1 or better)"
+        }
+      },
+      {
+        "text": "The score sits in the seal, over the line where the two halves meet.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "on a solid dark disc over the seam of the board"
+        }
+      },
+      {
+        "text": "A club with no colours on file takes a warm cream or a warm grey.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "A club with no colours on file takes a warm cream or a warm grey."
+        }
+      }
+    ],
+    "covers": [
+      {
+        "text": "Each AI Pundit has one paper colour and one kind of drawing.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "on that AI Pundit's own paper colour, with a motif that reads the match"
+        }
+      },
+      {
+        "text": "The drawing changes with every match, because the code reads the clubs and the score. When there is no match, use the neutral covers, which carry no club’s colour and no goal.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "so a match always looks the same and the next match looks different"
+        }
+      },
+      {
+        "text": "Say that covers are a fresh generated look for each match. Never say an image model drew them.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Do not claim an image model produced them"
+        }
+      }
+    ],
+    "type": [
+      {
+        "text": "Ancizar Serif is for club names, scores, AI Pundit names and headings. Schibsted Grotesk is for everything else.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "(variable, weight 760, upright only) for the score, club names, AI Pundit names, and headings"
+        }
+      },
+      {
+        "text": "Everything is upright and in sentence case. Never spread letters apart. Names and headings are set 2% closer.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Nothing is letter-spaced, and no text is under 14 pixels"
+        }
+      },
+      {
+        "text": "Aim for a page title with no full stop and no small label above it. A headline that is a sentence, or a pair of short lines, takes a full stop: One real match. Six AI Pundits.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "One real match. Six AI Pundits."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The website sets the serif at weight 760, which only its own web font can do. In PowerPoint, Canva and Figma use Ancizar Serif Bold, which is 700. The social pictures use 700 too."
+      }
+    ],
+    "layout": [
+      {
+        "text": "One thing leads: the split board, from edge to edge.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Today has one dominant object: the split board with the seal that holds the score"
+        }
+      },
+      {
+        "text": "The player comes straight after it. Extra detail waits behind “Show me why”.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Secondary explanation sits behind \"Show me why\"."
+        }
+      },
+      {
+        "text": "Corners are square. The only round shapes are the seal, and a club’s own badge on the site.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "the only round shapes are the seal, a round crest and its plate"
+        }
+      },
+      {
+        "text": "The app is one screen and it does not scroll.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "The app is one screen."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "That rule is for the app only. A longer page, such as an article or a landing page, scrolls like any other. Its headline is up to 48 pixels and each section heading is 28. Leave 40 pixels above each section, and keep a line of reading text to 640 pixels wide."
+      }
+    ],
+    "pictures": [
+      {
+        "text": "Every match picture is drawn by Full Time’s own code. The empty seal is for any match, and the profile art was laid out for this kit. There are no photographs.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "No image model, stock photo, or player likeness is involved."
+        }
+      },
+      {
+        "text": "Club badges belong to the clubs. The site shows them beside a club’s name. This kit holds none.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Do not use league, broadcaster, player, or competition marks without recorded permission"
+        }
+      },
+      {
+        "text": "Name the Premier League in words, never with its logo.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "name the Premier League in text, never with its logo"
+        }
+      }
+    ],
+    "motion": [
+      {
+        "text": "Movement explains a change and stops. The full player slides up in 230 milliseconds.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "animation: player-slide 230ms cubic-bezier(0.2, 0.75, 0.25, 1);"
+        }
+      },
+      {
+        "text": "No growing on hover, no looping, no bouncing icons and no counting numbers.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Avoid hover scale, parallax, looping decoration, bouncing icons, and animated numbers."
+        }
+      },
+      {
+        "text": "For anyone who has asked their device for less movement, all of it stops.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "@media (prefers-reduced-motion: reduce)"
+        }
+      }
+    ],
+    "components": [
+      {
+        "text": "A play button is a cream square with an umber triangle. It never glows.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "play, pause and progress are cream with an umber icon"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The one main action on a page is a cream bar, at least 48 pixels tall, with umber words in semibold at 16 pixels. Use one on a page."
+      },
+      {
+        "by": "kit",
+        "text": "Every other action is an underlined word, or a square outline when it is one of several choices."
+      },
+      {
+        "text": "A link is semibold with a 2 pixel underline, at the size of the reading text around it.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Links are underlined, 2 pixels."
+        }
+      },
+      {
+        "text": "Anything a finger presses is at least 44 pixels tall.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Preserve 44-pixel touch targets"
+        }
+      },
+      {
+        "text": "The keyboard ring is 2 pixels of cream, 3 pixels away.",
+        "says": {
+          "in": "src/styles.css",
+          "text": "outline: 2px solid var(--ink); outline-offset: 3px;"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The button that sends a form is the same cream bar."
+      }
+    ],
+    "do": [
+      {
+        "by": "kit",
+        "text": "Start with a match that was really played, and check the score."
+      },
+      {
+        "by": "kit",
+        "text": "Let the two clubs’ colours fill the picture, and keep the rest umber and cream."
+      },
+      {
+        "by": "kit",
+        "text": "Put one name, one score or one line in the serif, and make it large."
+      },
+      {
+        "by": "kit",
+        "text": "Name the AI Pundit who speaks, on that AI Pundit’s own paper."
+      },
+      {
+        "by": "kit",
+        "text": "Say it is AI on every clip: “AI Pundit” beside the name, and “Made by AI from checked match facts”. A clip or a page that the website makes says more: “Synthetic voice. No broadcast audio.”"
+      },
+      {
+        "by": "kit",
+        "text": "Mark a line as a sample until a published show really says it."
+      }
+    ],
+    "never": [
+      {
+        "by": "kit",
+        "text": "A club badge, a league logo, a sponsor or a player’s face in anything made from this kit."
+      },
+      {
+        "text": "Lime outside the logo. The one exception is the pause sign and progress line in the social clips.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Lime is the logo's green and stays on the brand mark alone"
+        }
+      },
+      {
+        "text": "Betting words or betting offers.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "betting framing"
+        }
+      },
+      {
+        "text": "A living pundit’s voice, name or manner.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Contains no living-pundit imitation"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Rounded corners, shadows, glows or gradients on anything you build around the pictures: pages, cards and buttons. The covers and the tab icon are finished drawings, so leave them as they are."
+      },
+      {
+        "text": "Filler such as game-changing, next-generation or unmissable.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Avoid marketing filler such as `game-changing`, `next-generation`, `must-listen`, `unmissable`"
+        }
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "site",
+        "name": "Site",
+        "from": {
+          "css": "src/styles.css",
+          "scope": ":root"
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "ground",
+        "usage": "The page. A flat, warm, very dark brown.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--ground"
+        }
+      },
+      {
+        "name": "ink",
+        "usage": "Words, the play button, progress and the keyboard ring.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--ink"
+        },
+        "on": [
+          "ground",
+          "ground-2",
+          "raise",
+          "seal-ground"
+        ],
+        "large": [
+          "paper-reporter",
+          "paper-gaffer",
+          "paper-numbers-guy",
+          "paper-romantic",
+          "paper-doomer",
+          "paper-wind-up"
+        ]
+      },
+      {
+        "name": "ink-2",
+        "usage": "Quieter words, such as the date of a show.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--ink-2"
+        },
+        "on": [
+          "ground",
+          "ground-2",
+          "raise"
+        ]
+      },
+      {
+        "name": "ink-3",
+        "usage": "The hint inside an empty field.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--ink-3"
+        },
+        "on": [
+          "ground",
+          "raise"
+        ]
+      },
+      {
+        "name": "raise",
+        "usage": "A sheet that opens over the page, and a field.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--raise"
+        }
+      },
+      {
+        "name": "ground-2",
+        "usage": "The tab bar on a phone.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--ground-2"
+        }
+      },
+      {
+        "name": "track",
+        "usage": "The part of a show that has not played yet.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--track"
+        }
+      },
+      {
+        "name": "hairline",
+        "usage": "Thin lines, 1 pixel. It is cream at 13%.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--pitch-line"
+        }
+      },
+      {
+        "name": "seal-ground",
+        "usage": "The dark disc behind a score.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--seal-ground"
+        }
+      },
+      {
+        "name": "on-dark",
+        "usage": "A club’s name on a dark club colour. A little lighter than cream.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--on-dark"
+        }
+      },
+      {
+        "name": "on-light",
+        "usage": "A club’s name on a light club colour.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--on-light"
+        }
+      },
+      {
+        "name": "error",
+        "usage": "A message when something has gone wrong.",
+        "value": {
+          "code": "src/routes/auth.tsx",
+          "match": "text-\\[(#ff8877)\\]"
+        },
+        "on": [
+          "ground",
+          "raise"
+        ]
+      },
+      {
+        "name": "lime",
+        "beware": "The website’s lime. The logo’s green is #6BFF46: use a logo file for it.",
+        "usage": "The lime in the website’s code. The logo pictures hold a slightly different one, #6BFF46, and both are correct where they stand. To match the logo, use a logo file and never this value. The one other use is the pause sign and progress line in the social clips.",
+        "value": {
+          "css": "src/styles.css",
+          "scope": ":root",
+          "var": "--lime"
+        },
+        "shows": [
+          "ground"
+        ]
+      },
+      {
+        "name": "white",
+        "usage": "Small words on an AI Pundit’s paper, under 24 pixels, and nothing else.",
+        "value": {
+          "code": "src/lib/pundit/share-card.server.ts",
+          "match": "const INK = \"(#FFFFFF)\""
+        },
+        "on": [
+          "paper-reporter",
+          "paper-gaffer",
+          "paper-numbers-guy",
+          "paper-romantic",
+          "paper-doomer",
+          "paper-wind-up"
+        ]
+      },
+      {
+        "name": "paper-reporter",
+        "usage": "Behind The Reporter, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  zen: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-gaffer",
+        "usage": "Behind The Gaffer, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  gaffer: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-numbers-guy",
+        "usage": "Behind The Numbers Guy, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  stats: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-romantic",
+        "usage": "Behind The Romantic, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  romantic: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-doomer",
+        "usage": "Behind The Doomer, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  doomer: \"(#[0-9A-F]{6})\""
+        }
+      },
+      {
+        "name": "paper-wind-up",
+        "usage": "Behind The Wind-Up, and nowhere else.",
+        "value": {
+          "code": "src/lib/pundit-cover.ts",
+          "match": "\\n  banter: \"(#[0-9A-F]{6})\""
+        }
+      }
+    ]
+  },
+  "asides": [
+    {
+      "name": "The clubs’ first colours",
+      "where": "Only for that club, on a split board or in the seal. The board changes some of these so that a name can be read. The colour it uses, and the colour of the name on it, are written beside each club. Both clubs keep these unless they are named together below",
+      "colours": [
+        {
+          "name": "Arsenal",
+          "usage": "First colour. On the board it is #C00306, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Arsenal\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Aston Villa",
+          "usage": "First colour. On the board it is #670E36, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Aston Villa\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Bournemouth",
+          "usage": "First colour. On the board it is #C00701, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Bournemouth\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Brentford",
+          "usage": "First colour. On the board it is #BF030E, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Brentford\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Brighton",
+          "usage": "First colour. On the board it is #0057B8, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Brighton\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Chelsea",
+          "usage": "First colour. On the board it is #034694, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Chelsea\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Coventry",
+          "usage": "First colour. On the board it is #59B7E6, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Coventry\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Crystal Palace",
+          "usage": "First colour. On the board it is #1B458F, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Crystal Palace\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Everton",
+          "usage": "First colour. On the board it is #003399, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Everton\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Fulham",
+          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Fulham\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Hull City",
+          "usage": "First colour. On the board it is #F5A12D, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Hull City\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Ipswich",
+          "usage": "First colour. On the board it is #0044A9, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Ipswich\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Leeds",
+          "usage": "First colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Leeds\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Liverpool",
+          "usage": "First colour. On the board it is #C00129, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Liverpool\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Man City",
+          "usage": "First colour. On the board it is #6CABDD, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Man City\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Man Utd",
+          "usage": "First colour. On the board it is #C00701, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Man Utd\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Newcastle",
+          "usage": "First colour. The board starts on Newcastle’s white instead: #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Newcastle\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Nott’m Forest",
+          "usage": "First colour. On the board it is #C00402, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Nott'm Forest\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Sunderland",
+          "usage": "First colour. On the board it is #BF041E, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Sunderland\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Tottenham",
+          "usage": "First colour. On the board it is #132257, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Tottenham\"?: \\[\"(#[0-9A-F]{6})\""
+          }
+        }
+      ]
+    },
+    {
+      "name": "The clubs’ second colours",
+      "where": "Only for the away club, and only when the two would look alike. That is 70 of the 380 matches in a season: any two of Arsenal, Bournemouth, Brentford, Liverpool, Man Utd, Nott’m Forest and Sunderland; any two of Brighton, Chelsea, Crystal Palace, Everton and Ipswich; any two of Fulham, Leeds and Newcastle; Coventry and Man City. The home club keeps its first colour. The maker page in Templates makes the choice for you",
+      "colours": [
+        {
+          "name": "Arsenal",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Arsenal\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Aston Villa",
+          "usage": "Second colour. On the board it is #95BFE5, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Aston Villa\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Bournemouth",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Bournemouth\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Brentford",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Brentford\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Brighton",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Brighton\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Chelsea",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Chelsea\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Coventry",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Coventry\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Crystal Palace",
+          "usage": "Second colour. On the board it is #BF042A, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Crystal Palace\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Everton",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Everton\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Fulham",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Fulham\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Hull City",
+          "usage": "Second colour. On the board it is #0B0908, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Hull City\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Ipswich",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Ipswich\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Leeds",
+          "usage": "Second colour. On the board it is #1D428A, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Leeds\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Liverpool",
+          "usage": "Second colour. On the board it is #00B2A9, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Liverpool\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Man City",
+          "usage": "Second colour. On the board it is #1C2C5B, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Man City\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Man Utd",
+          "usage": "Second colour. On the board it is #FBE122, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Man Utd\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Newcastle",
+          "usage": "Second colour. When Newcastle has to change, the board uses its black instead: #0B0908, with the name in #FFF7EA.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Newcastle\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Nott’m Forest",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Nott'm Forest\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Sunderland",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Sunderland\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        },
+        {
+          "name": "Tottenham",
+          "usage": "Second colour. On the board it is #FBF7EF, with the name in #14100C.",
+          "value": {
+            "code": "src/lib/club-colours.ts",
+            "match": "(?:^|\\n)\\s+\"?Tottenham\"?: \\[\"#[0-9A-F]{6}\", \"(#[0-9A-F]{6})\""
+          }
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "Choose the ground first. A match takes its clubs’ colours, a voice takes its paper, and everything else is umber."
+    },
+    "jobs": [
+      {
+        "job": "The page",
+        "ground": "ground",
+        "words": "ink",
+        "accent": "ink",
+        "line": "hairline"
+      },
+      {
+        "job": "A sheet over the page",
+        "ground": "raise",
+        "words": "ink",
+        "accent": "ink",
+        "line": "hairline"
+      },
+      {
+        "job": "A score",
+        "ground": "seal-ground",
+        "words": "ink",
+        "accent": "ink",
+        "line": "hairline"
+      },
+      {
+        "job": "One AI Pundit speaking",
+        "ground": {
+          "text": "that AI Pundit’s paper, such as `paper-reporter`"
+        },
+        "words": {
+          "text": "`ink` at 24 pixels or more, and `white` below that"
+        },
+        "accent": "ink"
+      },
+      {
+        "job": "One match",
+        "ground": {
+          "text": "the two clubs’ board colours, from the list of clubs in `palette.txt`"
+        },
+        "words": {
+          "text": "`on-dark` or `on-light`, as listed beside each club"
+        },
+        "accent": {
+          "text": "the seal"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "ground": "ground",
+    "text": "ink",
+    "quiet text": "ink-2",
+    "line": "hairline",
+    "main action": "ink",
+    "text on the main action": "ground",
+    "warning": "error"
+  },
+  "smallest": {
+    "by": "kit",
+    "text": "One rule for small sizes: the logo down to 116 pixels wide, the mark down to 24 pixels, and the icon files below that."
+  },
+  "type": {
+    "families": [
+      {
+        "key": "headline",
+        "name": "Names, scores and headings",
+        "family": "Ancizar Serif",
+        "stack": {
+          "css": "src/styles.css",
+          "scope": "@theme inline",
+          "var": "--font-serif"
+        },
+        "usage": "Heavy, upright and set close. Never in italics.",
+        "styles": [
+          {
+            "name": "club-name",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@container (min-width: 700px) >> .match-split > div",
+              "var": "--club",
+              "at": [
+                1440,
+                464.5
+              ],
+              "window": [
+                1440,
+                900
+              ]
+            },
+            "usage": "A club at the foot of its half of the board. It grows with the board, so 104 is the size in a window 1440 by 900.",
+            "sample": {
+              "in": "src/lib/premier-league.ts",
+              "text": "Tottenham"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".match-split-name",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".match-split > div",
+                "var": "--club",
+                "at": [
+                  390,
+                  187
+                ]
+              }
+            }
+          },
+          {
+            "name": "pundit-name",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "var": "--voice-name",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The AI Pundit who is about to speak.",
+            "sample": {
+              "in": "src/components/PersonalitySelector.tsx",
+              "text": "The Numbers Guy"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "var": "--voice-name",
+                "at": [
+                  390,
+                  844
+                ]
+              }
+            }
+          },
+          {
+            "name": "page-title",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".settings-heading",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The title of a page. Past matches is 40 to 56. Privacy, Terms and the waitlist are 36 to 48. This is its size on Settings, where it grows with the height of the page.",
+            "sample": {
+              "in": "src/routes/settings.tsx",
+              "text": "Settings"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "letter-spacing"
+            }
+          },
+          {
+            "name": "heading",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "var": "--rail-head",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "A heading inside a page.",
+            "sample": {
+              "in": "docs/01-brand.md",
+              "text": "Pick your AI Pundit"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "@utility serif",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "var": "--rail-head",
+                "at": [
+                  390,
+                  844
+                ]
+              }
+            }
+          },
+          {
+            "name": "claim",
+            "fontSize": {
+              "code": "src/components/TodayShowPlayer.tsx",
+              "match": "serif-reading mt-1 text-\\[(22px)\\]"
+            },
+            "usage": "A whole sentence in the serif: the claim that “Show me why” explains.",
+            "sample": {
+              "in": "docs/01-brand.md",
+              "text": "The data shows what happened, but not always why."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif-reading",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility serif-reading",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "src/styles.css",
+              "scope": "@utility serif-reading",
+              "prop": "letter-spacing"
+            }
+          }
+        ]
+      },
+      {
+        "key": "text",
+        "name": "Everything else",
+        "family": "Schibsted Grotesk",
+        "stack": {
+          "css": "src/styles.css",
+          "scope": "@theme inline",
+          "var": "--font-sans"
+        },
+        "usage": "Plain and quiet, for everything that is not a name, a score or a heading.",
+        "styles": [
+          {
+            "name": "pundit-line",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "var": "--voice-tag",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The AI Pundit’s own line, under the name. It stays on one line.",
+            "sample": {
+              "in": "docs/01-brand.md",
+              "text": "Counts everything. Trusts almost nothing."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".today-screen",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "var": "--voice-tag",
+                "at": [
+                  390,
+                  844
+                ]
+              }
+            }
+          },
+          {
+            "name": "reading",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "prop": "font-size"
+            },
+            "usage": "Everything that is read.",
+            "sample": {
+              "in": "src/routes/__root.tsx",
+              "text": "Pick an AI Pundit and play a complete football show built from checked match facts."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".today-screen",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "link",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+              "prop": "font-size"
+            },
+            "usage": "An underlined action, at the size of the reading text. Settings, the legal pages and the waitlist use 15 pixels.",
+            "sample": {
+              "in": "src/components/TodayShowPlayer.tsx",
+              "text": "Show me why"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".today-screen",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility textlink",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": ".today-screen",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "label",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": "@utility eyebrow >> @media (min-width: 48rem)",
+              "prop": "font-size"
+            },
+            "usage": "The name of a field, and short words beside a control.",
+            "sample": {
+              "in": "src/routes/settings.tsx",
+              "text": "How Full Time works"
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".today-screen",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "@utility eyebrow",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/styles.css",
+                "scope": "@utility eyebrow",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "small-print",
+            "fontSize": {
+              "css": "src/styles.css",
+              "scope": ".settings-note",
+              "prop": "font-size"
+            },
+            "usage": "The smallest reading size: how a show is made.",
+            "sample": {
+              "in": "src/components/ExpandedPlayer.tsx",
+              "text": "Synthetic voice. No broadcast audio."
+            },
+            "lineHeight": {
+              "css": "src/styles.css",
+              "scope": ".settings-note",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "src/styles.css",
+              "scope": "body",
+              "prop": "font-weight"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "gutter",
+      "usage": "The space at the left and right of a page.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 48rem) >> :root",
+        "var": "--gutter"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ":root",
+        "var": "--gutter"
+      }
+    },
+    {
+      "name": "header",
+      "usage": "The height of the row that holds the logo.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 48rem) >> :root",
+        "var": "--header-h"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ":root",
+        "var": "--header-h"
+      }
+    },
+    {
+      "name": "play-button",
+      "usage": "The side of the play button. It is square.",
+      "phoneUsage": "The side of the play button. In a window 600 pixels tall or less it is 52.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+        "var": "--play",
+        "at": [
+          1440,
+          900
+        ]
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".today-screen",
+        "var": "--play"
+      }
+    },
+    {
+      "name": "cover-gap",
+      "usage": "The space between two covers.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+        "var": "--cover-gap"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".today-screen",
+        "var": "--cover-gap"
+      }
+    },
+    {
+      "name": "cover-edge",
+      "usage": "The cream edge around the cover that is chosen.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": "@media (min-width: 60rem) and (min-height: 481px) >> .today-screen",
+        "var": "--cover-edge"
+      },
+      "phone": {
+        "css": "src/styles.css",
+        "scope": ".today-screen",
+        "var": "--cover-edge"
+      }
+    },
+    {
+      "name": "section-space",
+      "usage": "The space above each section of a longer page.",
+      "value": { "code": "src/components/AnswerPages.tsx", "match": "<section className=\"mt-(\\d+)\">\\s*<h2 className=\"serif text-\\[28px\\] text-foreground\">Questions", "times": 4 }
+    },
+    {
+      "name": "text-space",
+      "usage": "The space between two paragraphs, and under a heading.",
+      "value": { "code": "src/components/AnswerPages.tsx", "match": "slice\\(0, 40\\)\\} className=\"mt-(\\d+) text-ink-2", "times": 4 }
+    },
+    {
+      "name": "tap",
+      "usage": "The least height of anything a finger presses.",
+      "value": {
+        "code": "src/styles.css",
+        "match": "--options-h: calc\\(var\\(--options-gap\\) \\+ (44px)\\)"
+      }
+    }
+  ],
+  "radius": [
+    {
+      "name": "corner",
+      "usage": "Every corner is square.",
+      "value": {
+        "css": "src/styles.css",
+        "scope": ":root",
+        "var": "--radius"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Ancizar Serif",
+      "weight": "700",
+      "desktop": {
+        "drop": "AncizarSerif-Bold.ttf",
+        "sha256": "668e6e5b0e6f48de9bf788eb363b798335d3507533a01758aa11a156d71d158e",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/ancizarserif/v8/PN_lRfmxrmD9dEi_Qbtf91W1xPPTOqu-ZIAJUN0--vAQ.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-AncizarSerif.txt",
+          "sha256": "b15d6b75ec5ada62baf3737ffcab2ca72d1126c3067b07001802f9c8df829caa",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ancizarserif/OFL.txt"
+        }
+      },
+      "use": "Club names, scores, AI Pundit names and headings"
+    },
+    {
+      "family": "Ancizar Serif",
+      "weight": "600",
+      "desktop": {
+        "drop": "AncizarSerif-SemiBold.ttf",
+        "sha256": "9da00c1ed3179067ace38d2f9824ddfaeff21a51afaa4b69c44270a68748731d",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/ancizarserif/v8/PN_lRfmxrmD9dEi_Qbtf91W1xPPTOqu-ZIAJUN0H-vAQ.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-AncizarSerif.txt",
+          "sha256": "b15d6b75ec5ada62baf3737ffcab2ca72d1126c3067b07001802f9c8df829caa",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ancizarserif/OFL.txt"
+        }
+      },
+      "use": "A whole sentence in the serif"
+    },
+    {
+      "family": "Ancizar Serif",
+      "weight": "300 900",
+      "web": {
+        "npm": "@fontsource-variable/ancizar-serif@5.3.1",
+        "path": "files/ancizar-serif-latin-wght-normal.woff2",
+        "sha256": "423ea902dcb1a57f3e11cc1774a20a74ff01e20cb9a3976ac97f4197d67d6ed9"
+      },
+      "noDesktop": "the ready-made files are the ones to install",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-AncizarSerif.txt",
+          "sha256": "b15d6b75ec5ada62baf3737ffcab2ca72d1126c3067b07001802f9c8df829caa",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ancizarserif/OFL.txt"
+        }
+      }
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "weight": "400",
+      "desktop": {
+        "drop": "SchibstedGrotesk-Regular.ttf",
+        "sha256": "357651a7214aa7f518688f3f0deefff8432890825336a75df64185fc3103c965",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/schibstedgrotesk/v7/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SchibstedGrotesk.txt",
+          "sha256": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/schibstedgrotesk/OFL.txt"
+        }
+      },
+      "use": "Small print"
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "weight": "500",
+      "desktop": {
+        "drop": "SchibstedGrotesk-Medium.ttf",
+        "sha256": "2a1f8dfe43d3024b439f1abc0812150b13f792744c2699f068dbae7aeef9eaa1",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/schibstedgrotesk/v7/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNEMEATw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SchibstedGrotesk.txt",
+          "sha256": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/schibstedgrotesk/OFL.txt"
+        }
+      },
+      "use": "Reading"
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "weight": "600",
+      "desktop": {
+        "drop": "SchibstedGrotesk-SemiBold.ttf",
+        "sha256": "5ae8a45dcff8a321e7866fc7b38d31bd9f209bfb20df63272bdff14b5235af18",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/schibstedgrotesk/v7/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMN_MYATw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SchibstedGrotesk.txt",
+          "sha256": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/schibstedgrotesk/OFL.txt"
+        }
+      },
+      "use": "Links, labels and buttons"
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "weight": "700",
+      "desktop": {
+        "drop": "SchibstedGrotesk-Bold.ttf",
+        "sha256": "74fbc0e987983c4b482ba4dd789eac8e95590dc2d94a2dfecfebd5cb31bdea81",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/schibstedgrotesk/v7/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNxcYATw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SchibstedGrotesk.txt",
+          "sha256": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/schibstedgrotesk/OFL.txt"
+        }
+      },
+      "use": "One word that has to stand out"
+    },
+    {
+      "family": "Schibsted Grotesk",
+      "weight": "400 900",
+      "web": {
+        "npm": "@fontsource-variable/schibsted-grotesk@5.3.0",
+        "path": "files/schibsted-grotesk-latin-wght-normal.woff2",
+        "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+      },
+      "noDesktop": "the ready-made files are the ones to install",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-SchibstedGrotesk.txt",
+          "sha256": "3b4f3063b6ac7c1e403e2c4a5e8ef3a58190ff83ed7b15af66511858699139ce",
+          "origin": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/schibstedgrotesk/OFL.txt"
+        }
+      }
+    }
+  ],
+  "marks": [
+    {
+      "thing": "logo",
+      "title": "The logo",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo as tall as the name, including the underscore. That is a tenth of the logo’s width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the logo narrower than 116 pixels on a screen or 25 millimetres in print. That is its width in the header on a phone. Below that, use the mark."
+      },
+      "variants": {
+        "on-dark": {
+          "on": "ground",
+          "png": {
+            "drop": "lockup-green-2731w.png",
+            "sha256": "7b9e56c811dc8e27a5f0d89d2bdce9e7259e49dd3af8156134944bb0d772bf85",
+            "origin": "The website’s own mark and wordmark pictures (src/assets/full-time-icon-and-favicon.png and full-time-wordmark-trim.png), at the sizes and gap the header sets, with the capitals level with the middle of the ball, by make-art.mjs. Nothing is redrawn or enlarged"
+          },
+          "status": "live"
+        }
+      },
+      "rights": {
+        "people": "nobody",
+        "maker": "The mark was drawn for Full Time. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+        "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time, which uses it on its own site and posts",
+        "where": "Wherever Full Time is named"
+      },
+      "noVector": "the mark is a vector, and the name beside it exists only as a picture. It is never traced or enlarged"
+    },
+    {
+      "thing": "mark",
+      "title": "The mark",
+      "kind": "icon",
+      "from": {
+        "svg": "src/assets/full-time-mark.svg"
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark of an eighth of its width."
+      },
+      "smallest": {
+        "text": "Keep the mark at least 24 pixels square. Below that, use the icon files.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Keep the mark at least 24 pixels square"
+        }
+      },
+      "variants": {
+        "on-dark": {
+          "on": "ground",
+          "paint": "as drawn",
+          "status": "live"
+        },
+        "on-light": {
+          "on": "ink",
+          "paint": {
+            "*": "ground"
+          },
+          "status": "approved",
+          "usedIn": {
+            "in": "docs/01-brand.md",
+            "has": "On a light ground it is umber (#1c1611)"
+          }
+        }
+      },
+      "note": "It is a football seen square on, with a half-shut eye glancing sideways. The gaps are open, so the ground shows through them.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Drawn for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. For Full Time’s own work",
+        "where": "Wherever Full Time is named"
+      },
+      "larger": 2000
+    },
+    {
+      "thing": "mark-disc",
+      "title": "The mark on its dark disc",
+      "kind": "icon",
+      "only": true,
+      "from": {
+        "viewBox": {
+          "code": "src/assets/full-time-mark.svg",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "circle",
+            "cx": 500,
+            "cy": 500,
+            "r": 500,
+            "fill": {
+              "css": "src/styles.css",
+              "scope": ":root",
+              "var": "--ground-2"
+            }
+          },
+          {
+            "tag": "path",
+            "fill": {
+              "code": "src/assets/full-time-mark.svg",
+              "match": " fill=\"(#[0-9A-F]{6})\""
+            },
+            "d": {
+              "code": "src/assets/full-time-mark.svg",
+              "match": " d=\"([^\"]+)\""
+            }
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark of an eighth of its width."
+      },
+      "smallest": {
+        "text": "Keep the mark at least 24 pixels square. Below that, use the icon files.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "Keep the mark at least 24 pixels square"
+        }
+      },
+      "variants": {
+        "on-colour": {
+          "on": "paper-reporter",
+          "paint": "as drawn",
+          "status": "approved"
+        }
+      },
+      "note": "For a paper or a club’s colour, where lime alone glares.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Drawn for Full Time",
+        "licence": "An original drawing, made for Full Time on 27 December 2026. For Full Time’s own work",
+        "where": "Wherever Full Time is named"
+      }
+    },
+    {
+      "thing": "wordmark",
+      "title": "The wordmark",
+      "kind": "wide",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the wordmark as tall as its letters."
+      },
+      "smallest": {
+        "text": "Keep the wordmark at least 16 pixels high.",
+        "says": {
+          "in": "docs/01-brand.md",
+          "text": "the wordmark at least 16 pixels high"
+        }
+      },
+      "variants": {
+        "on-dark": {
+          "on": "ground",
+          "png": "src/assets/full-time-wordmark-trim.png",
+          "status": "live"
+        },
+        "white": {
+          "png": {
+            "drop": "wordmark-white-1940w.png",
+            "sha256": "89f703c96f854e28e15b5cfc8b2ca1e40e7455d260e02a4fefa1a0a5bedd0880",
+            "origin": "The white wordmark in Krish’s Drive, 07_Full Time (file 1Fnu5-p0ficLQ9pxkSvBsuKBaunROUap5), cut to the same edges as the green one and not resized"
+          },
+          "status": "approved"
+        },
+        "black": {
+          "png": {
+            "drop": "wordmark-black-1940w.png",
+            "sha256": "c8eaeda09ed504d08aaac4081be7d5d8198e2bd211fdf588c80f32d18e03deaa",
+            "origin": "The white wordmark from Drive in black, cut to the same edges and not resized"
+          },
+          "proposed": true
+        }
+      },
+      "rights": {
+        "maker": "Made with ChatGPT for Full Time.",
+        "licence": "Made with ChatGPT for Full Time, which uses it on its own site and posts",
+        "where": "Wherever Full Time is named",
+        "people": "nobody"
+      },
+      "note": "Each picture has 47 empty pixels above the letters and 113 below. When you centre the name, move it down by one part in 13 of the picture’s height."
+    }
+  ],
+  "icons": [
+    {
+      "file": "public/favicon.svg",
+      "use": "A browser tab, and any square under 24 pixels",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "public/favicon.ico",
+      "use": "A browser tab, on older browsers",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "size": 16,
+      "file": "public/favicon-16.png",
+      "use": "A browser tab, drawn at 16 pixels",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "size": 32,
+      "file": "public/favicon-32.png",
+      "use": "A browser tab on a sharper screen",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "use": "The home screen of an iPhone or iPad",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "public/icon-192.png",
+      "use": "The home screen of an Android phone. Its ground is clear",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "public/icon-512.png",
+      "use": "A large tile. Its ground is clear",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "public/icon-maskable-512.png",
+      "use": "Android, where the phone cuts the shape",
+      "maker": "Made by the website’s own script from the master drawing of the mark",
+      "licence": "Made for Full Time. Free to use for Full Time",
+      "people": "nobody",
+      "status": "live"
+    }
+  ],
+  "channel": [
+    {
+      "name": "share-card-1200x630",
+      "file": "public/og-card.png",
+      "where": "The picture beside a shared link to fulltime.fm",
+      "status": "live",
+      "maker": "Full Time’s own drawing code",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-reporter-1080x1920",
+      "file": {
+        "drop": "clip-opening-reporter-1080x1920.png",
+        "sha256": "2ee95a5ddf143ce8212d916807ddcbe4729c6ca12bf751c5f5a71f8b11490b60",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Reporter",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-gaffer-1080x1920",
+      "file": {
+        "drop": "clip-opening-gaffer-1080x1920.png",
+        "sha256": "d418f1f3e162b0fb54fc2cf1a05e8ecdbc19a139277299f8bc0578b9a4f4960a",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Gaffer",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-numbers-guy-1080x1920",
+      "file": {
+        "drop": "clip-opening-numbers-guy-1080x1920.png",
+        "sha256": "22ba88bcf5cd43c0d3acdf676f1ced4a96a75c954fe2b2cf2228f7cee9401824",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Numbers Guy",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-romantic-1080x1920",
+      "file": {
+        "drop": "clip-opening-romantic-1080x1920.png",
+        "sha256": "937936db1ef64aee9be0fa034db20c03877e58346bb936ae6c82c825c2c00c2b",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Romantic",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-doomer-1080x1920",
+      "file": {
+        "drop": "clip-opening-doomer-1080x1920.png",
+        "sha256": "e5c5d37364280892f5159d4d544ce049292a5b6bae64d781f19c861800d6674a",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Doomer",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-wind-up-1080x1920",
+      "file": {
+        "drop": "clip-opening-wind-up-1080x1920.png",
+        "sha256": "db8fedde3e679e82a1f39466f30b2f6cc9187674f1c4a38bece93dcc01b6ef66",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a vertical clip by The Wind-Up",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-opening-two-pundits-1080x1920",
+      "file": {
+        "drop": "clip-opening-two-pundits-1080x1920.png",
+        "sha256": "a2bd124953e91ca1b17bea77a398fc5dab6b26c21b5385ed418edc5b2d68d405",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The first frame of a clip in which two AI Pundits disagree",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-middle-1080x1920",
+      "file": {
+        "drop": "clip-middle-1080x1920.png",
+        "sha256": "896794c69129adde6fcc5a50d33049c135452268d18c5f790846ad2a5bdef85b",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The middle of a vertical clip, while the voice speaks",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "end-card-1080x1920",
+      "file": {
+        "drop": "end-card-1080x1920.png",
+        "sha256": "b5c45b42bf351ac046ab26477610eb543f5470b45d11a10e5f6ebe1864005730",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The last frame of a vertical clip",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "clip-safe-area-1080x1920",
+      "file": {
+        "drop": "clip-safe-area-1080x1920.png",
+        "sha256": "7a922711fb16ca4743df00035accc39e8ef3800d9b2fe607616888cd3edd5068",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "It marks the parts of a vertical clip that an app covers",
+      "status": "guide",
+      "maker": "Full Time’s own drawing code",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "morning-card-1080x1350",
+      "file": {
+        "drop": "morning-card-1080x1350.png",
+        "sha256": "bf7354d29316752a1ada5fcf3768bb4231cb3690a6d3f2f9cc70c8e2f82591b1",
+        "origin": "The approved morning card, revision 3, drawn again on 27 December 2026 by this kit’s own maker page, with the day after the match and the score as the website writes them"
+      },
+      "where": "A tall post on the morning after a match. The approved design, drawn again with the right day",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "pundit-v-pundit-1080x1350",
+      "file": {
+        "drop": "pundit-v-pundit-1080x1350.png",
+        "sha256": "8746aa225f03df8cda5901e5841c7e6468a0c54e995a3c8127bef0b85bf16d1c",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "A tall post that sets one AI Pundit against another",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "social-share-card-1200x630",
+      "file": {
+        "drop": "social-share-card-1200x630.png",
+        "sha256": "bb0509066f7457304b7a115e13497042abe3391184687259466bfa4defb30794",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "The picture beside a shared link in a social post",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "thumbnail-1280x720",
+      "file": {
+        "drop": "thumbnail-1280x720.png",
+        "sha256": "3f3e57d6b1da6dfbff63c5cacc31d9f4228f4296df9ea0044cefe2e1e71c986c",
+        "origin": "The approved social board, revision 3, with the new logo, rendered by its own script (krishanraja/growth-full-time, brand/social-kit)"
+      },
+      "where": "A YouTube thumbnail",
+      "status": "approved",
+      "maker": "Full Time’s own drawing code, for its approved social pictures",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "podcast-cover-2000",
+      "file": "public/podcast-cover.png",
+      "where": "The cover of the podcast feed. It has no transparency, so no app can show it on white",
+      "status": "live",
+      "maker": "The website’s own script",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "podcast-cover-3000",
+      "file": {
+        "drop": "podcast-cover-3000.png",
+        "sha256": "cd6c35ee4b446bf4c7208c4d43570601ebf07510b280bb0523117b9d05ae4a49",
+        "origin": "The website’s podcast cover at 3000 pixels, by the same rule: the mark from its vector, and the name’s picture under its true size, by make-art.mjs"
+      },
+      "where": "The same cover at the largest size Apple Podcasts takes",
+      "status": "approved",
+      "maker": "The website’s own rule, drawn larger",
+      "licence": "Made for Full Time. No photograph and no club badge. For Full Time’s own site and posts. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+      "people": "nobody"
+    },
+    {
+      "name": "profile-picture-1080",
+      "where": "The profile picture on any network"
+    },
+    {
+      "name": "youtube-banner-2560x1440",
+      "where": "The top of the YouTube channel"
+    },
+    {
+      "name": "x-header-1500x500",
+      "where": "The top of an X profile"
+    },
+    {
+      "name": "linkedin-company-banner-1512x256",
+      "where": "The top of a LinkedIn company page. LinkedIn’s own help page asks for 1512 by 256 pixels, checked on 27 December 2026",
+      "wordsTo": [
+        1040,
+        "The six covers begin after that."
+      ]
+    }
+  ],
+  "bios": [
+    {
+      "where": "The line under the name, on any profile",
+      "limit": 80,
+      "in": "docs/01-brand.md",
+      "text": "One real match. Six AI Pundits. Pick the brain you fancy."
+    },
+    {
+      "where": "X, Instagram, TikTok and any short description",
+      "limit": 150,
+      "by": "kit",
+      "text": "One real match. Six AI Pundits. Every show is written by AI from checked match data and read by a synthetic voice. Free pilot beta at fulltime.fm"
+    },
+    {
+      "where": "YouTube, a podcast app, and the foot of a press note",
+      "by": "kit",
+      "text": "Full Time makes football shows with six AI Pundits. Each one makes a complete show about the same real match from the same checked facts, so you can hear The Numbers Guy count it and The Romantic fall for it. Scripts are written by AI and the voices are synthetic. No broadcast audio is used and no living pundit is imitated. Free pilot beta at fulltime.fm."
+    },
+    {
+      "where": "The invitation, on anything new",
+      "by": "kit",
+      "text": "Pick your AI Pundit. Free pilot beta at fulltime.fm"
+    },
+    {
+      "where": "Why the social posts say “Pick your channel”",
+      "by": "kit",
+      "text": "In a social post each AI Pundit is a numbered channel. CH 1 is The Reporter, CH 2 The Gaffer, CH 3 The Numbers Guy, CH 4 The Romantic, CH 5 The Doomer and CH 6 The Wind-Up."
+    }
+  ],
+  "imagery": [
+    {
+      "name": "cover-reporter",
+      "file": {
+        "drop": "cover-reporter.png",
+        "sha256": "f68e55bee26efd7c59caaa853a0d7155f06f1bd1a3188622a0b02b83f5448d30",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Reporter. Example: Tottenham 3, Coventry 1",
+      "alt": "The Reporter’s cover for Tottenham 3, Coventry 1. A printed newspaper column."
+    },
+    {
+      "name": "cover-gaffer",
+      "file": {
+        "drop": "cover-gaffer.png",
+        "sha256": "d0d89063a8b275874542d795542ed61add0f813a2f3a4448e933c32abd04c330",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Gaffer. Example: Tottenham 3, Coventry 1",
+      "alt": "The Gaffer’s cover for Tottenham 3, Coventry 1. A tactics board, with one mark for each goal."
+    },
+    {
+      "name": "cover-numbers-guy",
+      "file": {
+        "drop": "cover-numbers-guy.png",
+        "sha256": "54aa340c0d4b1b345fed21f99a6879f6f8438ef3b386edfc4d460b919298c33f",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Numbers Guy. Example: Tottenham 3, Coventry 1",
+      "alt": "The Numbers Guy’s cover for Tottenham 3, Coventry 1. A bar chart on squared paper."
+    },
+    {
+      "name": "cover-romantic",
+      "file": {
+        "drop": "cover-romantic.png",
+        "sha256": "05ad617465ecdb5d585ee7e61c2c1d669565f1d8796965c8b01ee55ea971aaee",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Romantic. Example: Tottenham 3, Coventry 1",
+      "alt": "The Romantic’s cover for Tottenham 3, Coventry 1. Woven threads that meet."
+    },
+    {
+      "name": "cover-doomer",
+      "file": {
+        "drop": "cover-doomer.png",
+        "sha256": "6e27e475d0b08d1a9c485ae2b6ba2ff2511fa4a2ff7364382696e6b1ab6f6393",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Doomer. Example: Tottenham 3, Coventry 1",
+      "alt": "The Doomer’s cover for Tottenham 3, Coventry 1. A line that falls."
+    },
+    {
+      "name": "cover-wind-up",
+      "file": {
+        "drop": "cover-wind-up.png",
+        "sha256": "ceae0be823f016681cc334c2fec1c0ee9adec3f71df567ca61a67c663720bf49",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "Beside a show by The Wind-Up. Example: Tottenham 3, Coventry 1",
+      "alt": "The Wind-Up’s cover for Tottenham 3, Coventry 1. Two waves that argue."
+    },
+    {
+      "name": "board-tottenham-coventry",
+      "file": {
+        "drop": "board-tottenham-coventry.png",
+        "sha256": "706cd8557c455e9edd2ae143e8a9a744cde598127d8c16b83e478941cd972eb5",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board, for a slide or an article",
+      "alt": "A split board. Tottenham on navy, Coventry on sky blue, and a seal that reads 3, 1."
+    },
+    {
+      "name": "board-crystal-palace-nottm-forest",
+      "file": {
+        "drop": "board-crystal-palace-nottm-forest.png",
+        "sha256": "e977a9ea132db71becd3a88228a7b9ffb9b4cc44a2cabe7cdc8133dfe4ca10d0",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board with two strong colours",
+      "alt": "A split board. Crystal Palace on blue, Nott’m Forest on red, and a seal that reads 3, 1."
+    },
+    {
+      "name": "board-man-city-sunderland",
+      "file": {
+        "drop": "board-man-city-sunderland.png",
+        "sha256": "47e8fcf851f5feb43dace31855bac2344372b9811201a020a972cc64fe2b8cc9",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board with a light half",
+      "alt": "A split board. Man City on sky blue, Sunderland on red, and a seal that reads 5, 3."
+    },
+    {
+      "name": "board-tottenham-aston-villa",
+      "file": {
+        "drop": "board-tottenham-aston-villa.png",
+        "sha256": "c03b8657bbb4d6c08ca0205476a0f1c5a74a692f3c2a18ff856165c6c4d46e0a",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board with two dark halves",
+      "alt": "A split board. Tottenham on navy, Aston Villa on claret, and a seal that reads 2, 3."
+    },
+    {
+      "name": "board-tall-tottenham-coventry",
+      "file": {
+        "drop": "board-tall-tottenham-coventry.png",
+        "sha256": "1d07d73c3c92dce778056d47dc433f77c13605acd85f2d3a8c886a73d8d30e4e",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The same board in a tall shape, for a phone",
+      "alt": "A tall split board. Tottenham on navy, Coventry on sky blue, and a seal that reads 3, 1."
+    },
+    {
+      "name": "seal-tottenham-coventry",
+      "file": {
+        "drop": "seal-tottenham-coventry.png",
+        "sha256": "a99762572e8f2215411c8b382c81b90d5e5c09ae22037d340744109db32be8b8",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The seal by itself. Its corners are clear",
+      "alt": "A round seal with a woven ring, half blue and half sky blue, that reads 3, 1.",
+      "webWidth": 720
+    },
+    {
+      "name": "seal-ring-tottenham-coventry",
+      "file": {
+        "drop": "seal-ring-tottenham-coventry.png",
+        "sha256": "2aeff4c0641fd5249fccbbe5dca65b2c514d21c09fd5e69b56042fd40878ab0c",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The same seal with no score, for a template where the score is typed",
+      "alt": "A round seal with a woven ring, half blue and half sky blue, and nothing inside it.",
+      "webWidth": 720
+    },
+    {
+      "name": "seal-ring-neutral",
+      "file": {
+        "drop": "seal-ring-neutral.png",
+        "sha256": "333c882749ac361a703165cc6fe065386d5f8a5c3780d03ffae5b06abedc6b41",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "A seal for any match, with no score, when the match’s own seal is not to hand",
+      "alt": "A round seal with a woven ring in cream and warm grey, and nothing inside it.",
+      "webWidth": 720
+    },
+    {
+      "name": "cover-reporter-neutral",
+      "file": {
+        "drop": "cover-reporter-neutral.png",
+        "sha256": "58d4b3a9d5472ebf30adbbd809727f922ba793607fbb659fd57b7ffa3604edcb",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Reporter when there is no match: no club’s colour and no goal in it",
+      "alt": "The Reporter’s cover: a newspaper column in cream, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-gaffer-neutral",
+      "file": {
+        "drop": "cover-gaffer-neutral.png",
+        "sha256": "abd76fd4bd0015e806c51fb5b3a05f1e3eecb5f1c62bae4319eb1618e88a4290",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Gaffer when there is no match: no club’s colour and no goal in it",
+      "alt": "The Gaffer’s cover: a tactics board with one long arrow, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-numbers-guy-neutral",
+      "file": {
+        "drop": "cover-numbers-guy-neutral.png",
+        "sha256": "b756b88bcb5be8b2d0a088cb4836e856acb7d602031394dd96e897e19efe16b0",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Numbers Guy when there is no match: no club’s colour and no goal in it",
+      "alt": "The Numbers Guy’s cover: a bar chart on squared paper, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-romantic-neutral",
+      "file": {
+        "drop": "cover-romantic-neutral.png",
+        "sha256": "84faec26810b4c54963792abe613cb5a83f9d1983d6047b2a60dcc8cbac74f88",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Romantic when there is no match: no club’s colour and no goal in it",
+      "alt": "The Romantic’s cover: a wide curve over fine lines, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-doomer-neutral",
+      "file": {
+        "drop": "cover-doomer-neutral.png",
+        "sha256": "505e8dc6d8e4135eceb13ae54aa7c4d612b58da235dca365f0fa12efa4292549",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Doomer when there is no match: no club’s colour and no goal in it",
+      "alt": "The Doomer’s cover: a line that falls, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "cover-wind-up-neutral",
+      "file": {
+        "drop": "cover-wind-up-neutral.png",
+        "sha256": "b39fdec0fbeb6dd279ce049fb68214469fd3bff9397c395e3d8c933c9ce4d57b",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "The Wind-Up when there is no match: no club’s colour and no goal in it",
+      "alt": "The Wind-Up’s cover: two curves that nearly meet, on that AI Pundit’s own paper."
+    },
+    {
+      "name": "board-newcastle-crystal-palace-not-played",
+      "file": {
+        "drop": "board-newcastle-crystal-palace-not-played.png",
+        "sha256": "4e5c382e18339d1900dc39e5f19a5a966980d83e702fbe8e23c82a1481ff42af",
+        "origin": "Drawn by brand-kits/files/full-time/make-art.mjs, which runs Full Time’s own code (src/lib/pundit-cover.ts, match-seal.ts, match-split.ts and club-colours.ts) at the commit named here"
+      },
+      "maker": "Full Time’s own code",
+      "licence": "Made by Full Time’s own code. No photograph, no image model, no club badge. Free to use for Full Time",
+      "people": "nobody",
+      "where": "An example of the split board before a match has a score. The seal says v",
+      "alt": "A split board. Newcastle on a warm white, Crystal Palace on blue, and a seal that reads v."
+    }
+  ],
+  "office": {
+    "text": "ink",
+    "ground": "ground",
+    "text2": "white",
+    "ground2": "raise",
+    "link": "ink",
+    "visited": "ink",
+    "accents": [
+      "paper-reporter",
+      "paper-gaffer",
+      "paper-numbers-guy",
+      "paper-romantic",
+      "paper-doomer",
+      "paper-wind-up"
+    ],
+    "keep": [
+      "^The$",
+      "^AI Pundit$",
+      "^Free pilot beta at fulltime\\.fm$",
+      "^Full Time is a Mindmaker"
+    ]
+  },
+  "maker": {
+    "title": "A picture of a match"
+  },
+  "templates": [
+    {
+      "name": "deck",
+      "title": "A short deck. It has one line on one paper six times over, so keep the AI Pundit you want and delete the rest",
+      "called": "Full Time: a short deck"
+    },
+    {
+      "name": "one-pager",
+      "title": "One page about Full Time",
+      "called": "Full Time: one page"
+    },
+    {
+      "name": "share-card-1200x630",
+      "title": "A picture to stand beside a shared link",
+      "called": "Full Time: a share card"
+    },
+    {
+      "name": "x-header-1500x500",
+      "title": "The X header, with words you can change",
+      "called": "Full Time: X header"
+    },
+    {
+      "name": "linkedin-company-banner-1512x256",
+      "title": "The LinkedIn company banner, with words you can change",
+      "called": "Full Time: LinkedIn company banner"
+    }
+  ],
+  "none": {
+    "logo on-light": "lime on white is too faint to read, and the name has not been drawn in umber. Put the logo on an umber panel, or use the mark alone in umber",
+    "logo black": "the mark needs its lime. For one colour, use the black wordmark",
+    "logo white": "the mark needs its lime. For one colour, use the white wordmark",
+    "mark black": "the mark comes in lime and in umber only. For one colour, use the black wordmark",
+    "mark white": "the mark comes in lime and in umber only. For one colour, use the white wordmark",
+    "wordmark on-light": "lime on white is too faint to read. Use the black wordmark, or an umber panel",
+    "Email": "the product’s code holds no email design",
+    "Music": "the brand has no music"
+  },
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/full-time-logo-on-dark-2731w.png` on umber, the very dark brown of every Full Time page. On a light page, put it on an umber panel that leaves the logo’s clear space on every side, or use the mark alone in umber, `logos/full-time-mark-on-light.svg`. On an AI Pundit’s own colour, which this kit calls a paper, or on a club’s colour, use `logos/full-time-mark-disc-on-colour.svg` or `logos/full-time-wordmark-white-1940w.png`. For print in one colour, `logos/full-time-wordmark-black-1940w.png` (proposed) or `logos/full-time-wordmark-white-1940w.png`. The FULL_TIME lettering was made with ChatGPT for Full Time."
+    },
+    {
+      "job": "A space too small for the logo",
+      "text": "24 pixels or wider: `logos/full-time-mark-on-dark.svg`. Under 24, or in a browser tab: `icons/favicon.svg`. At 16 pixels: `icons/favicon-16.png`, a simpler drawing made for that size."
+    },
+    {
+      "job": "A social post",
+      "text": "`Channel art/` holds an approved example of every kind. For a post about any match, open `Templates/full-time-maker.html` (proposed) in Chrome or Edge. Choose the two clubs, the score, the day and the AI Pundit, and save the picture. It draws the morning card, the first frame of a clip and the match board in two shapes, and it picks the colours, the cover and the day line itself. It needs no internet."
+    },
+    {
+      "job": "The main action on a page",
+      "text": "One cream bar, at least 48 pixels tall, with umber words in Schibsted Grotesk SemiBold at 16 pixels. Everything else is an underlined word. `brand-book.pdf` shows it on a page."
+    },
+    {
+      "job": "A longer page, such as a landing page",
+      "text": "It may scroll. The page headline is up to 48 pixels, a section heading is 28, and there are 40 pixels above each section. `brand-book.pdf` has one worked example."
+    },
+    {
+      "job": "A deck, or one page to send",
+      "text": "`Templates/full-time-deck.pptx` and `Templates/full-time-one-pager.pptx` (proposed)."
+    },
+    {
+      "job": "A picture beside a shared link",
+      "text": "`Channel art/share-card-1200x630.png` is the one fulltime.fm sends. For a new one, edit `Templates/full-time-share-card-1200x630.pptx` (proposed)."
+    },
+    {
+      "job": "A profile or the podcast",
+      "text": "`Channel art/podcast-cover-2000.png` is the podcast’s cover on the site. `Channel art/podcast-cover-3000.png` is the same cover, larger. `Channel art/profile-picture-1080.png` and the banners beside it are proposed. To change the words on a banner, edit `Templates/full-time-x-header-1500x500.pptx` or `Templates/full-time-linkedin-company-banner-1512x256.pptx`. The words are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "The words that invite people",
+      "text": "“Pick your AI Pundit. Free pilot beta at fulltime.fm”. The social posts say “Pick your channel” because each AI Pundit is a numbered channel there. The six numbers are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "A match, a seal or a cover",
+      "text": "The seal is the round dial that holds the score. `Imagery/` has boards, seals and covers from real matches, and a neutral seal and six neutral covers for when there is no match. For another match, use `Templates/full-time-maker.html`. On a web page, use SplitBoard in the Claude design system, linked below. The website adds a light grain over each cover on screen. The cover files here are flat."
+    },
+    {
+      "job": "Colours and sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` for code."
+    }
+  ],
+  "questions": [
+    "May the proposed files listed above be used? One yes clears them all. Until then, use a template only for a draft to show Krish.",
+    "Do you want the whole logo in umber for white pages? The mark may already be used that way, and the name beside it has not been drawn in umber.",
+    "The social clips have a lime pause sign and progress line. Keep them, or redraw them in cream?",
+    "The social posts say “Pick your channel”. Keep that, or change it to “Pick your AI Pundit”?"
+  ],
+  "retired": [
+    "The look before 26 December 2026: the lime play button, the floodlight behind the score, rounded corners and Instrument Serif.",
+    "The logo used until 27 December 2026, and everything in the folder `00_Brand-Assets`, which shows it."
+  ],
+  "leftOut": [
+    {
+      "what": "Club badges",
+      "why": "They belong to the clubs. The website shows them beside a club’s name, and nothing made from this kit may.",
+      "never": true
+    },
+    {
+      "what": "The six clubs in the code that are not on the Teams page this season",
+      "why": "This kit lists only the 20 clubs people can choose on fulltime.fm today.",
+      "manifestOnly": true
+    },
+    {
+      "what": "The social board’s contact sheets, its long-name tests and its clip with a timing map",
+      "why": "They are for the people who run the social kit, and stay with it.",
+      "manifestOnly": true
+    },
+    {
+      "what": "A LinkedIn banner for a person, 1584 by 396",
+      "why": "Full Time has a company page to fill and no personal profile.",
+      "never": true
+    }
+  ],
+  "kinds": {
+    "note": "The website adds a light grain over each cover on screen. The cover files here are flat.",
+    "list": [
+      {
+        "starts": "cover",
+        "job": "One AI Pundit’s cover for Tottenham 3, Coventry 1. Use it only beside words about that match. For anything else, take the neutral one or draw the match with the maker page"
+      },
+      {
+        "starts": "board",
+        "job": "The split board, wide. Use it only beside words about that match"
+      },
+      {
+        "starts": "board-tall",
+        "job": "The same board in a tall shape, for a phone or a tall post"
+      },
+      {
+        "starts": "seal-tottenham",
+        "job": "The seal with its score, on a clear ground. Use it only for that match"
+      },
+      {
+        "starts": "seal-ring-tottenham",
+        "job": "The same seal with no score, for a template where the score is typed"
+      },
+      {
+        "starts": "seal-ring-neutral",
+        "job": "The empty seal that suits any match. Type the score on top"
+      },
+      {
+        "starts": "cover-reporter-neutral",
+        "job": "The Reporter when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-gaffer-neutral",
+        "job": "The Gaffer when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-numbers-guy-neutral",
+        "job": "The Numbers Guy when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-romantic-neutral",
+        "job": "The Romantic when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-doomer-neutral",
+        "job": "The Doomer when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "cover-wind-up-neutral",
+        "job": "The Wind-Up when there is no match. No club’s colour and no goal in it"
+      },
+      {
+        "starts": "board-newcastle-crystal-palace-not-played",
+        "job": "The split board before a match has a score. The seal says v"
+      }
+    ]
+  },
+  "laidOut": {
+    "maker": "Laid out for Full Time, with its own marks and pictures",
+    "licence": "Laid out for Full Time’s own site and posts. No photograph and no club badge. Where the FULL_TIME lettering is on it, that lettering was made with ChatGPT for Full Time",
+    "print": {
+      "maker": "Laid out for Full Time. The mark was drawn for Full Time. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+      "licence": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time, which uses it on its own site and posts"
+    }
+  },
+  "notes": [
+    "The website adds a light grain over each cover on screen. The cover files here are flat.",
+    "The club colours are public facts about the clubs, kept in the product’s own list. The board darkens some of them so that a name on them can be read.",
+    "The mark and its disc are vectors, taken from the website’s own master drawing. The name exists only as a picture.",
+    "The approved social pictures are finished, and no word in them is changed, with one exception. The morning card was drawn again on 27 December 2026, because the first one gave the day of the match as the morning after it. The others differ from the website in two small ways. They write a score with a longer dash, where the website uses a hyphen. They write two clubs in full, Manchester City and Nottingham Forest, where the website writes Man City and Nott’m Forest. Anything new is written as the website writes it, and the maker page does that by itself.",
+    "The line on the clip guide that says “platform UI” means the buttons and captions an app lays over a clip.",
+    "On a phone the heading “This match’s AI Pundit” is 23.8 pixels and not 27, because the website makes that longer line smaller until it fits."
+  ],
+  "guests": true,
+  "logoNote": "The mark is an original drawing, made for Full Time on 27 December 2026. The FULL_TIME lettering was made with ChatGPT for Full Time.",
+  "rightsLine": "for Full Time’s own work only. Anybody else needs a yes from Mindmaker LLC and Mindmaker Ltd. The FULL_TIME lettering was made with ChatGPT for Full Time."
+}

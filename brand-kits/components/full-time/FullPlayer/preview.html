@@ -1,0 +1,23 @@
+<!-- @dsCard group="Player" height=764 subtitle="The whole player, with speed and time" -->
+<style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.g{display:grid;grid-template-columns:448px minmax(0,1fr);gap:56px;padding:32px 40px;align-items:center}.g>:first-child{outline:1px solid var(--hairline)}.say{display:grid;gap:20px;max-width:34rem;padding-top:8px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);padding:0 0 24px;gap:24px}.say{padding:0 18px}.g>:first-child{outline:0}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+function Demo() {
+  const [at, seek] = React.useState(67), [on, set] = React.useState(true), [speed, setSpeed] = React.useState(1);
+  return h("div", { className: "g" },
+    h(F.FullPlayer, { match: spurs, name: "The Reporter", date: "Mon 19 Oct 2026", status: on ? "Now playing" : "Paused", at, of: 199, playing: on, speed, onSeek: seek, onToggle: () => set(!on), onSpeed: setSpeed }),
+    h("div", { className: "say" }, h(F.Headline, { size: "part" }, "It slides up over the page"),
+      h("p", null, "The upright marks are the time bar. This show has one for every 5 seconds, and a longer one for every 15. Press anywhere on it to jump."),
+      h("p", null, "The chosen speed has a cream edge and heavier words."),
+      h("p", null, "The last line says who made the show and how. Never leave it out.")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

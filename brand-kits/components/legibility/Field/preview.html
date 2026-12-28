@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=374 subtitle="A label above, a 3 pixel ink frame" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;padding:32px 40px}
+@media(max-width:700px){.g{grid-template-columns:1fr;padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "g" },
+  h(L.Field, { label: "Your email", type: "email", placeholder: "you@company.com", autoComplete: "off", hint: "We’ll email you a sign-in link." }),
+  h(L.Field, { label: "By keyboard", className: "lg-field lg-ring", defaultValue: "you@company.com" }),
+  h(L.Field, { label: "Your email", defaultValue: "you@company", error: "Enter an email address, such as you@company.com." }),
+  h(L.Field, { label: "Read only", readOnly: true, defaultValue: "legibility.io" })));
+</script>

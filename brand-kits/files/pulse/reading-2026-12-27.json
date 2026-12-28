@@ -1,0 +1,729 @@
+{
+ "note": "What pulse.fractionl.ai showed on 27 December 2026: the reading, its band, its ten voting inputs and the seven days before it. Read from the page that day. Nothing in it is made up.",
+ "data": {
+  "asOf": "2026-12-27",
+  "pinned": false,
+  "weights": {
+   "demand": 0.5,
+   "supply": 0.2,
+   "culture": 0.3
+  },
+  "weightKnown": true,
+  "receipt": {
+   "possible": 10,
+   "count": 10,
+   "link": -9.5,
+   "votes": [
+    {
+     "source": "adzuna",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "serpapi_jobs",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "sec_edgar",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "serpapi_linkedin",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "census_bfs_pbs",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "bls_incorporated",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "newsapi",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "trial_hn_wide",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "trial_wikipedia",
+     "date": "2026-12-27",
+     "carried": false
+    },
+    {
+     "source": "trial_trends",
+     "date": "2026-12-27",
+     "carried": false
+    }
+   ]
+  },
+  "days": [
+   {
+    "date": "2026-12-21",
+    "overall": 48,
+    "range": {
+     "low": 44,
+     "high": 53
+    },
+    "coverage": 0.84,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 54.7,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 37,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 85,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 64,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-21",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 43,
+      "date": "2026-12-20",
+      "carried": true
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 53,
+      "date": "2026-12-20",
+      "carried": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-22",
+    "overall": 49,
+    "range": {
+     "low": 44,
+     "high": 54
+    },
+    "coverage": 0.93,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 54.7,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 41.2,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 86,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 64,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 44,
+      "date": "2026-12-22",
+      "carried": false
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 53,
+      "date": "2026-12-20",
+      "carried": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "overall": 49,
+    "range": {
+     "low": 44,
+     "high": 54
+    },
+    "coverage": 1,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 46,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 39.3,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 86,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 62,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 45,
+      "date": "2026-12-23",
+      "carried": false
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 73,
+      "date": "2026-12-23",
+      "carried": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-24",
+    "overall": 48,
+    "range": {
+     "low": 42,
+     "high": 53
+    },
+    "coverage": 0.84,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 36.8,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 41.2,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 88,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 62,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-24",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 45,
+      "date": "2026-12-23",
+      "carried": true
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 73,
+      "date": "2026-12-23",
+      "carried": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-25",
+    "overall": 48,
+    "range": {
+     "low": 42,
+     "high": 53
+    },
+    "coverage": 0.84,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 38.5,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 39.3,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 87,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 62,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-25",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 45,
+      "date": "2026-12-23",
+      "carried": true
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 73,
+      "date": "2026-12-23",
+      "carried": true
+     }
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "overall": 47,
+    "range": {
+     "low": 42,
+     "high": 53
+    },
+    "coverage": 1,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 38.3,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 38.5,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 87,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 60,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 44,
+      "date": "2026-12-26",
+      "carried": false
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 64,
+      "date": "2026-12-26",
+      "carried": false
+     }
+    ]
+   },
+   {
+    "date": "2026-12-27",
+    "overall": 47,
+    "range": {
+     "low": 42,
+     "high": 51
+    },
+    "coverage": 1,
+    "votes": [
+     {
+      "source": "adzuna",
+      "pillar": "demand",
+      "value": 40.3,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "serpapi_jobs",
+      "pillar": "demand",
+      "value": 38.7,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "sec_edgar",
+      "pillar": "demand",
+      "value": 87,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "serpapi_linkedin",
+      "pillar": "supply",
+      "value": 100,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "census_bfs_pbs",
+      "pillar": "supply",
+      "value": 64,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "bls_incorporated",
+      "pillar": "supply",
+      "value": 38,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "newsapi",
+      "pillar": "culture",
+      "value": 60,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "trial_hn_wide",
+      "pillar": "culture",
+      "value": 40,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "trial_wikipedia",
+      "pillar": "culture",
+      "value": 44,
+      "date": "2026-12-27",
+      "carried": false
+     },
+     {
+      "source": "trial_trends",
+      "pillar": "culture",
+      "value": 55,
+      "date": "2026-12-27",
+      "carried": false
+     }
+    ]
+   }
+  ],
+  "monthly": {
+   "dates": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "months": [
+    "2026-12",
+    "2026-12",
+    "2026-12",
+    "2026-12",
+    "2026-12",
+    "2026-12",
+    "2026-12"
+   ],
+   "confidence": [
+    0.84,
+    0.93,
+    1,
+    0.84,
+    0.84,
+    1,
+    1
+   ],
+   "overall": [
+    48,
+    49,
+    49,
+    48,
+    48,
+    47,
+    47
+   ],
+   "demand": [
+    59,
+    61,
+    57,
+    55,
+    55,
+    55,
+    55
+   ],
+   "supply": [
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67
+   ],
+   "culture": [
+    50,
+    50,
+    55,
+    55,
+    55,
+    52,
+    50
+   ]
+  },
+  "today": {
+   "overall": 47,
+   "range": {
+    "low": 42,
+    "high": 51
+   },
+   "delta30d": -3,
+   "comparedWith": {
+    "date": "2026-11-27",
+    "overall": 50
+   },
+   "demand": {
+    "score": 55,
+    "delta30d": -3
+   },
+   "culture": {
+    "score": 50,
+    "delta30d": -8
+   },
+   "supply": {
+    "score": 67,
+    "delta30d": 0
+   }
+  }
+ },
+ "citation": "Fractional Working Index (FWI), Pulse by Fractionl. 47 (band 42 to 51), Stable, as of 27 December 2026. Data coverage 100%. https://pulse.fractionl.ai/?week=2026-12-27"
+}

@@ -1,0 +1,108 @@
+{
+  "namespace": "MindmakeDesignSystem_059e25",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "site": {
+    "within": ".mm-site",
+    "skip": "supports|scripting|orientation|min-width: 26|print|max-height",
+    "least": 13,
+    "parts": [
+      {
+        "note": "Buttons, links, masthead, footer, notice and form.",
+        "from": [
+          {
+            "css": "src/styles/mindmake.css",
+            "want": "\\.mm-(button|text-link|subscribe-cta|skip|header|nav|footer|action-bar|cookie|contact-form|form-error|claim|visually-hidden|entity-note)\\b",
+            "drop": "route-|mm-bar-visible|mm-brief|mm-lead|html|:root"
+          }
+        ]
+      },
+      {
+        "note": "The question row.",
+        "from": [
+          {
+            "css": "src/styles/journey.css",
+            "want": "journey-(detail|questions|in)\\b"
+          }
+        ]
+      },
+      {
+        "note": "Sheets, traps, ways and the rail.",
+        "from": [
+          {
+            "css": "src/components/homepage-release/homepageSections.css",
+            "want": "hs-(section|inner|title|row|lede|rail|trap|traps|traps-track|ways|ways-track|problem|bow-a|bow-b)\\b",
+            "drop": "data-reveal|has\\(|hs-words|hs-how|hs-get|hs-build|hs-era|hs-problem"
+          }
+        ]
+      },
+      {
+        "note": "The size of a headline on a sheet.",
+        "rules": [
+          ".mm-homepage-release .hs-section .hs-title{font:300 var(--journey-heading)/1.02 var(--mm-serif);letter-spacing:-.045em;text-wrap:balance}"
+        ]
+      },
+      {
+        "note": "The pen stroke.",
+        "from": [
+          {
+            "css": "src/components/homepage-release/integration.css",
+            "want": "hs-ul|mm-hero-(your|row|line|ul-draw|row-in|row-fade)\\b",
+            "drop": "outgoing|probe"
+          }
+        ]
+      },
+      {
+        "note": "The door.",
+        "from": [
+          {
+            "css": "src/components/homepage-release/component-styles.css",
+            "want": "route-doors",
+            "drop": "data-doors|preview-mobile"
+          },
+          {
+            "css": "src/components/homepage-release/homepageSections.css",
+            "want": "route-doors"
+          },
+          {
+            "css": "src/components/homepage-release/integration.css",
+            "want": "route-doors",
+            "drop": "preview-mobile"
+          }
+        ]
+      },
+      {
+        "note": "The card that turns.",
+        "from": [
+          {
+            "css": "src/styles/vs-tilt-card.css",
+            "want": "vs-tilt-card"
+          }
+        ]
+      }
+    ]
+  },
+  "grounds": {
+    "class": "mm-site",
+    "on": {
+      "ink": {"piece": "Ground", "props": {"tone": "ink"}},
+      "raise": {"piece": "Ground", "props": {"tone": "raise"}},
+      "paper": {"piece": "Ground", "props": {"tone": "paper"}}
+    },
+    "pieces": [
+      {"piece": "Button", "says": "", "props": {}, "words": "Start building your AI brain"},
+      {"piece": "Button", "says": "as a link", "props": {"href": "https://mindmake.co"}, "words": "Start building your AI brain"},
+      {"piece": "Button", "says": "quiet", "props": {"variant": "quiet"}, "words": "Save a copy"},
+      {"piece": "Button", "says": "quiet, as a link", "props": {"variant": "quiet", "href": "https://mindmake.co"}, "words": "Save a copy"},
+      {"piece": "Link", "says": "", "props": {"href": "https://mindmake.co"}, "words": "How it works"}
+    ]
+  }
+}

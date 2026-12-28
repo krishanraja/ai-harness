@@ -1,0 +1,26 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><style>
+@font-face{font-family:"B612 Cover";src:url("../../fonts/web/b612-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"B612 Cover";src:url("../../fonts/web/b612-latin-700-normal.woff2") format("woff2");font-weight:700}
+html,body{margin:0;height:288px;background:var(--paper);overflow:hidden}
+.w{position:relative;width:960px;height:288px}svg{position:absolute;left:0;top:0}
+.ink{fill:var(--ink)}.tone{fill:var(--tone)}.band{fill:var(--band-flat)}.grid{fill:var(--grid-flat)}
+.txt{position:absolute;left:40px;bottom:32px;max-width:400px;color:var(--ink)}
+.name{margin:0 0 0 -6px;font-family:"B612 Cover",var(--font-text);font-weight:700;font-size:120px;line-height:.9;letter-spacing:-.042em}
+.tag{margin:22px 0 0;font-family:"B612 Cover",var(--font-text);font-weight:400;font-size:17px;line-height:1.4;text-wrap:balance}
+</style></head><body><div class="w">
+<!--
+blocks: tone 72x230 twice, Cooling and Growing; band-flat 43x230, the band of the reading; one disc of ink, 56 wide, the reading itself
+arrangement: the page itself in one look. The ruler stands over the sheet, and the sheet runs off the foot of the cover
+pattern: the printed scale from 0 to 100, 21 ticks at 4.8 pixels to a point, with the taller ones and a grid-flat line where a level starts, and one dot at 47, the reading of 27 December 2026, on its band from 42 to 51
+steps and radii: 24px for a tick at a ten, 36px where a level starts, square corners everywhere but the dot
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<path class="tone" d="M624 58h72v230h-72ZM768 58h72v230h-72Z"/>
+<path class="band" d="M681.6 58h43.2v230h-43.2Z"/>
+<path class="grid" d="M623 58h2v230h-2ZM695 58h2v230h-2ZM767 58h2v230h-2ZM839 58h2v230h-2Z"/>
+<path class="ink" d="M502.5 38h3v14h-3ZM526 28h4v24h-4ZM550.5 38h3v14h-3ZM574 28h4v24h-4ZM598.5 38h3v14h-3ZM621 16h6v36h-6ZM646.5 38h3v14h-3ZM670 28h4v24h-4ZM693 16h6v36h-6ZM718 28h4v24h-4ZM742.5 38h3v14h-3ZM765 16h6v36h-6ZM790.5 38h3v14h-3ZM814 28h4v24h-4ZM837 16h6v36h-6ZM862 28h4v24h-4ZM886.5 38h3v14h-3ZM910 28h4v24h-4ZM934.5 38h3v14h-3ZM480 16h6v36h-6ZM954 16h6v36h-6ZM480 52h480v6h-480Z"/>
+<circle class="ink" cx="705.6" cy="173" r="28"/>
+</svg>
+<div class="txt"><p class="name">Pulse</p><p class="tag">A daily measure of hiring activity, executive availability and market interest.</p></div>
+</div></body></html>

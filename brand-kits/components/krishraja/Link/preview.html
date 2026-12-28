@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=233 subtitle="The quiet form of the button" -->
+<style>
+.g{display:grid;grid-template-columns:1fr 1fr 1fr}.b{padding:24px 32px 28px}.sky{background:var(--sky)}.ink{background:var(--ink);color:var(--white)}.home{background:none}.b p{font-size:17px}.pair{grid-column:1/-1}
+@media(max-width:700px){.g{grid-template-columns:1fr}.b{padding:20px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h("div", { className: "g" },
+  h("div", { className: "b sky pair" }, h(K.Button, { label: "Ask about a keynote", href: "https://www.krishraja.com/ai-keynote-speaker" }), h(K.Link, { label: "Watch my AI leadership demo", href: "https://www.krishraja.com/ai-keynote-speaker", external: true })),
+  h("div", { className: "b" }, h(K.Link, { label: "See the advisory practice", href: "https://mindmake.co", external: true }), h("p", null, "On white")),
+  h("div", { className: "b sky" }, h(K.Link, { label: "Read what I publish", href: "https://makeyourmindup.ai", external: true }), h("p", null, "On sky")),
+  h("div", { className: "b ink h-ink" }, h(K.Link, { label: "See the session", href: "https://maven.com/p/48674a/create-your-business-agentic-org-chart", external: true }), h("p", null, "On ink")))));
+</script>

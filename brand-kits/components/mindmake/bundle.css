@@ -1,0 +1,319 @@
+/* mind/make: the site's own rules, for the components in this system.
+   Colours, type, spacing and corners come from tokens.css. The rules below "The site's own code" are copied
+   from the live website by a script, and are not hand-written here. One thing is changed on the way: a label the
+   site sets under 13px, in capitals or spaced out is 13px in sentence case here. The live site still needs the same change. */
+
+/* Fallback faces shaped like the real ones, so nothing jumps while a font loads. */
+@font-face{font-family:"Archivo Fallback";src:local("Helvetica Neue"),local("HelveticaNeue");ascent-override:86.6447%;descent-override:20.7237%;line-gap-override:0%;size-adjust:101.3333%}
+@font-face{font-family:"Archivo Fallback Arial";src:local("Arial"),local("ArialMT");ascent-override:85.8362%;descent-override:20.5303%;line-gap-override:0%;size-adjust:102.2878%}
+@font-face{font-family:"Newsreader Fallback";src:local("Georgia");ascent-override:76.4676%;descent-override:27.5699%;line-gap-override:0%;size-adjust:96.1192%}
+@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("CourierNewPSMT");ascent-override:102.5167%;descent-override:27.5045%;line-gap-override:0%;size-adjust:99.9837%}
+/* The site calls two fonts by these names. */
+@font-face{font-family:"Newsreader Variable";src:url("../fonts/web/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo Variable";src:url("../fonts/web/archivo-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* The site has no sentence on its cream sheet, so its own rule leaves one in cream there. This is the site's own quiet ink for paper. */
+.mm-homepage-release .hs-traps .hs-lede{color:var(--hs-paper-ink-2)}
+/* What the site's own reset gives every page, so a piece keeps its size and its letters on a page that has none. Any rule of the page wins over the type. */
+*,*::before,*::after{box-sizing:border-box}
+:where(body){margin:0;background:var(--mm-bg);color:var(--mm-fg);font:400 17px/1.5 var(--font-serif);-webkit-font-smoothing:antialiased}
+:where(p,h1,h2,h3,figure,ul,ol){margin:0}:where(img,svg){display:block;max-width:100%}
+/* The space between one paragraph and the next, and between words and the button under them. A rule of your own wins over it. */
+:where(p + p){margin-top:.75em}:where(p + .mm-button,p + .mm-link){margin-top:1.25em}
+:where([class^="mm-"],[class^="hs-"],[class^="route-"]):focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
+
+/* The site's older names, kept so work made with them still draws. New work uses the names in tokens.json. */
+:root, [data-theme="ink"], .mm-on-ink {
+  --mm-ink: #0a100d;
+  --mm-ink2: #111a16;
+  --mm-ink3: #18241f;
+  --mm-ink-raise: #1e2c26;
+  --mm-line: #22322b;
+  --mm-hair: #1a2620;
+  --mm-paper: #f2f1ea;
+  --mm-paper2: #fbfaf5;
+  --mm-paper-line: #dedcd0;
+  --mm-tx: #e6ede8;
+  --mm-tx2: #b0c0b7;
+  --mm-mut: #788c82;
+  --mm-tx-d: #131c17;
+  --mm-tx2-d: #4a554e;
+  --mm-mut-d: #7c857a;
+  --mm-mint-hover: #96eec5;
+  --mm-mint-d: #2f6f51;
+  --mm-mint-wash-d: #e4efe8;
+  --mm-amber-wash: #2b2113;
+  --mm-amber-d: #9a5a1c;
+  --mm-amber-text: #e0a44a;
+  --mm-chrome-ink: #06110d;
+  --mm-chrome-ink2: #0b1913;
+  --mm-chrome-menu: #050e0a;
+  --mm-chrome-muted: #a79c8b;
+  --mm-chrome-statement: #aebcb3;
+  --mm-chrome-small: #76887e;
+  --mm-chrome-secondary: #93a399;
+  --mm-chrome-bar: rgba(3,13,9,.78);
+  --mm-chrome-rule: rgba(157,240,200,.18);
+  --hs-ink-2: #0d1c16;
+  --hs-ground-problem: #0b1812;
+  --hs-ground-get: #11291f;
+  --hs-cream-2: rgba(234,223,200,.78);
+  --hs-cream-3: rgba(234,223,200,.62);
+  --hs-paper-ink-2: rgba(19,34,26,.72);
+  --hs-amber: #e0a44a;
+  --mm-hairline: var(--mm-hair);
+  --mm-ground-light: rgba(127,227,180,.07);
+  --text-body: var(--mm-fg);
+  --text-secondary: var(--mm-fg2);
+  --text-muted: var(--mm-muted);
+  --surface-page: var(--mm-bg);
+  --surface-card: var(--mm-bg2);
+  --surface-panel: var(--mm-ink3);
+  --accent-answer: var(--mm-mint);
+  --accent-moved: var(--mm-amber);
+  --mm-space-1: 3px;
+  --mm-space-2: 8px;
+  --mm-space-3: 11px;
+  --mm-space-4: 14px;
+  --mm-space-5: 18px;
+  --mm-space-6: 24px;
+  --mm-space-7: 32px;
+  --mm-space-8: 48px;
+  --mm-shell-max: 1240px;
+  --mm-measure-article: 720px;
+  --mm-measure-legal: 920px;
+  --mm-i-card: 40px;
+  --mm-i-lane: 30px;
+  --mm-i-heading: 36px;
+  --mm-i-section: 54px;
+  --mm-radius-panel: 3px;
+  --mm-shadow-mint-ring: 0 0 0 4px #12291f;
+}
+[data-theme="raise"], .mm-on-raise {
+  --text-body: var(--mm-fg);
+  --text-secondary: var(--mm-fg2);
+  --text-muted: var(--mm-muted);
+  --surface-page: var(--mm-bg);
+  --surface-card: var(--mm-bg2);
+  --surface-panel: var(--mm-ink3);
+  --accent-answer: var(--mm-mint);
+  --accent-moved: var(--mm-amber);
+  --mm-line: #35473e;
+  --mm-hair: #2b3a33;
+  --mm-mut: #8a9e93;
+  --mm-hairline: #2b3a33;
+  --mm-ground-light: rgba(127,227,180,.05);
+}
+[data-theme="paper"], .mm-on-paper {
+  --text-body: var(--mm-fg);
+  --text-secondary: var(--mm-fg2);
+  --text-muted: var(--mm-muted);
+  --surface-page: var(--mm-bg);
+  --surface-card: var(--mm-bg2);
+  --surface-panel: var(--mm-ink3);
+  --accent-answer: var(--mm-mint);
+  --accent-moved: var(--mm-amber);
+  --mm-ink: #f2f1ea;
+  --mm-ink2: #fbfaf5;
+  --mm-ink3: #fbfaf5;
+  --mm-line: #dedcd0;
+  --mm-hair: #dedcd0;
+  --mm-tx: #131c17;
+  --mm-tx2: #4a554e;
+  --mm-mut: #7c857a;
+  --mm-amber-text: #9a5a1c;
+  --mm-hairline: #dedcd0;
+  --mm-ground-light: rgba(10,16,13,.035);
+  --mm-shadow-mint-ring: 0 0 0 4px #e4efe8;
+}
+:root {
+  --mm-serif: var(--font-serif);
+  --mm-body: var(--font-serif);
+  --mm-grotesque: var(--font-grotesque);
+  --mm-mono: var(--font-mono);
+  --mm-chrome-serif: var(--font-serif);
+  --mm-safe-top: 0px;
+  --mm-safe-right: 0px;
+  --mm-safe-bottom: 0px;
+  --mm-safe-left: 0px;
+  --mm-bar-reserve: 0px;
+  --mm-cookie-reserve: 0px;
+  --mm-header-height: var(--mm-header-bar);
+  --mm-edge: var(--journey-edge);
+  --journey-heading: clamp(34px, min(4.2vw, 6.1svh), 60px);
+  --journey-swap: .26s;
+  --journey-ease: ease-out;
+}
+
+/* A band of the page that brings its own ground. */
+.mm-on-ink {
+  --mm-bg: {{token mm-bg ink}};
+  --mm-bg2: {{token mm-bg2 ink}};
+  --mm-fg: {{token mm-fg ink}};
+  --mm-fg2: {{token mm-fg2 ink}};
+  --mm-muted: {{token mm-muted ink}};
+  --mm-rule: {{token mm-rule ink}};
+  --mm-mint-bright: {{token mm-mint-bright}};
+  --mm-mint-dim: {{token mm-mint-dim}};
+  --mm-mint-ink: {{token mm-mint-ink}};
+  --mm-mint: {{token mm-mint ink}};
+  --mm-mint-wash: {{token mm-mint-wash ink}};
+  --mm-amber: {{token mm-amber ink}};
+  --mm-focus: {{token mm-focus ink}};
+}
+.mm-on-raise {
+  --mm-bg: {{token mm-bg raise}};
+  --mm-bg2: {{token mm-bg2 raise}};
+  --mm-fg: {{token mm-fg raise}};
+  --mm-fg2: {{token mm-fg2 raise}};
+  --mm-muted: {{token mm-muted raise}};
+  --mm-rule: {{token mm-rule raise}};
+  --mm-mint-dim: {{token mm-mint-dim}};
+  --mm-mint: {{token mm-mint raise}};
+  --mm-mint-wash: {{token mm-mint-wash raise}};
+  --mm-amber: {{token mm-amber raise}};
+  --mm-focus: {{token mm-focus raise}};
+}
+.mm-on-paper {
+  --mm-bg: {{token mm-bg paper}};
+  --mm-bg2: {{token mm-bg2 paper}};
+  --mm-fg: {{token mm-fg paper}};
+  --mm-fg2: {{token mm-fg2 paper}};
+  --mm-muted: {{token mm-muted paper}};
+  --mm-rule: {{token mm-rule paper}};
+  --mm-mint-dim: {{token mm-mint-dim}};
+  --mm-mint: {{token mm-mint paper}};
+  --mm-mint-wash: {{token mm-mint-wash paper}};
+  --mm-amber: {{token mm-amber paper}};
+  --mm-focus: {{token mm-focus paper}};
+}
+.mm-on-ink, .mm-on-raise, .mm-on-paper { background: var(--mm-bg); color: var(--mm-fg); }
+
+/* The page. */
+.mm-site{background:var(--mm-bg);color:var(--mm-fg);font-family:var(--font-serif);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.mm-site *,.mm-site *::before,.mm-site *::after,.mm-homepage-release *,.mm-homepage-release *::before,.mm-homepage-release *::after{box-sizing:border-box}
+:where(.mm-site) :where(h1,h2,h3,h4,p,figure,dl,dd){margin:0}
+:where(.mm-site) :where(button,input,textarea,select){font:inherit}
+:where(.mm-site) :where(a){color:inherit;text-decoration:none}
+.mm-site :focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
+/* The live site draws the keyboard's ring in bright mint on light grounds too, where it cannot be seen. Here it is dark mint there. */
+.mm-homepage-release .hs-traps{--mm-focus:var(--hs-mint-d)}
+/* And the pen stroke, which the live site draws in bright mint on cream, is dark mint there. */
+.mm-homepage-release .hs-traps.hs-traps .hs-title .hs-ul{--hero-ul:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M2.0 16.6 C4.0 16.4 10.2 15.8 14.3 15.3 C18.3 14.8 22.4 14.1 26.5 13.7 C30.6 13.4 34.7 13.3 38.8 13.3 C42.8 13.3 46.9 13.8 51.0 14.0 C55.1 14.1 59.2 14.2 63.3 14.3 C67.3 14.5 71.4 14.8 75.5 14.9 C79.6 15.0 83.7 15.2 87.8 15.1 C91.8 14.9 95.9 14.4 100.0 14.1 C104.1 13.8 108.2 13.6 112.3 13.4 C116.3 13.1 120.4 12.8 124.5 12.7 C128.6 12.6 132.7 12.9 136.8 12.7 C140.8 12.6 144.9 12.1 149.0 11.9 C153.1 11.8 157.2 12.1 161.3 11.9 C165.3 11.7 169.4 11.1 173.5 10.9 C177.6 10.7 181.7 10.9 185.8 10.7 C189.8 10.5 196.0 10.0 198.0 9.9' fill='none' stroke='%232f6b4c' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.mm-brand{display:inline-flex;align-items:center;text-decoration:none}
+.mm-brand img{display:block;height:auto}
+.mm-homepage-release{--r3-serif:var(--font-serif);--r3-sans:var(--font-grotesque);--r3-mono:var(--font-mono);--mint:#9df0c8;--paper:#eee2cc;font-family:var(--font-serif)}
+.mm-homepage-release button{font:inherit}
+button.mm-text-link{border:0;padding:0;background-color:transparent;cursor:pointer}
+
+/* Instruments */
+
+--mm-i-heading-sm:28px; /* @kind spacing */
+
+}
+@media (max-width:700px){:root{--mm-header-bar:64px}}
+
+/* Three grounds, treated as themes. A ground is a band of the page; each redefines
+   the whole palette for its own subtree, so a component dropped in is correct without knowing where it is. */
+.mm-on-ink{--mm-bg:#0a100d;--mm-bg2:#111a16;--mm-fg:#e6ede8;--mm-fg2:#b0c0b7;--mm-muted:#788c82;--mm-rule:#22322b;--mm-hairline:#1a2620;
+--mm-ink:#0a100d;--mm-ink2:#111a16;--mm-ink3:#18241f;--mm-tx:#e6ede8;--mm-tx2:#b0c0b7;--mm-mut:#788c82;--mm-line:#22322b;--mm-hair:#1a2620;
+--mm-mint:var(--mm-mint-bright);--mm-mint-dim:#3e8e68;--mm-mint-wash:#12291f;--mm-amber-text:#e0a44a;background:var(--mm-bg);color:var(--mm-fg)}
+.mm-on-raise{--mm-bg:#1e2c26;--mm-bg2:#111a16;--mm-line:#35473e;--mm-hair:#2b3a33;--mm-mut:#8a9e93;--mm-muted:#8a9e93;--mm-rule:#35473e;--mm-hairline:#2b3a33;background:var(--mm-bg);color:var(--mm-fg)}
+.mm-on-paper{--mm-bg:#f2f1ea;--mm-bg2:#fbfaf5;--mm-fg:#131c17;--mm-fg2:#4a554e;--mm-muted:#7c857a;--mm-rule:#dedcd0;--mm-hairline:#dedcd0;
+--mm-ink:#f2f1ea;--mm-ink2:#fbfaf5;--mm-ink3:#fbfaf5;--mm-tx:#131c17;--mm-tx2:#4a554e;--mm-mut:#7c857a;--mm-line:#dedcd0;--mm-hair:#dedcd0;
+--mm-mint:#2f6f51;--mm-mint-dim:{{token mm-mint-dim}};--mm-mint-wash:#e4efe8;--mm-amber-text:#9a5a1c;background:var(--mm-bg);color:var(--mm-fg)}
+
+/* Base + class layer, as the site has it. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mm-site{min-width:320px;background:var(--mm-bg);color:var(--mm-fg);font-family:var(--mm-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.mm-site *,.mm-site *::before,.mm-site *::after{box-sizing:border-box}
+:where(.mm-site) :where(h1,h2,h3,h4,p,figure,blockquote,dl,dd){margin:0}
+:where(.mm-site) :where(p,li,blockquote,figcaption,cite,dd,small,summary,legend){text-wrap:balance}
+.mm-site h1,.mm-site h2,.mm-site h3,.mm-site h4{font-family:var(--mm-serif);font-weight:400;letter-spacing:-.04em;line-height:1;text-wrap:balance;color:var(--mm-fg)}
+.mm-site h1{font-size:clamp(44px,7vw,76px);font-weight:380;letter-spacing:-.05em;line-height:.96}
+.mm-site h2{font-size:clamp(32px,4.4vw,52px);font-weight:390}
+.mm-site h3{font-size:clamp(22px,2.5vw,30px);font-weight:420;letter-spacing:-.03em}
+.mm-site :where(button,input,textarea,select){font:inherit}
+.mm-site :where(a){color:inherit;text-decoration:none}
+.mm-site img{max-width:100%}
+.mm-site :focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
+.mm-claim{display:block;text-wrap:balance;font-family:var(--mm-serif);font-weight:400;letter-spacing:-.02em;line-height:1.06;color:var(--mm-mint)}
+.mm-label{display:block;font-family:var(--mm-mono);font-size:13px;font-weight:400;letter-spacing:.02em;color:var(--mm-muted)}
+.mm-meta{font-family:var(--mm-mono);font-size:13px;font-weight:400;letter-spacing:.02em;color:var(--mm-muted)}
+.mm-mono{font-family:var(--mm-mono);font-variant-numeric:tabular-nums}
+.mm-lede{max-width:62ch;color:var(--mm-fg2);font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
+.mm-container{width:min(var(--mm-shell-max),calc(100% - (2 * var(--mm-gutter))));margin-inline:max(var(--mm-gutter),calc((100% - var(--mm-shell-max)) / 2)) auto}
+.mm-section{padding-block:var(--mm-section)}
+.mm-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.mm-amber{color:var(--mm-amber-text,var(--mm-amber))}
+.mm-struck{text-decoration:line-through;text-decoration-color:var(--mm-amber);text-decoration-thickness:1px}
+a{color:var(--mm-mint)}a:hover{color:var(--mm-mint-hover)}
+
+/* Component class layer. States (hover, active, keyframes) that inline styles cannot express. */
+/* Buttons */
+.mm-button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:10px;border:1px solid var(--mm-mint-bright);border-radius:2px;background:var(--mm-mint-bright);color:var(--mm-mint-ink);padding:11px 20px;font:700 15px/1.1 var(--mm-grotesque);letter-spacing:-.01em;text-transform:none;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .1s ease,transform .1s ease,box-shadow .1s ease}
+@media (hover:hover) and (pointer:fine){.mm-button:hover{background:#96eec5;color:var(--mm-mint-ink);box-shadow:0 0 0 4px var(--mm-mint-wash)}}
+.mm-button:active{background:var(--mm-mint-dim);transform:translateY(1px)}
+.mm-button-quiet{border-color:var(--mm-rule);background:transparent;color:var(--mm-mint)}
+@media (hover:hover) and (pointer:fine){.mm-button-quiet:hover{border-color:var(--mm-mint-dim);background:var(--mm-mint-wash);color:var(--mm-mint);box-shadow:none}}
+.mm-button-small{min-height:40px;padding:9px 14px;font-size:13px}
+.mm-button[disabled],.mm-button[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.mm-button:focus-visible,.mm-text-link:focus-visible,.mm-subscribe-cta:focus-visible{outline:2px solid var(--mm-focus);outline-offset:3px;border-radius:2px}
+/* Text link */
+.mm-text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mm-mint);font-family:var(--mm-mono);font-size:13px;letter-spacing:.02em;text-decoration:none;background-image:linear-gradient(var(--mm-mint),var(--mm-mint));background-repeat:no-repeat;background-position:0 calc(50% + .9em);background-size:0 1px;transition:background-size .12s ease}
+@media (hover:hover) and (pointer:fine){.mm-text-link:hover{background-size:100% 1px;color:var(--mm-mint)}}
+/* Subscribe CTA (hairline mint, a step below the filled button) */
+.mm-subscribe-cta{display:inline-flex;align-items:center;gap:.5em;width:max-content;min-height:32px;padding:.7em 1em;color:var(--mm-chrome-mint);border:1px solid rgba(157,240,200,.45);font:600 13px/1 var(--mm-grotesque);letter-spacing:.02em;text-decoration:none;transition:background-color .12s ease}
+.mm-subscribe-cta:hover{background:rgba(157,240,200,.08);color:var(--mm-chrome-mint)}
+.mm-badge{display:inline-flex;align-items:center;padding:.42em .7em .36em;color:#9df0c8;border:1px solid rgba(157,240,200,.45);border-radius:999px;font:600 13px/1 var(--mm-grotesque);letter-spacing:.02em;white-space:nowrap}
+/* Quote */
+.mm-quote{border-left:2px solid var(--mm-mint-dim);padding-left:16px;font-family:var(--mm-serif)}
+.mm-quote cite{display:block;margin-top:10px;font:400 13px/1.3 var(--mm-mono);letter-spacing:.02em;font-style:normal;color:var(--mm-muted)}
+/* Skip link */
+.mm-skip{position:fixed;top:8px;left:8px;z-index:1000;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;background:var(--mm-mint-bright);color:var(--mm-mint-ink);font-family:var(--mm-mono);font-size:13px;transform:translateY(-150%)}
+.mm-skip:focus{transform:translateY(0)}
+/* Hairline grid */
+.mm-hairline-grid{display:grid;gap:1px;background:var(--mm-rule);border:1px solid var(--mm-rule);border-radius:3px;overflow:hidden}
+.mm-hairline-grid>*{background:var(--mm-bg2);padding:16px 18px}
+/* Selectable card (mint = the answer) */
+.mm-choice{position:relative;display:grid;gap:6px;text-align:left;border:1px solid var(--mm-rule);border-radius:3px;background:var(--mm-bg2);color:var(--mm-fg);padding:16px 18px;cursor:pointer;transition:border-color .1s ease,background .1s ease}
+.mm-choice:hover{border-color:var(--mm-mint-dim)}
+.mm-choice[aria-pressed="true"]{border-color:var(--mm-mint);background:var(--mm-mint-wash)}
+/* Chip */
+.mm-chip{display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border:1px solid var(--mm-rule);border-radius:2px;background:transparent;color:var(--mm-fg2);font:400 13px/1 var(--mm-mono);letter-spacing:.02em;cursor:pointer;transition:background .1s ease,border-color .1s ease,color .1s ease}
+.mm-chip:hover{border-color:var(--mm-mint-dim);color:var(--mm-fg)}
+.mm-chip[aria-pressed="true"]{background:var(--mm-mint-bright);border-color:var(--mm-mint-bright);color:var(--mm-mint-ink)}
+/* Marquee */
+.mm-marquee{overflow:hidden;background:var(--mm-mint-bright);transform:rotate(-2deg);padding:10px 0}
+.mm-marquee-track{display:flex;white-space:nowrap;width:max-content;animation:mm-marquee 26s linear infinite}
+.mm-marquee span{font-family:var(--mm-serif);font-size:clamp(15px,1.6vw,19px);color:var(--mm-mint-ink);padding:0 20px}
+@keyframes mm-marquee{to{transform:translateX(-50%)}}
+/* Instruments */
+.mm-i{display:block;color:var(--mm-tx2);overflow:visible}
+.mm-i-hot{stroke:var(--mm-mint)}
+.mm-i-fill{fill:var(--mm-mint-wash);stroke:var(--mm-mint)}
+.mm-i-needle{transform-origin:24px 34px;animation:mm-i-sweep 11s ease-in-out infinite}
+@keyframes mm-i-sweep{0%,100%{transform:rotate(-46deg)}50%{transform:rotate(43deg)}}
+.mm-i-trace{animation:mm-i-trace 5.5s linear infinite}
+@keyframes mm-i-trace{from{transform:translateX(0)}to{transform:translateX(20px)}}
+.mm-i-leaf{transform-origin:24px 24px;animation:mm-i-fall 5s linear infinite}
+@keyframes mm-i-fall{0%{transform:rotateX(0);opacity:1}44%{transform:rotateX(-84deg);opacity:.5}50%{transform:rotateX(-90deg);opacity:.42}56%{transform:rotateX(-84deg);opacity:.5}100%{transform:rotateX(0);opacity:1}}
+.mm-i-card{animation:mm-i-lift 6s ease-in-out infinite}
+@keyframes mm-i-lift{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2.5px)}}
+.mm-i-run{animation:mm-i-travel 5s linear infinite}
+@keyframes mm-i-travel{from{transform:translateX(-10px)}to{transform:translateX(0)}}
+.mm-i-climb rect{animation:mm-i-climb 6s ease-in-out infinite}
+@keyframes mm-i-climb{0%{x:10px;y:30px;width:8px;height:10px}40%{x:20px;y:23px;width:8px;height:17px}80%{x:30px;y:14px;width:8px;height:26px}100%{x:10px;y:30px;width:8px;height:10px}}
+@media (prefers-reduced-motion:reduce){.mm-i-needle,.mm-i-trace,.mm-i-leaf,.mm-i-card,.mm-i-run,.mm-i-climb rect{animation:none}}
+
+/* ===== The site's own code ===== */
+{{site}}
+/* The margin and the space of a section, as the site sets them: 63.36px and 45px at 1440 by 900, 20px at the sides of a phone,
+   and a wider margin once the window passes 1440px. */
+:root,.mm-site,.mm-homepage-release{--journey-edge:max(clamp(20px,4.4vw,72px),calc((100vw - 1440px)/2));--journey-space:clamp(32px,5vh,64px);--mm-edge:var(--journey-edge);--mm-gutter:clamp(20px,4vw,64px);--mm-header-inline:var(--journey-edge)}
+.mm-site .mm-container{width:auto;max-width:none;margin-inline:var(--journey-edge);padding-inline:0}
+.mm-site .mm-header > .mm-container{width:100%;margin-inline:0;padding-inline:var(--journey-edge)}
+.mm-homepage-release .hs-section.hs-section{--hs-edge:var(--journey-edge);padding-block:var(--journey-space)}
+/* A chrome piece shown on its own sits in the flow. The live site fixes both to the window. */
+.mm-header.is-still{position:relative;inset:auto}
+.mm-action-bar.is-still{position:relative;inset:auto}

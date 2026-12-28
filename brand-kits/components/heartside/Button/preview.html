@@ -1,0 +1,18 @@
+<!-- @dsCard group="Actions" height=405 subtitle="Burgundy, 54 pixels tall, 6 pixel corners" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null,
+  box(side(
+    stack(h(H.Button, { label: "Make one for my dog" }), say("The main button")),
+    stack(h(H.Button, { label: "Make one for my dog", className: "is-pointed" }), say("With the pointer on it")),
+    stack(h(H.Button, { label: "Make one for my dog", className: "is-ringed" }), say("By keyboard")),
+    stack(h(H.Button, { label: "Next", disabled: true }), say("Cannot be pressed yet"))),
+  ),
+  box(side(
+    stack(h("div", null, h(H.Button, { label: "Upload", variant: "ink" })), say("A second choice")),
+    stack(h("div", null, h(H.Button, { label: "Upload", variant: "ink", className: "is-ringed" })), say("By keyboard")))),
+  h("div", { className: "hs-on-stamp" }, box(side(
+    stack(h(H.Button, { label: "Make one for my dog", variant: "cream" }), say("On burgundy")),
+    stack(h("div", null, h(H.Button, { label: "Upload", variant: "ink" })), say("The outline turns cream")))))));
+</script>

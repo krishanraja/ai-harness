@@ -1,0 +1,2272 @@
+{
+  "$note": "Heartside in the look approved on 25 December 2026: cream pages, one deep burgundy, ink, the dog with a letter, and large Brygada 1918. The shop pages in this look are finished and unpublished.",
+  "brand": "heartside",
+  "name": "Heartside",
+  "layout": "heartside.layout.mjs",
+  "repo": {
+    "name": "krishanraja/heartside",
+    "commit": "4a2abbdb2532a02948a551d2df9e0ee7321c31a7"
+  },
+  "repos": {
+    "growth": {
+      "name": "krishanraja/growth-heartside",
+      "commit": "4b7468362cf08c51547485a0266032c8d845ec6c"
+    }
+  },
+  "is": {
+    "text": "Heartside paints your dog from one photo onto a mug, a blanket or a portrait, as a gift from the dog to the person it loves.",
+    "says": {
+      "in": "docs/SELLING.md",
+      "text": "Heartside paints your dog from one photo onto a mug, a blanket or a portrait, as a gift from the dog to the person it loves."
+    }
+  },
+  "look": {
+    "status": "approved",
+    "line": "Krish approved this look on 25 December 2026, from two pictures: the social card and the end card. No page of the shop shows it yet: heartside.io is closed to visitors, and its new pages are finished and not published. Today the shop and the Facebook cover still wear the earlier look.",
+    "guests": "The owner approved this look on 25 December 2026, from two pictures: the social card and the end card. No page of the shop shows it yet: heartside.io is closed to visitors, and its new pages are finished and not published. Today the shop and the Facebook cover still wear the earlier look."
+  },
+  "owner": "Mindmaker LLC and Mindmaker Ltd",
+  "classPrefix": "hs-",
+  "edition": 2,
+  "wholeSizes": true,
+  "claude": "https://claude.ai/artifact/f0c0918f-7f85-4167-b1ee-1e8cac3eaf4c",
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "899.98px"
+  },
+  "words": {
+    "who": [
+      {
+        "text": "For people in the United States who love a dog, or love someone who does.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "We ship to US addresses only."
+        }
+      },
+      {
+        "text": "People already sign cards “from the dog”. Heartside makes that real for partners, parents, best friends, and dog moms and dads.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "People already sign cards \"from the dog\", and Heartside makes that real for partners, parents, best friends and dog moms and dads."
+        }
+      }
+    ],
+    "voice": [
+      {
+        "text": "In a note, the dog is speaking. “I” is the dog and “you” is the person it loves.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "I is the dog, you is the"
+        }
+      },
+      {
+        "text": "Be warm first and funny second.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "person, warm first and funny second"
+        }
+      },
+      {
+        "text": "Sign a note “Love,” and the dog’s name.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "signed \"Love, [dog]\""
+        }
+      },
+      {
+        "text": "A dog’s name on a note has up to 14 letters. For a longer one, use a nickname.",
+        "says": {
+          "in": "shopify/assets/hs-journey.js",
+          "text": "NAME_MAX = 14"
+        }
+      },
+      {
+        "text": "Keep a business headline plain, warm and true.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "Business headlines stay plain, warm and true."
+        }
+      },
+      {
+        "text": "Use US spelling. Never use an exclamation mark.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "dashes, no exclamation marks anywhere (Buddy included),"
+        }
+      },
+      {
+        "text": "A joke may tease the person’s habits. It is never about their body, looks, age, money, job or family.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "their habits and life with the dog, never their body,"
+        }
+      }
+    ],
+    "logo": [
+      {
+        "text": "The mark is a chestnut dachshund, winking, with a cream envelope and a burgundy heart.",
+        "says": {
+          "repo": "growth",
+          "in": "docs/brand/official/README.md",
+          "text": "The official symbol is the geometric chestnut dachshund giving a playful wink while holding a cream envelope with a burgundy heart."
+        }
+      },
+      {
+        "text": "The burgundy square behind the dog is part of the mark. Never cut the dog out of it.",
+        "says": {
+          "repo": "growth",
+          "in": "docs/brand/official/README.md",
+          "text": "The burgundy background is part of this approved edition."
+        }
+      },
+      {
+        "text": "Never trace it, recolor it or draw it again.",
+        "says": {
+          "repo": "growth",
+          "in": "docs/brand/official/README.md",
+          "text": "Do not auto-trace, remove its background, change the expression or regenerate the design"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "On burgundy the square melts into the ground, so only the dog shows. The end card uses it that way."
+      },
+      {
+        "text": "In the shop’s header the square has softly rounded corners. On a card its corners are square.",
+        "says": {
+          "in": "design/brand-v5/README.md",
+          "text": "with rounded corners from `hs-brand.css`"
+        }
+      },
+      {
+        "text": "There is no logo in letters for this look. Write Heartside in Brygada 1918 Bold, as an ordinary word.",
+        "says": {
+          "repo": "growth",
+          "in": "docs/brand/official/README.md",
+          "text": "This decision approves the icon; no new wordmark is included."
+        }
+      },
+      {
+        "text": "The shop still uses its older logo, the word heartside over a pink heart, in two places: a first page shown without its header, and the logo it gives to search engines. It clashes with the burgundy, so it is not in this kit. Whether the dog replaces it there is not decided.",
+        "says": {
+          "in": "design/brand-v5/README.md",
+          "text": "The wordmark is still used by `assets/hs-logo.png` (the hero without a header, and the Organization logo in the structured data)."
+        }
+      }
+    ],
+    "colour": [
+      {
+        "text": "The page is cream, the words are ink, and there is one strong color: burgundy.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "The page is `#FBF6F1`, type is `#121010`, and the one accent is the burgundy `#9E1A45`"
+        }
+      },
+      {
+        "text": "A filled burgundy button is always the next step towards the gift. Nothing else on a page is one.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "a filled burgundy button (--hs-buy) is always the next step towards the gift, and"
+        }
+      },
+      {
+        "text": "Words on burgundy are warm cream.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "with `#FAF3EB` words on it at 7.1 to 1"
+        }
+      },
+      {
+        "text": "A whole burgundy ground is for the end card, the offer strip, and a slide that makes one point.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "the brand burgundy: the buying button, the offer strip, a chosen answer, a field that needs one"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The bright colors come from the paintings. Keep everything around a painting cream, ink or burgundy."
+      }
+    ],
+    "type": [
+      {
+        "text": "Brygada 1918 is for a title, a name, a price, the main button and a line in the dog’s voice.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "Brygada 1918 for a title, a name, a price, a filled button and a line in the dog's voice."
+        }
+      },
+      {
+        "text": "Karla is for everything a person reads or fills in.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "Karla for everything read or filled in: labels, options, fields, hints, legal lines and the footer."
+        }
+      },
+      {
+        "text": "Courier Prime is for paperwork only, such as the one line at the foot of the shop.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "Courier Prime: paperwork only."
+        }
+      },
+      {
+        "text": "A headline is one color. If it has a second line in burgundy, that line stands by itself under it.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "A headline is one colour, and a burgundy second line under it is a line of its own."
+        }
+      },
+      {
+        "text": "Write a label the way you would say it. No words in capitals, and no letters spread apart.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "no capitals set by CSS, no added letter spacing"
+        }
+      },
+      {
+        "text": "Nothing a shopper must read is under 13 pixels. The company line at the foot of a phone is 12.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "Nothing a shopper must read on a phone is under 13px (the company line is 12px"
+        }
+      }
+    ],
+    "layout": [
+      {
+        "by": "kit",
+        "text": "Put the words above and the painting below. The words start at the left, and the mark stands at the top right."
+      },
+      {
+        "by": "kit",
+        "text": "One page differs. On a phone, the shop’s first page sets a white headline low on the painting, with no burgundy line."
+      },
+      {
+        "by": "kit",
+        "text": "Let the painting run off the bottom and both sides. Never frame it, tilt it or fade it."
+      },
+      {
+        "text": "Corners are 6 pixels on anything you press or fill in, and 8 on a card or a picture. Two things differ: a small choice has 8, and a gift’s card and a note have 6.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "6px on anything pressed or filled in, 8px on a card or a picture."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Show one gift at a time. Two or three pictures side by side need the same size and the same top edge."
+      }
+    ],
+    "pictures": [
+      {
+        "text": "Every gift is artwork only. Never show or describe a mug, a blanket or a portrait with words on it.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "Never show or describe a mug, print or blanket with words on it."
+        }
+      },
+      {
+        "text": "The six dogs are examples, not customers. Never present one as a customer or as proof.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "are examples, not customers. They carry no \"customer\" label, and they are never presented as a testimonial"
+        }
+      },
+      {
+        "text": "Show the picture as it is. No badge that says “Example”, and no slogan on it.",
+        "says": {
+          "repo": "growth",
+          "in": "engine/media.py",
+          "text": "no Example badges"
+        }
+      },
+      {
+        "text": "Never say handmade or hand-painted. An AI artwork system makes the painting.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "The painting is made by the painter, an AI artwork system."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The gift pictures are drawn by computer. They show how a gift is meant to look, and are not photographs of a finished one."
+      }
+    ],
+    "motion": [
+      {
+        "text": "Movement is small and quick. A color changes in a fifth of a second.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "transition: background-color 0.2s var(--hs-ease)"
+        }
+      },
+      {
+        "text": "For anyone who has asked their device for less movement, nothing moves.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "All motion sits under prefers-reduced-motion: no-preference."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "In a film, the end card stands still."
+      }
+    ],
+    "components": [
+      {
+        "by": "kit",
+        "text": "The main button is burgundy, with cream words in Brygada 1918 Bold at 18 pixels. It is 54 pixels tall, and 56 on the first page and in the steps of making a gift. Use one on a screen."
+      },
+      {
+        "text": "A second choice beside it is an ink outline with no fill.",
+        "says": {
+          "in": "shopify/assets/hs-brand.css",
+          "text": "is an ink outline with no fill."
+        }
+      },
+      {
+        "text": "The ring a keyboard shows is 3 pixels thick and 2 pixels away: ink, or cream on a dark ground.",
+        "says": {
+          "in": "shopify/README.md",
+          "text": "Focus rings are ink, or cream on a dark surface."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "A field has its label set into its top edge. When it needs an answer, the reason stands under it in burgundy."
+      },
+      {
+        "text": "Buddy is the dog who guides people through the shop. He is never the customer’s dog, and he is not the logo.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "chestnut dachshund host, never the buyer's dog"
+        }
+      },
+      {
+        "text": "Show one Buddy on a screen, and never rename or recolor him.",
+        "says": {
+          "in": "shopify/snippets/hs-buddy.liquid",
+          "text": "never renamed, never recolored, never the customer's dog"
+        }
+      }
+    ],
+    "do": [
+      {
+        "by": "kit",
+        "text": "Lead with the painting, and make it the largest thing on the page."
+      },
+      {
+        "text": "Use the lead line as it stands: “Your dog loves you too.”",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "Lead line: **\"Your dog loves you too.\"**"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Set one short headline, large, in ink on cream or in cream on burgundy."
+      },
+      {
+        "by": "kit",
+        "text": "Keep the dog’s own words for the note, and write them as the dog."
+      },
+      {
+        "by": "kit",
+        "text": "Look up a price in the shop on the day you need it. This kit holds none."
+      }
+    ],
+    "never": [
+      {
+        "text": "Say that a person checks every order. It is not what happens.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "It is not what happens."
+        }
+      },
+      {
+        "text": "Promise a delivery date. Give a usual time, and say that it is one.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "Typical times only"
+        }
+      },
+      {
+        "text": "Make up a review, a star rating or a number of customers.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "Don't add star ratings, counts"
+        }
+      },
+      {
+        "text": "Joke about a dog dying, growing old, being ill or being left.",
+        "says": {
+          "repo": "growth",
+          "in": "AGENTS.md",
+          "text": "dog dying, ageing, illness or abandonment"
+        }
+      },
+      {
+        "text": "Say how well a gift is made, until a finished one has been looked at.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "Don't claim physical quality, durability or \"gallery quality\" until the sample order has been inspected"
+        }
+      },
+      {
+        "text": "Send anyone to the shop while it is closed.",
+        "says": {
+          "in": "docs/SELLING.md",
+          "text": "No post, ad or email sends a buyer there until Krish reopens it."
+        }
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "Light",
+        "from": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root"
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "hs-cream",
+        "usage": "The page.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-cream"
+        },
+        "on": [
+          "hs-night"
+        ]
+      },
+      {
+        "name": "hs-paper",
+        "usage": "The dog’s printed note, and a line in the cart. A touch lighter than the page.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-paper"
+        }
+      },
+      {
+        "name": "hs-white",
+        "usage": "The inside of a field and of a gift card.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-white"
+        }
+      },
+      {
+        "name": "hs-ink",
+        "usage": "Headlines, outlines and the keyboard ring.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-ink"
+        },
+        "on": [
+          "hs-cream",
+          "hs-paper",
+          "hs-white",
+          "hs-blush"
+        ]
+      },
+      {
+        "name": "hs-body",
+        "usage": "Reading text.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-body"
+        },
+        "on": [
+          "hs-cream",
+          "hs-paper",
+          "hs-white"
+        ]
+      },
+      {
+        "name": "hs-muted",
+        "usage": "Quieter words, such as the company line.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-muted"
+        },
+        "on": [
+          "hs-cream",
+          "hs-paper",
+          "hs-white"
+        ]
+      },
+      {
+        "name": "hs-stamp",
+        "usage": "The burgundy: the main button, the offer strip, the second line of a headline and a chosen answer.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-stamp"
+        },
+        "on": [
+          "hs-cream",
+          "hs-paper",
+          "hs-white"
+        ]
+      },
+      {
+        "name": "hs-on-stamp",
+        "usage": "Words on burgundy.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-on-stamp"
+        },
+        "on": [
+          "hs-stamp",
+          "hs-buy-hover"
+        ]
+      },
+      {
+        "name": "hs-buy-hover",
+        "usage": "The main button while the pointer is on it.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-buy-hover"
+        }
+      },
+      {
+        "name": "hs-blush",
+        "usage": "What a customer says in the help chat, and Buddy’s collar. A ground, never words.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-blush"
+        }
+      },
+      {
+        "name": "hs-chestnut",
+        "usage": "Small icons beside a fact, the line at the foot of the shop, and Buddy.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-chestnut"
+        },
+        "on": [
+          "hs-cream",
+          "hs-paper",
+          "hs-white"
+        ]
+      },
+      {
+        "name": "hs-night",
+        "usage": "The one shipping line at the top of a page, on a day with no offer. Its words are hs-cream.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-night"
+        }
+      },
+      {
+        "name": "hs-line",
+        "usage": "A thin line, and the edge of a card. Never the only edge of something you press.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-line"
+        }
+      },
+      {
+        "name": "hs-disabled",
+        "usage": "A button that cannot be pressed yet.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-disabled"
+        }
+      },
+      {
+        "name": "hs-pencil",
+        "usage": "Draft words that will be replaced. Never words that must be read.",
+        "value": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-pencil"
+        }
+      }
+    ]
+  },
+  "asides": [
+    {
+      "name": "The steps of making a gift",
+      "where": "Only inside the shop’s own steps: a field, a row to choose, a small choice or a gift to pick",
+      "colours": [
+        {
+          "name": "outline",
+          "usage": "The edge of a row or a gift that is not chosen.",
+          "value": {
+            "css": "shopify/assets/hs-journey.css",
+            "scope": ".hsj",
+            "var": "--outline"
+          }
+        },
+        {
+          "name": "outline-strong",
+          "usage": "The edge of a field, a small choice and an empty circle.",
+          "value": {
+            "css": "shopify/assets/hs-journey.css",
+            "scope": ".hsj",
+            "var": "--outline-strong"
+          }
+        },
+        {
+          "name": "accent-tint",
+          "usage": "Behind the answer that is chosen, inside a burgundy edge.",
+          "value": {
+            "css": "shopify/assets/hs-journey.css",
+            "scope": ".hsj",
+            "var": "--accent-tint"
+          }
+        },
+        {
+          "name": "help",
+          "usage": "The line of help under a question.",
+          "value": {
+            "css": "shopify/assets/hs-journey.css",
+            "scope": ".hsj",
+            "var": "--body"
+          }
+        },
+        {
+          "name": "label",
+          "usage": "A field’s label.",
+          "value": {
+            "css": "shopify/assets/hs-journey.css",
+            "scope": ".hsj",
+            "var": "--muted"
+          }
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "Choose the ground first. Cream is for almost everything. Burgundy is for one short message."
+    },
+    "jobs": [
+      {
+        "job": "A page",
+        "ground": "hs-cream",
+        "words": "hs-ink",
+        "accent": "hs-stamp",
+        "button": "hs-stamp",
+        "ring": "hs-ink",
+        "line": "hs-line"
+      },
+      {
+        "job": "One short message",
+        "ground": "hs-stamp",
+        "words": "hs-on-stamp",
+        "ring": "hs-cream"
+      },
+      {
+        "job": "The dog’s note",
+        "ground": "hs-paper",
+        "words": "hs-ink",
+        "accent": "hs-stamp",
+        "line": "hs-line"
+      },
+      {
+        "job": "What a customer says in the help chat",
+        "ground": "hs-blush",
+        "words": "hs-ink"
+      },
+      {
+        "job": "The shipping strip",
+        "ground": "hs-night",
+        "words": "hs-cream",
+        "ring": "hs-cream"
+      }
+    ]
+  },
+  "jobs": {
+    "ground": "hs-cream",
+    "text": "hs-ink",
+    "quiet text": "hs-muted",
+    "line": "hs-line",
+    "main action": "hs-stamp",
+    "text on the main action": "hs-on-stamp",
+    "warning": "hs-stamp"
+  },
+  "smallest": {
+    "by": "kit",
+    "text": "One rule for small sizes: the mark down to 36 pixels, and the icon files below that."
+  },
+  "type": {
+    "families": [
+      {
+        "key": "headline",
+        "name": "Headlines, names, prices and the dog’s own words",
+        "family": "Brygada 1918",
+        "stack": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-serif"
+        },
+        "usage": "Bold and upright. Close-set when it is large, and as the font sets it on a button, a price or anything under 20 pixels.",
+        "styles": [
+          {
+            "name": "first-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": "@media (min-width: 900px) >> .hsj-hook__words .hsj-h1",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": "@media (min-width: 900px) >> .hsj-hook__words .hsj-h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "font-weight"
+            },
+            "usage": "The one headline at the top of the first page.",
+            "sample": {
+              "in": "docs/SELLING.md",
+              "text": "Your dog loves you too."
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj h1",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-journey.css",
+                "scope": ".hsj-h1",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs-journey.css",
+                "scope": ".hsj-h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "page-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": "@media (min-width: 900px) >> .hsj-headline",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": "@media (min-width: 900px) >> .hsj-headline",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "font-weight"
+            },
+            "usage": "The question or the title in the steps of making a gift.",
+            "sample": {
+              "in": "shopify/assets/hs-journey.js",
+              "text": "Best thing you do together?"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "letter-spacing"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-journey.css",
+                "scope": ".hsj-headline",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs-journey.css",
+                "scope": ".hsj-headline",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "product-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs2.css",
+              "scope": ".hs2-product__info h1",
+              "prop": "letter-spacing"
+            },
+            "usage": "The name of a gift at the top of its own page.",
+            "sample": {
+              "in": "docs/SELLING.md",
+              "text": "Your Dog's Portrait"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs2.css",
+                "scope": ".hs2-product__info h1",
+                "prop": "font-size",
+                "at": [
+                  390,
+                  844
+                ]
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs2.css",
+                "scope": ".hs2-product__info h1",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "cart-headline",
+            "fontSize": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": "@media (min-width: 900px) >> .cart-page .cart-title :is(h1, h2)",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".cart-page .cart-title :is(h1, h2)",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-headline",
+              "prop": "letter-spacing"
+            },
+            "usage": "The title of the cart.",
+            "sample": {
+              "in": "tools/preview/fixtures/helio-cart-empty.html",
+              "text": "Your cart is empty"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-brand.css",
+                "scope": ".cart-page .cart-title :is(h1, h2)",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "shopify/assets/hs-brand.css",
+                "scope": ".cart-page .cart-title :is(h1, h2)",
+                "prop": "line-height"
+              }
+            }
+          },
+          {
+            "name": "second-line",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-subline",
+              "prop": "font-size",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-subline",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-subline",
+              "prop": "font-weight"
+            },
+            "usage": "The burgundy line under a headline, on a line of its own.",
+            "sample": {
+              "repo": "growth",
+              "in": "docs/profile-pages/2026-11-10/ROLLOUT.md",
+              "text": "Terrible at shopping, though."
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-subline",
+              "prop": "letter-spacing"
+            }
+          },
+          {
+            "name": "gift-name",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj .hsj-gift__name",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj .hsj-gift__name",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj .hsj-gift__name",
+              "prop": "font-weight"
+            },
+            "usage": "The name of a gift on its card.",
+            "sample": {
+              "in": "docs/SELLING.md",
+              "text": "Your Dog's Portrait"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj .hsj-gift__name",
+              "prop": "letter-spacing"
+            }
+          },
+          {
+            "name": "button",
+            "fontSize": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-btn",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-btn",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "code": "shopify/assets/hs-brand.css",
+              "match": "a filled button is bold[\\s\\S]*?font-weight: (\\d+);"
+            },
+            "usage": "The words on the main button.",
+            "sample": {
+              "in": "shopify/assets/hs-brand.css",
+              "text": "Make one for my dog"
+            }
+          },
+          {
+            "name": "note",
+            "fontSize": {
+              "code": "shopify/assets/hs-journey.css",
+              "match": "\\.hsj-letter p \\{ font-size: var\\(--hsj-fs, (17px)\\)"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-letter p",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs2 .hs2-memo.hs-strip",
+              "prop": "font-weight"
+            },
+            "usage": "The dog’s own words, in a note.",
+            "sample": {
+              "in": "docs/SELLING.md",
+              "text": "I took your side of the bed to keep it warm."
+            }
+          },
+          {
+            "name": "price",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-gift__price",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-gift__price",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-gift__price",
+              "prop": "font-weight"
+            },
+            "usage": "A price, once the shop is open.",
+            "sample": {
+              "in": "shopify/README.md",
+              "text": "a price",
+              "shows": "A price"
+            }
+          }
+        ]
+      },
+      {
+        "key": "text",
+        "name": "Reading",
+        "family": "Karla",
+        "stack": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-sans"
+        },
+        "usage": "Everything a person reads or fills in, set a hair closer than the font sets it.",
+        "styles": [
+          {
+            "name": "reading",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-support",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-support",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs2 .hs2-memo.hs-strip",
+              "prop": "font-weight"
+            },
+            "usage": "Reading text, and the line of help under a question.",
+            "sample": {
+              "in": "shopify/assets/hs-journey.js",
+              "text": "Pick up to two. We paint them in."
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ":root",
+              "var": "--hs-sans-tight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-journey.css",
+                "scope": ".hsj-support",
+                "prop": "font-size"
+              }
+            }
+          },
+          {
+            "name": "choice",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-chip",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-hint",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-chip",
+              "prop": "font-weight"
+            },
+            "usage": "A small choice.",
+            "sample": {
+              "in": "shopify/assets/hs-journey.js",
+              "text": "Your side of the bed"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ":root",
+              "var": "--hs-sans-tight"
+            }
+          },
+          {
+            "name": "label",
+            "fontSize": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-field__label",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-field__label",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-journey.css",
+              "scope": ".hsj-field__label",
+              "prop": "font-weight"
+            },
+            "usage": "The name of a field, set into its edge.",
+            "sample": {
+              "in": "shopify/assets/hs-journey.js",
+              "text": "Dog's name"
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ":root",
+              "var": "--hs-sans-tight"
+            }
+          },
+          {
+            "name": "small",
+            "fontSize": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-footer__company",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-footer__company",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs2 .hs2-memo.hs-strip",
+              "prop": "font-weight"
+            },
+            "usage": "The company line, and a note under a picture.",
+            "sample": {
+              "in": "shopify/sections/hs-footer.liquid",
+              "text": "Heartside is a Mindmaker LLC company."
+            },
+            "letterSpacing": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ":root",
+              "var": "--hs-sans-tight"
+            },
+            "phone": {
+              "fontSize": {
+                "css": "shopify/assets/hs-brand.css",
+                "scope": "@media (max-width: 719px) >> .hs-footer__company",
+                "prop": "font-size"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "key": "paperwork",
+        "name": "Paperwork",
+        "family": "Courier Prime",
+        "stack": {
+          "css": "shopify/assets/hs-brand.css",
+          "scope": ":root",
+          "var": "--hs-mono"
+        },
+        "usage": "One line at the foot of the shop, and the shipping strip. Nowhere else.",
+        "styles": [
+          {
+            "name": "paperwork",
+            "fontSize": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-footer__line",
+              "prop": "font-size"
+            },
+            "lineHeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs-footer__line",
+              "prop": "line-height"
+            },
+            "fontWeight": {
+              "css": "shopify/assets/hs-brand.css",
+              "scope": ".hs2 .hs2-memo.hs-strip",
+              "prop": "font-weight"
+            },
+            "usage": "One short line of paperwork.",
+            "sample": {
+              "in": "shopify/assets/hs-brand.css",
+              "text": "Free US shipping on every order."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "hs-gutter",
+      "usage": "The space at the left and right of a page on a phone, and never less than this on a computer.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-gutter"
+      }
+    },
+    {
+      "name": "hs-gap-lg",
+      "usage": "Between a headline and what follows it, and between two parts of a page.",
+      "value": {
+        "css": "shopify/assets/hs-journey.css",
+        "scope": ".hsj-body",
+        "prop": "margin-top"
+      }
+    },
+    {
+      "name": "hs-gap",
+      "usage": "Between two pieces in one column, such as two fields.",
+      "value": {
+        "css": "shopify/assets/hs-journey.css",
+        "scope": ".hsj-body",
+        "prop": "gap"
+      }
+    },
+    {
+      "name": "hs-gap-md",
+      "usage": "Between a picture and its words, and between two gifts.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-gap-md"
+      }
+    },
+    {
+      "name": "hs-gap-sm",
+      "usage": "Between two rows, two small choices, or an icon and its words.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-gap-sm"
+      }
+    },
+    {
+      "name": "hs-button",
+      "usage": "The height of the main button on a gift’s own page and everywhere else but the steps. The type style of the same name is the size of its words.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-button"
+      }
+    },
+    {
+      "name": "hs-button-steps",
+      "usage": "The height of the main button on the first page and in the steps of making a gift.",
+      "value": {
+        "css": "shopify/assets/hs-journey.css",
+        "scope": ".hsj-btn",
+        "prop": "height"
+      }
+    },
+    {
+      "name": "hs-button-sm",
+      "usage": "The height of the second button.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-button-sm"
+      }
+    },
+    {
+      "name": "hs-field",
+      "usage": "The height of a field where people type, in the steps of making a gift. The shop’s own code gives this name to its 48-pixel fields, so never paste this file into the shop.",
+      "value": {
+        "css": "shopify/assets/hs-journey.css",
+        "scope": ".hsj-input",
+        "prop": "height"
+      }
+    },
+    {
+      "name": "hs-touch",
+      "usage": "The least height of anything a finger presses.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-touch"
+      }
+    },
+    {
+      "name": "hs-strip",
+      "usage": "The least height of the strip at the top of a page.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-strip"
+      }
+    },
+    {
+      "name": "hs-frame-wide",
+      "usage": "The widest a page gets.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-frame-wide"
+      }
+    }
+  ],
+  "radius": [
+    {
+      "name": "hs-radius-control",
+      "usage": "Anything you press or fill in, a gift’s card and a note. A small choice is the exception and has 8.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-radius-control"
+      }
+    },
+    {
+      "name": "hs-radius-card",
+      "usage": "A panel, a picture and a small choice.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-radius-card"
+      }
+    }
+  ],
+  "shadow": [
+    {
+      "name": "hs-shadow-note",
+      "usage": "Under the dog’s note, and nothing else.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-shadow-note"
+      }
+    },
+    {
+      "name": "hs-shadow-bubble",
+      "usage": "Under a line Buddy says.",
+      "value": {
+        "css": "shopify/assets/hs-brand.css",
+        "scope": ":root",
+        "var": "--hs-shadow-bubble"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Brygada 1918",
+      "weight": "700",
+      "desktop": {
+        "drop": "Brygada1918-Bold.ttf",
+        "sha256": "9c77a3a022fbd603210083ef1aebfe47d87ffe7a24a4bc84b7e56a7781cc4925",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/brygada1918/v27/pe08MI6eKpdGqlF5LANrM--ACNaeo8mTUIR_y4iY-V8.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "Headlines, names, prices and the main button"
+    },
+    {
+      "family": "Brygada 1918",
+      "weight": "600",
+      "desktop": {
+        "drop": "Brygada1918-SemiBold.ttf",
+        "sha256": "adfea39c963a896719b56b85d2bbb4cded2cf60ad88f0d0af8acbf348d91deea",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/brygada1918/v27/pe08MI6eKpdGqlF5LANrM--ACNaeo8mTUIR_y7GY-V8.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "The words “Link in bio” on the end card of a film, once the shop is open. Nothing else"
+    },
+    {
+      "family": "Brygada 1918",
+      "weight": "400",
+      "desktop": {
+        "drop": "Brygada1918-Regular.ttf",
+        "sha256": "fa457f69cb07b08aa5eeed48613feff162ca21c25705e56895ffc203817fa296",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/brygada1918/v27/pe08MI6eKpdGqlF5LANrM--ACNaeo8mTUIR_y2-f-V8.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "The dog’s own words, in a note"
+    },
+    {
+      "family": "Brygada 1918",
+      "weight": "700",
+      "style": "italic",
+      "desktop": {
+        "drop": "Brygada1918-BoldItalic.ttf",
+        "sha256": "f32cc7c52d7fc5e09feceee1744ceea013a9fd7c1000e938822a3d10480f1180",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/brygada1918/v27/pe06MI6eKpdGqlF5LANrM--qAeRhe6D4yip43qfc9hscvw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "The dog’s name at the end of a note, and nothing else"
+    },
+    {
+      "family": "Brygada 1918",
+      "weight": "400 700",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "web": "shopify/assets/hs-brygada.woff2",
+      "noDesktop": "The web file holds every weight. For a computer, install the ready-made files beside it.",
+      "use": "Headlines, names, prices, the note and the main button, on a web page"
+    },
+    {
+      "family": "Brygada 1918",
+      "weight": "400 700",
+      "style": "italic",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Brygada1918.txt",
+          "sha256": "b98bab972ac6ba3d78d73fcb19fc514815c873c66bbbdc848724b59e3797f9e4",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "web": "shopify/assets/hs-brygada-italic.woff2",
+      "noDesktop": "The web file holds every weight. For a computer, install the ready-made files beside it.",
+      "use": "The dog’s name at the end of a note, on a web page"
+    },
+    {
+      "family": "Karla",
+      "weight": "400",
+      "desktop": {
+        "drop": "Karla-Regular.ttf",
+        "sha256": "312f8ebaede0db3bb202ee6b116cbe0d467e109b69b93b1e8ff869fc76a210d1",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/karla/v33/qkBIXvYC6trAT55ZBi1ueQVIjQTD-JqqFA.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Karla.txt",
+          "sha256": "511646e1ced1f1b828edeae926459c99eae91bbdc009223943e49541f8b3992c",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "Reading"
+    },
+    {
+      "family": "Karla",
+      "weight": "500",
+      "desktop": {
+        "drop": "Karla-Medium.ttf",
+        "sha256": "315cfca1a67430ba66e88100432f2221defec13718a3ffaee021d3b36837659b",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/karla/v33/qkBIXvYC6trAT55ZBi1ueQVIjQTDypqqFA.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Karla.txt",
+          "sha256": "511646e1ced1f1b828edeae926459c99eae91bbdc009223943e49541f8b3992c",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "Small choices"
+    },
+    {
+      "family": "Karla",
+      "weight": "600",
+      "desktop": {
+        "drop": "Karla-SemiBold.ttf",
+        "sha256": "786f58b1976ab8115f6730abc58c1dddd1c483d8310d304cfa1e1396879a08d5",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/karla/v33/qkBIXvYC6trAT55ZBi1ueQVIjQTDJp2qFA.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Karla.txt",
+          "sha256": "511646e1ced1f1b828edeae926459c99eae91bbdc009223943e49541f8b3992c",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "Labels and links"
+    },
+    {
+      "family": "Karla",
+      "weight": "700",
+      "desktop": {
+        "drop": "Karla-Bold.ttf",
+        "sha256": "0513554cac9d5c8c9fa1f789dae0e3db1a3c7278fc532143ccf932502f2ddb46",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/karla/v33/qkBIXvYC6trAT55ZBi1ueQVIjQTDH52qFA.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Karla.txt",
+          "sha256": "511646e1ced1f1b828edeae926459c99eae91bbdc009223943e49541f8b3992c",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "use": "One word that matters in a line of reading"
+    },
+    {
+      "family": "Karla",
+      "weight": "200 800",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Karla.txt",
+          "sha256": "511646e1ced1f1b828edeae926459c99eae91bbdc009223943e49541f8b3992c",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "web": "shopify/assets/hs-karla.woff2",
+      "noDesktop": "The web file holds every weight. For a computer, install the ready-made files beside it.",
+      "use": "Everything that is read, on a web page"
+    },
+    {
+      "family": "Courier Prime",
+      "weight": "400",
+      "desktop": {
+        "drop": "CourierPrime-Regular.ttf",
+        "sha256": "b03b41606b4469bd908aaa83146ba19d34cbeab1ce11fac0074d0d8fe9eba6cc",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/courierprime/v11/u-450q2lgwslOqpF_6gQ8kELWwY.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-CourierPrime.txt",
+          "sha256": "9a755af092b494944c99f471be6fddd19b006a448fefdc4717e4ee0aa09a97b0",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "web": "shopify/assets/hs-courierprime-400.woff2",
+      "use": "Paperwork"
+    },
+    {
+      "family": "Courier Prime",
+      "weight": "700",
+      "desktop": {
+        "drop": "CourierPrime-Bold.ttf",
+        "sha256": "79d4be90ecb99d03ca5474a4e688e2fb45abcd4a9c348164c3aa9166c67cd53b",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/courierprime/v11/u-4k0q2lgwslOqpF_6gQ8kELY7pMf-c.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-CourierPrime.txt",
+          "sha256": "9a755af092b494944c99f471be6fddd19b006a448fefdc4717e4ee0aa09a97b0",
+          "origin": "The licence that came with the font, as the shop keeps it (tools/fonts)"
+        }
+      },
+      "web": "shopify/assets/hs-courierprime-700.woff2",
+      "use": "A number in a line of paperwork"
+    }
+  ],
+  "marks": [
+    {
+      "thing": "dog-mark",
+      "title": "The dog mark",
+      "label": "Heartside",
+      "kind": "square",
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark of a quarter of its width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the mark smaller than 36 pixels on a screen or 10 millimeters in print. On a phone, 36 pixels is its size in the shop’s header. Below that, use the icon files."
+      },
+      "variants": {
+        "on-light": {
+          "on": "hs-cream",
+          "png": [
+            {
+              "drop": "dog-mark-1254.png",
+              "sha256": "7e685a8148e00ccc0ba0d95de1f69d874bf982d60fd0a297a42c21c62c573780",
+              "origin": "The approved master, pixel for pixel, without the maker’s record that was hidden inside the file (docs/brand/official/heartside-icon-master.png)"
+            },
+            "design/brand-v5/header-logo.png"
+          ],
+          "status": "approved"
+        }
+      },
+      "only": "the mark is drawn one way only, on its own burgundy square, and is never recolored",
+      "noVector": "the mark was made as a picture, 1254 pixels wide. It prints sharply up to 10 centimeters wide, and it is never traced or enlarged",
+      "note": "It is one picture for every ground. On burgundy the square cannot be seen, and on any other ground it is a tile.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026",
+        "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+        "where": "Wherever Heartside is named"
+      }
+    },
+    {
+      "thing": "buddy",
+      "title": "Buddy, the guide",
+      "label": "Buddy",
+      "notALogo": true,
+      "kind": "icon",
+      "shape": "He is a character.",
+      "from": {
+        "markup": {
+          "code": "shopify/snippets/hs-buddy.liquid",
+          "match": "(<svg class=\"hs-buddy\"[\\s\\S]*?</svg>)"
+        }
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep an eighth of his width clear around Buddy. He may stand on a line and look over it."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Draw Buddy at least 32 pixels wide."
+      },
+      "variants": {
+        "on-light": {
+          "on": "hs-cream",
+          "paint": "as drawn",
+          "status": "approved"
+        }
+      },
+      "only": "Buddy is drawn one way only, and is never recolored",
+      "note": "Buddy guides people through the shop and answers in its help chat. He is not the logo, and never stands in for it.",
+      "rights": {
+        "people": "nobody",
+        "maker": "Drawn as shapes in the shop’s own code",
+        "licence": "Made for Heartside. For Heartside’s own shop and posts",
+        "where": "The shop’s steps, its help chat and its foot"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "file": "design/brand-v5/favicon.ico",
+      "use": "A browser tab, on older browsers",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-16.png",
+      "name": "favicon-16.png",
+      "size": 16,
+      "use": "A browser tab",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-32.png",
+      "name": "favicon-32.png",
+      "size": 32,
+      "use": "A browser tab on a sharper screen",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-48.png",
+      "name": "favicon-48.png",
+      "size": 48,
+      "use": "A shortcut on a computer",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-180.png",
+      "name": "apple-touch-icon.png",
+      "size": 180,
+      "use": "The home screen of an iPhone or iPad",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-192.png",
+      "name": "icon-192.png",
+      "size": 192,
+      "use": "The home screen of an Android phone",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    },
+    {
+      "file": "shopify/assets/hs-favicon-512.png",
+      "name": "icon-512.png",
+      "size": 512,
+      "use": "A large tile",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026. Made small by the shop’s own script",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody",
+      "status": "live"
+    }
+  ],
+  "channel": [
+    {
+      "name": "social-card-1080x1350",
+      "file": {
+        "drop": "social-card-1080x1350.png",
+        "sha256": "ef67860457f948b110361b8e1b4e676bd537f982c9bd849740687472782cbc36",
+        "origin": "Drawn by make-cards.py beside this file, which runs Heartside’s own card code, with the words and the painting of the picture approved on 25 December 2026"
+      },
+      "where": "A post on Instagram or Facebook. This is the approved example, with its own words",
+      "status": "approved",
+      "maker": "Drawn by Heartside’s own card code. The painting in it was made with OpenAI’s image generator, from a Pexels photograph by Marino Kurunić",
+      "licence": "For Heartside’s own posts. The dog is an example and not a customer’s. The photograph is under the Pexels License",
+      "people": "nobody. Two hands hold the frame, drawn by computer"
+    },
+    {
+      "name": "end-card-1080x1920",
+      "file": {
+        "drop": "end-card-1080x1920.png",
+        "sha256": "61997fdfda8f3203d36dd43d1ee17444deea0f7e938f24f49d941f14f8408b4a",
+        "origin": "Drawn by make-cards.py beside this file, which runs Heartside’s own card code, with the words and the painting of the picture approved on 25 December 2026. The words stand clear of the apps’ buttons, as approved on 27 December 2026"
+      },
+      "where": "The last picture of an upright film. This is the approved example, with its own words. It says “Link in bio”, so keep it for when the shop is open",
+      "status": "approved",
+      "maker": "Drawn by Heartside’s own card code. The painting in it was made with OpenAI’s image generator, from a Pexels photograph by Oliver Morgan Media",
+      "licence": "For Heartside’s own posts. The dog is an example and not a customer’s. The photograph is under the Pexels License",
+      "people": "nobody"
+    },
+    {
+      "name": "profile-picture-1080",
+      "file": {
+        "repo": "growth",
+        "path": "docs/brand/official/social-avatar-1080.png"
+      },
+      "where": "The profile picture on Instagram, Facebook and TikTok. It has been on all three since 10 November 2026",
+      "status": "live",
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else",
+      "people": "nobody"
+    },
+    {
+      "name": "share-card-1200x630",
+      "where": "The picture beside a shared link to heartside.io, once the shop is open in this look"
+    },
+    {
+      "name": "facebook-cover-1640x856",
+      "where": "The top of the Facebook page. The one there today is in the earlier look"
+    }
+  ],
+  "bios": [
+    {
+      "where": "The line under the name, on any profile",
+      "limit": 80,
+      "in": "docs/SELLING.md",
+      "text": "Your dog loves you too."
+    },
+    {
+      "where": "The first two sentences of the words on Instagram and Facebook today",
+      "limit": 150,
+      "repo": "growth",
+      "in": "docs/profile-pages/2026-11-10/ROLLOUT.md",
+      "text": "Your dog loves you too. Terrible at shopping, though."
+    },
+    {
+      "where": "What Heartside is, in one sentence",
+      "limit": 160,
+      "in": "docs/SELLING.md",
+      "text": "Heartside paints your dog from one photo onto a mug, a blanket or a portrait, as a gift from the dog to the person it loves."
+    },
+    {
+      "where": "The name on Instagram, Facebook and Pinterest, and the handle on each. Pinterest has the same logo and is not one of the places Heartside posts. The names were read on 10 November 2026",
+      "limit": 80,
+      "repo": "growth",
+      "in": "docs/profile-pages/2026-11-10/REVIEW.md",
+      "text": "Heartside: Personalized Dog Gifts",
+      "shows": "Heartside: Personalized Dog Gifts, @yourdoghasnotes"
+    },
+    {
+      "where": "The name on TikTok, which takes no more than 30 characters. It was read on 10 November 2026. The handle is @yourdoghasnotes there too",
+      "limit": 30,
+      "repo": "growth",
+      "in": "docs/profile-pages/2026-11-10/REVIEW.md",
+      "text": "Heartside: Gifts from your dog"
+    }
+  ],
+  "imagery": [
+    {
+      "name": "painting-golden",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/golden-over_the_top-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Gundula Vogel",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Painterly",
+      "alt": "A golden retriever sits on a thick rug with a soft toy between its paws, painted in warm oils.",
+      "webWidth": 1080
+    },
+    {
+      "name": "painting-lab",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/lab-warm-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Genadi Yakovlev",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Cinematic",
+      "alt": "A black Labrador in a red scarf stands on the back seat of a car with a tennis ball in its mouth.",
+      "webWidth": 1080
+    },
+    {
+      "name": "painting-frenchie",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/frenchie-hilarious-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Marino Kurunić",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Comic book",
+      "alt": "A French bulldog lies on a blue sofa behind a red cushion, wide-eyed in the light of a television.",
+      "webWidth": 1080
+    },
+    {
+      "name": "painting-doodle",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/doodle-over_the_top-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Oliver Morgan Media",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Vintage screenprint",
+      "alt": "A goldendoodle in a red scarf sits on a stony beach at sunset with a long stick in its mouth.",
+      "webWidth": 1080
+    },
+    {
+      "name": "painting-dachshund",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/dachshund-warm-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Sharon Snider",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Fine ink drawing",
+      "alt": "A dachshund in a green sweater sits on a wooden chair at a table with a bone in its mouth.",
+      "webWidth": 1080
+    },
+    {
+      "name": "painting-shepherd",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/paintings/shepherd-hilarious-portrait.png"
+      },
+      "clean": true,
+      "maker": "A painting made with OpenAI’s image generator from a photograph by Sabine Kosters",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "To show the style called Cut-paper collage",
+      "alt": "A German shepherd creeps down a garden path towards a rope toy, in cut and layered paper.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-portrait-held",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/frenchie-hilarious-portrait/hand-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Marino Kurunić",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody. A hand is in the picture, drawn by computer",
+      "where": "A framed portrait, held up",
+      "alt": "A framed comic-book painting of a French bulldog, held up in two hands against a pale wall.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-portrait-home",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/lab-warm-portrait/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Genadi Yakovlev",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "A framed portrait on a kitchen wall",
+      "alt": "A framed painting of a black Labrador hangs on a sunny kitchen wall.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-mug-held",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/doodle-warm-mug/hand-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Oliver Morgan Media",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody. A hand is in the picture, drawn by computer",
+      "where": "A mug, held",
+      "alt": "A mug with a goldendoodle running on a beach painted around it, held in one hand.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-mug-plain",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/shepherd-over_the_top-mug/studio-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Sabine Kosters",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "A mug on a plain ground",
+      "alt": "A mug with a German shepherd and a rope toy painted on it, on a plain cream ground.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-blanket-home",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/golden-hilarious-blanket/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Gundula Vogel",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "A blanket on a sofa",
+      "alt": "A fleece blanket covered in paintings of one golden retriever, spread over a sofa.",
+      "webWidth": 1080
+    },
+    {
+      "name": "gift-blanket-chair",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/shepherd-warm-blanket/hand-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Sabine Kosters",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody. A hand is in the picture, drawn by computer",
+      "where": "A blanket over a chair",
+      "alt": "A green blanket covered in paintings of one German shepherd, over a chair, with a hand resting on it.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-golden",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/golden-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Gundula Vogel",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one golden retriever on a framed portrait, a mug and a blanket.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-lab",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/lab-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Genadi Yakovlev",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one black Labrador on a framed portrait, a mug and a blanket.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-frenchie",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/frenchie-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Marino Kurunić",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one French bulldog on a framed portrait, a mug and a blanket.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-doodle",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/doodle-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Oliver Morgan Media",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one goldendoodle on a framed portrait, a mug and a blanket.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-dachshund",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/dachshund-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Sharon Snider",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one dachshund on a framed portrait, a mug and a blanket.",
+      "webWidth": 1080
+    },
+    {
+      "name": "set-shepherd",
+      "file": {
+        "repo": "growth",
+        "path": "assets/heartside-examples-2026-10-29/mockups/shepherd-set/home-4x5.png"
+      },
+      "clean": true,
+      "maker": "Drawn by computer for Heartside, around a painting made with OpenAI’s image generator from a photograph by Sabine Kosters",
+      "licence": "The photograph is under the Pexels License: free to use and to change, and never to be sold as it is or shown as praise from the photographer. For Heartside’s own shop and posts",
+      "people": "nobody",
+      "where": "Gifts of one dog together in a room",
+      "alt": "A living room with paintings of one German shepherd on two mugs and a blanket.",
+      "webWidth": 1080
+    }
+  ],
+  "kinds": {
+    "note": "Every dog here is an example. None is a customer’s. Every picture was made by computer from one stock photograph on Pexels. The line for each picture names the photographer.",
+    "credit": true,
+    "list": [
+      {
+        "starts": "painting",
+        "job": "A painting alone. Each one is a different dog in a different style. Crop it, and never put words on it"
+      },
+      {
+        "starts": "gift",
+        "job": "One gift by itself. Use it when a post is about that gift"
+      },
+      {
+        "starts": "set",
+        "job": "The gifts of one dog together. Use it when a post is about more than one gift"
+      }
+    ]
+  },
+  "office": {
+    "text": "hs-ink",
+    "ground": "hs-cream",
+    "text2": "hs-body",
+    "ground2": "hs-paper",
+    "link": "hs-stamp",
+    "visited": "hs-chestnut",
+    "accents": [
+      "hs-stamp",
+      "hs-chestnut",
+      "hs-blush",
+      "hs-night",
+      "hs-line",
+      "hs-muted"
+    ],
+    "keep": [
+      "^heartside\\.io$",
+      "^Link in bio$",
+      "^Heartside is a Mindmaker",
+      "^Heartside$"
+    ]
+  },
+  "templates": [
+    {
+      "name": "social-card-1080x1350",
+      "title": "A post, in the shape of the approved social card",
+      "called": "Heartside: a social card"
+    },
+    {
+      "name": "end-card-1080x1920",
+      "title": "The last picture of an upright film",
+      "called": "Heartside: an end card"
+    },
+    {
+      "name": "deck",
+      "title": "A short deck, in seven slides",
+      "called": "Heartside: a short deck"
+    },
+    {
+      "name": "one-pager",
+      "title": "One page about Heartside",
+      "called": "Heartside: one page"
+    },
+    {
+      "name": "share-card-1200x630",
+      "title": "A picture to stand beside a shared link",
+      "called": "Heartside: a share card"
+    },
+    {
+      "name": "facebook-cover-1640x856",
+      "title": "The Facebook cover, with words you can change",
+      "called": "Heartside: Facebook cover"
+    }
+  ],
+  "laidOut": {
+    "maker": "Laid out for Heartside by the brand-kit builder. The mark and the paintings in it were made with OpenAI’s image generator",
+    "licence": "For Heartside’s own shop and posts. The dogs are examples and not customers’. The photographs behind the paintings are under the Pexels License",
+    "print": {
+      "maker": "Made with OpenAI’s image generator, as the signed record inside the original file says, and chosen for Heartside on 10 November 2026",
+      "licence": "For Heartside’s own shop, posts and gifts. A picture made by an image generator may not be protected by copyright in the United States, so ask a lawyer before it is registered as a trademark or licensed to anyone else"
+    }
+  },
+  "none": {
+    "favicon.svg": "the mark was made as a picture, so there is no drawn version of the icon",
+    "icon-maskable-512.png": "the shop has none. The burgundy square fills icon-512.png to its edges, so a phone may round it off",
+    "Email": "Heartside has three emails as words only. None has been designed in this look, and none is switched on",
+    "Music": "the brand has no music of its own"
+  },
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/heartside-dog-mark-on-light-1254w.png`, the dog on its burgundy square, on any ground. Write the name beside it in Brygada 1918 Bold, as an ordinary word. There is no logo in letters for this look."
+    },
+    {
+      "job": "A space too small for the logo",
+      "text": "36 pixels or wider: the same file, made smaller. Under 36, or in a browser tab: `icons/favicon-32.png` or `icons/favicon-16.png`."
+    },
+    {
+      "job": "A social post",
+      "text": "`Channel art/social-card-1080x1350.png` is the approved example. To make another, edit `Templates/heartside-social-card-1080x1350.pptx` (proposed). The shop is closed, so a post may not send anyone to it."
+    },
+    {
+      "job": "The end of a film",
+      "text": "To make one now, edit `Templates/heartside-end-card-1080x1920.pptx` (proposed). It has no closing line, because the shop is closed. `Channel art/end-card-1080x1920.png` is the approved example, and it says “Link in bio”, so keep it for when the shop is open. The words on both stand clear of the buttons the apps lay over a film."
+    },
+    {
+      "job": "A picture of a gift",
+      "text": "`Imagery/` has six paintings, six gifts and six sets. All of them are examples, drawn by computer. Read `Imagery/RIGHTS.csv` before you use one anywhere new."
+    },
+    {
+      "job": "A profile",
+      "text": "`Channel art/profile-picture-1080.png` is on Instagram, Facebook and TikTok today. `Channel art/facebook-cover-1640x856.png` is proposed. The words for each profile are in `Channel art/bios-and-descriptions.txt`."
+    },
+    {
+      "job": "The main button",
+      "text": "Burgundy, with 6 pixel corners and cream words in Brygada 1918 Bold at 18 pixels. 54 pixels tall, and 56 on the first page and in the steps of making a gift. One on a screen."
+    },
+    {
+      "job": "A deck, or one page to send",
+      "text": "`Templates/heartside-deck.pptx` and `Templates/heartside-one-pager.pptx` (proposed)."
+    },
+    {
+      "job": "A picture beside a shared link",
+      "text": "`Channel art/share-card-1200x630.png` and `Templates/heartside-share-card-1200x630.pptx` (proposed). They are for when the shop opens in this look. Neither shows the shop’s address while the shop is closed."
+    },
+    {
+      "job": "The words that invite people",
+      "text": "“Your dog loves you too.” leads. While the shop is closed, a post has no closing line. The first page of the shop will say “Design yours in minutes”, and a gift’s own page “Make one for my dog”."
+    },
+    {
+      "job": "Colours and sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` for code."
+    }
+  ],
+  "questions": [
+    "Should the dog replace the older logo, the word heartside over a pink heart, in the two places where the shop still uses it?",
+    "Do you want a logo in letters drawn for this look? Until there is one, the name is written in Brygada 1918 Bold.",
+    "May the proposed files listed above be used? One yes clears them all. Until then, use a template only for a draft to show Krish.",
+    "May the new Facebook cover replace the one on the page today, which is in the earlier look?"
+  ],
+  "retired": [
+    "The look before 25 December 2026: its two typefaces, the pink button, and a dog’s name in red italics inside a headline.",
+    "The watercolor heart with a paw, and the word heartside over a pink heart. The shop still uses the second one in two places. Neither goes on anything new.",
+    "The Facebook cover on the page today, which is set in the earlier typefaces."
+  ],
+  "leftOut": [
+    {
+      "what": "A photograph of a finished mug",
+      "why": "The shop pages hold a blank mug as a stand-in until there is a real photograph of one."
+    },
+    {
+      "what": "Customers’ dogs, their photographs, their paintings and their words",
+      "why": "Each needs a recorded yes from the person, and this kit has none on file.",
+      "never": true
+    },
+    {
+      "what": "Prices",
+      "why": "They change, and the shop is closed. Read them in the shop on the day.",
+      "never": true
+    },
+    {
+      "what": "The shop’s older logo, the word heartside over a pink heart",
+      "why": "It clashes with the burgundy, and whether the shop keeps it is not decided."
+    },
+    {
+      "what": "The typefaces of the printed free card and the mug note",
+      "why": "Those printed things keep their earlier design, and nothing new is set in it.",
+      "manifestOnly": true
+    },
+    {
+      "what": "Two colours the shop’s code names and no new page uses, a gold and a tan",
+      "why": "A color nobody uses would only be a second answer to the same question.",
+      "manifestOnly": true
+    },
+    {
+      "what": "The first layout of the end card",
+      "why": "The apps’ buttons covered its words. The layout here is the one that was approved.",
+      "manifestOnly": true
+    }
+  ],
+  "notes": [
+    "The shop is closed to visitors. Its new pages are finished, are in this look and are not published. This kit was compared with those pages as they will be, and not with heartside.io.",
+    "The six dogs are examples. Their paintings were made from free photographs, and each photographer is named in the rights lists.",
+    "The gift pictures are drawn by computer around those paintings. They are not photographs of finished gifts.",
+    "Checkout keeps its own type, and so do the printed free card and the note in the box."
+  ],
+  "windows": {
+    "note": "the same. A long note steps down a pixel at a time, to 13px at the least"
+  },
+  "guests": true,
+  "spelling": "US",
+  "logoNote": "The mark was made with an image generator and chosen for Heartside on 10 November 2026. Ask a lawyer before it is registered as a trademark.",
+  "rightsLine": "for Heartside’s own work only. Anybody else needs a yes from Mindmaker LLC and Mindmaker Ltd."
+}

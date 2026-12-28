@@ -1,0 +1,3374 @@
+{
+  "$note": "mind/make. Its look is live and stays as it is (Krish: \"Keep mindmake the same\"). The Creative Brain and Vision Brain palettes are asides on purpose: each belongs to one page.",
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "700px"
+  },
+  "smallest": {
+    "by": "kit",
+    "text": "At 24 to 40 pixels use the mark alone, mindmake-mark-on-dark.svg or mindmake-mark-on-light.svg. Below 24 use icons/favicon.svg."
+  },
+  "symbols": "The six instruments",
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "The homepage, decks, posts and banners use the sheet colours, whose names start with hs-. Every other page of the site uses the site colours, whose names start with mm-. In new work, never mix the two in one section. The live site does so in three places, and only there: two sections of the AI brain page stand on the homepage's green sheets with site colours on top, the homepage's opening has the masthead's button and white on hs-ink, and its sheet of client words puts hs-mint and hs-cream on mm-bg."
+    },
+    "columns": {
+      "quiet": "Quiet words",
+      "accent": "Mint",
+      "line": "Lines"
+    },
+    "accent": "Mint",
+    "then": "The five lines below are the site colours on ink.",
+    "jobs": [
+      {
+        "job": "A dark section of the homepage, a slide, a post or a banner",
+        "ground": "hs-sheet",
+        "words": "hs-cream",
+        "accent": "hs-mint",
+        "quiet": "hs-cream-2",
+        "line": "hs-line"
+      },
+      {
+        "job": "A cream section of the homepage, or a light slide",
+        "ground": "hs-paper",
+        "words": "hs-paper-ink",
+        "accent": "hs-mint-d",
+        "quiet": "hs-paper-ink-2",
+        "line": "hs-line-d"
+      },
+      {
+        "job": "A section of any other page",
+        "ground": "mm-bg",
+        "words": "mm-fg",
+        "accent": "mm-mint",
+        "quiet": "mm-fg2",
+        "line": "mm-rule"
+      },
+      {
+        "job": "A light section of any other page, or an email",
+        "ground": "mm-bg",
+        "words": "mm-fg",
+        "accent": "mm-mint",
+        "quiet": "mm-fg2",
+        "line": "mm-rule",
+        "theme": "paper"
+      },
+      {
+        "job": "The masthead, on every page",
+        "ground": "hs-ink",
+        "words": "mm-chrome-paper",
+        "accent": "mm-chrome-mint"
+      }
+    ]
+  },
+  "notes": [
+    "Krish set the rule for the Creative Brain and Vision Brain pages on 23 December 2026: a common font may be used in an uncommon way, where the lettering performs the idea.",
+    "Krish approved the link preview cards for the site on 26 December 2026.",
+    "The site draws the keyboard ring in bright mint on paper (1.37 to 1), which cannot be seen. This kit gives dark mint there. The site needs the same change.",
+    "On paper the site's pressed button puts #07110c words on #2f6f51, which is 3.2 to 1. This kit gives #3e8e68 there, which is 4.8 to 1. The site needs the same change.",
+    "The site sets some labels at 10px in capitals. This kit gives 13px in sentence case. The site needs the same change."
+  ],
+  "oldGroups": {
+    "Old films, do not use": {
+      "name": "Film stills with no known maker, do not use"
+    },
+    "Old pictures, do not use": {
+      "name": "Pictures with no known maker, do not use"
+    }
+  },
+  "brand": "mindmake",
+  "name": "mind/make",
+  "layout": "mindmake.layout.mjs",
+  "repo": {
+    "name": "krishanraja/mindmake",
+    "commit": "e62d5c22c860ef21a239382ac843bd94745f8e99"
+  },
+  "repos": {
+    "harness": {
+      "name": "krishanraja/ai-harness",
+      "commit": "1f484d97239882eb0a94e011023554520cccda81"
+    }
+  },
+  "is": {
+    "in": "project-documentation/00_NORTH_STAR.md",
+    "text": "Mindmake is a small AI and commercial strategy practice run by Krish Raja. It builds a leader their own AI brain: a working system that holds their taste, standards, judgement and memory, so the AI they already use stops being generic and starts working the way they do."
+  },
+  "look": {
+    "status": "live",
+    "line": "It is the look of mindmake.co. The Creative Brain and Vision Brain pages are live too, at mindmake.co/creative and mindmake.co/visionary, but nothing links to them and search engines are asked to leave them out."
+  },
+  "owner": "Mindmake's own, for any mind/make work",
+  "rightsLine": "for mind/make’s own work only. Anybody else needs a yes from Krish Raja, who owns mind/make.",
+  "claude": "https://claude.ai/artifact/3MTKQMRx4RVgf81NWJRVFx",
+  "words": {
+    "who": [
+      {
+        "in": "project-documentation/01_CANON.md",
+        "text": "Write for the people who shape creative work, culture and sport."
+      },
+      {
+        "in": "project-documentation/01_CANON.md",
+        "text": "Address the people who make the calls first and the people who make the work second."
+      }
+    ],
+    "voice": [
+      {
+        "in": "project-documentation/01_CANON.md",
+        "text": "The public brand and wordmark are mind/make. The company is Mindmake. The offers are AI Immersion and the 30-day Sprint."
+      },
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "Use plain English addressed to the reader. A heading must communicate without a paragraph decoding it."
+      },
+      {
+        "text": "Write as “we”. Call the reader “you”.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Practice voice is “we”"
+        }
+      },
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "Every button or option names the whole choice."
+      },
+      {
+        "text": "Name the real thing and what it does for the reader. Never use a phrase only we would understand.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Concrete benefits, mechanisms and nouns beat internal strategy shorthand."
+        }
+      }
+    ],
+    "logo": [
+      {
+        "text": "The left edge of the logo sits on the same line as the headline under it.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "The visible left edge of the logo aligns with the hero/content grid."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "The mark keeps its greens on every ground. The name changes, so choose the version by what is behind it."
+      }
+    ],
+    "colour": [
+      {
+        "text": "Mint that fills a shape is one colour. Mint that is read as words is another, and it darkens on paper.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Mint as a filled surface is distinct from mint as text."
+        }
+      },
+      {
+        "text": "Ink, raised ink and paper carry the page. Mint marks the answer or the choice. Amber marks what changed.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "The existing system uses ink, raised ink and paper, mint for the selected/answer state and amber for changed/evidence accents."
+        }
+      }
+    ],
+    "type": [
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "light Newsreader for headlines; Newsreader 400 for anything read"
+      },
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "Archivo for actions (700, sentence case) and small interface text only, never a heading, a sentence, capitals or open tracking"
+      },
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "IBM Plex Mono 400 for labels, numbers and dates"
+      }
+    ],
+    "layout": [
+      {
+        "in": "project-documentation/03_DESIGN_CONTRACT.md",
+        "text": "One section carries one intelligible idea."
+      },
+      {
+        "by": "kit",
+        "text": "A sheet's rounded top edge sits over the end of the one before it."
+      },
+      {
+        "by": "kit",
+        "text": "No two sheets in a row share a ground."
+      },
+      {
+        "text": "The logo and every section start on the same left margin.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Shared gutters govern masthead and section content"
+        }
+      },
+      {
+        "text": "No word and no link may sit alone on a line.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "No word and no link may sit alone on a new line, on any page"
+        }
+      }
+    ],
+    "pictures": [
+      {
+        "in": "src/assets/films/sep2026/README.md",
+        "text": "The shared visual language is ink green, walnut, brass, glass, cream paper and restrained mint light."
+      },
+      {
+        "by": "kit",
+        "text": "The study is dark, lit from one window, with hands at work and no faces. The morning light is pale mint and cream, with no people, and it leaves its lower half calm for words."
+      },
+      {
+        "by": "kit",
+        "text": "A picture stands for an idea. It is never shown as a screen of the product."
+      }
+    ],
+    "motion": [
+      {
+        "text": "If an animation fails, everything can still be read and pressed.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "The invariant is readable content and operable controls if animation fails"
+        }
+      },
+      {
+        "text": "A film or a drawing moves because the movement says something. It pauses when it is out of sight and stops for anyone who has asked for less motion.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "should be visibly purposeful at normal motion settings, pause when appropriate, and stop for reduced motion"
+        }
+      }
+    ],
+    "components": [
+      {
+        "text": "Every button shows when it is pointed at, pressed and reached by keyboard.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Hover, press and focus-visible states are required for interactive components."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "One filled mint button to a view. Everything else is quiet."
+      },
+      {
+        "text": "Nothing changes size when the reader makes a choice.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "No swapping component may change size when a reader makes a choice"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Each instrument has one meaning and one mint part. Use it beside that idea or not at all."
+      }
+    ],
+    "instruments": [
+      {
+        "text": "Use the gauge beside a price, or anything else you would read off a dial.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A dial and a needle that never quite settles. Price, and what it costs."
+        }
+      },
+      {
+        "text": "Use the recorder beside something we have built that keeps working in the background.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A paper drum under a stylus, drawing a trace that never stops. Product."
+        }
+      },
+      {
+        "text": "Use the flap beside a change in how a company describes itself.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "One leaf of a split-flap, caught falling. Positioning, and how it changes."
+        }
+      },
+      {
+        "text": "Use the drawer beside something the AI brain remembers.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "A cabinet with one card standing proud of the rest. The brain remembering."
+        }
+      },
+      {
+        "text": "Use the rail beside work that one person hands to another.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "Sheets travelling a rail to a raised gate. People, and the work handed over."
+        }
+      },
+      {
+        "text": "Use the levels beside something a reader gets better at step by step.",
+        "says": {
+          "in": "src/components/mindmake/Instrument.tsx",
+          "text": "Three levels with the light climbing. The ladder, and the habit."
+        }
+      }
+    ],
+    "rooms": [
+      {
+        "by": "kit",
+        "text": "The letters are ordinary ones. How they are drawn acts out what the sentence says.",
+        "says": {
+          "repo": "harness",
+          "in": "skills/krish-design/references/fonts.md",
+          "text": "the words are ordinary letters, and the lettering performs the idea"
+        }
+      },
+      {
+        "repo": "harness",
+        "in": "skills/krish-design/references/fonts.md",
+        "text": "The supporting text stays plain."
+      },
+      {
+        "repo": "harness",
+        "in": "skills/krish-design/references/fonts.md",
+        "text": "Test: set the same words in the font's normal cut. If nothing is lost, it is the default use and it fails."
+      },
+      {
+        "repo": "harness",
+        "in": "skills/krish-design/references/fonts.md",
+        "text": "\"Your taste is a superpower\" is strung from strands the reader can pull and pluck."
+      },
+      {
+        "repo": "harness",
+        "in": "skills/krish-design/references/fonts.md",
+        "text": "\"You see it before it exists\" is out of reach until a gold lens passes over it."
+      }
+    ],
+    "do": [
+      {
+        "text": "Make everything on the page proof, something the reader can work, or a picture that helps the idea land.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Everything on the page is proof, an instrument the visitor operates, or art direction that helps the idea land."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Draw the pen stroke under one phrase of a headline, the one that carries the thought: mint on dark sheets, dark mint on light ones."
+      },
+      {
+        "by": "kit",
+        "text": "Lay each section over the last like a sheet of paper, and change the ground each time."
+      },
+      {
+        "text": "Set a headline in two rows, or three on a cover, and break it where a person would breathe.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "sits in two fixed rows on every screen"
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Give a view one filled mint button, and a headline one pen stroke."
+      }
+    ],
+    "never": [
+      {
+        "text": "Never add a decoration that proves nothing, does nothing and explains nothing.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "Remove decoration that does none of these."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Never show a robot, a glowing brain on a screen, or a face standing in for AI. The Creative Brain and Vision Brain pages are the approved exception, with their radio-headed figure and their lit brain, and only there."
+      },
+      {
+        "text": "Never print a price, a diary link or a promise that has not been approved.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "No public prices, automatic publication subscription, diary link or unapproved commercial promise."
+        }
+      },
+      {
+        "by": "kit",
+        "text": "Never recolour, outline, tilt or redraw the logo, and never lock it up with another company's."
+      },
+      {
+        "by": "kit",
+        "text": "Never carry the Creative Brain or Vision Brain colours, lettering or objects onto any other page."
+      },
+      {
+        "text": "Never put a small label above a heading to introduce it.",
+        "says": {
+          "in": "project-documentation/03_DESIGN_CONTRACT.md",
+          "text": "No duplicative pre-headings, decorative chapter straps or backup instructions."
+        }
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "ink",
+        "name": "On ink",
+        "from": {
+          "css": "src/styles/mindmake.css",
+          "scope": ".mm-on-ink",
+          "with": [
+            ":root"
+          ]
+        }
+      },
+      {
+        "id": "raise",
+        "name": "On raised ink",
+        "from": {
+          "css": "src/styles/mindmake.css",
+          "scope": ".mm-on-raise",
+          "with": [
+            ".mm-on-ink",
+            ":root"
+          ]
+        }
+      },
+      {
+        "id": "paper",
+        "name": "On paper",
+        "from": {
+          "css": "src/styles/mindmake.css",
+          "scope": ".mm-on-paper",
+          "with": [
+            ":root"
+          ]
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "mm-bg",
+        "usage": "The page. It is ink by default, raised ink for every other section, and paper for the few light sections that explain how something is done."
+      },
+      {
+        "name": "mm-bg2",
+        "usage": "Cards and cells. They are a small step lighter or darker than the page behind them."
+      },
+      {
+        "name": "mm-fg",
+        "usage": "Headlines and everything a reader reads.",
+        "on": [
+          "mm-bg",
+          "mm-bg2"
+        ]
+      },
+      {
+        "name": "mm-fg2",
+        "usage": "The line under a headline, and quieter sentences.",
+        "on": [
+          "mm-bg",
+          "mm-bg2"
+        ]
+      },
+      {
+        "name": "mm-muted",
+        "usage": "Labels that repeat what is already plain. On paper it is too faint to carry meaning alone."
+      },
+      {
+        "name": "mm-rule",
+        "usage": "Rules, and the thin gaps between cells."
+      },
+      {
+        "name": "mm-seam",
+        "usage": "The line between two sections on ink.",
+        "value": {
+          "css": "src/styles/mindmake.css",
+          "scope": ":root",
+          "var": "--mm-seam"
+        }
+      },
+      {
+        "name": "mm-mint-bright",
+        "usage": "The filled main button on every page but the homepage, and a choice the reader has pressed. The same on every ground."
+      },
+      {
+        "name": "mm-button-hover",
+        "usage": "The filled main button while a mouse is on it.",
+        "value": {
+          "code": "src/styles/mindmake.css",
+          "match": "\\.mm-button:hover \\{ background: (#[0-9a-f]+)"
+        }
+      },
+      {
+        "name": "mm-mint-dim",
+        "usage": "The filled main button while it is pressed. The live site turns it darker on paper, where its words are hard to read. Do not copy that.",
+        "value": {
+          "ink": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-dim"
+          },
+          "raise": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-dim"
+          },
+          "paper": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-dim"
+          }
+        }
+      },
+      {
+        "name": "mm-mint-ink",
+        "usage": "Words on mint. No other colour goes there.",
+        "on": [
+          "mm-mint-bright",
+          "mm-button-hover"
+        ]
+      },
+      {
+        "name": "mm-mint",
+        "usage": "Mint as words and lines, for the answer to a question. It darkens on paper so it can be read.",
+        "on": [
+          "mm-bg",
+          "mm-bg2"
+        ]
+      },
+      {
+        "name": "mm-mint-wash",
+        "usage": "The faint fill behind a card the reader has chosen."
+      },
+      {
+        "name": "mm-amber",
+        "usage": "What changed, and what needs attention. Never decoration.",
+        "on": [
+          "mm-bg"
+        ],
+        "value": {
+          "ink": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-amber"
+          },
+          "raise": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-amber"
+          },
+          "paper": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-amber-d"
+          }
+        }
+      },
+      {
+        "name": "mm-focus",
+        "usage": "The ring around whatever the keyboard has reached. Bright mint on ink and raised ink, dark mint on paper. The live site draws it bright on paper too, where it cannot be seen. Do not copy that.",
+        "value": {
+          "ink": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-bright"
+          },
+          "raise": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-bright"
+          },
+          "paper": {
+            "css": "src/styles/mindmake.css",
+            "scope": ":root",
+            "var": "--mm-mint-d"
+          }
+        },
+        "shows": [
+          "mm-bg"
+        ]
+      },
+      {
+        "name": "mm-chrome-paper",
+        "usage": "The words of the masthead on every page, and the opening words of the homepage.",
+        "on": [
+          "hs-ink"
+        ],
+        "value": {
+          "css": "src/styles/mindmake.css",
+          "scope": ".mm-site",
+          "var": "--mm-chrome-paper"
+        }
+      },
+      {
+        "name": "mm-chrome-mint",
+        "usage": "The filled button in the masthead of every page, and the homepage's first button.",
+        "value": {
+          "css": "src/styles/mindmake.css",
+          "scope": ".mm-site",
+          "var": "--mm-chrome-mint"
+        }
+      },
+      {
+        "name": "hs-ink",
+        "usage": "The darkest ground: the homepage's opening and its footer. Also the words on the homepage's mint buttons.",
+        "on": [
+          "hs-mint",
+          "mm-chrome-mint"
+        ],
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-ink"
+        }
+      },
+      {
+        "name": "hs-sheet",
+        "usage": "The homepage's first sheet. The first section of the AI brain page stands on it too. The sheet of client words is another ground: it stands on mm-bg.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-problem",
+          "var": "--hs-ground"
+        }
+      },
+      {
+        "name": "hs-sheet-green",
+        "usage": "The homepage sheet that lists the nine ways an AI brain helps. One section of the AI brain page stands on it too.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-ways",
+          "var": "--hs-ground"
+        }
+      },
+      {
+        "name": "hs-cream",
+        "usage": "Words on the dark sheets.",
+        "on": [
+          "hs-ink",
+          "hs-sheet",
+          "hs-sheet-green"
+        ],
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-cream"
+        }
+      },
+      {
+        "name": "hs-cream-2",
+        "usage": "The sentence under a headline on a dark sheet: cream at 78%.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-cream-2"
+        }
+      },
+      {
+        "name": "hs-line",
+        "usage": "Lines on the dark sheets: cream at 16%.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-line"
+        }
+      },
+      {
+        "name": "hs-mint",
+        "usage": "Mint on the dark sheets: the pen stroke under one phrase, whatever is lit, and the homepage's filled buttons.",
+        "on": [
+          "hs-ink",
+          "hs-sheet",
+          "hs-sheet-green"
+        ],
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-mint"
+        }
+      },
+      {
+        "name": "hs-paper",
+        "usage": "The cream sheet and the cream half of a card.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-paper"
+        }
+      },
+      {
+        "name": "hs-paper-ink",
+        "usage": "Words on cream.",
+        "on": [
+          "hs-paper"
+        ],
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-paper-ink"
+        }
+      },
+      {
+        "name": "hs-paper-ink-2",
+        "usage": "The sentence under a headline on cream: ink at 72%.",
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-paper-ink-2"
+        }
+      },
+      {
+        "name": "hs-line-d",
+        "usage": "Lines on cream: ink at 18%.",
+        "value": {
+          "code": "src/components/homepage-release/homepageSections.css",
+          "within": "\\n\\.mm-homepage-release \\.hs-trap \\{([^}]*)\\}",
+          "match": "border: 1px solid (rgba\\([^)]*\\))"
+        }
+      },
+      {
+        "name": "hs-mint-d",
+        "usage": "Mint on cream: the pen stroke, small words, whatever is lit, and the ring around what the keyboard has reached.",
+        "on": [
+          "hs-paper"
+        ],
+        "shows": [
+          "hs-paper"
+        ],
+        "value": {
+          "css": "src/components/homepage-release/homepageSections.css",
+          "scope": ".mm-homepage-release .hs-section",
+          "var": "--hs-mint-d"
+        }
+      }
+    ]
+  },
+  "asides": [
+    {
+      "name": "Creative Brain",
+      "where": "Only on the Creative Brain page and what announces it",
+      "colours": [
+        {
+          "name": "Cream",
+          "usage": "The page.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--paper"
+          }
+        },
+        {
+          "name": "Umber",
+          "usage": "The lettering and the words.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--ink"
+          }
+        },
+        {
+          "name": "Soft umber",
+          "usage": "The sentence under the lettering.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--dim"
+          }
+        },
+        {
+          "name": "Silk red",
+          "usage": "The thread under the page's name.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--accent"
+          }
+        },
+        {
+          "name": "Press red",
+          "usage": "The ring around whatever the keyboard is on.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--focus"
+          }
+        },
+        {
+          "name": "Shell",
+          "usage": "The one button.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--panel"
+          }
+        },
+        {
+          "name": "Bronze",
+          "usage": "The button's edge.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--metal"
+          }
+        },
+        {
+          "name": "Blush",
+          "usage": "The glow behind the silk.",
+          "value": {
+            "css": "public/art/direct15.css",
+            "scope": "html[data-kind=creative]",
+            "var": "--wash"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vision Brain",
+      "where": "Only on the Vision Brain page and what announces it",
+      "colours": [
+        {
+          "name": "Night",
+          "usage": "The page.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--paper"
+          }
+        },
+        {
+          "name": "Bone",
+          "usage": "The lettering and the words.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--ink"
+          }
+        },
+        {
+          "name": "Haze",
+          "usage": "The sentence under the lettering.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--dim"
+          }
+        },
+        {
+          "name": "Lens gold",
+          "usage": "The lens, and the line under the page's name.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--accent"
+          }
+        },
+        {
+          "name": "Bright gold",
+          "usage": "The ring around whatever the keyboard is on.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--focus"
+          }
+        },
+        {
+          "name": "Slate",
+          "usage": "The one button.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--panel"
+          }
+        },
+        {
+          "name": "Steel",
+          "usage": "The button's edge.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--metal"
+          }
+        },
+        {
+          "name": "Deep blue",
+          "usage": "The glow behind the eye.",
+          "value": {
+            "css": "public/art/direct14.css",
+            "scope": "html",
+            "var": "--wash"
+          }
+        }
+      ]
+    }
+  ],
+  "jobs": {
+    "ground": "mm-bg",
+    "text": "mm-fg",
+    "quiet text": "mm-fg2",
+    "line": "mm-rule",
+    "main action": "mm-mint-bright",
+    "text on the main action": "mm-mint-ink",
+    "warning": "mm-amber"
+  },
+  "type": {
+    "families": [
+      {
+        "key": "serif",
+        "name": "Headlines and reading",
+        "family": "Newsreader",
+        "stack": {
+          "css": "src/styles/mindmake.css",
+          "scope": ":root",
+          "var": "--mm-serif"
+        },
+        "usage": "Light for section headlines, regular for reading. The line that opens a page is heavier: 400 on the homepage, 380 on any other page. In PowerPoint and Canva, use Regular for both.",
+        "styles": [
+          {
+            "name": "hero",
+            "fontSize": {
+              "code": "src/components/homepage-release/page.css",
+              "within": "\\.r3-opening \\.hero-copy h1\\{max-width:10\\.5ch;([^}]*)\\}",
+              "match": "font:400 (clamp\\([^)]*\\))",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/components/homepage-release/page.css",
+              "within": "\\.r3-opening \\.hero-copy h1\\{max-width:10\\.5ch;([^}]*)\\}",
+              "match": "\\)/(\\.\\d+) Newsreader"
+            },
+            "fontWeight": {
+              "code": "src/components/homepage-release/page.css",
+              "within": "\\.r3-opening \\.hero-copy h1\\{max-width:10\\.5ch;([^}]*)\\}",
+              "match": "font:(\\d+) "
+            },
+            "letterSpacing": {
+              "code": "src/components/homepage-release/page.css",
+              "within": "\\.r3-opening \\.hero-copy h1\\{max-width:10\\.5ch;([^}]*)\\}",
+              "match": "letter-spacing:([^;}]*)"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/components/homepage-release/page.css",
+                "match": "max-width:9\\.5ch;font-size:([\\d.]+cqi)"
+              },
+              "lineHeight": {
+                "code": "src/components/homepage-release/page.css",
+                "match": "font-size:10\\.25cqi;line-height:(\\.\\d+)"
+              }
+            },
+            "usage": "The one line that opens the homepage.",
+            "sample": {
+              "in": "project-documentation/00_NORTH_STAR.md",
+              "text": "AI can copy almost anything except your taste."
+            }
+          },
+          {
+            "name": "sheet-title",
+            "fontSize": {
+              "code": "src/styles/journey.css",
+              "match": ":root \\{ --journey-heading: (clamp\\(.*?60px\\));",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/styles/journey.css",
+              "within": "\\.mm-homepage-release \\.hs-section \\.hs-title \\{([^}]*)\\}",
+              "match": "\\)/([\\d.]+) var"
+            },
+            "fontWeight": {
+              "code": "src/styles/journey.css",
+              "within": "\\.mm-homepage-release \\.hs-section \\.hs-title \\{([^}]*)\\}",
+              "match": "font: (\\d+) "
+            },
+            "letterSpacing": {
+              "code": "src/styles/journey.css",
+              "within": "\\.mm-homepage-release \\.hs-section \\.hs-title \\{([^}]*)\\}",
+              "match": "letter-spacing: ([^;]*);"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/components/homepage-release/homepageSections.css",
+                "match": "font-size: (min\\(var\\(--journey-heading\\), calc\\(.*? / 11\\.6\\)\\));",
+                "where": {
+                  "--journey-heading": {
+                    "code": "src/styles/journey.css",
+                    "match": ":root \\{ --journey-heading: (clamp\\(.*?60px\\));"
+                  },
+                  "--hs-edge": {
+                    "code": "src/components/homepage-release/homepageSections.css",
+                    "match": "\\.hs-section \\{ --hs-edge: ([\\d.]+vw); \\}"
+                  }
+                }
+              }
+            },
+            "usage": "The headline of a homepage sheet, and of a section on the about, contact and leadership pages. One phrase takes the pen stroke. On a phone it is 30px on the homepage, and 34px on the about and leadership pages.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Every new technology asks us to change how we think."
+            }
+          },
+          {
+            "name": "section-title",
+            "fontSize": {
+              "code": "src/styles/product-pages.css",
+              "match": "\\.brain-page \\.brain-passage h2 \\{ font: 300 (clamp\\(.*?88px\\))",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/styles/product-pages.css",
+              "match": "\\.brain-page \\.brain-passage h2 \\{ font: 300 clamp\\(.*?88px\\)/([\\d.]+)"
+            },
+            "fontWeight": {
+              "code": "src/styles/product-pages.css",
+              "match": "\\.brain-page \\.brain-passage h2 \\{ font: (\\d+)"
+            },
+            "letterSpacing": {
+              "code": "src/styles/product-pages.css",
+              "match": "\\.brain-page \\.brain-passage h2 \\{[^}]*?letter-spacing: ([^;]*);"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/styles/product-pages.css",
+                "match": "\\.brain-page \\.brain-story \\.brain-passage h2 \\{ font-size: (min\\(.*?\\));"
+              }
+            },
+            "usage": "The two main headings on the AI brain page.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Every new technology asks us to change how we think."
+            }
+          },
+          {
+            "name": "product-title",
+            "fontSize": {
+              "code": "src/styles/product-pages.css",
+              "match": "\\.product-page \\.product-hero h1 \\{ font-size: (clamp\\(.*?120px\\));",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/styles/product-pages.css",
+              "within": "\\.product-page \\.brain-inside > div > h2 \\{([^}]*)\\}",
+              "match": "\\)/([\\d.]+) var"
+            },
+            "fontWeight": {
+              "code": "src/styles/product-pages.css",
+              "within": "\\.product-page \\.brain-inside > div > h2 \\{([^}]*)\\}",
+              "match": "font: (\\d+) "
+            },
+            "letterSpacing": {
+              "code": "src/styles/product-pages.css",
+              "within": "\\.product-page \\.brain-inside > div > h2 \\{([^}]*)\\}",
+              "match": "letter-spacing: ([^;]*);"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/styles/product-pages.css",
+                "match": "\\.brain-page \\.product-hero h1 \\{ font-size: (min\\(.*?\\));"
+              }
+            },
+            "usage": "The opening line of the AI brain page, over its film.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Teach your AI what experience taught you."
+            }
+          },
+          {
+            "name": "page-title",
+            "from": {
+              "css": "src/styles/mindmake.css",
+              "scope": ".mm-site h1",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "usage": "The opening line of the ideas, about and contact pages, and of any new page.",
+            "sample": {
+              "in": "src/pages/Blog.tsx",
+              "text": "Ideas you can use."
+            }
+          },
+          {
+            "name": "idea-title",
+            "fontSize": {
+              "code": "src/styles/journey.css",
+              "match": "\\.journey-room h2 \\{ font: 400 (clamp\\(.*?\\))/",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/styles/journey.css",
+              "match": "\\.journey-room h2 \\{ font: 400 clamp\\(.*?\\)/([\\d.]+)"
+            },
+            "fontWeight": {
+              "code": "src/styles/journey.css",
+              "match": "\\.journey-room h2 \\{ font: (\\d+)"
+            },
+            "letterSpacing": {
+              "css": "src/styles/mindmake.css",
+              "scope": ".mm-site h2",
+              "prop": "letter-spacing"
+            },
+            "usage": "The title of each idea in the list at mindmake.co/blog.",
+            "sample": {
+              "in": "src/data/blogPosts.ts",
+              "text": "Put AI inside clear business rules"
+            }
+          },
+          {
+            "name": "hero-lede",
+            "fontSize": {
+              "code": "src/components/homepage-release/integration.css",
+              "match": "\\.preview-desktop \\.hero-lede \\{ font-size: (clamp\\(.*?\\));",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/components/homepage-release/integration.css",
+              "match": "\\.preview-desktop \\.hero-lede \\{[^}]*?line-height: ([\\d.]+)"
+            },
+            "fontWeight": {
+              "code": "src/components/homepage-release/integration.css",
+              "within": "\\.mm-homepage-release \\.r3-opening \\.hero-lede \\{([^}]*)\\}",
+              "match": "font-weight: (\\d+)"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "src/components/homepage-release/integration.css",
+                "match": "\\.preview-mobile \\.hero-lede \\{ font-size: ([\\d.]+px)"
+              },
+              "lineHeight": {
+                "code": "src/components/homepage-release/integration.css",
+                "match": "\\.preview-mobile \\.hero-lede \\{ font-size: 16px; line-height: ([\\d.]+)"
+              }
+            },
+            "usage": "The sentence under the homepage's opening line.",
+            "sample": {
+              "in": "project-documentation/03_DESIGN_CONTRACT.md",
+              "text": "So we build your AI brain out of it, for the people who shape creative work, culture and sport."
+            }
+          },
+          {
+            "name": "product-lede",
+            "fontSize": {
+              "code": "src/styles/product-pages.css",
+              "match": "font: 400 (clamp\\(21px, 2vw, 30px\\))",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/styles/product-pages.css",
+              "match": "font: 400 clamp\\(21px, 2vw, 30px\\)/([\\d.]+)"
+            },
+            "fontWeight": {
+              "code": "src/styles/product-pages.css",
+              "match": "font: (\\d+) clamp\\(21px, 2vw, 30px\\)"
+            },
+            "usage": "The sentence under the opening line of the AI brain page.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Teach your AI what experience taught you."
+            }
+          },
+          {
+            "name": "sheet-lede",
+            "fontSize": {
+              "code": "src/components/homepage-release/homepageSections.css",
+              "within": "\\.mm-homepage-release \\.hs-lede \\{ max-width: 60ch;([^}]*)\\}",
+              "match": "font-size: (clamp\\(.*?21px\\))",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "lineHeight": {
+              "code": "src/components/homepage-release/homepageSections.css",
+              "within": "\\.mm-homepage-release \\.hs-lede \\{\\s+max-width: 44ch;([^}]*)\\}",
+              "match": "/ ([\\d.]+) var"
+            },
+            "fontWeight": {
+              "code": "src/components/homepage-release/homepageSections.css",
+              "within": "\\.mm-homepage-release \\.hs-lede \\{\\s+max-width: 44ch;([^}]*)\\}",
+              "match": "font: (\\d+) "
+            },
+            "phone": {
+              "fontSize": {
+                "css": "src/components/homepage-release/homepageSections.css",
+                "scope": "@media (max-width: 760px) >> .mm-homepage-release .hs-lede",
+                "prop": "font-size"
+              },
+              "lineHeight": {
+                "css": "src/components/homepage-release/homepageSections.css",
+                "scope": "@media (max-width: 760px) >> .mm-homepage-release .hs-lede",
+                "prop": "line-height"
+              }
+            },
+            "usage": "The sentence under a sheet's headline.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Each time, the real question was who kept the judgement. With AI, it is the same question."
+            }
+          },
+          {
+            "name": "reading",
+            "from": {
+              "css": "src/styles/mindmake.css",
+              "scope": ".mm-site",
+              "at": [
+                1440,
+                900
+              ]
+            },
+            "fontWeight": {
+              "css": "src/styles/mindmake.css",
+              "scope": ".mm-claim",
+              "prop": "font-weight"
+            },
+            "phone": {
+              "fontSize": {
+                "stated": "16px",
+                "in": "project-documentation/03_DESIGN_CONTRACT.md",
+                "text": "at 16px on a phone"
+              }
+            },
+            "usage": "Everything a reader reads.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "It starts with no sensitive material: your goals, your standards and the calls you have made are enough to begin."
+            }
+          }
+        ]
+      },
+      {
+        "key": "grotesque",
+        "name": "Actions",
+        "family": "Archivo",
+        "stack": {
+          "css": "src/styles/mindmake.css",
+          "scope": ":root",
+          "var": "--mm-grotesque"
+        },
+        "usage": "Bold, in sentence case, on buttons and small controls only. The one exception is the headline on the link preview cards.",
+        "styles": [
+          {
+            "name": "button",
+            "fontSize": {
+              "code": "src/styles/mindmake.css",
+              "within": "\\n\\.mm-site \\.mm-button \\{([^}]*)\\}",
+              "match": "font: 700 ([\\d.]+px)"
+            },
+            "lineHeight": {
+              "code": "src/styles/mindmake.css",
+              "within": "\\n\\.mm-site \\.mm-button \\{([^}]*)\\}",
+              "match": "px/([\\d.]+) "
+            },
+            "fontWeight": {
+              "code": "src/styles/mindmake.css",
+              "within": "\\n\\.mm-site \\.mm-button \\{([^}]*)\\}",
+              "match": "font: (\\d+) "
+            },
+            "letterSpacing": {
+              "code": "src/styles/mindmake.css",
+              "within": "\\n\\.mm-site \\.mm-button \\{([^}]*)\\}",
+              "match": "letter-spacing: ([^;]*);"
+            },
+            "usage": "Sentence case, naming the whole choice.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "Start building your AI brain"
+            }
+          }
+        ]
+      },
+      {
+        "key": "mono",
+        "name": "Labels, numbers and dates",
+        "family": "IBM Plex Mono",
+        "stack": {
+          "css": "src/styles/mindmake.css",
+          "scope": ":root",
+          "var": "--mm-mono"
+        },
+        "usage": "Regular weight only, 13px or larger, in sentence case.",
+        "styles": [
+          {
+            "name": "label",
+            "fontSize": {
+              "code": "src/styles/product-pages.css",
+              "within": "\\n\\.sprint-name \\{([^}]*)\\}",
+              "match": "font: 500 ([\\d.]+px)"
+            },
+            "lineHeight": {
+              "code": "src/styles/mindmake.css",
+              "within": "\\n\\.mm-footer nav a \\{([^}]*)\\}",
+              "match": "11px/([\\d.]+) "
+            },
+            "fontWeight": {
+              "css": "src/styles/mindmake.css",
+              "scope": ".mm-label",
+              "prop": "font-weight"
+            },
+            "letterSpacing": {
+              "code": "src/styles/product-pages.css",
+              "within": "\\n\\.sprint-name \\{([^}]*)\\}",
+              "match": "letter-spacing: ([^;]*);"
+            },
+            "usage": "Dates, numbers and labels, in sentence case. Nothing is set smaller. The live site sets some at 10px in capitals. Do not copy that.",
+            "sample": {
+              "in": "project-documentation/01_CANON.md",
+              "text": "30-day Sprint"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "journey-edge",
+      "value": {
+        "code": "src/styles/journey.css",
+        "match": "--journey-edge: (max\\(.*\\));",
+        "at": [
+          1440,
+          900
+        ]
+      },
+      "phone": {
+        "code": "src/styles/journey.css",
+        "match": "--journey-edge: (max\\(.*\\));"
+      },
+      "usage": "The margin on the left and right of every page. The logo and every headline start on it."
+    },
+    {
+      "name": "journey-space",
+      "value": {
+        "code": "src/styles/journey.css",
+        "match": "--journey-space: (clamp\\(.*?\\));",
+        "at": [
+          1440,
+          900
+        ]
+      },
+      "phone": {
+        "code": "src/styles/journey.css",
+        "match": "--journey-space: (clamp\\(.*?\\));"
+      },
+      "usage": "The space above and below a section, on the homepage and the ideas page. It is 5% of the screen's height, from 32px to 64px. The AI brain page sets 40.5px and the about page 63.4px."
+    },
+    {
+      "name": "journey-width",
+      "value": {
+        "code": "src/styles/journey.css",
+        "match": "calc\\(\\(100vw - ([\\d.]+px)\\) / 2\\)"
+      },
+      "usage": "The widest the content of any page runs. On a wider screen the margins grow and the content stays this wide."
+    },
+    {
+      "name": "mm-header-bar",
+      "value": {
+        "css": "src/styles/mindmake.css",
+        "scope": ":root",
+        "var": "--mm-header-bar"
+      },
+      "phone": {
+        "code": "src/styles/mindmake.css",
+        "match": "  :root \\{ --mm-header-bar: ([\\d.]+px); \\}"
+      },
+      "usage": "The height of the masthead."
+    },
+    {
+      "name": "mm-touch",
+      "value": {
+        "css": "src/styles/mindmake.css",
+        "scope": ".mm-brand",
+        "prop": "min-height"
+      },
+      "usage": "The smallest height for anything you tap."
+    },
+    {
+      "name": "hs-sheet-lap",
+      "value": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": ".mm-homepage-release .hs-section",
+        "var": "--hs-sheet-lap"
+      },
+      "phone": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": "@media (max-width: 760px) >> .mm-homepage-release .hs-section",
+        "var": "--hs-sheet-lap"
+      },
+      "usage": "How far one sheet lies over the one before."
+    }
+  ],
+  "radius": [
+    {
+      "name": "mm-radius-control",
+      "value": {
+        "css": "src/styles/mindmake.css",
+        "scope": ".mm-button",
+        "prop": "border-radius"
+      },
+      "usage": "Buttons, fields and the keyboard ring. Nearly square."
+    },
+    {
+      "name": "hs-radius-card",
+      "value": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": ".mm-homepage-release .hs-trap",
+        "prop": "border-radius"
+      },
+      "usage": "The five cards on the homepage that show what goes wrong without a brain of your own."
+    },
+    {
+      "name": "vs-tilt-card-radius",
+      "value": {
+        "css": "src/styles/vs-tilt-card.css",
+        "scope": ".vs-tilt-card",
+        "var": "--vs-tilt-card-radius"
+      },
+      "usage": "The nine picture cards on the homepage that show what a reader gains."
+    },
+    {
+      "name": "hs-radius-sheet",
+      "value": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": ".mm-homepage-release .hs-section",
+        "var": "--hs-sheet-lap"
+      },
+      "phone": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": "@media (max-width: 760px) >> .mm-homepage-release .hs-section",
+        "var": "--hs-sheet-lap"
+      },
+      "usage": "The two top corners of a sheet. The bottom stays square."
+    }
+  ],
+  "shadow": [
+    {
+      "name": "hs-shadow-sheet",
+      "value": {
+        "css": "src/components/homepage-release/homepageSections.css",
+        "scope": ".mm-homepage-release .hs-section",
+        "prop": "box-shadow"
+      },
+      "usage": "A sheet's shadow falls up, onto the one it covers, under a thin mint line."
+    },
+    {
+      "name": "mm-shadow-float",
+      "value": {
+        "css": "src/styles/mindmake.css",
+        "scope": ".mm-action-bar .mm-button",
+        "prop": "box-shadow"
+      },
+      "usage": "The button that floats at the foot of the window, over the page."
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Newsreader",
+      "weight": "300",
+      "desktop": {
+        "drop": "Newsreader-Light.ttf",
+        "sha256": "249f4eb4afdaba9b6b99cbdca0a46a61635b6ef075a32647e6a548095f6e1d1c",
+        "origin": "A fixed cut at weight 300 and reading size 16, made with fontTools from https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/Newsreader%5Bopsz,wght%5D.ttf, sha256 8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1. The letters are unchanged; the family is named Newsreader so that office programs find it."
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/OFL.txt",
+          "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8"
+        }
+      }
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "desktop": {
+        "drop": "Newsreader-Regular.ttf",
+        "sha256": "729714065ac885e3fbf8cd160850404aa40df13fef63333b447b2ff7ddb63f7b",
+        "origin": "A fixed cut at weight 400 and reading size 16, made with fontTools from https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/Newsreader%5Bopsz,wght%5D.ttf, sha256 8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1. The letters are unchanged; the family is named Newsreader so that office programs find it."
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/OFL.txt",
+          "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8"
+        }
+      }
+    },
+    {
+      "family": "Newsreader",
+      "weight": "500",
+      "desktop": {
+        "drop": "Newsreader-Medium.ttf",
+        "sha256": "3a23d0944a53db26f45c9474b0c6aa47047e967349beff852d2b2d7ac4d870f9",
+        "origin": "A fixed cut at weight 500 and reading size 16, made with fontTools from https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/Newsreader%5Bopsz,wght%5D.ttf, sha256 8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1. The letters are unchanged; the family is named Newsreader so that office programs find it."
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/OFL.txt",
+          "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8"
+        }
+      }
+    },
+    {
+      "family": "Newsreader",
+      "weight": "200 800",
+      "noDesktop": "the fixed Light, Regular and Medium cuts are here instead, because office programs cannot use the variable file",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/newsreader/OFL.txt",
+          "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8"
+        }
+      },
+      "web": {
+        "npm": "@fontsource-variable/newsreader@5.3.0",
+        "path": "files/newsreader-latin-wght-normal.woff2",
+        "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+      }
+    },
+    {
+      "family": "Archivo",
+      "weight": "100 900",
+      "desktop": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+        "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      },
+      "web": {
+        "npm": "@fontsource-variable/archivo@5.3.0",
+        "path": "files/archivo-latin-wght-normal.woff2",
+        "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/archivo/OFL.txt",
+          "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b"
+        }
+      }
+    },
+    {
+      "family": "IBM Plex Mono",
+      "weight": "400",
+      "desktop": {
+        "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+        "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+      },
+      "web": "public/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/ibmplexmono/OFL.txt",
+          "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+        }
+      }
+    }
+  ],
+  "marks": [
+    {
+      "thing": "logo",
+      "title": "The logo",
+      "kind": "wide",
+      "from": {
+        "row": {
+          "of": [
+            {
+              "from": {
+                "svg": "src/assets/mindmake-mark.svg"
+              },
+              "width": {
+                "css": "src/styles/mindmake.css",
+                "scope": ".mm-brand-icon",
+                "prop": "width"
+              }
+            },
+            {
+              "from": {
+                "svg": "src/assets/mindmake-wordmark.svg"
+              },
+              "width": {
+                "css": "src/styles/mindmake.css",
+                "scope": ".mm-brand-wordmark",
+                "prop": "width"
+              }
+            }
+          ],
+          "gap": {
+            "css": "src/styles/mindmake.css",
+            "scope": ".mm-brand",
+            "prop": "gap"
+          }
+        }
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo as wide as the gap between the mark and the name, or more."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site sets the whole logo is on a phone: the mark {mark}px wide beside the name at {name}px. Never set it smaller.",
+        "values": {
+          "mark": {
+            "code": "src/styles/mindmake.css",
+            "within": "@media \\(max-width: 700px\\) \\{\\s+\\.mm-header \\.mm-brand \\{ gap([\\s\\S]*?)\\n\\}",
+            "match": "  width: calc\\(var\\(--mm-chrome-frame\\) \\* ([\\d.]+)\\);\\n\\s+height",
+            "times": 390
+          },
+          "name": {
+            "code": "src/styles/mindmake.css",
+            "within": "@media \\(max-width: 700px\\) \\{\\s+\\.mm-header \\.mm-brand \\{ gap([\\s\\S]*?)\\n\\}",
+            "match": "\\.mm-brand-wordmark \\{ width: calc\\(var\\(--mm-chrome-frame\\) \\* ([\\d.]+)\\)",
+            "times": 390
+          }
+        }
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": "as drawn"
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": "as drawn",
+          "vars": {
+            "--mm-tx": "mm-fg",
+            "--mm-mint": "mm-mint"
+          }
+        },
+        "black": {
+          "paint": {
+            "url(#mm-mark-a)": "black",
+            "url(#mm-mark-b)": "black",
+            "url(#mm-mark-c)": "black",
+            "url(#mm-mark-d)": "black",
+            "url(#mm-word)": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "url(#mm-mark-a)": "white",
+            "url(#mm-mark-b)": "white",
+            "url(#mm-mark-c)": "white",
+            "url(#mm-mark-d)": "white",
+            "url(#mm-word)": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "mark",
+      "title": "The mark",
+      "kind": "icon",
+      "from": {
+        "svg": "src/assets/mindmake-mark.svg"
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark as wide as its smallest block."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "At 24 to 40 pixels use the mark alone, mindmake-mark-on-dark.svg or mindmake-mark-on-light.svg. Below 24 use icons/favicon.svg."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": "as drawn"
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": "as drawn"
+        },
+        "black": {
+          "paint": {
+            "url(#mm-mark-a)": "black",
+            "url(#mm-mark-b)": "black",
+            "url(#mm-mark-c)": "black",
+            "url(#mm-mark-d)": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "url(#mm-mark-a)": "white",
+            "url(#mm-mark-b)": "white",
+            "url(#mm-mark-c)": "white",
+            "url(#mm-mark-d)": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "wordmark",
+      "title": "The name",
+      "kind": "wide",
+      "from": {
+        "svg": "src/assets/mindmake-wordmark.svg"
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space above, below and beside the name as tall as the letter D."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the name under {name}px wide.",
+        "values": {
+          "name": {
+            "code": "src/styles/mindmake.css",
+            "within": "@media \\(max-width: 700px\\) \\{\\s+\\.mm-header \\.mm-brand \\{ gap([\\s\\S]*?)\\n\\}",
+            "match": "\\.mm-brand-wordmark \\{ width: calc\\(var\\(--mm-chrome-frame\\) \\* ([\\d.]+)\\)",
+            "times": 390
+          }
+        }
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": "as drawn"
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": "as drawn",
+          "vars": {
+            "--mm-tx": "mm-fg",
+            "--mm-mint": "mm-mint"
+          }
+        },
+        "black": {
+          "paint": {
+            "url(#mm-word)": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "url(#mm-word)": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-gauge",
+      "title": "The gauge",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Gauge\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M11 34L14 34",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M14.8 24.8L16.9 26.9",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M24 21L24 24",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M33.2 24.8L31.1 26.9",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M37 34L34 34",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Gauge\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "mm-i-hot\" d=\"([^\"]+)\""
+            },
+            "transform": "rotate(28 24 34)",
+            "fill": "none",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "circle",
+            "cx": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Gauge\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "cx=\"(\\d+)\""
+            },
+            "cy": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Gauge\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "cy=\"(\\d+)\""
+            },
+            "r": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Gauge\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": " r=\"(\\d+)\""
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-recorder",
+      "title": "The recorder",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "rect",
+            "x": "7",
+            "y": "18",
+            "width": "34",
+            "height": "20",
+            "rx": "2",
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Recorder\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": "M8 27.77C11.36 23.71 13.35 22.43 17 27C21 32 23 31 27 26C31 21 33 30 37 25C38.13 23.59 39.1 23.37 40 23.68",
+            "fill": "none",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "circle",
+            "cx": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Recorder\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "cx=\"(\\d+)\""
+            },
+            "cy": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Recorder\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "cy=\"(\\d+)\""
+            },
+            "r": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Recorder\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": " r=\"([\\d.]+)\""
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-flap",
+      "title": "The flap",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "rect",
+            "x": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bx=\"([\\d.]+)\"",
+              "all": true
+            },
+            "y": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\by=\"([\\d.]+)\"",
+              "all": true
+            },
+            "width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bwidth=\"([\\d.]+)\"",
+              "all": true
+            },
+            "height": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bheight=\"([\\d.]+)\"",
+              "all": true
+            },
+            "rx": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\brx=\"([\\d.]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Flap\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path className=\"mm-i-hot\" d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-drawer",
+      "title": "The drawer",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "rect",
+            "x": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bx=\"([\\d.]+)\"",
+              "all": true
+            },
+            "y": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\by=\"([\\d.]+)\"",
+              "all": true
+            },
+            "width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bwidth=\"([\\d.]+)\"",
+              "all": true
+            },
+            "height": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\bheight=\"([\\d.]+)\"",
+              "all": true
+            },
+            "rx": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect [^>]*?\\brx=\"([\\d.]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Drawer\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path className=\"mm-i-hot\" d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-rail",
+      "title": "The rail",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Rail\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Rail\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path className=\"mm-i-hot\" d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white"
+          }
+        }
+      }
+    },
+    {
+      "thing": "instrument-levels",
+      "title": "The levels",
+      "kind": "symbol",
+      "from": {
+        "viewBox": {
+          "code": "src/components/mindmake/Instrument.tsx",
+          "match": "viewBox=\"([^\"]+)\""
+        },
+        "shapes": [
+          {
+            "tag": "path",
+            "d": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Levels\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<path d=\"([^\"]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "rect",
+            "x": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Levels\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect (?=x)[^>]*?\\bx=\"([\\d.]+)\"",
+              "all": true
+            },
+            "y": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Levels\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect (?=x)[^>]*?\\by=\"([\\d.]+)\"",
+              "all": true
+            },
+            "width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Levels\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect (?=x)[^>]*?\\bwidth=\"([\\d.]+)\"",
+              "all": true
+            },
+            "height": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "within": "function Levels\\([^)]*\\) \\{([\\s\\S]*?)\\n\\}",
+              "match": "<rect (?=x)[^>]*?\\bheight=\"([\\d.]+)\"",
+              "all": true
+            },
+            "fill": "none",
+            "stroke": "currentColor",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          },
+          {
+            "tag": "rect",
+            "x": "10",
+            "y": "30",
+            "width": "8",
+            "height": "10",
+            "fill": "wash",
+            "stroke": "mint",
+            "stroke-width": {
+              "code": "src/components/mindmake/Instrument.tsx",
+              "match": "strokeWidth=\"([\\d.]+)\""
+            },
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        ]
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Give an instrument clear space of a quarter of its own width."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "The smallest the site draws an instrument is 26px wide."
+      },
+      "variants": {
+        "on-dark": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "ink"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint",
+            "wash": "mm-mint-wash"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake-instruments.css",
+            "has": ".mm-i-hot { stroke: var(--mm-mint); }"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "mm-bg",
+            "theme": "paper"
+          },
+          "paint": {
+            "currentColor": "mm-fg2",
+            "mint": "mm-mint",
+            "wash": "mm-mint-wash"
+          },
+          "usedIn": {
+            "in": "src/styles/mindmake.css",
+            "has": "--mm-mint: var(--mm-mint-d);"
+          }
+        },
+        "black": {
+          "paint": {
+            "currentColor": "black",
+            "mint": "black",
+            "wash": "none"
+          }
+        },
+        "white": {
+          "paint": {
+            "currentColor": "white",
+            "mint": "white",
+            "wash": "none"
+          }
+        }
+      }
+    }
+  ],
+  "icons": [
+    {
+      "file": "public/favicon.svg",
+      "use": "A browser tab, and anything smaller than 24 pixels"
+    },
+    {
+      "file": "public/favicon.ico",
+      "use": "A browser tab in an older browser"
+    },
+    {
+      "file": "public/favicon-16x16.png",
+      "use": "A browser tab that cannot use the SVG, at 16 pixels"
+    },
+    {
+      "file": "public/favicon-32x32.png",
+      "use": "A browser tab that cannot use the SVG, at 32 pixels"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "use": "The home screen of an iPhone or iPad"
+    },
+    {
+      "file": "public/favicon-192x192.png",
+      "use": "The home screen of an Android phone"
+    },
+    {
+      "file": "public/favicon-192x192-maskable.png",
+      "use": "The home screen of an Android phone that cuts icons to its own shape"
+    },
+    {
+      "file": "public/favicon-512x512.png",
+      "use": "An app list or an app store"
+    },
+    {
+      "file": "public/favicon-512x512-maskable.png",
+      "use": "An app store that cuts icons to its own shape"
+    },
+    {
+      "file": "public/safari-pinned-tab.svg",
+      "use": "A pinned tab in Safari, which colours the shape itself"
+    },
+    {
+      "file": "public/mindmake-logo-512.png",
+      "use": "The square picture of the company that search engines ask for",
+      "name": "mindmake-icon-512.png"
+    }
+  ],
+  "channel": [
+    {
+      "name": "share-card-home-1200x630",
+      "file": "public/social/home.jpg",
+      "where": "A shared link to the homepage",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-ai-brain-1200x630",
+      "file": "public/social/ai-brain.jpg",
+      "where": "A shared link to the AI brain page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-about-1200x630",
+      "file": "public/social/about.jpg",
+      "where": "A shared link to the about page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-ideas-1200x630",
+      "file": "public/social/blog.jpg",
+      "where": "A shared link to the ideas page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-contact-1200x630",
+      "file": "public/social/contact.jpg",
+      "where": "A shared link to the contact page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-questions-1200x630",
+      "file": "public/social/faq.jpg",
+      "where": "A shared link to the questions page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-new-age-leadership-1200x630",
+      "file": "public/social/new-age-leadership.jpg",
+      "where": "A shared link to the leadership page",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-toolkit-1200x630",
+      "file": "public/social/2-minute-ai-upgrade-toolkit.jpg",
+      "where": "A shared link to the 2-minute toolkit",
+      "status": "live",
+      "maker": "Mindmake, drawn by its own script over a still from one of its films of August 2026. Who made that film is not recorded",
+      "licence": "Approved by Krish for the site on 26 December 2026. Use the finished card, never the still by itself"
+    },
+    {
+      "name": "share-card-creative-brain-1200x630",
+      "file": "public/art/creative-share.jpg",
+      "where": "A shared link to the Creative Brain page",
+      "status": "live",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own, for any mind/make work"
+    },
+    {
+      "name": "share-card-vision-brain-1200x630",
+      "file": "public/art/visionary-share.jpg",
+      "where": "A shared link to the Vision Brain page",
+      "status": "live",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own, for any mind/make work"
+    },
+    {
+      "name": "profile-picture-1080",
+      "where": "The profile picture on every network"
+    },
+    {
+      "name": "linkedin-company-banner-1128x191",
+      "where": "The banner on the LinkedIn company page"
+    },
+    {
+      "name": "linkedin-company-banner-line-1128x191",
+      "where": "The same company banner with one line of the site's own words"
+    },
+    {
+      "name": "linkedin-personal-banner-1584x396",
+      "where": "The banner on a personal LinkedIn profile"
+    },
+    {
+      "name": "linkedin-personal-banner-line-1584x396",
+      "where": "The same personal banner with one line of the site's own words"
+    },
+    {
+      "name": "x-header-1500x500",
+      "where": "The header on X"
+    },
+    {
+      "name": "youtube-banner-2560x1440",
+      "where": "The banner on YouTube"
+    }
+  ],
+  "bios": [
+    {
+      "where": "X",
+      "limit": 160,
+      "in": "index.html",
+      "text": "The AI brain company for the people who shape creative work, culture and sport."
+    },
+    {
+      "where": "LinkedIn tagline",
+      "limit": 120,
+      "in": "index.html",
+      "text": "The AI brain company for the people who shape creative work, culture and sport."
+    },
+    {
+      "where": "LinkedIn and YouTube description",
+      "limit": 1000,
+      "in": "project-documentation/00_NORTH_STAR.md",
+      "text": "Mindmake is a small AI and commercial strategy practice run by Krish Raja. It builds a leader their own AI brain: a working system that holds their taste, standards, judgement and memory, so the AI they already use stops being generic and starts working the way they do."
+    }
+  ],
+  "imagery": [
+    {
+      "name": "archive-engine",
+      "file": "src/assets/films/sep2026/archive-engine-hero-poster-r07.jpg",
+      "clean": true,
+      "maker": "Made for mind/make with Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The still of the homepage film. Any wide space, with words on its quiet left side.",
+      "alt": "A walnut cabinet of drawers above a desk of brass instruments, in a dark green room."
+    },
+    {
+      "name": "study-bound-folio",
+      "file": "src/assets/stories/bound-folio-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand closes a brass clasp on a leather folio while loose sheets lie around it.",
+      "large": {
+        "drop": "study-bound-folio-1024.webp",
+        "sha256": "d1e95d62b3c67b09e4e3828a5b4e9c5f58fcc758dab13bdad93a694b7e32edf4",
+        "origin": "Higgsfield generation f53b140d-c89f-4f9a-9ec4-26f0e0afafec"
+      }
+    },
+    {
+      "name": "study-briefing-tray",
+      "file": "src/assets/stories/briefing-tray-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand lays one folded note on a brass tray beside a cup of tea.",
+      "large": {
+        "drop": "study-briefing-tray-2048.webp",
+        "sha256": "4f2bf6ff239c3cf5e53df2585adf409c1231282b55fec4d805136da9bd4c7e45",
+        "origin": "Higgsfield generation f8e01487-bc85-4232-a967-3656c0b45524"
+      }
+    },
+    {
+      "name": "study-founder-pantograph",
+      "file": "src/assets/stories/founder-pantograph-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand draws on paper while a brass pantograph repeats the line in copper.",
+      "large": {
+        "drop": "study-founder-pantograph-2048.webp",
+        "sha256": "08468ba5ec1e396ccd3761f0da516e4e405d9ad13ce8773e0e758404d7d97038",
+        "origin": "Higgsfield generation eedfcce3-4085-4edb-80fc-b6008e51d574"
+      }
+    },
+    {
+      "name": "study-index-drawer",
+      "file": "src/assets/stories/index-drawer-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand lifts one card out of a full index drawer.",
+      "large": {
+        "drop": "study-index-drawer-2048.webp",
+        "sha256": "b97707025dbfb7e48269c645689f9e535d6e5898075075b49a0b73b2879e6105",
+        "origin": "Higgsfield generation 10d75a43-195f-4a79-874c-ca848003aa95"
+      }
+    },
+    {
+      "name": "study-method-sight",
+      "file": "src/assets/stories/method-sight-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand sets a brass sighting plate over a map dotted with small pieces.",
+      "large": {
+        "drop": "study-method-sight-1024.webp",
+        "sha256": "e80f48323b91b35bcc05455736505cf9f6f3765b56b5ae4751df550fe3aefa70",
+        "origin": "Higgsfield generation 6063fabd-5bae-4e1c-b106-f2bda5d8c411"
+      }
+    },
+    {
+      "name": "study-one-way-receiver",
+      "file": "src/assets/stories/one-way-receiver-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand catches the paper tape leaving a brass receiver by a city window.",
+      "large": {
+        "drop": "study-one-way-receiver-1024.webp",
+        "sha256": "97324156ccf75b1c2eaa361affc195391051125ab3a829ae43e2b2dd9e6a3d68",
+        "origin": "Higgsfield generation 883b8dbd-0560-4f35-aedc-bc78205eef90"
+      }
+    },
+    {
+      "name": "study-orrery-alignment",
+      "file": "src/assets/stories/orrery-alignment-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand turns the arm of a brass model of the planets.",
+      "large": {
+        "drop": "study-orrery-alignment-2048.webp",
+        "sha256": "793da7755653d74ef7acc98efc2e0b37e74b709a453852b34e0f0424dba3dcdc",
+        "origin": "Higgsfield generation 0beb0905-1141-47d2-9a9b-3ce9afcc9deb"
+      }
+    },
+    {
+      "name": "study-pricing-balance",
+      "file": "src/assets/stories/pricing-balance-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand steadies one pan of a brass balance beside a box of weights.",
+      "large": {
+        "drop": "study-pricing-balance-2048.webp",
+        "sha256": "7029e535b8b9b7410b0f2083a85ba010f2806e07676959a37b2090a814ab37d9",
+        "origin": "Higgsfield generation 14655f06-1823-42a0-bfe2-075ed3692dbb"
+      }
+    },
+    {
+      "name": "study-prism-light",
+      "file": "src/assets/stories/prism-light-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand holds a prism that throws a band of colour across blank paper.",
+      "large": {
+        "drop": "study-prism-light-2048.webp",
+        "sha256": "36fe05153261bc7914913be8c249abe1a902abcdb76dc0837d4eca2c2aa76701",
+        "origin": "Higgsfield generation 1c9898bb-71ea-4a48-9cc9-0a5fbcb62a3d"
+      }
+    },
+    {
+      "name": "study-proofing-press",
+      "file": "src/assets/stories/proofing-press-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand peels a green print off a cast-iron press.",
+      "large": {
+        "drop": "study-proofing-press-2048.webp",
+        "sha256": "342d761e84ec4d2c45bdf66bb2a6e0380080ffbe5b49a49f24bc9c70269289d1",
+        "origin": "Higgsfield generation 5cab2ad0-7b79-4498-8caf-a4b974b76011"
+      }
+    },
+    {
+      "name": "study-punched-cards",
+      "file": "src/assets/stories/punched-cards-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand feeds a punched card through a small brass and walnut reader.",
+      "large": {
+        "drop": "study-punched-cards-2048.webp",
+        "sha256": "25bdfb235800da60cbe2fd51bae1d8c2f33c42e03b2e4bf4f0799191f36ea3a0",
+        "origin": "Higgsfield generation 10a8aa1a-b22a-4b94-94d8-776fefbee8f7"
+      }
+    },
+    {
+      "name": "study-shared-folio",
+      "file": "src/assets/stories/shared-folio-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "Two hands from opposite sides rest on one open blank book.",
+      "large": {
+        "drop": "study-shared-folio-2048.webp",
+        "sha256": "ff7081419e719fe1afdeb2f86b27ca3be3eb9281cb16f31768eeff8c10155e20",
+        "origin": "Higgsfield generation ebcce821-cb75-47d7-a912-594f0b9e8cab"
+      }
+    },
+    {
+      "name": "study-stencil-correction",
+      "file": "src/assets/stories/stencil-correction-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand corrects a sheet on a press while three finished sheets hang to dry.",
+      "large": {
+        "drop": "study-stencil-correction-2048.webp",
+        "sha256": "c031b2a188fe78d6d8150645c233fce42510d067ed8959ffa25f326427ad7355",
+        "origin": "Higgsfield generation 0d45ebfd-c840-45c7-a295-5087280df396"
+      }
+    },
+    {
+      "name": "study-switch-panel",
+      "file": "src/assets/stories/switch-panel-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand sets a brass panel of switches with three lamps lit.",
+      "large": {
+        "drop": "study-switch-panel-1024.webp",
+        "sha256": "d002c320d188469c689e7cfb60cbf3d3349c39e3f604440c7489b0599f847c53",
+        "origin": "Higgsfield generation 3fc29433-3aec-4805-9c71-498ba39e0472"
+      }
+    },
+    {
+      "name": "study-updates-seal",
+      "file": "src/assets/stories/updates-seal-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand presses a seal into green wax on an envelope.",
+      "large": {
+        "drop": "study-updates-seal-2048.webp",
+        "sha256": "1e68d295976cc2206d594e90a454373cacc0b65026308ba40b5833feeb292fac",
+        "origin": "Higgsfield generation 66742080-8519-4ed3-bd85-2cd6dfcd3b8e"
+      }
+    },
+    {
+      "name": "study-voice-pipe",
+      "file": "src/assets/stories/voice-pipe-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand turns a brass speaking pipe towards a sheet of printed shapes.",
+      "large": {
+        "drop": "study-voice-pipe-2048.webp",
+        "sha256": "e51af4ab2657a253c5b5583d1451b204748aa905db5435fb7b995468b7204688",
+        "origin": "Higgsfield generation c8b1032f-1116-4e8d-8f17-43e073678a8e"
+      }
+    },
+    {
+      "name": "study-window-telescope",
+      "file": "src/assets/stories/window-telescope-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, one figure from behind",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "Someone seen from behind points a brass telescope out over a city.",
+      "large": {
+        "drop": "study-window-telescope-2048.webp",
+        "sha256": "22f9cb58244159e71f7a609ec529eb6058b1f942af61378a73197b18f8c000e2",
+        "origin": "Higgsfield generation 2bae136e-13a4-4b1c-b41b-8aa0e0f2de13"
+      }
+    },
+    {
+      "name": "study-workbench-gears",
+      "file": "src/assets/stories/workbench-gears-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.5 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none who can be recognised, only hands",
+      "where": "The study. Beside a story about work people hand over or decide.",
+      "alt": "A hand turns the crank of a small brass gearbox.",
+      "large": {
+        "drop": "study-workbench-gears-2048.webp",
+        "sha256": "872c7998797a36ee3da45cea955f48d41c1fea809c00e512ca4c6bf02b29a4ee",
+        "origin": "Higgsfield generation f7500113-7075-4958-987d-c5642c320fa7"
+      }
+    },
+    {
+      "name": "trap-focus",
+      "file": "src/assets/traps/traps-focus-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The study, for something AI does to a reader who has no brain of their own.",
+      "alt": "An old brass compass lies open on dark wood, its needle blurred.",
+      "small": true
+    },
+    {
+      "name": "trap-ip",
+      "file": "src/assets/traps/traps-ip-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The study, for something AI does to a reader who has no brain of their own.",
+      "alt": "Threads of ink rise from an open notebook into a glass dome.",
+      "small": true
+    },
+    {
+      "name": "trap-think",
+      "file": "src/assets/traps/traps-think-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The study, for something AI does to a reader who has no brain of their own.",
+      "alt": "A folded crossword, a pen and a pair of glasses on dark wood.",
+      "small": true
+    },
+    {
+      "name": "trap-time",
+      "file": "src/assets/traps/traps-time-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The study, for something AI does to a reader who has no brain of their own.",
+      "alt": "An hourglass is filled with torn paper, spilling onto the desk.",
+      "small": true
+    },
+    {
+      "name": "trap-truth",
+      "file": "src/assets/traps/traps-truth-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The study, for something AI does to a reader who has no brain of their own.",
+      "alt": "Clear and amber liquid pour into one beaker and turn cloudy.",
+      "small": true
+    },
+    {
+      "name": "morning-back",
+      "file": "src/assets/ways/ways-back-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A handmade cream book with an amber ribbon beside a prism.",
+      "small": true
+    },
+    {
+      "name": "morning-brief",
+      "file": "src/assets/ways/ways-brief-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A stack of blank cards in a brass clip beside a sharpened pencil.",
+      "small": true
+    },
+    {
+      "name": "morning-calls",
+      "file": "src/assets/ways/ways-calls-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A glass balance holds a mint sphere against an amber one.",
+      "small": true
+    },
+    {
+      "name": "morning-earn",
+      "file": "src/assets/ways/ways-earn-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A brass balance weighs an amber film tin.",
+      "small": true
+    },
+    {
+      "name": "morning-make",
+      "file": "src/assets/ways/ways-make-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "Strips of mint film with one amber frame, under a brass loupe.",
+      "small": true
+    },
+    {
+      "name": "morning-share",
+      "file": "src/assets/ways/ways-share-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A paper aeroplane flies along lines of mint and amber light.",
+      "small": true
+    },
+    {
+      "name": "morning-terms",
+      "file": "src/assets/ways/ways-terms-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A tied bundle of handmade paper with an amber seal, beside a compass.",
+      "small": true
+    },
+    {
+      "name": "morning-try",
+      "file": "src/assets/ways/ways-try-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A prism opens one beam of light into colour.",
+      "small": true
+    },
+    {
+      "name": "morning-yours",
+      "file": "src/assets/ways/ways-yours-r01-800.webp",
+      "maker": "Made for mind/make with GPT Image 2.6 on Higgsfield",
+      "licence": "Generated on Mindmake's Higgsfield account, used under Higgsfield's terms",
+      "people": "none",
+      "where": "The morning light. For what a reader gains, with words in its calm lower half.",
+      "alt": "A cream travelling case with brass corners and an amber lock.",
+      "small": true
+    },
+    {
+      "name": "creative-brain-lettering",
+      "file": "public/art/start14-type-4.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Creative Brain page and what announces it.",
+      "alt": "The words Your taste is a superpower, in heavy letters cut from flecked brown stock with a pale edge."
+    },
+    {
+      "name": "creative-brain-silk",
+      "file": "public/art/start12-silk.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Creative Brain page and what announces it.",
+      "alt": "A knot of red and amber strands."
+    },
+    {
+      "name": "creative-brain-radio",
+      "file": "public/art/start15-radio-large.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Creative Brain page and what announces it.",
+      "alt": "A figure in a rust jumper with a small radio, wearing a smile, for a head."
+    },
+    {
+      "name": "vision-brain-lettering",
+      "file": "public/art/start12-type-5.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Vision Brain page and what announces it.",
+      "alt": "The words You see it before it exists, with a gold lens passing over them."
+    },
+    {
+      "name": "vision-brain-lettering-plain",
+      "file": "public/art/start12-type-9.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Vision Brain page and what announces it.",
+      "alt": "The words You see it before it exists, before the lens arrives."
+    },
+    {
+      "name": "vision-brain-eye",
+      "file": "public/art/start13-eye-0.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Vision Brain page and what announces it.",
+      "alt": "An eye drawn in gold wire around a teal iris."
+    },
+    {
+      "name": "vision-brain-model",
+      "file": "public/art/start14-brain-large.webp",
+      "maker": "Made in Mindmake's own studio",
+      "licence": "Mindmake's own",
+      "people": "none",
+      "where": "Only for the Vision Brain page and what announces it.",
+      "alt": "A teal and blue brain with gold points joined by a line."
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Four pictures of older tools, and the stills of five films",
+      "why": "They show writing, a loom, a calculator and a satnav, and the films behind some pages. Some of these are on the live site today, but nobody has recorded who made them, so do not use them in new work until that is known. The link preview cards that show a still are here as finished pieces, because Krish approved those for the site."
+    },
+    {
+      "what": "No study picture is wider than 2048 pixels, and no trap or morning picture is wider than 800",
+      "why": "Four of the study pictures stop at 1024: the bound folio, the method sight, the one-way receiver and the switch panel. The trap pictures were made 880 pixels wide and the morning pictures 688, so there is no large version of either.",
+      "never": true
+    },
+    {
+      "what": "Photographs of Krish",
+      "why": "Who took them is not recorded. One also shows another person."
+    },
+    {
+      "what": "The logos of companies whose people attended",
+      "why": "They belong to those companies."
+    },
+    {
+      "what": "The share cards for each idea and each answer",
+      "why": "There are 26 and they change with the writing. They are in the website’s own files."
+    },
+    {
+      "what": "A second cut of the Creative Brain lettering in a book face",
+      "why": "Visitors never see it: the page swaps in the heavy letters as soon as it opens.",
+      "manifestOnly": true
+    },
+    {
+      "what": "Source Serif 4",
+      "why": "The site keeps it only for the brand line of a private document, and it is not a face for pages.",
+      "manifestOnly": true
+    }
+  ],
+  "office": {"text": "hs-cream", "ground": "hs-ink", "text2": "hs-mint", "ground2": "hs-sheet", "link": "hs-mint", "visited": "hs-cream", "accents": ["hs-mint", "hs-paper", "hs-mint-d", "hs-sheet-green", "hs-cream", "hs-paper-ink"], "words": "serif", "keep": ["^mindmake\\.co$", "^The logo covers this", "^The profile picture covers"]},
+  "templates": [
+    {
+      "name": "deck",
+      "title": "A short deck"
+    },
+    {
+      "name": "social-post-1080x1350",
+      "title": "A tall post for LinkedIn and Instagram"
+    },
+    {
+      "name": "linkedin-personal-banner-1584x396",
+      "title": "The personal LinkedIn banner, with its picture, fade, logo and line as separate pieces"
+    },
+    {
+      "name": "linkedin-company-banner-1128x191",
+      "title": "The company LinkedIn banner, built the same way"
+    }
+  ],
+  "email": [
+    {
+      "name": "signature",
+      "title": "The email signature",
+      "live": false
+    },
+    {
+      "name": "email-banner-1040x160",
+      "title": "The banner under the signature",
+      "live": false
+    }
+  ],
+  "none": {
+    "icon-192.png": "the site names it favicon-192x192.png, which is here",
+    "icon-512.png": "the site names it favicon-512x512.png, which is here",
+    "icon-maskable-512.png": "the site names it favicon-512x512-maskable.png, which is here",
+    "Music": "the brand has no licensed music"
+  },
+  "retired": [
+    "START-HERE.txt, CANVA-SOURCES.md and Mindmake-Brand-Book.pdf in the older brand folder.",
+    "The three PowerPoint starters of October 2026.",
+    "The headline \"Promote your AI from intern to chief of staff.\"",
+    "The menu, and the pages for go-to-market work and case studies.",
+    "The older Mindmaker logos."
+  ],
+  "wholeSizes": true,
+  "start": [
+    {
+      "job": "The logo",
+      "text": "`logos/mindmake-logo-on-dark.svg` on a dark ground and `logos/mindmake-logo-on-light.svg` on a light one. For PowerPoint or Canva, `logos/mindmake-logo-on-dark-2400w.png` or `logos/mindmake-logo-on-light-2400w.png`."
+    },
+    {
+      "job": "A logo smaller than 40 pixels",
+      "text": "The mark alone: `logos/mindmake-mark-on-dark.svg` or `logos/mindmake-mark-on-light.svg`. Below 24 pixels, `icons/favicon.svg`."
+    },
+    {
+      "job": "A deck",
+      "text": "`Templates/mindmake-deck.pptx` (proposed)."
+    },
+    {
+      "job": "A tall post for LinkedIn or Instagram",
+      "text": "`Templates/mindmake-social-post-1080x1350.pptx` (proposed)."
+    },
+    {
+      "job": "A profile picture",
+      "text": "`Channel art/profile-picture-1080.png` (proposed)."
+    },
+    {
+      "job": "A LinkedIn banner",
+      "text": "`Channel art/linkedin-personal-banner-line-1584x396.png` for a person and `Channel art/linkedin-company-banner-line-1128x191.png` for the company (both proposed). To change the words, use `Templates/mindmake-linkedin-personal-banner-1584x396.pptx` or `Templates/mindmake-linkedin-company-banner-1128x191.pptx`."
+    },
+    {
+      "job": "The picture on a link to the site",
+      "text": "`Channel art/share-card-home-1200x630.jpg` for the homepage. Nine other pages have their own."
+    },
+    {
+      "job": "An email signature",
+      "text": "`Email/mindmake-signature.html` (proposed)."
+    },
+    {
+      "job": "A photograph",
+      "text": "`Imagery/`. Read its line in `Imagery/RIGHTS.csv` first. The study pictures also come in a large size for slides and posts. The trap and morning pictures are for a space up to 800 pixels wide."
+    },
+    {
+      "job": "Colours and type sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` or `colours/tokens.json` for code."
+    }
+  ]
+}

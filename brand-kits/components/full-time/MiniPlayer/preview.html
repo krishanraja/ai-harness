@@ -1,0 +1,21 @@
+<!-- @dsCard group="Player" height=171 subtitle="Stays at the foot of every page while a show plays" -->
+<style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;padding:32px 40px}.g p{margin-top:12px;font-size:16px;color:var(--ink-2)}
+@media(max-width:800px){.g{grid-template-columns:1fr;padding:24px 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+const spurs = { home: "Tottenham", away: "Coventry", score: [3, 1], seed: "519f3f12-1f7d-411a-9021-9f128ffd8496" };
+const city = { home: "Man City", away: "Sunderland", score: [5, 3], seed: "18f075fd-3c2b-47d1-b2ed-c1ebda74acd5" };
+function Demo() {
+  const [on, set] = React.useState(true);
+  return h("div", { className: "g" },
+    h("div", null, h(F.MiniPlayer, { match: spurs, name: "The Reporter", state: on ? "Playing" : "Paused", at: 67, of: 199, onToggle: () => set(!on) }), h("p", null, "While it plays. Press the square to pause.")),
+    h("div", null, h(F.MiniPlayer, { match: city, name: "The Wind-Up", state: "Paused", at: 150, of: 212 }), h("p", null, "Paused, with another AI Pundit.")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

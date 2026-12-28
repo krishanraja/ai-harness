@@ -1,0 +1,71 @@
+/* Legibility: the website's own rules, for the pieces in this system.
+   Colours, sizes and spaces are in tokens.css. Everything under "The site's own code" is copied by a script from
+   the live website, and is not written by hand here. */
+
+/* The website's file holds every weight and every width in one, so its headlines are the same typeface at 125% width. */
+@font-face{font-family:"Encode Sans Variable";src:url("../fonts/web/encode-sans-latin-standard-normal.woff2") format("woff2");font-weight:100 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Sometype Mono Variable";src:url("../fonts/web/sometype-mono-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Names the site's rules use, each pointing at a token. */
+:root{
+  --color-hairline:var(--hairline);--background:var(--white);--foreground:var(--ink);--signal:var(--ink);
+  --font-display:"Encode Sans Variable",var(--font-headline);--font-sans:"Encode Sans Variable",var(--font-text);--font-mono:"Sometype Mono Variable",var(--font-code);
+}
+
+/* The page itself: its colour and its words, 17 pixels up to 700 wide and 19 above. Any rule of your own wins, because these count for nothing. */
+:where(body){margin:0;background:var(--white);color:var(--ink);font:430 19px/1.45 var(--font-sans);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+@media (max-width:700px){:where(body){font-size:17px}}
+
+/* What the website's framework clears before its own rules start. */
+@layer clear{
+  *,::before,::after{box-sizing:border-box;margin:0;padding:0;border:0 solid var(--hairline)}
+  ul,ol{list-style:none}img,svg{display:block;max-width:100%}
+  button,input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border-radius:0}
+  a{color:inherit;text-decoration:none}table{border-collapse:collapse}
+}
+
+/* The site's own code. */
+{{site}}
+
+/* The website writes these with its framework's short class names, so they are spelled out here. */
+.lg-button{display:inline-flex;max-width:100%;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1rem;border:3px solid var(--ink);background:var(--ink);color:var(--white);font-size:1rem;font-weight:750;line-height:1;text-align:center;text-decoration:none;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s}
+.lg-button:hover,.lg-button.is-pointed{background:var(--white);color:var(--ink)}
+.lg-button--large{min-height:3.5rem;padding:17px 1.5rem 18px;font-size:1.1875rem}
+.lg-button--gold{background:var(--gold);color:var(--ink)}.lg-button--gold:hover,.lg-button--gold.is-pointed{background:var(--ink);color:var(--gold)}
+.lg-button--outline{background:transparent;color:var(--ink)}.lg-button--outline:hover,.lg-button--outline.is-pointed{background:var(--ink);color:var(--white)}
+.lg-button:disabled{pointer-events:none;cursor:not-allowed;border-color:var(--hairline);background:var(--surface);color:var(--stone)}
+.check-joined .lg-button:disabled{border-color:var(--ink)}
+.lg-field{width:100%;min-height:3.5rem;border:3px solid var(--ink);background:var(--white);padding:.625rem 1rem;font-size:1.25rem;font-weight:500}
+.lg-field::placeholder,.check-joined input::placeholder{color:var(--stone);opacity:1}
+.lg-field-label{display:block;margin-bottom:.625rem;font-size:1.1875rem;font-weight:650;line-height:1.4}
+.lg-hint{margin-top:.625rem;font-size:1rem;line-height:1.4}
+.lg-link{font-weight:600;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+/* On ink a button keeps its colours and takes a white border, and one with no fill takes white words, as on the site. */
+.band-ink .lg-button:not(.lg-button--gold,:disabled){border-color:var(--white)}
+.band-ink .lg-button--outline:not(:disabled){color:var(--white)}.band-ink .lg-button--outline:is(:hover,.is-pointed):not(:disabled){background:var(--white);color:var(--ink)}
+/* A link on ink is gold. A button may be a link, so the rule leaves a button’s own words alone. */
+.band-ink a:not(.lg-button){color:var(--gold)}
+.lg-error{font-weight:600;color:var(--destructive)}
+.result-card h2{margin-top:1rem}.result-card>p{margin-top:1rem;max-width:38em}
+.lg-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;border-top:3px solid var(--ink);padding-top:1rem;font-size:1rem}
+.lg-evidence>:first-child{grid-column:1/-1}.lg-evidence dt,.facts dt{font-weight:650}.lg-evidence dd{margin-top:.25rem}
+/* The space between one piece and the next, and between two paragraphs. A rule of your own wins over it. */
+:where(* + .lg-piece,.lg-piece + *){margin-top:var(--block-space)}
+:where(p + p,p + .lg-button,.lg-error + *){margin-top:.75rem}
+/* The space the site leaves between the barcode at the top of a page and its headline. A band under it brings its own. */
+:where(.barcode-hero:not(:last-child):not(:has(+ .band))){margin-bottom:1.625rem}
+@media (min-width:701px){:where(.barcode-hero:not(:last-child):not(:has(+ .band))){margin-bottom:2.875rem}}
+/* A link that does something instead of going somewhere is a button, and looks like the link it stands beside. */
+.lg-go{cursor:pointer}.site-nav>.lg-go:not(.site-account){font-weight:600;text-decoration-line:underline;text-align:left}
+.public-header-desktop>.lg-go:not(.site-account){display:inline-flex;align-items:center;min-width:1.5rem;min-height:2.75rem}
+.site-footer .lg-go{text-decoration-line:underline;text-align:left}
+/* The button joined to a field keeps the field’s own height. */
+.check-joined .lg-button--large{padding-block:.5rem}
+/* On a phone a link in the footer is as tall as a finger, as on the site. */
+@media (pointer:coarse),(width <= 48rem){.site-footer li>:is(a,button){display:inline-block;min-width:min(100%,2.75rem);min-height:2.75rem;padding-block:.5rem}}
+/* The space the site leaves under a headline. A rule of your own wins over it. */
+:where(.lg-headline:not(:last-child)){margin-bottom:max(var(--headline-space),.36em)}
+:where(.lg-headline.check-intro:not(:last-child)){margin-bottom:max(var(--headline-space),min(2.6vw,48px))}
+.lg-ring{outline:3px solid var(--ink);outline-offset:3px}.band-ink .lg-ring{outline-color:var(--gold)}
+.plan-row li+li{margin-top:0}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

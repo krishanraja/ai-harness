@@ -1,0 +1,7 @@
+<!-- @dsCard group="Shop" height=276 subtitle="Buddy on the left, the customer on the right" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "hs-frame hs-part", style: { maxWidth: 520 } }, h("div", { className: "hsk-chat" },
+  h(H.Buddy, { size: 72 }), h(H.ReplyBubble, null, "Best thing you do together?"), h(H.ReplyBubble, { from: "customer" }, "Our walks, every morning."), h(H.ReplyBubble, null, "Pick up to two favorite things. We paint them in."))));
+</script>

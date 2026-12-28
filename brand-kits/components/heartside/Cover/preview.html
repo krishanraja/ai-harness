@@ -1,0 +1,27 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Brygada Cover";src:url("../../fonts/web/hs-brygada.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"Karla Cover";src:url("../../fonts/web/hs-karla.woff2") format("woff2");font-weight:200 800}
+html,body{margin:0;height:288px;background:var(--hs-cream);overflow:hidden}
+.w{position:relative;width:960px;height:288px}svg{position:absolute;left:0;top:0}
+.txt{position:absolute;left:40px;bottom:32px;width:min(410px,calc(100vw - 58px));color:var(--hs-ink)}
+.name{margin:0 0 0 -4px;font-family:"Brygada Cover",var(--font-headline);font-weight:700;font-size:min(92px,21vw);line-height:.9;letter-spacing:-.02em}
+.tag{margin:18px 0 0;font-family:"Karla Cover",var(--font-text);font-size:17px;line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
+</style></head><body><div class="w">
+<!--
+blocks: stamp 480x288, the ground; paper 300x176, the letter; chestnut 180x288, the dog's ear; blush 132x64, the collar
+arrangement: the mark seen from very close. The envelope stands over the burgundy, the ear comes in from the right and the collar runs under it
+pattern: the flap of the envelope and its heart, the two shapes the dog carries
+steps and radii: 8px corners on the envelope, the round end of an ear, nothing else rounded
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<path fill="var(--hs-stamp)" d="M480 0h480v288H480Z"/>
+<path fill="var(--hs-chestnut)" d="M792 0h168v288h-40c-74 0-128-62-128-150Z"/>
+<path fill="var(--hs-night)" d="M868 0h92v196c-54 4-92-40-92-104Z"/>
+<path fill="var(--hs-blush)" d="M480 232h330v56H480Z"/>
+<g transform="rotate(-6 680 150)"><rect x="530" y="62" width="300" height="184" rx="8" fill="var(--hs-paper)"/>
+<path fill="none" stroke="var(--hs-night)" stroke-width="12" stroke-linejoin="round" d="M536 70l144 92 144-92"/>
+<path fill="var(--hs-stamp)" d="M680 212c-26-18-42-32-42-51a22 22 0 0 1 42-10 22 22 0 0 1 42 10c0 19-16 33-42 51Z"/></g>
+</svg>
+<div class="txt"><p class="name">Heartside</p><p class="tag">A gift from your dog to the person it loves.</p></div>
+</div></body></html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Navigation" height=121 subtitle="Three words at the foot of a phone" -->
+<style>
+/* A preview is a short frame. These are the sizes in a window 900 pixels tall, and 844 on a phone. */
+:root{--ft-pundit:72px;--ft-page:50px;--ft-part:34px;--ft-line:22px;--play-button:76px}
+@media(max-width:959px){:root{--ft-pundit:49px;--ft-part:27px;--ft-line:19px;--play-button:62px}}@media(max-width:767.98px){:root{--ft-pundit:46px;--ft-line:18px}}
+.g{display:grid;grid-template-columns:390px minmax(0,1fr);gap:56px;padding:32px 40px;align-items:center}
+@media(max-width:800px){.g{grid-template-columns:minmax(0,1fr);padding:24px 0;gap:20px}.g p{padding:0 18px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, F = window.FullTime;
+function Demo() {
+  const [tab, set] = React.useState("Today");
+  return h("div", { className: "g" }, h(F.TabBar, { current: tab, onPick: (t, e) => { e.preventDefault(); set(t); } }), h("p", null, "The page you are on is cream and heavier, with a bar under the word. There are no icons."));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+</script>

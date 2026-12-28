@@ -1,0 +1,10 @@
+<!-- @dsCard group="Site" width="1280" height=227 subtitle="The mark 44 pixels tall, and 34 on a phone" -->
+<style>
+.phone{width:390px;max-width:100%;border:3px solid var(--ink);margin:24px 40px 32px}.cap{padding:24px 40px 0;border-top:3px solid var(--ink)}
+@media(max-width:700px){.phone{margin:18px;max-width:calc(100% - 36px)}.cap{padding:18px 18px 0}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, h(L.Header, null), h("p", { className: "cap" }, "On a phone the links move into a menu, and the account button stays."), h("div", { className: "phone" }, h(L.Header, null))));
+</script>

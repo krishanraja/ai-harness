@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=143 subtitle="A small set, with every choice in view" -->
+<style>
+.b{padding:24px 32px 32px}.b p{margin-top:14px}.home{background:none}@media(max-width:700px){.b{padding:20px 16px}}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, K = window.KrishRaja;
+const all = [{ id: "media", label: "Media", line: "Subscribe to Make Your Mind Up" }, { id: "immersion", label: "Immersion", line: "See an AI Immersion Session" }, { id: "sprint", label: "Sprint", line: "Explore the AI Brain Sprint" }, { id: "ongoing", label: "Ongoing", line: "Discuss a longer-term engagement" }];
+function Demo() {
+  const [on, pick] = React.useState("media");
+  return h("div", { className: "b" }, h(K.Tabs, { label: "Ways to get started", options: all, value: on, onChange: pick }), h("p", { "aria-live": "polite" }, all.find((o) => o.id === on).line));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(K.Site, null, h(Demo)));
+</script>

@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=130 subtitle="The label stands in the edge" -->
+<div id="root" class="hs-root"></div>
+<script>
+const h = React.createElement, H = window.Heartside, box = (...c) => h("div", { className: "hs-frame hs-part" }, ...c), side = (...c) => h("div", { className: "hs-side" }, ...c), stack = (...c) => h("div", { className: "hs-stack" }, ...c), say = (t) => h("p", { className: "hs-small hs-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(box(side(
+  h(H.Field, { label: "Dog’s name", placeholder: "Type their name" }),
+  h(H.Field, { label: "Dog’s name", defaultValue: "Maple", hint: "We sign the note with it." }),
+  h(H.Field, { label: "Dog’s name", error: "Type a name to go on." }))));
+</script>

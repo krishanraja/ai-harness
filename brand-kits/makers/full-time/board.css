@@ -1,0 +1,2 @@
+.board{position:absolute;inset:0;background:var(--ground)}
+.board .match-split{height:100%;border:0}

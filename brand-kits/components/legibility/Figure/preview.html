@@ -1,0 +1,9 @@
+<!-- @dsCard group="Signature" height=458 subtitle="One gold figure on ink" -->
+<style>
+.band{padding-block:48px 40px}
+</style>
+<div id="root"></div>
+<script>
+const h = React.createElement, L = window.Legibility;
+ReactDOM.createRoot(document.getElementById("root")).render(h(L.Band, { ground: "ink" }, h(L.Figure, { value: "0.7", title: "How the reading is judged." }, h("p", null, "The product API needs a score of at least 0.7 for a trusted read. A match can still carry the wrong price. Check the offer with the seller before buying."))));
+</script>
