@@ -135,13 +135,21 @@ Next: <the single next action>
 North Star check (YYYY-MM-DD): holds.
 ```
 
-Where the repository carries the check of 28 December 2026 or later, a title on
-the first line is allowed and left out, and a reason may follow `holds.` on the
-same line: the fold puts it at the end of the status, and `NOW.md` keeps the
-bare line. Elsewhere, write the bare line. A second North Star line is refused.
-So is a `holds` whose reason or title mentions a recalibration: `holds` already
-says none is needed, and a request for one must never be filed as nothing to
-decide. A label used twice keeps both texts. Any other line is refused.
+`recalibration proposed. <why>` may stand in place of `holds.`, and the text
+after `Status:`, `Changed:` or `Next:` may run on to the next line. Every copy
+of the check that reads notes accepts this form.
+
+The check of 28 December 2026 and later ones also accept `# <title>` as the
+first line, which is left out, and a reason after `holds.` on the same line: the
+fold puts it at the end of the status, and `NOW.md` keeps the bare line. They
+keep both texts of a label used twice. They refuse a second North Star line, and
+a `holds` whose title or reason mentions a recalibration: `holds` already says
+none is needed, and a request for one must never be filed as nothing to decide.
+
+An older copy, one whose `.claude/hooks/harness-closeout.mjs` never says
+"title", refuses the title and the reason. Of two North Star lines, or of a
+label used twice, it keeps only the last and says nothing. There, or when in
+doubt, write the lines above, each once. Any other line is refused.
 
 When the note reaches main, the `fold` job of
 `.github/workflows/harness-repository-context.yml` runs

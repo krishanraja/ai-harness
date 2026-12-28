@@ -202,11 +202,18 @@ contract_rules:
     status: live
   - id: session-closeout.before-ending-write-one
     file: contract/krish-operating-contract.md
-    text_sha: "209ddcf39d65"
+    text_sha: "2416e54eaf1d"
     first_seen: "2026-10-28"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-28-prs-merge-themselves.md"
+      ref: "docs/proposals/2026-12-28-a-note-may-give-its-reason.md"
+      sha256: "387C220C072F6B62DE56575F58E96254C5502DD40999CF37A7651EDA9B6357C2"
+    history:
+      - text_sha: "209ddcf39d65"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-28-prs-merge-themselves.md"
     status: live
     supersedes: [session-closeout.before-ending-update-the]
   - id: session-closeout.anything-the-next-session
