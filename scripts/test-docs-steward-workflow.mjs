@@ -51,6 +51,16 @@ for(const mode of [{event:'schedule'},{event:'workflow_dispatch'},{event:'workfl
  assert.ok(publish.steps.find(s=>s.run?.includes('--strict --since')),'The publisher re-validates before it pushes')
  for(const job of [steward,publish])for(const step of job.steps.filter(s=>s.uses?.startsWith('actions/checkout@')))assert.equal(step.with?.['persist-credentials'],false,'No checkout persists a credential')
 }
+// Who may start Claude: a person, or GitHub's own clock where the caller asked for it (Ruling, Krish, 2026-12-28).
+{
+ const input=workflow.on.workflow_call.inputs.scheduler_may_start
+ assert.equal(input.default,false,'A caller that says nothing lets no bot start Claude')
+ assert.equal(workflow.on.workflow_dispatch.inputs.scheduler_may_start,undefined,'It cannot be switched on by hand for one run')
+ const model=workflow.jobs.steward.steps.find(s=>s.uses?.startsWith('anthropics/claude-code-action@'))
+ const allowed=(event,asked)=>Function('github','inputs',`return (${model.with.allowed_bots.replace(/^\$\{\{\s*|\s*\}\}$/g,'')})`)({event_name:event},{scheduler_may_start:asked})
+ for(const event of ['schedule','workflow_dispatch','push','pull_request','repository_dispatch'])for(const asked of [true,false,undefined])
+  assert.equal(allowed(event,asked),event==='schedule'&&asked===true?'github-actions':'',`${event}, asked ${asked}`)
+}
 const validation=workflow.jobs.validate
 const validationStep=validation.steps.find(s=>s.run?.includes('validate.mjs'))
 assert.equal(evaluate(validationStep['continue-on-error']||'false',{event:'push'}),false,'A broken push is still a failing check')
