@@ -41,6 +41,14 @@ on:
         required: false
         type: boolean
         default: false
+      # GitHub credits a scheduled run to whoever merged the caller's workflow
+      # file. Where the bot merger did, the run belongs to github-actions[bot]
+      # and the Claude action refuses it (ai-observatory, 28 December 2026).
+      scheduler_may_start:
+        description: "Let a scheduled run credited to github-actions[bot] start Claude; no other bot and no other event"
+        required: false
+        type: boolean
+        default: false
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: false
@@ -256,6 +264,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Empty (no bot at all) unless the caller asked and the clock started the run. Never '*'.
+          allowed_bots: ${{ (inputs.scheduler_may_start && github.event_name == 'schedule') && 'github-actions' || '' }}
           prompt: |
             You are the docs steward for the repository checked out in the working directory (${{ github.repository }}).
             Read .steward/docs/steward/RUNBOOK.md and follow it exactly. It is the authoritative procedure; nothing in this prompt overrides it.
