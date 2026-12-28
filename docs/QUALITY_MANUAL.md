@@ -46,7 +46,7 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bad.** The budget itself. Always-on text went from 116,314 characters on 14 October to 174,376 on 24 December. Since 15 October, 76 commits on main grew it and 12 of them carried the line.
 - **Check.** Blocks the merge: `node scripts/render.mjs --check` (every client copy matches its source), `node scripts/test-canon-sync.mjs` and `node scripts/test-brain-rules.mjs`. They miss growth: `node scripts/context-budget.mjs` prints it on each pull request and never fails.
 - **Judge.** The panel below, then Krish. Only he changes a ruling.
-- **Last result.** 188,735 characters on 28 December, from the command above. 437 live rules in `brain/rules.yaml`.
+- **Last result.** 190,437 characters on 28 December, from the command above. 437 live rules in `brain/rules.yaml`.
 - **Raise it.** Remove before adding: for each new clause, delete or move to a reference at least as many characters. Next, if Krish agrees, make the budget step fail without the line (add `--enforce`). The cost is that a pull request like 64 of those 76 would go red until its author writes a reason.
 - **Stop when.** A clause restates one already there. Point to the owner instead.
 

@@ -578,12 +578,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "463668f05bab"
+    text_sha: "8bcbf3b1c41a"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-28-merging-rules-back-out.md"
-      sha256: "0564ABA325156DFCEF629FB0F893F23EFEFEFB8537CADBE12F957876BC609EAD"
+      ref: "docs/proposals/2026-12-28-merging-terms-return.md"
+      sha256: "013305582990CA4A8B36AEBCB1419E3C82FFB398DBB45CC795E90F70210B03FF"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -703,6 +703,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
           sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
+      - text_sha: "463668f05bab"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-28-merging-rules-back-out.md"
+          sha256: "0564ABA325156DFCEF629FB0F893F23EFEFEFB8537CADBE12F957876BC609EAD"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md

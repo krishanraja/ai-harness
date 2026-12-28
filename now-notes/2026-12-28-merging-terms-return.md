@@ -1,0 +1,4 @@
+Status: The operating contract holds the wider merging terms again, in shorter words, and this time the judge panel read them first. Every finished pull request that Krish or his bots open merges itself in all his projects. One that conflicts gets a repair ticket in the fleet's projects, and no session asks him to merge a finished one. A merge that would itself publish, send or spend stays his decision, so whoever opens such a pull request puts the label `keep` on it.
+Changed: Krish said on 28 December: "i want EVERYTHING to merge PRs automatically always". A session's mistake put the first version on main unread, so he had it taken out and put back through the panel (docs/proposals/2026-12-28-merging-terms-return.md).
+Next: Read internal-auditor's first hourly run after this is on main, and check the first conflict ticket and its repair.
+North Star check (2026-12-28): holds.
