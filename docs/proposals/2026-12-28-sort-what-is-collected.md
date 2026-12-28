@@ -1,6 +1,6 @@
 # What the projects collect is sorted and used, 2026-12-28
 
-Status: proposed in this change.
+Status: proposed. It takes effect when the pull request that carries it merges.
 
 ## The ask
 
@@ -21,7 +21,9 @@ The miner had two faults that nobody had seen, because it was stopped. It read e
 
 ## What changes
 
-1. `scripts/lib/session-scope.mjs` is one rule for which transcripts may be read, taken from `contract/closing-the-loops.md`, section 3: work only, and nothing when it cannot tell. The miner now follows it.
+Items 1 and 2 came first, in pull request 481, which Krish asked to have split out. This change carries item 3.
+
+1. `scripts/lib/session-scope.mjs` is one rule for which transcripts may be read, taken from `contract/closing-the-loops.md`, section 3: work only, and nothing when it cannot tell. The miner follows it.
 2. `scripts/sort-archive.mjs` sorts the sessions kept from his computer on the same terms. The list it makes is private and it sends nothing.
 3. `brain/stores.yaml` gains four stores, each with what sorts it, what it turns into and how to tell that it is stuck. The five tables retired on 9 September were all in use, so all five are now `reference`. That retirement rested on a search of this repository, which cannot show that a database table is dead. Each row keeps the record of its earlier retirement.
 
@@ -57,4 +59,4 @@ It serves the system's own work of learning from him, and no venture directly.
 
 ## Rollback
 
-Revert the pull request. The miner would read private projects again, so set `miner.enabled` to `false` in `contract/learning-policy.yaml` first.
+Revert the pull request that carries this file for the register. To undo pull request 481 as well, set `miner.enabled` to `false` in `contract/learning-policy.yaml` first, because the miner would read private projects again.
