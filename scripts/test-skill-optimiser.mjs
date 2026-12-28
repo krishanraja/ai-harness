@@ -244,7 +244,7 @@ const strongPath = join(tmp('recordings'), 'recordings.json')
 writeFileSync(strongPath, JSON.stringify({ schema_version: 1, recordings: { [sha256(current)]: record((c) => !softHeld.slice(0, 5).some((h) => h.id === c.id)) } }))
 optimiserRan = false
 const strong = await runPipeline({ taskSet: a, skillText: current, optimiser: spy, scorer: frozenReplayScorer(strongPath), budget, book: book() })
-test('when the current skill leaves too little to win, the optimiser is never run', strong.report.gate.verdict === 'not-proven' && strong.report.optimiser_ran === false && optimiserRan === false && /5 of 20/.test(strong.report.gate.reasons[0]), JSON.stringify(strong.report.gate))
+test('when the current skill leaves too little to win, the optimiser is never run', strong.report.gate.verdict === 'not-proven' && strong.report.optimiser_ran === false && optimiserRan === false && strong.report.gate.reasons[0].includes(`fails 5 of ${split.held_out.length} held-out cases`), JSON.stringify(strong.report.gate))
 
 // ── the caps ─────────────────────────────────────────────────────────────────
 test('a run with no cap on evaluations does not start', await throws(() => runPipeline({ taskSet: a, skillText: current, optimiser: mockOptimiser({ candidates: [texts.better] }), scorer: frozen, budget: { maxProposals: 1 }, book: book() }), 'budget_cap_missing'))

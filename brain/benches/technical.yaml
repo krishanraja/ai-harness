@@ -28,15 +28,17 @@
 # rule while both read as current, which is exactly the failure
 # contradiction-surfaced exists to catch.
 #
-# So the panel is not a gate. It posts a pull request review, the same standing
-# any reviewer has. A person merges. It never merges, never approves, and its
+# So the panel verifies nothing. It posts a pull request review that criticises,
+# in writing, with a clause named. It never merges, never approves, and its
 # verdict is never the thing that makes a change correct. The deterministic
 # checks stay where they were: render, validate-surfaces, check-aggregate, the
-# provenance ledger and the canaries on real clients. Those verify. This
-# criticises, in writing, with a clause named, and a human decides.
+# provenance ledger and the canaries on real clients. Those verify.
 #
-# A blocking criterion therefore means "request changes and say why", not "stop
-# the merge". Read alongside `verification.use-deterministic-checks-first`.
+# Krish's ruling of 18 November 2026 then made the panel's pass a condition of
+# the merge (scripts/merge-bot-prs.mjs). That decides when a change may merge. It
+# does not make the panel a proof that the change is correct. A blocking finding
+# holds the merge until the change is repaired or Krish overrules the finding.
+# Read alongside `verification.use-deterministic-checks-first`.
 
 schema_version: 1
 bench: technical

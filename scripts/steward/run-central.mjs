@@ -128,7 +128,7 @@ export async function publishCentral({ rollout, workDir, gh, dryRun = true, exec
   }
   const actual = await verifyBranch(gh, target.repository, pack.head, checked, branch, marker)
   let pr = await gh.findPull(name, branch, target.branch)
-  if (!pr) pr = await gh.openPull(name, { title: `docs(steward): ${date} reconcile approved documentation`, head: branch, base: target.branch, draft: true, body: `Reconciles ${checked.files.length} approved Markdown files after deterministic source and repository validation.\n\n${marker}\n\nThis pull request requires review. No merge or deployment is performed.` })
+  if (!pr) pr = await gh.openPull(name, { title: `docs(steward): ${date} reconcile approved documentation`, head: branch, base: target.branch, draft: true, body: `Reconciles ${checked.files.length} approved Markdown files after deterministic source and repository validation.\n\n${marker}\n\nThis pull request is a draft until its checks pass and it is marked ready, and then it merges itself. This job merges and deploys nothing.` })
   // Read back even a newly opened PR; provider success is not the postcondition.
   pr = await gh.findPull(name, branch, target.branch)
   if (!pr || pr.head?.sha !== actual || pr.head?.repo?.full_name !== target.repository || pr.base?.ref !== target.branch || pr.state !== 'open' || !Number.isSafeInteger(pr.number)) fail('docs_central_pull_readback_failed')

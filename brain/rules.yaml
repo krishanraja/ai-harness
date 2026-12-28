@@ -578,12 +578,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "f4d5310df7f6"
+    text_sha: "6b5482b308d4"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
-      sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"
@@ -691,6 +691,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-26-one-yes-for-a-days-batch.md"
           sha256: "250F96BA437F708030DBB0C79172F962F5F44B8C83C69D4F83A77E52F14DA779"
+      - text_sha: "f4d5310df7f6"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
+          sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
     status: live
   - id: authority.record-harness-observation-is
     file: contract/krish-operating-contract.md
@@ -1537,12 +1543,12 @@ contract_rules:
     valid_until: "2026-10-15"
   - id: ctrl-standards-chain.ctrl-capture-stage-9
     file: contract/skill-routing-contract.md
-    text_sha: "a4ba796a8b75"
+    text_sha: "765b10ca6a6a"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-18-harness-change-requests-auto-merge.md"
-      sha256: "B7F8261673230431C9F0D79D1D51C157CD881132C3D6ADD2351D45B1B0E64C7F"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "e46e8e692025"
         valid_until: "2026-10-14"
@@ -1554,6 +1560,12 @@ contract_rules:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-14-merge-ready-change-requests.md"
+      - text_sha: "a4ba796a8b75"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-18-harness-change-requests-auto-merge.md"
+          sha256: "B7F8261673230431C9F0D79D1D51C157CD881132C3D6ADD2351D45B1B0E64C7F"
     status: live
   - id: required-route-evidence.selected-skills-and-why
     file: contract/skill-routing-contract.md
@@ -1643,12 +1655,12 @@ contract_rules:
     status: live
   - id: canon.authority
     file: contract/templates/canon-block.md
-    text_sha: "32f054512b58"
+    text_sha: "5c7754ac422a"
     first_seen: "2026-09-08"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
-      sha256: "7B89BC6CBE50CE1A9F0BF0C2193D90FB9025B106F73E61D7D47767A45BF35912"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "59eff15e7d06"
         valid_until: "2026-11-18"
@@ -1691,6 +1703,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-27-one-press-for-a-finished-piece.md"
           sha256: "50E7AF149FC8E99853B8CBE3FB11831DAF72591A2E420E3BFF495DCDBC37E890"
+      - text_sha: "32f054512b58"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-27-one-press-panel-findings.md"
+          sha256: "7B89BC6CBE50CE1A9F0BF0C2193D90FB9025B106F73E61D7D47767A45BF35912"
     status: live
   - id: canon.verification
     file: contract/templates/canon-block.md
@@ -1920,12 +1938,12 @@ contract_rules:
     status: live
   - id: canon.asks-for-krish
     file: contract/templates/canon-block.md
-    text_sha: "de8c0b2a7259"
+    text_sha: "c1118da97e17"
     first_seen: "2026-12-11"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
-      sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "865f0fcb1bfe"
         valid_until: "2026-12-11"
@@ -1933,6 +1951,12 @@ contract_rules:
           kind: proposal
           ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
           sha256: "5FBAF6F6505077A6975AA0F4F0CA74C779099409AEA216E17DDBC8062A9E7655"
+      - text_sha: "de8c0b2a7259"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-11-asks-in-the-ledger.md"
+          sha256: "CB6A7E8A2B8BDDCDE95D4FE300E09FB3ECF75190C7BC65831C3CC7A5B2055FD8"
     status: live
   - id: canon.activity
     file: contract/templates/canon-block.md
@@ -2627,26 +2651,33 @@ skill_sections:
   - id: ctrl-capture.evidence-is-not-truth
     file: skills/ctrl-capture/SKILL.md
     heading: "Evidence is not truth"
-    text_sha: "07a6702221b1"
+    text_sha: "5721bb9a646b"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-14-merge-ready-change-requests.md"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "1c7e04e9ba29"
         valid_until: "2026-10-14"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "07a6702221b1"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-14-merge-ready-change-requests.md"
     status: live
   - id: ctrl-capture.workflow
     file: skills/ctrl-capture/SKILL.md
     heading: "Workflow"
-    text_sha: "db21f7c7cde8"
+    text_sha: "9dd733e88726"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-15-pc-guardian-and-chat-lessons.md"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "f10872ff1af8"
         valid_until: "2026-10-14"
@@ -2658,6 +2689,11 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-14-merge-ready-change-requests.md"
+      - text_sha: "db21f7c7cde8"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-15-pc-guardian-and-chat-lessons.md"
     status: live
   - id: ctrl-capture.proposal-schema
     file: skills/ctrl-capture/SKILL.md
@@ -3629,11 +3665,12 @@ skill_sections:
   - id: krish-design.design-task-contract
     file: skills/krish-design/SKILL.md
     heading: "Design task contract"
-    text_sha: "72e549a85141"
+    text_sha: "30b3c3a84e40"
     first_seen: "2026-09-07"
     source:
-      kind: ruling
-      ref: "09a38003d129"
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "684c4cac33d1"
         valid_until: "2026-10-24"
@@ -3655,6 +3692,11 @@ skill_sections:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-26-two-way-taste.md"
+      - text_sha: "72e549a85141"
+        valid_until: "2026-12-28"
+        source:
+          kind: ruling
+          ref: "09a38003d129"
     status: live
   - id: krish-design.1-interaction-as-sequencing
     file: skills/krish-design/SKILL.md
@@ -4160,12 +4202,12 @@ skill_sections:
   - id: krish-voice.workflow
     file: skills/krish-voice/SKILL.md
     heading: "Workflow"
-    text_sha: "5cfd6d55b86d"
+    text_sha: "87875ec28936"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-10-voice-files-clean.md"
-      sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
     history:
       - text_sha: "e2502cf40460"
         valid_until: "2026-10-24"
@@ -4199,6 +4241,12 @@ skill_sections:
           ref: "docs/proposals/2026-11-23-taste-preference-only.md"
       - text_sha: "16949ff28e08"
         valid_until: "2026-12-10"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-10-voice-files-clean.md"
+          sha256: "574AC46F541767DC829AAAD7CD1DD6D501E57B4E5DD67EE50F58AC55043666E3"
+      - text_sha: "5cfd6d55b86d"
+        valid_until: "2026-12-28"
         source:
           kind: proposal
           ref: "docs/proposals/2026-12-10-voice-files-clean.md"
@@ -5155,11 +5203,18 @@ skill_sections:
   - id: ux-testing-agent.role-and-authority
     file: skills/ux-testing-agent/SKILL.md
     heading: "Role and authority"
-    text_sha: "659e05f3585a"
+    text_sha: "50752033fc6a"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
+    history:
+      - text_sha: "659e05f3585a"
+        valid_until: "2026-12-28"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: ux-testing-agent.qa-contract
     file: skills/ux-testing-agent/SKILL.md
@@ -5239,11 +5294,18 @@ skill_sections:
   - id: ux-testing-agent.fix-and-regression-loop
     file: skills/ux-testing-agent/SKILL.md
     heading: "Fix and regression loop"
-    text_sha: "c5f5c8500ac2"
+    text_sha: "2ce443beb9dc"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-everything-merges-itself.md"
+      sha256: "5F6B7C228414FA98BF6BD1783392F8AEBE53BD49B6FC1C44710E937D7C408215"
+    history:
+      - text_sha: "c5f5c8500ac2"
+        valid_until: "2026-12-28"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: ux-testing-agent.report-and-completion
     file: skills/ux-testing-agent/SKILL.md

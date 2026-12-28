@@ -67,7 +67,7 @@ try {
   assert.equal(call.max_tokens, 16000)
   assert.equal(call.requestId, 'test:stable-input')
   assert.ok(!own(call, 'tools') && !own(call, 'tool_choice'), 'The proposer grants the model no tools')
-  assert.ok(call.system.includes('Only a named human merging'))
+  assert.ok(call.system.includes('You accept nothing: a guard checks each package') && call.system.includes('merges itself only once its checks and the judge panel pass'), 'The proposer is told what accepts a change, and that it does not')
   assert.ok(!JSON.stringify(result).includes(marker), 'Public result contains only counts, status and a digest')
   assert.deepEqual(outputNames(root), ['preserve-owning-route'])
   assert.equal(checkPackage(join(root, 'changes/preserve-owning-route'), { root }).ok, true, 'The real existing guard accepts the emitted existing package contract')

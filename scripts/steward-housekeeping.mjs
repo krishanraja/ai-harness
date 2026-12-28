@@ -20,10 +20,10 @@
  *   - So is a clock that keeps reporting blocked for guardian.blocked_runs,
  *     with the reason it sent in plain words: a PC that runs every night but
  *     cannot install is as stuck as one that never runs.
- *   - So are the pull requests across the fleet that only Krish can move,
- *     with their age and state: the harness's own merge themselves
- *     (scripts/merge-bot-prs.mjs), and nothing else may sit unseen
- *     (Ruling, Krish, 2026-10-28).
+ *   - So is a pull request that the label `keep` holds. Every other one still
+ *     open after a day is listed in the digest with its age and state, and
+ *     asks him for nothing, because a finished pull request merges itself
+ *     (Rulings, Krish, 2026-10-28 and 2026-12-28).
  *   - So is a NOW.md the nightly audit has failed for three days or more
  *     (state/now-audit/latest.json): its steward is not fixing it.
  *   - So is a branch the weekly sweep keeps with work not on main and no pull
@@ -150,7 +150,6 @@ if (isMain) {
   const policy = loadPolicy()
   const today = new Date().toISOString().slice(0, 10)
   const expiryDays = num(policy.change_expiry_days, 14)
-  const ready = []
   let judgeBlocked = 0
   const log = []
 
@@ -170,7 +169,6 @@ if (isMain) {
       continue
     }
     if (d.action === 'mark-ready') { await gh.markReady(pr.node_id); log.push(`marked #${pr.number} ready`) }
-    if (d.action === 'mark-ready' || d.action === 'ready') ready.push(pr)
     if (d.blocker === 'judge-unmeasured') judgeBlocked++
   }
 
@@ -188,11 +186,14 @@ if (isMain) {
   const stuck = blockedClocks(heartbeats, { limits: policy.guardian?.blocked_runs || {} }).filter((b) => !silent.some((s) => s.clock === b.clock))
   const install = blockedBlocker(stuck)
   if (install) { blockers.unshift(install); log.push(`blocked: ${stuck.map((x) => `${x.clock} (${x.reason || 'no reason'})`).join(', ')}`) }
-  // What waits on Krish across the fleet, and NOW.md files their steward is not fixing.
+  // The pull requests still open across the fleet: all are listed, and only one the label keep holds is asked about.
+  let waiting = []
   try {
     const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
-    const waiting = waitingBlocker(await waitingOnKrish(gh, fleet))
-    if (waiting) { blockers.push(waiting); log.push(`waiting on Krish: ${waiting.title}`) }
+    waiting = await waitingOnKrish(gh, fleet)
+    const held = waitingBlocker(waiting)
+    if (held) { blockers.push(held); log.push(`waiting on Krish: ${held.title}`) }
+    else if (waiting.length) log.push(`open for a day or more: ${waiting.length}, none needing Krish`)
   } catch (e) { log.push(`waiting list unavailable: ${String(e.status ? `github-${e.status}` : e.message).slice(0, 120)}`) }
   // The branches the sweep keeps: read once a week, on the nights the digest can still speak.
   let branches = null
@@ -212,7 +213,7 @@ if (isMain) {
   }
   const sbPath = join(HARNESS, 'state/scoreboard.jsonl')
   const scoreboard = existsSync(sbPath) ? readFileSync(sbPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).at(-1) || null : null
-  const digest = pendingDigest() || buildDigest({ ready, blockers, scoreboard, branches, today, policy, lastSent: lastSent(), past: pastDigests() })
+  const digest = pendingDigest() || buildDigest({ blockers, waiting, scoreboard, branches, today, policy, lastSent: lastSent(), past: pastDigests() })
   if (!digest) log.push('digest: nothing needs Krish this week, or it was already sent; silent.')
   else if (dryRun) log.push(`digest (dry run): ${digest.title}`)
   else {

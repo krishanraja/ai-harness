@@ -25,7 +25,7 @@ Use the declared minimum unique evidence/window and severity override:
 - **Routing change:** under/over-trigger evidence tied to exact description/catalog/client version.
 - **Freshness/retirement question:** needs meaningful exposure and owner decision; no automatic delta.
 - **Incident:** immediate containment owner plus a separately governed permanent-change proposal.
-- **Revealed preference:** what the owner merged, closed, let expire, overrode, reverted, or kept doing by hand. It outranks a stated preference it contradicts.
+- **Revealed preference:** what the owner merged or kept doing by hand, closed, let expire, overrode, or reverted. It outranks a stated preference it contradicts. An automatic merge is no evidence of what the owner prefers, even one made from the owner's account.
 - **Consolidation:** every cycle reserves one slot to merge duplicates, compress over-budget text, or close a superseded or unexposed rule. A closed rule keeps its history and `valid_until`; it is never deleted. A contract rule is never retired on citation counts alone, because nothing measures its citations yet.
 
 One ordinary event stays a visible observation under the policy. Do not discard it or promote it. An owner can request an immediate review outside the recurrence threshold.
@@ -52,6 +52,6 @@ Do not re-propose a rejection on cadence alone. State the materially new evidenc
 
 ## 7. Change request, not application
 
-Open a versioned change request against exact source bytes: a pull request with the exact bytes, evidence ids, regression case, context delta, and rollback, built through Compile and Build and reviewed fresh through Check. The owner's merge is the acceptance; controlled release, parity, and rollback stay with Harness Maintainer.
+Open a versioned change request against exact source bytes: a pull request with the exact bytes, evidence ids, regression case, context delta, and rollback, built through Compile and Build and reviewed fresh through Check. The merge is the acceptance; controlled release, parity, and rollback stay with Harness Maintainer.
 
 Capture never merges, releases, or edits an adapter, cloud, or local surface.

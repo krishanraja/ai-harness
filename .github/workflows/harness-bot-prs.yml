@@ -6,8 +6,8 @@ run-name: Harness bot pull requests (${{ github.event_name }})
 # fleet repository and the PC's machine evidence here. Every session pull
 # request in ai-harness merges itself too, once closeout, the validation build
 # and the judge panel are green (Ruling, Krish, 2026-11-18: "ai-harness always
-# needs to auto merge, 100% of the time"). Everything else is listed as
-# waiting on Krish and never merged. Guards and reasons:
+# needs to auto merge, 100% of the time"). Everything else is listed here and
+# left to internal-auditor's merger. Guards and reasons:
 # scripts/merge-bot-prs.mjs.
 #
 # Four knocks, because GitHub's schedule has started late or not at all
