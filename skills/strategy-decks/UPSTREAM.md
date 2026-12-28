@@ -12,7 +12,7 @@ The producing agent prepares the environment once per machine and checks the pin
     git clone --no-checkout https://github.com/brianlee0113/hire-your-mck.git /private/hire-your-mck
     git -C /private/hire-your-mck rev-parse --verify a246c09152489aaa2f24324f9332f97f16692600
 
-Reuse this checkout offline. The adapter reads only committed renderer, theme, schema and checker files from this revision. MIT, Brian Lee, see THIRD_PARTY_NOTICES.md. Map geometry originates from public domain Natural Earth. No plugin installation, provider code, model key or automatic upgrade. Install LibreOffice for PDF output. Use Node 20 or newer and npm ci in Strategist for proposals.
+Reuse this checkout offline. The adapter reads only committed renderer, theme, schema and checker files from this revision. MIT, Brian Lee, see THIRD_PARTY_NOTICES.md. Map geometry originates from public domain Natural Earth. No plugin installation, provider code, model key or automatic upgrade. Install LibreOffice for PDF output. For proposals use Node 20 or newer and follow the pre-install integrity check in proposal-engine/references/production.md.
 
 To upgrade, review upstream diff and dependencies, licence, schema, fonts, map rights, filesystem access and rendering code. Change PIN, the reviewed digest manifest and this record together. Recheck the verified schema, all three cross-repository packs, workbook sources and rendered pages. Roll back all three on drift.
 

@@ -74,6 +74,15 @@ def check(pack, brief):
 if __name__ == "__main__":
     strategist, repo = map(Path, sys.argv[1:3])
     with TemporaryDirectory() as tmp:
+        loader = runpy.run_path(str(ROOT / "scripts/pack.py"))
+        loader["verify_strategist"](strategist)
+        with patch.object(Path, "read_bytes", return_value=b"changed source"):
+            try:
+                loader["verify_strategist"](strategist)
+            except ValueError as exc:
+                assert "Unreviewed Strategist file" in str(exc)
+            else:
+                raise AssertionError("Accepted unreviewed strategist code")
         deck = runpy.run_path(str(ROOT.parent / "strategy-decks/scripts/deck.py"))
         with patch("subprocess.check_output", return_value=b"unreviewed blob"):
             try:

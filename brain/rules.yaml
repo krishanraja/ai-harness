@@ -1444,7 +1444,7 @@ contract_rules:
     status: live
   - id: collision-rules.strategy-and-artifact-handoffs
     file: contract/skill-routing-contract.md
-    text_sha: "8d4b4ab8eafa"
+    text_sha: "5f22634d4519"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -2026,7 +2026,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 305 chapters across the installed skills.
+# 306 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4655,7 +4655,7 @@ skill_sections:
   - id: proposal-engine.references-production-md
     file: skills/proposal-engine/references/production.md
     heading: "references/production.md"
-    text_sha: "6f3ad14fb76e"
+    text_sha: "988a9609c252"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4675,7 +4675,17 @@ skill_sections:
   - id: proposal-engine.scripts-pack-py
     file: skills/proposal-engine/scripts/pack.py
     heading: "scripts/pack.py"
-    text_sha: "3a8cb7bd275f"
+    text_sha: "4cf9c9343dd1"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
+    status: live
+  - id: proposal-engine.scripts-strategist-files-json
+    file: skills/proposal-engine/scripts/strategist-files.json
+    heading: "scripts/strategist-files.json"
+    text_sha: "3067166ee119"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4912,7 +4922,7 @@ skill_sections:
   - id: strategy-decks.upstream-md
     file: skills/strategy-decks/UPSTREAM.md
     heading: "UPSTREAM.md"
-    text_sha: "792f11972c06"
+    text_sha: "0bcab39f578f"
     first_seen: "2026-12-28"
     source:
       kind: proposal

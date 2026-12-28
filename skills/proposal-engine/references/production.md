@@ -4,7 +4,11 @@ The producing agent inspects the render, reconciles sources and routes repairs t
 
 Verified on 2026-12-28 against krishanraja/strategist PR 103. See commercial-rules.md for the exact revision and UPSTREAM.md in strategy-decks for the tested render dependency. Recheck both checkouts on every run.
 
-Use a trusted checkout of both sibling skills under ai-harness/skills and a Strategist checkout with npm ci completed. Follow strategy-decks UPSTREAM.md for isolated dependencies and the pinned renderer. Run from the ai-harness root with absolute paths and a fresh private destination.
+Apply secrets-and-safety.treat-imported-skills-plugins to both dependencies. Use the trusted sibling skills from the same ai-harness release. Prepare an isolated, LF checkout of krishanraja/strategist at 7a61bc05ea10294392d4cdb77a71cbd6855913f4 with Git autocrlf disabled. The first-party commercial command has read access to the named brief and emits JSON on stdout only. It needs no network, tokens or writes. Use a clean, trusted runtime with no Node preload overrides. Before installing dependencies run the verifier below, then run npm ci --ignore-scripts in that checkout using its reviewed lockfile. Keep the runtime and node_modules isolated from other jobs.
+
+    python -B -c "import runpy,pathlib; runpy.run_path('skills/proposal-engine/scripts/pack.py')['verify_strategist'](pathlib.Path('/path/strategist'))"
+
+The pack command repeats this check before giving Node any brief. scripts/strategist-files.json pins the SHA-256 of the complete source and schema trees, TypeScript configuration and npm manifests. Stop on drift. Use the current Strategist for advice and this compatible checkout for rendering. On a deliberate integration upgrade the maintainer reviews the changed code, dependencies and authority, regenerates the manifest, then reruns the acceptance and tamper tests. Follow strategy-decks UPSTREAM.md for isolated dependencies and the pinned renderer. Run from the ai-harness root with absolute paths and a fresh private destination.
 
     python -B skills/proposal-engine/scripts/pack.py /private/brief.json /path/strategist /path/hire-your-mck /private/new-pack --labels /private/labels.json --email /private/writer-draft.txt
 

@@ -110,6 +110,7 @@ export const RULE_FILES = [
   { file: 'skills/proposal-engine/references/production.md' },
   { file: 'skills/proposal-engine/references/venture-resolution.md' },
   { file: 'skills/proposal-engine/scripts/pack.py' },
+  { file: 'skills/proposal-engine/scripts/strategist-files.json' },
   { file: 'skills/proposal-engine/templates/business-case.md' },
   { file: 'skills/proposal-engine/templates/consulting.md' },
   { file: 'skills/proposal-engine/templates/enterprise.md' },

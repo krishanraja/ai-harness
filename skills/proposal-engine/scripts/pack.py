@@ -1,6 +1,7 @@
 """Build an isolated review pack from Strategist, with no network calls."""
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -81,9 +82,31 @@ def document(b, path, short=False):
     doc.save(path)
 
 
+def verify_strategist(root):
+    """Verify the PR 103 source set before dispatching the commercial command."""
+    manifest = Path(__file__).with_name("strategist-files.json")
+    expected = json.loads(manifest.read_text(encoding="utf-8"))
+    actual = {"tsconfig.json", "package.json", "package-lock.json"}
+    for directory in ("src", "schemas"):
+        if (root / directory).is_symlink():
+            raise ValueError("Strategist directory must not be linked")
+        for file in (root / directory).rglob("*"):
+            if file.is_symlink():
+                raise ValueError("Linked Strategist file")
+            if file.is_file():
+                actual.add(file.relative_to(root).as_posix())
+    if actual != set(expected):
+        raise ValueError("Unexpected Strategist source set")
+    for name, digest in expected.items():
+        path = root / name
+        if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Unreviewed Strategist file: " + name)
+
+
 def build(brief, strategist, repo, out, office, labels, email=None):
     if out.exists():
         raise FileExistsError("Choose a fresh private output directory")
+    verify_strategist(strategist)
     command = [
         "node",
         "--import",
