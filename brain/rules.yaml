@@ -1444,13 +1444,14 @@ contract_rules:
     status: live
   - id: collision-rules.strategy-and-artifact-handoffs
     file: contract/skill-routing-contract.md
-    text_sha: "5858ac9f27ef"
+    text_sha: "8d4b4ab8eafa"
     first_seen: "2026-12-28"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
       sha256: "956726641BC9479DB2D9A4684386227A20C98F9D083AA9C8DCE273A493DD276E"
     status: live
+    supersedes: [collision-rules.krishanraja-strategist-builds-a]
   - id: collision-rules.krishanraja-strategist-builds-a
     file: contract/skill-routing-contract.md
     text_sha: "40a5686c99a8"
