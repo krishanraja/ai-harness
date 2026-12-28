@@ -11,9 +11,9 @@ Run `node scripts/render-current-state.mjs --status` for the current job clocks,
 
 | Client | Recorded install | Routing | Evidence |
 |---|---|---|---|
-| Codex | v2026.12.12.2, installed 2026-12-21 | **stale** | Installed. A newer release is waiting. |
-| Claude Code | v2026.12.12.2, installed 2026-12-21 | **stale** | Installed. A newer release is waiting. |
-| Cursor | v2026.12.12.2, installed 2026-12-21 | **stale** | Installed. A newer release is waiting. |
+| Codex | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
+| Claude Code | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
+| Cursor | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
 | Codex secondary | v2026.10.06.3, installed 2026-10-06 | **stale** | Installed. A newer release is waiting. |
 
 An install receipt describes recorded bytes. Only the named client can show what it loaded. A sync heartbeat dates a job. It cannot clear a routing failure.

@@ -146,49 +146,49 @@ surface_deployments:
     status: awaiting-automatic-install-of-v2026.12.27.5
     previous_release: v2026.10.06.2
   cursor-primary:
-    release_id: v2026.12.12.2
-    source_commit: ffd254fca0cac6e30fbf2037987cb72383bd5f1d
+    release_id: v2026.12.25.4
+    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
     installed_skill_count: 35
-    installed_file_count: 330
-    installed_ordinal_aggregate_sha256: 9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C
+    installed_file_count: 333
+    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
     per_skill_hashes_exact: 35
-    deployed_at: 2026-12-21
-    deployed_at_utc: 2026-12-21T11:57:10.1264377Z
-    rollback_directory: C:\Users\krish\.cursor\skills.harness-backups\cursor-primary\v2026.10.06.3-20261006T212041Z-b93d1a7c
+    deployed_at: 2026-12-26
+    deployed_at_utc: 2026-12-26T09:05:39.2684679Z
+    rollback_directory: null
     evidence:
-      - state/deployments/v2026.12.12.2-cursor-primary.json
+      - state/deployments/v2026.12.25.4-cursor-primary.json
     status: awaiting-automatic-install-of-v2026.12.27.5
-    previous_release: v2026.11.15.2
+    previous_release: v2026.12.12.2
   claude-code-user:
-    release_id: v2026.12.12.2
-    source_commit: ffd254fca0cac6e30fbf2037987cb72383bd5f1d
+    release_id: v2026.12.25.4
+    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
     installed_skill_count: 35
-    installed_file_count: 330
-    installed_ordinal_aggregate_sha256: 9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C
+    installed_file_count: 333
+    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
     per_skill_hashes_exact: 35
-    deployed_at: 2026-12-21
-    deployed_at_utc: 2026-12-21T12:22:34.7654185Z
-    rollback_directory: C:\Users\krish\.claude\skills.harness-backups\claude-code-user\v2026.10.06.3-20261006T210825Z-82f20902
+    deployed_at: 2026-12-26
+    deployed_at_utc: 2026-12-26T08:49:41.1841684Z
+    rollback_directory: null
     evidence:
-      - state/canaries/v2026.12.12.2-claude-code-user.json
-      - state/deployments/v2026.12.12.2-claude-code-user.json
+      - state/canaries/v2026.12.25.4-claude-code-user.json
+      - state/deployments/v2026.12.25.4-claude-code-user.json
     status: awaiting-automatic-install-of-v2026.12.27.5
-    previous_release: v2026.11.11.1
+    previous_release: v2026.12.12.2
   codex-current:
-    release_id: v2026.12.12.2
-    source_commit: ffd254fca0cac6e30fbf2037987cb72383bd5f1d
+    release_id: v2026.12.25.4
+    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
     installed_skill_count: 35
-    installed_file_count: 330
-    installed_ordinal_aggregate_sha256: 9B1CB74C9CFC6B86C09C4462C28D8A28F282DF9BBD4ED5FCA238A3593635A29C
+    installed_file_count: 333
+    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
     per_skill_hashes_exact: 35
-    deployed_at: 2026-12-21
-    deployed_at_utc: 2026-12-21T12:54:12.1822150Z
-    rollback_directory: C:\Users\krish\.codex\skills.harness-backups\codex-current\v2026.10.06.3-20261006T212047Z-3bb3bf3b
+    deployed_at: 2026-12-26
+    deployed_at_utc: 2026-12-26T09:06:09.5274473Z
+    rollback_directory: null
     evidence:
-      - state/canaries/v2026.12.12.2-codex-current.json
-      - state/deployments/v2026.12.12.2-codex-current.json
+      - state/canaries/v2026.12.25.4-codex-current.json
+      - state/deployments/v2026.12.25.4-codex-current.json
     status: awaiting-automatic-install-of-v2026.12.27.5
-    previous_release: v2026.11.11.1
+    previous_release: v2026.12.12.2
   claude-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342
