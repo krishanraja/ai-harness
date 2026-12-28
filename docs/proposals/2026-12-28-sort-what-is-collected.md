@@ -50,6 +50,7 @@ It serves the system's own work of learning from him, and no venture directly.
 - The miner is still stopped on his computer, by a conflict in a saved batch that only that computer holds.
 - The sort has no schedule.
 - The chat exports stay unread.
+- The other stores retired on 9 September on the same kind of search were not checked again. Two of them turned out to be live, so the rest need the same check against the database.
 
 ## Rollback
 

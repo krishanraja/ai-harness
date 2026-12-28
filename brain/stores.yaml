@@ -171,8 +171,10 @@ stores:
   # The stores below were found on 2026-12-28, when Krish asked that what the
   # fleet collects be sorted and used, not only kept. `sorted_by` names what
   # reads the store, `turns_into` where the good part of it goes, and
-  # `stuck_when` how to tell that it has become a pile. Sizes are private and
-  # are never written here.
+  # `stuck_when` how to tell that it has become a pile. The days in `stuck_when`
+  # are chosen, not measured: twice the step's own rhythm for a daily or weekly
+  # step, and four weeks where there is none. Sizes are private and are never
+  # written here.
   - id: session-archive
     where: the private repository krishanraja/claude-archive
     disposition: feed
@@ -181,10 +183,15 @@ stores:
     source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
     holds: Whole AI chat and coding sessions from every tool he uses.
     sorted_by: scripts/sort-archive.mjs, for Claude Code and Codex on his computer. Nothing sorts the chat exports.
+    may_be_read: >
+      Work sessions only. The rule is scripts/lib/session-scope.mjs, which
+      scripts/mine-sessions.mjs follows too, and scripts/test-sort-archive.mjs
+      holds both to it.
     turns_into: Redacted lessons in state/observations/, sent one at a time by a session that read the list.
     stuck_when: A capture is older than 14 days and no sort has covered it.
     action: >
-      Run the sort after each weekly capture (docs/harness/session-sample.md).
+      No job runs the sort yet, so a session runs it by hand after a weekly
+      capture (docs/harness/session-sample.md).
       The chat exports mix work with private life and carry no project name, so
       they stay unread until Krish says how to tell the two apart.
 
@@ -342,9 +349,12 @@ stores:
   - id: judge_verdicts
     where: supabase
     disposition: reference
-    first_seen: "2026-12-28"
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 2
+    reopened_at: "2026-12-28"
     source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
-    holds: What the panel of AI judges said about content ideas.
+    holds: One row for each judge in a run, with its score, its verdict and the one fix it asks for.
     read_by: control-center
     written_by: the panel that judges content ideas; which repository runs it was not traced
     earlier_retirement: >
@@ -359,9 +369,12 @@ stores:
   - id: panel_runs
     where: supabase
     disposition: reference
-    first_seen: "2026-12-28"
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 1
+    reopened_at: "2026-12-28"
     source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
-    holds: What the panel of AI judges said about content ideas.
+    holds: One row for each run of the panel on one content idea, with how far the judges disagreed.
     read_by: control-center
     written_by: the panel that judges content ideas; which repository runs it was not traced
     earlier_retirement: >
