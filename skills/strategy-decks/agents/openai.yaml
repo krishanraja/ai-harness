@@ -2,7 +2,7 @@ interface:
   display_name: "Strategy Decks"
   short_description: "Create editable slides with a private evidence workbook"
   default_prompt: "Use $strategy-decks to create editable slides with a private evidence workbook."
-# Discoverable only for the named request in collision-rules.krishanraja-strategist-builds-a.
+# Discoverable only for the named request in collision-rules.strategy-and-artifact-handoffs.
 # collision-rules.generic-marketplace-skills-never still applies. Never always-on.
 policy:
   allow_implicit_invocation: true
