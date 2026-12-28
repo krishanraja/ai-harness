@@ -392,7 +392,9 @@ stores:
     action_when_retired: All needs_review, zero efficacy checks, targets point at a filesystem that no longer exists.
     retirement_closed: >
       Closed by reopened_at, so disposition above is the current one. Rows were written up to 2026-12-28 by Control Center. The evidence above
-      searched this repository only. It still holds for the old rows.
+      searched this repository only. It still holds for the old rows. The row it
+      cites in state/fleet.yaml called the table dead, and was corrected in the
+      same change as this one.
     action: >
       Rows go in and no reader was found. Find out in control-center whether
       anything should read them, or stop writing them.
