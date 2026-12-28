@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- The release tag step now checks GitHub Actions in its own PowerShell syntax. Run 52408818888 had stopped before tag creation. The offline test parses the step and exercises the guard alone. On the North Star: A working release carries each correction to the next client sync. (2026-12-28)
 - Proposal Engine and Strategy Decks now share Strategist's validated brief. Three fictional packs passed local Office and PDF checks. A fourth draft with missing terms withheld pricing. On the North Star: Shared pricing and disclosure checks target repeated corrections. Their impact remains unmeasured. (2026-12-28)
 - Control Centre has a brand kit in Drive and a private Claude design system, both made by the shared kit builder. An outside reader checked them, and everything they found is repaired. (2026-12-28)
 - The operating contract holds the wider merging terms again, in shorter words, and this time the judge panel read them first. Every finished pull request that Krish or his bots open merges itself in all his projects. One that conflicts gets a repair ticket in the fleet's projects, and no session asks him to merge a finished one. A merge that would itself publish, send or spend stays his decision, so whoever opens such a pull request puts the label `keep` on it. (2026-12-28)
@@ -87,7 +88,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): Check both skill triggers on a freshly updated client after the governed release.
+- Next (2026-12-28): Verify the first automatic release containing Proposal Engine and Strategy Decks.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
