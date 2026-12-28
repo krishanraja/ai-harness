@@ -1,6 +1,6 @@
 # Produce and inspect
 
-The producing agent performs every inspection, source comparison, repair and draft handoff below on each run. Escalate only unresolved material decisions. No recurring review task for Krish.
+The producing agent inspects the render, reconciles sources and routes repairs to the appropriate owner on each run. Compare every recipient passage with the designated writer’s supplied text. Return prose edits to that writer. Escalate only unresolved material decisions. No recurring review task for Krish.
 
 Verified on 2026-12-28 against krishanraja/strategist PR 103. See commercial-rules.md for the exact revision and UPSTREAM.md in strategy-decks for the tested render dependency. Recheck both checkouts on every run.
 

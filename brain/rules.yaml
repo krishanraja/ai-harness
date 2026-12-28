@@ -4628,7 +4628,7 @@ skill_sections:
   - id: proposal-engine.prepare-the-recipient-pack
     file: skills/proposal-engine/SKILL.md
     heading: "Prepare the recipient pack"
-    text_sha: "93433868e8f9"
+    text_sha: "4a1238b66f44"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4658,7 +4658,7 @@ skill_sections:
   - id: proposal-engine.references-production-md
     file: skills/proposal-engine/references/production.md
     heading: "references/production.md"
-    text_sha: "7417e6c8b570"
+    text_sha: "9e34921d0c0e"
     first_seen: "2026-12-28"
     source:
       kind: proposal
