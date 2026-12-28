@@ -15,10 +15,12 @@ On 2026-11-24 the fleet held 20 open pull requests, most of them green. 15 of th
 ## What it allows, and its bounds
 
 - Only pull requests in fleet repositories other than ai-harness, which keeps its own merge bot and judge panel.
+  (Superseded in part on 2026-12-28: the merger also covers every other repository Krish owns, those off the map included, where it merges, or updates a branch that is merely behind, and does nothing else, within the bounds in docs/proposals/2026-12-28-merging-terms-return.md. The operating contract's Authority section is current.)
 - Only one Krish or one of his bots opened (`krishanraja`, `github-actions[bot]`, `claude[bot]`, `codex` and the like), never a fork or a stranger's.
 - Only when it is not a draft, has no conflict, and every check on its head is green with none still running. A repository whose checks run no tests is merged all the same, and its `ci-thin` finding says a green check there proves little.
   (Superseded in part on 2026-12-07: a pull request on which no check runs now merges once its head has been quiet 30 minutes, a `needs-krish` label no longer holds one that meets these terms, and an older scheduled Sunday ideas run a newer one replaces is closed like a docs steward run or a canon sync, within the bounds in docs/proposals/2026-12-07-every-pull-request-merges-itself.md. The operating contract's Authority section is current.)
 - A red pull request is never merged: it gets a `from-audit` fix issue with its cause, for the fix queue.
+  (Superseded in part on 2026-12-28: one that conflicts gets a fix issue too, and the session note check alone no longer holds one that brings an exact copy of a file ai-harness approved, within the bounds in docs/proposals/2026-12-28-merging-terms-return.md. The operating contract's Authority section is current.)
 - A bot pull request that a newer one of the same kind from the same bot supersedes (a later `steward/<date>`, a later canon sync) is closed with a comment. Its branch is kept; the 7-day sweep retires it under its own bounds.
 - A merge starts only what that repository already runs when its default branch moves. The merger writes no file into any repository.
 - Nothing here widens what any repository may send, post, spend or delete.

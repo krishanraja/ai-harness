@@ -1,6 +1,6 @@
 # The new merging terms go out until the judge panel has read them, 2026-12-28
 
-Status: ruled. Krish decided this on 28 December 2026, after the session that made the mistake had told him about it.
+Status: ruled, and over. The terms are in force again as `docs/proposals/2026-12-28-merging-terms-return.md` gives them, since a pull request that the judge panel read brought them back. Krish decided this on 28 December 2026, after the session that made the mistake had told him about it.
 
 ## What happened
 
@@ -33,7 +33,7 @@ The panel named four things in this version.
 - The proposal that goes out still read as current. That was right, and its first line now says that it is not in force.
 - The shared rules still say that no session asks him to merge a finished pull request, and the contract no longer does. That is so until the next pull request merges. His rulings of 7 and 28 December say it, so the sentence is true either way.
 - The contract no longer tells a session to put the label `keep` on a pull request whose merge would publish, send or spend. It did not before 16:21 UTC either. That such a merge is his decision still stands in the shared rules.
-- The changed test and the two generated files are in this pull request. The panel is shown only some folders, and those are not among them. The workflow step that pushes to main is repaired in the next pull request, so that it can only run on GitHub's own machines.
+- The changed test and the two generated files are in this pull request. The panel is shown only some folders, and those are not among them. The workflow step that pushes to main is repaired in pull request 484, so that it can only run on GitHub's own machines.
 
 ## What it means until the next pull request
 

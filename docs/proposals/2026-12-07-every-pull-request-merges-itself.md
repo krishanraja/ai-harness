@@ -33,6 +33,7 @@ internal-auditor carries the code: `src/prTriage.ts` (the rules) and `src/fixes.
 ## What it does not change
 
 - A red check, a conflict, a draft, a `keep` label or a docs steward fallback still holds a pull request. Merging red work would turn a repository's main red. `keep` is the hold Krish applies by hand, and it stays.
+  (Superseded in part on 2026-12-28: one that conflicts gets a fix issue, and the session note check alone no longer holds one that brings an exact copy of a file ai-harness approved, within the bounds in docs/proposals/2026-12-28-merging-terms-return.md. The operating contract's Authority section is current.)
 - A pull request on which no check runs merges only after its head has been quiet 30 minutes. That is weaker evidence than a green check, and it is the cost Krish chose: the four repositories it covers (dothinkdo-skills, higgsfield-generator, mindmake-kits, music-watcher) run no CI at all, so the alternative was that their pull requests never merge.
 - A fork's pull request, or one a person other than Krish or his bots opened, is never merged.
 - ai-harness keeps its own merge bot and judge panel.
