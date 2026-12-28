@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:37:10.212Z",
+  "generated_at": "2026-12-28T17:54:04.348Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -52,16 +52,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "e2fb5c6de2dfd6a8d850242b1ea856045b09bb70",
+      "base": "6556e22a8d796cdabd60a38fd2ba0455354723df",
       "brain_revision": "155b79828fb7",
-      "before": 54264,
-      "after": 54264,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 55013,
+      "after": 55013,
+      "files": [],
       "skipped": [],
-      "source_seal": "647cdd4e12a8dd3ed78088b3b885c950913ad4cf250f4a64481177cbd1e2990d",
+      "source_seal": "363500380c4f73a49a7d28976dd3084d9a3f9a0dbc25bf79fcdd6ca19cecc872",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -69,30 +66,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
-      "pr": 485,
-      "head": "7d339981df6f15989b5ac1dfe5ba3397a322d932",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
-      }
+      "status": "current"
     },
     {
       "repository": "control-center",
-      "base": "2ae619a7a66417ab72b93371c15536236a704e79",
+      "base": "0c0f71fa60813daea715ceb674fe6089a0d0ec24",
       "brain_revision": "ba41f521a760",
       "before": 205602,
       "after": 205602,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "files": [],
       "skipped": [],
-      "source_seal": "7ee26527ee62875bb4596b39d50cad7f27d402fc5eec70641a222d5d8b0a35eb",
+      "source_seal": "29c2765bbfb4f1136afc4ddaf5e146bfdded34ef6fc7f679cc836ec7ef05a8e2",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -100,17 +84,7 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
-      "pr": 1327,
-      "head": "28e4563244ca040a31e4d8b5ee59af7bc7761727",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
-      }
+      "status": "current"
     },
     {
       "repository": "mm-ctrl",
@@ -139,16 +113,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 155,
       "head": "e11104da65ac263912561bfb27178a4eef03e07f",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "2c3c3a02ef1d629de68d572615ff9e2b2544ab8f",
+      "rollback": {
+        "base": "f83544c5221f2c7f507073a2e1bd93b5549a36bd",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -170,16 +148,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 195,
       "head": "8e9aa43c72816723660fe6c217973472ad00e5dd",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "8f12d8b5f1c39c798c17c4ae0e9db1c7f1bc76d7",
+      "rollback": {
+        "base": "e74a9e1e047a348b833d2a32fe5a0ba128fffb02",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -209,10 +191,10 @@
       "pr": 160,
       "head": "b24f79e237eb17175fb462003df3c763476eb948",
       "checks": {
-        "missing": [
-          "operating-context"
+        "missing": [],
+        "pending": [
+          "closeout"
         ],
-        "pending": [],
         "failed": [],
         "statuses": []
       }
@@ -236,16 +218,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 137,
       "head": "d9ed4ca7cfe00741b41b17409ee63eb084c4b231",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "1c3456992b2576db07e2b42795fb0a9738811e28",
+      "rollback": {
+        "base": "c479954da059a5889f6aa0d1b0f7f8afb9e119e4",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -267,16 +253,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 76,
       "head": "6df70af35d616173211dc9fcb684b98b2e25b395",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "1598345a56efd42d7c9c4f9170a8fa8d5b235d37",
+      "rollback": {
+        "base": "e26f833d3c65e06f33149daa4150128d4332ceb4",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -298,16 +288,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 97,
       "head": "b650925161918ce4e6ba5b02f64ce9bfeea2de74",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "4d6320f215bbe355f5c4eac1a3a1d3a6ca04d160",
+      "rollback": {
+        "base": "3ae4b953c5793c4338442f380036c4799c383d42",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -329,16 +323,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 50,
       "head": "607041c62bd95704919422c6494a3011ddf40994",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "9b295854720900f89e050cd2ab23373188d4fb68",
+      "rollback": {
+        "base": "328f1c8d410d2419d333a9b64b57cd50b91cf0ae",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -361,16 +359,20 @@
         "administration.evidence-and-acceptance",
         "accepted.review.535f8bfdc06c4bb85b08"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 94,
       "head": "9d171a9290ced82e149360a43b60108074eb1493",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "877afeb14b0309ffbb04aa57f5b9600a0ce372d0",
+      "rollback": {
+        "base": "796dea484a72f7cd0e5f7d703fb5265bfb695414",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     },
     {
@@ -392,16 +394,20 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
+      "status": "verified",
       "pr": 50,
       "head": "7cd8fbd6ff03e743f92d5c5f29a3f837b91b5e7e",
-      "checks": {
-        "missing": [
-          "operating-context"
-        ],
-        "pending": [],
-        "failed": [],
-        "statuses": []
+      "merge": "2b06e88267c907ada97ff7c5f760468c598266dd",
+      "rollback": {
+        "base": "1887360971560f0493bf659dc0eaf7beab6d0d30",
+        "managed_before": {
+          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
+          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
+        },
+        "files": [
+          ".github/workflows/harness-repository-context.yml",
+          ".claude/hooks/harness-closeout.mjs"
+        ]
       }
     }
   ]
