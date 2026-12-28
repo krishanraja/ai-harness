@@ -95,7 +95,12 @@ if __name__ == "__main__":
         assert overlay["themes"]["navy"]["primary"] == "#234567"
         email = Path(tmp) / "supplied.txt"
         email.write_bytes(b"Subject: Example only\r\n\r\nTest draft.\r\n")
-        for path in sorted((ROOT / "examples").glob("*.json")):
+        fixtures = sorted(
+            (ROOT.parents[1] / "evals/fixtures/proposal-engine").glob("*.json")
+        )
+        assert {"heartside", "mindmake", "publication"} <= {f.stem for f in fixtures}
+        assert not (ROOT / "examples").exists()
+        for path in fixtures:
             out = Path(tmp) / path.stem
             subprocess.run(
                 [

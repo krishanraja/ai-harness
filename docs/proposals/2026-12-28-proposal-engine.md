@@ -11,3 +11,7 @@ Roll back these two registrations, routes and skill directories together if clie
 ## North Star and evidence
 
 For the harness this serves the job of selling without repeated corrections. A price or confidentiality correction should apply across the whole pack. Check for repeat corrections on the next real requested revision. For Strategist the measure remains money collected over four weeks. No fictional document, booked work or unsigned proposal changes either measure. The three examples test consistency, handoffs and native editability. They establish no demand, conversion or client outcome.
+
+## Trigger boundaries
+
+The approved natural-language request route requires catalogue discovery. Both producers are first-party curated skills. Each requires an explicit output request within the named route. The generic marketplace rule remains in force. Test data belongs under evals/fixtures, outside the installed packages. No fixture fee is a commercial fact.

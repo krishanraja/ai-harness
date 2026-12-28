@@ -104,9 +104,6 @@ export const CANON_BLOCK = 'contract/templates/canon-block.md'
  * compose.workflow.js gives (its render fails otherwise), so one entry covers both.
  */
 export const RULE_FILES = [
-  { file: 'skills/proposal-engine/examples/heartside.json' },
-  { file: 'skills/proposal-engine/examples/mindmake.json' },
-  { file: 'skills/proposal-engine/examples/publication.json' },
   { file: 'skills/strategy-decks/THIRD_PARTY_NOTICES.md' },
   { file: 'skills/proposal-engine/agents/openai.yaml' },
   { file: 'skills/proposal-engine/references/commercial-rules.md' },

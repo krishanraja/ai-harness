@@ -109,7 +109,7 @@ Check [the release and each client separately](docs/harness/MACHINE-JOB.md#after
 
 ## Proposal and presentation production
 
-For a client, partner or investor use [proposal-engine](skills/proposal-engine/SKILL.md). For a standalone executive exhibit, deck or outline use [strategy-decks](skills/strategy-decks/SKILL.md). Both use Strategist for the argument. Keep working data and recipient drafts outside the repository. The three checked-in examples are fictional.
+For a client, partner or investor use [proposal-engine](skills/proposal-engine/SKILL.md). For a standalone executive exhibit, deck or outline use [strategy-decks](skills/strategy-decks/SKILL.md). Both use Strategist for the argument. Keep working data and recipient drafts outside the repository. The three fictional briefs live in evals/fixtures/proposal-engine, outside the installed skills.
 
 With [the pinned dependency](skills/strategy-decks/UPSTREAM.md), a Strategist checkout after npm ci and LibreOffice on PATH, run the offline acceptance suite from this directory.
 
