@@ -168,6 +168,45 @@ stores:
     read_by: audit-harness.mjs and observe.mjs
     written_by: machines, through a pull request
 
+  # The stores below were found on 2026-12-28, when Krish asked that what the
+  # fleet collects be sorted and used, not only kept. `sorted_by` names what
+  # reads the store, `turns_into` where the good part of it goes, and
+  # `stuck_when` how to tell that it has become a pile. The days in `stuck_when`
+  # are chosen, not measured: twice the step's own rhythm for a daily or weekly
+  # step, and four weeks where there is none. Sizes are private and are never
+  # written here.
+  - id: session-archive
+    where: the private repository krishanraja/claude-archive
+    disposition: feed
+    owner: claude-archive
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: Whole AI chat and coding sessions from every tool he uses.
+    sorted_by: scripts/sort-archive.mjs, for Claude Code and Codex on his computer. Nothing sorts the chat exports.
+    may_be_read: >
+      Work sessions only. The rule is scripts/lib/session-scope.mjs, which
+      scripts/mine-sessions.mjs follows too, and scripts/test-sort-archive.mjs
+      holds both to it.
+    turns_into: Redacted lessons in state/observations/, sent one at a time by a session that read the list.
+    stuck_when: A capture is older than 14 days and no sort has covered it.
+    action: >
+      No job runs the sort yet, so a session runs it by hand after a weekly
+      capture (docs/harness/session-sample.md).
+      The chat exports mix work with private life and carry no project name, so
+      they stay unread until Krish says how to tell the two apart.
+
+  - id: harness-event-inbox
+    where: supabase
+    disposition: feed
+    owner: control-center
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: Lessons that sessions record as they happen, through record_harness_observation.
+    sorted_by: scripts/import-harness-events.mjs, then the weekly brief.
+    turns_into: Rows in state/observations/, then change requests to the skills and contracts.
+    stuck_when: The newest row in the inbox is more than two days newer than the newest one in the ledger.
+    action: Working on 2026-12-28. This is the main route, and the others check it.
+
   # ---------------------------------------------------------------- migrate
   - id: canon_documents.krish-canon
     where: supabase
@@ -267,59 +306,13 @@ stores:
     declared: 2026-09-09
 
   # ----------------------------------------------------------------- retire
-  - id: feedback_queue
-    where: supabase
-    disposition: retire
-    rows: 389
-    last_write: 2026-07-02
-    retired_at: 2026-09-09
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The 389 rows are kept; only the disposition is retired.
-    action: >
-      Dead ten weeks. The likeliest cause is now known: the Vera Feedback
-      Aggregation workflow has been failing silently since 30 August, and
-      whatever stopped it in July was never noticed either.
+  # Empty since 2026-12-28. The five rows retired on 2026-09-09 rested on a
+  # search of this repository, which cannot show that a database table is dead.
+  # Each was checked against the database and against Control Center's code, and
+  # all five were in use, so they are under reference with `reopened_at`. Retire
+  # a table only on its newest row and on a search of the code that could use it.
 
-  - id: skill_proposals
-    where: supabase
-    disposition: retire
-    rows: 0
-    retired_at: 2026-09-09
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Zero rows have ever existed either, so nothing can reference a row.
-    action: Built, never used once.
-
-  - id: learning_events
-    where: supabase
-    disposition: retire
-    rows: 12
-    last_write: 2026-05-04
-    retired_at: 2026-09-09
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository. One reference exists, in state/fleet.yaml, and it is the surface_contracts row added in this same change that records the n8n agents writing to a dead table. No code path reads it. Its recommended_target paths point at a filesystem that no longer exists, so no live reference is even resolvable.
-    action: All needs_review, zero efficacy checks, targets point at a filesystem that no longer exists.
-
-  - id: judge_verdicts
-    where: supabase
-    disposition: retire
-    rows: 2
-    retired_at: 2026-09-09
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
-    action: >
-      A judge concept existed here before this one and ran twice. Read the two
-      rows before trusting the new panel, because whatever stopped that one is
-      the most likely thing to stop this one.
-
-  - id: panel_runs
-    where: supabase
-    disposition: retire
-    rows: 1
-    retired_at: 2026-09-09
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
-    action: See judge_verdicts. One run, then nothing.
-
+  # -------------------------------------------------------------- reference
   - id: memory
     where: supabase
     disposition: reference
@@ -327,7 +320,131 @@ stores:
     last_write: 2026-04-15
     action: Five LinkedIn post hooks. Misnamed. Content state, not memory.
 
-  # -------------------------------------------------------------- reference
+  - id: feedback_queue
+    where: supabase
+    disposition: reference
+    owner: control-center
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 389
+    reopened_at: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: What Krish turned down and why, one row for each rejection.
+    read_by: control-center
+    written_by: control-center, when he rejects an idea, a target or a draft
+    turns_into: Corrections to how ideas and targets are chosen.
+    stuck_when: A rejection is older than 14 days and not marked as consumed.
+    last_write_when_retired: 2026-07-02
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The 389 rows are kept; only the disposition is retired.
+    action_when_retired: >
+      Dead ten weeks. The likeliest cause is now known: the Vera Feedback
+      Aggregation workflow has been failing silently since 30 August, and
+      whatever stopped it in July was never noticed either.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Rows were written again from 2026-09-11 to 2026-12-06, and Control
+      Center writes and reads the table. The evidence above searched this
+      repository only.
+    action: >
+      Stuck on 2026-12-28. None of the rejections written since September is
+      marked as consumed, and the workflow that consumed them, Vera Feedback
+      Aggregation, has been recorded here as failing since 30 August. Find out in
+      control-center what should read them now.
+
+  - id: skill_proposals
+    where: supabase
+    disposition: reference
+    owner: control-center
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 0
+    reopened_at: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: Proposed changes to a skill, waiting for his answer.
+    read_by: control-center
+    written_by: nothing yet; no row has ever existed
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Zero rows have ever existed either, so nothing can reference a row.
+    action_when_retired: Built, never used once.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Still empty, but Control Center's list of what waits for him reads it. The
+      evidence above searched this repository only.
+    action: >
+      Reference by id. Empty is its normal state until something proposes a skill
+      change through it.
+
+  - id: learning_events
+    where: supabase
+    disposition: reference
+    owner: control-center
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 12
+    reopened_at: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: Records of something the system learned, one row for each.
+    read_by: no reader was found in control-center
+    written_by: control-center
+    stuck_when: Rows are written and nothing reads them.
+    last_write_when_retired: 2026-05-04
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository. One reference exists, in state/fleet.yaml, and it is the surface_contracts row added in this same change that records the n8n agents writing to a dead table. No code path reads it. Its recommended_target paths point at a filesystem that no longer exists, so no live reference is even resolvable.
+    action_when_retired: All needs_review, zero efficacy checks, targets point at a filesystem that no longer exists.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Rows were written up to 2026-12-28 by Control Center. The evidence above
+      searched this repository only. It still holds for the old rows. The row it
+      cites in state/fleet.yaml called the table dead, and was corrected in the
+      same change as this one.
+    action: >
+      Rows go in and no reader was found. Find out in control-center whether
+      anything should read them, or stop writing them.
+
+  - id: judge_verdicts
+    where: supabase
+    disposition: reference
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 2
+    reopened_at: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: One row for each judge in a run, with its score, its verdict and the one fix it asks for.
+    read_by: control-center
+    written_by: the panel that judges content ideas; which repository runs it was not traced
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
+    action_when_retired: >
+      A judge concept existed here before this one and ran twice. Read the two
+      rows before trusting the new panel, because whatever stopped that one is
+      the most likely thing to stop this one.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. New rows began on 2026-09-24 and came every day from 14 to 28 December
+      2026. The evidence above searched this repository only. It still holds for
+      the two old rows.
+    action: >
+      Reference by id and never copy it. The two old rows are from a judge that ran
+      twice and stopped; read them before trusting a new panel here.
+
+  - id: panel_runs
+    where: supabase
+    disposition: reference
+    first_seen: "2026-09-09"
+    retired_at: "2026-09-09"
+    rows_when_retired: 1
+    reopened_at: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: One row for each run of the panel on one content idea, with how far the judges disagreed.
+    read_by: control-center
+    written_by: the panel that judges content ideas; which repository runs it was not traced
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
+    action_when_retired: See judge_verdicts. One run, then nothing.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. New rows began on 2026-09-24 and came every day from 14 to 28 December
+      2026. The evidence above searched this repository only. It still holds for
+      the one old row.
+    action: >
+      Reference by id and never copy it. The one old row belongs to the judge above.
+
   - id: agents.brief_content
     where: supabase
     disposition: reference
@@ -394,6 +511,41 @@ stores:
       Reference by id; read through Control Center, never copied. Rows
       cannot change after insert; only Krish's tap writes a ruling. Never feeds
       the canon, and never ranked by his approvals or taste.
+
+  - id: taste-ledger
+    where: supabase
+    disposition: reference
+    owner: taste-engine
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: >
+      How things should look and sound: what Krish saves, rejects and says about
+      form, and the rules proposed from it. What a piece should be about goes to
+      feedback-cues.
+    sorted_by: taste-engine's daily and weekly jobs.
+    turns_into: Rules he approves, served by get_approved_taste.
+    stuck_when: Proposals wait and he has answered none for 14 days.
+    action: >
+      Stuck on 2026-12-28 at the last step. The jobs run, and the rules they
+      propose wait for his answer. More collecting does not help until he answers.
+
+  - id: feedback-cues
+    where: supabase
+    disposition: reference
+    owner: taste-engine
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: >
+      What to make: his words about a subject, each marked with what it is for,
+      such as a future piece or a brief. Never a rule about form, which goes to
+      taste-ledger.
+    sorted_by: taste-engine files them. content-engine's Sunday gather is meant to read them.
+    turns_into: Ideas and briefs for pieces.
+    stuck_when: No cue has been marked as used for 28 days.
+    action: >
+      Stuck on 2026-12-28. None has ever been marked as used. Find out in
+      content-engine whether the gather reads them and does not say so, or does not
+      read them.
 
   - id: client-native-memory
     where: each machine
