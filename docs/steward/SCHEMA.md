@@ -138,9 +138,10 @@ North Star check (YYYY-MM-DD): holds.
 Where the repository carries the check of 28 December 2026 or later, a title on
 the first line is allowed and left out, and a reason may follow `holds.` on the
 same line: the fold puts it at the end of the status, and `NOW.md` keeps the
-bare line. Elsewhere, write the bare line. A second North Star line is refused,
-and so is a `holds` whose reason says a recalibration is needed or proposed. So
-is any other line.
+bare line. Elsewhere, write the bare line. A second North Star line is refused.
+So is a `holds` whose reason or title mentions a recalibration: `holds` already
+says none is needed, and a request for one must never be filed as nothing to
+decide. A label used twice keeps both texts. Any other line is refused.
 
 When the note reaches main, the `fold` job of
 `.github/workflows/harness-repository-context.yml` runs
