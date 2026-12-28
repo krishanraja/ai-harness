@@ -331,45 +331,6 @@ stores:
       Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository. One reference exists, in state/fleet.yaml, and it is the surface_contracts row added in this same change that records the n8n agents writing to a dead table. No code path reads it. Its recommended_target paths point at a filesystem that no longer exists, so no live reference is even resolvable.
     action: All needs_review, zero efficacy checks, targets point at a filesystem that no longer exists.
 
-  - id: judge_verdicts
-    where: supabase
-    disposition: retire
-    rows: 2
-    retired_at: 2026-09-09
-    retired_covers: rows written before 2026-09-09, see reused_by_another_system
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
-    reused_by_another_system: >
-      This closes the retirement above for the table and leaves it standing for
-      the old rows only. Read 2026-12-28 with the query in
-      docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each
-      store was read": the table of this name has had new rows on every day since
-      14 December, the first after the retirement on 2026-09-24. They judge
-      content ideas. The table is not this repository's, and nothing here may
-      treat it as dead.
-    action: >
-      A judge concept existed here before this one and ran twice. Read the two
-      rows before trusting the new panel, because whatever stopped that one is
-      the most likely thing to stop this one.
-
-  - id: panel_runs
-    where: supabase
-    disposition: retire
-    rows: 1
-    retired_at: 2026-09-09
-    retired_covers: rows written before 2026-09-09, see reused_by_another_system
-    retirement_evidence: >
-      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
-    reused_by_another_system: >
-      This closes the retirement above for the table and leaves it standing for
-      the old rows only. Read 2026-12-28 with the query in
-      docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each
-      store was read": the table of this name has had new rows on every day since
-      14 December, the first after the retirement on 2026-09-24. They judge
-      content ideas. The table is not this repository's, and nothing here may
-      treat it as dead.
-    action: See judge_verdicts. One run, then nothing.
-
   - id: memory
     where: supabase
     disposition: reference
@@ -378,6 +339,38 @@ stores:
     action: Five LinkedIn post hooks. Misnamed. Content state, not memory.
 
   # -------------------------------------------------------------- reference
+  - id: judge_verdicts
+    where: supabase
+    disposition: reference
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: What the panel of AI judges said about content ideas.
+    read_by: control-center
+    written_by: the panel that judges content ideas; which repository runs it was not traced
+    earlier_retirement: >
+      Closed 2026-12-28. This row said `retire` from 2026-09-09, when the table
+      held 2 rows. The evidence was a grep on 2026-09-09 across every md, mjs,
+      yaml, yml and ps1 file in this repository, with zero references. New rows began on 2026-09-24 and came every day from 14 to
+      28 December 2026, so the table is live and only the old rows are history.
+    action: >
+      Reference by id and never copy it. The two old rows are from a judge that ran
+      twice and stopped; read them before trusting a new panel here.
+
+  - id: panel_runs
+    where: supabase
+    disposition: reference
+    first_seen: "2026-12-28"
+    source: docs/proposals/2026-12-28-sort-what-is-collected.md, section "How each store was read"
+    holds: What the panel of AI judges said about content ideas.
+    read_by: control-center
+    written_by: the panel that judges content ideas; which repository runs it was not traced
+    earlier_retirement: >
+      Closed 2026-12-28. This row said `retire` from 2026-09-09, when the table
+      held 1 row. The evidence was the same grep, with zero references. New rows began on 2026-09-24 and came every day from 14 to
+      28 December 2026, so the table is live and only the old row is history.
+    action: >
+      Reference by id and never copy it. The one old row belongs to the judge above.
+
   - id: agents.brief_content
     where: supabase
     disposition: reference

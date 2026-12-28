@@ -22,7 +22,7 @@ The miner had two faults that nobody had seen, because it was stopped. It read e
 
 1. `scripts/lib/session-scope.mjs` is one rule for which transcripts may be read, taken from `contract/closing-the-loops.md`, section 3: work only, and nothing when it cannot tell. The miner now follows it.
 2. `scripts/sort-archive.mjs` sorts the sessions kept from his computer on the same terms. The list it makes is private and it sends nothing.
-3. `brain/stores.yaml` gains four stores, each with what sorts it, what it turns into and how to tell that it is stuck. Two rows that called a table dead now say that another system uses that name every day.
+3. `brain/stores.yaml` gains four stores, each with what sorts it, what it turns into and how to tell that it is stuck. Two rows that called a table dead are now `reference`, because the panel that judges content ideas writes to those tables every day. Each keeps the record of its earlier retirement.
 
 No approval rule changes. The miner's route and its limits stay as they are.
 
