@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- The clock that starts Compound's daily update named the project by its old name, `krishanraja/compound`. It now names `krishanraja/personal-compound-finances`, in `scripts/vps/clock.json` and in the set-up prompt with its new checksum. This does not start the clock again: the rented server runs its own copy, and Compound has had no start from it since 16 October 2026. (2026-12-28)
 - The register of stores says for four more stores what sorts them, what they turn into and when they are stuck. The five tables called retired on 9 September were all in use, and are listed as live again. (2026-12-28)
 - The session miner now reads work sessions only, and a new script sorts the Claude Code and Codex sessions kept in claude-archive. The register of stores is a separate change, pull request 480. (2026-12-28)
 - The session miner now reads work sessions only, and a new script sorts the Claude Code and Codex sessions kept in claude-archive. The register of stores is a separate change, pull request 480. (2026-12-28)
@@ -77,7 +78,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): In control-center, find out what should read the rejections Krish gives to ideas and targets, because none since September is marked as read.
+- Next (2026-12-28): On the server, install the new `clock.json`, check the token can reach the renamed project, and read `/var/log/vps-clock.log` for what stopped it.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
