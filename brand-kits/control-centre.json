@@ -1,0 +1,1509 @@
+{
+  "$note": "controlcenter.krishraja.com in the look that went live on 28 December 2026: black or paper, one cobalt, one typeface, words in place of icons. The pictures of the app are not kept here: build with --drop on a folder that holds them beside the files in files/control-centre.",
+  "brand": "control-centre",
+  "name": "Control Centre",
+  "layout": "control-centre.layout.mjs",
+  "repo": {
+    "name": "krishanraja/control-center",
+    "commit": "0c0f71fa60813daea715ceb674fe6089a0d0ec24"
+  },
+  "is": {
+    "by": "kit",
+    "text": "Control Centre is a private web app for one person who runs several products. It shows him the next thing to do, what is waiting for his answer, the people to meet and the week’s posts. It is not sold, and nobody else signs in to it."
+  },
+  "look": {
+    "status": "live",
+    "line": "It is the look of controlcenter.krishraja.com since 28 December 2026. Krish chose it from pictures on 25 December 2026. The Android app and its Home screen widget still wear an older green look. That is separate work, and this kit makes no promise about it."
+  },
+  "owner": "Mindmaker LLC",
+  "owns": "Control Centre",
+  "wholeSizes": true,
+  "classPrefix": "cc-",
+  "edition": 2,
+  "phone": {
+    "at": [
+      390,
+      844
+    ],
+    "below": "1023.98px"
+  },
+  "words": {
+    "who": [
+      {
+        "by": "kit",
+        "text": "For whoever designs or builds a page, an email or a picture for Control Centre."
+      },
+      {
+        "by": "kit",
+        "text": "The app has one reader. He opens it many times a day, on a phone and on a computer, to find out what to do next. Everything on a page helps him decide or act."
+      }
+    ],
+    "voice": [
+      {
+        "by": "kit",
+        "text": "Write whole sentences in everyday words. Someone who has never seen the app should understand each one."
+      },
+      {
+        "by": "kit",
+        "text": "Say what happened, what it means and what to do."
+      },
+      {
+        "by": "kit",
+        "text": "Name things. A button, a tab and a state are words, and not pictures. “Search and commands” is better than a magnifying glass."
+      },
+      {
+        "by": "kit",
+        "text": "A headline is one sentence with one full stop. When it is two sentences, start the second on a new line."
+      },
+      {
+        "by": "kit",
+        "text": "Use sentence case everywhere. No capitals, no italics and no widely spaced labels."
+      },
+      {
+        "by": "kit",
+        "text": "When something could not be read, say so. Never show a nought in its place."
+      },
+      {
+        "by": "kit",
+        "text": "The name is Control Centre, two words, spelled the British way."
+      }
+    ],
+    "logo": [
+      {
+        "by": "kit",
+        "text": "The mark is two square blocks with a small and a large sloping block on top. Its four shapes are always one colour."
+      },
+      {
+        "by": "kit",
+        "text": "The logo is the mark with the name beside it, as on the live share card. The mark is cobalt and the name is the colour of the words on that ground."
+      },
+      {
+        "by": "kit",
+        "text": "On black the mark is pale cobalt. On paper it is deep cobalt. The two are never swapped."
+      },
+      {
+        "by": "kit",
+        "text": "The name is set in Chivo SemiBold and is already drawn as shapes in the files. Never type it."
+      },
+      {
+        "by": "kit",
+        "text": "The logo and the mark on black are live. So is the mark on paper. The logo on paper and every version in plain black or white are proposed."
+      },
+      {
+        "by": "kit",
+        "text": "Never change the gap, tilt the mark, outline it, or put it in a box or a circle."
+      }
+    ],
+    "colour": [
+      {
+        "by": "kit",
+        "text": "There are two grounds, black and paper, and the reader chooses. Everything works on both."
+      },
+      {
+        "by": "kit",
+        "text": "Solid cobalt means one of three things: the next thing to do, the thing that is open or picked, or the one main button. A page has one solid block for the next thing to do."
+      },
+      {
+        "by": "kit",
+        "text": "Coral on black, and red on paper, means late or failed. The word is always extra bold. It is the only warning colour, and it never stands behind words."
+      },
+      {
+        "by": "kit",
+        "text": "What waits for an answer is written in extra bold, in the colour of the other words. It has no colour of its own."
+      },
+      {
+        "by": "kit",
+        "text": "A chosen filter is solid white on black, or solid black on paper, so that it never competes with the main button."
+      },
+      {
+        "by": "kit",
+        "text": "No tints, gradients, shadows or see-through layers."
+      }
+    ],
+    "type": [
+      {
+        "by": "kit",
+        "text": "One typeface, Chivo, in three weights: Regular to read, SemiBold for headlines, names and buttons, ExtraBold for the open page, a warning and what is waiting."
+      },
+      {
+        "by": "kit",
+        "text": "Always upright. Never italic."
+      },
+      {
+        "by": "kit",
+        "text": "Every figure is the same width, so columns of numbers line up."
+      },
+      {
+        "by": "kit",
+        "text": "A headline takes the largest size at which it fits its lines, and is never cut. The steps are 80, 64, 56, 48, 40, 33 and 28 pixels."
+      },
+      {
+        "by": "kit",
+        "text": "Nothing on a screen is under 13 pixels."
+      },
+      {
+        "by": "kit",
+        "text": "On a very small phone, 375 pixels wide or less, and in a window 500 pixels tall or less, the app sets title, lede, ui, body and label one or two pixels smaller."
+      }
+    ],
+    "layout": [
+      {
+        "by": "kit",
+        "text": "A section opens with a 2 pixel line in the colour of the words. Its rows are parted by 1 pixel lines. There are no cards."
+      },
+      {
+        "by": "kit",
+        "text": "Words stand on the page’s own left edge. They are never indented under their line."
+      },
+      {
+        "by": "kit",
+        "text": "On a computer the list of places stands in a column at the left, and a row of tools stands under every page. On a phone a bar of five words stands at the foot."
+      },
+      {
+        "by": "kit",
+        "text": "A page never scrolls. A long list turns over in pages."
+      },
+      {
+        "by": "kit",
+        "text": "Every corner is square."
+      },
+      {
+        "by": "kit",
+        "text": "The one drawn shape is the small sloping mark at the start of a row. It leans the way the blocks in the logo do."
+      }
+    ],
+    "pictures": [
+      {
+        "by": "kit",
+        "text": "The app has no photographs, illustrations or patterns of its own. Words at a very large size do that job."
+      },
+      {
+        "by": "kit",
+        "text": "The pictures of the app in this kit use invented people, companies and figures. Never replace them with a picture of the real app: it holds private information."
+      }
+    ],
+    "motion": [
+      {
+        "by": "kit",
+        "text": "Colour changes take a fraction of a second, and a panel comes in from the edge of the window. Nothing bounces or moves for effect."
+      },
+      {
+        "by": "kit",
+        "text": "For anyone who has asked their device for less movement, that stops too."
+      }
+    ],
+    "components": [
+      {
+        "by": "kit",
+        "text": "A main button is solid cobalt with its words at the left edge. A second button is an outline. A third is a plain word."
+      },
+      {
+        "by": "kit",
+        "text": "Inside the cobalt block the main button turns round: black on pale cobalt, white on deep cobalt."
+      },
+      {
+        "by": "kit",
+        "text": "A link is underlined, in the colour of the words around it."
+      },
+      {
+        "by": "kit",
+        "text": "The keyboard ring is 2 pixels thick in the colour of the words. It stands 3 pixels outside a word, and inside the edge of a filled or outlined box."
+      },
+      {
+        "by": "kit",
+        "text": "Anything a finger presses is at least 44 pixels tall."
+      }
+    ],
+    "do": [
+      {
+        "by": "kit",
+        "text": "Lead with one sentence that says what to do next."
+      },
+      {
+        "by": "kit",
+        "text": "Put the one main button in solid cobalt, and only that one."
+      },
+      {
+        "by": "kit",
+        "text": "Say a state as a word: Behind, Waiting on you, Live."
+      },
+      {
+        "by": "kit",
+        "text": "Try every page on black and on paper, and on a phone."
+      }
+    ],
+    "never": [
+      {
+        "by": "kit",
+        "text": "Cards with shadows, round corners, gradients, tinted panels or a coloured strip down one side."
+      },
+      {
+        "by": "kit",
+        "text": "An icon where a word would do."
+      },
+      {
+        "by": "kit",
+        "text": "A second solid cobalt block on a page, or cobalt used for decoration."
+      },
+      {
+        "by": "kit",
+        "text": "Coral or red for anything that is not late or failed."
+      },
+      {
+        "by": "kit",
+        "text": "A picture of the real app, or a real name or figure from it."
+      },
+      {
+        "by": "kit",
+        "text": "The older green mark, the older amber on paper, or the older app’s cards."
+      }
+    ]
+  },
+  "colour": {
+    "themes": [
+      {
+        "id": "black",
+        "name": "Black",
+        "from": {
+          "css": "src/index.css",
+          "scope": ":root[data-skin='next']"
+        }
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "from": {
+          "css": "src/index.css",
+          "scope": ":root[data-skin='next'][data-theme='light']",
+          "with": [
+            ":root[data-skin='next']"
+          ]
+        }
+      }
+    ],
+    "tokens": [
+      {
+        "name": "ground",
+        "var": "--bg-base",
+        "usage": "The page. Black or paper, whichever the reader chose."
+      },
+      {
+        "name": "ink",
+        "var": "--ink",
+        "usage": "Words, the 2 pixel line over a section, the keyboard ring and the sloping mark in a row.",
+        "on": [
+          "ground"
+        ]
+      },
+      {
+        "name": "ink-muted",
+        "var": "--ink-muted",
+        "usage": "Quieter words, and the 1 pixel edge of a filter, a field or a second button.",
+        "on": [
+          "ground"
+        ]
+      },
+      {
+        "name": "cobalt",
+        "var": "--accent",
+        "usage": "The solid block for the next thing to do, the open place, and the main button. Also a word while it is pointed at.",
+        "on": [
+          "ground"
+        ]
+      },
+      {
+        "name": "on-cobalt",
+        "var": "--action-fg",
+        "usage": "Words on solid cobalt.",
+        "on": [
+          "cobalt"
+        ]
+      },
+      {
+        "name": "rule",
+        "var": "--rule",
+        "usage": "The 1 pixel line between rows. Never words."
+      },
+      {
+        "name": "empty",
+        "var": "--off",
+        "usage": "The part of a meter or a slider that is not filled. Never words."
+      },
+      {
+        "name": "late",
+        "var": "--late",
+        "usage": "Late, overdue, missed or failed. Always extra bold, and always a word.",
+        "on": [
+          "ground"
+        ]
+      },
+      {
+        "name": "picked",
+        "var": "--picked-bg",
+        "usage": "Behind a chosen filter, and a row while it is chosen."
+      },
+      {
+        "name": "on-picked",
+        "var": "--picked-ink",
+        "usage": "Words on a chosen filter or row.",
+        "on": [
+          "picked"
+        ]
+      },
+      {
+        "name": "picked-muted",
+        "var": "--picked-muted",
+        "usage": "Quieter words on a chosen row.",
+        "on": [
+          "picked"
+        ]
+      }
+    ]
+  },
+  "uses": {
+    "rule": {
+      "by": "kit",
+      "text": "Choose the ground first, black or paper. Then every colour below follows from it."
+    },
+    "columns": {
+      "action": "Main button",
+      "actionWords": "Words on the button",
+      "ring": "Keyboard ring",
+      "rule": "Line over a section",
+      "thin": "Line between rows"
+    },
+    "jobs": [
+      {
+        "job": "A page on black",
+        "ground": "ground",
+        "words": "ink",
+        "action": "cobalt",
+        "actionWords": "on-cobalt",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "rule 1px"
+      },
+      {
+        "job": "A page on paper",
+        "ground": "ground",
+        "words": "ink",
+        "action": "cobalt",
+        "actionWords": "on-cobalt",
+        "ring": "ink",
+        "rule": "ink 2px",
+        "thin": "rule 1px",
+        "theme": "paper"
+      },
+      {
+        "job": "The next thing to do, on black",
+        "ground": "cobalt",
+        "words": "on-cobalt",
+        "action": "on-cobalt",
+        "actionWords": "ink",
+        "ring": "on-cobalt"
+      },
+      {
+        "job": "The next thing to do, on paper",
+        "ground": "cobalt",
+        "words": "on-cobalt",
+        "action": "on-cobalt",
+        "actionWords": {
+          "text": "`ink`"
+        },
+        "ring": "on-cobalt",
+        "theme": "paper"
+      },
+      {
+        "job": "A chosen filter, on black",
+        "ground": "picked",
+        "words": "on-picked",
+        "ring": "on-picked"
+      },
+      {
+        "job": "A chosen filter, on paper",
+        "ground": "picked",
+        "words": "on-picked",
+        "ring": "on-picked",
+        "theme": "paper"
+      }
+    ],
+    "then": "Quieter words are `ink-muted`. Late or failed is `late`, extra bold."
+  },
+  "logoNote": "The logo on black, the mark on black and the mark on paper are live. The logo on paper and the plain black and white versions are proposed.",
+  "jobs": {
+    "ground": "ground",
+    "text": "ink",
+    "quiet text": "ink-muted",
+    "line": "rule",
+    "main action": "cobalt",
+    "text on the main action": "on-cobalt",
+    "warning": "late"
+  },
+  "type": {
+    "families": [
+      {
+        "key": "text",
+        "name": "Everything",
+        "family": "Chivo",
+        "stack": {
+          "css": "src/index.css",
+          "scope": ":root[data-skin='next'] :is(button, input, textarea, select)",
+          "prop": "font-family",
+          "with": [
+            ":root[data-skin='next']"
+          ]
+        },
+        "usage": "Regular to read. SemiBold for headlines, names and buttons. ExtraBold for the open place, a warning and what is waiting.",
+        "styles": [
+          {
+            "name": "lead",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The next thing to do, at its largest. One sentence on a page.",
+            "sample": {
+              "in": "src/kit/Headline.tsx",
+              "text": "4 posts were missed."
+            },
+            "phone": {
+              "fontSize": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?move-phone'?:\\s+\\['(\\d+px)'"
+              },
+              "lineHeight": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?move-phone'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+              },
+              "letterSpacing": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?move-phone'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+              }
+            }
+          },
+          {
+            "name": "lead-64",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-md'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-md'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-md'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The first step down, when the sentence is longer.",
+            "sample": {
+              "in": "src/kit/Headline.tsx",
+              "text": "4 posts were missed."
+            }
+          },
+          {
+            "name": "lead-56",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-sm'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-sm'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-sm'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The second step down.",
+            "sample": {
+              "in": "src/kit/Headline.tsx",
+              "text": "4 posts were missed."
+            }
+          },
+          {
+            "name": "lead-48",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-xs'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-xs'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-xs'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The sentence that opens any page but the first. Also the third step down.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "lead-40",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-long'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-long'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-long'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The fourth step down.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "lead-33",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-min'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-min'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?move-min'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The sentence that opens a page on a phone. Also the fifth step down.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "lead-28",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?heading'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?heading'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "The last step. A sentence that is still too long runs over more lines at this size.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "name",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?name'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?name'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?name'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "usage": "A person’s name, where the page is about one person.",
+            "sample": {
+              "in": "src/kit/Headline.tsx",
+              "text": "J. Smith"
+            },
+            "phone": {
+              "fontSize": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?name-phone'?:\\s+\\['(\\d+px)'"
+              },
+              "lineHeight": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?name-phone'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+              },
+              "letterSpacing": {
+                "code": "tailwind.config.js",
+                "match": "\\n\\s+'?name-phone'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+              }
+            }
+          },
+          {
+            "name": "place",
+            "fontSize": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?nav'?:\\s+\\['(\\d+px)'"
+            },
+            "lineHeight": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?nav'?:\\s+\\['\\d+px', \\{ lineHeight: '([\\d.]+(?:px)?)'"
+            },
+            "letterSpacing": {
+              "code": "tailwind.config.js",
+              "match": "\\n\\s+'?nav'?:\\s+\\['\\d+px', \\{ lineHeight: '[\\d.]+(?:px)?', letterSpacing: '(-[\\d.]+em)'"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at (400), 600 and 800, nothing"
+            },
+            "usage": "The names of the main places, in the column at the left. The open one is ExtraBold.",
+            "sample": {
+              "in": "src/shell/Rail.tsx",
+              "text": "More places"
+            }
+          },
+          {
+            "name": "title",
+            "fontSize": {
+              "code": "src/index.css",
+              "match": "--fs-title:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "lineHeight": {
+              "code": "src/index.css",
+              "match": "--lh-title:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "letterSpacing": {
+              "css": "src/index.css",
+              "scope": ":root[data-skin='next']",
+              "prop": "letter-spacing"
+            },
+            "usage": "The name of a page on a computer, and the title of a panel.",
+            "sample": {
+              "in": "src/shell/Rail.tsx",
+              "text": "Search and commands"
+            }
+          },
+          {
+            "name": "lede",
+            "fontSize": {
+              "code": "src/index.css",
+              "match": "--fs-lede:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "lineHeight": {
+              "code": "src/index.css",
+              "match": "--lh-lede:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "letterSpacing": {
+              "css": "src/index.css",
+              "scope": ":root[data-skin='next']",
+              "prop": "letter-spacing"
+            },
+            "usage": "The title inside the cobalt block, and the sentence under a headline.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "ui",
+            "fontSize": {
+              "code": "src/index.css",
+              "match": "--fs-ui:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "lineHeight": {
+              "code": "src/index.css",
+              "match": "--lh-ui:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at 400, (600) and 800, nothing"
+            },
+            "letterSpacing": {
+              "css": "src/index.css",
+              "scope": ":root[data-skin='next']",
+              "prop": "letter-spacing"
+            },
+            "usage": "The title of a row, a button, a tab and a filter.",
+            "sample": {
+              "in": "src/shell/Rail.tsx",
+              "text": "Switch to light colours"
+            }
+          },
+          {
+            "name": "body",
+            "fontSize": {
+              "code": "src/index.css",
+              "match": "--fs-body:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "lineHeight": {
+              "code": "src/index.css",
+              "match": "--lh-body:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at (400), 600 and 800, nothing"
+            },
+            "letterSpacing": {
+              "css": "src/index.css",
+              "scope": ":root[data-skin='next']",
+              "prop": "letter-spacing"
+            },
+            "usage": "What people read at length.",
+            "sample": {
+              "in": "src/kit/Place.tsx",
+              "text": "Nothing was changed. Try again in a minute."
+            }
+          },
+          {
+            "name": "label",
+            "fontSize": {
+              "code": "src/index.css",
+              "match": "--fs-label:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "lineHeight": {
+              "code": "src/index.css",
+              "match": "--lh-label:\\s+(\\d+px)",
+              "within": "\\n  --fs-micro([\\s\\S]*?)\\n\\}"
+            },
+            "fontWeight": {
+              "code": "docs/design/DESIGN_SYSTEM.md",
+              "match": "Chivo at (400), 600 and 800, nothing"
+            },
+            "letterSpacing": {
+              "css": "src/index.css",
+              "scope": ":root[data-skin='next']",
+              "prop": "letter-spacing"
+            },
+            "usage": "Quieter facts: a date, a source, what a row is about.",
+            "sample": {
+              "in": "src/shell/Rail.tsx",
+              "text": "No alarms"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": [
+    {
+      "name": "page-side",
+      "usage": "The space at the left and right of a page.",
+      "value": {
+        "code": "src/index.css",
+        "match": "\\.place-page \\{ @apply gap-2 pb-4 pl-0 pr-(\\d+) pt-0; \\}",
+        "times": 4
+      },
+      "phone": {
+        "code": "src/index.css",
+        "match": "\\.place-page \\{ @apply flex h-full min-h-0 flex-col gap-3 px-(\\d+) pb-3 pt-0; \\}",
+        "times": 4
+      }
+    },
+    {
+      "name": "places-width",
+      "usage": "The column of places at the left, in a window 1,280 pixels wide or more.",
+      "value": {
+        "code": "src/shell/Rail.tsx",
+        "match": "shrink-0 xl:w-\\[(\\d+px)\\]\" data-testid=\"next-rail-slot\""
+      },
+      "onPhone": "none: the places are a bar at the foot"
+    },
+    {
+      "name": "places-width-narrow",
+      "usage": "The same column in a window from 1,024 to 1,279 pixels wide.",
+      "value": {
+        "code": "src/shell/Rail.tsx",
+        "match": "w-\\[(\\d+px)\\] shrink-0 xl:w-\\[\\d+px\\]\" data-testid=\"next-rail-slot\""
+      },
+      "onPhone": "none: the places are a bar at the foot"
+    },
+    {
+      "name": "tools-height",
+      "usage": "The row of tools under every page.",
+      "value": {
+        "code": "src/shell/Shell.tsx",
+        "match": "dock-row flex h-\\[(\\d+px)\\] items-center"
+      },
+      "onPhone": "none: the tools are in the bar at the foot"
+    },
+    {
+      "name": "button-small",
+      "usage": "The height of a small button, for a mouse. Under a finger it is 44 pixels.",
+      "value": {
+        "code": "src/kit/Button.tsx",
+        "match": "sm: 'h-(\\d+) px-3",
+        "times": 4
+      }
+    },
+    {
+      "name": "button",
+      "usage": "The height of a button, and the least height of anything a finger presses.",
+      "value": {
+        "code": "src/kit/Button.tsx",
+        "match": "md: 'h-(\\d+) px-4",
+        "times": 4
+      }
+    },
+    {
+      "name": "button-large",
+      "usage": "The height of the main button in the cobalt block.",
+      "value": {
+        "code": "src/kit/Button.tsx",
+        "match": "lg: 'h-\\[(\\d+px)\\] px-6"
+      },
+      "onPhone": "50px"
+    }
+  ],
+  "radius": [
+    {
+      "name": "corner",
+      "usage": "Every corner is square.",
+      "value": {
+        "css": "src/index.css",
+        "scope": ":root[data-skin='next']",
+        "var": "--radius-card"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Chivo",
+      "weight": "400",
+      "desktop": {
+        "drop": "Chivo-Regular.ttf",
+        "sha256": "792a9376fb4dec24b88513a5849f8b66f1f222f12c982598be3551c4c027c2f0",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/chivo/v21/va9b4kzIxd1KFppkaRKvDRPJVDf_vB_ulw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Chivo.txt",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "origin": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt"
+        }
+      },
+      "use": "Everything people read"
+    },
+    {
+      "family": "Chivo",
+      "weight": "600",
+      "desktop": {
+        "drop": "Chivo-SemiBold.ttf",
+        "sha256": "cdcb17cb8a8b2ab22daefb7938c17f7054ecf6d19eee947d8d7a05ec43a78838",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/chivo/v21/va9b4kzIxd1KFppkaRKvDRPJVDf_Yhjulw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Chivo.txt",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "origin": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt"
+        }
+      },
+      "use": "Headlines, names, titles and buttons"
+    },
+    {
+      "family": "Chivo",
+      "weight": "800",
+      "desktop": {
+        "drop": "Chivo-ExtraBold.ttf",
+        "sha256": "406625807e5836fc5e35c4547ea9296321fc264b3f499ca8b052652d3e09364a",
+        "origin": "The ready-made file Google Fonts gives out, unchanged: https://fonts.gstatic.com/s/chivo/v21/va9b4kzIxd1KFppkaRKvDRPJVDf_PBjulw.ttf"
+      },
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Chivo.txt",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "origin": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt"
+        }
+      },
+      "use": "The open place, a warning and what is waiting"
+    },
+    {
+      "family": "Chivo",
+      "weight": "100 900",
+      "noDesktop": "the three fixed cuts are here instead, because office programs cannot use the file that holds every weight",
+      "licence": {
+        "kind": "OFL-1.1",
+        "file": {
+          "drop": "OFL-Chivo.txt",
+          "sha256": "c9b69fa18c372df2b187b49efc57b1ea643b86a938e5af32f6b5a7af1017c891",
+          "origin": "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt"
+        }
+      },
+      "web": {
+        "npm": "@fontsource-variable/chivo@5.3.1",
+        "path": "files/chivo-latin-wght-normal.woff2",
+        "sha256": "499c79a165e69a65cd2e1823c1a1ae822d7d5a09d2b10b5a8b831fdb15f2ff45"
+      },
+      "use": "Every weight, on a website"
+    }
+  ],
+  "marks": [
+    {
+      "thing": "logo",
+      "title": "The logo",
+      "label": "Control Centre",
+      "kind": "wide",
+      "variants": {
+        "on-dark": {
+          "on": "ground",
+          "svg": {
+            "drop": "control-centre-logo.svg",
+            "sha256": "e7fd7480b8d564190ed19215e049b0b4a80a085b7b41c3b40dae0302b423ec0a",
+            "origin": "The mark and the name at the sizes the live share card sets them, with the letters of Chivo SemiBold turned into shapes. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "cobalt",
+            "#f4f5f8": "ink"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "ground",
+            "theme": "paper"
+          },
+          "svg": {
+            "drop": "control-centre-logo.svg",
+            "sha256": "e7fd7480b8d564190ed19215e049b0b4a80a085b7b41c3b40dae0302b423ec0a",
+            "origin": "The mark and the name at the sizes the live share card sets them, with the letters of Chivo SemiBold turned into shapes. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "cobalt",
+            "#f4f5f8": "ink"
+          },
+          "proposed": true
+        },
+        "black": {
+          "svg": {
+            "drop": "control-centre-logo.svg",
+            "sha256": "e7fd7480b8d564190ed19215e049b0b4a80a085b7b41c3b40dae0302b423ec0a",
+            "origin": "The mark and the name at the sizes the live share card sets them, with the letters of Chivo SemiBold turned into shapes. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "black",
+            "#f4f5f8": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "control-centre-logo.svg",
+            "sha256": "e7fd7480b8d564190ed19215e049b0b4a80a085b7b41c3b40dae0302b423ec0a",
+            "origin": "The mark and the name at the sizes the live share card sets them, with the letters of Chivo SemiBold turned into shapes. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "white",
+            "#f4f5f8": "white"
+          },
+          "proposed": true
+        }
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the logo as wide as one of the two square blocks."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the logo narrower than 120 pixels on a screen or 32 millimetres in print. Below that, use the mark."
+      }
+    },
+    {
+      "thing": "mark",
+      "title": "The mark",
+      "label": "Control Centre",
+      "kind": "icon",
+      "variants": {
+        "on-dark": {
+          "on": "ground",
+          "svg": {
+            "drop": "control-centre-mark.svg",
+            "sha256": "d43bd6d59441543fa14f9e9d4f4ac01e40955c11361aaffb0a37abbcf773a71c",
+            "origin": "The mark from the app’s own drawing, public/cc-mark.svg, in one fixed colour. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "cobalt"
+          }
+        },
+        "on-light": {
+          "on": {
+            "token": "ground",
+            "theme": "paper"
+          },
+          "svg": {
+            "drop": "control-centre-mark.svg",
+            "sha256": "d43bd6d59441543fa14f9e9d4f4ac01e40955c11361aaffb0a37abbcf773a71c",
+            "origin": "The mark from the app’s own drawing, public/cc-mark.svg, in one fixed colour. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "cobalt"
+          },
+          "usedIn": {
+            "in": "public/cc-mark.svg",
+            "has": "3450b8"
+          }
+        },
+        "black": {
+          "svg": {
+            "drop": "control-centre-mark.svg",
+            "sha256": "d43bd6d59441543fa14f9e9d4f4ac01e40955c11361aaffb0a37abbcf773a71c",
+            "origin": "The mark from the app’s own drawing, public/cc-mark.svg, in one fixed colour. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "black"
+          },
+          "proposed": true
+        },
+        "white": {
+          "svg": {
+            "drop": "control-centre-mark.svg",
+            "sha256": "d43bd6d59441543fa14f9e9d4f4ac01e40955c11361aaffb0a37abbcf773a71c",
+            "origin": "The mark from the app’s own drawing, public/cc-mark.svg, in one fixed colour. Made by make-marks.mjs beside this file"
+          },
+          "paint": {
+            "#8fa8ff": "white"
+          },
+          "proposed": true
+        }
+      },
+      "clearSpace": {
+        "by": "kit",
+        "text": "Keep a clear space around the mark as wide as half of one square block."
+      },
+      "smallest": {
+        "by": "kit",
+        "text": "Never set the mark narrower than 24 pixels on a screen or 7 millimetres in print. Below that, use the icon files."
+      }
+    }
+  ],
+  "smallest": {
+    "by": "kit",
+    "text": "One rule for small sizes: the logo down to 120 pixels wide, the mark down to 24, and the icon files below that."
+  },
+  "icons": [
+    {
+      "file": "public/favicon.ico",
+      "use": "A browser tab, on older browsers. Deep cobalt on a clear ground"
+    },
+    {
+      "file": "public/favicon-16.png",
+      "size": 16,
+      "use": "A browser tab, at 16 pixels. Deep cobalt on a clear ground, like the other favicon files up to 48"
+    },
+    {
+      "file": "public/favicon-32.png",
+      "size": 32,
+      "use": "A browser tab, at 32 pixels"
+    },
+    {
+      "file": "public/favicon-48.png",
+      "size": 48,
+      "use": "A browser tab on a sharper screen"
+    },
+    {
+      "file": "public/favicon-180.png",
+      "size": 180,
+      "use": "A home screen, for a program that asks for it by this name"
+    },
+    {
+      "file": "public/favicon.png",
+      "size": 512,
+      "use": "The mark in deep cobalt on a clear ground, at 512 pixels"
+    },
+    {
+      "file": "public/apple-touch-icon.png",
+      "use": "The home screen of an iPhone or iPad"
+    },
+    {
+      "file": "public/icon-192.png",
+      "size": 192,
+      "use": "The home screen of an Android phone, when the site is added to it"
+    },
+    {
+      "file": "public/icon-512.png",
+      "size": 512,
+      "use": "A large tile, and the opening screen of the installed site"
+    },
+    {
+      "file": "public/icon-maskable-512.png",
+      "size": 512,
+      "use": "The home screen of an Android phone that cuts icons to its own shape"
+    }
+  ],
+  "imagery": [
+    {
+      "name": "home-desk-black",
+      "file": {
+        "drop": "home-1440-dark.png",
+        "sha256": "226fc41770214aa2ff65626f26d54d42056a07efd23bb112fd4ab5eabc756026",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Home on a computer, on black. To show how the look works",
+      "alt": "Home on a computer, on black: the next thing to do stands in the cobalt block, above what comes after it."
+    },
+    {
+      "name": "home-desk-paper",
+      "file": {
+        "drop": "home-1440-light.png",
+        "sha256": "5709a086801337d7d15993d99038fb2ff694b6b451522cd835560c7730bccd06",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Home on a computer, on paper. To show how the look works",
+      "alt": "Home on a computer, on paper: the next thing to do stands in the cobalt block, above what comes after it."
+    },
+    {
+      "name": "home-phone-black",
+      "file": {
+        "drop": "home-390-dark.png",
+        "sha256": "b15ea1e7a1b81015bfdc9593edd078a7fbb40a3009de992b9fd0328c9ad44796",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Home on a phone, on black. To show how the look works",
+      "alt": "Home on a phone, on black: the next thing to do fills the first screen, with one press."
+    },
+    {
+      "name": "home-phone-paper",
+      "file": {
+        "drop": "home-390-light.png",
+        "sha256": "1313d61e13d1f69eb18cd60b8f979b333627e699602b00166e940348a4041e57",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Home on a phone, on paper. To show how the look works",
+      "alt": "Home on a phone, on paper: the next thing to do fills the first screen, with one press."
+    },
+    {
+      "name": "pipeline-desk-black",
+      "file": {
+        "drop": "pipeline-meet-1440-dark.png",
+        "sha256": "98c02e262828d3ab3f03c239618643a76fffcdd9e4348cdd4fd1c693d2ebb5f3",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Pipeline on a computer, on black. To show how the look works",
+      "alt": "Pipeline on a computer, on black: one person at a time, and the words to send them."
+    },
+    {
+      "name": "pipeline-desk-paper",
+      "file": {
+        "drop": "pipeline-meet-1440-light.png",
+        "sha256": "7f8d9255fe03c2c8b9bb64c4f6d053def727539925bdf9056166a81e196f8346",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Pipeline on a computer, on paper. To show how the look works",
+      "alt": "Pipeline on a computer, on paper: one person at a time, and the words to send them."
+    },
+    {
+      "name": "pipeline-phone-black",
+      "file": {
+        "drop": "pipeline-meet-390-dark.png",
+        "sha256": "eb01d891d2d98318a29458947595755bf2796589f61af5bde90a7ec9d2d9c47e",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Pipeline on a phone, on black. To show how the look works",
+      "alt": "Pipeline on a phone, on black: one person at a time, with the press at the foot."
+    },
+    {
+      "name": "pipeline-phone-paper",
+      "file": {
+        "drop": "pipeline-meet-390-light.png",
+        "sha256": "e0a54ed8575ffc6c862ee42e6bc94b1a56a348c9b61ce8ae4c6b8ecf7ce4f9b7",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Pipeline on a phone, on paper. To show how the look works",
+      "alt": "Pipeline on a phone, on paper: one person at a time, with the press at the foot."
+    },
+    {
+      "name": "content-desk-black",
+      "file": {
+        "drop": "content-1440-dark.png",
+        "sha256": "4326779a49358d1fa8aeb198e20ea54bf3c09d8b065c201aa4cff8ea9cd8cb13",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Content on a computer, on black. To show how the look works",
+      "alt": "Content on a computer, on black: one week of pieces, a column for each day."
+    },
+    {
+      "name": "content-desk-paper",
+      "file": {
+        "drop": "content-1440-light.png",
+        "sha256": "128069fa1cbd71bfe34c2586107c9243b9790367566bd3f99188ead2e9db4366",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Content on a computer, on paper. To show how the look works",
+      "alt": "Content on a computer, on paper: one week of pieces, a column for each day."
+    },
+    {
+      "name": "content-phone-black",
+      "file": {
+        "drop": "content-390-dark.png",
+        "sha256": "e5cae85f45f9d1f37cb4c4ccd6358eaf9304de425b1b4dc82ea7fb8989ed74d9",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Content on a phone, on black. To show how the look works",
+      "alt": "Content on a phone, on black: one day of the week, with the other days above it."
+    },
+    {
+      "name": "content-phone-paper",
+      "file": {
+        "drop": "content-390-light.png",
+        "sha256": "a9e8628a4f485795eaa35eea90d1328aadb37023d84706bc819e62bdc834230c",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Content on a phone, on paper. To show how the look works",
+      "alt": "Content on a phone, on paper: one day of the week, with the other days above it."
+    },
+    {
+      "name": "engines-desk-black",
+      "file": {
+        "drop": "engines-1440-dark.png",
+        "sha256": "2171b2a24ce483ad721d7b4d4b51f224930d2c278763e912dbac0c6272b98498",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Engines on a computer, on black. To show how the look works",
+      "alt": "Engines on a computer, on black: one sentence for the whole place, then a row for each product."
+    },
+    {
+      "name": "engines-desk-paper",
+      "file": {
+        "drop": "engines-1440-light.png",
+        "sha256": "2dad137ab916ed4e4e2f2080ef2370d9b5a50a34d4f5cf5c4198771c3b030f87",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Engines on a computer, on paper. To show how the look works",
+      "alt": "Engines on a computer, on paper: one sentence for the whole place, then a row for each product."
+    },
+    {
+      "name": "engines-phone-black",
+      "file": {
+        "drop": "engines-390-dark.png",
+        "sha256": "793ca1989db7068b51e0e8f83ecdae7b957163597fb171483af7828ba603062e",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Engines on a phone, on black. To show how the look works",
+      "alt": "Engines on a phone, on black: one sentence for the whole place, then a row for each product."
+    },
+    {
+      "name": "engines-phone-paper",
+      "file": {
+        "drop": "engines-390-light.png",
+        "sha256": "3cdb9bd99384d09dc48a3f1c3ffae859733c52f237ff770d0912e17ceb770a27",
+        "origin": "A picture of the live app with invented test data, taken for this kit on 28 December 2026. The file is in the Imagery folder of the kit in Drive"
+      },
+      "clean": true,
+      "maker": "Taken for this kit from the app itself",
+      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
+      "people": "none. Every name on it is invented",
+      "where": "Engines on a phone, on paper. To show how the look works",
+      "alt": "Engines on a phone, on paper: one sentence for the whole place, then a row for each product."
+    },
+    {
+      "name": "share-card",
+      "file": "public/cc-og.png",
+      "clean": true,
+      "maker": "Control Centre’s own drawing",
+      "licence": "Owned with the app",
+      "people": "none",
+      "where": "The live picture beside a shared link to the app",
+      "alt": "The Control Centre logo on black."
+    }
+  ],
+  "kinds": {
+    "note": "Every person, company and figure in the pictures of the app is invented.",
+    "list": [
+      {
+        "starts": "home",
+        "job": "Home, on a computer and a phone, on black and on paper"
+      },
+      {
+        "starts": "pipeline",
+        "job": "Pipeline, the page about one person to meet"
+      },
+      {
+        "starts": "content",
+        "job": "Content, the week’s posts"
+      },
+      {
+        "starts": "engines",
+        "job": "Engines, a row for each product"
+      },
+      {
+        "starts": "share-card",
+        "job": "The live picture beside a shared link"
+      }
+    ]
+  },
+  "laidOut": {
+    "maker": "Laid out from Control Centre’s own drawings",
+    "licence": "Owned with the app"
+  },
+  "email": [
+    {
+      "name": "daily-email",
+      "title": "The layout of the emails the app sends",
+      "live": true
+    }
+  ],
+  "none": {
+    "favicon.svg": "the app’s own drawn icon changes colour with the reader’s setting, so it is not a fixed file. Use logos/control-centre-mark-on-dark.svg or logos/control-centre-mark-on-light.svg",
+    "Channel art": "the app has no social media accounts. The one live picture, for a shared link, is in Imagery",
+    "Templates": "the app is a private tool, so nobody makes slides or a one-page flyer for it",
+    "Music": "the app has no music"
+  },
+  "start": [
+    {
+      "job": "The logo",
+      "text": "On black: `logos/control-centre-logo-on-dark.svg`, or `logos/control-centre-logo-on-dark-2400w.png` for a program that cannot open the first. On paper or white: `logos/control-centre-logo-on-light.svg` or `logos/control-centre-logo-on-light-2400w.png` (both proposed)."
+    },
+    {
+      "job": "A space too small for the logo",
+      "text": "The mark alone: `logos/control-centre-mark-on-dark.svg` or `logos/control-centre-mark-on-light.svg`."
+    },
+    {
+      "job": "An icon for a browser tab or a home screen",
+      "text": "`icons/`. Each file is an exact copy of the one the app uses."
+    },
+    {
+      "job": "See how the look works",
+      "text": "`Imagery/`. Sixteen pictures of the app, on a computer and a phone, on black and on paper. Every name and figure in them is invented."
+    },
+    {
+      "job": "An email",
+      "text": "`Email/control-centre-daily-email.html`. It shows the layout with example words."
+    },
+    {
+      "job": "Colours and type sizes",
+      "text": "`colours/palette.txt` to copy from, `colours/palette.pdf` to look at, `colours/tokens.css` or `colours/tokens.json` for code."
+    }
+  ],
+  "retired": [
+    "The green mark and its colours, and the earlier cobalt and amber used on paper before 28 December 2026.",
+    "The older app, which can still be opened at its own address, does not have this look."
+  ],
+  "leftOut": [
+    {
+      "what": "Biographies and slides",
+      "why": "The app is a private tool with nobody to introduce it to."
+    },
+    {
+      "what": "Pictures of the real app",
+      "why": "They hold private information."
+    }
+  ],
+  "notes": [
+    "The mark was the owner’s choice on 25 December 2026, as part of the look he approved from pictures. No separate yes to the logo files in this kit is recorded.",
+    "src/lib/ownerEmail.ts names Roboto in its list of fonts. That font is on the banned list, so the email here leaves the name out.",
+    "The pictures were taken with the app’s own test data and a list of changed words, so that no real company or private figure shows."
+  ],
+  "claude": "https://claude.ai/artifact/Lamcjk872r2xD11JvyT2DS",
+  "drive": "https://drive.google.com/drive/folders/1J_-tADL1ylyNoRjcTwWMrIb1nOY_7nBO"
+}

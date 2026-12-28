@@ -1,0 +1,422 @@
+{
+ "namespace": "ControlCentre",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "readme": [
+  "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.ControlCentre`.",
+  "- Put `class=\"cc-root\"` on the element around the page, and `data-theme=\"black\"` or `data-theme=\"paper\"` on the same element or on any part of it. Black is the start.",
+  "- Inside `cc-block`, which is solid cobalt, and `cc-picked`, which is a chosen filter or row, every button, link, line and word turns to the colours that read there.",
+  "- A page for a computer is `cc-app` with `Rail`, then a `main`, and `PhoneBar` last for a phone. Inside `main`, `cc-frame` gives the space at the sides and `Dock` stands at the foot.",
+  "- The pieces repeat the live app’s sizes and colours. They are written for this kit, so the app’s own code is not in them. Two things are not carried over: a page that turns long lists over in pages, and the panels that open over a page."
+ ],
+ "grounds": {
+  "class": "cc-root",
+  "on": {
+   "black": {
+    "style": "background:var(--ground);color:var(--ink)",
+    "props": {
+     "data-theme": "black"
+    }
+   },
+   "paper": {
+    "style": "background:var(--ground);color:var(--ink)",
+    "props": {
+     "data-theme": "paper"
+    }
+   },
+   "cobalt on black": {
+    "class": "cc-block",
+    "props": {
+     "data-theme": "black"
+    }
+   },
+   "cobalt on paper": {
+    "class": "cc-block",
+    "props": {
+     "data-theme": "paper"
+    }
+   },
+   "picked on black": {
+    "class": "cc-picked",
+    "props": {
+     "data-theme": "black"
+    }
+   },
+   "picked on paper": {
+    "class": "cc-picked",
+    "props": {
+     "data-theme": "paper"
+    }
+   }
+  },
+  "pieces": [
+   {
+    "piece": "Logo",
+    "says": "",
+    "props": {}
+   },
+   {
+    "piece": "Mark",
+    "says": "",
+    "props": {}
+   },
+   {
+    "piece": "Headline",
+    "says": "",
+    "props": {
+     "text": "Choose a title for Wednesday."
+    }
+   },
+   {
+    "piece": "Headline",
+    "says": "a name",
+    "props": {
+     "text": "Dr Amara Osei",
+     "size": "name"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "main",
+    "props": {
+     "label": "Open her page",
+     "tone": "main"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "main, as a link",
+    "props": {
+     "label": "Open her page",
+     "tone": "main",
+     "href": "https://controlcenter.krishraja.com/"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "line",
+    "props": {
+     "label": "Open her page",
+     "tone": "line"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "line, as a link",
+    "props": {
+     "label": "Open her page",
+     "tone": "line",
+     "href": "https://controlcenter.krishraja.com/"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "quiet",
+    "props": {
+     "label": "Open her page",
+     "tone": "quiet"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "quiet, as a link",
+    "props": {
+     "label": "Open her page",
+     "tone": "quiet",
+     "href": "https://controlcenter.krishraja.com/"
+    }
+   },
+   {
+    "piece": "Button",
+    "says": "with a hint",
+    "props": {
+     "label": "Open her page",
+     "hint": "5 minutes",
+     "size": "large"
+    }
+   },
+   {
+    "piece": "Link",
+    "says": "",
+    "props": {
+     "href": "https://controlcenter.krishraja.com/"
+    },
+    "words": "Why this comes first"
+   },
+   {
+    "piece": "Section",
+    "says": "",
+    "props": {
+     "title": "Waiting on you",
+     "meta": "3 of 5"
+    }
+   },
+   {
+    "piece": "Row",
+    "says": "late",
+    "props": {
+     "title": "Send the note",
+     "sub": "It was due on Friday",
+     "meta": "Late",
+     "tone": "late"
+    }
+   },
+   {
+    "piece": "Row",
+    "says": "as a link",
+    "props": {
+     "title": "Send the note",
+     "sub": "It was due on Friday",
+     "meta": "Today",
+     "tone": "waiting",
+     "href": "https://controlcenter.krishraja.com/"
+    }
+   },
+   {
+    "piece": "Row",
+    "says": "open",
+    "props": {
+     "title": "Rachel Kemp",
+     "sub": "Harlow Mutual",
+     "current": true
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Meter",
+    "says": "",
+    "props": {
+     "done": 2,
+     "of": 5,
+     "label": "2 of 5"
+    }
+   },
+   {
+    "piece": "Segments",
+    "says": "words",
+    "props": {
+     "label": "Pipeline",
+     "items": [
+      {
+       "id": "a",
+       "label": "To meet",
+       "count": 7
+      },
+      {
+       "id": "b",
+       "label": "Deals"
+      },
+      {
+       "id": "c",
+       "label": "Network"
+      }
+     ],
+     "value": "a"
+    }
+   },
+   {
+    "piece": "Segments",
+    "says": "days",
+    "props": {
+     "label": "Day",
+     "kind": "days",
+     "items": [
+      {
+       "id": "Mon",
+       "label": "Mon",
+       "late": false
+      },
+      {
+       "id": "Tue",
+       "label": "Tue",
+       "late": false
+      },
+      {
+       "id": "Wed",
+       "label": "Wed",
+       "late": false
+      },
+      {
+       "id": "Thu",
+       "label": "Thu",
+       "late": true
+      }
+     ],
+     "value": "Tue"
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Chips",
+    "says": "",
+    "props": {
+     "label": "Show",
+     "items": [
+      {
+       "id": "a",
+       "label": "To meet",
+       "count": 7
+      },
+      {
+       "id": "b",
+       "label": "Deals"
+      },
+      {
+       "id": "c",
+       "label": "Network"
+      }
+     ],
+     "value": "a"
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Slider",
+    "says": "",
+    "props": {
+     "label": "Good news",
+     "value": 60,
+     "hint": "The share of the posts."
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Move",
+    "says": "",
+    "props": {
+     "text": "Choose a title for Wednesday.",
+     "press": {
+      "label": "Choose a title"
+     },
+     "meta": "Three to choose from."
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Dock",
+    "says": "",
+    "props": {
+     "lead": {
+      "id": "l",
+      "label": "Add to your Stream"
+     },
+     "keys": "Cmd J",
+     "tools": [
+      {
+       "id": "w",
+       "label": "2 waiting",
+       "strong": true
+      },
+      {
+       "id": "f",
+       "label": "Find anyone"
+      }
+     ]
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "PhoneBar",
+    "says": "",
+    "props": {
+     "current": "a",
+     "items": [
+      {
+       "id": "a",
+       "label": "Home"
+      },
+      {
+       "id": "b",
+       "label": "Content"
+      },
+      {
+       "id": "c",
+       "label": "Stream",
+       "strong": true
+      },
+      {
+       "id": "d",
+       "label": "More"
+      }
+     ]
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "Rail",
+    "says": "",
+    "props": {
+     "places": [
+      {
+       "id": "a",
+       "label": "Home"
+      },
+      {
+       "id": "b",
+       "label": "Content"
+      }
+     ],
+     "current": "a",
+     "products": [
+      {
+       "id": "p",
+       "label": "mind/make",
+       "state": "Behind",
+       "tone": "late"
+      }
+     ],
+     "more": [
+      {
+       "id": "m",
+       "label": "More places"
+      }
+     ],
+     "foot": [
+      {
+       "id": "f",
+       "label": "No alarms"
+      }
+     ]
+    },
+    "on": [
+     "black",
+     "paper"
+    ]
+   },
+   {
+    "piece": "ShareCard",
+    "says": "",
+    "props": {}
+   }
+  ]
+ }
+}

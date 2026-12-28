@@ -1,0 +1,5 @@
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.part{padding:28px 32px;min-width:0}.line{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.wide{padding:28px 32px}
+@media(max-width:600px){.part,.wide{padding:20px}}
+@media(max-width:1023.98px){.wide-only{display:none}}@media(min-width:1024px){.small-only{display:none}}

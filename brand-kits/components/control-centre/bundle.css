@@ -1,0 +1,176 @@
+/* Control Centre: the look of every piece in this system. Colours, sizes and spaces are in tokens.css. The measures are the live app's. */
+
+/* What the words, lines and buttons take on the ground they stand on. A ground sets these, and every piece reads them. */
+:where(:root,[data-theme]){--w:var(--ink);--q:var(--ink-muted);--r:var(--rule);--main:var(--cobalt);--on-main:var(--on-cobalt);--edge:var(--ink-muted);--warn:var(--late);--free:var(--empty);--hot:var(--cobalt)}
+
+/* The page: its ground, its words and the width of its figures. */
+:where(body){margin:0;background:var(--ground)}
+:where(.cc-root,.cc-root [data-theme]){background:var(--ground);color:var(--w)}
+.cc-root{font-family:var(--font-text);font-size:16px;line-height:22px;letter-spacing:-.004em;word-spacing:-.02em;font-feature-settings:"tnum" 1;text-size-adjust:100%;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.cc-root,.cc-root *,.cc-root ::before,.cc-root ::after{box-sizing:border-box}
+.cc-root :where(h1,h2,h3,p,ul,ol,figure){margin:0;padding:0}
+.cc-root :where(ul,ol){list-style:none}
+.cc-root :where(p,li,h1,h2,h3){text-wrap:pretty;overflow-wrap:break-word}
+.cc-root :where(img,svg){display:block;max-width:100%;height:auto}
+.cc-root :where(button,input){font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit}
+.cc-root :where(button){margin:0;padding:0;border:0;border-radius:0;background:none;text-align:left;cursor:pointer}
+.cc-root :where(a){color:inherit;text-decoration:none}
+/* Solid cobalt, and what is chosen. Everything inside turns to the colours that read there. */
+.cc-block{--w:var(--on-cobalt);--q:var(--on-cobalt);--r:var(--on-cobalt);--main:var(--on-cobalt);--on-main:var(--ink);--edge:var(--on-cobalt);--warn:var(--on-cobalt);--free:transparent;--hot:var(--on-cobalt);background:var(--cobalt);color:var(--w)}
+.cc-picked{--w:var(--on-picked);--q:var(--picked-muted);--r:var(--picked-muted);--main:var(--on-picked);--on-main:var(--picked);--edge:var(--on-picked);--warn:var(--on-picked);--free:var(--picked-muted);--hot:var(--on-picked);background:var(--picked);color:var(--w)}
+.cc-quiet{color:var(--q)}
+.cc-late{color:var(--warn);font-weight:800}
+.cc-waiting{color:var(--w);font-weight:800}
+
+/* The keyboard ring: 3 pixels outside a word, inside the edge of a filled or outlined box. */
+.cc-root :where(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cc-root :is(.cc-rail__places .is-here,.cc-press.is-main,.cc-press.is-line,.cc-chips button,.cc-block:is(a,button),.cc-segments.is-days button):focus-visible{outline-offset:-4px}
+
+/* The spaces of a page. */
+.cc-frame{padding-inline:var(--page-side)}
+.cc-stack{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.cc-side{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.cc-app{display:flex;flex-direction:column;min-height:100vh}
+.cc-app>main{flex:1;min-width:0;display:flex;flex-direction:column}
+@media(min-width:1024px){.cc-app{flex-direction:row}}
+
+/* Mark and logo */
+.cc-drawing{display:block;max-width:100%;color:var(--w)}
+.cc-drawing svg{display:block;width:100%;height:auto}
+.cc-mark{width:58px}.cc-logo{width:320px}
+.cc-paint{fill:var(--cobalt)}.cc-letters{fill:currentColor}
+.cc-block .cc-paint,.cc-picked .cc-paint{fill:currentColor}
+
+/* Headline */
+.cc-headline{min-width:0;color:var(--w);text-wrap:balance}
+.cc-headline .cc-sentence{display:block}
+
+/* Button */
+.cc-press{display:inline-flex;align-items:center;gap:16px;justify-content:space-between;max-width:100%;min-height:var(--button);padding:8px 16px;font-size:16px;line-height:22px;font-weight:600;text-align:left;transition:background-color .15s,border-color .15s,color .15s}
+.cc-press.is-main{background:var(--main);color:var(--on-main)}
+.cc-press.is-main:hover{background:color-mix(in srgb,var(--main) 90%,var(--behind,var(--ground)))}
+.cc-block .cc-press.is-main{--behind:var(--cobalt)}
+.cc-press.is-line{border:1px solid var(--edge);padding:7px 15px;color:var(--w)}
+.cc-press.is-line:hover{border-color:var(--w)}
+.cc-press.is-quiet{padding-inline:0;font-weight:400;color:var(--w)}
+.cc-press.is-quiet:hover{color:var(--hot)}
+.cc-press.is-small{min-height:var(--button-small);padding:6px 12px;font-size:14px;line-height:19px}
+.cc-press.is-large{min-height:var(--button-large);padding:12px 24px;font-size:18px;line-height:24px}
+.cc-press.is-quiet:is(.is-small,.is-large){padding-inline:0}
+.cc-press:disabled{opacity:.5;cursor:default}
+.cc-press__hint{font-weight:400;font-size:14px;line-height:19px;white-space:nowrap}
+@media(pointer:coarse){.cc-press.is-small{min-height:var(--button)}}
+
+/* Link */
+.cc-root .cc-link{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--q);transition:text-decoration-thickness .15s}
+.cc-root .cc-link:hover{text-decoration-thickness:2.5px}
+
+/* Section and row */
+.cc-section{border-top:2px solid var(--w);min-width:0}
+.cc-section__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0}
+.cc-section__head>*{color:var(--w)}
+.cc-root .cc-row{display:flex;width:100%;align-items:flex-start;gap:12px;border-top:1px solid var(--r);padding:12px 0;text-align:left}
+.cc-row.is-press{min-height:44px;transition:border-color .15s}
+.cc-row.is-press:hover{border-color:var(--w)}
+.cc-root .cc-row.cc-block{padding:12px;border-color:transparent}
+.cc-row__words{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.cc-row__meta{flex:none;max-width:45%;text-align:right;line-height:22px}
+.cc-slant{flex:none;width:8px;height:10px;margin:6px 0 0 2px;transform:skewX(-11deg);background:var(--free)}
+.cc-slant.is-late{background:var(--warn)}.cc-slant.is-waiting{background:var(--w)}.cc-slant.is-main{background:var(--main)}
+.cc-block .cc-slant.is-quiet{background:none;box-shadow:inset 0 0 0 1px var(--w)}
+.cc-row__meta:has(.cc-meter){max-width:none}
+.cc-meter{display:inline-flex;gap:4px;padding-inline:2px}
+.cc-meter i{width:19px;height:16px;transform:skewX(-11deg);background:var(--free)}
+.cc-meter i.is-done{background:var(--main)}
+.cc-block .cc-meter i:not(.is-done){box-shadow:inset 0 0 0 1px var(--w)}
+
+/* Move: the next thing to do */
+.cc-move{display:flex;flex-direction:column;min-width:0;padding:30px 32px 24px 28px}
+.cc-move__head{font-size:18px;line-height:24px;font-weight:800;margin-bottom:10px}
+.cc-move__foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
+.cc-move__more{display:flex;flex-wrap:wrap;gap:16px 24px;font-size:16px}
+.cc-move__meta{flex:0 1 auto;margin-left:auto;max-width:46ch}
+@media(max-width:1023.98px){.cc-move{padding:22px 20px 20px}.cc-move__head{margin-bottom:8px}.cc-move__foot>.cc-press{min-height:50px;flex:1 1 60%}.cc-move__meta{flex-basis:100%}}
+
+/* Segments */
+.cc-segments{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;line-height:22px}
+.cc-segments button{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--w);transition:color .15s}
+.cc-segments button:hover{color:var(--hot)}
+.cc-segments button[aria-selected="true"]{font-weight:800;color:var(--w)}
+.cc-segments.is-words span{position:relative;padding-bottom:4px}
+.cc-segments.is-words [aria-selected="true"] span::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--main)}
+.cc-segments .cc-late{color:var(--warn)}
+@media(min-width:1024px){.cc-segments.is-place{font-size:22px;line-height:25px}}
+.cc-segments.is-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.cc-segments.is-days button{justify-content:center;min-width:0;border-top:2px solid var(--w)}
+.cc-segments.is-days button[aria-selected="true"]{border-color:transparent;background:var(--cobalt);color:var(--on-cobalt)}
+
+/* Chips */
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cc-chips button{min-height:44px;padding:8px 12px;border:1px solid var(--edge);font-size:16px;line-height:22px;color:var(--w);transition:border-color .15s}
+.cc-chips button:hover{border-color:var(--w)}
+.cc-chips .cc-picked{font-weight:600;border-color:var(--picked)}
+@media(min-width:1024px) and (pointer:fine){.cc-chips button{min-height:40px}}
+
+/* Slider */
+.cc-slider__words{display:flex;justify-content:space-between;gap:16px;color:var(--w)}
+.cc-slider input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(to right,var(--main) var(--share),var(--free) var(--share)) center/100% 6px no-repeat;cursor:pointer}
+.cc-slider input::-webkit-slider-runnable-track{height:44px;background:transparent}
+.cc-slider input::-moz-range-track{height:44px;background:transparent}
+.cc-slider input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:24px;margin-top:10px;border:0;border-radius:0;background:var(--w);clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+.cc-slider input::-moz-range-thumb{width:17px;height:24px;border:0;border-radius:0;background:var(--w);clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+.cc-slider input:hover::-webkit-slider-thumb{background:var(--hot)}
+.cc-slider input:hover::-moz-range-thumb{background:var(--hot)}
+.cc-slider input:focus-visible{outline:2px solid var(--w);outline-offset:-2px}
+.cc-slider input:disabled{opacity:.5;cursor:default}
+
+.cc-slider+.cc-slider{margin-top:20px}
+
+/* Notice */
+.cc-notice{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.cc-notice .cc-headline{width:100%}
+.cc-notice__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+
+/* Rail: the places at the left of a computer's window */
+.cc-rail{flex:none;display:flex;flex-direction:column;width:var(--places-width-narrow);padding:30px 0 24px 32px;color:var(--w)}
+.cc-rail li{display:flex}
+.cc-rail li>*{max-width:100%;transition:color .15s}
+.cc-rail nav{margin-top:28px}
+.cc-rail__places li>*{margin-left:-12px;padding:0 12px;font-size:24px;line-height:38px;letter-spacing:-.02em}
+.cc-rail__places li>:hover{color:var(--hot)}
+.cc-rail__places li>.is-here{background:var(--cobalt);color:var(--on-cobalt);font-weight:800}
+.cc-rail__products{margin-top:20px;font-size:15px;line-height:20px}
+.cc-rail__products li>*{display:flex;flex-direction:column;padding:3px 0}
+.cc-rail__products li>:hover{color:var(--hot)}
+.cc-stop__state{font-size:14px;line-height:19px}
+.cc-rail__more,.cc-rail__foot{margin-top:24px;color:var(--q)}
+.cc-rail :is(.cc-rail__more,.cc-rail__foot) li>*{min-height:28px;display:flex;align-items:center}
+.cc-rail :is(.cc-rail__more,.cc-rail__foot) li>:hover{color:var(--w)}
+.cc-rail :is(.cc-rail__more,.cc-rail__products,.cc-rail__foot) .is-here{color:var(--hot);font-weight:800}
+.cc-rail__foot{margin-top:auto;padding-top:24px}
+@media(min-width:1280px){.cc-rail{width:var(--places-width)}}
+@media(pointer:coarse){.cc-rail :is(.cc-rail__more,.cc-rail__foot,.cc-rail__products) li>*{min-height:44px;justify-content:center}.cc-rail :is(.cc-rail__more,.cc-rail__foot) li>*{justify-content:flex-start}}
+
+/* Dock: the tools under a page */
+.cc-dock{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:var(--tools-height);border-top:1px solid var(--r);color:var(--w)}
+.cc-dock a,.cc-dock button{display:inline-flex;align-items:center;min-height:44px;transition:color .15s}
+.cc-dock :is(a,button):hover{color:var(--hot)}
+.cc-root .cc-dock__lead{font-size:22px;line-height:25px;font-weight:600}
+.cc-dock kbd{font-family:inherit}
+.cc-dock__tools{display:flex;flex-wrap:wrap;gap:0 28px;margin-left:auto}
+@media(max-width:1279.98px){.cc-dock,.cc-dock__tools{column-gap:20px}}
+
+/* The five words at the foot of a phone */
+.cc-bar{display:grid;justify-content:space-around;border-top:1px solid var(--r);background:var(--ground);padding-bottom:env(safe-area-inset-bottom,0px);color:var(--w);font-size:15px;line-height:20px}
+.cc-bar :is(a,button){display:flex;align-items:center;justify-content:center;min-width:44px;min-height:60px;text-align:center}
+.cc-bar .is-here{color:var(--hot);font-weight:800}
+.cc-bar :is(a,button):focus-visible{outline-offset:-4px}
+.cc-rail,.cc-dock{display:none}
+@media(min-width:1024px){.cc-rail,.cc-dock{display:flex}.cc-bar{display:none}}
+
+/* The picture beside a shared link */
+.cc-share{display:flex;align-items:center;justify-content:center;aspect-ratio:1200/630;background:var(--ground)}
+.cc-share .cc-logo{width:72.91%}
+
+@media(prefers-reduced-motion:reduce){.cc-root *{transition:none!important}}
+@media(forced-colors:active){.cc-block,.cc-picked,.cc-press.is-main{outline:1px solid CanvasText}}

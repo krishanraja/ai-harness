@@ -475,8 +475,8 @@ export async function build(recipePath, { out, repos, drop, date = new Date().to
       add('colours/palette.pdf', await print('palette', book.colours, [...say, ...m.swatches.flatMap((s) => [s.usage, ...s.themes.map((t) => t.rgb)])]), { role: 'colour.palette', holds: inBook.colours })
     } else for (const c of channel) { if (c.bytes) add(`Channel art/${c.file}`, c.bytes, { role: `channel.${c.name}`, status: c.status, from: c.from, licence: c.licence, holds: [c.name] }); m.channel.push({ ...c, file: c.file ?? `${c.name}.png`, bytes: undefined, safe: safeOf(c) }) }
     if (files.some((f) => f.holds)) add('Imagery/RIGHTS.csv', csv([['file', 'maker or source', 'licence', 'people shown', 'where it may be used', 'end date'], ...files.filter((f) => f.holds).map((f) => rightsRow(f, f.holds.map((n) => rights.get(n)), channel, f.source === made && laid(recipe, f.role), recipe.name))]), { role: 'picture.rights' })
+    if (channel.length || recipe.edition === 2) add(guidePath(recipe), introduced(curly(whichFile(m, recipe)), recipe), { role: 'channel.guide' })
     if (channel.length) {
-      add(guidePath(recipe), introduced(curly(whichFile(m, recipe)), recipe), { role: 'channel.guide' })
       add('Channel art/bios-and-descriptions.txt', curly(bios(recipe)), { role: 'channel.bios' })
       add('Channel art/MANIFEST.sha256', `${files.filter((f) => f.path.startsWith('Channel art/')).map((f) => `${f.sha256}  ${basename(f.path)}`).sort((a, b) => (a.slice(66) < b.slice(66) ? -1 : 1)).join('\n')}\n`, { role: 'channel.checksums' })
     }
