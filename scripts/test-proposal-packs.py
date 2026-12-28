@@ -21,11 +21,14 @@ def check(pack, brief):
     records = {e["id"]: e for e in brief["evidence"]}
     fees = [records[o["price"]]["amount"] for o in brief["options"]]
     ppt = Presentation(review / "presentation.pptx")
-    assert len(ppt.slides) == len(brief["sections"]) + 2
+    assert len(ppt.slides) == len(brief["sections"]) + 1 + bool(fees)
     charts = [
         shape.chart for slide in ppt.slides for shape in slide.shapes if shape.has_chart
     ]
-    assert len(charts) == 1 and list(charts[0].series[0].values) == fees
+    if fees:
+        assert len(charts) == 1 and list(charts[0].series[0].values) == fees
+    else:
+        assert not charts
     book = load_workbook(private / "sources.xlsx")
     assert book["Claim register"].max_row == len(records) + 1
     for n, section in enumerate(brief["sections"], 1):
@@ -33,7 +36,8 @@ def check(pack, brief):
         assert [r[10].value for r in list(sheet.rows)[4:]] == [
             records[i]["locator"] for i in section["refs"]
         ]
-    assert [r[1].value for r in list(book.worksheets[-3].rows)[4:]] == fees
+    if fees:
+        assert [r[1].value for r in list(book.worksheets[-3].rows)[4:]] == fees
     for name in ["proposal", "one-page", "presentation"]:
         pdf = PdfReader(review / (name + ".pdf"))
         if name == "one-page":
@@ -42,6 +46,8 @@ def check(pack, brief):
             assert len(pdf.pages) == len(ppt.slides)
         text = " ".join(p.extract_text() for p in pdf.pages)
         assert all(f"{value:,.2f}" in text for value in fees)
+        if not fees:
+            assert "Terms outstanding" in text and "GBP" not in text
         assert "Fictional example" in text
         if name != "presentation":
             doc = Document(review / (name + ".docx"))

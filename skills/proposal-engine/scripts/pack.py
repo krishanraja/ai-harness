@@ -55,7 +55,7 @@ def document(b, path, short=False):
             doc.add_paragraph(
                 "Outstanding • " + ", ".join(s["gaps"] or ["Evidence needed"])
             )
-    if not short:
+    if not short and b["options"]:
         doc.add_page_break()
     doc.add_heading("Proposed investment", 1)
     terms = {rows[o["price"]]["text"] for o in b["options"]}

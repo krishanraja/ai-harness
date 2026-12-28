@@ -1,5 +1,9 @@
 # Produce and inspect
 
+The producing agent performs every inspection, source comparison, repair and email edit below on each run. Escalate only unresolved material decisions. No recurring review task for Krish.
+
+Verified on 2026-12-28 against krishanraja/strategist PR 103. See commercial-rules.md for the exact revision and UPSTREAM.md in strategy-decks for the tested render dependency. Recheck both checkouts on every run.
+
 Use a trusted checkout of both sibling skills under ai-harness/skills and a Strategist checkout with npm ci completed. Follow strategy-decks UPSTREAM.md for isolated dependencies and the pinned renderer. Run from the ai-harness root with absolute paths and a fresh private destination.
 
     python -B skills/proposal-engine/scripts/pack.py /private/brief.json /path/strategist /path/hire-your-mck /private/new-pack

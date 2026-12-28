@@ -23,7 +23,7 @@
 
 schema_version: 1
 
-# 159 rules across the two contracts and the canon block.
+# 160 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -1442,6 +1442,15 @@ contract_rules:
           ref: "docs/proposals/2026-11-24-insight-desk.md"
           sha256: "AB6B2FEC97B283A1AEE719D28182763BA049BD457993CF978732D4BBD7F07B7C"
     status: live
+  - id: collision-rules.on-demand-artifact-handoff
+    file: contract/skill-routing-contract.md
+    text_sha: "cf124c7816da"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "AC016AC407E625534599D73856EA8165E14075D184532B0F0BB72BD674B4FC4E"
+    status: live
   - id: collision-rules.krishanraja-strategist-builds-a
     file: contract/skill-routing-contract.md
     text_sha: "40a5686c99a8"
@@ -2015,7 +2024,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 281 chapters across the installed skills.
+# 283 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4611,6 +4620,16 @@ skill_sections:
       kind: founding
       ref: "a3d2f3706a87"
     status: live
+  - id: proposal-engine.prepare-the-recipient-pack
+    file: skills/proposal-engine/SKILL.md
+    heading: "Prepare the recipient pack"
+    text_sha: "61ddf22a3d59"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "AC016AC407E625534599D73856EA8165E14075D184532B0F0BB72BD674B4FC4E"
+    status: live
   - id: strategy-brief.scale-the-brief
     file: skills/strategy-brief/SKILL.md
     heading: "Scale the brief"
@@ -4717,6 +4736,16 @@ skill_sections:
     source:
       kind: founding
       ref: "a3d2f3706a87"
+    status: live
+  - id: strategy-decks.select-the-exhibit-workflow
+    file: skills/strategy-decks/SKILL.md
+    heading: "Select the exhibit workflow"
+    text_sha: "d46fdaa9c085"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "AC016AC407E625534599D73856EA8165E14075D184532B0F0BB72BD674B4FC4E"
     status: live
   - id: take-the-brief.exclusion-gate
     file: skills/take-the-brief/SKILL.md

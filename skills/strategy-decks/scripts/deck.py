@@ -164,7 +164,7 @@ def proposal(b):
             )
         )
     else:
-        slides[-1]["so_what"] = "Terms outstanding. " + b["next"]
+        slides[-1]["footnotes"].append("Terms outstanding. "+b["next"])
     return dict(
         meta=dict(
             title=b["title"],
