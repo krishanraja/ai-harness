@@ -207,7 +207,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-a-note-may-give-its-reason.md"
-      sha256: "387C220C072F6B62DE56575F58E96254C5502DD40999CF37A7651EDA9B6357C2"
+      sha256: "5E2E0D0A20623C2E0B392B2B6EB67A607FB38F7705758FF24474F1E4D36EE205"
     history:
       - text_sha: "209ddcf39d65"
         valid_until: "2026-12-28"
@@ -236,17 +236,23 @@ contract_rules:
     valid_until: "2026-10-28"
   - id: session-closeout.re-read-the-north
     file: contract/krish-operating-contract.md
-    text_sha: "3f8b8ccd4bdf"
+    text_sha: "ffcc1aa10c5c"
     first_seen: "2026-10-22"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-10-28-prs-merge-themselves.md"
+      ref: "docs/proposals/2026-12-28-a-note-may-give-its-reason.md"
+      sha256: "5E2E0D0A20623C2E0B392B2B6EB67A607FB38F7705758FF24474F1E4D36EE205"
     history:
       - text_sha: "0443867b9a84"
         valid_until: "2026-10-28"
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-22-session-closeout-and-one-system.md"
+      - text_sha: "3f8b8ccd4bdf"
+        valid_until: "2026-12-28"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-10-28-prs-merge-themselves.md"
     status: live
   - id: session-closeout.every-now-md-is
     file: contract/krish-operating-contract.md
