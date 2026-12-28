@@ -52,7 +52,7 @@ jobs:
         env:
           RELEASE_INPUT: ${{ inputs.release_id }}
         run: |
-          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
+          if ($env:GITHUB_ACTIONS -cne 'true') { throw "This step pushes to GitHub, so it runs only on GitHub's own machines." }
           $ErrorActionPreference = 'Stop'
           $id = $env:RELEASE_INPUT
           if ($id -notmatch '^v\d{4}\.\d{2}\.\d{2}\.\d+$') {
