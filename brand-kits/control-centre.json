@@ -15,11 +15,15 @@
     "status": "live",
     "line": "It is the look of controlcenter.krishraja.com since 28 December 2026. Krish chose it from pictures on 25 December 2026. The Android app and its Home screen widget still wear an older green look. That is separate work, and this kit makes no promise about it."
   },
-  "owner": "Mindmaker LLC",
+  "owner": "Krish Raja",
   "owns": "Control Centre",
   "wholeSizes": true,
   "classPrefix": "cc-",
-  "edition": 2,
+  "edition": 3,
+  "smallScreen": {
+    "by": "kit",
+    "text": "On a phone 375 pixels wide or less, and in a window 500 pixels tall or less, five sizes are smaller: title 20px on 23px, lede 16px on 22px, ui 15px on 21px, body 14px on 19px, label 13px on 18px."
+  },
   "phone": {
     "at": [
       390,
@@ -101,7 +105,7 @@
       },
       {
         "by": "kit",
-        "text": "Solid cobalt means one of three things: the next thing to do, the thing that is open or picked, or the one main button. A page has one solid block for the next thing to do."
+        "text": "Solid cobalt means one of three things: the next thing to do, the thing that is open, or the one main button. An open row and an open place are cobalt. A page has one solid block for the next thing to do."
       },
       {
         "by": "kit",
@@ -113,7 +117,7 @@
       },
       {
         "by": "kit",
-        "text": "A chosen filter is solid white on black, or solid black on paper, so that it never competes with the main button."
+        "text": "A chosen filter or answer is solid white on black, or solid black on paper, so that it never competes with the main button."
       },
       {
         "by": "kit",
@@ -179,7 +183,7 @@
       },
       {
         "by": "kit",
-        "text": "The pictures of the app in this kit use invented people, companies and figures. Never replace them with a picture of the real app: it holds private information."
+        "text": "The pictures of the app in this kit are not of the real thing. The product names are real. Every person, other company, figure and status is invented. Never replace them with a picture of the real app: it holds private information."
       }
     ],
     "motion": [
@@ -243,7 +247,7 @@
       },
       {
         "by": "kit",
-        "text": "A second solid cobalt block on a page, or cobalt used for decoration."
+        "text": "More than one cobalt block for the next thing to do on a page, or cobalt used for decoration."
       },
       {
         "by": "kit",
@@ -340,12 +344,12 @@
       {
         "name": "picked",
         "var": "--picked-bg",
-        "usage": "Behind a chosen filter, and a row while it is chosen."
+        "usage": "Behind a chosen filter or answer."
       },
       {
         "name": "on-picked",
         "var": "--picked-ink",
-        "usage": "Words on a chosen filter or row.",
+        "usage": "Words on a chosen filter or answer.",
         "on": [
           "picked"
         ]
@@ -353,7 +357,7 @@
       {
         "name": "picked-muted",
         "var": "--picked-muted",
-        "usage": "Quieter words on a chosen row.",
+        "usage": "Quieter words on a chosen answer.",
         "on": [
           "picked"
         ]
@@ -407,20 +411,18 @@
         "ground": "cobalt",
         "words": "on-cobalt",
         "action": "on-cobalt",
-        "actionWords": {
-          "text": "`ink`"
-        },
+        "actionWords": "ink",
         "ring": "on-cobalt",
         "theme": "paper"
       },
       {
-        "job": "A chosen filter, on black",
+        "job": "A chosen filter or answer, on black",
         "ground": "picked",
         "words": "on-picked",
         "ring": "on-picked"
       },
       {
-        "job": "A chosen filter, on paper",
+        "job": "A chosen filter or answer, on paper",
         "ground": "picked",
         "words": "on-picked",
         "ring": "on-picked",
@@ -453,7 +455,7 @@
             ":root[data-skin='next']"
           ]
         },
-        "usage": "Regular to read. SemiBold for headlines, names and buttons. ExtraBold for the open place, a warning and what is waiting.",
+        "usage": "Regular to read. SemiBold for headlines, names and buttons. ExtraBold for what is open, late or waiting.",
         "styles": [
           {
             "name": "lead",
@@ -1191,8 +1193,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Home on a computer, on black. To show how the look works",
       "alt": "Home on a computer, on black: the next thing to do stands in the cobalt block, above what comes after it."
     },
@@ -1205,8 +1207,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Home on a computer, on paper. To show how the look works",
       "alt": "Home on a computer, on paper: the next thing to do stands in the cobalt block, above what comes after it."
     },
@@ -1219,8 +1221,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Home on a phone, on black. To show how the look works",
       "alt": "Home on a phone, on black: the next thing to do fills the first screen, with one press."
     },
@@ -1233,8 +1235,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Home on a phone, on paper. To show how the look works",
       "alt": "Home on a phone, on paper: the next thing to do fills the first screen, with one press."
     },
@@ -1247,8 +1249,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Pipeline on a computer, on black. To show how the look works",
       "alt": "Pipeline on a computer, on black: one person at a time, and the words to send them."
     },
@@ -1261,8 +1263,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Pipeline on a computer, on paper. To show how the look works",
       "alt": "Pipeline on a computer, on paper: one person at a time, and the words to send them."
     },
@@ -1275,8 +1277,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Pipeline on a phone, on black. To show how the look works",
       "alt": "Pipeline on a phone, on black: one person at a time, with the press at the foot."
     },
@@ -1289,8 +1291,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Pipeline on a phone, on paper. To show how the look works",
       "alt": "Pipeline on a phone, on paper: one person at a time, with the press at the foot."
     },
@@ -1303,8 +1305,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Content on a computer, on black. To show how the look works",
       "alt": "Content on a computer, on black: one week of pieces, a column for each day."
     },
@@ -1317,8 +1319,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Content on a computer, on paper. To show how the look works",
       "alt": "Content on a computer, on paper: one week of pieces, a column for each day."
     },
@@ -1331,8 +1333,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Content on a phone, on black. To show how the look works",
       "alt": "Content on a phone, on black: one day of the week, with the other days above it."
     },
@@ -1345,8 +1347,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Content on a phone, on paper. To show how the look works",
       "alt": "Content on a phone, on paper: one day of the week, with the other days above it."
     },
@@ -1359,8 +1361,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Engines on a computer, on black. To show how the look works",
       "alt": "Engines on a computer, on black: one sentence for the whole place, then a row for each product."
     },
@@ -1373,8 +1375,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Engines on a computer, on paper. To show how the look works",
       "alt": "Engines on a computer, on paper: one sentence for the whole place, then a row for each product."
     },
@@ -1387,8 +1389,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Engines on a phone, on black. To show how the look works",
       "alt": "Engines on a phone, on black: one sentence for the whole place, then a row for each product."
     },
@@ -1401,8 +1403,8 @@
       },
       "clean": true,
       "maker": "Taken for this kit from the app itself",
-      "licence": "Control Centre’s own screen, owned with the app. Every person, company and figure on it is invented",
-      "people": "none. Every name on it is invented",
+      "licence": "Control Centre’s own screen, owned with the app. The product names are real. Every person, other company, figure and status is invented",
+      "people": "none. The product names are real. Every person, other company, figure and status is invented",
       "where": "Engines on a phone, on paper. To show how the look works",
       "alt": "Engines on a phone, on paper: one sentence for the whole place, then a row for each product."
     },
@@ -1418,7 +1420,7 @@
     }
   ],
   "kinds": {
-    "note": "Every person, company and figure in the pictures of the app is invented.",
+    "note": "The product names are real. Every person, other company, figure and status is invented.",
     "list": [
       {
         "starts": "home",
@@ -1465,6 +1467,10 @@
       "text": "On black: `logos/control-centre-logo-on-dark.svg`, or `logos/control-centre-logo-on-dark-2400w.png` for a program that cannot open the first. On paper or white: `logos/control-centre-logo-on-light.svg` or `logos/control-centre-logo-on-light-2400w.png` (both proposed)."
     },
     {
+      "job": "A printer",
+      "text": "`logos/control-centre-logos-print.pdf` (proposed). It holds every logo, with the ones that are not approved yet, so do not print from it until they are."
+    },
+    {
       "job": "A space too small for the logo",
       "text": "The mark alone: `logos/control-centre-mark-on-dark.svg` or `logos/control-centre-mark-on-light.svg`."
     },
@@ -1474,11 +1480,11 @@
     },
     {
       "job": "See how the look works",
-      "text": "`Imagery/`. Sixteen pictures of the app, on a computer and a phone, on black and on paper. Every name and figure in them is invented."
+      "text": "`Imagery/`. Sixteen pictures of the app, on a computer and a phone, on black and on paper. The product names are real. Every person, other company, figure and status is invented."
     },
     {
       "job": "An email",
-      "text": "`Email/control-centre-daily-email.html`. It shows the layout with example words."
+      "text": "`Email/control-centre-daily-email.html`. It shows the layout with example words. Emails use the reader’s own system fonts, on white, and not Chivo."
     },
     {
       "job": "Colours and type sizes",

@@ -12,9 +12,9 @@ Choose the ground first. The words follow from it. Put `data-theme="black"` or `
 | The line between two rows | `rule` |
 | The empty part of a meter or a slider | `empty` |
 | Late or failed | `late`, always a word, always extra bold |
-| A chosen filter | `picked`, with `on-picked` words |
+| A chosen filter or answer | `picked`, with `on-picked` words |
 
-- Two classes change what stands inside them: `cc-block` is solid cobalt and `cc-picked` is a chosen filter or row. The buttons, links, lines and words inside turn by themselves. Never set a colour on them by hand.
-- A page has one `Move`. The open place, the open day and the main button are also cobalt. Nothing else is.
+- Two classes change what stands inside them: `cc-block` is solid cobalt and `cc-picked` is a chosen filter or answer. An open row is cobalt, so it is `cc-block`. The buttons, links, lines and words inside turn by themselves. Never set a colour on them by hand.
+- A page has one `Move`. The open place, the open row, the open day and the main button are also cobalt. Nothing else is.
 - `rule` and `empty` are too faint for words.
 - There is no second warning colour and no colour for success. Say it in words.

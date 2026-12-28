@@ -102,7 +102,8 @@
 .cc-segments .cc-late{color:var(--warn)}
 @media(min-width:1024px){.cc-segments.is-place{font-size:22px;line-height:25px}}
 .cc-segments.is-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.cc-segments.is-days button{justify-content:center;min-width:0;border-top:2px solid var(--w)}
+.cc-segments.is-days button{justify-content:center;min-width:0;text-align:center;border-top:2px solid var(--w)}
+.cc-segments.is-days button>*{min-width:0;overflow-wrap:anywhere}
 .cc-segments.is-days button[aria-selected="true"]{border-color:transparent;background:var(--cobalt);color:var(--on-cobalt)}
 
 /* Chips */

@@ -13,7 +13,7 @@
  "readme": [
   "- Every piece is in `components/`, with its rules beside it. Load `tokens.css`, `components/bundle.css`, React 18 and `components/bundle.js`, then take them from `window.ControlCentre`.",
   "- Put `class=\"cc-root\"` on the element around the page, and `data-theme=\"black\"` or `data-theme=\"paper\"` on the same element or on any part of it. Black is the start.",
-  "- Inside `cc-block`, which is solid cobalt, and `cc-picked`, which is a chosen filter or row, every button, link, line and word turns to the colours that read there.",
+  "- Inside `cc-block`, which is solid cobalt, and `cc-picked`, which is a chosen filter or answer, every button, link, line and word turns to the colours that read there. An open row is cobalt.",
   "- A page for a computer is `cc-app` with `Rail`, then a `main`, and `PhoneBar` last for a phone. Inside `main`, `cc-frame` gives the space at the sides and `Dock` stands at the foot.",
   "- The pieces repeat the live app’s sizes and colours. They are written for this kit, so the app’s own code is not in them. Two things are not carried over: a page that turns long lists over in pages, and the panels that open over a page."
  ],

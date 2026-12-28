@@ -153,7 +153,7 @@ export async function readTokens(recipe, sources, fonts, attempt) {
   // What a design system's own format has no field for: the size as the site writes it, and the usage line before those facts are added to it.
   const grows = new Map(), usages = new Map(), steps = new Map()
   // Where each size changes between a phone and a wide window. A size that does not come to the measured one is not told at all.
-  const wideFrom = phone && /^\d+(\.\d+)?px$/.test(phone.below ?? '') ? phoneWidth(phone).from : 0, second = recipe.edition === 2
+  const wideFrom = phone && /^\d+(\.\d+)?px$/.test(phone.below ?? '') ? phoneWidth(phone).from : 0, second = recipe.edition >= 2
   const stepsFor = async (name, wide, small, is, own, said) => {
     if (!phone || !wideFrom) return
     const high = 900, at = 1440, got = await stepping(sources, { ...wide, over: wideFrom, height: high, boxes: recipe.boxes })
