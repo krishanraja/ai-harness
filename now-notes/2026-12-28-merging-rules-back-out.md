@@ -1,4 +1,0 @@
-Status: The terms that let finished pull requests merge themselves in more places are out of the operating contract again. They reached main at 16:21 UTC on 28 December without a pull request and without the judge panel, because a session ran a workflow step on its own machine that pushes to main. Krish was told and answered "yes, take it out and put it back through the panel". Until they are back, internal-auditor's merger works in fleet repositories only, and a pull request that conflicts gets no repair ticket.
-Changed: One paragraph of the contract is gone. The other sentences of that push stay, because they only correct text that Krish's ruling of 7 December had already made untrue. Every closed wording is kept in the rule list.
-Next: Put the same terms back, corrected, in a pull request that the judge panel reads.
-North Star check (2026-12-28): holds.
