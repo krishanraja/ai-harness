@@ -4,7 +4,7 @@ Krish requested the hire-your-mck integration and approved the separate deck ski
 
 Retrieved the pinned repository on 2026-12-28 at 22:05 UTC. Checked its schema, re-rendered the upstream example and compared its supplied slide titles on 2026-12-28. Recheck the pin and syntax before each upgrade.
 
-Use Python 3.11 or newer in an isolated environment. From ai-harness run
+The producing agent prepares the environment once per machine and checks the pinned blobs automatically on every build. The maintainer reviews changes only on an explicit dependency upgrade. Use Python 3.11 or newer in an isolated environment. From ai-harness run
 
     python -m venv /private/deck-env
     . /private/deck-env/bin/activate
