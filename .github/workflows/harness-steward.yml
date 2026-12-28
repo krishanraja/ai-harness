@@ -139,6 +139,13 @@ jobs:
       - name: Bot pull requests merge only under their guards
         run: node scripts/test-merge-bot-prs.mjs
 
+      # internal-auditor's merger looks for some sentences of the contract word for word.
+      - name: The rules on merging say what the merging programs do
+        run: node scripts/test-merge-text.mjs
+
+      - name: A step that pushes stops anywhere but on GitHub's own machines
+        run: node scripts/test-workflow-pushes.mjs
+
       - name: The NOW.md audit flags what it promises to
         run: node scripts/test-audit-now.mjs
 
@@ -542,6 +549,7 @@ jobs:
       # and invisible to diff.
       - name: Commit the ledger
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           rm -f audit.md reconcile.md
           if [ -z "$(git status --porcelain -- state/observations state/heartbeats.json state/scoreboard.jsonl brain/proposals.jsonl NOW.md state/skill-registry.yaml)" ]; then
@@ -747,6 +755,7 @@ jobs:
       # the status names as the weaker of the two.
       - name: Record what the machines installed
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           node scripts/register-release.mjs --reconcile-deployments
           if [ -z "$(git status --porcelain -- state/skill-registry.yaml)" ]; then exit 0; fi
@@ -770,6 +779,7 @@ jobs:
 
       - name: Commit the digest
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           if [ -z "$(git status --porcelain -- state/digest)" ]; then
             echo "No digest this run. Silence is the normal outcome."
@@ -792,6 +802,7 @@ jobs:
       - name: Persist the delivery receipt even when delivery failed
         if: always()
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           if [ -z "$(git status --porcelain -- state/digest)" ]; then exit 0; fi
           git config user.name "Krish Raja"

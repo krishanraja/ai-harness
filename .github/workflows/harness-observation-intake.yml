@@ -37,6 +37,7 @@ jobs:
       # recomputes, and dedupe by event id makes a replay harmless.
       - name: Record unseen observations
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"

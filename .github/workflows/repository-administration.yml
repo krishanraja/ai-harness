@@ -94,6 +94,7 @@ jobs:
           FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
           HARNESS_EVENT_EXPORT_URL: ${{ vars.HARNESS_EVENT_EXPORT_URL }}
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           node scripts/repository-health.mjs --verify --out state/repository-administration/health.json
           node scripts/validate-repository-brain.mjs

@@ -1,0 +1,4 @@
+Status: A workflow step that pushes to GitHub now stops at once anywhere but on GitHub's own machines, and a test on every pull request refuses a pushing step without that guard. The step in the file that the publisher delivers to other projects keeps its exact bytes, because it already stops where GitHub has not named a branch. The test that holds the wording of the merging rules ran nowhere on GitHub, and now runs on every pull request too.
+Changed: On 28 December a session tested a change by running every step of the workflows on its own machine, where git was signed in to GitHub. One step pushed the change to main, and the judge panel never read it (docs/proposals/2026-12-28-merging-rules-back-out.md).
+Next: Bring back the merging terms that pull request 483 took out, in a pull request that the judge panel reads.
+North Star check (2026-12-28): holds.

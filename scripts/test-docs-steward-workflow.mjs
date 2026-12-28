@@ -81,7 +81,7 @@ assert.ok(diagnosticSteps.length>=4)
   for(const [kind,theirs,want] of [['still',null,'main'],['elsewhere','state.json','main'],['same lines','NOW.md','fallback']]){
    const home=join(box,kind.replace(' ','-')),remote=join(home,'fixture/repo.git'),work=join(home,'work'),other=join(home,'other')
    mkdirSync(home)
-   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'ok',GITHUB_STEP_SUMMARY:join(home,'summary'),GITHUB_OUTPUT:join(home,'output'),
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'ok',GITHUB_STEP_SUMMARY:join(home,'summary'),GITHUB_OUTPUT:join(home,'output'),
     GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
    const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
    git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)
@@ -116,7 +116,7 @@ assert.ok(diagnosticSteps.length>=4)
   mkdirSync(join(box,'bin'));writeFileSync(join(box,'bin/gh'),'#!/bin/sh\ncase "$2" in create) exit "$CREATE";; list) printf %s "$LISTED";; esac\n');chmodSync(join(box,'bin/gh'),0o755)
   for(const [kind,create,listed,merger,status,says] of [['opened','0','','no',0,/^$/],['already-open','1','7','no',0,/^$/],['left-to-the-merger','1','','yes',0,/^::warning::/],['unseen','1','','no',1,/^::error::.*steward\/\d{4}-\d{2}-\d{2}, not on main/],['merger-unknown','1','','',1,/^::error::/]]){
    const home=join(box,kind),remote=join(home,'fixture/repo.git'),work=join(home,'work');mkdirSync(home)
-   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'fallback',MERGER:merger,CREATE:create,LISTED:listed,GITHUB_STEP_SUMMARY:join(home,'summary'),
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'fallback',MERGER:merger,CREATE:create,LISTED:listed,GITHUB_STEP_SUMMARY:join(home,'summary'),
     GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
    const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
    git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)
