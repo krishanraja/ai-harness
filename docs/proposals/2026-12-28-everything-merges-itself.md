@@ -1,6 +1,6 @@
 # Every finished pull request merges itself, and no session asks Krish to merge one, 2026-12-28
 
-Status: ruled. Krish gave the instruction below on 28 December 2026. The terms under "What changes" are how the session that wrote this carries it out.
+Status: ruled, and not in force. The text it describes is out of the operating contract until the judge panel has read it (Ruling, Krish, 2026-12-28; docs/proposals/2026-12-28-merging-rules-back-out.md). Krish gave the instruction below on 28 December 2026. The terms under "What changes" are how the session that wrote this carries it out.
 
 ## Krish's words
 

@@ -2,7 +2,7 @@
 /**
  * What this repository says about who merges a pull request.
  *
- * internal-auditor's merger reads three sentences of the operating contract
+ * internal-auditor's merger reads two sentences of the operating contract
  * word for word before it acts, so a small edit to one would switch it off
  * without a sound. And after Krish's ruling of 28 December 2026 no live text
  * may still say that a finished pull request waits for his merge: a reader
@@ -19,25 +19,14 @@ const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const read = (path) => readFileSync(join(HARNESS, path), 'utf8')
 const contract = read('contract/krish-operating-contract.md')
 
-// The sentences running code looks for: CONTRACT_MARK, EVERY_PR_MARK and EVERY_PROJECT_MARK in internal-auditor src/prTriage.ts.
+// The sentences running code looks for: CONTRACT_MARK and EVERY_PR_MARK in internal-auditor src/prTriage.ts.
 for (const mark of [
   "internal-auditor's merger, on its hourly clock, merges an open pull request in a fleet repository other than ai-harness",
   'every pull request in every session across every repository merges automatically',
-  'The same merger covers every other repository Krish owns, those off the map included',
 ]) assert.equal(contract.split(mark).length, 2, `the contract holds this once, word for word: ${mark}`)
 
-// What that merger does where. ai-harness keeps its own merge program, and off the map nothing but the merge happens.
-const terms = contract.split('\n').find((line) => line.includes('The same merger covers every other repository Krish owns'))
-assert.match(terms, /ai-harness is not one of them and keeps its own judged merge program\./)
-assert.match(terms, /one whose name starts `personal-` is always off the map, and any other one the registry has not placed counts as a fleet repository/)
-assert.match(terms, /In a project off the map it merges on these same terms, updates a branch that is merely behind and does nothing else:/)
-assert.match(terms, /In a fleet repository other than ai-harness, a pull request that conflicts gets a fix issue/)
-assert.match(terms, /Outside ai-harness, the session note check does not hold a pull request/)
-// The label `keep` is an older rule, so it stands after the words cited to him, and a deploy is no reason for it.
-assert.match(terms, /docs\/proposals\/2026-12-28-everything-merges-itself\.md\)\. One older rule stays: a merge that would itself publish a post, send a message or spend money is still his decision\. The project's own deploy, approved below, is not such a merge\./)
-assert.match(terms, /with the `keep` label\. `keep` is the one label that holds a pull request everywhere: .* also leave one labelled `do-not-merge` or `wip`, and a repository's own merge job may merge it all the same\./)
-// What he approved in advance has to stay clear of the merges that rule keeps for him, because the two stand side by side.
-assert.match(terms, / For each approval above, and never for a merge the older rule keeps for him, the merge and what that repository's existing workflows run /)
+// A third sentence switches on the wider reach. It is out until the judge panel has read it (docs/proposals/2026-12-28-merging-rules-back-out.md).
+assert.ok(!contract.includes('The same merger covers every other repository Krish owns, those off the map included'))
 
 /** Sentences that name a merge by Krish, or a reading by a person, as the thing that stands before a change. */
 const STALE = [
@@ -98,4 +87,4 @@ const change = { title: 't', candidate_id: 'c', type: 'pattern', why: 'w', evide
 const proposal = renderProposal(change, { files: [], delta: 0 }, { date: '2026-12-28' })
 assert.match(proposal, /It is a draft until its checks and the judge panel pass, and then it merges itself\./)
 
-console.log(`MERGE TEXT OK: the sentences running code reads, what the merger does where, and ${files.length} files with no gate that is gone`)
+console.log(`MERGE TEXT OK: the sentences running code reads, and ${files.length} files with no gate that is gone`)

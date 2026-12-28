@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T16:21:06.692Z",
-  "measurement_verification_at": "2026-12-28T16:21:06.547Z",
+  "generated_at": "2026-12-28T09:46:56.566Z",
+  "measurement_verification_at": "2026-12-28T09:46:56.463Z",
   "sources": {
     "github": {
       "status": "available",
@@ -18,7 +18,7 @@
       "checkpoint_limits": "Checkpoint cursors prove durable receipt of processed events, not run time, account enumeration, pagination or complete source coverage."
     },
     "hosted_exporter": {
-      "status": "optional-unconfigured"
+      "status": "configured-unverified"
     }
   },
   "unknown_repository_observations": 592,
