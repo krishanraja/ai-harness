@@ -324,6 +324,7 @@ jobs:
       - name: The session miner never lets raw text out
         run: |
           node scripts/test-session-miner.mjs
+          node scripts/test-sort-archive.mjs
           node scripts/test-intake-observations.mjs
           node scripts/test-register-release.mjs
           node scripts/mine-sessions.mjs --self-test
