@@ -578,12 +578,12 @@ contract_rules:
     status: live
   - id: authority.never-publish-post-send
     file: contract/krish-operating-contract.md
-    text_sha: "773d436fb38c"
+    text_sha: "8bcbf3b1c41a"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-28-merging-terms-return.md"
-      sha256: "755F8A724C28B69C921C309C12EBE4B03EE64B02084FA339FE0E570C49C68FE2"
+      sha256: "013305582990CA4A8B36AEBCB1419E3C82FFB398DBB45CC795E90F70210B03FF"
     history:
       - text_sha: "2d9753efa37a"
         valid_until: "2026-11-14"

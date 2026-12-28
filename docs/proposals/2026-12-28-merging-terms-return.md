@@ -1,6 +1,6 @@
 # The merging terms come back, read by the judge panel, 2026-12-28
 
-Status: ruled. Krish gave both instructions below on 28 December 2026. This file holds the terms as they are in force. `docs/proposals/2026-12-28-everything-merges-itself.md` holds the reasons and the details, and where the two differ, this one counts.
+Status: ruled. Krish gave the instructions below on 28 December 2026. This file holds the terms as they are in force. `docs/proposals/2026-12-28-everything-merges-itself.md` holds the reasons and the details, and where the two differ, this one counts.
 
 ## Krish's words
 
@@ -8,6 +8,7 @@ On 28 December 2026, in a cloud session:
 
 - "i want EVERYTHING to merge PRs automatically always". He had asked for the same on 18 November, 24 November and 7 December.
 - "yes, take it out and put it back through the panel". The session had told him that a mistake of its own put the first version on main without a pull request, and had asked whether it might take the terms out and bring them back corrected, in a pull request that the panel reads. Pull request 483 took them out.
+- "yes to all, merge all to main now". This was his answer, after the panel's last reading of pull request 486, to the question: "May I record your yes as overruling both objections, so that the merging rules go into `ai-harness` and the corrections stay?" He had been told what the two objections were. One: a merge that would publish, send or spend waits for him only if it carries the label `keep`, and if a session forgets the label the merge goes through, in his personal projects too. Two: some corrections to the rules and skills reached main before the panel had read them.
 
 ## The terms
 
@@ -82,7 +83,7 @@ It read two earlier versions, in pull request 484 before that one became the gua
 
 ## What it costs
 
-1,564 characters in the operating contract, which every session reads. No model is called and nothing is spent.
+1,702 characters in the operating contract, which every session reads. No model is called and nothing is spent.
 
 ## Rollback
 
