@@ -53,6 +53,7 @@ jobs:
         env:
           CLOCK: ${{ github.event.client_payload.clock }}
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           git config user.name "Harness machine clock"
           git config user.email "noreply@github.com"
