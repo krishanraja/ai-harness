@@ -70,7 +70,11 @@ def apply_palette(b):
     data["themes"][b["theme"]].update(
         **colors, title=colors["primary"], big_number=colors["highlight"]
     )
-    path.write_text(json.dumps(data), encoding="utf-8")
+    # Keep the verified theme intact. Select a separate data file for this run.
+    overlay = path.parent.parent / "venture-colors.json"
+    with overlay.open("x", encoding="utf-8") as f:
+        json.dump(data, f)
+    tokens.THEMES_PATH = str(overlay)
 
 
 def proposal(b):

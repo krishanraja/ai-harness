@@ -2022,7 +2022,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 304 chapters across the installed skills.
+# 308 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4628,6 +4628,36 @@ skill_sections:
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
       sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
     status: live
+  - id: proposal-engine.examples-heartside-json
+    file: skills/proposal-engine/examples/heartside.json
+    heading: "examples/heartside.json"
+    text_sha: "0b187c432b6b"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.examples-mindmake-json
+    file: skills/proposal-engine/examples/mindmake.json
+    heading: "examples/mindmake.json"
+    text_sha: "ba620ca111be"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.examples-publication-json
+    file: skills/proposal-engine/examples/publication.json
+    heading: "examples/publication.json"
+    text_sha: "9c1532f1f583"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
   - id: proposal-engine.agents-openai-yaml
     file: skills/proposal-engine/agents/openai.yaml
     heading: "agents/openai.yaml"
@@ -4895,10 +4925,20 @@ skill_sections:
       ref: "docs/proposals/2026-12-28-proposal-engine.md"
       sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
     status: live
+  - id: strategy-decks.third-party-notices-md
+    file: skills/strategy-decks/THIRD_PARTY_NOTICES.md
+    heading: "THIRD_PARTY_NOTICES.md"
+    text_sha: "18166037f395"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
   - id: strategy-decks.upstream-md
     file: skills/strategy-decks/UPSTREAM.md
     heading: "UPSTREAM.md"
-    text_sha: "868221b7a66d"
+    text_sha: "fc87b62de4ce"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4938,7 +4978,7 @@ skill_sections:
   - id: strategy-decks.scripts-deck-py
     file: skills/strategy-decks/scripts/deck.py
     heading: "scripts/deck.py"
-    text_sha: "554882dcb0f2"
+    text_sha: "5167f70cd93f"
     first_seen: "2026-12-28"
     source:
       kind: proposal

@@ -83,6 +83,16 @@ if __name__ == "__main__":
             else:
                 raise AssertionError("Unexpected renderer bytes were accepted")
         assert "renderer" not in sys.modules
+        data_root = Path(tmp) / "palette-test"
+        deck["load_renderer"](repo, data_root)
+        verified = data_root / "templates/themes.json"
+        original = verified.read_bytes()
+        deck["apply_palette"](
+            {"theme": "navy", "palette": {"primary": "#234567", "highlight": "#112233"}}
+        )
+        assert verified.read_bytes() == original
+        overlay = json.loads((data_root / "venture-colors.json").read_text())
+        assert overlay["themes"]["navy"]["primary"] == "#234567"
         email = Path(tmp) / "supplied.txt"
         email.write_bytes(b"Subject: Example only\r\n\r\nTest draft.\r\n")
         for path in sorted((ROOT / "examples").glob("*.json")):
