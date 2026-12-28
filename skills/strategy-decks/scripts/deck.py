@@ -259,14 +259,22 @@ def render(spec, output, evidence=()):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", type=Path)
-    parser.add_argument("spec", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("--schema", action="store_true")
+    parser.add_argument("spec", type=Path, nargs="?")
+    parser.add_argument("output", type=Path, nargs="?")
     args = parser.parse_args()
     import jsonschema  # Fail closed if the upstream checker would skip schema validation
 
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         load_renderer(args.repo, root)
+        if args.schema:
+            sys.stdout.buffer.write(
+                (root / "docs/spec/storyline.schema.json").read_bytes()
+            )
+            return
+        if not args.spec or not args.output:
+            parser.error("provide spec and output paths or --schema")
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         schema = json.loads(
             (root / "docs/spec/storyline.schema.json").read_text(encoding="utf-8")

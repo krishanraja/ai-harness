@@ -14,7 +14,7 @@ The producing agent prepares the environment once per machine and checks the pin
 
 Reuse this checkout offline. The adapter reads only committed renderer, theme, schema and checker files from this revision. MIT, Brian Lee, see THIRD_PARTY_NOTICES.md. Map geometry originates from public domain Natural Earth. No plugin installation, provider code, model key or automatic upgrade. Install LibreOffice for PDF output. Use Node 20 or newer and npm ci in Strategist for proposals.
 
-To upgrade, review upstream diff and dependencies, licence, schema, fonts, map rights, filesystem access and rendering code. Change PIN and this record together. Recheck the upstream examples, all three cross-repository packs, workbook sources and rendered pages. Roll back both references on drift.
+To upgrade, review upstream diff and dependencies, licence, schema, fonts, map rights, filesystem access and rendering code. Change PIN, the reviewed digest manifest and this record together. Recheck the verified schema, all three cross-repository packs, workbook sources and rendered pages. Roll back all three on drift.
 
 ## Reviewed import boundary
 
