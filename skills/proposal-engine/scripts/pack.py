@@ -75,7 +75,7 @@ def document(b, path, short=False):
     doc.save(path)
 
 
-def build(brief, strategist, repo, out, office):
+def build(brief, strategist, repo, out, office, email=None):
     if out.exists():
         raise FileExistsError("Choose a fresh private output directory")
     command = [
@@ -104,10 +104,12 @@ def build(brief, strategist, repo, out, office):
         (private / "deal.json").write_text(
             json.dumps(result["private"], indent=2), encoding="utf-8"
         )
-        (private / "email.txt").write_text(
-            f"Subject: {b['title']}\n\n{b['decision']}\n\n{b['sections'][0]['implication']}\n\n{b['next']}\n\n{b['brand']}\n",
-            encoding="utf-8",
-        )
+        if email is not None:
+            # Correspondence is the writer's work. Transport the approved draft verbatim.
+            draft = email.read_bytes()
+            if not draft.decode("utf-8").strip():
+                raise ValueError("Empty email draft")
+            (private / "email.txt").write_bytes(draft)
         if office:
             files = list(review.iterdir())
             subprocess.run(
@@ -141,5 +143,10 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument(
         "--office", default=shutil.which("soffice") or shutil.which("libreoffice")
+    )
+    p.add_argument(
+        "--email",
+        type=Path,
+        help="Optional writer-supplied UTF-8 draft, copied privately without edits",
     )
     build(**vars(p.parse_args()))

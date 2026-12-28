@@ -69,7 +69,6 @@ def check(pack, brief):
     assert [e["contribution"] for e in notes["economics"]] == [
         fee - o["cost"] for fee, o in zip(fees, brief["options"])
     ]
-    assert brief["next"] in (private / "email.txt").read_text()
 
 
 if __name__ == "__main__":
@@ -84,6 +83,8 @@ if __name__ == "__main__":
             else:
                 raise AssertionError("Unexpected renderer bytes were accepted")
         assert "renderer" not in sys.modules
+        email = Path(tmp) / "supplied.txt"
+        email.write_bytes(b"Subject: Example only\r\n\r\nTest draft.\r\n")
         for path in sorted((ROOT / "examples").glob("*.json")):
             out = Path(tmp) / path.stem
             subprocess.run(
@@ -95,8 +96,14 @@ if __name__ == "__main__":
                     strategist,
                     repo,
                     out,
+                    *(["--email", email] if path.stem != "mindmake" else []),
                 ],
                 check=True,
             )
             check(out, json.loads(path.read_text()))
+            copy = out / "private/email.txt"
+            if path.stem == "mindmake":
+                assert not copy.exists()
+            else:
+                assert copy.read_bytes() == email.read_bytes()
             print("PASS", path.stem)

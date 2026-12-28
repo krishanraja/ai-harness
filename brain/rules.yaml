@@ -2022,7 +2022,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 283 chapters across the installed skills.
+# 304 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4621,7 +4621,157 @@ skill_sections:
   - id: proposal-engine.prepare-the-recipient-pack
     file: skills/proposal-engine/SKILL.md
     heading: "Prepare the recipient pack"
-    text_sha: "61ddf22a3d59"
+    text_sha: "93433868e8f9"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.agents-openai-yaml
+    file: skills/proposal-engine/agents/openai.yaml
+    heading: "agents/openai.yaml"
+    text_sha: "913f43dd4c49"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.references-commercial-rules-md
+    file: skills/proposal-engine/references/commercial-rules.md
+    heading: "references/commercial-rules.md"
+    text_sha: "23cdbfd772c6"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.references-production-md
+    file: skills/proposal-engine/references/production.md
+    heading: "references/production.md"
+    text_sha: "7417e6c8b570"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.references-venture-resolution-md
+    file: skills/proposal-engine/references/venture-resolution.md
+    heading: "references/venture-resolution.md"
+    text_sha: "f70676ee32fd"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.scripts-pack-py
+    file: skills/proposal-engine/scripts/pack.py
+    heading: "scripts/pack.py"
+    text_sha: "8779c51d53b1"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-business-case-md
+    file: skills/proposal-engine/templates/business-case.md
+    heading: "templates/business-case.md"
+    text_sha: "7110bcadf300"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-consulting-md
+    file: skills/proposal-engine/templates/consulting.md
+    heading: "templates/consulting.md"
+    text_sha: "6e917bd546b4"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-enterprise-md
+    file: skills/proposal-engine/templates/enterprise.md
+    heading: "templates/enterprise.md"
+    text_sha: "8d5f1dc96a26"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-investment-md
+    file: skills/proposal-engine/templates/investment.md
+    heading: "templates/investment.md"
+    text_sha: "d4341baa4357"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-partnership-md
+    file: skills/proposal-engine/templates/partnership.md
+    heading: "templates/partnership.md"
+    text_sha: "3d88cd34875f"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-pilot-md
+    file: skills/proposal-engine/templates/pilot.md
+    heading: "templates/pilot.md"
+    text_sha: "88e73e87887d"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-retainer-md
+    file: skills/proposal-engine/templates/retainer.md
+    heading: "templates/retainer.md"
+    text_sha: "5ed9f9e60d8f"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-rfp-md
+    file: skills/proposal-engine/templates/rfp.md
+    heading: "templates/rfp.md"
+    text_sha: "54b4866f5bac"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-services-md
+    file: skills/proposal-engine/templates/services.md
+    heading: "templates/services.md"
+    text_sha: "1aee554ee882"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: proposal-engine.templates-sponsorship-md
+    file: skills/proposal-engine/templates/sponsorship.md
+    heading: "templates/sponsorship.md"
+    text_sha: "443ba78c1bac"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4739,6 +4889,66 @@ skill_sections:
     file: skills/strategy-decks/SKILL.md
     heading: "Select the exhibit workflow"
     text_sha: "b077bd6338f3"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.upstream-md
+    file: skills/strategy-decks/UPSTREAM.md
+    heading: "UPSTREAM.md"
+    text_sha: "868221b7a66d"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.agents-openai-yaml
+    file: skills/strategy-decks/agents/openai.yaml
+    heading: "agents/openai.yaml"
+    text_sha: "0a8aaa42c6ad"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.references-production-md
+    file: skills/strategy-decks/references/production.md
+    heading: "references/production.md"
+    text_sha: "b4493346e923"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.requirements-txt
+    file: skills/strategy-decks/requirements.txt
+    heading: "requirements.txt"
+    text_sha: "e99296290785"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.scripts-deck-py
+    file: skills/strategy-decks/scripts/deck.py
+    heading: "scripts/deck.py"
+    text_sha: "554882dcb0f2"
+    first_seen: "2026-12-28"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-28-proposal-engine.md"
+      sha256: "90B4148025C01E85F32B6BBEA732D72B24BAEFFB2F6935D20BF59FDFEE009A7D"
+    status: live
+  - id: strategy-decks.scripts-renderer-files-json
+    file: skills/strategy-decks/scripts/renderer-files.json
+    heading: "scripts/renderer-files.json"
+    text_sha: "23acf7e9ccf9"
     first_seen: "2026-12-28"
     source:
       kind: proposal
