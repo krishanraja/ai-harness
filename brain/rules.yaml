@@ -4655,7 +4655,7 @@ skill_sections:
   - id: proposal-engine.references-production-md
     file: skills/proposal-engine/references/production.md
     heading: "references/production.md"
-    text_sha: "9e34921d0c0e"
+    text_sha: "6f3ad14fb76e"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4675,7 +4675,7 @@ skill_sections:
   - id: proposal-engine.scripts-pack-py
     file: skills/proposal-engine/scripts/pack.py
     heading: "scripts/pack.py"
-    text_sha: "8779c51d53b1"
+    text_sha: "3a8cb7bd275f"
     first_seen: "2026-12-28"
     source:
       kind: proposal
@@ -4952,7 +4952,7 @@ skill_sections:
   - id: strategy-decks.scripts-deck-py
     file: skills/strategy-decks/scripts/deck.py
     heading: "scripts/deck.py"
-    text_sha: "5167f70cd93f"
+    text_sha: "c1ff8f75a84e"
     first_seen: "2026-12-28"
     source:
       kind: proposal

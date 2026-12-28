@@ -53,15 +53,21 @@ def document(b, path, short=False):
         doc.add_paragraph(s["implication"])
         if s["gaps"] or not s["refs"]:
             doc.add_paragraph(
-                "Outstanding • " + ", ".join(s["gaps"] or ["Evidence needed"])
+                b["labels"]["outstanding"]
+                + " • "
+                + ", ".join(s["gaps"] or [b["labels"]["missing"]])
             )
     if not short and b["options"]:
         doc.add_page_break()
-    doc.add_heading("Proposed investment", 1)
+    doc.add_heading(b["labels"]["fees"], 1)
     terms = {rows[o["price"]]["text"] for o in b["options"]}
     for option in b["options"]:
         price = rows[option["price"]]
-        suffix = "   /   Recommended" if option["label"] == b.get("recommended") else ""
+        suffix = (
+            "   /   " + b["labels"]["recommendation"]
+            if option["label"] == b.get("recommended")
+            else ""
+        )
         doc.add_heading(option["label"] + "   /   " + deck.amount(b, price) + suffix, 2)
         doc.add_paragraph(rows[option["scope"]]["text"])
         if len(terms) > 1:
@@ -69,13 +75,13 @@ def document(b, path, short=False):
     if len(terms) == 1:
         doc.add_paragraph(next(iter(terms)))
     if not b["options"]:
-        doc.add_paragraph("Terms outstanding. No price has been agreed.")
-    doc.add_heading("Next step", 1)
+        doc.add_paragraph(b["labels"]["noQuote"])
+    doc.add_heading(b["labels"]["next"], 1)
     doc.add_paragraph(b["next"])
     doc.save(path)
 
 
-def build(brief, strategist, repo, out, office, email=None):
+def build(brief, strategist, repo, out, office, labels, email=None):
     if out.exists():
         raise FileExistsError("Choose a fresh private output directory")
     command = [
@@ -88,6 +94,22 @@ def build(brief, strategist, repo, out, office, email=None):
     ]
     result = json.loads(subprocess.check_output(command, cwd=strategist, text=True))
     b = result["outward"]
+    supplied = json.loads(labels.read_text(encoding="utf-8"))
+    keys = set(
+        "example draft review missing gap outstanding fees recommendation noQuote noQuoteShort next schedule scope".split()
+    )
+    if (
+        not isinstance(supplied, dict)
+        or set(supplied) != keys
+        or not all(
+            isinstance(v, str) and v.strip() and len(v) <= 140 and "\n" not in v
+            for v in supplied.values()
+        )
+    ):
+        raise ValueError("Expected complete writer-supplied label set")
+    if b["mode"] not in supplied[b["mode"]].lower():
+        raise ValueError("Writer must identify the review mode")
+    b["labels"] = supplied
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as tmp:
         root = Path(tmp).resolve()
@@ -149,4 +171,5 @@ if __name__ == "__main__":
         type=Path,
         help="Optional writer-supplied UTF-8 draft, copied privately without edits",
     )
+    p.add_argument("--labels", type=Path, required=True)
     build(**vars(p.parse_args()))

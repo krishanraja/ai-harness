@@ -102,6 +102,11 @@ if __name__ == "__main__":
         assert not (ROOT / "examples").exists()
         for path in fixtures:
             out = Path(tmp) / path.stem
+            labels = Path(tmp) / "labels.json"
+            wording = json.loads((path.parents[1] / "pack-labels.json").read_text())
+            wording["fees"] = "Budget for review"
+            labels.write_text(json.dumps(wording))
+
             subprocess.run(
                 [
                     sys.executable,
@@ -111,11 +116,21 @@ if __name__ == "__main__":
                     strategist,
                     repo,
                     out,
+                    "--labels",
+                    labels,
                     *(["--email", email] if path.stem != "mindmake" else []),
                 ],
                 check=True,
             )
             check(out, json.loads(path.read_text()))
+            assert wording["fees"] in [
+                p.text for p in Document(out / "review/proposal.docx").paragraphs
+            ]
+            if path.stem != "mindmake":
+                assert any(
+                    wording["fees"] in page.extract_text()
+                    for page in PdfReader(out / "review/presentation.pdf").pages
+                )
             copy = out / "private/email.txt"
             if path.stem == "mindmake":
                 assert not copy.exists()

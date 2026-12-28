@@ -40,11 +40,7 @@ def load_renderer(repo, root):
 
 
 def label(b):
-    return {
-        "example": "Fictional example  /  Illustrative terms",
-        "draft": "Working draft  /  Unresolved terms",
-        "review": "For review",
-    }[b["mode"]]
+    return b["labels"][b["mode"]]
 
 
 def amount(b, e):
@@ -88,7 +84,10 @@ def proposal(b):
         ]
         if s["gaps"] or not columns:
             columns.append(
-                dict(header="Open question", detail=s["gaps"] or ["Evidence needed"])
+                dict(
+                    header=b["labels"]["gap"],
+                    detail=s["gaps"] or [b["labels"]["missing"]],
+                )
             )
         if len(columns) > 4:
             raise ValueError("Split crowded sections before rendering")
@@ -126,7 +125,7 @@ def proposal(b):
                 dict(
                     id=p["id"],
                     kind="user_provided",
-                    name="Commercial schedule",
+                    name=b["labels"]["schedule"],
                     accessed=p["date"],
                 )
             )
@@ -136,7 +135,7 @@ def proposal(b):
                 role="content",
                 status="filled",
                 lead_message={"text": b["decision"]},
-                unit_line="Proposed investment, " + b["currency"],
+                unit_line=b["labels"]["fees"] + ", " + b["currency"],
                 footnotes=[label(b)],
                 so_what=b["next"],
                 body=dict(
@@ -157,7 +156,7 @@ def proposal(b):
                     variant="takeaway_sidebar",
                     sidebar=dict(
                         kind="bullets",
-                        header="Included scope",
+                        header=b["labels"]["scope"],
                         bullets=[
                             "**" + o["label"] + "**  " + rows[o["scope"]]["text"]
                             for o in b["options"]
@@ -167,7 +166,7 @@ def proposal(b):
             )
         )
     else:
-        slides[-1]["footnotes"].append("Terms outstanding. " + b["next"])
+        slides[-1]["footnotes"].append(b["labels"]["noQuoteShort"] + " " + b["next"])
     return dict(
         meta=dict(
             title=b["title"],
