@@ -1,3 +1,0 @@
-Status: The operating contract now says that every finished pull request in every repository Krish owns merges itself, the projects off the map included, and that no session asks him to merge one. A pull request whose merge would itself publish a post, send a message or spend money is still his decision. internal-auditor's merger carries out the wider reach, and starts when this text is on main. The weekly summary for Krish no longer asks him about a pull request unless the label `keep` holds it.
-Next: Read the log of the first hourly run of internal-auditor's merger after this text is on main, and check that it visits the projects off the map. internal-auditor's change is merged before this one.
-North Star check (2026-12-28): holds.
