@@ -312,6 +312,7 @@ stores:
   # all five were in use, so they are under reference with `reopened_at`. Retire
   # a table only on its newest row and on a search of the code that could use it.
 
+  # -------------------------------------------------------------- reference
   - id: memory
     where: supabase
     disposition: reference
@@ -319,7 +320,6 @@ stores:
     last_write: 2026-04-15
     action: Five LinkedIn post hooks. Misnamed. Content state, not memory.
 
-  # -------------------------------------------------------------- reference
   - id: feedback_queue
     where: supabase
     disposition: reference
@@ -334,10 +334,17 @@ stores:
     written_by: control-center, when he rejects an idea, a target or a draft
     turns_into: Corrections to how ideas and targets are chosen.
     stuck_when: A rejection is older than 14 days and not marked as consumed.
-    earlier_retirement: >
-      Closed 2026-12-28. This row said `retire`, because no file here named the table
-      and its last row was from 2026-07-02. Rows were written again from
-      2026-09-11 to 2026-12-06.
+    last_write_when_retired: 2026-07-02
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The 389 rows are kept; only the disposition is retired.
+    action_when_retired: >
+      Dead ten weeks. The likeliest cause is now known: the Vera Feedback
+      Aggregation workflow has been failing silently since 30 August, and
+      whatever stopped it in July was never noticed either.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Rows were written again from 2026-09-11 to 2026-12-06, and Control
+      Center writes and reads the table. The evidence above searched this
+      repository only.
     action: >
       Stuck on 2026-12-28. None of the rejections written since September is
       marked as consumed, and the workflow that consumed them, Vera Feedback
@@ -356,10 +363,12 @@ stores:
     holds: Proposed changes to a skill, waiting for his answer.
     read_by: control-center
     written_by: nothing yet; no row has ever existed
-    earlier_retirement: >
-      Closed 2026-12-28. This row said `retire`, because the table was built and never
-      used. It is still empty, but Control Center's list of what waits for him
-      reads it, so it is not dead.
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Zero rows have ever existed either, so nothing can reference a row.
+    action_when_retired: Built, never used once.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Still empty, but Control Center's list of what waits for him reads it. The
+      evidence above searched this repository only.
     action: >
       Reference by id. Empty is its normal state until something proposes a skill
       change through it.
@@ -377,10 +386,13 @@ stores:
     read_by: no reader was found in control-center
     written_by: control-center
     stuck_when: Rows are written and nothing reads them.
-    earlier_retirement: >
-      Closed 2026-12-28. This row said `retire`, because its last row was from
-      2026-05-04 and the paths it pointed at no longer exist. That still holds
-      for the old rows. New ones were written up to 2026-12-28.
+    last_write_when_retired: 2026-05-04
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository. One reference exists, in state/fleet.yaml, and it is the surface_contracts row added in this same change that records the n8n agents writing to a dead table. No code path reads it. Its recommended_target paths point at a filesystem that no longer exists, so no live reference is even resolvable.
+    action_when_retired: All needs_review, zero efficacy checks, targets point at a filesystem that no longer exists.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. Rows were written up to 2026-12-28 by Control Center. The evidence above
+      searched this repository only. It still holds for the old rows.
     action: >
       Rows go in and no reader was found. Find out in control-center whether
       anything should read them, or stop writing them.
@@ -396,11 +408,16 @@ stores:
     holds: One row for each judge in a run, with its score, its verdict and the one fix it asks for.
     read_by: control-center
     written_by: the panel that judges content ideas; which repository runs it was not traced
-    earlier_retirement: >
-      Closed 2026-12-28. This row said `retire` from 2026-09-09, when the table
-      held 2 rows. The evidence was a grep on 2026-09-09 across every md, mjs,
-      yaml, yml and ps1 file in this repository, with zero references. New rows began on 2026-09-24 and came every day from 14 to
-      28 December 2026, so the table is live and only the old rows are history.
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. Retired as a store, not as evidence: the two rows are kept and are worth reading before the new panel is trusted.
+    action_when_retired: >
+      A judge concept existed here before this one and ran twice. Read the two
+      rows before trusting the new panel, because whatever stopped that one is
+      the most likely thing to stop this one.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. New rows began on 2026-09-24 and came every day from 14 to 28 December
+      2026. The evidence above searched this repository only. It still holds for
+      the two old rows.
     action: >
       Reference by id and never copy it. The two old rows are from a judge that ran
       twice and stopped; read them before trusting a new panel here.
@@ -416,10 +433,13 @@ stores:
     holds: One row for each run of the panel on one content idea, with how far the judges disagreed.
     read_by: control-center
     written_by: the panel that judges content ideas; which repository runs it was not traced
-    earlier_retirement: >
-      Closed 2026-12-28. This row said `retire` from 2026-09-09, when the table
-      held 1 row. The evidence was the same grep, with zero references. New rows began on 2026-09-24 and came every day from 14 to
-      28 December 2026, so the table is live and only the old row is history.
+    retirement_evidence: >
+      Verified 2026-09-09 by grep across every md, mjs, yaml, yml and ps1 file in this repository: zero references. The single row is kept.
+    action_when_retired: See judge_verdicts. One run, then nothing.
+    retirement_closed: >
+      Closed by reopened_at, so disposition above is the current one. New rows began on 2026-09-24 and came every day from 14 to 28 December
+      2026. The evidence above searched this repository only. It still holds for
+      the one old row.
     action: >
       Reference by id and never copy it. The one old row belongs to the judge above.
 

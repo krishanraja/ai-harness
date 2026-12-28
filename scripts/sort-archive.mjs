@@ -5,8 +5,7 @@
  * krishanraja/claude-archive keeps whole Claude Code and Codex transcripts from
  * Krish's computer. The weekly count of unrecorded corrections covers cloud
  * sessions only (docs/harness/session-sample.md, Limits), so nothing looked at
- * these. This reads them on the same terms (contract/closing-the-loops.md,
- * section 3): work sessions only, nothing it cannot place.
+ * these. What it may read is decided in lib/session-scope.mjs alone.
  *
  *   node scripts/sort-archive.mjs --archive <claude-archive checkout> --since YYYY-MM-DD --out <file> [--json]
  *

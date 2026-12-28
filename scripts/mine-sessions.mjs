@@ -902,8 +902,8 @@ if (isMain) {
         progress.observe(f, lines, cursor)
         const baseline = from > 0 && !cursor[prefixes]?.[f]
         if (lines.length === from && !baseline) continue
-        // Work sessions only (contract/closing-the-loops.md, section 3): a private project is never read, and
-        // neither is a folder that cannot be placed. Its lines still count as passed, so they are never read later.
+        // What may be read is decided in lib/session-scope.mjs alone. The cursor passes the lines it leaves out, and
+        // nothing is lost by that: the private archive keeps every transcript, and sort-archive.mjs reads it by date.
         const read = workTurns((source === 'codex' ? parseCodex : parseClaudeCode)(lines, { strict: true }), registry)
         const parsed = read.turns
         for (const [why, n] of Object.entries(read.dropped)) leftOut[why] = (leftOut[why] || 0) + n

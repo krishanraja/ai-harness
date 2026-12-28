@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * What the harness may learn from a transcript: work sessions only, never a
- * private project, never a folder it cannot place, never a prompt a tool wrote.
- * Held for the session miner on his PC and for the sorter of the archive.
+ * Holds lib/session-scope.mjs, for the session miner on his PC and for the
+ * sorter of the archive.
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
