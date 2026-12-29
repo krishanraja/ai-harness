@@ -1,6 +1,10 @@
 # A reusable design handoff
 
-Krish requested implementation of a 15–20 reference pilot and a standard DESIGN.md output across engines. This change stages that scope. No release, activation or global taste preference follows from the request.
+Krish, 2026-12-29: “Let’s go ahead and implement this across my engines as you’ve recommended, starting with the 15–20 reference pilot and making DESIGN.md a standard output of my design engine.” He then requested the main merge and rollout.
+
+## Which part of the North Star it moves
+
+The target is fewer repeated corrections per week. Check the next real delivery against the approval already given. Record whether a second surface required the same correction, and keep the result unknown until the recipient has seen it.
 
 The 18 observations target complementary tasks in finance, developer tools, commerce, media, editorial and collaboration. Source is VoltAgent/awesome-design-md under MIT. The index records the commit, paths and source digests. Only curated descriptions and suggested checks ship. No executable dependencies, assets or upstream prompts are imported. Recheck paths, licence, digests and fit on refresh. The existing vendor corpus stays separate.
 

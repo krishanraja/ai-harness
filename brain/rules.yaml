@@ -1351,7 +1351,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: collision-rules.design-intelligence-search-is
     file: contract/skill-routing-contract.md
@@ -2035,7 +2035,7 @@ contract_rules:
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
 
-# 316 chapters across the installed skills.
+# 323 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -2236,12 +2236,12 @@ skill_sections:
   - id: build-apps-with-krish.project-design-md
     file: skills/build-apps-with-krish/SKILL.md
     heading: "Project DESIGN.md"
-    text_sha: "c6cbcc64b2f4"
+    text_sha: "1d7f0e189314"
     first_seen: "2026-12-29"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: build-apps-with-krish.role-and-chain
     file: skills/build-apps-with-krish/SKILL.md
@@ -2671,7 +2671,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: ctrl-capture.read-the-applicable-reference
     file: skills/ctrl-capture/SKILL.md
@@ -2863,7 +2863,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: ctrl-compile.read-only-what-the
     file: skills/ctrl-compile/SKILL.md
@@ -3133,7 +3133,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     history:
       - text_sha: "ad0fa7332951"
         valid_until: "2026-12-29"
@@ -3149,7 +3149,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     history:
       - text_sha: "6ee0310e5944"
         valid_until: "2026-12-29"
@@ -3183,6 +3183,56 @@ skill_sections:
     source:
       kind: founding
       ref: "a3d2f3706a87"
+    status: live
+  - id: design-intelligence-search.references-pilot-json
+    file: skills/design-intelligence-search/references/pilot.json
+    heading: "references/pilot.json"
+    text_sha: "0f47108240f6"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
+    status: live
+  - id: design-intelligence-search.references-query-contract-md
+    file: skills/design-intelligence-search/references/query-contract.md
+    heading: "references/query-contract.md"
+    text_sha: "015b606a91a0"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
+    status: live
+  - id: design-intelligence-search.references-pilot-license-txt
+    file: skills/design-intelligence-search/references/pilot-license.txt
+    heading: "references/pilot-license.txt"
+    text_sha: "399bb75c3542"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
+    status: live
+  - id: design-intelligence-search.scripts-pilot-py
+    file: skills/design-intelligence-search/scripts/pilot.py
+    heading: "scripts/pilot.py"
+    text_sha: "92188b1d73d7"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
+    status: live
+  - id: design-intelligence-search.scripts-tests-test-pilot
+    file: skills/design-intelligence-search/scripts/tests/test_pilot.py
+    heading: "scripts/tests/test_pilot.py"
+    text_sha: "1bafd865a3ac"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: evidence-research.preconditions
     file: skills/evidence-research/SKILL.md
@@ -3539,7 +3589,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: krish-build.build-task-contract
     file: skills/krish-build/SKILL.md
@@ -3668,7 +3718,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: krish-content-marketer.role-and-standard
     file: skills/krish-content-marketer/SKILL.md
@@ -3766,7 +3816,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: krish-design.design-task-contract
     file: skills/krish-design/SKILL.md
@@ -3807,12 +3857,12 @@ skill_sections:
   - id: krish-design.1-interaction-as-sequencing
     file: skills/krish-design/SKILL.md
     heading: "1. Interaction as sequencing (the weapon)"
-    text_sha: "44c56b5c2880"
+    text_sha: "6d0b4f0a7859"
     first_seen: "2026-09-07"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     history:
       - text_sha: "78e9b25ede95"
         valid_until: "2026-10-26"
@@ -3957,6 +4007,26 @@ skill_sections:
     source:
       kind: founding
       ref: "a3d2f3706a87"
+    status: live
+  - id: krish-design.references-design-output-md
+    file: skills/krish-design/references/design-output.md
+    heading: "references/design-output.md"
+    text_sha: "3dd1584ae52e"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
+    status: live
+  - id: krish-design.scripts-design-doc-py
+    file: skills/krish-design/scripts/design_doc.py
+    heading: "scripts/design_doc.py"
+    text_sha: "e8172fa7d020"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: krish-principles.application-contract
     file: skills/krish-principles/SKILL.md
@@ -4996,7 +5066,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: strategy-decks.select-the-exhibit-workflow
     file: skills/strategy-decks/SKILL.md
@@ -5580,7 +5650,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: ux-testing-agent.role-and-authority
     file: skills/ux-testing-agent/SKILL.md
@@ -5712,7 +5782,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: verification-loop.inputs-from-strategy
     file: skills/verification-loop/SKILL.md
@@ -5801,7 +5871,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-design-pilot.md"
-      sha256: "85D63856C4D855DFCDAD2A73C880A9D3FB5B8C8DBF3156A940F2025ECD59D001"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     status: live
   - id: video-engine.trigger-contract
     file: skills/video-engine/SKILL.md

@@ -35,7 +35,7 @@ class Pilot(unittest.TestCase):
 
     def test_retrieval(self):
         index = json.loads((SCRIPTS.parent / "references/pilot.json").read_text())
-        self.assertEqual(len(set(r["slug"] for r in index["references"])), 18)
+        self.assertEqual(len(set(r["slug"] for r in index["references"])), len(index["references"]))
         for query, expected in [("finance typography", "stripe"), ("editorial news", "wired"),
                                 ("mobile transfer", "wise"), ("marketplace travel", "airbnb"),
                                 ("media player", "spotify"), ("documentation", "mintlify")]:

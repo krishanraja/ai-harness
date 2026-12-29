@@ -9,7 +9,7 @@ Run the collaboration that carries an app from unclear product intent to a verif
 
 ## Project DESIGN.md
 
-At intake reconcile the existing file with the delivery profile. At each material lock collect the updated DESIGN.md from krish-design and pass its path, scope and revision to build and QA. Keep the profile and approval record authoritative. Resolve conflicting rules before affected work.
+At intake reconcile the existing file with the delivery profile. At each material lock collect the updated DESIGN.md from krish-design and pass its path, scope and revision to build and QA. The original rendered approval governs design scope and supersedes conflicting summaries. The profile tracks delivery only. krish-design alone maintains the derived file. Never seek a second approval to record the same decision. Resolve conflicting rules before affected work.
 
 ## Role and chain
 
