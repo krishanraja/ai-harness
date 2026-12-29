@@ -5,6 +5,7 @@ param(
     [int]$CanaryTimeoutSeconds = 180,
     [ValidatePattern('^[0-9]{8}T[0-9]{6}Z$')]
     [string]$ResumeVerificationFrom,
+    [switch]$RetryFailedClaude,
     [switch]$RegisterScheduledTask,
     [switch]$CanaryOnly,
     [switch]$SkipCanaries,
@@ -1444,7 +1445,7 @@ function Invoke-ClaudeCanary {
 
 # Reuse only a completed Claude submission from the specified interrupted
 # run. The normal recorder still evaluates all cases, including failures.
-function Read-InterruptedClaudeReport($Path, $ReleaseId, $Asker, $SourceId, [string]$Destination) {
+function Read-InterruptedClaudeReport($Path, $ReleaseId, $Asker, $SourceId, [string]$Destination, [switch]$ReturnVerdict) {
     $refusal = 'Saved Claude submission is incomplete or differs from this release. Keep the original and check --verify-interrupted before recovery.'
     try {
         $fingerprint = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
@@ -1461,6 +1462,7 @@ function Read-InterruptedClaudeReport($Path, $ReleaseId, $Asker, $SourceId, [str
             (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -cne $fingerprint -or
             $check.Text -notmatch "(?m)^CANARY_VERIFIED $fingerprint $($report.manifest_sha256) (failed|partial|passed)\s*$" -or
             ($check.ExitCode -eq 1) -ne ($Matches[1] -eq 'failed')) { throw $refusal }
+        if ($ReturnVerdict) { return $Matches[1] }
         if ($Destination) {
             # Re-encoding parsed dates can drop fractional zeros and change the
             # digest. Only a byte-for-byte copy can reuse the original receipt.
@@ -1558,7 +1560,7 @@ function Invoke-SurfaceCanaries {
     }
 
     $submittedPath = Join-Path $RunDirectory "canary-submission-$($Surface.Id).json"
-    if ($ResumeVerificationFrom -and $Surface.Id -ceq 'claude-code-user') {
+    if ($ResumeVerificationFrom -and $Surface.Id -ceq 'claude-code-user' -and -not $retrySavedClaude) {
         $report = Read-InterruptedClaudeReport $savedSubmission $ReleaseId $Asker $ResumeVerificationFrom -Destination $submittedPath
         Write-Host "Revalidating saved Claude submission from $ResumeVerificationFrom"
     }
@@ -1713,6 +1715,8 @@ The installer applied only clean plans. Unknown drift, canary failures, and manu
     return ($pr.Text | ConvertFrom-Json).html_url
 }
 
+if ($RetryFailedClaude -and -not $ResumeVerificationFrom) { throw 'Retry requires an interrupted verification.' }
+$retrySavedClaude = $false
 if ($RegisterScheduledTask) {
     Register-HarnessScheduledTask | ConvertTo-Json -Depth 4
     return
@@ -2136,7 +2140,11 @@ try {
         if ((Get-FileHash -LiteralPath $priorManifest -Algorithm SHA256).Hash -cne $runRecord.manifest_sha256) {
             throw 'Interrupted verification used a different release manifest.'
         }
-        $null = Read-InterruptedClaudeReport $savedSubmission $releaseId $runAsker $ResumeVerificationFrom
+        $savedVerdict = Read-InterruptedClaudeReport $savedSubmission $releaseId $runAsker $ResumeVerificationFrom -ReturnVerdict
+        $retrySavedClaude = $RetryFailedClaude -and $savedVerdict -ceq 'failed'
+        $runRecord.saved_claude_verdict = $savedVerdict
+        $runRecord.retested_claude = $retrySavedClaude
+        if ($retrySavedClaude) { Write-Host 'Saved Claude verification failed. Preserving it and collecting fresh evidence.' }
     }
     elseif ($allCurrent -and -not $CanaryOnly) {
         $noopSurfaces = New-Object System.Collections.Generic.List[object]
