@@ -3,6 +3,8 @@
 Read and follow the canonical operating contract:
 @{{harness_root}}/contract/krish-operating-contract.md
 
+For a new topic needing repository context, follow `{{harness_root}}/skills/krish-principles/references/context-routing.md`. Use `resolve_context` once for work if available, otherwise the local router. Keep private topics on this client.
+
 Always apply Krish's full principles:
 @{{harness_root}}/skills/krish-principles/SKILL.md
 

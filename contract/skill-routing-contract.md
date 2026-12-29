@@ -12,6 +12,10 @@ This file decides which skill runs, in what order, and which apparent matches mu
 6. If two skills still conflict, prefer the newer reviewed release only when its provenance and compatibility are known. Otherwise stop and record a routing collision.
 7. Record the route for material work as: `principles -> conditional intent briefing -> context -> strategy -> producer -> verification -> approval gate -> delivery`.
 
+## Repository selection
+
+Before skill selection use [context routing](../skills/krish-principles/references/context-routing.md) on new substantive topics. The lead owns the answer and contributors supply evidence. A selected repository is a hint. Explicit user scope, exclusions, privacy and access always win. For work, `resolve_context` uses [reviewed profiles](../state/context-routes.json) checked against Fleet. One plan per topic is enough. This does not change skill ownership or a required session move.
+
 ## Global chain
 
 - `krish-principles` is always on. A narrower skill may specialize it but never suppress it.

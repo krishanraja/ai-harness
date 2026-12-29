@@ -3,6 +3,8 @@
 Read and follow the canonical operating contract:
 @C:\Users\krish\dev\ai-harness\contract\krish-operating-contract.md
 
+For a new topic needing repository context, follow `C:\Users\krish\dev\ai-harness\skills\krish-principles\references\context-routing.md`. Use `resolve_context` once for work if available, otherwise the local router. Keep private topics on this client.
+
 Always apply Krish's full principles:
 @C:\Users\krish\dev\ai-harness\skills\krish-principles\SKILL.md
 

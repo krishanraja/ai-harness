@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "ai-harness",
+      "intent": "assistant_rules",
+      "names": ["ai harness", "my harness", "my ai setup", "skill router", "my ai instructions", "harness maintainer", "agent instructions"],
+      "cues": ["keep correcting", "correct claude", "correct codex", "repeat myself", "same correction", "skill routing", "wrong skill", "wrong repository", "codex instructions", "claude instructions", "codex behaviour", "claude behaviour", "agent rules", "behave across clients", "which skill", "agents md", "client parity", "skills installed", "misrouting", "my AI tools", "personalised skills", "ignored my instructions", "make this a rule", "remember this rule"],
+      "avoid": ["safety harness", "dog harness", "test harness", "harness the power", "driving skills"],
+      "examples": ["Why do I have to repeat myself to Claude?", "What rules does Codex start with?", "Which instructions do all my assistants share?", "Why did it use the wrong skill?", "Can my agents learn a correction once?"],
+      "support": ["control-center"],
+      "subject": null
+    },
+    {
+      "id": "control-center",
+      "intent": "work_status",
+      "names": ["control center", "control centre", "mindmake os", "my dashboard", "fleet dashboard", "my command centre"],
+      "cues": ["waiting on me", "waiting for me", "my priorities", "what needs my attention", "where are we", "project status", "what is blocked", "what is open", "what did my agents", "what did my assistants", "what should i do today", "what needs my approval", "what is on my plate", "my time going", "too much time on", "north star numbers", "how are we doing", "what did i miss", "what happened overnight", "urgent today", "work history", "last session", "my action list", "automate this", "automate that", "set up an automation", "needs a decision", "what is due", "how is it performing", "performance dashboard", "daily briefing", "work context"],
+      "avoid": ["traffic control", "game controller", "my health", "control group"],
+      "examples": ["What needs my attention today?", "Where am I spending too much time?", "What is waiting on me across the company?", "Could we automate this?", "What did the other assistants finish yesterday?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "fleet",
+      "intent": "capability_lookup",
+      "names": ["the fleet", "our fleet", "my fleet", "fleet registry", "fleet yaml", "repository map"],
+      "cues": ["across my projects", "all my projects", "everything i have built", "everything i ve built", "everything we have built", "all my repositories", "all my repos", "across my repos", "my engines", "what can we reuse", "already built", "already have something", "what can my agents do", "which repository", "which repo", "map our systems", "existing capabilities", "what already exists", "who owns this", "what systems do i have"],
+      "avoid": ["fleet street", "fleet of cars", "vehicle fleet", "fishing fleet", "fleet of ships"],
+      "examples": ["Have I already built something for this?", "Which repository handles this?", "What can my agents do together?", "Where do we have overlapping capabilities?", "What do I already have that I can reuse?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "strategist",
+      "intent": "commercial_strategy",
+      "names": ["strategist", "revenue engine", "commercial strategy", "revenue strategy", "chief revenue officer"],
+      "cues": ["positioning", "value proposition", "commercially viable", "go to market", "test demand", "pricing strategy", "my business", "business idea", "business model", "route to market", "sales strategy", "price point", "price this", "raise our prices", "what to charge", "should i charge", "should we charge", "offer to test", "increase revenue", "more revenue", "make money from", "monetise", "monetize", "first customers", "product market fit", "worth building", "worth pursuing", "qualify this idea", "validate this idea", "test this idea", "next bet", "which product", "should i launch", "exit strategy", "acquisition offer", "win deals", "close deals", "our offer", "revenue is flat", "stalled revenue", "revenue target", "business development", "worth launching", "what is my business worth", "mvp"],
+      "avoid": ["selling sunset", "sell by date", "best selling book", "selling point of a novel", "historical strategist"],
+      "examples": ["What should I be building next?", "Is this actually a good business idea?", "How much should we charge for this?", "What would someone pay for my company?", "How can we get the first paying customer?"],
+      "support": ["control-center"],
+      "subject": null
+    },
+    {
+      "id": "divergence-engine",
+      "intent": "alternatives",
+      "names": ["divergence engine", "divergent thinker", "divergent thinking", "divergent engine"],
+      "cues": ["think differently", "different angles", "other angles", "less obvious", "contrarian", "break the pattern", "outside the box", "too predictable", "too similar", "challenge my assumptions", "challenge my thinking", "another way to think", "play devil s advocate", "opposite approach", "alternative ideas", "original ideas", "surprise me", "sameness", "fresh perspective", "obvious ideas", "unconventional", "wild ideas"],
+      "avoid": ["divergent series", "numerical divergence", "divergent film"],
+      "examples": ["What is the least obvious way to do this?", "Give me three completely different angles.", "What assumptions would you challenge?", "Is this idea too similar to everything else?", "What would the opposite approach look like?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "internal-auditor",
+      "intent": "repository_repair",
+      "names": ["internal auditor", "fix queue", "repo auditor", "internal audit"],
+      "cues": ["red checks", "failing checks", "failing ci", "ci is failing", "broken builds", "stuck pull requests", "stale prs", "merge queue", "pending merges", "why did ci", "green prs", "auto merge", "unmerged", "pr backlog", "failed workflows", "repair queue", "blocked prs", "fleet health", "health of the fleet"],
+      "avoid": ["tax audit", "audited accounts", "accessibility audit", "merge cells"],
+      "examples": ["Which pull requests are stuck?", "Why is CI failing again?", "What is holding up our merges?", "Which checks went red overnight?", "What has the auditor repaired this week?"],
+      "support": ["control-center"],
+      "subject": null
+    },
+    {
+      "id": "humour-engine",
+      "intent": "humour",
+      "names": ["humour engine", "humor engine", "joke scorer", "comedy checker"],
+      "cues": ["funny", "funnier", "joke", "jokes", "punchline", "punch line", "comic timing", "humour", "humor", "make me laugh", "laugh out loud", "comedic", "does the gag land"],
+      "avoid": ["funny smell", "funny feeling", "funny colour", "funny noise", "funny taste"],
+      "examples": ["Does this joke land?", "Which punchline works better?", "Can we make this funnier?", "Where does the humour fall flat?", "Would an audience laugh at this bit?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "answers-engine",
+      "intent": "answer_visibility",
+      "names": ["answers engine", "aeo engine", "ai visibility", "answer engine optimisation"],
+      "cues": ["aeo", "answer engine optimization", "cite us", "citing us", "cites us", "mention us", "ai search", "ai citations", "recommends us", "recommend us", "visibility in chatgpt", "google ai overviews", "buyers ask ai", "chatgpt rank", "rank in chatgpt", "ai assistants say", "in ai answers", "cited pages", "say about us on chatgpt", "on chatgpt", "ai search visibility"],
+      "avoid": ["answer my question", "exam answers", "cite this paper"],
+      "examples": ["Do AI assistants mention us to buyers?", "Which pages does ChatGPT cite?", "Are we showing up in AI search?", "Who gets recommended instead of us?", "What do buyers see in AI answers?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "ai-observatory",
+      "intent": "ai_trends",
+      "names": ["ai observatory", "observatory", "ai trends", "ai radar"],
+      "cues": ["where ai is going", "future of ai", "happening in ai", "new in ai", "ai breakthroughs", "changes in ai", "ai developments", "latest models", "new models", "ai predictions", "ai forecasts", "model releases", "ai landscape", "model benchmarks", "technology trends", "where is ai", "ai news", "state of ai", "ai signals", "ai is heading"],
+      "avoid": ["weather forecast", "fashion trends", "my ai settings", "astronomical observatory"],
+      "examples": ["What is happening in AI that I should care about?", "Which recent model releases matter?", "What has changed in AI this week?", "How did our AI predictions do?", "Where is AI heading next year?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "filearchives",
+      "intent": "file_locations",
+      "names": ["filearchives", "file archives", "drive archive", "drive map"],
+      "cues": ["drive folders", "drive folder", "google drive", "drive link", "where is the folder", "folder id", "moved folder", "missing folder", "folder structure", "where did i save", "where did we save", "filing system", "organise my files", "organize my files", "file location"],
+      "avoid": ["drive sales", "drive growth", "hard drive failure", "car drive"],
+      "examples": ["Where did I put that Drive folder?", "What is the folder ID for this project?", "Can we organise my files?", "Which Drive link should I use?", "Where did we save the assets?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "software-qa",
+      "intent": "quality_check",
+      "names": ["software qa", "qa library", "component library", "ui library", "vividsites"],
+      "cues": ["qa this", "qa the", "test this app", "test the app", "accessibility audit", "layout broken", "broken layout", "mobile layout", "usability test", "visual regression", "design qa", "test on mobile", "ui components", "test this flow", "check the ux", "review the ux", "pixel perfect", "responsive layout", "browser testing", "check this page", "interface patterns", "quality assurance"],
+      "avoid": ["qa engineer salary", "question and answer", "blood test", "software licence"],
+      "examples": ["Can you QA this journey on mobile?", "Why does the layout break on a phone?", "Which existing UI components could we use?", "Check the accessibility of this form.", "Can you test the checkout flow?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "sendlinks",
+      "intent": "delivery_status",
+      "names": ["sendlinks", "send links service", "tracked link", "file sharing links"],
+      "cues": ["opened the link", "opened my link", "opened the file", "open the deck", "viewed the deck", "seen the proposal", "opened the deck", "opened the proposal", "link tracking", "trackable link", "tracked download", "did they open", "who opened", "file delivery", "delivery link", "recipient opened"],
+      "avoid": ["open the door", "open source", "open issues", "tracking stocks"],
+      "examples": ["Did they open the file I shared?", "Can I get a trackable link for this deck?", "Who opened the proposal?", "Has the recipient viewed the deck?", "When did they click my link?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "content-watcher",
+      "intent": "source_capture",
+      "names": ["content watcher", "video compression", "inspiration folder", "media watcher"],
+      "cues": ["transcribe", "transcript of", "screenshot into", "save this post", "capture this post", "save this reel", "read this link", "summarise this post", "summarize this post", "extract the text", "ingest this", "extract the audio", "turn this link", "this screenshot", "this recording", "download the media", "this reel", "analyse this clip", "watch this video"],
+      "avoid": ["watch the clock", "student transcript", "compress this folder"],
+      "examples": ["Can you get a transcript of this recording?", "Turn this link into a reading note.", "What does this screenshot say?", "Can you save this reel for later?", "Pull the text out of this post."],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "taste-engine",
+      "intent": "preferences",
+      "names": ["taste engine", "inspirationhouse", "my taste", "taste ledger"],
+      "cues": ["approved taste", "approved rules", "my preferences", "my design preferences", "design rules", "do i like", "my personal style", "my visual style", "my approved style", "my writing preferences", "my taste rules", "style preferences", "taste rules", "what have i approved", "remember my preference"],
+      "avoid": ["taste of food", "taste in food", "taste buds", "funny taste"],
+      "examples": ["What design decisions have I approved?", "What are my preferences for the hero?", "What do I like in a visual?", "Does this fit my taste?", "Which style rules apply to this brand?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "krish-clone",
+      "intent": "likeness_registry",
+      "names": ["krish clone", "voice clone", "voice registry", "avatar registry"],
+      "cues": ["clone my voice", "my cloned voice", "synthetic voice", "synthetic version of me", "ai version of me", "voice model", "my digital twin", "my avatar", "likeness", "my synthetic voice", "my voice id", "approved voices", "ai avatar"],
+      "avoid": ["git clone", "clone this repository", "writing voice", "tone of voice"],
+      "examples": ["Which voices have I approved?", "Which avatar is mine?", "Can I use my cloned voice here?", "Which likeness has approval?", "Which voice model represents me?"],
+      "support": ["taste-engine"],
+      "subject": null
+    },
+    {
+      "id": "content-engine",
+      "intent": "editorial_production",
+      "names": ["content engine", "editorial calendar", "content calendar", "publish board", "publication pipeline"],
+      "cues": ["write about", "post about", "publish next", "next article", "next post", "this week s content", "new piece", "what to publish", "find research", "research on file", "article ideas", "make a carousel", "turn this into a post", "newsletter ideas", "newsletter draft", "carousel", "captions", "draft a post", "linkedin post", "content ideas", "social posts", "content plan", "publication queue", "photocards", "editorial plan"],
+      "avoid": ["post office", "post code", "published accounts", "new piece of furniture"],
+      "examples": ["What should I write about this week?", "Can you turn this into a carousel?", "What do we have on file about this topic?", "What should I post tomorrow?", "Which pieces are ready to publish?"],
+      "support": ["content-watcher", "taste-engine", "ghostwriter"],
+      "subject": null
+    },
+    {
+      "id": "ghostwriter",
+      "intent": "first_person",
+      "names": ["ghostwriter", "ghost writer", "my book", "my memoir", "my keynote"],
+      "cues": ["in my voice", "as if i wrote", "sound like me", "my chapter", "my speech", "my talk", "draft my talk", "write my book", "first person", "chapter draft", "long form", "draft a speech", "opening of my talk", "write a keynote", "write my story", "book proposal", "my manuscript", "spoken script"],
+      "avoid": ["book a flight", "book a meeting", "voice clone", "clone my voice", "first person shooter"],
+      "examples": ["Does this sound like me?", "How should I open my keynote?", "Can we rewrite this chapter in my voice?", "Help me plan my book.", "What should I say in my talk?"],
+      "support": ["taste-engine"],
+      "subject": null
+    },
+    {
+      "id": "mindmake",
+      "intent": "company_site",
+      "names": ["mindmake", "mind make", "mind slash make", "mindmake co", "my consultancy", "the consultancy site"],
+      "cues": ["consultancy website", "company homepage", "our consultancy"],
+      "avoid": ["make up my mind", "mind map", "mind mapping", "do think do"],
+      "examples": ["Can you fix the Mindmake homepage?", "Where is the contact form on the consultancy site?", "How does the Mindmake site work?", "Can you update our company homepage?", "What does Mindmake look like on mobile?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "ctrl",
+      "intent": "product",
+      "names": ["ctrl", "ctrl pro", "ctrl app", "ctrl mindmake", "the brain app"],
+      "cues": ["ai brain app", "brain subscription", "upgrade to pro"],
+      "avoid": ["ctrl c", "ctrl v", "ctrl z", "ctrl f", "ctrl alt", "ctrl key", "keyboard shortcut", "ctrl capture", "ctrl intake", "ctrl build", "ctrl check", "ctrl compile"],
+      "examples": ["What does CTRL Pro include?", "Can we improve the CTRL onboarding?", "Which version of CTRL is live?", "Is the brain app working?", "Why is the CTRL Pro checkout broken?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "heartside",
+      "intent": "store",
+      "names": ["heartside", "heart side", "heartside io", "heartside shop", "heartside store"],
+      "cues": ["shop checkout", "store checkout", "shopify store", "shopify checkout"],
+      "avoid": ["heart rate", "heart health", "heart surgery"],
+      "examples": ["Is the Heartside shop working?", "Can we update the Heartside product page?", "Which items are in the Heartside store?", "Can you fix the shop checkout?", "What needs changing on Heartside?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "full-time",
+      "intent": "product",
+      "names": ["full time fm", "fulltime fm", "full time app", "full time product", "fulltime", "full time site", "full time website"],
+      "cues": ["full time match", "full time fixtures", "full time scores"],
+      "avoid": ["full time job", "work full time", "working full time", "full time role", "full time employee", "full time position", "full time staff", "full time work hours"],
+      "examples": ["What is on Full Time today?", "How does Full Time work?", "Does fulltime.fm load?", "What is broken on the Full Time app?", "What is the current state of Full Time?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "legibility",
+      "intent": "product",
+      "names": ["legibility io", "legibility app", "legibility site", "legibility product", "legibility platform", "legibility"],
+      "cues": ["legibility builders", "legibility onboarding", "legibility dashboard"],
+      "avoid": ["legibility of", "font legibility", "text legibility", "improve legibility", "check legibility", "typeface", "readability", "legibility and contrast", "colour contrast", "letter spacing"],
+      "examples": ["What does the Legibility dashboard show?", "Is Legibility working?", "Fix the Legibility sign up form.", "What is missing from Legibility onboarding?", "What changed on legibility.io?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "legibility-worker",
+      "intent": "worker",
+      "names": ["legibility worker", "legibility jobs", "legibility queue", "legibility background jobs", "legibility crawler"],
+      "cues": ["worker retries", "background jobs", "job queue", "stuck jobs", "worker timeout", "crawl queue", "worker logs", "worker failed", "retry queue", "background worker"],
+      "avoid": ["job applications", "job interview", "looking for work"],
+      "examples": ["Why are Legibility background jobs stuck?", "Check the Legibility worker logs.", "Are jobs retrying in Legibility?", "Which Legibility queue has failed?", "What is holding up the Legibility crawler?"],
+      "support": ["legibility"],
+      "subject": "legibility"
+    },
+    {
+      "id": "makeyourmindup",
+      "intent": "publication_site",
+      "names": ["make your mind up", "makeyourmindup", "mymu", "my mu", "my publication", "the publication site"],
+      "cues": ["newsletter website", "newsletter site", "publication homepage", "publication website", "substack homepage", "publication site"],
+      "avoid": ["make up your mind", "make up my mind", "never make your mind up"],
+      "examples": ["Where is the Make Your Mind Up archive?", "Can you fix the MYMU homepage?", "Is the publication website available?", "Which articles are on Make Your Mind Up?", "What is on my newsletter site?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "fractionl-pulse",
+      "intent": "product",
+      "names": ["fractionl pulse", "fractional pulse", "pulse app", "pulse product", "pulse fractionl", "pulse site", "pulse dashboard", "pulse homepage"],
+      "cues": ["pulse analytics", "pulse onboarding", "pulse users", "pulse subscription"],
+      "avoid": ["my pulse", "heart rate", "check a pulse", "pulse oximeter", "blood pressure", "pulse check"],
+      "examples": ["How is Fractionl Pulse doing?", "Can you change the Pulse homepage?", "What does the Pulse app show?", "Where is the Pulse dashboard?", "How does Pulse onboarding work?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "krishraja-site",
+      "intent": "personal_site",
+      "names": ["krishraja com", "krish raja site", "krishraja site", "my personal website", "my personal site", "my own website", "my speaking site"],
+      "cues": ["my website", "speaker enquiry", "my speaking page", "my biography page", "my speaker page", "personal homepage", "my contact page"],
+      "avoid": ["my personal finances", "my new product site", "my company website"],
+      "examples": ["Where do my speaking enquiries go?", "Can you update krishraja.com?", "What is on my personal website?", "Can you change my speaker page?", "Is the form on my personal site broken?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "claude-archive",
+      "intent": "historical_work",
+      "names": ["claude archive", "claude history", "claude transcripts", "previous claude sessions", "past claude sessions"],
+      "cues": ["earlier sessions", "previous sessions", "previous chat", "old conversation", "earlier chats", "what did we decide", "what did i tell claude", "last time we tried", "find the conversation", "last time we discussed", "previously tried", "which chat", "old chats", "past decisions", "search my chats"],
+      "avoid": ["new chat", "new session", "archive this folder", "browser history"],
+      "examples": ["What did we decide about this last month?", "Find the conversation where we discussed this.", "What did Claude try before?", "Search my previous sessions for that decision.", "Which chat contains the original proposal?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "dothinkdo",
+      "intent": "organisation",
+      "names": ["dothinkdo", "do think do", "dtd brain", "do think do brain", "dtd organisation"],
+      "cues": ["organisation brain", "organization brain", "organisation case study", "client brain", "brain in practice"],
+      "avoid": ["do not think", "to do list", "brain injury"],
+      "examples": ["What is working inside Do Think Do?", "Where is the client brain?", "How is the organisation brain used in practice?", "What can we learn from Dothinkdo?", "How did we set up the DTD brain?"],
+      "support": [],
+      "subject": null
+    },
+    {
+      "id": "dothinkdo-skills",
+      "intent": "organisation_skills",
+      "names": ["dothinkdo skills", "do think do skills", "dtd skills", "dtd skill library", "client skill library"],
+      "cues": ["skill library", "skill pattern", "skills", "skill templates", "skill bundle", "production skill"],
+      "avoid": ["sales skills", "interview skills", "communication skills"],
+      "examples": ["Which skills are live in Do Think Do?", "Show me the DTD skill library.", "What skill pattern is proven at Dothinkdo?", "Can we reuse the skills from Do Think Do?", "What is in the client skill library?"],
+      "support": ["dothinkdo"],
+      "subject": "dothinkdo"
+    },
+    {
+      "id": "growth-mindmake",
+      "intent": "acquisition",
+      "names": ["mindmake growth", "mindmake outreach", "mind make growth", "growth mind make", "consultancy pipeline"],
+      "cues": ["grow", "growth", "marketing", "acquisition", "campaigns", "conversion rate", "more customers", "signups", "sign ups", "acquire", "promotion", "attract", "promote", "audience", "customer acquisition", "distribution", "more meetings", "prospecting", "leads", "outreach", "more clients", "visibility", "new clients", "book meetings", "speaking opportunities", "new prospects", "partnerships", "pipeline", "pitches"],
+      "avoid": ["sell the company", "change the homepage", "website bug", "growth rate formula"],
+      "examples": ["How do I book more meetings for Mindmake?", "What is in the Mindmake pipeline?", "Who should Mindmake pitch next?", "Where do we find more clients for Mindmake?", "Which outreach worked for Mindmake?"],
+      "support": ["mindmake", "control-center"],
+      "subject": "mindmake"
+    },
+    {
+      "id": "growth-heartside",
+      "intent": "acquisition",
+      "names": ["heartside growth", "heartside marketing", "heart side growth", "shop marketing", "heartside acquisition"],
+      "cues": ["grow", "growth", "marketing", "acquisition", "campaigns", "conversion rate", "more customers", "signups", "sign ups", "acquire", "promotion", "attract", "promote", "audience", "customer acquisition", "distribution", "organic sales", "shop traffic", "more orders", "new buyers", "organic traffic", "cart abandonment", "sales growth", "increase sales", "organic reach"],
+      "avoid": ["sell the company", "change the homepage", "website bug", "growth rate formula"],
+      "examples": ["Where are Heartside buyers coming from?", "How can we get more Heartside orders?", "How do we drive organic sales for Heartside?", "What is working for Heartside growth?", "How can we grow shop traffic at Heartside?"],
+      "support": ["heartside", "control-center"],
+      "subject": "heartside"
+    },
+    {
+      "id": "growth-full-time",
+      "intent": "acquisition",
+      "names": ["full time growth", "fulltime growth", "full time marketing", "growth fulltime", "growth full time"],
+      "cues": ["grow", "growth", "marketing", "acquisition", "campaigns", "conversion rate", "more customers", "signups", "sign ups", "acquire", "promotion", "attract", "promote", "audience", "customer acquisition", "distribution", "fans", "more listeners", "new listeners", "fan base", "more signups", "more users", "reach fans"],
+      "avoid": ["sell the company", "change the homepage", "website bug", "growth rate formula"],
+      "examples": ["How can Full Time reach more fans?", "How do we grow Full Time?", "How do I get more users for Full Time?", "Which campaigns work for Full Time?", "Where do Full Time signups come from?"],
+      "support": ["full-time", "control-center"],
+      "subject": "full-time"
+    },
+    {
+      "id": "growth-legibility",
+      "intent": "acquisition",
+      "names": ["legibility growth", "legibility outreach", "legibility marketing", "builder acquisition", "growth legibility"],
+      "cues": ["grow", "growth", "marketing", "acquisition", "campaigns", "conversion rate", "more customers", "signups", "sign ups", "acquire", "promotion", "attract", "promote", "audience", "customer acquisition", "distribution", "builders", "outreach", "more signups", "more users", "new users", "developer adoption", "community growth", "acquire builders"],
+      "avoid": ["sell the company", "change the homepage", "website bug", "growth rate formula"],
+      "examples": ["How do we bring builders to Legibility?", "How can we grow Legibility?", "Is Legibility outreach working?", "How can Legibility get more users?", "Where do Legibility signups come from?"],
+      "support": ["legibility", "control-center"],
+      "subject": "legibility"
+    },
+    {
+      "id": "growth-makeyourmindup",
+      "intent": "acquisition",
+      "names": ["publication growth", "newsletter growth", "mymu growth", "growth make your mind up", "subscriber growth"],
+      "cues": ["grow", "growth", "marketing", "acquisition", "campaigns", "conversion rate", "more customers", "signups", "sign ups", "acquire", "promotion", "attract", "promote", "audience", "customer acquisition", "distribution", "subscribers", "subscriber", "substack growth", "readership", "newsletter distribution", "post schedule", "publishing schedule", "newsletter reach", "open rate", "distribution", "reach more readers"],
+      "avoid": ["sell the company", "change the homepage", "website bug", "growth rate formula"],
+      "examples": ["How can I grow Make Your Mind Up?", "What is the MYMU open rate?", "How do I get more newsletter subscribers?", "How many readers did MYMU gain?", "Where should I distribute Make Your Mind Up?"],
+      "support": ["makeyourmindup", "control-center"],
+      "subject": "makeyourmindup"
+    }
+  ]
+}

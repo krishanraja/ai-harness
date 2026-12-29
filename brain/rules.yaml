@@ -4044,18 +4044,24 @@ skill_sections:
   - id: krish-principles.application-contract
     file: skills/krish-principles/SKILL.md
     heading: "Application contract"
-    text_sha: "0d4bae110b1f"
+    text_sha: "01bb57b6a135"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-28-skills-name-the-strategist.md"
-      sha256: "C58C70AAC088CE3B52742F952ABDC783982F025D12CE452482D8001FE5DE1836"
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "EA9A4A8FDF1992783DE6F97ADA929C8CE9B2C134EF9E12941C450E2B2A0864E9"
     history:
       - text_sha: "e49a2d41ae2e"
         valid_until: "2026-11-28"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "0d4bae110b1f"
+        valid_until: "2026-12-29"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-28-skills-name-the-strategist.md"
+          sha256: "C58C70AAC088CE3B52742F952ABDC783982F025D12CE452482D8001FE5DE1836"
     status: live
   - id: krish-principles.who-krish-is
     file: skills/krish-principles/SKILL.md
