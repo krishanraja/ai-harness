@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- The client guidance, work profiles and local repository chooser pass the routing replay. Installed client behaviour remains unverified. On the North Star: Checking corrections across clients addresses the goal of asking for a correction once. (2026-12-29)
 - PC sync stops Claude checks after an explicit weekly quota or credit exhaustion error. It preserves partial observations locally, records a failed client and continues other clients. On the North Star: A blocked account gives no evidence about whether a correction was learned. (2026-12-29)
 - The weekly job that suggests rules for one repository now remembers the ones Krish turned down. It makes the same suggestion again only when the evidence behind it has doubled, which is the rule its other requests already follow. Pull requests 476 and 477 were closed without merging at his word. (2026-12-29)
 - The Windows installer passes Claude hook arguments directly to Python. Literal Windows paths survive Git Bash escape handling. The separate Codex hook commands stay unchanged. On the North Star: A reliable session hook lets clients recover past decisions. (2026-12-29)
@@ -61,7 +62,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Check a new LORIMER receipt after quota renewal and verify a completed live Claude turn.
+- Next (2026-12-29): Check discovery and actual source reads in fresh client sessions after the matching Control Center release.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
