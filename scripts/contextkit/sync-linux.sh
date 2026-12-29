@@ -30,6 +30,20 @@ if [ -e contextkit.py ] && ! cmp -s candidate.py contextkit.py; then
     # Bootstrap only from identical bytes. On subsequent runs reject local edits.
     sha256sum -c --status installed.sha256 || exit 1
 fi
+# Never opt anyone into a permission grant. A manually enrolled runner
+# follows the same revision as the kit and refuses unknown local edits.
+if [ -f installed-agy.sha256 ]; then
+    sha256sum -c --status installed-agy.sha256 || exit 1
+    git --git-dir=source.git show "$rev:scripts/contextkit/agy_safe.py" > agy-candidate
+    if ! cmp -s agy-candidate agy_safe.py; then
+        mkdir -p backup
+        cp -p agy_safe.py "backup/agy-$(sha256sum agy_safe.py | cut -d' ' -f1).py"
+        chmod 700 agy-candidate
+        mv agy-candidate agy_safe.py
+        sha256sum agy_safe.py > agy-installed.tmp
+        mv agy-installed.tmp installed-agy.sha256
+    fi
+fi
 python3 -I candidate.py sync
 if [ -e disabled ]; then receipt disabled; trap - EXIT; exit 0; fi
 cmp candidate.py contextkit.py

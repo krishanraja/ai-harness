@@ -117,6 +117,20 @@ def install(remove=False):
             client_rule = rule.replace(
                 cmd, shlex.quote(python.as_posix()) + " " + shlex.quote(app.as_posix())
             )
+        safe = base / "agy_safe.py"
+        if (name == "agy" and sys.platform == "linux" and (base / "installed-agy.sha256").is_file()
+                and safe.is_file() and not safe.is_symlink()):
+            client_rule = rule.replace(cmd, quote(safe)).replace(
+                "Use K run COMMAND ARGS for noisy noninteractive tests/builds.",
+                "Use K run python3 check.py for noisy Python checks, substituting the relative test filename."
+            ).replace("<!-- /contextkit-v1 -->", (
+                "Run each K command separately with its literal absolute executable path, no shell "
+                "variables, chaining, redirections or interpreter prefix. Read files with the file tool. "
+                "Only isolated Python checks named check.py, test.py, tests.py, test_NAME.py or NAME_test.py "
+                "can run without review. Use double quoted notes under 160 characters, "
+                "only letters, digits, spaces, dots, commas, colons and hyphens. Other commands require normal review.\n"
+                "<!-- /contextkit-v1 -->"
+            ))
         changes[doc] = clean if remove else clean + "\n" + client_rule + "\n"
         raw = read(hooks)
         settings = json.loads(raw or "{}")
