@@ -14,8 +14,8 @@ This file decides which skill runs, in what order, and which apparent matches mu
 
 ## Repository selection
 
-- When a new topic needs project evidence, apply [context routing](../skills/krish-principles/references/context-routing.md) once at the domain context step. The lead owns the answer. Preserve user scope, privacy, access and session move precedence.
-- Recheck [profiles](../state/context-routes.json) against Fleet on each scope or capability change. Review the client (scripts/resolve-context.mjs), matcher (scripts/lib/context-router.ts) and tests (scripts/test-context-routing.mjs and evals/context-routing.json) together. See [decision and review dates](../docs/proposals/2026-12-29-context-routing.md).
+- The domain context step takes its lead and supporting sources from the [principles guide](../skills/krish-principles/references/context-routing.md). It never changes skill ownership or session move precedence.
+- The harness maintainer checks [profiles](../state/context-routes.json) against Fleet whenever scope or capabilities change. Review the client (scripts/resolve-context.mjs), matcher (scripts/lib/context-router.ts), cloud entry points (adapters/cloud/account-routing.md and adapters/cloud/perplexity-account-instructions.md) and tests (scripts/test-context-routing.mjs and evals/context-routing.json in .github/workflows/validate.yml) together. See [decision and review dates](../docs/proposals/2026-12-29-context-routing.md).
 
 ## Global chain
 

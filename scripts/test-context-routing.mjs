@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import { resolveContext as route, workIds } from './resolve-context.mjs'
@@ -7,6 +8,15 @@ import { compileRoutes } from './lib/context-router.ts'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const registry = JSON.parse(read('state/context-routes.json'))
+const fleet = parseYaml(read('state/fleet.yaml')).registry
+// The set of IDs alone cannot catch a change in what a repository does.
+// Refresh this digest only after reviewing the changed roles and rerunning the cases.
+const reviewed = fleet.filter(p => p.scope === 'in' || p.scope === 'personal' || p.personal_lane)
+  .map(p => [p.name, p.scope, p.personal_lane, p.role, p.aliases, p.capability, p.when])
+  .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+assert.equal(createHash('sha256').update(JSON.stringify(reviewed)).digest('hex'),
+  'e0b4b0b59b115b5018b0de2e713f4b224b8508ce1cdb101f9d3f6425ee46862e',
+  'Fleet changed since the 2026-12-29 review. Recheck the routing profiles and held-out cases.')
 const held = JSON.parse(read('evals/context-routing.json'))
 const leads = [...workIds].sort()
 assert.deepEqual(Object.keys(held).sort(), leads, 'every Fleet work source has independent cases')
@@ -96,7 +106,7 @@ for (const request of [
 // Invented roles and requests only. Never access a private file or log a conversation.
 const family = ['personal', 'mum', 'health'].join('-')
 const privateSource = role => {
-  const sources = parseYaml(read('state/fleet.yaml')).registry.filter(p => (p.scope === 'personal' || p.personal_lane) && role.test(p.role))
+  const sources = fleet.filter(p => (p.scope === 'personal' || p.personal_lane) && role.test(p.role))
   assert.equal(sources.length, 1, 'recheck private role mapping when Fleet changes')
   return sources[0].name
 }
@@ -135,7 +145,16 @@ check('What is the capital of France?', null, { selected_repositories: [finance]
 check('What should I build next?', 'strategist', { previous_lead: finance, follow_up: true })
 check('What should I build next?', 'strategist', { selected_repositories: [finance] })
 check('Which roles should I apply for?', privateSource(/job search/i))
-check('Listen to my new mix', privateSource(/music/i), {}, { report: 'personal_lane_only' })
+// A protected personal lane has its own entry point. Even a selected repo
+// or a stale follow-up must never turn a mention into an automatic read.
+const protectedLane = fleet.find(p => p.personal_lane).name
+for (const [request, options] of [
+  ['Listen to my new mix', {}],
+  ['What about my new mix?', { follow_up: true, previous_lead: finance }],
+  ['What is my next gig?', { selected_repositories: [protectedLane] }],
+  ['What about that?', { follow_up: true, previous_lead: protectedLane }],
+  ['Check this', { required: [protectedLane] }],
+]) check(request, null, options, { status: 'local_only', report: false, reads: [] })
 check('Where is my PC backup?', privateSource(/backup/i))
 for (const mutate of [
   doc => { doc.version++ }, doc => doc.profiles.pop(), doc => { doc.profiles[0].support.push('unknown') },
@@ -146,7 +165,19 @@ for (const mutate of [
   mutate(doc)
   assert.throws(() => compileRoutes(doc, workIds))
 }
-for (const path of ['claude/CLAUDE.md', 'codex/AGENTS.md', 'cursor/krish-core.mdc', 'cloud/account-routing.md', 'cloud/perplexity-account-instructions.md']) {
+// Local clients already load the same principles and skill router. Exercise
+// that complete path without requiring competing copies of the policy.
+for (const path of ['claude/CLAUDE.md', 'codex/AGENTS.md', 'cursor/krish-core.mdc']) {
+  const instructions = read('adapters/' + path).replaceAll('\\', '/')
+  assert.ok(instructions.includes('skills/krish-principles/SKILL.md'))
+  assert.ok(instructions.includes('contract/skill-routing-contract.md'))
+}
+assert.ok(read('skills/krish-principles/SKILL.md').includes('references/context-routing.md'))
+const guide = read('skills/krish-principles/references/context-routing.md')
+assert.match(guide, /resolve_context/)
+assert.match(guide, /krish-operating-contract\.md#observation-capture/)
+assert.doesNotMatch(guide, /keep only failure class/i)
+for (const path of ['cloud/account-routing.md', 'cloud/perplexity-account-instructions.md']) {
   const instructions = read('adapters/' + path)
   assert.match(instructions, /resolve_context/)
   assert.match(instructions, /private/i)

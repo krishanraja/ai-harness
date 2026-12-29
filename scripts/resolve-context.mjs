@@ -31,7 +31,7 @@ function privatePlan(input, role, matches) {
   const mode = input.shadow ? 'shadow' : 'read_only'
   const no = status => ({ mode, status, lead: null, reads: [], contributors: [], challenger: null, report: false })
   const exclude = list(input.exclude).map(identity)
-  const candidates = [...new Set(matches)].filter(id => !exclude.includes(id))
+  const candidates = [...new Set(matches)].filter(id => !lane(id) && !exclude.includes(id))
   if (!candidates.length) return no('unavailable')
   if (candidates.length > 1) return no('clarify')
   const lead = candidates[0]
@@ -41,7 +41,7 @@ function privatePlan(input, role, matches) {
   return {
     ...no('local_only'), lead, intent: role, access: input.available_repositories ? 'client_reported' : 'unverified',
     reads: input.shadow ? [] : [{ repo: lead, path: 'AGENTS.md', scope: 'client_only' }],
-    report: lane(lead) ? 'personal_lane_only' : false,
+    report: false,
   }
 }
 
@@ -64,12 +64,14 @@ export function resolveContext(input) {
     || /\b(am i saving enough|am i on track to retire|how much do i need to retire|how much should i save|without working|without earning|how long would my money last|can i make ends meet|can i leave work|im thinking (?:of|about) selling my investments)\b/.test(text)
   const inBusiness = /\b(my company|our company|our business|my business|my startup|my team|business finances|company finances|hiring|hire|payroll|customer|clients?|our product|company runway|marketing budget|campaign budget|sales budget)\b/.test(text)
   const career = /\b(my job search|my cv|my resume|my job applications|my interviews|my cover letter|which jobs should i apply for|am i a fit for this role|roles should i apply for)\b/.test(text)
-  const music = /\b(my music|my gigs?|my next gig|my set list|my setlist|my concerts?|my mix|my track|my bounce|my song|my demo recording|my new song|my new mix|my live set)\b/.test(text)
   const backup = /\b(my pc backup|my computer backup|my desktop backup|my last pc backup)\b/.test(text)
   const specific = [...new Set([...list(input.required).map(identity), ...selected, prior])]
     .filter(id => privateProjects.has(id) || familyRole(id))
+  // Protected lanes already have their own explicit entry points. A selection
+  // or an earlier turn must never cause a lookup or an activity report here.
+  if (specific.some(lane)) return stop()
   const continuing = input.follow_up && /^(and |what about |how about |then |what if |why|tell me more|go on|continue|what next|how much|what else|would that|is that|does that)/.test(text)
-  const anyPrivate = family || finance || career || music || backup || specific.length || privateBoundary(input)
+  const anyPrivate = family || finance || career || backup || specific.length || privateBoundary(input)
   // Quoted examples, negative scope, third-party stories and role-only
   // references are not instructions to look up a private record.
   const hypothetical = /\b(?:if i (say|ask|said|asked)|example|hypothetical|fictional|sample|prompt|test case|routing|what repo|which repo|which repository|quote|summarise this|summarize this)\b/.test(text)
@@ -77,7 +79,7 @@ export function resolveContext(input) {
   if (anyPrivate && (hypothetical || refused || input.only_required && !input.required?.length)) return stop()
   if (!anyPrivate && /\b(?:how much runway do i have|am i taking too much risk|how much do i need|how much runway have i got|i need some financial advice|how am i doing financially)\b$/.test(text)) return { ...stop(), status: 'clarify' }
   if (anyPrivate && (writing || /\b(without|exclude|skip|avoid|dont use|do not use|ignore|not from|leave out|do not look) (?:my |the )?(?:mum|mom|mother|personal|compound|health|financial|private|family|records|hunter|music|repo)/.test(text))) return stop()
-  if (anyPrivate && (inBusiness || [family, finance, career, music, backup].filter(Boolean).length > 1))
+  if (anyPrivate && (inBusiness || [family, finance, career, backup].filter(Boolean).length > 1))
     return { ...stop(), status: 'clarify' }
   if (family) {
     if (!health || /\b(mothers day|mums birthday|(?:mums|mothers|moms) (?:friend|neighbour|colleague|partner|sister|relative)|(?:friend|partner|wife|husband|colleague|neighbour)s? (?:mother|mum|mom)|(?:a|as a|another|someone elses|his|her|their|your) (?:mother|mum|mom)|mothers diet in a book)\b/.test(text)) return stop()
@@ -86,8 +88,9 @@ export function resolveContext(input) {
   if ((money.includes(prior) || selected.some(id => money.includes(id))) && /^(?:should i sell|what should i sell|i am thinking about selling|im thinking of selling|im thinking about selling)$/.test(text)) return { ...stop(), status: 'clarify', question: 'Which asset or business do you mean?' }
   if (finance) return privatePlan(input, 'personal_finance', money)
   if (career) return privatePlan(input, 'job_search', projectsFor(/job search/i))
-  if (music) return privatePlan(input, 'personal_music', projectsFor(/music/i))
   if (backup) return privatePlan(input, 'backup', projectsFor(/backup/i))
+  // A fresh private signal without its own route must not reuse a previous lead.
+  if (privateBoundary({ request: input.request })) return stop()
   if (continuing && specific.includes(prior) && !/\b(build|sell|work|customer|claude|codex|ai|venture|company|business|project|website)\b/.test(text)) {
     const fresh = work({ request: input.request })
     if (fresh.status === 'direct') return privatePlan(input, 'follow_up', [prior])

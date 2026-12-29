@@ -2,8 +2,6 @@
 
 Read and follow `C:\Users\krish\dev\ai-harness\contract\krish-operating-contract.md`.
 
-For a new topic needing repository context, follow `C:\Users\krish\dev\ai-harness\skills\krish-principles\references\context-routing.md`. Use `resolve_context` once for work if available, otherwise the local router. Keep private topics on this client.
-
 Always apply `C:\Users\krish\dev\ai-harness\skills\krish-principles\SKILL.md`.
 
 Before proposing material work, read who Krish is, his decision rules and where his live portfolio lives: `C:\Users\krish\dev\ai-harness\skills\krish-principles\references\who-krish-is.md`.
