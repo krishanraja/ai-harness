@@ -2,6 +2,8 @@
 
 Canonical source for Krish Raja's cross-client AI operating contract, personalized skills, routing rules, evaluations, and release artifacts.
 
+[ContextKit setup, verification and rollback](scripts/contextkit/README.md) covers shared local project memory and smaller command output for coding clients.
+
 ## What it does for Krish
 
 Krish wants to give a correction once and see it hold across clients. The harness packages 35 skills with a common operating and routing contract. Each installation needs a file comparison. Each client needs its own test of what actually loaded.
