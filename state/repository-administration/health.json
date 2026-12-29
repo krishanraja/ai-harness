@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T17:54:04.700Z",
-  "measurement_verification_at": "2026-12-28T17:54:04.513Z",
+  "generated_at": "2026-12-29T04:12:13.801Z",
+  "measurement_verification_at": "2026-12-29T04:12:13.657Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 592,
+  "unknown_repository_observations": 603,
   "repositories": [
     {
       "repository": "AEO-Engine",
