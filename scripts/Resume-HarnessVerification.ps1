@@ -2,7 +2,7 @@
 # Run in the foreground. Preserve the interrupted job's evidence in a local
 # stash before fast-forwarding the scheduled checkout. Never reset a tree.
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^[0-9]{8}T[0-9]{6}Z$')][string]$RunId)
+param([Parameter(Mandatory)][ValidatePattern('^[0-9]{8}T[0-9]{6}Z$')][string]$RunId, [switch]$RetryFailedClaude)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 function Invoke-CheckedGit {
@@ -35,17 +35,24 @@ function Test-SavedSubmission([string]$Instrument) {
     catch { throw $refusal }
 }
 # Validate before moving local evidence, and again against the updated tree.
-$release = Test-SavedSubmission (Join-Path $PSScriptRoot 'canaries.mjs')
 Push-Location -LiteralPath $task.Actions[0].WorkingDirectory
 try {
     if ((Invoke-CheckedGit branch --show-current) -cne 'main') { throw 'Expected the main branch. Nothing moved.' }
     if ((Invoke-CheckedGit remote get-url origin) -notmatch '^(https://github\.com/|git@github\.com:)krishanraja/ai-harness(\.git)?$') { throw 'Unexpected harness remote.' }
+    if (Invoke-CheckedGit status --porcelain -- scripts) { throw 'Local harness scripts changed. Nothing moved.' }
+    $release = Test-SavedSubmission (Join-Path (Get-Location) 'scripts/canaries.mjs')
     Invoke-CheckedGit fetch origin main
     Invoke-CheckedGit merge-base --is-ancestor HEAD origin/main
     $scriptPath = 'scripts/Invoke-HarnessSync.ps1'
-    if ((Invoke-CheckedGit rev-parse "origin/main:$scriptPath") -cne '913352a485be356c390bcb54435030662f54d0d2') {
+    if ((Invoke-CheckedGit rev-parse "origin/main:$scriptPath") -cne '85023c237eefad8db370cf391aa99bdec4b3e5e4') {
         throw 'The sync script changed since recovery was tested. No files moved.'
     }
+    $current = @(Invoke-CheckedGit show origin/main:state/skill-registry.yaml)
+    $pin = $current | Select-String '^latest_approved_release:' -Context 0,12
+    if (-not $pin -or ($pin.Context.PostContext -join "`n") -notmatch ("(?m)^  release_id: " + [regex]::Escape($release) + "\s*$")) {
+        throw 'Approved release changed. Nothing moved.'
+    }
+    if ((Get-ScheduledTask -TaskName 'Mindmake AI Harness Sync').State -ne 'Ready') { throw 'Scheduled task changed state. Nothing moved.' }
     $allowed = @("state/canaries/$release-claude-code-user.json", 'brain/usage.jsonl')
     foreach ($id in 'claude-code-user','codex-current','cursor-primary') { $allowed += "state/deployments/$release-$id.json" }
     $paths = @(foreach ($line in @(Invoke-CheckedGit status --porcelain=v1 --untracked-files=all)) {
@@ -63,7 +70,9 @@ try {
     if ((Test-SavedSubmission (Join-Path (Get-Location) 'scripts/canaries.mjs')) -cne $release) {
         throw 'Release changed during recovery. Keep the local evidence backup.'
     }
-    & pwsh -NoProfile -File $scriptPath -ResumeVerificationFrom $RunId
+    $forward = @('-NoProfile','-File',$scriptPath,'-ResumeVerificationFrom',$RunId)
+    if ($RetryFailedClaude) { $forward += '-RetryFailedClaude' }
+    & pwsh @forward
     $result = $LASTEXITCODE
     if ($result -ne 0) { throw "Verification exited with code $result. Keep the local evidence backup." }
     Write-Host 'Recovery returned successfully. Check the machine report for manual or partial results.'

@@ -130,6 +130,27 @@ try {
     $CanaryOnly = $true
     $NoPullRequest = $true
     $ResumeVerificationFrom = $null
+    & {
+        $inputPath = Join-Path $work 'original.json'
+        $copyPath = Join-Path $work 'recovered.json'
+        $hash = 'A' * 64
+        Write-JsonFile -Path $inputPath -Value @{ release='fixture';asked_by='test';manifest_sha256=$hash }
+        $original = (Get-FileHash $inputPath).Hash
+        function Invoke-NativeCapture {
+            [pscustomobject]@{ ExitCode=$fixtureExit;Text="CANARY_VERIFIED $original $hash $fixtureVerdict" }
+        }
+        foreach ($fixtureVerdict in 'failed','passed','partial') {
+            $fixtureExit = [int]($fixtureVerdict -eq 'failed')
+            $observed = Read-InterruptedClaudeReport $inputPath 'fixture' 'test' 'sample' -ReturnVerdict
+            Assert-Fixture $observed $fixtureVerdict 'Preserve verified recovery verdict'
+        }
+        $null = Read-InterruptedClaudeReport $inputPath 'fixture' 'test' 'sample' -Destination $copyPath
+        Assert-Fixture (Get-FileHash $copyPath).Hash $original 'Exact recovery copy'
+        $fixtureExit = 1
+        $refused = $false
+        try { $null = Read-InterruptedClaudeReport $inputPath 'fixture' 'test' 'sample' -ReturnVerdict } catch { $refused = $true }
+        Assert-Fixture $refused $true 'Reject exit and verdict mismatch'
+    }
     $fixture.client = 'codex'
     $fixture.surface = 'codex-current'
     & {
