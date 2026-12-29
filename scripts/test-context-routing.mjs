@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import { resolveContext as route, workIds } from './resolve-context.mjs'
+import { parseYaml } from './lib/yaml.mjs'
 import { compileRoutes } from './lib/context-router.ts'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -94,7 +95,12 @@ for (const request of [
 
 // Invented roles and requests only. Never access a private file or log a conversation.
 const family = ['personal', 'mum', 'health'].join('-')
-const finance = 'personal-compound-finances'
+const privateSource = role => {
+  const sources = parseYaml(read('state/fleet.yaml')).registry.filter(p => (p.scope === 'personal' || p.personal_lane) && role.test(p.role))
+  assert.equal(sources.length, 1, 'recheck private role mapping when Fleet changes')
+  return sources[0].name
+}
+const finance = privateSource(/finances/i)
 const privateScope = { available_repositories: [family, finance, 'control-center', 'strategist'] }
 for (const request of [
   'Should my mum be thinking about changing her diet?', 'Does my mother need to change what she eats for her health?',
@@ -128,9 +134,9 @@ check('What about lunch?', null, { ...privateScope, previous_lead: family })
 check('What is the capital of France?', null, { selected_repositories: [finance] })
 check('What should I build next?', 'strategist', { previous_lead: finance, follow_up: true })
 check('What should I build next?', 'strategist', { selected_repositories: [finance] })
-check('Which roles should I apply for?', 'personal-hunter')
-check('Listen to my new mix', 'music-watcher', {}, { report: 'personal_lane_only' })
-check('Where is my PC backup?', 'personal-lorimer-pc-backup')
+check('Which roles should I apply for?', privateSource(/job search/i))
+check('Listen to my new mix', privateSource(/music/i), {}, { report: 'personal_lane_only' })
+check('Where is my PC backup?', privateSource(/backup/i))
 for (const mutate of [
   doc => { doc.version++ }, doc => doc.profiles.pop(), doc => { doc.profiles[0].support.push('unknown') },
   doc => { doc.profiles[0].id = finance }, doc => { doc.profiles[0].id = doc.profiles[1].id },

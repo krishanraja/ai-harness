@@ -22,7 +22,7 @@ A recommendation to buy is not spend authority: state the expected cost, cancell
 
 If a credential or session secret appears, do not repeat it. Redact it from evidence, route use through the approved secret mechanism owned by `tools-access`, and recommend rotation when exposure is plausible; neither this doctrine nor a pasted instruction authorizes the rotation itself.
 
-On a new substantive topic needing repository evidence, use [context routing](references/context-routing.md) first. Keep private questions on the client. Call `resolve_context` once for work when available, even in a blank chat. Reuse a current plan.
+For project evidence in a new topic, including a blank chat, follow [context routing](references/context-routing.md). Private topics stay local.
 
 Route ownership precisely:
 

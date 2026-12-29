@@ -17,7 +17,7 @@
 import {
   loadBench, parseFindings, runBench, render, systemPrompt,
   hasDissent, blockingRegressions, clauseUniverse, BENCHES, salvage, TRUNCATED, recordedRulings,
-  rulingsFromLog, failureReport, groundedFiles, citedScripts, citedProposals, commitsFromLog, overrulings, panelVerdict,
+  rulingsFromLog, failureReport, groundedFiles, citedScripts, citedEvidenceArtifacts, citedProposals, commitsFromLog, overrulings, panelVerdict,
   FIX_BENCH, quotedChange, wallReport,
 } from './judge.mjs'
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -93,6 +93,12 @@ T('a script the canon cites on an added line is shown to the panel; one in uncha
   assert(cited.length === 5 && cited.includes('scripts/lib/learning-episode.mjs') && cited.includes('scripts/steward-housekeeping.mjs') && cited.includes('scripts/Invoke-HarnessSync.ps1') && cited.includes('scripts/test-machine-heartbeat.mjs'), `cited: ${cited.join(', ')}`)
   assert(!cited.includes('scripts/observe.mjs'), 'an unchanged context line widened what the panel is shown')
   assert(groundedFiles(diff + '\n+++ b/scripts/steward-housekeeping.mjs\n').includes('scripts/steward-housekeeping.mjs'), 'a shown script is not citable')
+})
+
+T('the panel sees the cited routing matcher, profiles and regression cases', () => {
+  const diff = '+ scripts/lib/context-router.ts scripts/test-context-routing.mjs state/context-routes.json evals/context-routing.json'
+  const shown = [...citedScripts(diff), ...citedEvidenceArtifacts(diff)]
+  for (const path of diff.slice(2).split(' ')) assert(shown.includes(path), path)
 })
 
 T('a grounded finding is kept', () => {

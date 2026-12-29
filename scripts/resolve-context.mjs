@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Policy and input bounds: docs/proposals/2026-12-29-context-routing.md.
 // Local path for installed clients. One JSON value via stdin. No network, session
 // files, transcript storage, shell arguments or discovery of private repositories.
 import { readFileSync } from 'node:fs'
@@ -17,6 +18,12 @@ const privateProjects = new Map(registry
   .filter(p => (p.scope === 'personal' || p.personal_lane))
   .flatMap(p => [p.name, ...(p.aliases || [])].map(key => [key, p.name])))
 const identity = key => privateProjects.get(key) ?? key
+// Match already registered roles, never a parallel list of private projects.
+// A missing or ambiguous role yields no read.
+const projectsFor = pattern => registry.filter(p => (p.scope === 'personal' || p.personal_lane) && pattern.test(p.role)).map(p => p.name)
+const money = projectsFor(/finances/i)
+const lane = id => registry.some(p => p.name === id && p.personal_lane)
+const familyRole = id => /^personal-(mum|mom|mother)-health$/.test(id)
 
 // No personal names or inventory in the shared registry. Resolve family roles
 // against the user's own *already visible* repository names, on this client only.
@@ -34,7 +41,7 @@ function privatePlan(input, role, matches) {
   return {
     ...no('local_only'), lead, intent: role, access: input.available_repositories ? 'client_reported' : 'unverified',
     reads: input.shadow ? [] : [{ repo: lead, path: 'AGENTS.md', scope: 'client_only' }],
-    report: lead === 'music-watcher' ? 'personal_lane_only' : false,
+    report: lane(lead) ? 'personal_lane_only' : false,
   }
 }
 
@@ -60,7 +67,7 @@ export function resolveContext(input) {
   const music = /\b(my music|my gigs?|my next gig|my set list|my setlist|my concerts?|my mix|my track|my bounce|my song|my demo recording|my new song|my new mix|my live set)\b/.test(text)
   const backup = /\b(my pc backup|my computer backup|my desktop backup|my last pc backup)\b/.test(text)
   const specific = [...new Set([...list(input.required).map(identity), ...selected, prior])]
-    .filter(id => [...privateProjects.values()].includes(id) || /^personal-(mum|mom|mother)-health$/.test(id))
+    .filter(id => privateProjects.has(id) || familyRole(id))
   const continuing = input.follow_up && /^(and |what about |how about |then |what if |why|tell me more|go on|continue|what next|how much|what else|would that|is that|does that)/.test(text)
   const anyPrivate = family || finance || career || music || backup || specific.length || privateBoundary(input)
   // Quoted examples, negative scope, third-party stories and role-only
@@ -74,13 +81,13 @@ export function resolveContext(input) {
     return { ...stop(), status: 'clarify' }
   if (family) {
     if (!health || /\b(mothers day|mums birthday|(?:mums|mothers|moms) (?:friend|neighbour|colleague|partner|sister|relative)|(?:friend|partner|wife|husband|colleague|neighbour)s? (?:mother|mum|mom)|(?:a|as a|another|someone elses|his|her|their|your) (?:mother|mum|mom)|mothers diet in a book)\b/.test(text)) return stop()
-    return privatePlan(input, 'family_health', inventory.filter(id => /^personal-(mum|mom|mother)-health$/.test(id)))
+    return privatePlan(input, 'family_health', inventory.filter(familyRole))
   }
-  if ((prior === 'personal-compound-finances' || selected.includes('personal-compound-finances')) && /^(?:should i sell|what should i sell|i am thinking about selling|im thinking of selling|im thinking about selling)$/.test(text)) return { ...stop(), status: 'clarify', question: 'Which asset or business do you mean?' }
-  if (finance) return privatePlan(input, 'personal_finance', ['personal-compound-finances'])
-  if (career) return privatePlan(input, 'job_search', ['personal-hunter'])
-  if (music) return privatePlan(input, 'personal_music', ['music-watcher'])
-  if (backup) return privatePlan(input, 'backup', [identity('lorimer-pc-backup')])
+  if ((money.includes(prior) || selected.some(id => money.includes(id))) && /^(?:should i sell|what should i sell|i am thinking about selling|im thinking of selling|im thinking about selling)$/.test(text)) return { ...stop(), status: 'clarify', question: 'Which asset or business do you mean?' }
+  if (finance) return privatePlan(input, 'personal_finance', money)
+  if (career) return privatePlan(input, 'job_search', projectsFor(/job search/i))
+  if (music) return privatePlan(input, 'personal_music', projectsFor(/music/i))
+  if (backup) return privatePlan(input, 'backup', projectsFor(/backup/i))
   if (continuing && specific.includes(prior) && !/\b(build|sell|work|customer|claude|codex|ai|venture|company|business|project|website)\b/.test(text)) {
     const fresh = work({ request: input.request })
     if (fresh.status === 'direct') return privatePlan(input, 'follow_up', [prior])

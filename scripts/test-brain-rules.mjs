@@ -140,6 +140,18 @@ t('a rule file beside a skill has its own entry, and an edit to it needs a sourc
   assert(/no chapter "Rules of assembly"/.test(said), 'a renamed chapter is said, never skipped')
 })
 
+t('a changed routing implementation or profile cannot keep its old approval', () => {
+  const root = fixture()
+  const files = ['scripts/resolve-context.mjs', 'scripts/lib/context-router.ts', 'state/context-routes.json']
+  for (const dir of ['scripts/lib', 'state']) mkdirSync(join(root, dir), { recursive: true })
+  for (const file of files) writeFileSync(join(root, file), 'original')
+  const ledger = ledgerFor(root)
+  assert(check(ledger, root).problems.length === 0, 'fresh ledger should pass')
+  for (const file of files) writeFileSync(join(root, file), 'changed')
+  const { problems } = check(ledger, root)
+  assert(problems.length === files.length && problems.every(x => x.includes('changed but brain/rules.yaml')), 'all three changes need provenance')
+})
+
 t('a canon that matches its ledger reports nothing', () => {
   const root = fixture()
   const { problems, counts } = check(ledgerFor(root), root)

@@ -104,6 +104,7 @@ export const CANON_BLOCK = 'contract/templates/canon-block.md'
  * compose.workflow.js gives (its render fails otherwise), so one entry covers both.
  */
 export const RULE_FILES = [
+  { file: 'skills/krish-principles/references/context-routing.md' },
   { file: 'skills/design-intelligence-search/references/pilot.json' },
   { file: 'skills/design-intelligence-search/references/query-contract.md' },
   { file: 'skills/design-intelligence-search/references/pilot-license.txt' },
@@ -223,6 +224,18 @@ export function extract(root = HARNESS) {
       taken.add(id)
       contractRules.push({ id, file: CANON_BLOCK, line: r.line, text: r.text, needle: r.needle, text_sha: textSha(r.text) })
     }
+  }
+
+  // Work selection is executable policy. A change to either runtime or to
+  // the live data must carry the same provenance as a contract amendment.
+  for (const [key, file] of Object.entries({
+    client: 'scripts/resolve-context.mjs',
+    matcher: 'scripts/lib/context-router.ts',
+    profiles: 'state/context-routes.json',
+  })) {
+    if (!existsSync(join(root, file))) continue
+    const text = read(file, root).replace(/\r\n/g, '\n').trim()
+    contractRules.push({ id: 'routing-policy.' + key, file, line: 1, text, needle: text.split('\n')[0], text_sha: textSha(text) })
   }
 
   const skillSections = []

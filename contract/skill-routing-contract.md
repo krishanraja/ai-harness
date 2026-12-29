@@ -14,7 +14,8 @@ This file decides which skill runs, in what order, and which apparent matches mu
 
 ## Repository selection
 
-Before skill selection use [context routing](../skills/krish-principles/references/context-routing.md) on new substantive topics. The lead owns the answer and contributors supply evidence. A selected repository is a hint. Explicit user scope, exclusions, privacy and access always win. For work, `resolve_context` uses [reviewed profiles](../state/context-routes.json) checked against Fleet. One plan per topic is enough. This does not change skill ownership or a required session move.
+- When a new topic needs project evidence, apply [context routing](../skills/krish-principles/references/context-routing.md) once at the domain context step. The lead owns the answer. Preserve user scope, privacy, access and session move precedence.
+- Recheck [profiles](../state/context-routes.json) against Fleet on each scope or capability change. Review the client (scripts/resolve-context.mjs), matcher (scripts/lib/context-router.ts) and tests (scripts/test-context-routing.mjs and evals/context-routing.json) together. See [decision and review dates](../docs/proposals/2026-12-29-context-routing.md).
 
 ## Global chain
 
