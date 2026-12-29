@@ -9,7 +9,7 @@ Read it when drafting a LinkedIn post, a short social post or an email in his na
 ## How this file grows
 
 - A new screenshot in the folder becomes evidence in inspirationhouse and, on Krish's yes, an approved voice rule (`approved-taste.md`). That path is unchanged.
-- A new writer, or a new move for an existing writer, is added here only by a pull request Krish merges, with the posts that show it. Evidence comes from his saved screenshots and from Control Center's weekly post read (`content_creators`); that read, and any spend it makes, is governed in Control Center under his approvals there, never by this file, and it never edits this file.
+- A new writer, or a new move for an existing writer, is added here only on Krish's yes, by a pull request that carries the posts that show it. That pull request merges itself once it is finished, so it stays a draft until he has said yes. Evidence comes from his saved screenshots and from Control Center's weekly post read (`content_creators`); that read, and any spend it makes, is governed in Control Center under his approvals there, never by this file, and it never edits this file.
 - Every move cites at least two of the writer's own public posts, unless marked "one post".
 
 ## The shared moves

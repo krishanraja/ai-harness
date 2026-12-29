@@ -205,8 +205,10 @@ Each one refused a night of mindmake's work in December 2026.
   entry goes on top, and a bullet rolled from an earlier day goes in that day's
   place.
 - The North Star check line stops at `holds.`, or reads
-  `recalibration proposed. <why>`. Where a closeout note says more, keep only
-  that much. Where it says neither, keep the line `NOW.md` already has.
+  `recalibration proposed. <why>`. Where a closeout note gives a reason after
+  `holds.`, move the reason to the end of the status. Where its `holds` mentions
+  a recalibration, leave the note for a person. Where it says neither, keep the
+  line `NOW.md` already has.
 - Every file you moved into history starts with the three-line banner.
 
 If `main` moved during the run, the publish job first replays your commits onto

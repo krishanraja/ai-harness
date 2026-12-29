@@ -51,6 +51,16 @@ for(const mode of [{event:'schedule'},{event:'workflow_dispatch'},{event:'workfl
  assert.ok(publish.steps.find(s=>s.run?.includes('--strict --since')),'The publisher re-validates before it pushes')
  for(const job of [steward,publish])for(const step of job.steps.filter(s=>s.uses?.startsWith('actions/checkout@')))assert.equal(step.with?.['persist-credentials'],false,'No checkout persists a credential')
 }
+// Who may start Claude: a person, or GitHub's own clock where the caller asked for it (Ruling, Krish, 2026-12-28).
+{
+ const input=workflow.on.workflow_call.inputs.scheduler_may_start
+ assert.equal(input.default,false,'A caller that says nothing lets no bot start Claude')
+ assert.equal(workflow.on.workflow_dispatch.inputs.scheduler_may_start,undefined,'It cannot be switched on by hand for one run')
+ const model=workflow.jobs.steward.steps.find(s=>s.uses?.startsWith('anthropics/claude-code-action@'))
+ const allowed=(event,asked)=>Function('github','inputs',`return (${model.with.allowed_bots.replace(/^\$\{\{\s*|\s*\}\}$/g,'')})`)({event_name:event},{scheduler_may_start:asked})
+ for(const event of ['schedule','workflow_dispatch','push','pull_request','repository_dispatch'])for(const asked of [true,false,undefined])
+  assert.equal(allowed(event,asked),event==='schedule'&&asked===true?'github-actions':'',`${event}, asked ${asked}`)
+}
 const validation=workflow.jobs.validate
 const validationStep=validation.steps.find(s=>s.run?.includes('validate.mjs'))
 assert.equal(evaluate(validationStep['continue-on-error']||'false',{event:'push'}),false,'A broken push is still a failing check')
@@ -71,7 +81,7 @@ assert.ok(diagnosticSteps.length>=4)
   for(const [kind,theirs,want] of [['still',null,'main'],['elsewhere','state.json','main'],['same lines','NOW.md','fallback']]){
    const home=join(box,kind.replace(' ','-')),remote=join(home,'fixture/repo.git'),work=join(home,'work'),other=join(home,'other')
    mkdirSync(home)
-   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'ok',GITHUB_STEP_SUMMARY:join(home,'summary'),GITHUB_OUTPUT:join(home,'output'),
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'ok',GITHUB_STEP_SUMMARY:join(home,'summary'),GITHUB_OUTPUT:join(home,'output'),
     GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
    const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
    git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)
@@ -106,7 +116,7 @@ assert.ok(diagnosticSteps.length>=4)
   mkdirSync(join(box,'bin'));writeFileSync(join(box,'bin/gh'),'#!/bin/sh\ncase "$2" in create) exit "$CREATE";; list) printf %s "$LISTED";; esac\n');chmodSync(join(box,'bin/gh'),0o755)
   for(const [kind,create,listed,merger,status,says] of [['opened','0','','no',0,/^$/],['already-open','1','7','no',0,/^$/],['left-to-the-merger','1','','yes',0,/^::warning::/],['unseen','1','','no',1,/^::error::.*steward\/\d{4}-\d{2}-\d{2}, not on main/],['merger-unknown','1','','',1,/^::error::/]]){
    const home=join(box,kind),remote=join(home,'fixture/repo.git'),work=join(home,'work');mkdirSync(home)
-   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'fallback',MERGER:merger,CREATE:create,LISTED:listed,GITHUB_STEP_SUMMARY:join(home,'summary'),
+   const env={...process.env,PATH:join(box,'bin')+':'+process.env.PATH,GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'fixture/repo',TOKEN:'t',GH_TOKEN:'t',VERDICT:'fallback',MERGER:merger,CREATE:create,LISTED:listed,GITHUB_STEP_SUMMARY:join(home,'summary'),
     GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_SYSTEM:'/dev/null',GIT_CONFIG_COUNT:'3',GIT_CONFIG_KEY_0:`url.${home}/.insteadOf`,GIT_CONFIG_VALUE_0:'https://x-access-token:t@github.com/',GIT_CONFIG_KEY_1:'user.name',GIT_CONFIG_VALUE_1:'T',GIT_CONFIG_KEY_2:'user.email',GIT_CONFIG_VALUE_2:'t@example.invalid'}
    const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,env,encoding:'utf8'});assert.equal(r.status,0,`git ${a.join(' ')}: ${r.stderr}`);return r.stdout.trim()}
    git(home,'init','-q','--bare','-b','main',remote);git(home,'init','-q','-b','main',work)

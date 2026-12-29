@@ -35,6 +35,12 @@ const merging={...gh,
 const merged=await reconcileRepository({profile,gh:merging,history:[],write:true,merge:true})
 assert.equal(merged.status,'verified','A stale PR base label must not block a freshly regenerated, unchanged view against current main')
 assert.equal(merged.rollback.base,'a'.repeat(40))
+// A label that holds a pull request everywhere holds the publisher's own too.
+for (const [name, held] of [['keep', true], ['Keep', true], ['do-not-merge', true], ['wip', true], ['auditor', false]]) {
+  let merges = 0
+  const labelled = await reconcileRepository({ profile, gh: { ...merging, req: async (method, path, ...args) => { if (method === 'PUT') merges++; const answer = await merging.req(method, path, ...args); return /\/pulls\/\d+$/.test(path) ? { ...answer, labels: [{ name }] } : answer } }, history: [], write: true, merge: true })
+  assert.deepEqual([labelled.status, merges], held ? ['held', 0] : ['verified', 1], name)
+}
 let uncheckedMerges = 0
 const unrelatedOnly = await reconcileRepository({profile,gh:{...merging,checksFor:async()=>({runs:[{name:'lint',status:'completed',conclusion:'success'}],statuses:{}}),req:async(method,path,...args)=>{if(method==='PUT')uncheckedMerges++;return merging.req(method,path,...args)}},history:[],write:true,merge:true})
 assert.equal(unrelatedOnly.status,'awaiting-checks','Unrelated successful CI cannot replace the managed integrity check')

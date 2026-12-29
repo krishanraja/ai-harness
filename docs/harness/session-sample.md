@@ -53,6 +53,18 @@ Leave `corrections` out for `--plan`, and for any session that was not read. An 
 - an amount of money, and any number at all when a repository on the session is marked `figures: private` in the registry;
 - something that looks like a full name, an address, a path or a secret.
 
+## Sessions on his computer
+
+The weekly count sees cloud sessions only. Claude Code and Codex sessions on his computer are kept whole in the private repository `krishanraja/claude-archive`, and `scripts/sort-archive.mjs` sorts those on the same terms:
+
+```sh
+node scripts/sort-archive.mjs --archive <claude-archive checkout> --since 2026-12-21 --out <private file>
+```
+
+It reads the captures filed on or after the date, keeps work sessions only, skips prompts that a tool wrote, and prints counts. The list of likely corrections goes to the private file, redacted, each beside the three closest records in the ledger. A session reads the list. It sends a lesson that no record holds with `record_harness_observation`, in its own words and under step 5 of the prompt below, and then deletes the file. A lesson that holds for one venture only says which one, so it is never read as a rule for the others. A preference about voice or design goes to `report_to_taste_engine` instead. No job runs this on a schedule yet.
+
+The rule for what may be read is `scripts/lib/session-scope.mjs`, and the session miner on his computer uses it too. A folder decides: a transcript with one turn in a private project is dropped whole, and a folder that no work repository is named after is left unread.
+
 ## Limits
 
 - The first run, on 26 December 2026, was offered 4 sessions and read 2, because it left out every session used within the last day, and those are the ones he works in most. The prompt now takes those sessions too and leaves out only their newest turns.

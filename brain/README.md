@@ -81,8 +81,8 @@ than disappeared: the ledger is append only and machine written, and nothing
 downstream of it may act alone. A `dead-zone` finding is a finding, which the
 quality standard already defines as a decision for a person; retiring a rule is
 still a proposal. No script reads this file and edits a rule in place; a
-retirement it suggests reaches the canon only as a change-request pull request
-a person merges.
+retirement it suggests reaches the canon only as a change-request pull request,
+judged like any other.
 
 Two things the ledger deliberately refuses. A citation naming a rule that is not
 in the canon, because it would make the count answer for a canon that is not

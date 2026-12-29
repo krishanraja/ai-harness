@@ -1,0 +1,15 @@
+{
+  "example": "Fictional example  /  Illustrative terms",
+  "draft": "Working draft  /  Unresolved terms",
+  "review": "For review",
+  "missing": "Evidence needed",
+  "gap": "Open question",
+  "outstanding": "Outstanding",
+  "fees": "Proposed investment",
+  "recommendation": "Recommended",
+  "noQuote": "Terms outstanding. No price has been agreed.",
+  "noQuoteShort": "Terms outstanding.",
+  "next": "Next step",
+  "schedule": "Commercial schedule",
+  "scope": "Included scope"
+}

@@ -14,11 +14,15 @@
 const API = 'https://api.github.com'
 
 export class Gh {
-  constructor(token, { owner = 'krishanraja', dryRun = false } = {}) {
+  constructor(token, { owner = 'krishanraja', dryRun = false, retryReads = false, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
     if (!token) throw new Error('Gh: no token')
     this.token = token
     this.owner = owner
     this.dryRun = dryRun
+    this.sleep = sleep
+    // A single shared allowance across all reads in this client, including pagination.
+    this.readRetries = retryReads ? 2 : 0
+    this.waitLeft = 120_000
   }
 
   async req(method, path, body) {
@@ -37,6 +41,27 @@ export class Gh {
     let json = null
     try { json = text ? JSON.parse(text) : null } catch { /* not json */ }
     if (!res.ok) {
+      // A permission denial is final. Never replay writes, or retry before the reset.
+      if (method === 'GET' && this.readRetries > 0) {
+        const header = name => res.headers?.get(name)
+        const limited = res.status === 429 || (res.status === 403 &&
+          (header('x-ratelimit-remaining') === '0' || header('retry-after') != null || /rate limit exceeded/i.test(json?.message || '')))
+        const transient = [500, 502, 503, 504].includes(res.status)
+        if (limited || transient) {
+          const after = header('retry-after')
+          const reset = header('x-ratelimit-remaining') === '0' ? header('x-ratelimit-reset') : null
+          const delay = Math.max(1000 * (3 - this.readRetries),
+            after == null ? 0 : /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now(),
+            reset == null ? 0 : Number(reset) * 1000 - Date.now() + 1000,
+            limited && !after && !reset ? 60_000 : 0)
+          if (Number.isFinite(delay) && delay <= this.waitLeft) {
+            this.readRetries--
+            this.waitLeft -= delay
+            await this.sleep(delay)
+            return this.req(method, path, body)
+          }
+        }
+      }
       const err = new Error(`${method} ${path} -> ${res.status} ${json?.message || text.slice(0, 200)}`)
       err.status = res.status
       throw err

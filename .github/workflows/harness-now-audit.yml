@@ -48,6 +48,7 @@ jobs:
           cat state/now-audit/latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the audit
         run: |
+          [ "${GITHUB_ACTIONS:-}" = true ] || { echo "This step pushes to GitHub, so it runs only on GitHub's own machines."; exit 1; }
           set -euo pipefail
           if [ -z "$(git status --porcelain -- state/now-audit)" ]; then echo "Audit unchanged."; exit 0; fi
           git config user.name "github-actions[bot]"

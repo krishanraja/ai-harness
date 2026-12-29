@@ -7,6 +7,10 @@ description: "Use this skill whenever the current user message, after trimming l
 
 Use this as a thin launcher. GitHub `krishanraja/content-engine` `main` is the only authority for code, configuration, operational instructions, and durable learning.
 
+## Project DESIGN.md
+
+For visual direction translate applicable approved type, colour and motion limits into the storyboard. Check safe areas, caption contrast and pacing in the target aspect ratio. New motion decisions need their own review.
+
 ## Trigger contract
 
 This section governs activation, not discovery or semantic retrieval. The catalog must select this skill whenever the current prompt itself is the exact phrase so this file can perform the history check; catalog routing must not try to infer whether a conversation is new. A client may also retrieve this guard while deciding whether a nearby phrase matches. Either read is not a launch. Activation begins only when the check below passes and the client accesses, fetches, or runs the authority repository or its engine surface. On a failed match, do not cross that boundary.

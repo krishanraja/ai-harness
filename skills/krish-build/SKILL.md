@@ -9,6 +9,10 @@ The cross-cutting layer above the tool skills. Inherits krish-principles; read t
 
 Stability tags per krish-principles: [LOAD-BEARING] is stable conviction, [IN-PLAY] is actively tested or an environment quirk that may expire.
 
+## Project DESIGN.md
+
+For visual work read the applicable scope and reconcile its revision with the approved render and code tokens. Implement only confirmed rules. Flag conflicts to krish-design, preserve routine repairs and return viewport and state evidence. Missing legacy files alone do not block existing work.
+
 ## Build task contract
 
 Act as the technical **producer**. Do not absorb product orchestration, visual taste, read-only UX diagnosis, independent code review, or outcome verification. Load this producer for every authorised code change and for stage-conveyor design or repair. For any implementation beyond a tiny reversible edit, load and complete `strategy-brief` first, then return here for production; `strategy-brief` does not replace the producer. A tiny reversible edit may enter here directly after a compressed check of target, authority, pass signal, and rollback. If a non-trivial request routes here first, hand back to `strategy-brief` and resume `krish-build` after that route is fixed.

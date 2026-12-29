@@ -14,20 +14,20 @@ const blocker = (generation = 'a', extra = {}) => ({
   incident: { id: 'required-source-one', generation_sha256: generation.repeat(64), state: 'active', actionable: true }, ...extra,
 })
 const build = (extra = {}) => buildDigest({ today, policy, blockers: [blocker()], notifications: approved, ...extra })
-const ready = { number: 7, title: 'Ready change', html_url: 'https://github.com/krishanraja/ai-harness/pull/7', created_at: '2026-10-17T01:00:00.000Z', head: { ref: 'harness/change-7', sha: '7'.repeat(40) } }
-const weekly = buildDigest({ today, policy, ready: [ready] })
+const standing = { kind: 'credential', title: 'Replace the existing key', detail: 'A standing weekly blocker.', only_you: 'credential' }
+const weekly = buildDigest({ today, policy, blockers: [standing] })
 
 assert.equal(defaults.enabled, false)
 assert.equal(defaults.approval_ref, null)
 assert.equal(build({ notifications: defaults }), null, 'New incident messages stay disabled by default')
 assert.throws(() => build({ notifications: { ...approved, approval_ref: null } }), /approval_required/)
 assert.throws(() => build({ notifications: { ...approved, route: 'new-email-destination' } }), /policy_invalid/)
-assert.ok(buildDigest({ today, policy, blockers: [{ kind: 'credential', title: 'Replace the existing key', detail: 'A standing weekly blocker.', only_you: 'credential' }] }), 'Existing weekly behavior remains available')
+assert.ok(weekly, 'Existing weekly behavior remains available')
 
-const incident = build({ lastSent: weekly, ready: [ready] })
+const incident = build({ lastSent: weekly, blockers: [standing, blocker()] })
 assert.equal(incident.decisions.length, 1)
 assert.equal(incident.notification_kind, 'incident')
-assert.equal(incident.decisions[0].pr, undefined, 'A new material incident is not suppressed by a prior weekly digest or padded with repeat PR decisions')
+assert.equal(incident.decisions[0].title, blocker().title, 'A new material incident is not suppressed by a prior weekly digest or padded with what that digest already asked')
 assert.notEqual(boardItem(weekly, { date: today }).id, boardItem(incident, { date: today }).id)
 assert.match(boardItem(incident, { date: today }).id, /^harness-incident-[a-f0-9]{40}$/)
 assert.equal(build({ lastSent: incident }), null)
@@ -49,7 +49,7 @@ assert.equal(firstLimited.incident_keys.length, 1)
 const secondLimited = build({ policy: { decision_budget: 1 }, lastSent: firstLimited, blockers: [blocker('a'), blocker('b')] })
 assert.equal(secondLimited.decisions[0].incident_key, incidentKey(blocker('b').incident), 'A deferred incident is not marked acknowledged before its own delivery')
 assert.throws(() => build({ lastSent: firstLimited, blockers: [blocker('b')], notifications: { ...approved, max_acknowledged_incidents: 1 } }), /history_limit/, 'A full dedupe history fails closed rather than forgetting earlier incidents')
-const nextWeekly = buildDigest({ today: '2026-10-20', policy, ready: [ready], lastSent: later, notifications: defaults })
+const nextWeekly = buildDigest({ today: '2026-10-20', policy, blockers: [standing], lastSent: later, notifications: defaults })
 assert.deepEqual(nextWeekly.incident_keys, later.incident_keys, 'Disabling extra messages preserves known delivered incident identities')
 
 const root = mkdtempSync(join(tmpdir(), 'harness-incidents-'))
