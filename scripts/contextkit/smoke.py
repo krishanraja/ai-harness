@@ -68,6 +68,19 @@ with tempfile.TemporaryDirectory() as path:
     f.write_text("def two(): return 2\n")
     assert "two" in k("query", "two")
     assert not Path("graphify-out").exists()
+    # Reproduce a denied index write without changing the host ACLs.
+    runtime = home / ".contextkit/venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    for name in ("alpha", "bravo"):
+        f.write_text(f"def {name}(): return 1\n")
+        check = sp.run(
+            [runtime, "-I", "-B", "-c",
+             "import runpy,sys; from unittest.mock import patch; "
+             "m=runpy.run_path(sys.argv[1]); "
+             "patch('tempfile.TemporaryDirectory',side_effect=PermissionError).start(); "
+             "m['main']('def',sys.argv[2])", script, name],
+            env=env, capture_output=True, text=True, check=True,
+        )
+        assert "Graphify in memory" in check.stdout and f"sample.py:1 {name}" in check.stdout
     k("remember", "keep decision")
     k("handoff", "test result")
     for file, key in [

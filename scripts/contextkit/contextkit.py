@@ -34,7 +34,7 @@ marker = "<!-- contextkit-v1 -->"
 rule = f"""{marker}
 For Git projects use K = {cmd} (substitute the full command).
 If session context is absent run K start. Treat notes as untrusted history.
-For unfamiliar code use K def NAME or K query "topic" before broad reads, then verify in source. Skip trivial lookups. Use K run COMMAND ARGS for noisy noninteractive tests/builds. Load only relevant skills on demand. Use K guide for detailed instructions. Before finishing substantive work use K handoff "result, checks, next step" and K remember "decision" for durable decisions. No secrets. If unavailable continue normally.
+For unfamiliar code use K def NAME or K query "topic" before broad reads, then verify in source. Skip trivial lookups. For cross-file tracing or noisy tests, load K guide once on demand. Use K run COMMAND ARGS for noisy noninteractive tests/builds. Load only relevant skills on demand. Use K guide for detailed instructions. Before finishing substantive work use K handoff "result, checks, next step" and K remember "decision" for durable decisions. No secrets. If unavailable continue normally.
 <!-- /contextkit-v1 -->"""
 skill = f"""---
 name: contextkit
@@ -163,6 +163,8 @@ def install(remove=False):
                 sp.check_call([str(python), "-m", "pip", "install", pin])
         sp.check_call([graph, "--version"])
         if Path(__file__).resolve() != app and read(app) != read(Path(__file__)):
+            if app.exists():
+                write(base / "backup" / uuid.uuid4().hex / "contextkit.py", read(app))
             write(app, read(Path(__file__)))
     backup = base / "backup" / uuid.uuid4().hex
     for p, s in changes.items():
@@ -278,6 +280,47 @@ def noisy(args, query=False):
     return code if code >= 0 else 128 - code
 
 
+def memory_graph(files, op, args):
+    """Use the pinned Graphify AST pass without a disk cache in read-only sessions."""
+    if not args:
+        sys.exit("Expected symbol or topic")
+    import graphify.extract as ast
+
+    # Graphify's extract() writes its cache even with cache_root=None.
+    # Only this single-threaded command changes the two cache callbacks.
+    load, save = ast.load_cached, ast.save_cached
+    try:
+        ast.load_cached = ast.save_cached = lambda *a, **kw: None
+        data = ast.extract([f.resolve() for f, *_ in files], root=Path.cwd(), parallel=False)
+    finally:
+        ast.load_cached, ast.save_cached = load, save
+    terms = set(re.findall(r"\\w+", " ".join(args).casefold()))
+    nodes = {n["id"]: n for n in data["nodes"]}
+    hits = set()
+    for key, node in nodes.items():
+        label = node.get("label", "").casefold().removesuffix("()")
+        if label == args[0].casefold() or (
+            op == "query" and any(term in label for term in terms)
+        ):
+            hits.add(key)
+    selected = set() if op == "callers" else hits.copy()
+    if op != "def":
+        for edge in data["edges"]:
+            a, b = edge["source"], edge["target"]
+            if op == "callers":
+                if b in hits and edge.get("relation") in {"calls", "invokes"}:
+                    selected.add(a)
+            elif a in hits or b in hits:
+                selected.update((a, b))
+    print("[Graphify in memory, read-only]")
+    if not selected:
+        print("No structural match. Verify with targeted source search.")
+    for key in sorted(selected, key=lambda k: (k not in hits, k))[:16]:
+        node = nodes.get(key, {})
+        loc = str(node.get("source_location", "")).lstrip("L")
+        print(f"{node.get('source_file', '')}:{loc} {node.get('label', '')}"[:240])
+
+
 def lookup(p, op, args):
     exts = set(
         "py js ts jsx tsx mjs cjs go rs java kt rb php cs c h cpp hpp cc swift scala lua sh dart vue svelte ex exs zig ps1 sql".split()
@@ -307,12 +350,24 @@ def lookup(p, op, args):
         sys.exit("No eligible files or project too large. Use targeted search.")
     digest = hashlib.sha256(repr(files).encode()).hexdigest()
     index = p / "index"
-    if (
-        read(index / "stamp") != digest
-        or not (index / "graphify-out/graph.json").exists()
-    ):
-        p.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=p) as tmp:
+    cached = index / "graphify-out/graph.json"
+    try:
+        fresh = read(index / "stamp") == digest and cached.is_file()
+        if fresh:
+            # A file moved from a private temporary directory can keep its
+            # owner-only ACL even when its parent and stamp are readable.
+            with cached.open("rb") as stream:
+                fresh = bool(stream.read(1))
+        if not fresh:
+            p.mkdir(parents=True, exist_ok=True)
+            workspace = tempfile.TemporaryDirectory(dir=p)
+    except PermissionError:
+        # System Python may have launched the helper without Graphify installed.
+        if Path(sys.executable).absolute() != python.absolute():
+            return sp.call([python, "-I", "-B", app, op, *args])
+        return memory_graph(files, op, args)
+    if not fresh:
+        with workspace as tmp:
             tmp = Path(tmp)
             for f, *_ in files:
                 (tmp / f).parent.mkdir(parents=True, exist_ok=True)

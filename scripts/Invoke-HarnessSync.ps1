@@ -372,6 +372,7 @@ function Get-FailureReason {
     param([AllowEmptyString()][string]$Message)
 
     switch -Regex ($Message) {
+        '^Canary deadline|^Child failed to stop|^Child output pipes' { return 'canary-error' }
         '^Repository working tree is dirty: \d+ tracked' { return 'checkout-edited' }
         '^Repository working tree is dirty: \d+ untracked' { return 'checkout-untracked' }
         '^Repository working tree is dirty: git status printed' { return 'checkout-git-output' }
@@ -977,7 +978,12 @@ function Invoke-ProcessCapture {
     $timedOut = -not $process.WaitForExit($TimeoutSeconds * 1000)
     if ($timedOut) {
         try { $process.Kill($true) } catch { }
-        $process.WaitForExit()
+        if (-not $process.WaitForExit(5000)) { throw 'Child failed to stop after timeout.' }
+    }
+    # A descendant can inherit both pipe handles even after the client exits.
+    if (-not [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($stdoutTask,$stderrTask), 10000)) {
+        $process.Dispose()
+        throw 'Child output pipes did not close within ten seconds.'
     }
     $stdout = $stdoutTask.GetAwaiter().GetResult()
     $stderr = $stderrTask.GetAwaiter().GetResult()
@@ -1331,6 +1337,23 @@ function Test-ClaudeQuotaExhausted($Run) {
     return $false
 }
 
+function Get-ClaudeRetryTime($Run) {
+    $now = [DateTimeOffset]::UtcNow
+    # Only trust structured events from the CLI, never assistant text.
+    foreach ($line in @($Run.Stdout -split "\r?\n")) {
+        if ($line -notmatch 'rate_limit_event') { continue }
+        try {
+            $e = ConvertFrom-Json -InputObject $line -AsHashtable -ErrorAction Stop
+            $info = $e['rate_limit_info']
+            if ($e['type'] -cne 'rate_limit_event' -or $info['status'] -cne 'rejected' -or
+                $info['rateLimitType'] -cne 'seven_day') { continue }
+            $reset = [DateTimeOffset]::FromUnixTimeSeconds([long]$info['resetsAt'])
+            if ($reset -gt $now -and $reset -le $now.AddDays(8)) { return $reset.AddMinutes(5) }
+        } catch { continue }
+    }
+    return $now.AddDays(7)
+}
+
 function Invoke-ClaudeCanary {
     param(
         [Parameter(Mandatory = $true)]$Case,
@@ -1353,7 +1376,7 @@ function Invoke-ClaudeCanary {
     )
     $run = Invoke-ProcessCapture -FilePath $claude -Arguments $arguments -WorkingDirectory $WorkingDirectory -TimeoutSeconds $CanaryTimeoutSeconds
     if (Test-ClaudeQuotaExhausted $run) {
-        return [pscustomobject]@{ id = $Case.id; outcome = 'unreachable'; note = 'Claude usage exhausted.'; loaded_skills = @(); quota_exhausted = $true }
+        return [pscustomobject]@{ id = $Case.id; outcome = 'unreachable'; note = 'Claude usage exhausted.'; retry_at = (Get-ClaudeRetryTime $run).ToUnixTimeSeconds(); loaded_skills = @(); quota_exhausted = $true }
     }
     $unavailable = [pscustomobject]@{ id = $Case.id; outcome = 'unreachable'; note = "Claude did not complete a verifiable turn ($(Get-ClientFailureClass $run))."; loaded_skills = @() }
     if ($run.TimedOut -or $run.ExitCode -ne 0) { return $unavailable }
@@ -1482,6 +1505,13 @@ function Read-InterruptedClaudeReport($Path, $ReleaseId, $Asker, $SourceId, [str
 }
 
 function New-LiveCanaryReport($Surface, $ReleaseId, $RunDirectory, $Manifest, $Asker) {
+    $hold = Join-Path (Split-Path -Parent $RunDirectory) 'claude-hold.json'
+    if ($Surface.Client -eq 'claude' -and (Test-Path -LiteralPath $hold)) {
+        $until = [long](ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($hold))).retry_at
+        if ($until -gt [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()) {
+            throw [System.InvalidOperationException]::new('Claude canary quota exhausted.')
+        }
+    }
     $sheetResult = Invoke-NativeCapture -FilePath 'node' -Arguments @(
         (Join-Path $RepositoryRoot 'scripts\canaries.mjs'), '--sheet-json', '--release', $ReleaseId
     )
@@ -1499,11 +1529,18 @@ function New-LiveCanaryReport($Surface, $ReleaseId, $RunDirectory, $Manifest, $A
     foreach ($case in @($sheet.cases)) {
         Write-Host "CANARY surface=$($Surface.Id) id=$($case.id)"
         $invokeCase = {
+            if (-not $SelfTest -and [DateTime]::UtcNow -gt $script:canaryDeadline) {
+                Write-JsonFile (Join-Path $RunDirectory "deadline-$($Surface.Id).json") @{
+                    completed = $results.ToArray(); current = $case.id; prior_attempts = $attempts.ToArray()
+                } -CreateOnly
+                throw 'Canary deadline reached. Partial evidence retained.'
+            }
             if ($Surface.Client -eq 'codex') {
                 return Invoke-CodexCanary -Case $case -Surface $Surface -WorkingDirectory $workingDirectory -CatalogText $catalogText -CanonicalNames $canonicalNames
             }
             $response = Invoke-ClaudeCanary -Case $case -WorkingDirectory $workingDirectory
             if ($response.PSObject.Properties['quota_exhausted'] -and $response.quota_exhausted) {
+                Write-JsonFile $hold @{retry_at = $response.retry_at}
                 # Save partial observations locally. Never construct a receipt
                 # or synthetic attempts for checks we could not run.
                 $partial = [ordered]@{ completed = $results.ToArray(); current = $case.id; prior_attempts = $attempts.ToArray() }
@@ -2236,6 +2273,7 @@ try {
     }
 
 
+    $script:canaryDeadline = [DateTime]::UtcNow.AddMinutes(85)
     $surfaceResults = New-Object System.Collections.Generic.List[object]
     foreach ($surface in @($hostDefinition.Surfaces)) {
         $surfaceRecord = [ordered]@{ surface = $surface.Id; client = $surface.Client }

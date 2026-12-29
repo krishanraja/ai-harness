@@ -44,7 +44,7 @@ try {
     Invoke-CheckedGit fetch origin main
     Invoke-CheckedGit merge-base --is-ancestor HEAD origin/main
     $scriptPath = 'scripts/Invoke-HarnessSync.ps1'
-    if ((Invoke-CheckedGit rev-parse "origin/main:$scriptPath") -cne '85023c237eefad8db370cf391aa99bdec4b3e5e4') {
+    if ((Invoke-CheckedGit rev-parse "origin/main:$scriptPath") -cne '4adc720104b9bdb9ed2b734fbdb5526c1a4f2295') {
         throw 'The sync script changed since recovery was tested. No files moved.'
     }
     $current = @(Invoke-CheckedGit show origin/main:state/skill-registry.yaml)
