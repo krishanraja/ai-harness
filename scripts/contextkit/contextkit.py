@@ -280,6 +280,19 @@ def noisy(args, query=False):
     return code if code >= 0 else 128 - code
 
 
+def restricted_windows_token():
+    if not win:
+        return False
+    import ctypes
+
+    # GetCurrentProcessToken() is the documented pseudo-handle -4.
+    # The restricted token may create a private 0700 directory but then
+    # cannot enter or clean it up. Do not create it or alter its ACL.
+    api = ctypes.WinDLL("advapi32", use_last_error=True)
+    ctypes.set_last_error(0)
+    return bool(api.IsTokenRestricted(ctypes.c_void_p(-4)) or ctypes.get_last_error())
+
+
 def memory_graph(files, op, args):
     """Use the pinned Graphify AST pass without a disk cache in read-only sessions."""
     if not args:
@@ -359,6 +372,8 @@ def lookup(p, op, args):
             with cached.open("rb") as stream:
                 fresh = bool(stream.read(1))
         if not fresh:
+            if restricted_windows_token():
+                raise PermissionError("Private index staging unavailable")
             p.mkdir(parents=True, exist_ok=True)
             workspace = tempfile.TemporaryDirectory(dir=p)
     except PermissionError:

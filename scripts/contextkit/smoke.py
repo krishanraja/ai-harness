@@ -70,13 +70,14 @@ with tempfile.TemporaryDirectory() as path:
     assert not Path("graphify-out").exists()
     # Reproduce a denied index write without changing the host ACLs.
     runtime = home / ".contextkit/venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    for name in ("alpha", "bravo"):
+    for name in ("alpha", "bravo", "restricted"):
         f.write_text(f"def {name}(): return 1\n")
         check = sp.run(
             [runtime, "-I", "-B", "-c",
              "import runpy,sys; from unittest.mock import patch; "
              "m=runpy.run_path(sys.argv[1]); "
-             "patch('tempfile.TemporaryDirectory',side_effect=PermissionError).start(); "
+             "patch('tempfile.TemporaryDirectory',side_effect=AssertionError if sys.argv[2]=='restricted' else PermissionError).start(); "
+             "m['lookup'].__globals__['restricted_windows_token']=lambda:sys.argv[2]=='restricted'; "
              "m['main']('def',sys.argv[2])", script, name],
             env=env, capture_output=True, text=True, check=True,
         )
