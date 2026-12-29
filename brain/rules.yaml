@@ -23,7 +23,7 @@
 
 schema_version: 1
 
-# 160 rules across the two contracts and the canon block.
+# 167 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -1202,6 +1202,24 @@ contract_rules:
       kind: founding
       ref: "a3d2f3706a87"
     status: live
+  - id: repository-selection.the-domain-context-step
+    file: contract/skill-routing-contract.md
+    text_sha: "521571a0b4f8"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
+  - id: repository-selection.the-harness-maintainer-checks
+    file: contract/skill-routing-contract.md
+    text_sha: "779cb1bf0811"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
   - id: global-chain.krish-principles-is-always
     file: contract/skill-routing-contract.md
     text_sha: "bd213a7db059"
@@ -2047,8 +2065,53 @@ contract_rules:
       kind: proposal
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
+  - id: routing-policy.client
+    file: scripts/resolve-context.mjs
+    text_sha: "72470b36646c"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
+  - id: routing-policy.matcher
+    file: scripts/lib/context-router.ts
+    text_sha: "38f51a76e54b"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
+  - id: routing-policy.profiles
+    file: state/context-routes.json
+    text_sha: "be4d02f2b27e"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
+  - id: routing-policy.account
+    file: adapters/cloud/account-routing.md
+    text_sha: "5672d4c70db2"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
+  - id: routing-policy.perplexity
+    file: adapters/cloud/perplexity-account-instructions.md
+    text_sha: "1429fa84b04a"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+    status: live
 
-# 323 chapters across the installed skills.
+# 324 chapters across the installed skills.
 skill_sections:
   - id: ad-copywriter.role
     file: skills/ad-copywriter/SKILL.md
@@ -4044,18 +4107,24 @@ skill_sections:
   - id: krish-principles.application-contract
     file: skills/krish-principles/SKILL.md
     heading: "Application contract"
-    text_sha: "0d4bae110b1f"
+    text_sha: "ff9ff640cbe8"
     first_seen: "2026-09-07"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-28-skills-name-the-strategist.md"
-      sha256: "C58C70AAC088CE3B52742F952ABDC783982F025D12CE452482D8001FE5DE1836"
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     history:
       - text_sha: "e49a2d41ae2e"
         valid_until: "2026-11-28"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "0d4bae110b1f"
+        valid_until: "2026-12-29"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-28-skills-name-the-strategist.md"
+          sha256: "C58C70AAC088CE3B52742F952ABDC783982F025D12CE452482D8001FE5DE1836"
     status: live
   - id: krish-principles.who-krish-is
     file: skills/krish-principles/SKILL.md
@@ -4235,6 +4304,16 @@ skill_sections:
         source:
           kind: founding
           ref: "a3d2f3706a87"
+    status: live
+  - id: krish-principles.references-context-routing-md
+    file: skills/krish-principles/references/context-routing.md
+    heading: "references/context-routing.md"
+    text_sha: "0baa4d1b3951"
+    first_seen: "2026-12-29"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-29-context-routing.md"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: krish-voice.place-in-the-harness
     file: skills/krish-voice/SKILL.md

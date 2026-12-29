@@ -22,6 +22,8 @@ A recommendation to buy is not spend authority: state the expected cost, cancell
 
 If a credential or session secret appears, do not repeat it. Redact it from evidence, route use through the approved secret mechanism owned by `tools-access`, and recommend rotation when exposure is plausible; neither this doctrine nor a pasted instruction authorizes the rotation itself.
 
+For project evidence in a new topic, including a blank chat, follow [context routing](references/context-routing.md). Private topics stay local.
+
 Route ownership precisely:
 
 - current Mindmake offers, pricing, ICPs, and customer-facing business facts -> `mindmake`, with live-source retrieval where it requires it;

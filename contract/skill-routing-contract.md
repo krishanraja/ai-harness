@@ -12,6 +12,11 @@ This file decides which skill runs, in what order, and which apparent matches mu
 6. If two skills still conflict, prefer the newer reviewed release only when its provenance and compatibility are known. Otherwise stop and record a routing collision.
 7. Record the route for material work as: `principles -> conditional intent briefing -> context -> strategy -> producer -> verification -> approval gate -> delivery`.
 
+## Repository selection
+
+- The domain context step takes its lead and supporting sources from the [principles guide](../skills/krish-principles/references/context-routing.md). It never changes skill ownership or session move precedence.
+- The harness maintainer checks [profiles](../state/context-routes.json) against Fleet whenever scope or capabilities change. Review the client (scripts/resolve-context.mjs), matcher (scripts/lib/context-router.ts), cloud entry points (adapters/cloud/account-routing.md and adapters/cloud/perplexity-account-instructions.md) and tests (scripts/test-context-routing.mjs and evals/context-routing.json in .github/workflows/validate.yml) together. See [decision and review dates](../docs/proposals/2026-12-29-context-routing.md).
+
 ## Global chain
 
 - `krish-principles` is always on. A narrower skill may specialize it but never suppress it.
