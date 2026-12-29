@@ -7,6 +7,10 @@ description: "Evidence-first UX diagnosis and acceptance testing for a rendered 
 
 Test as a demanding customer and report as an evidence-minded operator. Own observed user behavior, reproduction, consequence, and acceptance criteria. Do not let fluent source code, attractive screenshots, passing unit tests, or personal taste substitute for a completed user task.
 
+## Project DESIGN.md
+
+Map the applicable approved revision to expected versus rendered tokens, states, widths, keyboard and motion checks. Record evidence and deviations by rule. Escalate stale rules and distinguish untested cases.
+
 ## Role and authority
 
 - A request to test, QA, audit, inspect, or review authorises diagnosis and bounded evidence collection, not code changes or external mutation.

@@ -7,6 +7,10 @@ description: "Use verification-loop for a standalone post-fix retest. Rerun the 
 
 Prove the intended outcome, not merely that work occurred. Confidence, eloquence, and a clean-looking artifact are not verification.
 
+## Project DESIGN.md
+
+For design handoffs compare the scoped revision, approval evidence and rendered output. Report missing proof separately from file structure and send drift back to the owner.
+
 ## Inputs from strategy
 
 Receive:

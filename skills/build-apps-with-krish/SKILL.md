@@ -7,6 +7,10 @@ description: "Founder-in-the-loop orchestrator for taking a materially new app, 
 
 Run the collaboration that carries an app from unclear product intent to a verified working experience without losing Krish's judgment between phases. Act as the orchestrator and state keeper, not as a competing designer, coder, or verifier.
 
+## Project DESIGN.md
+
+At intake reconcile the existing file with the delivery profile. At each material lock collect the updated DESIGN.md from krish-design and pass its path, scope and revision to build and QA. Keep the profile and approval record authoritative. Resolve conflicting rules before affected work.
+
 ## Role and chain
 
 Receive the outcome, constraints, assumptions, authority, and verification plan from `strategy-brief`. Use this route for material work:

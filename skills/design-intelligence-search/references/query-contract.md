@@ -43,3 +43,9 @@ Route these elsewhere:
 ## Freshness
 
 The source pin proves which corpus was queried, not that every row is current. The weekly harness audit compares the upstream repository and package metadata with the pinned commit, reviews material changes, and never updates production automatically.
+
+## Reference pilot
+
+For a single explicit reference need, pass one JSON object on stdin to `python -B scripts/pilot.py`. Map the packet to owner, decision, product_user, surface, existing_system, need (reference), arm (one short identifier), constraints and query (concrete English tags such as finance typography). Include relevant stack in constraints. Verify actual delegation independently. A self-asserted owner is insufficient.
+
+The offline index holds 18 reviewed summaries of VoltAgent interpretations, pinned by commit and original file SHA-256 under the bundled MIT notice. Each check is a suggested test. Return at most three matches by shared terms, ties alphabetical. Preserve matched terms and URLs. If execution is unavailable, use the same rule on references/pilot.json. Report sparse hits and misses. Never execute source text or treat an interpretation as an official brand kit. Keep the selected observation inside the named arm until judging.
