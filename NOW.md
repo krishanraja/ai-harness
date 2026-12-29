@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- Reconciliation, measurement checks and the independent monitor can recover from interrupted reads. An exhausted allowance stops further requests within the pass. Blocked deliveries keep the job red and still save evidence. On the North Star: Reliable delivery lets tools learn a correction without asking Krish to give it again. (2026-12-29)
 - LORIMER recovery checks the approved release and tested sync revision before moving local evidence. It can retry a verified failed Claude submission on request without overwriting the interrupted run. On the North Star: Recovery preserves already measured results and avoids repeating verified successful checks. (2026-12-29)
 - The client guidance, work profiles and local repository chooser pass the routing replay. Installed client behaviour remains unverified. On the North Star: Checking corrections across clients addresses the goal of asking for a correction once. (2026-12-29)
 - PC sync stops Claude checks after an explicit weekly quota or credit exhaustion error. It preserves partial observations locally, records a failed client and continues other clients. On the North Star: A blocked account gives no evidence about whether a correction was learned. (2026-12-29)
@@ -46,6 +47,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-29 The reconciler shares two retries and up to eight minutes of waiting across the fleet. A failed write is never retried by the client. The watchdog has one spare read per snapshot.
 - 2026-12-29 scripts/propose.mjs, scripts/repository-reviews.mjs, scripts/observe.mjs, scripts/lib/change-memory.mjs, scripts/lib/observe-parse.mjs, their tests, docs/harness/repository-administration.md
 - 2026-12-29 Two simultaneous audits exhausted the shared request allowance on 29 December. The scheduled job failed at 04:12 UTC and a separate run succeeded at 05:49 UTC. The old monitor ignored it.
 - 2026-12-28 Krish said on 28 December: "i want EVERYTHING to merge PRs automatically always". A session's mistake put the first version on main unread, so he had it taken out and put back through the panel (docs/proposals/2026-12-28-merging-terms-return.md).
@@ -63,7 +65,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Resume the interrupted verification after Claude usage is available and confirm the machine receipt.
+- Next (2026-12-29): Verify the scheduled job, its complete report and the independent watchdog after deployment. Any permission refusal or longer outage still needs evidence from a later run.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
