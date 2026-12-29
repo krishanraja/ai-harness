@@ -179,6 +179,8 @@ test('a merged change records hours to decision', rows.find((r) => r.pr === 130)
 test('an unmerged change closed as superseded reads as expired', rows.find((r) => r.pr === 131)?.event === 'expired')
 const withBody = proposalRows([{ number: 402, head: { ref: 'harness/change-2026-12-21-process-process-2026-12-21' }, created_at: '2026-12-21T00:00:00Z', body: '**A title**\n\n- Candidate: `process:always-on-drift` (process)\n- Evidence ids: `scoreboard-2026-W49`, `scoreboard-2026-W51`\n- Measurement: 12700\n' }], new Set())
 test('a change request is logged with the candidate it answered and what it rested on', withBody[0]?.candidate === 'process:always-on-drift' && withBody[0].evidence.length === 2 && withBody[0].measured === 12700 && rows.every((r) => !('candidate' in r)))
+const suggestion = proposalRows([{ number: 476, head: { ref: 'harness/repository-learning-fd807979ad323f284b32' }, created_at: '2026-12-28T00:00:00Z', closed_at: '2026-12-29T00:00:00Z', body: 'Proposed knowledge: text\n\n- Candidate: `repository:88012f4305a2e456`\n- Evidence ids: `c520053d5d0c5b68`\n- Measurement: 1' }], new Set())
+test('a closed suggestion for one repository is logged with what it rested on, apart from change requests', suggestion[0]?.kind === 'repository-learning' && suggestion[0].event === 'closed' && suggestion[0].candidate === 'repository:88012f4305a2e456' && suggestion[0].evidence.join() === 'c520053d5d0c5b68' && suggestion[0].measured === 1)
 test('proposal rows are idempotent', proposalRows(pulls, new Set(rows.map((r) => r.id))).length === 0)
 
 // an unread repository

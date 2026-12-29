@@ -14,6 +14,7 @@ import { openReviews, promoteOwnerReviews, repositoryCandidates, REVIEWS } from 
 import { inspectRegion, planAdministration, renderAdministration, OWNED } from './repository-admin.mjs'
 import { reconcileRepository } from './reconcile-repository-admin.mjs'
 import { loadLedger } from './propose.mjs'
+import { proposalRows } from './lib/observe-parse.mjs'
 
 const root = mkdtempSync(join(tmpdir(), 'repository-learning-loop-'))
 const put = (path, text) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text) }
@@ -153,7 +154,7 @@ try {
     validation: 'Replay a narrow revision against its accumulated accepted brief.',
     rollback: 'A subsequent owner-reviewed correction can supersede this exact procedure.',
   }
-  let reviewText = '', reviewBranch = null, mergedBy = 'fixture-bot'
+  let reviewText = '', reviewBranch = null, reviewBody = '', mergedBy = 'fixture-bot'
   const reviewBase = 'b'.repeat(40), reviewMerge = 'd'.repeat(40)
   const reviews = {
     owner: contract.owner,
@@ -168,7 +169,7 @@ try {
       reviewText = files[REVIEWS]
       return { sha: 'c'.repeat(40) }
     },
-    openPull: async (repo, pull) => { assert.equal(pull.draft, true); return { number: 7 } },
+    openPull: async (repo, pull) => { assert.equal(pull.draft, true); reviewBody = pull.body; return { number: 7 } },
     getFile: async (repo, path, ref) => { assert.equal(path, REVIEWS); return { text: ref === reviewMerge ? reviewText : '' } },
     listPulls: async () => [{ number: 7, merged_at: occurred, head: { ref: reviewBranch } }],
     req: async (method, path) => {
@@ -181,6 +182,13 @@ try {
   const mixed = await openReviews({ gh: reviews, proposals: [{ ...proposal, why: 'https://example.invalid/link' }, proposal], root })
   assert.deepEqual(mixed.map((x) => x.status), ['refused', 'proposed'], 'One proposal that breaks the gate is refused and the valid one is still drafted')
   assert.equal(mixed[0].reason, 'invalid_review_text')
+  // The request Krish closes is read back from its own text, as the nightly observer does, and not made again.
+  const log = join(root, 'brain/proposals.jsonl')
+  const offered = () => repositoryCandidates(root).some((c) => c.id === proposal.candidate_id)
+  assert.ok(offered(), 'The suggestion is on offer before he has answered it')
+  put(log, jsonl(proposalRows([{ number: 7, head: { ref: reviewBranch }, created_at: occurred, closed_at: occurred, body: reviewBody }], new Set())))
+  assert.ok(!offered(), 'A suggestion he closed is not offered again')
+  rmSync(log)
   assert.equal(knowledgeHistory(root).length, 2, 'Drafting a review never accepts its proposed meaning')
   assert.deepEqual(await promoteOwnerReviews({ gh: reviews, root, write: true }), [], 'A bot merge never accepts meaning')
   mergedBy = contract.owner // A mocked owner identity, in this disposable test policy only.

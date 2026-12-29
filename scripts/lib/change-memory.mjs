@@ -49,11 +49,11 @@ export function requestOf(body) {
   return { candidate, ...(evidence.length ? { evidence } : {}), ...(measured ? { measured: Number(measured) } : {}) }
 }
 
-/** One entry per change request, oldest first: when it opened, how it stands and what it meant. */
-export function changeHistory(proposals) {
+/** One entry per request of one kind, oldest first: when it opened, how it stands and what it meant. */
+export function changeHistory(proposals, kind = 'change') {
   const byPr = new Map()
   for (const p of proposals) {
-    if (p.kind !== 'change' || !(p.event in RANK)) continue
+    if (p.kind !== kind || !(p.event in RANK)) continue
     const e = byPr.get(p.pr) || { pr: p.pr, branch: p.branch, opened_at: null, event: null, at: null, candidate: null, evidence: null, measured: null }
     if (p.event === 'opened') e.opened_at = p.at
     if (!e.event || RANK[p.event] >= RANK[e.event]) { e.event = p.event; e.at = p.at }
