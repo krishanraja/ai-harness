@@ -175,12 +175,18 @@ for (const path of ['claude/CLAUDE.md', 'codex/AGENTS.md', 'cursor/krish-core.md
 assert.ok(read('skills/krish-principles/SKILL.md').includes('references/context-routing.md'))
 const guide = read('skills/krish-principles/references/context-routing.md')
 assert.match(guide, /resolve_context/)
-assert.match(guide, /krish-operating-contract\.md#observation-capture/)
+assert.ok(guide.includes('https://github.com/krishanraja/ai-harness/blob/main/contract/krish-operating-contract.md#observation-capture'))
 assert.doesNotMatch(guide, /keep only failure class/i)
 for (const path of ['cloud/account-routing.md', 'cloud/perplexity-account-instructions.md']) {
   const instructions = read('adapters/' + path)
   assert.match(instructions, /resolve_context/)
-  assert.match(instructions, /private/i)
+  if (path.endsWith('account-routing.md')) assert.match(instructions, /private/i)
+  else {
+    assert.ok(instructions.length <= 1500)
+    assert.ok(instructions.includes('Work with Krish Raja. Apply krish-principles to substantive work.'))
+    assert.ok(instructions.includes('Use resolve_context for work only.'))
+    assert.ok(instructions.includes('Before material execution: strategy-brief. After work/fixes: verification-loop and evidence.'))
+  }
 }
 const p95 = timings.sort((a, b) => a - b)[Math.floor(timings.length * .95)]
 assert.ok(p95 < 500, 'warm local p95 over 500 ms')

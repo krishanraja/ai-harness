@@ -142,14 +142,15 @@ t('a rule file beside a skill has its own entry, and an edit to it needs a sourc
 
 t('a changed routing implementation or profile cannot keep its old approval', () => {
   const root = fixture()
-  const files = ['scripts/resolve-context.mjs', 'scripts/lib/context-router.ts', 'state/context-routes.json']
-  for (const dir of ['scripts/lib', 'state']) mkdirSync(join(root, dir), { recursive: true })
+  const files = ['scripts/resolve-context.mjs', 'scripts/lib/context-router.ts', 'state/context-routes.json',
+    'adapters/cloud/account-routing.md', 'adapters/cloud/perplexity-account-instructions.md']
+  for (const dir of ['scripts/lib', 'state', 'adapters/cloud']) mkdirSync(join(root, dir), { recursive: true })
   for (const file of files) writeFileSync(join(root, file), 'original')
   const ledger = ledgerFor(root)
   assert(check(ledger, root).problems.length === 0, 'fresh ledger should pass')
   for (const file of files) writeFileSync(join(root, file), 'changed')
   const { problems } = check(ledger, root)
-  assert(problems.length === files.length && problems.every(x => x.includes('changed but brain/rules.yaml')), 'all three changes need provenance')
+  assert(problems.length === files.length && problems.every(x => x.includes('changed but brain/rules.yaml')), 'both cloud entry points and all routing files need provenance')
 })
 
 t('a canon that matches its ledger reports nothing', () => {

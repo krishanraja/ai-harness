@@ -232,6 +232,8 @@ export function extract(root = HARNESS) {
     client: 'scripts/resolve-context.mjs',
     matcher: 'scripts/lib/context-router.ts',
     profiles: 'state/context-routes.json',
+    account: 'adapters/cloud/account-routing.md',
+    perplexity: 'adapters/cloud/perplexity-account-instructions.md',
   })) {
     if (!existsSync(join(root, file))) continue
     const text = read(file, root).replace(/\r\n/g, '\n').trim()
