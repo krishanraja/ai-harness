@@ -127,12 +127,17 @@
     "source": "repository_dispatch"
   },
   "vault-deposit-lorimer": {
-    "last_run": "2026-12-24T07:32:25.646Z",
-    "status": "blocked",
-    "dispatch_run": 386,
-    "failing_since": "2026-12-24T07:32:25.646Z",
-    "failing_runs": 1,
-    "reasons": [],
+    "last_run": "2026-12-29T07:42:50.990Z",
+    "status": "ok",
+    "dispatch_run": 391,
+    "outages": [
+      {
+        "since": "2026-12-24T07:32:25.646Z",
+        "until": "2026-12-29T07:42:50.990Z",
+        "runs": 1,
+        "reasons": []
+      }
+    ],
     "source": "repository_dispatch"
   }
 }
