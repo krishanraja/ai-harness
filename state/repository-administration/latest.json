@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T05:49:31.750Z",
+  "generated_at": "2026-12-29T05:53:18.644Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "ee6a02e93b243b3e3ea3137e1acc94c2b87216df",
+      "base": "21e7c777f987445055a271328d71e69f5b144842",
       "brain_revision": "848375e34d49",
       "before": 536311,
       "after": 536311,
@@ -52,7 +52,7 @@
     },
     {
       "repository": "ai-harness",
-      "base": "2caf5373159f130cf9df286e869aa2f3f65b6650",
+      "base": "5f74d713b03657819470fd8f4fb30b7f9621403f",
       "brain_revision": "155b79828fb7",
       "before": 35902,
       "after": 35902,
