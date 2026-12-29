@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- ContextKit shares local Git checkout notes across three coding clients. Disposable tests pass. PC installation and live hook trust remain unverified. On the North Star: Shared decisions can reduce repeated corrections. No change to the weekly count was measured. (2026-12-29)
 - The design pilot adds 18 pinned references and carries scoped DESIGN.md approvals through 11 skills. Offline tests passed. Client adoption and design quality remain unmeasured. On the North Star: Reusing a confirmed design decision targets repeated corrections directly. (2026-12-29)
 - Enabled discovery of requested bids and presentations after the LORIMER catalogue failure. On the North Star: One routing correction should reach all three clients without Krish repeating it. (2026-12-29)
 - The release tag step now checks GitHub Actions in its own PowerShell syntax; run 52408818888 had stopped before tag creation, and an offline test parses the step. Proposal Engine and Strategy Decks now share Strategist's validated brief, and a draft with missing terms withheld pricing. Their effect on repeated corrections is unmeasured. (2026-12-28)
@@ -53,7 +54,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Reuse one approved project revision on a second surface and check whether build and QA preserve it without a repeated correction.
+- Next (2026-12-29): Check the ContextKit result in the next normal PC sync and recover a sample decision from a second client.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
