@@ -105,6 +105,24 @@ function Assert-RunningSyncScriptOnGitRef {
 # main deadlocked the install path, which refuses to switch to a revision it is
 # not itself running, so the PC needed a person at the keyboard to move on.
 # A dirty or diverged checkout is left exactly as it is.
+# ContextKit is separate from the managed skill roots. A failed local
+# dependency or an unsupported settings file must not block skill updates.
+function Sync-ContextKit {
+    try {
+        $head = Invoke-NativeCapture -FilePath 'git' -Arguments @('rev-parse','HEAD','origin/main')
+        if ($head.ExitCode -ne 0 -or $head.Lines.Count -ne 2 -or $head.Lines[0] -cne $head.Lines[1]) { return 'checkout-mismatch' }
+        $entry = Join-Path $RepositoryRoot 'scripts\contextkit\contextkit.py'
+        $launcher = Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        $arguments = @('-I', $entry, 'sync')
+        if ($launcher) { $arguments = @('-3') + $arguments }
+        else { $launcher = Get-Command python.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1 }
+        $result = Invoke-NativeCapture -FilePath $launcher.Source -Arguments $arguments
+        if ($result.ExitCode -ne 0) { return 'install-failed' }
+        if ($result.Text.Trim() -eq 'disabled') { return 'disabled' }
+        return 'installed'
+    } catch { return 'unavailable' }
+}
+
 function Update-HarnessCheckout {
     $status = Invoke-NativeCapture -FilePath 'git' -Arguments @('status', '--porcelain', '--untracked-files=no')
     Assert-NativeSuccess -Result $status -Label 'Repository status'
@@ -1993,6 +2011,7 @@ try {
             & (Get-Process -Id $PID).Path @forward
             exit $LASTEXITCODE
         }
+        if ($runRecord.checkout -eq 'current') { $runRecord.contextkit = Sync-ContextKit }
         if ($hostDefinition.HostSlug -eq 'lorimer') { $runRecord.session_miner = Invoke-WeeklySessionMiner }
     }
     $latest = Get-LatestHarnessRelease
