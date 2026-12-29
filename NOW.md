@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-28","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner heartbeat missing or stale; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-28. Measuring it is the first job.
 
+- An opt-in Antigravity helper isolates structural reads and selected Python checks on Linux. Two real sessions retrieved source locations and kept a failing check's exit code. No general shell permission was granted. On the North Star: Shared project history can carry a decision to the next developer. (2026-12-29)
 - Restricted Windows sessions can create a temporary directory and then lose access to it. A cold lookup now uses Graphify in memory before staging files under that token. On the North Star: Reliable lookup keeps project history usable across clients. (2026-12-29)
 - Read-only sessions can query Graphify without writing an index. The sync retains quota holds and bounds client verification. A Linux updater checks for local changes. On the North Star: Shared decisions can prevent repeated corrections. The weekly count remains unmeasured. (2026-12-29)
 - Reconciliation, measurement checks and the independent monitor can recover from interrupted reads. An exhausted allowance stops further requests within the pass. Blocked deliveries keep the job red and still save evidence. On the North Star: Reliable delivery lets tools learn a correction without asking Krish to give it again. (2026-12-29)
@@ -67,7 +68,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Check the installed revision with both a read-only and a scoped writable session.
+- Next (2026-12-29): Verify the enrolled updater against the merged source and check a fresh session.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
