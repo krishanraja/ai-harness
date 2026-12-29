@@ -329,8 +329,12 @@ const evidenceKeys = (c) => [...new Set((c.standing_key ? [c.standing_key] : c.e
  * words that is as many new records, over any number of weeks, as were
  * refused: each time he says it again counts. For what the machinery reports
  * it is twice the size, because the same condition writes new rows every week.
+ *
+ * A suggested rule for one repository is held in the same way, against the
+ * earlier suggestions for that repository alone.
  */
 export function answeredBefore(c, history, { rows, policy }) {
+  if (c.scope === 'repository') rows = rows.filter((r) => r.repo === c.repository)
   const byId = new Map(rows.map((r) => [r.id, r]))
   const keys = c.evidence_keys
   const mine = keys.map((k) => byId.get(k)).filter(Boolean)
@@ -342,13 +346,13 @@ export function answeredBefore(c, history, { rows, policy }) {
     return (r) => (taste || tasteKey(r) ? tasteKey(r) === taste : jaccard(all, words(r.quote)) > num(policy.cluster_jaccard, 0.35))
   }
   const by = holding(history, (e) => {
-    if (e.candidate?.split(':')[0] !== c.type) return false
+    if (e.candidate?.split(':')[0] !== c.id.split(':')[0]) return false
     if (!e.evidence) return e.candidate === c.id
     // A finding that closed and opened again since is a new fact.
     if (c.standing_key) return e.evidence.includes(keys[0]) && String(e.opened_at).slice(0, 10) >= c.opened
     if (e.evidence.some((k) => keys.includes(k))) return true
     if (!clustered) return false
-    const theirs = e.evidence.map((k) => byId.get(k)).filter(Boolean)
+    const theirs = e.evidence.map((k) => byId.get(k)).filter((r) => r && (c.scope !== 'repository' || TYPE_OF[r.class] === c.type))
     return theirs.length > 0 && mine.some(joining(theirs))
   })
   if (!by.length || by.some((e) => e.event === 'opened') || by.some((e) => !e.evidence)) return by
@@ -418,10 +422,15 @@ export function buildCandidates({ root = HARNESS, rows, policy, today, cutoff, a
     c.priority = PRIORITY[c.type] || 9
     c.evidence_keys = evidenceKeys(c)
   }
+  for (const c of repositoryCandidates) {
+    c.measured = new Set(c.evidence.map((r) => r.episode_id || r.id)).size
+    c.evidence_keys = evidenceKeys(c)
+  }
   const history = changeHistory(proposals)
+  const suggested = changeHistory(proposals, 'repository-learning')
   let held = 0
-  for (const list of [candidates, consolidation]) {
-    for (let i = list.length - 1; i >= 0; i--) if (answeredBefore(list[i], history, { rows, policy }).length) { list.splice(i, 1); held++ }
+  for (const [list, asked] of [[candidates, history], [consolidation, history], [repositoryCandidates, suggested]]) {
+    for (let i = list.length - 1; i >= 0; i--) if (answeredBefore(list[i], asked, { rows, policy }).length) { list.splice(i, 1); held++ }
   }
   candidates.sort((a, b) => a.priority - b.priority || b.evidence.length - a.evidence.length)
   const top = num(policy.brief_top, 6)

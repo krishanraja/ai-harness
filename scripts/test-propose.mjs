@@ -107,6 +107,20 @@ const refusedWait = week(one, '2026-12-06', '2026-12-13').chosen.find((c) => c.t
 test('the same friction with every row replaced is held', heldWith([...one, ...waits(14, 9, 'b')], '2026-12-14', '2026-12-21', asked(refusedWait, '2026-12-13', no), 'friction'))
 test('friction twice the size of what was refused is offered', week([...one, ...waits(14, 10, 'b')], '2026-12-14', '2026-12-21', asked(refusedWait, '2026-12-13', no)).chosen.some((c) => c.type === 'friction'))
 
+// A suggested rule for one repository that Krish closed stays closed, in that repository only.
+const limit = (day, id, repo = 'content-engine') => on(day, id, { class: 'ruling', source: 'commit', repo, quote: `the Wednesday board items are chalked automatically for every published piece, ${id}.` })
+const ownRules = (theRows, log) => week(theRows, '2026-12-13', '2026-12-20', log).repositoryCandidates
+const once = [limit('2026-12-14', 'limit-one')]
+const suggestion = ownRules(once)[0]
+const suggested = (...events) => asked(suggestion, '2026-12-15', ...events).map((e) => ({ ...e, kind: 'repository-learning' }))
+const declined = suggested({ ...no, at: '2026-12-16T00:00:00Z' })
+test('a suggested rule for one repository is offered once', suggestion?.id.startsWith('repository:') && suggestion.evidence_keys.join() === 'limit-one' && suggestion.measured === 1)
+test('one that Krish closed is held and counted', ownRules(once, declined).length === 0 && week(once, '2026-12-13', '2026-12-20', declined).held === 1)
+test('one still open is not drafted a second time', ownRules(once, suggested()).length === 0)
+test('it is offered again when he says the same thing again', ownRules([...once, limit('2026-12-17', 'limit-two')], declined).length === 1)
+test('the same words in another repository are a question of their own', ownRules([limit('2026-12-10', 'limit-one'), limit('2026-12-14', 'limit-else', 'AEO-Engine')], declined).map((c) => c.repository).join() === 'AEO-Engine')
+test('a refused change request holds no suggested rule', ownRules(once, declined.map((e) => ({ ...e, kind: 'change' }))).length === 1)
+
 // Taste-ledger rows share one sentence, so words must never join two of them.
 const slugRow = (day, slug) => on(day, `taste-${slug}-${day}`, { class: 'correction', evidence: `inbox:taste-ledger:${day}:one:${slug}`, quote: `[github-actions] Krish gave the same correction (${slug}) again this week. Related: krish-voice.` })
 const slugRows = [slugRow('2026-12-07', 'tone.plain'), slugRow('2026-12-07', 'layout.wide'), slugRow('2026-12-14', 'tone.plain'), slugRow('2026-12-14', 'layout.wide')]

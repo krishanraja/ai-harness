@@ -292,7 +292,7 @@ if (!only || only === 'ai-harness') {
       if (record({
         source: 'proposal', repo: 'ai-harness', evidence: `proposal:${row.pr}:${row.event}`,
         class: 'proposal', dated: String(row.at || today).slice(0, 10),
-        quote: `${row.kind === 'change' ? 'Change request' : 'Proposal'} ${row.branch.replace(/^harness\/(proposals|change)-/, '')} (pull request ${row.pr}) was ${row.event}.`,
+        quote: `${{ change: 'Change request', 'repository-learning': 'Suggested repository rule' }[row.kind] || 'Proposal'} ${row.branch.replace(/^harness\/(proposals|change|repository-learning)-/, '')} (pull request ${row.pr}) was ${row.event}.`,
         author: pr.user?.login || null, url: pr.html_url || null,
       })) stats.proposals++
     }

@@ -242,16 +242,15 @@ export function updateStanding(prev, findings, today) {
 }
 
 /**
- * Lifecycle rows for steward pull requests: weekly proposal documents and,
- * once they exist, change requests. Idempotent against ids already recorded.
+ * Lifecycle rows for steward pull requests: weekly proposal documents, change
+ * requests, and suggested rules for one repository (repository-learning). Idempotent against ids already recorded.
  */
 export function proposalRows(pulls, knownIds) {
   const rows = []
   for (const pr of pulls) {
     const head = pr.head?.ref || ''
-    const kind = head.startsWith('harness/proposals-') ? 'proposals' : head.startsWith('harness/change-') ? 'change' : null
+    const [, kind, tag] = head.match(/^harness\/(proposals|change|repository-learning)-(.*)$/) || []
     if (!kind) continue
-    const tag = head.replace(/^harness\/(proposals|change)-/, '')
     const expired = (pr.labels || []).some((l) => (l.name || l) === 'superseded')
     const state = pr.merged_at ? 'merged' : pr.closed_at ? (expired ? 'expired' : 'closed') : 'opened'
     const rowId = `${kind}-${tag}.${state}`
@@ -263,7 +262,7 @@ export function proposalRows(pulls, knownIds) {
     rows.push({
       id: rowId, at, event: state, kind, pr: pr.number, branch: head,
       // What it meant and what it rested on, so the learner can tell a repeat from a new one.
-      ...(kind === 'change' ? requestOf(pr.body) : {}),
+      ...(kind !== 'proposals' ? requestOf(pr.body) : {}),
       ...(kind === 'proposals' ? { proposal: `docs/proposals/${tag}.md` } : {}),
       ...(hours !== null ? { hours_to_decision: hours } : {}),
       note: 'Recorded by scripts/observe.mjs.',

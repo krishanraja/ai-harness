@@ -52,6 +52,11 @@ actual merge by `krishanraja` accepts its exact scoped meaning. The promotion
 worker checks the merge actor, changed-file boundary, append-only record,
 merge revision and content hash. The publisher never approves new meaning.
 
+A suggestion he closes is remembered. `observe.mjs` records each one's outcome
+in `brain/proposals.jsonl`, and `propose.mjs` holds the same suggestion back,
+also when it returns in other words. It is made again only when the evidence
+behind it has doubled, the rule change requests already follow.
+
 ## Whole-repository administration
 
 `brain/repositories/*.json` describes entry routes, system sources, workflows,
