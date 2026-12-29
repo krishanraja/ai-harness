@@ -1313,6 +1313,23 @@ function Resolve-RepeatedCanaryResult {
     return [pscustomobject]$summary
 }
 
+# Only a provider error result can stop an entire sheet. A transient 429,
+# a prompt mentioning a limit, or an ordinary model response cannot.
+function Test-ClaudeQuotaExhausted($Run) {
+    if ($Run.TimedOut) { return $false }
+    foreach ($line in @($Run.Stdout -split "\r?\n")) {
+        if ($line -notmatch 'weekly limit|out of usage credits') { continue }
+        try { $event = ConvertFrom-Json -InputObject $line -AsHashtable -ErrorAction Stop }
+        catch { continue }
+        if ($event -is [Collections.IDictionary] -and $event['type'] -ceq 'result' -and
+            $event['is_error'] -is [bool] -and $event.is_error -and $event['api_error_status'] -eq 429 -and
+            $event['result'] -is [string] -and $event.result -match 'weekly limit|out of usage credits') {
+            return $true
+        }
+    }
+    return $false
+}
+
 function Invoke-ClaudeCanary {
     param(
         [Parameter(Mandatory = $true)]$Case,
@@ -1334,6 +1351,9 @@ function Invoke-ClaudeCanary {
         '--disallowedTools', 'mcp__*'
     )
     $run = Invoke-ProcessCapture -FilePath $claude -Arguments $arguments -WorkingDirectory $WorkingDirectory -TimeoutSeconds $CanaryTimeoutSeconds
+    if (Test-ClaudeQuotaExhausted $run) {
+        return [pscustomobject]@{ id = $Case.id; outcome = 'unreachable'; note = 'Claude usage exhausted.'; loaded_skills = @(); quota_exhausted = $true }
+    }
     $unavailable = [pscustomobject]@{ id = $Case.id; outcome = 'unreachable'; note = "Claude did not complete a verifiable turn ($(Get-ClientFailureClass $run))."; loaded_skills = @() }
     if ($run.TimedOut -or $run.ExitCode -ne 0) { return $unavailable }
     $loaded = [Collections.Generic.List[string]]::new()
@@ -1480,7 +1500,15 @@ function New-LiveCanaryReport($Surface, $ReleaseId, $RunDirectory, $Manifest, $A
             if ($Surface.Client -eq 'codex') {
                 return Invoke-CodexCanary -Case $case -Surface $Surface -WorkingDirectory $workingDirectory -CatalogText $catalogText -CanonicalNames $canonicalNames
             }
-            return Invoke-ClaudeCanary -Case $case -WorkingDirectory $workingDirectory
+            $response = Invoke-ClaudeCanary -Case $case -WorkingDirectory $workingDirectory
+            if ($response.PSObject.Properties['quota_exhausted'] -and $response.quota_exhausted) {
+                # Save partial observations locally. Never construct a receipt
+                # or synthetic attempts for checks we could not run.
+                $partial = [ordered]@{ completed = $results.ToArray(); current = $case.id; prior_attempts = $attempts.ToArray() }
+                Write-JsonFile -Path (Join-Path $RunDirectory 'claude-quota-partial.json') -Value $partial -CreateOnly
+                throw [System.InvalidOperationException]::new('Claude canary quota exhausted.')
+            }
+            return $response
         }
         $attempts = New-Object System.Collections.Generic.List[object]
         $result = & $invokeCase
@@ -1535,7 +1563,13 @@ function Invoke-SurfaceCanaries {
         Write-Host "Revalidating saved Claude submission from $ResumeVerificationFrom"
     }
     else {
-        $report = New-LiveCanaryReport $Surface $ReleaseId $RunDirectory $Manifest $Asker
+        try {
+            $report = New-LiveCanaryReport $Surface $ReleaseId $RunDirectory $Manifest $Asker
+        }
+        catch [System.InvalidOperationException] {
+            if ($Surface.Client -cne 'claude' -or $_.Exception.Message -cne 'Claude canary quota exhausted.') { throw }
+            return [pscustomobject]@{ surface = $Surface.Id; client = 'claude'; status = 'failed'; reason = 'usage-limit' }
+        }
         Write-JsonFile -Path $submittedPath -Value $report -CreateOnly
     }
     $recordArguments = @(

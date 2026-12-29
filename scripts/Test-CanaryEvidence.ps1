@@ -38,6 +38,14 @@ function Get-FixtureOutcome($Body, $Client = 'codex', $Exit = 0, $Timeout = $fal
 }
 
 try {
+    $weekly = @{type='result';is_error=$true;api_error_status=429;result='Weekly limit reached'}
+    $blocked = Get-FixtureOutcome (New-Event $weekly) 'claude' 1
+    Assert-Fixture $blocked.quota_exhausted $true 'Stop after a confirmed weekly limit'
+    $weekly.result = 'Try later'
+    Assert-Fixture (Test-ClaudeQuotaExhausted ([pscustomobject]@{TimedOut=$false;Stdout=(New-Event $weekly)})) $false 'Do not suppress ordinary rate limits'
+    $weekly.result = 'out of usage credits'
+    $weekly.is_error = $false
+    Assert-Fixture (Test-ClaudeQuotaExhausted ([pscustomobject]@{TimedOut=$false;Stdout=(New-Event $weekly)})) $false 'Ignore the phrase in normal text'
     $turn = New-Event @{type='turn.completed'}
     $read = New-Read 'verification-loop'
     $other = New-Read 'krish-principles'
@@ -124,6 +132,24 @@ try {
     $ResumeVerificationFrom = $null
     $fixture.client = 'codex'
     $fixture.surface = 'codex-current'
+    & {
+        $script:calls = 0
+        $ResumeVerificationFrom = $null
+        function Invoke-NativeCapture {
+            [pscustomobject]@{ExitCode=0;Text='{"release":"fixture","cases":[{"id":"one","prompt":"fixture"},{"id":"two","prompt":"fixture"}]}'}
+        }
+        function Invoke-ProcessCapture {
+            $script:calls++
+            [pscustomobject]@{ExitCode=1;TimedOut=$false;Stdout='{"type":"result","is_error":true,"api_error_status":429,"result":"out of usage credits"}'}
+        }
+        $claude = [pscustomobject]@{ Id = 'claude-code-user'; Client = 'claude' }
+        $manifest = [pscustomobject]@{skills=@([pscustomobject]@{name='fixture'})}
+        $blocked = Invoke-SurfaceCanaries $claude 'fixture' $work $manifest 'fixture'
+        Assert-Fixture $script:calls 1 'No further requests after hard quota'
+        Assert-Fixture $blocked.status 'failed' 'Quota cannot pass'
+        Assert-Fixture $blocked.reason 'usage-limit' 'Quota surfaced'
+        Assert-Fixture (Test-Path (Join-Path $work 'canary-submission-claude-code-user.json')) $false 'No synthetic report'
+    }
     function New-LiveCanaryReport { $fixture }
     $recorded = Invoke-SurfaceCanaries $surface $sheet.release $work @{} $asker
     Assert-Fixture $recorded.status failed 'Valid failed receipt'
