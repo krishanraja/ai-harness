@@ -9,7 +9,7 @@ SECTIONS = (
     "User action and design principle", "Brand and token sources",
     "Colour and typography", "Spacing and layout", "Components and states",
     "Interaction and motion", "Responsive behaviour", "Accessibility",
-    "Avoid", "Verification plan", "Decision history",
+    "Avoid", "Verification plan", "Decision reference",
 )
 TITLE = "# Project design\n\nScope is limited to the cited approval. No release authority."
 
