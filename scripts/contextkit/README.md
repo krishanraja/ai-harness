@@ -47,3 +47,13 @@ Check output reduction locally with the following command.
     python3 ~/.contextkit/contextkit.py stats
 
 The usage.tsv log stores two numbers per filtered invocation, including graph commands. Stats totals the raw subprocess bytes and the estimated UTF-8 size after filtering, including the wrapper header. Their difference can be negative. These figures exclude model reasoning, tool definitions, graph preparation and follow-up reads. They do not measure billed tokens. No usage report leaves the machine automatically.
+
+## Read-only and unattended clients
+
+A denied private index directory uses Graphify's structural extraction in memory. It runs again for each lookup. The fallback returns up to 16 matching locations or direct neighbours and does not persist an index. It needs no new write grant. Read-only sessions can recover decisions and handoffs. Saving new ones still requires a writable session with permission for the checkout's private state. Stop snapshots depend on the client's trusted hook runner.
+
+For a Linux account with an existing install, compare the installed script with the reviewed main revision before the first run of sync-linux.sh. Schedule that script as the same user under a five-minute timeout. It needs Git, Python, flock and sha256sum. It reads public main over HTTPS, checks for drift against its last installed hash, respects the disabled marker, and records the time, result and source commit in the private last-sync file. A running receipt older than five minutes indicates interruption. To roll back, pause the timer, check the previous script against the original Git revision and run that script with sync. Verify the restored file and client rules before resuming updates. Keep the prior hash until reconciliation.
+
+In headless Antigravity check the final response, tool output and denied_actions even when status is SUCCESS. A command requiring interactive review cannot run in print mode. Do not auto-approve arbitrary commands through the run wrapper.
+
+The PC sync checks a local hold before Claude canaries. A confirmed weekly rejection uses the structured provider reset plus five minutes when available, otherwise a seven-day hold. Expiry only permits the next requested verification. A parity-only run never proves client behaviour. The canary phase stops starting requests after 85 minutes and retains partial results.

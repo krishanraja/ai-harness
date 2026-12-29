@@ -165,11 +165,18 @@ try {
         }
         $claude = [pscustomobject]@{ Id = 'claude-code-user'; Client = 'claude' }
         $manifest = [pscustomobject]@{skills=@([pscustomobject]@{name='fixture'})}
-        $blocked = Invoke-SurfaceCanaries $claude 'fixture' $work $manifest 'fixture'
+        $private = Join-Path $work 'jobs/run'
+        $blocked = Invoke-SurfaceCanaries $claude 'fixture' $private $manifest 'fixture'
+        $again = Invoke-SurfaceCanaries $claude 'fixture' (Join-Path $work 'jobs/later') $manifest 'fixture'
+        Assert-Fixture $again.reason 'usage-limit' 'Hold covers a new run'
+        $reset = [DateTimeOffset]::UtcNow.AddHours(1).ToUnixTimeSeconds()
+        $event = New-Event @{type='rate_limit_event';rate_limit_info=@{status='rejected';rateLimitType='seven_day';resetsAt=$reset}}
+        $actual = Get-ClaudeRetryTime ([pscustomobject]@{Stdout=$event})
+        Assert-Fixture $actual.ToUnixTimeSeconds() ($reset+300) 'Respect provider reset plus buffer'
         Assert-Fixture $script:calls 1 'No further requests after hard quota'
         Assert-Fixture $blocked.status 'failed' 'Quota cannot pass'
         Assert-Fixture $blocked.reason 'usage-limit' 'Quota surfaced'
-        Assert-Fixture (Test-Path (Join-Path $work 'canary-submission-claude-code-user.json')) $false 'No synthetic report'
+        Assert-Fixture (Test-Path (Join-Path $private 'canary-submission-claude-code-user.json')) $false 'No synthetic report'
     }
     function New-LiveCanaryReport { $fixture }
     $recorded = Invoke-SurfaceCanaries $surface $sheet.release $work @{} $asker
