@@ -63,6 +63,23 @@ def read(p):
     return p.read_bytes().decode() if p.exists() else ""
 
 
+def managed_handlers(name, op, executable, script, shell_command, windows):
+    legacy = {"type": "command", "command": shell_command + " hook " + name + " " + op}
+    if name == "agy":
+        return legacy, legacy
+    prior = {"hooks": [legacy]}
+    if name == "claude" and windows:
+        # Git Bash treats bare Windows backslashes as escapes. Claude's exec
+        # form starts the venv executable directly, including paths with spaces.
+        direct = {
+            "type": "command",
+            "command": str(executable),
+            "args": [str(script), "hook", name, op],
+        }
+        return {"hooks": [direct]}, prior
+    return prior, prior
+
+
 def install(remove=False):
     codex = Path(os.getenv("CODEX_HOME") or home / ".codex").expanduser().resolve()
     claude = (
@@ -95,16 +112,19 @@ def install(remove=False):
             old,
             flags=re.DOTALL,
         )
-        changes[doc] = clean if remove else clean + "\n" + rule + "\n"
+        client_rule = rule
+        if win and name == "claude":
+            client_rule = rule.replace(
+                cmd, shlex.quote(python.as_posix()) + " " + shlex.quote(app.as_posix())
+            )
+        changes[doc] = clean if remove else clean + "\n" + client_rule + "\n"
         raw = read(hooks)
         settings = json.loads(raw or "{}")
         key = "contextkit-v1" if name == "agy" else "hooks"
         events = settings.setdefault(key, {})
         for event, op in [("SessionStart", "start"), ("Stop", "stop")]:
-            command = cmd + " hook " + name + " " + op
-            handler = {"type": "command", "command": command}
-            item = handler if name == "agy" else {"hooks": [handler]}
-            entries = [x for x in events.get(event, []) if x != item]
+            item, prior = managed_handlers(name, op, python, app, cmd, win)
+            entries = [x for x in events.get(event, []) if x not in (item, prior)]
             if not remove:
                 entries.append(item)
             if entries:
