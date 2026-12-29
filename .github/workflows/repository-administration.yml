@@ -82,8 +82,9 @@ jobs:
           node scripts/repository-reviews.mjs --promote --write
           node scripts/repository-brain.mjs --consolidate --write
           node scripts/validate-repository-brain.mjs
+      # Persist the evidence below even when this fails, but keep the failed
+      # job visible to the outside observer until a verified delivery.
       - name: Reconcile accepted views through checked pull requests
-        continue-on-error: true
         env:
           FLEET_TOKEN: ${{ secrets.FLEET_TOKEN }}
         run: node scripts/reconcile-repository-admin.mjs --write --merge --out state/repository-administration/latest.json

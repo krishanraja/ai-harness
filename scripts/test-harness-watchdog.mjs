@@ -372,6 +372,17 @@ const fetchImpl = async (url, options) => {
 }
 const observed = await collectWatchdogSnapshot(manifest(), { token: 'fixture-token', fetchImpl, now })
 assert.equal(report(observed).status, 'healthy')
+let transientCalls = 0
+const recoveredRead = await collectWatchdogSnapshot(manifest(), { token:'fixture-token', now, fetchImpl: async (...args) =>
+  ++transientCalls === 1 ? new Response('{}', {status:503}) : fetchImpl(...args) })
+assert.equal(report(recoveredRead).status, 'healthy')
+let quotaCalls = 0
+const limited = await collectWatchdogSnapshot(manifest(), { token:'fixture-token', now, fetchImpl: async () => {
+  quotaCalls++
+  return new Response('{}', { status:403, headers:{ 'x-ratelimit-remaining':'0' } })
+} })
+assert.equal(quotaCalls, 1)
+assert.notEqual(report(limited).status, 'healthy')
 assert.ok(calls.some((url) => url.includes('event=schedule')))
 assert.ok(calls.some((url) => url.includes(`ref=${sha}`)), 'Source receipts are read at an independently fetched immutable main revision')
 // A rare branch family that fell out of the bounded history is found by its pull requests and read from its own branch.
