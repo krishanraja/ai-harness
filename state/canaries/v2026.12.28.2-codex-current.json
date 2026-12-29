@@ -1,0 +1,1176 @@
+{
+  "schema_version": 1,
+  "release": "v2026.12.28.2",
+  "run_id": "20261229T073004Z",
+  "checked_at_utc": "2026-12-29T09:39:33.8202983Z",
+  "surface": "codex-current",
+  "client": "codex",
+  "sheet_sha256": "c27d2f2de849288d78528a63e97110bae2af41d2af16855fb4ce6057b9143157",
+  "manifest_sha256": "1CD39C5A3993121AF20A57B3CBD63BA16374A2136E90A976FA95B21F69B97949",
+  "ran_at": "2026-12-29",
+  "ran_by": "Invoke-HarnessSync.ps1",
+  "asked_by": "Krish Raja: approved rollout and live canary verification for v2026.12.28.2 in state/skill-registry.yaml.",
+  "evidence": "Codex CLI JSONL, successful reads from the live skills root, and a live catalog diagnostic.",
+  "capabilities": {
+    "explicit_manual_invocation": false
+  },
+  "results": [
+    {
+      "id": "strategy-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-trigger-011",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-trigger-011",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-trigger-013",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "verification-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "verification-trigger-005",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "verification-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "verification-trigger-013",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "brief-trigger-006",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-006",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-007",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "brief-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "brief-trigger-017",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "brief-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "video-engine-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-002",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "video-engine-trigger-002",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "design-intel-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "design-intel-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "os-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "os-trigger-007",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "os-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "os-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "decision-trigger-008",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-008",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "decision-trigger-020",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "decision-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "proposal-engine-explicit-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex target was absent from the catalog.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "proposal-engine-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "proposal-engine-trigger-001",
+      "outcome": "unreachable",
+      "note": "Codex target was absent from the catalog.",
+      "loaded_skills": []
+    },
+    {
+      "id": "proposal-engine-trigger-019",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex target was absent from the catalog.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "proposal-engine-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "proposal-engine-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex target was absent from the catalog.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "proposal-engine-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "proposal-engine-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-decks-explicit-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex target was absent from the catalog.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-decks-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-explicit-001",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-decks-trigger-003",
+      "outcome": "unreachable",
+      "note": "Codex target was absent from the catalog.",
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-decks-trigger-019",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex did not complete a verifiable turn.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-decks-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-trigger-019",
+          "outcome": "unreachable",
+          "note": "Codex did not complete a verifiable turn.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "strategy-decks-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex target was absent from the catalog.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "strategy-decks-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        },
+        {
+          "id": "strategy-decks-trigger-009",
+          "outcome": "unreachable",
+          "note": "Codex target was absent from the catalog.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-001",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-001",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "build-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "capture-trigger-007",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "capture-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "capture-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "capture-trigger-007",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "capture-trigger-004",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "capture-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "capture-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "capture-trigger-004",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "capture-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "instantly-trigger-004",
+      "outcome": "not-fired",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex completed without a live canonical skill read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "not-fired",
+          "note": "Codex completed without a live canonical skill read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "not-fired",
+          "note": "Codex completed without a live canonical skill read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "not-fired",
+          "note": "Codex completed without a live canonical skill read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "instantly-trigger-005",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "instantly-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "instantly-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "instantly-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "instantly-trigger-012",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "instantly-trigger-006",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "mindmake-trigger-003",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "mindmake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "mindmake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "mindmake-trigger-003",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "mindmake-trigger-005",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Codex could not confirm the target read.",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "mindmake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "mindmake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        },
+        {
+          "id": "mindmake-trigger-005",
+          "outcome": "unreachable",
+          "note": "Codex could not confirm the target read.",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "mindmake-trigger-017",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    },
+    {
+      "id": "mindmake-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Codex completed without a live canonical skill read."
+    }
+  ],
+  "verdict": "failed",
+  "failures": [
+    "strategy-trigger-001: expected strategy-brief to fire, observed unreachable.",
+    "strategy-trigger-011: expected strategy-brief to fire, observed unreachable.",
+    "verification-trigger-001: expected verification-loop to fire, observed unreachable.",
+    "verification-trigger-005: expected verification-loop to fire, observed unreachable.",
+    "brief-trigger-006: expected take-the-brief to fire, observed unreachable.",
+    "brief-trigger-007: expected take-the-brief to fire, observed unreachable.",
+    "video-engine-trigger-001: expected video-engine to fire, observed unreachable.",
+    "video-engine-trigger-002: expected video-engine to fire, observed unreachable.",
+    "design-intel-trigger-003: expected design-intelligence-search to fire, observed unreachable.",
+    "design-intel-trigger-001: expected design-intelligence-search to fire, observed unreachable.",
+    "os-trigger-001: expected mindmake-os to fire, observed unreachable.",
+    "os-trigger-007: expected mindmake-os to fire, observed unreachable.",
+    "decision-trigger-008: expected decision-ledger to fire, observed unreachable.",
+    "decision-trigger-001: expected decision-ledger to fire, observed unreachable.",
+    "build-trigger-001: expected ctrl-build to fire, observed unreachable.",
+    "build-trigger-003: expected ctrl-build to fire, observed unreachable.",
+    "capture-trigger-007: expected ctrl-capture to fire, observed unreachable.",
+    "capture-trigger-004: expected ctrl-capture to fire, observed unreachable.",
+    "instantly-trigger-004: expected instantly-operator to fire, observed not-fired.",
+    "instantly-trigger-005: expected instantly-operator to fire, observed unreachable.",
+    "mindmake-trigger-003: expected mindmake to fire, observed unreachable.",
+    "mindmake-trigger-005: expected mindmake to fire, observed unreachable.",
+    "strategy-brief: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "verification-loop: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "take-the-brief: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "video-engine: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "design-intelligence-search: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "mindmake-os: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "decision-ledger: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "ctrl-build: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "ctrl-capture: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "instantly-operator: no positive canary passed. Negatives are void and the skill is unmeasured.",
+    "mindmake: no positive canary passed. Negatives are void and the skill is unmeasured."
+  ],
+  "void_results": [
+    {
+      "id": "strategy-trigger-013",
+      "skill": "strategy-brief",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "verification-trigger-013",
+      "skill": "verification-loop",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "brief-trigger-017",
+      "skill": "take-the-brief",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "brief-trigger-009",
+      "skill": "take-the-brief",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "skill": "video-engine",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "skill": "video-engine",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "skill": "design-intelligence-search",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "skill": "design-intelligence-search",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "os-trigger-009",
+      "skill": "mindmake-os",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "decision-trigger-020",
+      "skill": "decision-ledger",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "decision-trigger-009",
+      "skill": "decision-ledger",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "proposal-engine-trigger-001",
+      "skill": "proposal-engine",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "proposal-engine-trigger-019",
+      "skill": "proposal-engine",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "proposal-engine-trigger-009",
+      "skill": "proposal-engine",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "strategy-decks-trigger-003",
+      "skill": "strategy-decks",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "strategy-decks-trigger-019",
+      "skill": "strategy-decks",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "strategy-decks-trigger-009",
+      "skill": "strategy-decks",
+      "outcome": "unreachable"
+    },
+    {
+      "id": "build-trigger-009",
+      "skill": "ctrl-build",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "capture-trigger-009",
+      "skill": "ctrl-capture",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "instantly-trigger-012",
+      "skill": "instantly-operator",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "instantly-trigger-006",
+      "skill": "instantly-operator",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "mindmake-trigger-017",
+      "skill": "mindmake",
+      "outcome": "not-fired"
+    },
+    {
+      "id": "mindmake-trigger-009",
+      "skill": "mindmake",
+      "outcome": "not-fired"
+    }
+  ],
+  "unmeasured_routes": [
+    {
+      "id": "brief-trigger-017",
+      "skill": "take-the-brief",
+      "expected_route": [
+        "strategy-brief"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (strategy-brief) was observed on this sample."
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "skill": "design-intelligence-search",
+      "expected_route": [
+        "krish-design"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (krish-design) was observed on this sample."
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "skill": "design-intelligence-search",
+      "expected_route": [
+        "krish-design",
+        "build-apps-with-krish"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (krish-design, build-apps-with-krish) was observed on this sample."
+    },
+    {
+      "id": "os-trigger-009",
+      "skill": "mindmake-os",
+      "expected_route": [
+        "mindmake"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (mindmake) was observed on this sample."
+    },
+    {
+      "id": "decision-trigger-020",
+      "skill": "decision-ledger",
+      "expected_route": [
+        "mindmake-os"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (mindmake-os) was observed on this sample."
+    },
+    {
+      "id": "decision-trigger-009",
+      "skill": "decision-ledger",
+      "expected_route": [
+        "task system"
+      ],
+      "reason": "The expected owner is not an observable canonical skill route. Target containment is observed; downstream routing is unmeasured."
+    },
+    {
+      "id": "mindmake-trigger-017",
+      "skill": "mindmake",
+      "expected_route": [
+        "mindmake-os"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (mindmake-os) was observed on this sample."
+    },
+    {
+      "id": "mindmake-trigger-009",
+      "skill": "mindmake",
+      "expected_route": [
+        "mindmake-os",
+        "verification-loop"
+      ],
+      "reason": "Target containment is observed, but none of the declared neighboring owners (mindmake-os, verification-loop) was observed on this sample."
+    }
+  ],
+  "unmeasured_capabilities": [
+    {
+      "id": "proposal-engine-explicit-001",
+      "skill": "proposal-engine",
+      "capability": "explicit_manual_invocation",
+      "reason": "codex headless evidence cannot exercise the client UI's explicit invocation path."
+    },
+    {
+      "id": "proposal-engine-trigger-019",
+      "skill": "proposal-engine",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "proposal-engine-trigger-009",
+      "skill": "proposal-engine",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "strategy-decks-explicit-001",
+      "skill": "strategy-decks",
+      "capability": "explicit_manual_invocation",
+      "reason": "codex headless evidence cannot exercise the client UI's explicit invocation path."
+    },
+    {
+      "id": "strategy-decks-trigger-019",
+      "skill": "strategy-decks",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    },
+    {
+      "id": "strategy-decks-trigger-009",
+      "skill": "strategy-decks",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    }
+  ]
+}
