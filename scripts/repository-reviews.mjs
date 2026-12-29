@@ -64,6 +64,13 @@ export async function openReviews({ gh, proposals, root = ROOT }) {
   return results
 }
 
+// A full main checkout already contains every merged review. Skip the GitHub
+// history scan only when every one is accounted for in the accepted ledger.
+export function pendingOwnerReviews(root = ROOT) {
+  const done = new Set(lines(readFileSync(join(root, ACCEPTANCES), 'utf8')).map(r => r.review_id))
+  return lines(readFileSync(join(root, REVIEWS), 'utf8')).some(r => !r.id || !done.has(r.id))
+}
+
 export async function promoteOwnerReviews({ gh, root = ROOT, write = false }) {
   const policy = policyAt(root), done = new Set(lines(read(root, ACCEPTANCES)).map((r) => r.review_id)), results = []
   const history = knowledgeHistory(root, policy)
@@ -102,7 +109,7 @@ export async function promoteOwnerReviews({ gh, root = ROOT, write = false }) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
   if (args.includes('--brief')) writeFileSync('repository-candidates.json', JSON.stringify(repositoryCandidates(), null, 2) + '\n')
-  else if (args.includes('--promote')) console.log(JSON.stringify(await promoteOwnerReviews({ gh: new Gh(process.env.FLEET_TOKEN), write: args.includes('--write') })))
+  else if (args.includes('--promote')) console.log(JSON.stringify(pendingOwnerReviews() ? await promoteOwnerReviews({ gh: new Gh(process.env.FLEET_TOKEN, { retryReads: true }), write: args.includes('--write') }) : []))
   else if (args.includes('--open')) {
     const dir = join(ROOT, 'repository-proposals')
     const proposals = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8'))) : []

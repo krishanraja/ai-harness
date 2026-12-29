@@ -69,7 +69,42 @@ const answeredNo = (job, value) => {
 const paused = (job, budget) => job.budget_class !== 'free' && (budget?.status === 'budget-paused' || budget?.status === 'available' && job.budget_class !== 'review' && budget.routine_available_microusd === 0)
 const result = (job, status, reason, detail = {}) => ({ ...baseResult(job), status, reason, ...detail })
 
+// The daily schedule and the work it delivers are separate facts. Only the
+// administration worker has equivalent main-branch triggers and durable output.
 function workflowState(job, snapshot, now) {
+  const scheduled = inspectWorkflow(job, snapshot, now)
+  if (job.id !== 'central-repository-administration' || scheduled.reason !== 'named-job-failed') return scheduled
+  const candidate = snapshot.administrationRecovery
+  const scheduledRun = snapshot.workflows[keyFor(job)].runs.find(r => r.id === scheduled.run_id)
+  const finished = scheduledRun?.updated_at
+  if (!candidate || !timestamp(finished) || !timestamp(candidate.created_at) ||
+      Date.parse(candidate.created_at) <= Date.parse(finished) || candidate.head_branch !== 'main' ||
+      candidate.head_repository?.full_name !== 'krishanraja/ai-harness' ||
+      candidate.path !== '.github/workflows/repository-administration.yml' ||
+      !['workflow_run', 'push', 'workflow_dispatch'].includes(candidate.event) ||
+      candidate.id === scheduled.run_id || !SHA.test(candidate.head_sha || '') ||
+      candidate.status !== 'completed' || candidate.conclusion !== 'success' ||
+      !candidate.jobs_complete || candidate.jobs_error || !Array.isArray(candidate.jobs)) return scheduled
+  const workers = candidate.jobs.filter(j => j?.name === job.job_name)
+  const worker = workers[0], output = snapshot.evidence?.administration?.value?.generated_at
+  if (workers.length !== 1 || worker.conclusion !== 'success' ||
+      !timestamp(worker.started_at) || !timestamp(worker.completed_at) || !timestamp(output) ||
+      Date.parse(worker.started_at) < Date.parse(candidate.created_at) ||
+      Date.parse(output) < Date.parse(worker.started_at) || Date.parse(output) > Date.parse(worker.completed_at) ||
+      Date.parse(worker.completed_at) > Date.parse(now)) return scheduled
+  const other = { ...job, event: candidate.event }
+  const recovery = inspectWorkflow(other, { // Reapply the complete target and delivery checks.
+    ...snapshot, workflows: { [keyFor(other)]: { status: 'available', state: 'active', runs: [candidate] } },
+  }, now)
+  if (!['healthy', 'healthy-no-work'].includes(recovery.status) ||
+      recovery.output_verification !== 'durable-administration-report-observed') return scheduled
+  // Retain the failed schedule as a warning until the schedule itself succeeds.
+  return { ...scheduled, status: 'partial', reason: 'scheduled-failure-worker-recovered',
+    scheduled_status: 'failed', recovered_run_id: candidate.id, recovered_at: worker.completed_at,
+    recovery_event: candidate.event, output_verification: recovery.output_verification }
+}
+
+function inspectWorkflow(job, snapshot, now) {
   const stream = snapshot.workflows?.[keyFor(job)]
   // A main revision that could not be read leaves every stream unread; its sanitized code says why.
   if (!stream || stream.status !== 'available') return result(job, 'inaccessible', stream?.reason || (snapshot.api_error ? `github-api-${snapshot.api_error}` : 'workflow-evidence-unavailable'))
@@ -295,6 +330,21 @@ export async function collectWatchdogSnapshot(manifest, { token = process.env.GI
       }
     } catch (error) { stream.status = 'inaccessible'; stream.reason = knownError(error) }
   }
+  // At most two extra reads, only after a real scheduled failure. Do not
+  // search past a later failed or incomplete run for a convenient success.
+  const admin = manifest.jobs.find(j => j.enabled && j.id === 'central-repository-administration')
+  if (admin && inspectWorkflow(admin, snapshot, now).reason === 'named-job-failed') {
+    try {
+      const url = prefix + '/actions/workflows/' + admin.workflow_id + '/runs?branch=main&per_page=20'
+      const { workflow_runs } = await request(url)
+      const latest = workflow_runs.filter(r => ['push', 'workflow_run', 'workflow_dispatch'].includes(r.event))
+        .sort((a,b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id - a.id)[0]
+      if (latest?.conclusion === 'success' && integer(latest.id) && latest.id > 0) {
+        const { jobs, total_count } = await request(prefix + '/actions/runs/' + latest.id + '/jobs?filter=latest&per_page=100')
+        if (Array.isArray(jobs) && jobs.length === total_count) snapshot.administrationRecovery = { ...latest, jobs, jobs_complete: true }
+      }
+    } catch { /* Without independent recovery evidence the failed result stands. */ }
+  }
   const paths = { health: limits.health_path, verification: limits.measurement_verification_path, heartbeats: limits.heartbeats_path, administration: 'state/repository-administration/latest.json', policy: 'contract/repository-administration.json', inference: 'config/inference-policy.json' }
   await Promise.all(Object.entries(paths).map(async ([name, path]) => { snapshot.evidence[name] = await safeJSON(path, snapshot.revision) }))
   if (Array.isArray(snapshot.evidence.policy.value?.targets)) snapshot.targets = snapshot.evidence.policy.value.targets
@@ -328,6 +378,7 @@ export async function collectWatchdogSnapshot(manifest, { token = process.env.GI
 }
 
 const describe = (row) => {
+  if (row.reason === 'scheduled-failure-worker-recovered') return row.id + ' schedule failed in run ' + row.run_id + ', delivery verified in run ' + row.recovered_run_id + ', awaiting the next schedule'
   const undelivered = Array.isArray(row.undelivered) && row.undelivered.length ? Object.entries(row.undelivered.reduce((by, value) => ({ ...by, [value.status]: [...(by[value.status] || []), value.pr ? `${value.repository} #${value.pr}` : value.repository] }), {})).map(([status, names]) => `${status}: ${names.length > 3 ? `${names.length} repositories` : names.join(', ')}`).join('; ') : ''
   return `${row.id} is ${row.status} (${row.reason})${undelivered ? `; not delivered: ${undelivered}` : ''}`
 }
