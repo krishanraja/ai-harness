@@ -262,6 +262,34 @@ data.workflows['repository-administration.yml:schedule'] = structuredClone(data.
 data.workflows['repository-administration.yml:schedule'].runs[0].jobs[0].name = 'administer'
 data.evidence.administration = { status: 'available', value: { generated_at: at, results: data.targets.map((repository) => ({ repository, status: 'current' })) } }
 assert.equal(row(report(data, config), 'central-repository-administration').status, 'healthy-no-work')
+{
+  const sample = structuredClone(data)
+  const scheduled = sample.workflows['repository-administration.yml:schedule'].runs[0]
+  scheduled.updated_at = '2026-10-18T11:05:00.000Z'
+  scheduled.jobs[0].conclusion = scheduled.conclusion = 'failure'
+  const outcome = value => row(report(value, config), 'central-repository-administration')
+  assert.equal(outcome(sample).status, 'failed')
+  sample.administrationRecovery = {
+    ...scheduled, id: 12, event: 'workflow_run', conclusion: 'success', head_branch: 'main',
+    path: '.github/workflows/repository-administration.yml', head_repository: { full_name: 'krishanraja/ai-harness' },
+    created_at: '2026-10-18T11:09:00.000Z', run_started_at: '2026-10-18T11:10:00.000Z',
+    updated_at: '2026-10-18T11:13:00.000Z',
+    jobs: [{ name: 'administer', status: 'completed', conclusion: 'success', started_at: '2026-10-18T11:10:00.000Z', completed_at: '2026-10-18T11:12:00.000Z' }],
+  }
+  assert.equal(outcome(sample).status, 'failed', 'the prior report cannot prove recovery')
+  sample.evidence.administration.value.generated_at = '2026-10-18T11:11:00.000Z'
+  assert.equal(outcome(sample).status, 'partial')
+  assert.equal(outcome(sample).run_id, 11)
+  assert.equal(outcome(sample).recovered_run_id, 12)
+  assert.equal(outcome(sample).scheduled_status, 'failed')
+  assert.equal(watchdogVerdict(report(sample,config)).degraded.length, 0)
+  for (const updates of [{ head_branch: 'feature' }, { event: 'pull_request' }, { jobs_complete: false },
+    { created_at: at }, { conclusion: 'failure' }, { head_repository: null }, { jobs: [] }]) {
+    assert.equal(outcome({ ...sample, administrationRecovery: { ...sample.administrationRecovery, ...updates } }).status, 'failed')
+  }
+  sample.evidence.administration.value.results.pop()
+  assert.equal(outcome(sample).status, 'failed', 'partial delivery is not a recovery')
+}
 data.evidence.administration.value.results.pop()
 assert.equal(row(report(data, config), 'central-repository-administration').status, 'partial', 'One current target cannot hide omitted repositories')
 data.evidence.administration.value.generated_at = '2026-10-18T09:00:00.000Z'
@@ -311,6 +339,36 @@ const fetchImpl = async (url, options) => {
   else if (path.endsWith('/contents/config/inference-policy.json')) body = b64({ enabled: false })
   else body = b64({})
   return { ok: true, status: 200, text: async () => JSON.stringify(body) }
+}
+// The proposals job shares the daily stream. The collector must still look
+// for the administration worker by identity, not the stream representative.
+{
+  const plan = manifest()
+  plan.jobs.push(...full.jobs.filter(j => ['central-repository-administration','central-repository-proposals'].includes(j.id)))
+  const created = '2026-10-18T11:20:00Z', ended = '2026-10-18T11:22:00Z'
+  const fetchAdmin = async (url, options) => {
+    const target = new URL(url), path = target.pathname
+    const reply = obj => ({ok:true,status:200,text:async()=>JSON.stringify(obj)})
+    if (path.endsWith('/workflows/repository-administration.yml')) return reply({state:'active'})
+    if (path.endsWith('/workflows/repository-administration.yml/runs')) {
+      const original = target.searchParams.has('event')
+      assert.equal(target.searchParams.get('branch'),'main')
+      return reply({total_count:1,workflow_runs:[{
+        id:original?91:92, created_at:original?at:created, updated_at:original?'2026-10-18T11:01:00Z':ended,
+        event:original?'schedule':'workflow_run',status:'completed',conclusion:original?'failure':'success',
+        head_sha:sha,head_branch:'main',head_repository:{full_name:full.repository},path:'.github/workflows/repository-administration.yml',
+      }]})
+    }
+    if (path.endsWith('/runs/91/jobs') || path.endsWith('/runs/92/jobs')) {
+      return reply({total_count:1,jobs:[{name:'administer',status:'completed',conclusion:path.endsWith('/91/jobs')?'failure':'success',started_at:created,completed_at:ended}]})
+    }
+    if (path.endsWith('/contents/state/repository-administration/latest.json')) return reply(b64({
+      generated_at:'2026-10-18T11:21:00.000Z',results:snapshot().targets.map(repository=>({repository,status:'current'})),
+    }))
+    return fetchImpl(url,options)
+  }
+  const collected = await collectWatchdogSnapshot(plan,{token:'fixture-token',fetchImpl:fetchAdmin,now})
+  assert.equal(row(report(collected,plan),'central-repository-administration').recovered_run_id,92)
 }
 const observed = await collectWatchdogSnapshot(manifest(), { token: 'fixture-token', fetchImpl, now })
 assert.equal(report(observed).status, 'healthy')
