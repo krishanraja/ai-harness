@@ -1209,7 +1209,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: repository-selection.the-harness-maintainer-checks
     file: contract/skill-routing-contract.md
@@ -1218,7 +1218,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: global-chain.krish-principles-is-always
     file: contract/skill-routing-contract.md
@@ -2067,12 +2067,12 @@ contract_rules:
     status: live
   - id: routing-policy.client
     file: scripts/resolve-context.mjs
-    text_sha: "3519e9b97b96"
+    text_sha: "72470b36646c"
     first_seen: "2026-12-29"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: routing-policy.matcher
     file: scripts/lib/context-router.ts
@@ -2081,7 +2081,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: routing-policy.profiles
     file: state/context-routes.json
@@ -2090,37 +2090,25 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: routing-policy.account
     file: adapters/cloud/account-routing.md
     text_sha: "5672d4c70db2"
-    first_seen: "2026-12-28"
+    first_seen: "2026-12-29"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
-    history:
-      - text_sha: "255415520473"
-        valid_until: "2026-12-29"
-        source:
-          kind: founding
-          ref: "1ac471d25316d1a938fb417171a33b2de3a71b8a"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: routing-policy.perplexity
     file: adapters/cloud/perplexity-account-instructions.md
     text_sha: "1429fa84b04a"
-    first_seen: "2026-12-28"
+    first_seen: "2026-12-29"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
-    history:
-      - text_sha: "0054cf3ffbdd"
-        valid_until: "2026-12-29"
-        source:
-          kind: founding
-          ref: "1ac471d25316d1a938fb417171a33b2de3a71b8a"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
 
 # 324 chapters across the installed skills.
@@ -4124,7 +4112,7 @@ skill_sections:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     history:
       - text_sha: "e49a2d41ae2e"
         valid_until: "2026-11-28"
@@ -4320,12 +4308,12 @@ skill_sections:
   - id: krish-principles.references-context-routing-md
     file: skills/krish-principles/references/context-routing.md
     heading: "references/context-routing.md"
-    text_sha: "38bd63d6ee69"
+    text_sha: "0baa4d1b3951"
     first_seen: "2026-12-29"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "4350412512FDA82AF3ED0368F306F465F5A603F767DA490C913CB4F2BCB7C7BC"
+      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: krish-voice.place-in-the-harness
     file: skills/krish-voice/SKILL.md

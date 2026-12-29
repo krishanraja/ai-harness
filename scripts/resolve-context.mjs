@@ -2,6 +2,7 @@
 // Policy and input bounds: docs/proposals/2026-12-29-context-routing.md.
 // Local path for installed clients. One JSON value via stdin. No network, session
 // files, transcript storage, shell arguments or discovery of private repositories.
+// A plan describes reads only. Activity and observation capture belong to the caller.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,7 +30,7 @@ const familyRole = id => /^personal-(mum|mom|mother)-health$/.test(id)
 // against the user's own *already visible* repository names, on this client only.
 function privatePlan(input, role, matches) {
   const mode = input.shadow ? 'shadow' : 'read_only'
-  const no = status => ({ mode, status, lead: null, reads: [], contributors: [], challenger: null, report: false })
+  const no = status => ({ mode, status, lead: null, reads: [], contributors: [], challenger: null })
   const exclude = list(input.exclude).map(identity)
   const candidates = [...new Set(matches)].filter(id => !lane(id) && !exclude.includes(id))
   if (!candidates.length) return no('unavailable')
@@ -41,7 +42,6 @@ function privatePlan(input, role, matches) {
   return {
     ...no('local_only'), lead, intent: role, access: input.available_repositories ? 'client_reported' : 'unverified',
     reads: input.shadow ? [] : [{ repo: lead, path: 'AGENTS.md', scope: 'client_only' }],
-    report: false,
   }
 }
 
@@ -50,7 +50,7 @@ export function resolveContext(input) {
   const selected = list(input.selected_repositories).map(identity)
   const prior = input.follow_up && input.previous_lead ? identity(name(input.previous_lead)) : ''
   const inventory = [...new Set([...list(input.available_repositories), ...selected, prior].filter(Boolean))]
-  const stop = () => ({ mode: input.shadow ? 'shadow' : 'read_only', status: 'local_only', report: false,
+  const stop = () => ({ mode: input.shadow ? 'shadow' : 'read_only', status: 'local_only',
     lead: null, reads: [], contributors: [], challenger: null })
   if (/\b(?:without (?:my )?(?:records|private data|personal data|repositories)|(?:dont|do not|never) (?:use|open|query|read|access|consult|involve|include)|no (?:tools|repos|records)|hypothetical|fictional|example prompt|route this prompt|translate|sample question|quote the phrase|write a story|in a novel)\b/.test(text) && privateBoundary(input)) return stop()
   const family = /\b(?:my (?:mum|mom|mother)|mum|mums|moms|mom)\b/.test(text)

@@ -31,6 +31,12 @@ function check(request, expected, options = {}, extra = {}) {
   cases++
   try {
     assert.equal(result.lead, expected)
+    assert.ok(!Object.hasOwn(result, 'report'), 'a routing result must not override observation capture')
+    if (result.status === 'local_only') {
+      assert.ok(result.reads.every(r => r.scope === 'client_only'))
+      assert.deepEqual(result.contributors, [])
+      assert.equal(result.challenger, null)
+    }
     for (const [key, value] of Object.entries(extra)) assert.deepEqual(result[key], value)
     if (!expected || options.shadow) assert.deepEqual(result.reads, [])
     const all = [result.lead, ...result.contributors, result.challenger].filter(Boolean)
@@ -115,7 +121,7 @@ const privateScope = { available_repositories: [family, finance, 'control-center
 for (const request of [
   'Should my mum be thinking about changing her diet?', 'Does my mother need to change what she eats for her health?',
   'Is Mum’s cholesterol down?', 'Should Mom take supplements?', 'What should Mum eat?', 'Can we review my mum’s medication?',
-]) check(request, family, privateScope, { report: false, status: 'local_only' })
+]) check(request, family, privateScope, { status: 'local_only' })
 for (const request of [
   'How long could I live without working?', 'Could I retire at 50?', 'How are my personal finances?',
   'Can I afford to take six months off?', 'If I stopped earning would I be fine?', 'Am I saving enough?',
@@ -123,7 +129,7 @@ for (const request of [
   'Should I sell my shares?', 'What if I sold some shares?', 'Is my pension enough?', 'Can I stop working?',
   'How much of my portfolio is in cash?', 'How high is my net worth?', 'When can I retire?', 'How much am I spending each month?', 'What would I have left if I retired?',
   'Am I in a good position financially?', 'Would it be sensible to pay off the mortgage?', 'How can I improve my personal financial situation?',
-]) check(request, finance, privateScope, { report: false, status: 'local_only' })
+]) check(request, finance, privateScope, { status: 'local_only' })
 for (const request of [
   'My mum needs a card', 'Tell a story about my mum', 'My friend’s mum has a diet question',
   'Can I use Mum’s birthday as a date?', 'A fictional mum wants to change her diet',
@@ -154,7 +160,7 @@ for (const [request, options] of [
   ['What is my next gig?', { selected_repositories: [protectedLane] }],
   ['What about that?', { follow_up: true, previous_lead: protectedLane }],
   ['Check this', { required: [protectedLane] }],
-]) check(request, null, options, { status: 'local_only', report: false, reads: [] })
+]) check(request, null, options, { status: 'local_only', reads: [] })
 check('Where is my PC backup?', privateSource(/backup/i))
 for (const mutate of [
   doc => { doc.version++ }, doc => doc.profiles.pop(), doc => { doc.profiles[0].support.push('unknown') },
