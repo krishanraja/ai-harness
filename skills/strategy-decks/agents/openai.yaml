@@ -3,4 +3,4 @@ interface:
   short_description: "Create editable slides with a private evidence workbook"
   default_prompt: "Use $strategy-decks to create editable slides with a private evidence workbook."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
