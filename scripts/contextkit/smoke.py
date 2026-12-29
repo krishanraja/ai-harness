@@ -2,12 +2,25 @@
 
 import json
 import os
+import runpy
 import subprocess as sp
 import sys
 import tempfile
 from pathlib import Path
 
 script = Path(__file__).resolve().with_name("contextkit.py")
+handlers = runpy.run_path(str(script))["managed_handlers"]
+exe = r"C:\Users\Test Name\.contextkit\venv\Scripts\python.exe"
+app = r"C:\Users\Test Name\.contextkit\contextkit.py"
+for op in ["start", "stop"]:
+    direct, legacy = handlers("claude", op, exe, app, "old", True)
+    assert direct["hooks"] == [
+        {"type": "command", "command": exe, "args": [app, "hook", "claude", op]}
+    ]
+    assert legacy["hooks"][0]["command"] == f"old hook claude {op}"
+    for client in ["codex", "agy"]:
+        current, old = handlers(client, op, exe, app, "old", True)
+        assert current == old
 with tempfile.TemporaryDirectory() as path:
     home = Path(path)
     env = dict(
@@ -64,11 +77,14 @@ with tempfile.TemporaryDirectory() as path:
     ]:
         for event in ("Stop", "SessionStart"):
             obj = json.loads(file.read_text())[key][event][-1]
-            command = obj.get("hooks", [obj])[-1]["command"]
+            handler = obj.get("hooks", [obj])[-1]
+            command = handler["command"]
+            if "args" in handler:
+                command = [command, *handler["args"]]
             output = sp.check_output(
                 command,
                 input=json.dumps({"cwd": str(a)}),
-                shell=True,
+                shell=isinstance(command, str),
                 text=True,
                 env=env,
             )
