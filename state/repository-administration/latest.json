@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:54:04.348Z",
+  "generated_at": "2026-12-29T05:49:31.750Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "8086cf37970b7a54d4aeed2ba9016e6463bb89f4",
+      "base": "ee6a02e93b243b3e3ea3137e1acc94c2b87216df",
       "brain_revision": "848375e34d49",
-      "before": 535429,
-      "after": 535429,
+      "before": 536311,
+      "after": 536311,
       "files": [],
       "skipped": [],
-      "source_seal": "92864207674272287365256f4faf98650496ff9deedffebb1cb5af96a56844f3",
+      "source_seal": "ba09be75e214d68b153ae8de27dca2071ce317bf1194d24f977aee142fa4672e",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -24,13 +24,13 @@
     },
     {
       "repository": "AEO-Engine",
-      "base": "64975aa64f41f7a14f2c899cdd41c8e249790dfc",
+      "base": "49cfb764aa9d750134a267850fd5058c5ac2d379",
       "brain_revision": "5ca09cc3df52",
-      "before": 37354,
-      "after": 37354,
+      "before": 36300,
+      "after": 36300,
       "files": [],
       "skipped": [],
-      "source_seal": "24cebf0248d2e91cdc1c9c8c1a30da6ed23c6bae58ee6f99b635f18815f8685c",
+      "source_seal": "c7f539c84b741617ef180bd747e19b94e31038db79cf85b9db647e568167904e",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,13 +52,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "6556e22a8d796cdabd60a38fd2ba0455354723df",
+      "base": "2caf5373159f130cf9df286e869aa2f3f65b6650",
       "brain_revision": "155b79828fb7",
-      "before": 55013,
-      "after": 55013,
+      "before": 35902,
+      "after": 35902,
       "files": [],
       "skipped": [],
-      "source_seal": "363500380c4f73a49a7d28976dd3084d9a3f9a0dbc25bf79fcdd6ca19cecc872",
+      "source_seal": "d568d0869616b03183b791860ced46691f993bf81e6688b2d7b6033a1d2b083c",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -70,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "0c0f71fa60813daea715ceb674fe6089a0d0ec24",
+      "base": "42cae0100073d810c248a46b5228025bfd31b7f1",
       "brain_revision": "ba41f521a760",
-      "before": 205602,
-      "after": 205602,
+      "before": 210930,
+      "after": 210930,
       "files": [],
       "skipped": [],
-      "source_seal": "29c2765bbfb4f1136afc4ddaf5e146bfdded34ef6fc7f679cc836ec7ef05a8e2",
+      "source_seal": "55937bc5f24079c10ecc67364e668ec4a777229ec3c0232faa9f169160d6cb22",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -96,16 +96,13 @@
     },
     {
       "repository": "fractionl-pulse",
-      "base": "f83544c5221f2c7f507073a2e1bd93b5549a36bd",
+      "base": "470e2f6861fdd68238fbdccacacc439ee9ea54be",
       "brain_revision": "c3389b60c708",
-      "before": 36408,
-      "after": 36408,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 36484,
+      "after": 36484,
+      "files": [],
       "skipped": [],
-      "source_seal": "9302afbba567faa5f8896bcf1e787285eb238dadf151dfc6f6b07d8f58763134",
+      "source_seal": "f0b8bcedf79abdaf83f947bc6307798101608e9ea1a31ffc411b6685b3e606ee",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -113,34 +110,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 155,
-      "head": "e11104da65ac263912561bfb27178a4eef03e07f",
-      "merge": "2c3c3a02ef1d629de68d572615ff9e2b2544ab8f",
-      "rollback": {
-        "base": "f83544c5221f2c7f507073a2e1bd93b5549a36bd",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "full-time",
-      "base": "e74a9e1e047a348b833d2a32fe5a0ba128fffb02",
+      "base": "99cd6071cbeed859d190f491096a7647b970cd69",
       "brain_revision": "cd43facd0779",
-      "before": 49041,
-      "after": 49041,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 49117,
+      "after": 49117,
+      "files": [],
       "skipped": [],
-      "source_seal": "076c53808af7c40e08b98e98e208f8ccaff1f3b608cc1531299f6b3815528306",
+      "source_seal": "effeaabeb246f3a4bbb4218f144800819c39b50416dc2f2af1f61d442b524f21",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -148,21 +128,7 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 195,
-      "head": "8e9aa43c72816723660fe6c217973472ad00e5dd",
-      "merge": "8f12d8b5f1c39c798c17c4ae0e9db1c7f1bc76d7",
-      "rollback": {
-        "base": "e74a9e1e047a348b833d2a32fe5a0ba128fffb02",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "contentarchives",
@@ -170,16 +136,13 @@
     },
     {
       "repository": "makeyourmindup",
-      "base": "9c88698d4a2d6761fa03ddb55c7300c99499c322",
+      "base": "e052a52df18afc785382077407e23b9ad9873b38",
       "brain_revision": "0a88ee6c1f4a",
-      "before": 43403,
-      "after": 43403,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 43693,
+      "after": 43693,
+      "files": [],
       "skipped": [],
-      "source_seal": "460a88e42d15fd4ceb6ec9560515807fedade9ca2173d60da62c9c1f0ac8243d",
+      "source_seal": "73b475333c716fde0899f7d59c6a71bfa91abb4bc9b7e061e2854ca385c202af",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -187,30 +150,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "awaiting-checks",
-      "pr": 160,
-      "head": "b24f79e237eb17175fb462003df3c763476eb948",
-      "checks": {
-        "missing": [],
-        "pending": [
-          "closeout"
-        ],
-        "failed": [],
-        "statuses": []
-      }
+      "status": "current"
     },
     {
       "repository": "legibility",
-      "base": "c479954da059a5889f6aa0d1b0f7f8afb9e119e4",
+      "base": "59ab097f6a64f86db1e159aea85737de23627340",
       "brain_revision": "b059141972f8",
-      "before": 40677,
-      "after": 40677,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 40753,
+      "after": 40753,
+      "files": [],
       "skipped": [],
-      "source_seal": "e14c697a0a77fde6d64311d346c0b100ab9439701fb501b67983d39f55242deb",
+      "source_seal": "016bdd182773bed564999b03a0713c2547c61ce531552b550308236d3d18e2f9",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -218,34 +168,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 137,
-      "head": "d9ed4ca7cfe00741b41b17409ee63eb084c4b231",
-      "merge": "1c3456992b2576db07e2b42795fb0a9738811e28",
-      "rollback": {
-        "base": "c479954da059a5889f6aa0d1b0f7f8afb9e119e4",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "content-watcher",
-      "base": "e26f833d3c65e06f33149daa4150128d4332ceb4",
+      "base": "af474fa045a14684fac4ce53cd64ae52f89fe855",
       "brain_revision": "2463561c00cb",
-      "before": 35671,
-      "after": 35671,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 35582,
+      "after": 35582,
+      "files": [],
       "skipped": [],
-      "source_seal": "e1822279f69378821ad08788ef7883844d2ed3fa9e6f21f395271cee14b086c3",
+      "source_seal": "bb4f82570356e877fa7c3e3e1bfd32ecc0017583c1894dbc8fba376f6a6df5d7",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -253,34 +186,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 76,
-      "head": "6df70af35d616173211dc9fcb684b98b2e25b395",
-      "merge": "1598345a56efd42d7c9c4f9170a8fa8d5b235d37",
-      "rollback": {
-        "base": "e26f833d3c65e06f33149daa4150128d4332ceb4",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "inspirationhouse",
-      "base": "3ae4b953c5793c4338442f380036c4799c383d42",
+      "base": "62d06bd0c142554edc03381f3e5617bcb7ae2032",
       "brain_revision": "72f9a61493dc",
-      "before": 88068,
-      "after": 88068,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 88144,
+      "after": 88144,
+      "files": [],
       "skipped": [],
-      "source_seal": "1241984596fb9b2f43958b767a90956fbf16ab50eef2fe10aa6de67aed2a929d",
+      "source_seal": "8c36912373b6df230b3f3aba6e65a976bc82bff3b1139954a785a65f3122a756",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -288,34 +204,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 97,
-      "head": "b650925161918ce4e6ba5b02f64ce9bfeea2de74",
-      "merge": "4d6320f215bbe355f5c4eac1a3a1d3a6ca04d160",
-      "rollback": {
-        "base": "3ae4b953c5793c4338442f380036c4799c383d42",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "krish-clone",
-      "base": "328f1c8d410d2419d333a9b64b57cd50b91cf0ae",
+      "base": "225109ddd19485fdf92dd479ee5159b53dfc7f1a",
       "brain_revision": "c5bc0e51e137",
-      "before": 21418,
-      "after": 21418,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 21494,
+      "after": 21494,
+      "files": [],
       "skipped": [],
-      "source_seal": "676eac81cd0581a9ffeb2bcf537dd7ad0e717567acceff0a369d64375a17f75d",
+      "source_seal": "d264dd65ec3b74daeca00ae728f9abf0727048c557a560ed498f3f6647f136c2",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -323,34 +222,17 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 50,
-      "head": "607041c62bd95704919422c6494a3011ddf40994",
-      "merge": "9b295854720900f89e050cd2ab23373188d4fb68",
-      "rollback": {
-        "base": "328f1c8d410d2419d333a9b64b57cd50b91cf0ae",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "krishraja-site",
-      "base": "796dea484a72f7cd0e5f7d703fb5265bfb695414",
+      "base": "2eca212773afdfd9a04487ed6e976ea8f05330fe",
       "brain_revision": "0946b0ad59b3",
-      "before": 69608,
-      "after": 69608,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 69684,
+      "after": 69684,
+      "files": [],
       "skipped": [],
-      "source_seal": "459ec3146ee33d8205b25d7982ba59aafe7efcf1a924a6b05f008297dc608a41",
+      "source_seal": "5284667e9bf531ce27152292e3036d63efcb22d63dcab45c64f84183a4153aec",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -359,34 +241,17 @@
         "administration.evidence-and-acceptance",
         "accepted.review.535f8bfdc06c4bb85b08"
       ],
-      "status": "verified",
-      "pr": 94,
-      "head": "9d171a9290ced82e149360a43b60108074eb1493",
-      "merge": "877afeb14b0309ffbb04aa57f5b9600a0ce372d0",
-      "rollback": {
-        "base": "796dea484a72f7cd0e5f7d703fb5265bfb695414",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     },
     {
       "repository": "sendlinks",
-      "base": "1887360971560f0493bf659dc0eaf7beab6d0d30",
+      "base": "ca22d1a2eebb16bfa105a27bfc40bc1b073a12f5",
       "brain_revision": "0a6f42c83c55",
-      "before": 28228,
-      "after": 28228,
-      "files": [
-        ".github/workflows/harness-repository-context.yml",
-        ".claude/hooks/harness-closeout.mjs"
-      ],
+      "before": 28304,
+      "after": 28304,
+      "files": [],
       "skipped": [],
-      "source_seal": "d40034a4869c3687968cb1465fe76d34ba40369ea79040ddd7c4597bc49411cb",
+      "source_seal": "f446a399c469cf2cf3c84d8f2441d63d628a9b522e3de988ac55c5c222b109e9",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -394,21 +259,7 @@
         "administration.experimental-learning",
         "administration.evidence-and-acceptance"
       ],
-      "status": "verified",
-      "pr": 50,
-      "head": "7cd8fbd6ff03e743f92d5c5f29a3f837b91b5e7e",
-      "merge": "2b06e88267c907ada97ff7c5f760468c598266dd",
-      "rollback": {
-        "base": "1887360971560f0493bf659dc0eaf7beab6d0d30",
-        "managed_before": {
-          ".github/workflows/harness-repository-context.yml": "721b8ca109a5d23ec5796a6145f245d290c61c20aa116593dfab54766b0ce4a1",
-          ".claude/hooks/harness-closeout.mjs": "08dfe0930efcb802fb0eeafba2b650b843efa592a9c3370d0122cee6658467ae"
-        },
-        "files": [
-          ".github/workflows/harness-repository-context.yml",
-          ".claude/hooks/harness-closeout.mjs"
-        ]
-      }
+      "status": "current"
     }
   ]
 }
