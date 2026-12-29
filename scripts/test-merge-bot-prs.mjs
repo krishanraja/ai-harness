@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { blockFor, splice } from './render.mjs'
 import { Gh } from './lib/github.mjs'
-import { BotPrs, failures, sweep, kindOf, checksGreen, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingOnKrish, SELF_CHECK, targets, FIX_MARK, PANEL_STATUS } from './merge-bot-prs.mjs'
+import { BotPrs, failures, sweep, kindOf, checksGreen, heldBy, canonPlan, canonGate, CONTEXT_WORKFLOW, SETTLE_MS, machinePlan, sessionPlan, SESSION_CHECKS, HOLD_LABELS, stewardPlan, orphanPlan, waitingBlocker, waitingSection, waitingOnKrish, SELF_CHECK, targets, FIX_MARK, PANEL_STATUS } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const fleet = parseYaml(readFileSync(join(HARNESS, 'state/fleet.yaml'), 'utf8'))
@@ -122,9 +122,14 @@ assert.equal(stewardPlan({ ref: 'steward/2026-10-23', commits: [{ sha: 'abcdef12
 assert.equal(stewardPlan({ ref: 'steward/2026-10-23', commits: [{ sha: 'abcdef12', subject: 'docs(steward): 2026-10-23 same day', date: '2026-10-23' }] }).action, 'none')
 assert.equal(stewardPlan({ ref: 'steward/2026-10-23', commits: [{ sha: 'abcdef12', subject: 'feat: product', date: '2026-10-25' }] }).action, 'none')
 
-assert.equal(waitingBlocker([]), null)
-const blocker = waitingBlocker([{ repo: 'heartside', number: 65, title: 'Fix things', age_days: 3, mergeable: 'dirty', failing: [] }])
-assert.equal(blocker.title, '1 pull request waits on you'); assert.match(blocker.detail, /heartside#65 Fix things \(3 days, conflicts\)/)
+assert.equal(waitingBlocker([]), null); assert.deepEqual(waitingSection([]), [])
+const row65 = { repo: 'heartside', number: 65, title: 'Fix things', url: 'https://example.com/65', age_days: 3, mergeable: 'dirty', failing: [], label: null }
+assert.equal(waitingBlocker([row65]), null, 'one that conflicts is repaired without Krish')
+assert.match(waitingSection([row65]).join('\n'), /heartside#65\]\(https:\/\/example\.com\/65\) Fix things, open for 3 days: it conflicts with the main branch\./)
+const blocker = waitingBlocker([row65, { ...row65, number: 66, mergeable: 'clean', label: 'keep' }])
+assert.equal(blocker.title, '1 pull request is held by the label keep'); assert.match(blocker.detail, /heartside#66/); assert.doesNotMatch(blocker.detail, /#65/)
+// The label is read from the pull request, and `keep` counts even beside another one.
+assert.equal(heldBy({ labels: [{ name: 'wip' }, { name: 'Keep' }] }), 'keep'); assert.equal(heldBy({ labels: [{ name: 'wip' }] }), 'wip'); assert.equal(heldBy({ labels: [{ name: 'auditor' }] }), null)
 
 // against a fake
 const heartside = fleet.repos.find((r) => r.name === 'heartside')
@@ -358,8 +363,11 @@ assert.deepEqual(orphanPlan({ orphans: ['steward/2026-10-25', 'steward/2026-10-2
   assert.equal(row(72).action, 'await-checks'); assert.match(row(72).reason, /harness\/judge/, 'a green judge check that read nothing is not enough')
   assert.match(row(73).reason, /brain\/rules\.yaml/, 'every check passed and the merge program still refuses it')
   assert.equal(row(74), undefined, 'only the fleet owner\'s own pull request'); assert.equal(row(75).reason, 'labelled keep'); assert.match(row(76).reason, /checks failing: judge/); assert.match(row(77).reason, /main branch/)
-  const digest = waitingBlocker((await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })).filter((w) => [72, 73].includes(w.number)))
-  assert.match(digest.detail, /#72 [^;]*held: [^;]*has not passed/); assert.match(digest.detail, /#73 [^;]*held: .*fixed check refuses/, 'the digest never calls either ready')
+  const waiting = await waitingOnKrish(gh, { ...fleet, repos: [harness] }, { now: NOW })
+  const digest = waitingSection(waiting.filter((w) => [72, 73].includes(w.number))).join('\n')
+  assert.match(digest, /#72[^\n]*held: [^\n]*has not passed/); assert.match(digest, /#73[^\n]*held: .*fixed check refuses/, 'the digest never calls either ready')
+  const asked = waitingBlocker(waiting)
+  assert.match(asked.detail, /#75\]/, 'the one the label keep holds is asked about'); assert.doesNotMatch(asked.detail, /#7[0-4]\]|#7[67]\]/, 'and no other')
 }
 
 {

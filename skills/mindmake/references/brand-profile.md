@@ -1,6 +1,6 @@
 # Brand profile: what Krish is for, in the buyer's words
 
-Status: **proposed, 18 November 2026; it governs once Krish approves this file and merges it. The one sentence is his choice of that day; the working pack, with every open decision, is `krishanraja/mindmake` `project-documentation/krishs-mission/`.**
+Status: **approved by Krish on 18 November 2026, when he had it merged (Ruling, Krish, 2026-11-18); it governs. The one sentence is his choice of that day; the working pack, with every open decision, is `krishanraja/mindmake` `project-documentation/krishs-mission/`.**
 Owner: Krish Raja. Reviewed against: `krishanraja/mindmake` `project-documentation/00_NORTH_STAR.md` and `01_CANON.md` at `4149f82`, mindmake.co and krishraja.com read live on 18 November 2026, and his LinkedIn headline and about as he shared them that day.
 
 Krish, 18 November 2026: "I need to distill everything down to the simplest form of buyability" and keep it "clear and understandable by anyone for what they need, as opposed to what I want to sell".
@@ -85,5 +85,5 @@ Product or venture names (CTRL, the $59 parts, Heartside, Full Time, Legibility,
 
 ## Keeping it current
 
-- It changes only by a pull request Krish merges, with his words in the commit body.
+- It changes only when Krish has said so, with his words in the commit body. A pull request that changes it merges itself once it is finished, so it stays a draft until he has spoken.
 - Proposed, not built: a weekly check that reads krishraja.com, mindmake.co and his LinkedIn headline and flags any surface whose sentence or offer has drifted from this file.

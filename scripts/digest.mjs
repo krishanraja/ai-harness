@@ -3,12 +3,14 @@
  * The weekly digest: silent unless there is something only Krish can do.
  *
  * Krish asked for a guardian he does not have to keep checking on. So the
- * digest says nothing in a week where no change request is ready and nothing
- * is blocked, says it at most once per ISO week, and asks at most
- * decision_budget things. When it does speak it writes:
+ * digest says nothing in a week where nothing is blocked on him, says it at
+ * most once per ISO week, and asks at most decision_budget things. A finished
+ * pull request is never one of them, a change request included: it merges
+ * itself (Rulings, Krish, 2026-11-18 and 2026-12-28), so open ones are only
+ * listed. When the digest does speak it writes:
  *
- *   state/digest/<date>.md     the decisions, each a link to a ready pull
- *                              request, plus the scoreboard line
+ *   state/digest/<date>.md     the decisions, then the open pull requests, the
+ *                              branches the sweep keeps and the scoreboard line
  *   state/digest/latest.json   what was sent, so a second run that week is silent
  *
  * and leaves ONE item for his Control Center list (lane on_you, closes on his
@@ -29,13 +31,13 @@ import { createHash } from 'node:crypto'
 import { isoWeek, lastClosedSunday } from './scoreboard.mjs'
 import { validUtcTime } from './lib/heartbeat-evidence.mjs'
 import { keptSection } from './kept-branches.mjs'
+import { waitingSection } from './merge-bot-prs.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const num = (v, d) => (v === undefined || v === null || v === '' ? d : Number(v))
 export const ENGINE_URL = 'https://content-engine-flame-nu.vercel.app'
 const REPO_URL = 'https://github.com/krishanraja/ai-harness'
 const HEX = /^[a-f0-9]{64}$/
-const COMMIT = /^[a-f0-9]{40}$/
 const digestHash = (value) => createHash('sha256').update(value).digest('hex')
 export const loadNotificationPolicy = () => JSON.parse(readFileSync(join(HARNESS, 'config/harness-notifications.json'), 'utf8'))
 const incidentGate = (policy) => {
@@ -76,12 +78,12 @@ export function weeksAsked(title, past = []) {
 
 /**
  * past:     pastDigests, the weekly digests already written, newest first
- * ready:    [{ number, title, html_url, created_at, head: { ref, sha } }] change
- *           requests whose checks passed and whose judge measured them
  * blockers: [{ kind, title, detail, only_you }] something only Krish can unblock
+ * waiting:  scripts/merge-bot-prs.mjs waitingOnKrish, listed when the digest
+ *           speaks; it never makes the digest speak
  * branches: scripts/kept-branches.mjs keptAcrossFleet, shown whole when the digest speaks
  */
-export function buildDigest({ ready = [], blockers = [], scoreboard = null, branches = null, today, policy, lastSent = null, past = [], notifications = loadNotificationPolicy() }) {
+export function buildDigest({ blockers = [], waiting = [], scoreboard = null, branches = null, today, policy, lastSent = null, past = [], notifications = loadNotificationPolicy() }) {
   const week = isoWeek(today)
   const enabled = incidentGate(notifications), priorKeys = lastSent?.incident_keys || []
   if (!Array.isArray(priorKeys) || priorKeys.some((key) => !HEX.test(key))) throw new Error('incident_history_invalid')
@@ -102,15 +104,9 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
   const waited = new Map(chosen.map((b) => [b, ONE_ACTION.has(b.kind) && !b.incident ? weeksAsked(b.title, past) : 1]))
   const leads = (b) => waited.get(b) >= ESCALATE_WEEKS
   const selectedBlockers = [...chosen.filter(leads).sort((a, b) => waited.get(b) - waited.get(a)), ...chosen.filter((b) => !leads(b))]
-  if (!(sameWeek ? 0 : ready.length) && !selectedBlockers.length) return null
+  if (!selectedBlockers.length) return null
   const budget = num(policy?.decision_budget, 3)
-  const decisions = [
-    ...selectedBlockers.map((b) => ({ kind: b.kind, title: b.title, detail: b.detail, only_you: b.only_you || 'permission', ...(leads(b) ? { weeks_asked: waited.get(b) } : {}), ...(b.incident ? { incident_key: incidentKey(b.incident) } : {}) })),
-    // I-32: each merge decision names the exact head commit Krish approves, so
-    // Control Center's harness list source can merge that commit and refuse if
-    // the branch moved. A change without a readable head is not asked.
-    ...(sameWeek ? [] : ready.filter((p) => Number.isSafeInteger(p.number) && COMMIT.test(p.head?.sha || ''))).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).map((p) => ({ kind: 'merge', title: p.title.replace(/^Change request:\s*/, ''), pr: p.number, head_sha: p.head.sha, head_ref: p.head.ref, url: p.html_url, delivery: p.head?.ref?.startsWith('harness/repository-learning-') ? 'repository' : 'canon', only_you: 'permission' })),
-  ].slice(0, budget)
+  const decisions = selectedBlockers.map((b) => ({ kind: b.kind, title: b.title, detail: b.detail, only_you: b.only_you || 'permission', ...(leads(b) ? { weeks_asked: waited.get(b) } : {}), ...(b.incident ? { incident_key: incidentKey(b.incident) } : {}) })).slice(0, budget)
   if (!decisions.length) return null
   const newKeys = [...new Set(decisions.filter((decision) => decision.incident_key).map((decision) => decision.incident_key))].sort()
   const incidentKeys = [...new Set([...priorKeys, ...newKeys])].sort()
@@ -119,10 +115,10 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
   const lines = [`# Harness digest, ${week}`, '']
   lines.push(decisions.length === 1 ? 'One thing needs you this week.' : `${decisions.length} things need you this week.`, '')
   for (const [i, d] of decisions.entries()) {
-    if (d.kind === 'merge') lines.push(`${i + 1}. **Merge or close** [#${d.pr}](${d.url}): ${d.title}. ${d.delivery==='repository'?'Merging accepts this scoped knowledge and schedules checked repository delivery.':'Merging accepts the change and starts the normal release process.'}`)
-    else lines.push(`${i + 1}. **${d.title}.** ${i === 0 && d.weeks_asked ? `Do this one first: it has been asked ${d.weeks_asked} weeks running. ` : ''}${d.detail}`)
+    lines.push(`${i + 1}. **${d.title}.** ${i === 0 && d.weeks_asked ? `Do this one first: it has been asked ${d.weeks_asked} weeks running. ` : ''}${d.detail}`)
   }
   lines.push('')
+  lines.push(...waitingSection(waiting))
   // Ruling (Krish, 2026-11-15): the branches the weekly sweep keeps are listed
   // in his weekly report, whole, whatever the decision budget cut above.
   lines.push(...keptSection(branches))
@@ -149,12 +145,7 @@ export function buildDigest({ ready = [], blockers = [], scoreboard = null, bran
     }
     lines.push('')
   }
-  const merges = decisions.filter((d) => d.kind === 'merge').length
-  const title = decisions[0].weeks_asked
-    ? `Harness: ${decisions[0].title.toLowerCase()}, asked ${decisions[0].weeks_asked} weeks running`
-    : selectedBlockers.length && !merges
-    ? `Harness: ${decisions[0].title.toLowerCase()}`
-    : `Harness: ${merges} change${merges === 1 ? '' : 's'} ready for your merge${selectedBlockers.length ? `, and ${selectedBlockers.length} blocker` : ''}`
+  const title = `Harness: ${decisions[0].title.toLowerCase()}${decisions[0].weeks_asked ? `, asked ${decisions[0].weeks_asked} weeks running` : ''}`
   return { week, date: today, decisions, md: lines.join('\n'), title, only_you: decisions[0].only_you,
     ...(incidentKeys.length ? { incident_keys: incidentKeys } : {}),
     ...(newKeys.length ? { notification_kind: 'incident', notification_key: digestHash(newKeys.join('\0')), notification_approval_ref: notifications.approval_ref } : {}),

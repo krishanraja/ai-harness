@@ -269,6 +269,15 @@ foreach ($manifest in @($manifests + $candidateManifests)) {
     }
 
     $openAiMetadata = Join-Path $manifest.Directory.FullName 'agents\openai.yaml'
+    if ($name -in @('proposal-engine', 'strategy-decks')) {
+        if (-not (Test-Path -LiteralPath $openAiMetadata -PathType Leaf) -or
+            [IO.File]::ReadAllText($openAiMetadata) -notmatch '(?m)^\s*allow_implicit_invocation:\s*true\s*$') {
+            Add-Failure "$relative must allow discovery by deliverable in Codex."
+        }
+        if ($description -match '(?i)explicit (invocation|handoff) only|only when (explicitly )?(invoked|named)') {
+            Add-Failure "$relative must also match requests without a skill name."
+        }
+    }
     if (Test-Path -LiteralPath $openAiMetadata -PathType Leaf) {
         $openAiRaw = [IO.File]::ReadAllText($openAiMetadata)
         if ($openAiRaw -notmatch '(?m)^\s*display_name:\s*"[^"]+"\s*$') { Add-Failure "$relative has invalid agents/openai.yaml display_name metadata." }

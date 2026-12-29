@@ -45,7 +45,9 @@
  * later steward commit replaced it; older ones are reported, never deleted. A
  * canon-sync branch that is behind or conflicts is rebuilt on the base: it is
  * the harness's own file, so nothing a person wrote is lost. A branch someone
- * added other files to is held and reported, never rebuilt.
+ * added other files to is held and reported here, never rebuilt:
+ * internal-auditor repairs a conflict on it, and its merger merges it once it
+ * is green and has no conflict.
  *
  * Every pull request in ai-harness itself merges itself when green (Ruling,
  * Krish, 2026-11-18: "ai-harness always needs to auto merge, 100% of the
@@ -63,9 +65,10 @@
  * own status says that it measured the change. GitHub writes the squash body
  * from the commits, so each Ruling line survives.
  *
- * Every other open pull request is listed, with its age and state, as what
- * waits on Krish (`waitingOnKrish`, read by the nightly housekeeping for the
- * digest). Nothing here merges a person's work outside ai-harness.
+ * Every other open pull request is listed, with its age and state
+ * (`waitingOnKrish`, read by the nightly housekeeping for the digest). Nothing
+ * here merges a person's work outside ai-harness: internal-auditor's merger
+ * does that, on the terms in the operating contract's Authority section.
  *
  *   node scripts/merge-bot-prs.mjs [--dry-run] [--repo <name>] [--wait <seconds>] [--out <file.json>]
  *
@@ -121,7 +124,11 @@ export function fixHold({ ref, listed, count, modes, target, judge = judgeOnMain
   const shown = crossed.slice(0, 3).map((c) => `${c.path}: ${c.why}`).join('; ')
   return `a code fix by internal-auditor that its fixed check refuses (${shown}${crossed.length > 3 ? `; and ${crossed.length - 3} more` : ''})`
 }
-export const heldBy = (pr) => (pr.labels || []).map((l) => String(l.name || '').toLowerCase()).find((l) => HOLD_LABELS.includes(l)) || null
+/** The label that holds a pull request, `keep` before the other two, or null. */
+export const heldBy = (pr) => {
+  const names = new Set((pr.labels || []).map((l) => String(l.name || '').toLowerCase()))
+  return HOLD_LABELS.find((l) => names.has(l)) || null
+}
 
 /** Which lifecycle a pull request belongs to. Pure. */
 export function kindOf(pr, repo, owner) {
@@ -311,7 +318,7 @@ export class BotPrs {
       repo, number: pr.number, title: pr.title, url: pr.html_url, kind,
       age_days: ageDays(pr.created_at, this.now), draft: !!pr.draft,
       mergeable: pr.mergeable_state || 'unknown', failing: state.failing, pending: state.pending.length > 0,
-      ...(held ? { held } : {}),
+      label: heldBy(pr), ...(held ? { held } : {}),
     })
   }
 
@@ -442,7 +449,7 @@ export function targets(fleet, only = null) {
   return canonSyncRepos(fleet).filter((r) => !only || r.name.toLowerCase() === String(only).toLowerCase())
 }
 
-/** Open pull requests that only Krish can move, across the fleet, for the digest. Read-only. */
+/** Pull requests still open after a day, across the fleet, for the digest. Read-only. */
 export async function waitingOnKrish(gh, fleet, { now = Date.now(), minAgeDays = 1 } = {}) {
   const run = new BotPrs(gh, { fleet, now })
   for (const entry of targets(fleet)) {
@@ -457,15 +464,39 @@ export async function waitingOnKrish(gh, fleet, { now = Date.now(), minAgeDays =
   return run.waiting.sort((a, b) => b.age_days - a.age_days)
 }
 
-/** The digest line for what waits on Krish, or null. Pure. */
+const nameOf = (w) => `[${w.repo}#${w.number}](${w.url}) ${w.title}, open for ${w.age_days === 1 ? '1 day' : `${w.age_days} days`}`
+const conditionOf = (w) => w.mergeable === 'dirty' ? 'it conflicts with the main branch'
+  : w.failing.length ? `these checks failed: ${w.failing.slice(0, 2).join(', ')}${w.failing.length > 2 ? ` and ${w.failing.length - 2} more` : ''}`
+    : w.held ? `held: ${w.held}` : w.pending ? 'its checks are still running' : 'no check on it failed'
+
+/**
+ * The digest section that lists the pull requests still open, as markdown
+ * lines. Pure. It asks for nothing, so it never makes the digest speak.
+ */
+export function waitingSection(waiting, { max = 8 } = {}) {
+  if (!waiting?.length) return []
+  return [
+    '## Pull requests still open', '',
+    'Each of these has been open for a day or more. One that you or your bots opened merges itself once it is finished and passes its checks. One that the label `keep` holds waits for your decision.', '',
+    ...waiting.slice(0, max).map((w) => `- ${nameOf(w)}: ${conditionOf(w)}${w.label ? `; the label \`${w.label}\` holds it` : ''}.`),
+    ...(waiting.length > max ? [`- And ${waiting.length - max} more.`] : []), '',
+  ]
+}
+
+/**
+ * The digest item for the pull requests that the label `keep` holds, or null.
+ * Pure. Nothing else in the list needs Krish: a finished pull request merges
+ * itself, and a red or conflicting one is repaired without him (Ruling, Krish,
+ * 2026-12-28; docs/proposals/2026-12-28-everything-merges-itself.md).
+ */
 export function waitingBlocker(waiting, { max = 8 } = {}) {
-  if (!waiting.length) return null
-  const state = (w) => w.mergeable === 'dirty' ? 'conflicts' : w.failing.length ? `red: ${w.failing.slice(0, 2).join(', ')}` : w.held ? `held: ${w.held}` : 'ready'
-  const shown = waiting.slice(0, max).map((w) => `${w.repo}#${w.number} ${w.title} (${w.age_days} days, ${state(w)})`)
+  const kept = waiting.filter((w) => w.label === 'keep')
+  if (!kept.length) return null
+  const one = kept.length === 1
   return {
     kind: 'review', only_you: 'permission',
-    title: waiting.length === 1 ? '1 pull request waits on you' : `${waiting.length} pull requests wait on you`,
-    detail: `${shown.join('; ')}${waiting.length > max ? `; and ${waiting.length - max} more` : ''}. Merge, close or tell a session what to change; the harness's own pull requests, and every green one in ai-harness, merge themselves.`,
+    title: one ? '1 pull request is held by the label keep' : `${kept.length} pull requests are held by the label keep`,
+    detail: `${kept.slice(0, max).map((w) => `${nameOf(w)} (${conditionOf(w)})`).join('; ')}${kept.length > max ? `; and ${kept.length - max} more` : ''}. The label \`keep\` stops a pull request from merging itself. A session puts it on one whose merge would itself publish a post, send a message or spend money. Take the label off to let ${one ? 'it' : 'one'} merge once its checks pass, or close it.`,
   }
 }
 
@@ -503,7 +534,7 @@ if (isMain) {
   const report = run.report()
   if (flag('--out')) { mkdirSync(dirname(resolve(flag('--out'))), { recursive: true }); writeFileSync(flag('--out'), JSON.stringify(report, null, 2) + '\n') }
   const merged = report.results.filter((r) => r.action === 'merged').length, closed = report.results.filter((r) => r.action === 'close').length
-  console.log(`\n${merged} merged, ${closed} closed as replaced, ${run.awaiting.length} still waiting on checks, ${report.waiting.length} waiting on Krish.`)
+  console.log(`\n${merged} merged, ${closed} closed as replaced, ${run.awaiting.length} still waiting on checks, ${report.waiting.length} other open pull requests left to the checks, a repair or a hold label.`)
   const failed = failures(report, unread)
   for (const line of failed) console.log(`::error::${line}`)
   if (failed.length) process.exitCode = 1

@@ -9,6 +9,10 @@ How Krish designs. Inherits krish-principles; read that first. Words on the page
 
 Stability tags per krish-principles: [LOAD-BEARING] is stable conviction, [IN-PLAY] is actively tested.
 
+## Project DESIGN.md
+
+Read the project file before design. After each explicit approval of a rendered material design, create or update DESIGN.md as a standard local deliverable following `references/design-output.md` and `scripts/design_doc.py`. Preserve existing decisions. A review or routine repair alone leaves the file unchanged.
+
 ## Design task contract
 
 Act as the visual and interaction **producer**, not the end-to-end app orchestrator, code owner, copy owner, UX auditor, or release authority.
@@ -26,7 +30,7 @@ AUTHORITY: [render/draft scope and exact approval walls]
 PROOF: [viewports, state range, accessibility, rendered evidence]
 ```
 
-Before a material design, read his approved rules: Control Center's `get_approved_taste` (lane `production`, with the repository you are in, and the venture when that repository serves several; it returns that venture's rules only) when the connector is in the session, else `references/approved-taste.md`: the craft rules Krish approved from what he saved and answered, changed only by a pull request he merges. Apply the ones about visual or interaction form, never to choose what a piece is about. Truth, accessibility and the anti-defaults (section 6) rank above them; when one conflicts, follow those and name the conflict under BRAND + VOICE.
+Before a material design, read his approved rules: Control Center's `get_approved_taste` (lane `production`, with the repository you are in, and the venture when that repository serves several; it returns that venture's rules only) when the connector is in the session, else `references/approved-taste.md`: the craft rules Krish approved from what he saved and answered. Only he approves one, on the board or in Control Center, and a merged pull request never does. Apply the ones about visual or interaction form, never to choose what a piece is about. Truth, accessibility and the anti-defaults (section 6) rank above them; when one conflicts, follow those and name the conflict under BRAND + VOICE.
 
 If a load-bearing field is missing, discover it from current sources or state a bounded assumption. Ask Krish one focused question only when the answer is a material taste, product, positioning, or trade-off judgment he owns.
 
@@ -50,7 +54,7 @@ For any load-bearing fresh divergence, produce at least three independent concep
 
 Before rendering a divergent synthesis, prove that its interaction, information, and state model are feasible with the real code and data constraints. For a tiebreaker, randomize the anonymized candidate order again and preserve the material minority rationale.
 
-When one exploration arm would benefit from a broader pattern vocabulary, explicitly delegate a bounded query to `design-intelligence-search`. Name the decision, product and user, surface, existing system, search need, concept arm, stack if relevant, and constraints. Keep the returned corpus inside that arm until divergence is judged; never give the same preset packet to every generator. Treat every result as an advisory candidate: this skill still decides fit against Krish's taste, approved tokens, real product truth, and current evidence.
+When one exploration arm would benefit from a broader pattern vocabulary, explicitly delegate a bounded query (including the optional reference pilot for a concrete pattern question) to `design-intelligence-search`. Name the decision, product and user, surface, existing system, search need, concept arm, stack if relevant, and constraints. Keep the returned corpus inside that arm until divergence is judged; never give the same preset packet to every generator. Treat every result as an advisory candidate: this skill still decides fit against Krish's taste, approved tokens, real product truth, and current evidence.
 
 **The verdict sits where the user acts.** [LOAD-BEARING]
 Never bury the conclusion in a summary box at the bottom. Place the verdict, the response, the answer directly at the point of interaction (under the chips they click, beside the control they touch). If the user has to scroll to find out what their action meant, the layout failed. Proven in the record: relocating a curveball response from a distant verdict box to directly under the clickable chips.

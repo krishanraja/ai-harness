@@ -1,0 +1,13 @@
+{
+  "renderer/__init__.py": "be53394e6929aebab4a945b1069a64d5edeac0c09d977f1b9264d346d7e7f3bf",
+  "renderer/grade.py": "bba45399ac4351b9972617c6f5ab1ab2d80d6907efc2df0915b055f589478929",
+  "renderer/measure.py": "6921911c67b2e0aab6a1a5fc16f47a66805e17cb55369ddb2a8c652336a108d8",
+  "renderer/pptx_render.py": "372017229486557b082a46c76374d3dc7b215f6f5d10fb1799211afc830ae745",
+  "renderer/tokens.py": "1e86b5ab5850976c9dad30e224332aa93edff3ea6311c3e5a23adfee7d6c7ed9",
+  "renderer/xlsx_render.py": "682ccbac501e1e46608ff590002c11321c73326328d63531a2b738095aa3ac8b",
+  "renderer/geo/world.json": "11d623eb2ad53de39fa6318540b54274b103c74e2c75e46e00aea69e7badb13d",
+  "renderer/geo/us_states.json": "5ee23386d8a16c1dfa9a024e23dbccf0db865e5e9d9885fe1362409b32848721",
+  "tools/spec/check.py": "c5dd6801e433a7f6d3200140da194f05c914627482dc50f10c57b61c7d380874",
+  "docs/spec/storyline.schema.json": "374037ef15e652b93c4929ac903c31698c81bb1dd3ae388f7b3c001bcc3526d5",
+  "templates/themes.json": "cdb69d4d9e7a4a8d774df0c3c854847f1f1827b995cc7b2ed93f7750a1ecbcce"
+}

@@ -1,0 +1,171 @@
+{
+  "venture": "mindmake",
+  "brand": "mind/make",
+  "recipient": "Harbour & Field",
+  "theme": "forest",
+  "mode": "example",
+  "type": "pilot",
+  "title": "A better test for an AI investment",
+  "decision": "Use one live decision for a thirty-day proof",
+  "next": "Choose the decision owner and bring a previous investment memo to the first session.",
+  "sections": [
+    {
+      "title": "Start with the choice your board faces",
+      "exhibit": "The leadership decision",
+      "implication": "Judge the quality of the decision and the work needed to verify it.",
+      "refs": [
+        "s1.1",
+        "s1.2",
+        "s1.3"
+      ],
+      "gaps": []
+    },
+    {
+      "title": "Teach the team to challenge its own recommendation",
+      "exhibit": "Inside the proof",
+      "implication": "Keep a checklist the leadership team can use on its own.",
+      "refs": [
+        "s2.1",
+        "s2.2",
+        "s2.3"
+      ],
+      "gaps": []
+    },
+    {
+      "title": "Make the next investment decision without us",
+      "exhibit": "At the end of the month",
+      "implication": "The board gets a buy or defer recommendation with an evidence trail.",
+      "refs": [
+        "s3.1",
+        "s3.2",
+        "s3.3"
+      ],
+      "gaps": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "s1.1",
+      "venture": "mindmake",
+      "claim": "The choice",
+      "text": "Your team is weighing an AI research subscription against the way analysts work today.",
+      "source": "Fictional leadership brief",
+      "locator": "s1.1",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.2",
+      "venture": "mindmake",
+      "claim": "The risk",
+      "text": "A polished answer can hide a weak source. A faster draft may take longer to check.",
+      "source": "Fictional leadership brief",
+      "locator": "s1.2",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.3",
+      "venture": "mindmake",
+      "claim": "The standard",
+      "text": "The sponsor needs a recommendation the board can test against the original evidence.",
+      "source": "Fictional leadership brief",
+      "locator": "s1.3",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.1",
+      "venture": "mindmake",
+      "claim": "Set the bar",
+      "text": "The sponsor names the evidence that would justify a purchase and what would rule it out.",
+      "source": "Fictional leadership brief",
+      "locator": "s2.1",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.2",
+      "venture": "mindmake",
+      "claim": "Compare",
+      "text": "Leaders work through a past decision twice, with and without AI assistance.",
+      "source": "Fictional leadership brief",
+      "locator": "s2.2",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.3",
+      "venture": "mindmake",
+      "claim": "Challenge",
+      "text": "A colleague follows the citations and tries to overturn the stronger argument.",
+      "source": "Fictional leadership brief",
+      "locator": "s2.3",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s3.1",
+      "venture": "mindmake",
+      "claim": "Ownership",
+      "text": "The sponsor leads a fresh review. The team keeps its own decision record.",
+      "source": "Fictional leadership brief",
+      "locator": "s3.1",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s3.2",
+      "venture": "mindmake",
+      "claim": "Measure",
+      "text": "Compare review effort and the number of unsupported claims against the baseline.",
+      "source": "Fictional leadership brief",
+      "locator": "s3.2",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s3.3",
+      "venture": "mindmake",
+      "claim": "Stop rule",
+      "text": "Defer purchase if a critical claim cannot be checked or the burden of review rises.",
+      "source": "Fictional leadership brief",
+      "locator": "s3.3",
+      "date": "2026-10-01",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    }
+  ],
+  "options": [],
+  "currency": "GBP",
+  "internal": {
+    "qualification": "Narrow",
+    "rationale": "Confirm authority and private terms",
+    "risk": "An unclear baseline",
+    "trade": "Limit the decision scope",
+    "walkAway": "No client system installation",
+    "owner": "Executive sponsor",
+    "test": "Choose a comparable prior decision in the first week"
+  },
+  "palette": {
+    "primary": "#113D30",
+    "highlight": "#2F6F51"
+  }
+}

@@ -5,6 +5,7 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Gh } from './lib/github.mjs'
 import { parseYaml } from './lib/yaml.mjs'
+import { heldBy } from './merge-bot-prs.mjs'
 import { policyAt, profiles, knowledgeHistory, ROOT, seal } from './repository-brain.mjs'
 import { planAdministration, readAdministrationSources, inspectRegion, rollbackFile, CONTEXT, OWNED, renderAdministration } from './repository-admin.mjs'
 
@@ -117,6 +118,8 @@ export async function reconcileRepository({ profile, gh, policy = policyAt(), hi
     return { ...result, status: 'awaiting-checks', checks: waiting }
   }
   const latest = await gh.req('GET', `/repos/${gh.owner}/${repo}/pulls/${pr.number}`)
+  // The label is read last, so one put on while the checks ran still holds the merge.
+  if (heldBy(latest)) return { ...result, status: 'held', reason: `labelled ${heldBy(latest)}` }
   if (latest.head.sha !== pr.head.sha || latest.base.ref !== branch || await gh.headSha(repo, branch) !== base) throw new Error('administration_merge_base_moved')
   const merged = await gh.req('PUT', `/repos/${gh.owner}/${repo}/pulls/${pr.number}/merge`, { sha: pr.head.sha, merge_method: 'squash', commit_title: `docs(harness): maintain repository administration (#${pr.number})` })
   if (merged.merged !== true) throw new Error('administration_merge_not_confirmed')

@@ -4,7 +4,7 @@
 # miner use lives here, so the loop can be tuned without touching code. The
 # weekly process review (scripts/process-review.mjs) may propose a change to
 # this file and to nothing else (Ruling, Krish, 2026-10-14). A change here is a
-# pull request like any other: judged, and merged by a person.
+# pull request like any other: judged, and it merges itself once green.
 #
 # Read by scripts/propose.mjs, scripts/scoreboard.mjs, scripts/digest.mjs,
 # scripts/steward-housekeeping.mjs, scripts/process-review.mjs and
@@ -15,7 +15,7 @@ schema_version: 1
 # How far back one weekly brief reads.
 window_weeks: 1
 
-# Decisions asked of Krish per week, open change requests included.
+# Decisions asked of Krish per week, and change requests open at once.
 decision_budget: 3
 
 # Candidates the brief shows in full; everything else is a count.

@@ -27,14 +27,14 @@ into `/opt/vps-clock/`, and check all three hashes. Stop on any mismatch:
 
 ```
 0bc4ddfca77d67f0f36c54ece93ca68b58cba82846802bed5b1371082af299bd  clock.py
-87155666195d03d17bae9f027bd991f018be0e81dd32fe4ed4e6a9f31670c097  clock.json
+98aaad199d7e0bd5a7656878b51e61dcd6c6e1e95876163307f708a8309b6ca5  clock.json
 253e3482f64db18ed0ff64d8a93d1c097df9cc2853e89122c50a7bc10beee4f1  test_clock.py
 ```
 
 Then run `cd /opt/vps-clock && python3 -m unittest -q test_clock`, which must
 end `OK` (26 tests). Then run
 `python3 /opt/vps-clock/clock.py --config /opt/vps-clock/clock.json --dry-run --now 2026-10-05T10:31:00Z`,
-which must print one `would-dispatch krishanraja/compound compound-daily.yml@main`
+which must print one `would-dispatch krishanraja/personal-compound-finances compound-daily.yml@main`
 line.
 
 ## 2. The token (Krish does this himself)
@@ -42,7 +42,7 @@ line.
 He creates one fine-grained token at github.com → Settings → Developer
 settings → Fine-grained personal access tokens:
 
-- Repository access: only `krishanraja/lozatron` and `krishanraja/compound`
+- Repository access: only `krishanraja/lozatron` and `krishanraja/personal-compound-finances`
 - Permissions: Actions read and write, Contents read-only (Metadata read-only
   is added automatically)
 - Expiry: one year, with a calendar reminder a week before

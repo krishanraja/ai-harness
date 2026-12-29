@@ -1,0 +1,7 @@
+<!-- @dsCard group="Layout" height=533 subtitle="The next thing to do: the one solid block on a page" -->
+<div id="root" class="cc-root"></div>
+<script>
+const h = React.createElement, C = window.ControlCentre, { useState } = React, no = (e) => e.preventDefault();
+const part = (theme, ...c) => h("div", { "data-theme": theme, className: "part" }, ...c), both = (f) => h("div", { className: "two" }, ["black", "paper"].map((t) => h(React.Fragment, { key: t }, part(t, f(t))))), stack = (...c) => h("div", { className: "cc-stack" }, ...c), line = (...c) => h("div", { className: "line" }, ...c), say = (t) => h("p", { className: "cc-label cc-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", null, h("div", { "data-theme": "black" }, h(C.Move, { head: "Do this first today", text: "Offer Rachel Kemp three times for a call.", press: { label: "Open today’s first action", onClick: () => {} }, more: h(C.Link, { href: "#", onClick: no }, "Why this comes first"), meta: "None is booked this week. She replied on Friday." })), h("div", { "data-theme": "paper", style: { paddingTop: 1 } }, h(C.Move, { as: "h2", text: "Choose a title for Wednesday.", press: { label: "Choose a title", hint: "2 minutes", onClick: () => {} } }))));
+</script>

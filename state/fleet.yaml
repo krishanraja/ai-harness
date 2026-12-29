@@ -436,7 +436,8 @@ surface_contracts:
     writes: nothing
     gap: >
       Fourteen agents reading a fourth copy of doctrine. They write corrections,
-      which nothing here reads yet, and learning_events, which is dead.
+      which nothing here reads yet, and learning_events. That table was called
+      dead here until 2026-12-28; brain/stores.yaml holds its state now.
 
   - id: routines
     reads: installed skills

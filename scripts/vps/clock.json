@@ -27,7 +27,7 @@
     },
     {
       "name": "compound-daily-brief",
-      "repo": "krishanraja/compound",
+      "repo": "krishanraja/personal-compound-finances",
       "workflow": "compound-daily.yml",
       "ref": "main",
       "at": "06:30",

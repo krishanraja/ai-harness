@@ -1,0 +1,215 @@
+{
+  "venture": "heartside",
+  "brand": "Heartside",
+  "recipient": "Linden House",
+  "theme": "terracotta",
+  "mode": "example",
+  "type": "partnership",
+  "title": "A welcome that feels personal",
+  "decision": "Trial a guest welcome at one property",
+  "next": "Select a property, appoint a host and agree the wording for the invitation.",
+  "sections": [
+    {
+      "title": "Give hosts a simple way to welcome guests",
+      "exhibit": "Arrival experience",
+      "implication": "Start at reception and leave the rest of the stay unchanged.",
+      "refs": [
+        "s1.1",
+        "s1.2",
+        "s1.3"
+      ],
+      "gaps": []
+    },
+    {
+      "title": "Let hosts decide whether the pilot earns a repeat",
+      "exhibit": "Pilot review",
+      "implication": "Proceed only if hosts can sustain the routine and the property wants to reorder.",
+      "refs": [
+        "s2.1",
+        "s2.2",
+        "s2.3"
+      ],
+      "gaps": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "s1.1",
+      "venture": "heartside",
+      "claim": "Moment",
+      "text": "Hosts want a thoughtful gesture that fits a busy check-in.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.2",
+      "venture": "heartside",
+      "claim": "Invitation",
+      "text": "Offer a choice of welcome cards at reception. Guests decide whether to take one.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s1.3",
+      "venture": "heartside",
+      "claim": "Boundary",
+      "text": "The pilot needs no guest profiles or contact information.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s1.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.1",
+      "venture": "heartside",
+      "claim": "Prepare",
+      "text": "Heartside supplies the designs. Linden House signs off the wording and print order.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.2",
+      "venture": "heartside",
+      "claim": "Observe",
+      "text": "Hosts count cards offered and taken, then note recurring questions.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "s2.3",
+      "venture": "heartside",
+      "claim": "Decide",
+      "text": "Compare uptake with staff effort and the cost of reprinting.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "s2.3",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "o0",
+      "venture": "heartside",
+      "claim": "Design trial",
+      "text": "Prepare card concepts and a print specification. Printing excluded.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o0",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p0",
+      "venture": "heartside",
+      "claim": "Design trial terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p0",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 600
+    },
+    {
+      "id": "o1",
+      "venture": "heartside",
+      "claim": "Hosted pilot",
+      "text": "Add host guidance and a pilot review. Property covers print costs.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o1",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p1",
+      "venture": "heartside",
+      "claim": "Hosted pilot terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p1",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 1450
+    },
+    {
+      "id": "o2",
+      "venture": "heartside",
+      "claim": "Partner rollout",
+      "text": "Adapt approved materials to more sites after the review.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "o2",
+      "confidence": "Illustration only",
+      "kind": "fact",
+      "disclosure": "external"
+    },
+    {
+      "id": "p2",
+      "venture": "heartside",
+      "claim": "Partner rollout terms",
+      "text": "Indicative fee excluding tax. Scope changes require a fresh estimate.",
+      "date": "2026-10-01",
+      "source": "Fictional workshop and rate card",
+      "locator": "p2",
+      "confidence": "Illustration only",
+      "kind": "terms",
+      "disclosure": "external",
+      "amount": 3200
+    }
+  ],
+  "options": [
+    {
+      "label": "Design trial",
+      "scope": "o0",
+      "price": "p0",
+      "cost": 350
+    },
+    {
+      "label": "Hosted pilot",
+      "scope": "o1",
+      "price": "p1",
+      "cost": 760
+    },
+    {
+      "label": "Partner rollout",
+      "scope": "o2",
+      "price": "p2",
+      "cost": 1900
+    }
+  ],
+  "currency": "GBP",
+  "internal": {
+    "qualification": "Narrow",
+    "rationale": "One host sponsor",
+    "risk": "Print approval delays",
+    "trade": "Limit revisions",
+    "walkAway": "No guest contact data",
+    "owner": "Host lead",
+    "test": "Count opt-ins for seven days"
+  },
+  "recommended": "Hosted pilot"
+}

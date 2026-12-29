@@ -1,0 +1,7 @@
+<!-- @dsCard group="Cards" height=440 subtitle="The picture beside a shared link" -->
+<div id="root" class="cc-root"></div>
+<script>
+const h = React.createElement, C = window.ControlCentre, { useState } = React, no = (e) => e.preventDefault();
+const part = (theme, ...c) => h("div", { "data-theme": theme, className: "part" }, ...c), both = (f) => h("div", { className: "two" }, ["black", "paper"].map((t) => h(React.Fragment, { key: t }, part(t, f(t))))), stack = (...c) => h("div", { className: "cc-stack" }, ...c), line = (...c) => h("div", { className: "line" }, ...c), say = (t) => h("p", { className: "cc-label cc-quiet" }, t);
+ReactDOM.createRoot(document.getElementById("root")).render(h("div", { className: "wide", "data-theme": "paper" }, h("div", { className: "cc-side" }, h("div", { className: "cc-stack", style: { gap: 12 } }, h(C.ShareCard, { role: "img", "aria-label": "Control Centre" }), say("The piece, at any width.")), h("div", { className: "cc-stack", style: { gap: 12 } }, h("img", { src: "{{file Imagery/control-centre-share-card-web-1200w.jpg}}", width: 1200, height: 630, alt: "The Control Centre logo on black" }), say("The live file, 1200 by 630.")))));
+</script>

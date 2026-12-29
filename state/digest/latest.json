@@ -26,7 +26,7 @@
   "title": "Harness: your pc cannot install the latest release, asked 7 weeks running",
   "only_you": "permission",
   "delivery": {
-    "status": "pending",
+    "status": "delivered",
     "item": {
       "id": "harness-digest-2026-w53",
       "lane": "on_you",
@@ -37,6 +37,8 @@
       "link": "https://github.com/krishanraja/ai-harness/blob/main/state/digest/2026-12-28.md",
       "link_label": "Open the digest",
       "closes_on": "his_word"
-    }
+    },
+    "readback": true,
+    "completed_at": "2026-12-29T03:15:44.276Z"
   }
 }

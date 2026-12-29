@@ -51,7 +51,7 @@ export function renderProposal(change, guard, { date }) {
   return [
     `# ${change.title}`,
     '',
-    `Status: change request, awaiting Krish. Opened by the weekly harness steward on ${date} for candidate \`${change.candidate_id}\` (${change.type}). Merging this pull request is the acceptance; it does not release anything.`,
+    `Status: change request, opened by the weekly harness steward on ${date} for candidate \`${change.candidate_id}\` (${change.type}). It is a draft until its checks and the judge panel pass, and then it merges itself. The merge is its acceptance; it does not release anything.`,
     '',
     '## Evidence',
     '',

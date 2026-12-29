@@ -14,7 +14,10 @@
  *   - What: *.jsonl and memory/*.md under the miner's transcript roots, new or
  *     changed (size or last-write time) since the last deposit, each whole.
  *   - Zip: deflate, entries relative to the user folder with forward slashes,
- *     split before 45 MB. A week with nothing new deposits an empty zip.
+ *     split before 45 MB. A transcript too large for one zip goes in as pieces
+ *     named <name>.part-000-of-005 and on; claude-archive's
+ *     `node scripts/import-exports.mjs restore` puts it back together.
+ *     A week with nothing new deposits an empty zip.
  *   - Cursor: %LOCALAPPDATA%\krish-harness\vault-deposit\cursor.json, never in
  *     a repository, advanced only after the push lands.
  *   - Repository: a clone at %USERPROFILE%\dev\claude-archive through the
@@ -30,6 +33,7 @@
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, utimesSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
 import { homedir, hostname, tmpdir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -145,19 +149,27 @@ export function readZip(buf) {
   return out
 }
 
-/** Split entries into archives under the limit; an entry over the vault's limit on its own is refused. Pure. */
+/** A file as zip entries: whole when it fits the vault's limit, else in numbered pieces, in order. Pure. */
+export function entriesOf(name, data, mtime, { split = SPLIT_BYTES, max = VAULT_MAX_BYTES } = {}) {
+  const whole = zipEntry(name, data, mtime)
+  if (entryCost(whole) + 22 <= max) return [whole]
+  const count = Math.ceil(data.length / split)
+  if (count > 999) throw new Error('a transcript is too large to split')
+  const no = (n) => String(n).padStart(3, '0')
+  return Array.from({ length: count }, (_, i) => zipEntry(`${name}.part-${no(i)}-of-${no(count)}`, data.subarray(i * split, (i + 1) * split), mtime))
+}
+
+/** Split entries into archives under the limit. Pure. */
 export function packArchives(entries, limit = SPLIT_BYTES) {
   const archives = [[]]
-  const refused = []
   let used = 22
   for (const e of entries) {
     const cost = entryCost(e)
-    if (cost + 22 > VAULT_MAX_BYTES) { refused.push(e); continue }
     if (used + cost > limit && archives[archives.length - 1].length) { archives.push([]); used = 22 }
     archives[archives.length - 1].push(e)
     used += cost
   }
-  return { archives, refused }
+  return archives
 }
 
 /** The first free index for a machine and date in the clone: transcripts-000, then -001 and on. */
@@ -170,18 +182,17 @@ export function nextIndex(dir) {
 // the run
 function git(cwd, args) { return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }
 
-export function deposit({ home = homedir(), env = process.env, now = new Date(), dryRun = false, archiveDir, remote = ARCHIVE_REMOTE, stateDir, machine } = {}) {
+export function deposit({ home = homedir(), env = process.env, now = new Date(), dryRun = false, archiveDir, remote = ARCHIVE_REMOTE, stateDir, machine, limits } = {}) {
   machine = machineName(machine || env.COMPUTERNAME || hostname())
   stateDir = stateDir || join(env.LOCALAPPDATA || join(home, '.local', 'state'), 'krish-harness', 'vault-deposit')
   archiveDir = archiveDir || join(env.USERPROFILE || home, 'dev', 'claude-archive')
   const cursorPath = join(stateDir, 'cursor.json')
   const cursor = existsSync(cursorPath) ? JSON.parse(readFileSync(cursorPath, 'utf8')) : {}
   const changed = changedSince(vaultFiles({ home, env }), cursor)
-  const entries = changed.map((c) => ({ ...c, entry: zipEntry(entryName(c.file, home), readFileSync(c.file), new Date(c.mtimeMs)) }))
-  const { archives, refused } = packArchives(entries.map((x) => x.entry))
+  const archives = packArchives(changed.flatMap((c) => entriesOf(entryName(c.file, home), readFileSync(c.file), new Date(c.mtimeMs), limits)), limits?.split)
   const date = localDate(now)
   const rel = `claude-code-transcripts/${machine}/${date}`
-  const result = { machine, date, files: entries.length - refused.length, refused: refused.length, archives: archives.length, paths: [], pushed: false }
+  const result = { machine, date, files: changed.length, archives: archives.length, paths: [], pushed: false }
   if (dryRun) return result
 
   if (!existsSync(join(archiveDir, '.git'))) {
@@ -209,9 +220,8 @@ export function deposit({ home = homedir(), env = process.env, now = new Date(),
     }
   }
   result.pushed = true
-  // Only now, with the deposit on main: files refused for size stay out of the cursor and are retried.
-  const refusedNames = new Set(refused.map((e) => e.name.toString('utf8')))
-  for (const x of entries) if (!refusedNames.has(x.entry.name.toString('utf8'))) cursor[x.file] = { size: x.size, mtimeMs: x.mtimeMs }
+  // Only now, with the deposit on main.
+  for (const x of changed) cursor[x.file] = { size: x.size, mtimeMs: x.mtimeMs }
   mkdirSync(stateDir, { recursive: true })
   writeFileSync(cursorPath, JSON.stringify(cursor))
   return result
@@ -253,7 +263,14 @@ function selfTest() {
     const third = deposit({ ...opts, now: new Date(2026, 10, 22, 12) })
     ok('a changed file goes in whole the next week', third.files === 1 && Object.keys(readZip(readFileSync(join(clone, 'claude-code-transcripts', 'lorimer', '2026-11-22', 'transcripts-000.zip')))).join() === '.claude/projects/p1/s1.jsonl')
     const big = Array.from({ length: 3 }, (_, i) => ({ name: Buffer.from(`f${i}`), data: Buffer.alloc(20), crc: 0, size: 20, time: 0, date: 0 }))
-    ok('archives split before the limit', packArchives(big, 22 + entryCost(big[0]) * 2).archives.map((a) => a.length).join() === '2,1')
+    ok('archives split before the limit', packArchives(big, 22 + entryCost(big[0]) * 2).map((a) => a.length).join() === '2,1')
+    const large = randomBytes(5200)
+    writeFileSync(join(project, 'large.jsonl'), large)
+    const fourth = deposit({ ...opts, now: new Date(2026, 10, 29, 12), limits: { split: 1000, max: 1500 } })
+    const pieces = fourth.paths.flatMap((p) => Object.entries(readZip(readFileSync(join(clone, ...p.split('/'))))))
+    ok('a transcript over the limit goes in as numbered pieces, in order, that join back to the same bytes', fourth.files === 1 && pieces.length === 6 && pieces.every(([n], i) => n === `.claude/projects/p1/large.jsonl.part-00${i}-of-006`) && Buffer.concat(pieces.map(([, d]) => d)).equals(large))
+    ok('every zip stays under the limit', fourth.paths.every((p) => statSync(join(clone, ...p.split('/'))).size <= 1500))
+    ok('it is not deposited again until it changes', deposit({ ...opts, dryRun: true }).files === 0)
     const dry = deposit({ ...opts, dryRun: true })
     ok('a dry run writes nothing and pushes nothing', dry.pushed === false && dry.paths.length === 0)
   } finally { rmSync(root, { recursive: true, force: true }) }
@@ -269,7 +286,7 @@ if (isMain) {
   }
   try {
     const r = deposit({ dryRun: process.argv.includes('--dry-run') })
-    console.log(`Vault deposit: ${r.files} file(s) in ${r.archives} archive(s) for ${r.machine} on ${r.date}${r.refused ? `, ${r.refused} over the vault's size limit left for a person` : ''}; ${r.pushed ? `pushed (${r.paths.join(', ')})` : 'not pushed (dry run)'}.`)
+    console.log(`Vault deposit: ${r.files} file(s) in ${r.archives} archive(s) for ${r.machine} on ${r.date}; ${r.pushed ? `pushed (${r.paths.join(', ')})` : 'not pushed (dry run)'}.`)
   } catch (error) {
     console.error(`::error::Vault deposit failed: ${error.message}. The cursor did not move; the miner still runs.`)
     process.exit(1)
