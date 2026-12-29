@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T14:40:49.540Z",
+  "generated_at": "2026-12-29T15:09:41.367Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
@@ -52,13 +52,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "f9417dd0df0147254bf3a06d33b85c20303b61e4",
+      "base": "00cdeae07016bf39e80d4fb16e17de125b43ff74",
       "brain_revision": "155b79828fb7",
-      "before": 38546,
-      "after": 38546,
+      "before": 39994,
+      "after": 39994,
       "files": [],
       "skipped": [],
-      "source_seal": "58bf18a60a2cd9d439979f97cbc2e5104497bbe836c37e2c5abf5a2fa2e084bd",
+      "source_seal": "1cbc725a175d19daf1d922569d16dd02f91d5507ec416a0a6684e310c7a5c31e",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -70,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "3b7c34c75edcbe0e0befadbe44289375dc0c7402",
+      "base": "b5c2787fb2c355f3dd50c9639181261ba5a15264",
       "brain_revision": "ba41f521a760",
-      "before": 220957,
-      "after": 220957,
+      "before": 220963,
+      "after": 220963,
       "files": [],
       "skipped": [],
-      "source_seal": "b3e218e3ac3e691360ef530a2f9fd145d83cd8f86929f7f71299270098b48709",
+      "source_seal": "cf8dd9e7a8fa80af2cc42978de0f011d1634fb48b9bf24a215f16b3923c0e2f3",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
