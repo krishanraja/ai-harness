@@ -156,7 +156,7 @@ export async function reconcileFleet({ gh, root = ROOT, write = false, merge = f
 const main = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (main) {
   const args = process.argv.slice(2), flag = (f) => args[args.indexOf(f) + 1]
-  const gh = new Gh(process.env.FLEET_TOKEN)
+  const gh = new Gh(process.env.FLEET_TOKEN, { retryReads: !args.includes('--rollback'), readWaitMs: 480_000 })
   if (args.includes('--rollback')) {
     const receipt=JSON.parse(readFileSync(flag('--rollback'),'utf8'))
     const profile=profiles().find(p=>p.repository===receipt.repository)

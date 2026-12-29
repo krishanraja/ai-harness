@@ -51,4 +51,39 @@ try {
     await assert.rejects(client().req(method, '/repos/fixture'), { status })
     assert.equal(calls, attempts)
   }
+
+  // Interrupted transport and interrupted bodies share the pass's budget.
+  calls = 0
+  const pass = client()
+  globalThis.fetch = async (_, init) => {
+    assert.ok(init.signal)
+    calls++
+    if (calls === 1) throw new TypeError('fetch failed')
+    if (calls === 2) return { ok: true, text: async () => { throw new TypeError('socket closed') } }
+    if (calls === 3) return new Response('{"ok":true}')
+    throw new TypeError('connection closed')
+  }
+  assert.deepEqual(await pass.req('GET', '/a'), { ok: true })
+  await assert.rejects(pass.req('GET', '/b'), /connection closed/)
+  assert.equal(calls, 4)
+
+  calls = 0
+  globalThis.fetch = async () => { calls++; throw new TypeError('unknown delivery') }
+  await assert.rejects(client().req('PUT', '/pulls/1/merge'), /unknown delivery/)
+  assert.equal(calls, 1)
+
+  calls = 0
+  const slow = new Gh('fixture', { retryReads: true, readWaitMs: 480000, sleep: async ms => waits.push(ms) })
+  globalThis.fetch = async () => ++calls === 1
+    ? new Response('{}', { status: 429, headers: { 'retry-after': '300' } })
+    : new Response('[]')
+  assert.deepEqual(await slow.req('GET', '/delayed'), [])
+  assert.equal(waits.at(-1), 300000)
+  assert.equal(calls, 2)
+  // Not enough time remains. No more traffic to the other targets this pass.
+  globalThis.fetch = async () => { calls++; return new Response('{}', { status: 403, headers: { 'x-ratelimit-remaining':'0', 'retry-after':'200' } }) }
+  await assert.rejects(slow.req('GET', '/b'), { status: 403 })
+  await assert.rejects(slow.req('GET', '/c'), /github-rate-limit/)
+  await assert.rejects(slow.req('POST', '/d'), /github-rate-limit/)
+  assert.equal(calls, 3)
 } finally { globalThis.fetch = originalFetch }

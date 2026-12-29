@@ -14,19 +14,33 @@
 const API = 'https://api.github.com'
 
 export class Gh {
-  constructor(token, { owner = 'krishanraja', dryRun = false, retryReads = false, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
+  constructor(token, { owner = 'krishanraja', dryRun = false, retryReads = false, readWaitMs = 120_000, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
     if (!token) throw new Error('Gh: no token')
     this.token = token
     this.owner = owner
     this.dryRun = dryRun
     this.sleep = sleep
     // A single shared allowance across all reads in this client, including pagination.
+    this.boundedReads = retryReads
     this.readRetries = retryReads ? 2 : 0
-    this.waitLeft = 120_000
+    this.waitLeft = Math.min(readWaitMs, 480_000)
+    this.limited = null
+  }
+
+  retryRead(path, body, delay) {
+    if (this.readRetries <= 0 || !Number.isFinite(delay) || delay > this.waitLeft) return null
+    this.readRetries--
+    this.waitLeft -= delay
+    console.warn('GitHub read interrupted. Retrying in ' + delay + 'ms.')
+    return Promise.resolve(this.sleep(delay)).then(() => this.req('GET', path, body))
   }
 
   async req(method, path, body) {
-    const res = await fetch(path.startsWith('http') ? path : `${API}${path}`, {
+    // Shared across every repository in this pass. Once quota is spent, do
+    // not keep calling GitHub for the other targets before the reset.
+    if (this.limited && Date.now() < this.limited.until) throw this.limited.error
+    const read = method === 'GET' && this.readRetries > 0
+    const request = {
       method,
       headers: {
         authorization: `Bearer ${this.token}`,
@@ -36,13 +50,26 @@ export class Gh {
         ...(body ? { 'content-type': 'application/json' } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
-    })
-    const text = await res.text()
+      ...(this.boundedReads && method === 'GET' ? { signal: AbortSignal.timeout(20_000) } : {}),
+    }
+    let res, text
+    try {
+      res = await fetch(path.startsWith('http') ? path : `${API}${path}`, request)
+      text = await res.text()
+    } catch (error) {
+      // Broken sockets during the body are failed reads too. Never replay
+      // a mutation, a permission error or a caller cancellation.
+      if (read && (!res || res.ok) && (error instanceof TypeError || error?.name === 'TimeoutError')) {
+        const retry = this.retryRead(path, body, 1000 * (3 - this.readRetries))
+        if (retry) return retry
+      }
+      throw error
+    }
     let json = null
     try { json = text ? JSON.parse(text) : null } catch { /* not json */ }
     if (!res.ok) {
       // A permission denial is final. Never replay writes, or retry before the reset.
-      if (method === 'GET' && this.readRetries > 0) {
+      if (this.boundedReads) {
         const header = name => res.headers?.get(name)
         const limited = res.status === 429 || (res.status === 403 &&
           (header('x-ratelimit-remaining') === '0' || header('retry-after') != null || /rate limit exceeded/i.test(json?.message || '')))
@@ -54,11 +81,11 @@ export class Gh {
             after == null ? 0 : /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now(),
             reset == null ? 0 : Number(reset) * 1000 - Date.now() + 1000,
             limited && !after && !reset ? 60_000 : 0)
-          if (Number.isFinite(delay) && delay <= this.waitLeft) {
-            this.readRetries--
-            this.waitLeft -= delay
-            await this.sleep(delay)
-            return this.req(method, path, body)
+          const retry = read && this.retryRead(path, body, delay)
+          if (retry) return retry
+          if (limited) {
+            const error = Object.assign(new Error('github-rate-limit'), { status: res.status })
+            this.limited = { until: Date.now() + (Number.isFinite(delay) ? delay : 60_000), error }
           }
         }
       }

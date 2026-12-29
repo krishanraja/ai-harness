@@ -257,12 +257,29 @@ export function evaluateWatchdog(manifest, snapshot, { now = new Date().toISOStr
 export async function collectWatchdogSnapshot(manifest, { token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN, fetchImpl = fetch, now = new Date().toISOString() } = {}) {
   validateJobManifest(manifest)
   const limits = manifest.evidence, prefix = `/repos/${manifest.repository}`
+  // One spare GET for the whole snapshot. Never repeat access refusals or
+  // spend a request per remaining route when the shared limit is exhausted.
+  let retry = true, quota = null
   const request = async (route) => {
     if (!token) throw failure('auth-unavailable')
-    let response
-    try { response = await fetchImpl(`https://api.github.com${route}`, { method: 'GET', redirect: 'error', headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' }, signal: AbortSignal.timeout(30000) }) } catch { throw failure('transport-unavailable') }
-    if (!response.ok) throw failure([401, 403, 404, 429, 500, 502, 503, 504].includes(response.status) ? `http-${response.status}` : 'invalid-response')
-    const body = await response.text()
+    if (quota) throw failure(quota)
+    let response, body
+    try {
+      response = await fetchImpl(`https://api.github.com${route}`, { method: 'GET', redirect: 'error', headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28' }, signal: AbortSignal.timeout(30000) })
+      if (response.ok) body = await response.text()
+    } catch { response = null }
+    if (!response?.ok) {
+      const status = response?.status
+      const after = response?.headers?.get('retry-after')
+      if (status === 429 || (status === 403 && (response.headers?.get('x-ratelimit-remaining') === '0' || after != null))) quota = `http-${status}`
+      if (retry && after == null && (!response || [500,502,503,504].includes(status))) {
+        retry = false
+        await new Promise(resolve => setTimeout(resolve, 1000))
+        return request(route)
+      }
+      if (!response) throw failure('transport-unavailable')
+      throw failure([401, 403, 404, 429, 500, 502, 503, 504].includes(status) ? `http-${status}` : 'invalid-response')
+    }
     if (Buffer.byteLength(body) > limits.max_response_bytes) throw failure('response-over-budget')
     try { return JSON.parse(body) } catch { throw failure('invalid-response') }
   }
