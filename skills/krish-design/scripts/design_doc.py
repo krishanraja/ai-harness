@@ -48,7 +48,6 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--template", action="store_true")
     mode.add_argument("--check", type=Path)
-    mode.add_argument("--create", action="store_true")
     mode.add_argument("--candidate", action="store_true")
     args = parser.parse_args()
     if args.template:
@@ -59,7 +58,7 @@ def main():
     else:
         text = render(json.load(sys.stdin))
         check(text)
-        target = Path("DESIGN.candidate.md" if args.candidate else "DESIGN.md")
+        target = Path("DESIGN.candidate.md")
         with target.open("x", encoding="utf-8") as output:
             output.write(text)
         print(target)

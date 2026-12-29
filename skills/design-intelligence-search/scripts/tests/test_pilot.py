@@ -54,15 +54,19 @@ class Pilot(unittest.TestCase):
         record = {key: "fixture for " + key for key in template}
         record.update(status="approved")
         for field in template:
-            self.call(DOC, "--create", data={**record, field: "pending"}, fail=True)
-        self.call(DOC, "--create", data=record)
-        path = self.root / "DESIGN.md"
-        original = path.read_bytes()
-        self.call(DOC, "--check", path)
-        record["Revision"] = "v2"
+            self.call(DOC, "--candidate", data={**record, field: "pending"}, fail=True)
         self.call(DOC, "--create", data=record, fail=True)
+        path = self.root / "DESIGN.md"
+        candidate = self.root / "DESIGN.candidate.md"
         self.call(DOC, "--candidate", data=record)
+        self.assertFalse(path.exists())
+        self.call(DOC, "--check", candidate)
+        candidate.rename(path)
+        original = path.read_bytes()
+        record["Revision"] = "v2"
+        self.call(DOC, "--candidate", data=record)
+        self.call(DOC, "--candidate", data=record, fail=True)
         self.assertEqual(path.read_bytes(), original)
-        self.assertIn("v2", (self.root / "DESIGN.candidate.md").read_text())
+        self.assertIn("v2", candidate.read_text())
         path.write_text(path.read_text().replace("## Revision", "## Missing"))
         self.call(DOC, "--check", path, fail=True)

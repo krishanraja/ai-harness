@@ -1355,17 +1355,23 @@ contract_rules:
     status: live
   - id: collision-rules.design-intelligence-search-is
     file: contract/skill-routing-contract.md
-    text_sha: "0e26f5cfd171"
+    text_sha: "e9a6ad789a79"
     first_seen: "2026-09-13"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-09-13-handoff-and-canary-correction.md"
+      ref: "docs/proposals/2026-12-29-design-pilot.md"
+      sha256: "48D1702CE704C5F64521CC91BB7A031A2D7450C882E4CCF5372B2116FD019181"
     history:
       - text_sha: "4c85a5ceec79"
         valid_until: "2026-09-13"
         source:
           kind: founding
           ref: "a3d2f3706a87"
+      - text_sha: "0e26f5cfd171"
+        valid_until: "2026-12-29"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-09-13-handoff-and-canary-correction.md"
     status: live
   - id: collision-rules.apple-design-is-the
     file: contract/skill-routing-contract.md
@@ -3227,7 +3233,7 @@ skill_sections:
   - id: design-intelligence-search.scripts-tests-test-pilot
     file: skills/design-intelligence-search/scripts/tests/test_pilot.py
     heading: "scripts/tests/test_pilot.py"
-    text_sha: "1bafd865a3ac"
+    text_sha: "8ba031b36561"
     first_seen: "2026-12-29"
     source:
       kind: proposal
@@ -4011,7 +4017,7 @@ skill_sections:
   - id: krish-design.references-design-output-md
     file: skills/krish-design/references/design-output.md
     heading: "references/design-output.md"
-    text_sha: "499681058905"
+    text_sha: "f35ed527b573"
     first_seen: "2026-12-29"
     source:
       kind: proposal
@@ -4021,7 +4027,7 @@ skill_sections:
   - id: krish-design.scripts-design-doc-py
     file: skills/krish-design/scripts/design_doc.py
     heading: "scripts/design_doc.py"
-    text_sha: "3c549a8a07e7"
+    text_sha: "18a6ce69bc73"
     first_seen: "2026-12-29"
     source:
       kind: proposal
