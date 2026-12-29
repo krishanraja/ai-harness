@@ -305,7 +305,7 @@ production:
   - {name: evidence-research, role: decision-grade-research-and-due-diligence, owner: Krish Raja, reviewed: 2026-11-18, freshness_sla_days: 30}
   - {name: decision-ledger, role: consequential-decision-memory-and-lifecycle, owner: Krish Raja, reviewed: 2026-09-13, freshness_sla_days: 30}
   - {name: krish-build, role: technical-producer-doctrine, owner: Krish Raja, reviewed: 2026-12-04, freshness_sla_days: 60}
-  - {name: krish-design, role: design-producer-doctrine, owner: Krish Raja, reviewed: 2026-12-28, freshness_sla_days: 60}
+  - {name: krish-design, role: design-producer-doctrine, approved_output: DESIGN.md, owner: Krish Raja, reviewed: 2026-12-28, freshness_sla_days: 60}
   - {name: build-apps-with-krish, role: founder-in-loop-app-delivery-orchestrator, owner: Krish Raja, reviewed: 2026-11-24, freshness_sla_days: 90}
   - {name: krish-voice, role: outbound-voice, owner: Krish Raja, reviewed: 2026-12-28, freshness_sla_days: 60}
   - {name: locked-revision, role: immutable-baseline-surgical-revision-controller, owner: Krish Raja, reviewed: 2026-08-29, freshness_sla_days: 90}
@@ -314,7 +314,7 @@ production:
   - {name: ux-foundations, role: generic-ux-reference, owner: Krish Raja, reviewed: 2026-08-05, freshness_sla_days: 180}
   - {name: ux-testing-agent, role: evidence-first-ux-validator, owner: Krish Raja, reviewed: 2026-12-28, freshness_sla_days: 90}
   - {name: video-engine, role: exact-phrase-mindmake-video-engine-launcher, owner: Krish Raja, reviewed: 2026-11-14, freshness_sla_days: 30}
-  - {name: design-intelligence-search, role: delegation-gated-design-data-tool, owner: Krish Raja, reviewed: 2026-09-13, freshness_sla_days: 30}
+  - {name: design-intelligence-search, role: delegation-gated-design-data-tool, reference_pilot: references/pilot.json, owner: Krish Raja, reviewed: 2026-09-13, freshness_sla_days: 30}
   - {name: tools-access, role: secure-authentication-contract, owner: Krish Raja, reviewed: 2026-11-14, freshness_sla_days: 30}
   - {name: apify, role: approval-gated-web-data-operator, owner: Krish Raja, reviewed: 2026-09-12, freshness_sla_days: 30}
   - {name: n8n-operator, role: approval-gated-n8n-producer-operator, owner: Krish Raja, reviewed: 2026-09-12, freshness_sla_days: 30}

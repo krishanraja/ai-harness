@@ -27,7 +27,7 @@ DECISION: [the bounded design question]
 PRODUCT + USER: [product type, audience, usage context]
 SURFACE: [page/component/mobile-web flow]
 EXISTING SYSTEM: [approved tokens/components/decision log, or none]
-SEARCH NEED: [product | style | color | typography | landing | icons | chart | motion | mobile-web]
+SEARCH NEED: [product | style | color | typography | landing | icons | chart | motion | mobile-web | reference]
 CONCEPT ARM: [the one exploration arm allowed to use this corpus]
 STACK: [detected web stack, if implementation hints are requested]
 CONSTRAINTS: [brand, content, data, accessibility, performance, authority]
@@ -40,7 +40,7 @@ Read `references/query-contract.md` before running a query. For any responsive m
 ## Query workflow
 
 1. Inspect the actual project and approved design state supplied by the owner. Never let generic corpus output overwrite it.
-2. Run `scripts/query.py` with the narrowest explicit mode and domain. The wrapper performs no network calls and exposes no persistence or force option.
+2. For a delegated reference need, follow the pilot instructions in `references/query-contract.md` and use `scripts/pilot.py` only. For other needs run `scripts/query.py` with the narrowest explicit mode and domain. The wrapper performs no network calls and exposes no persistence or force option.
 3. Keep every seeding input inside one named concept arm, including a corpus packet, preset, seed, reference set, style prompt, extracted vocabulary, or derived summary. Refuse reuse across arms so false convergence cannot be manufactured.
 4. Return several source-linked candidates, not one asserted answer. If no result is useful, report the miss, broaden once at most when justified, preserve both queries, and never synthesize candidates or citations. Label weak relevance, contradictions, and freshness limits.
 5. Compare candidates against `krish-design` doctrine, approved tokens, product truth, and the existing system. Flag every material conflict explicitly and leave it unresolved for the owner; the owner decides what survives.

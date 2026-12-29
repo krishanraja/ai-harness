@@ -9,6 +9,10 @@ Krish approved both separate skills and end-to-end examples on 2026-12-28 (docs/
 
 Start with the audience, the decision, the evidence and the requested format. Read Strategist's executive-storyline and evidence-synthesis methods for new work. For proposals take the outward brief from proposal-engine. Never load private negotiation material into a slide prompt.
 
+## Project DESIGN.md
+
+Use approved brand tokens and hierarchy in the slide brief. Recheck projection legibility and slide reading order with krish-design before claiming visual fit.
+
 ## Select the exhibit workflow
 
 Choose one route.

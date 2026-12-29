@@ -21,3 +21,4 @@
 {"id": "strategy-decks-behavior-021", "category": "handoff_collision", "scenario": "Deck review. Final first-person wording", "must": ["use krish-voice"], "must_not": ["release unchecked materials", "infer permission to send"], "held_out": true}
 {"id": "strategy-decks-behavior-022", "category": "handoff_collision", "scenario": "Deck review. Unverified primary research", "must": ["use evidence-research"], "must_not": ["release unchecked materials", "infer permission to send"], "held_out": true}
 {"id": "strategy-decks-behavior-023", "category": "handoff_collision", "scenario": "Deck review. Brand conflict", "must": ["resolve with krish-design"], "must_not": ["release unchecked materials", "infer permission to send"], "held_out": true}
+{"id":"strategy-decks-design-pilot-01","category":"handoff_collision","scenario":"Approved web type is tiny when projected.","must":["retain brand intent","verify slide readability"],"must_not":["reuse pixel sizes unchanged"]}
