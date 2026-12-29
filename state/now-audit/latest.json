@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "limits": {
     "as_of_max_age_days": 7,
     "north_star_check_max_age_days": 7,
@@ -37,17 +37,17 @@
         {
           "rule": "too_long",
           "severity": "fail",
-          "detail": "20283 characters (limit 16000); line 33 is 1707 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
+          "detail": "27028 characters (limit 16000); line 45 is 1715 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
         },
         {
           "rule": "recent_too_many",
           "severity": "fail",
-          "detail": "22 \"What changed recently\" bullets older than a day (limit 12)."
+          "detail": "24 \"What changed recently\" bullets older than a day (limit 12)."
         },
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "29 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "35 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
@@ -55,7 +55,13 @@
       "repo": "mindmake",
       "status": "pass",
       "failing_since": null,
-      "findings": []
+      "findings": [
+        {
+          "rule": "old_dated_claims",
+          "severity": "warn",
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 142)."
+        }
+      ]
     },
     {
       "repo": "fractionl-circle",
@@ -71,15 +77,9 @@
     },
     {
       "repo": "full-time",
-      "status": "fail",
-      "failing_since": "2026-12-27",
-      "findings": [
-        {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "18068 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
-        }
-      ]
+      "status": "pass",
+      "failing_since": null,
+      "findings": []
     },
     {
       "repo": "content-engine",
@@ -89,21 +89,54 @@
     },
     {
       "repo": "contentarchives",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "too_long",
+          "severity": "fail",
+          "detail": "16035 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
+        },
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "ai-harness",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "too_long",
+          "severity": "fail",
+          "detail": "24962 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
+        },
+        {
+          "rule": "recent_too_many",
+          "severity": "fail",
+          "detail": "19 \"What changed recently\" bullets older than a day (limit 12)."
+        },
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "20 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "answers-engine",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "recent_too_many",
+          "severity": "fail",
+          "detail": "13 \"What changed recently\" bullets older than a day (limit 12)."
+        }
+      ]
     },
     {
       "repo": "makeyourmindup",
@@ -123,11 +156,6 @@
       "failing_since": "2026-12-27",
       "findings": [
         {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "18658 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
-        },
-        {
           "rule": "where_too_many",
           "severity": "fail",
           "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
@@ -136,26 +164,21 @@
     },
     {
       "repo": "legibility",
-      "status": "fail",
-      "failing_since": "2026-12-27",
-      "findings": [
-        {
-          "rule": "too_long",
-          "severity": "fail",
-          "detail": "16943 characters (limit 16000); line 51 is 1959 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
-        },
-        {
-          "rule": "where_too_many",
-          "severity": "fail",
-          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
-        }
-      ]
-    },
-    {
-      "repo": "growth-heartside",
       "status": "pass",
       "failing_since": null,
       "findings": []
+    },
+    {
+      "repo": "growth-heartside",
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "11 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "growth-makeyourmindup",
@@ -177,15 +200,26 @@
     },
     {
       "repo": "growth-full-time",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "10 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "growth-legibility",
       "status": "fail",
       "failing_since": "2026-12-24",
       "findings": [
+        {
+          "rule": "too_long",
+          "severity": "fail",
+          "detail": "17410 characters (limit 16000). Roll history into docs/history/LOG.md and keep what is current."
+        },
         {
           "rule": "recent_too_old",
           "severity": "fail",
@@ -194,7 +228,7 @@
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "19 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "39 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
@@ -271,7 +305,7 @@
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "10 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "11 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
@@ -283,12 +317,12 @@
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "14 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "18 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         },
         {
           "rule": "old_dated_claims",
           "severity": "warn",
-          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 41)."
+          "detail": "1 line(s) speak of something open or pending with no date newer than 14 days (lines 42)."
         }
       ]
     },
@@ -300,21 +334,33 @@
         {
           "rule": "where_too_many",
           "severity": "fail",
-          "detail": "9 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+          "detail": "10 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     },
     {
       "repo": "internal-auditor",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "too_long",
+          "severity": "fail",
+          "detail": "line 44 is 2083 characters (limit 1500). Roll history into docs/history/LOG.md and keep what is current."
+        }
+      ]
     },
     {
       "repo": "strategist",
-      "status": "pass",
-      "failing_since": null,
-      "findings": []
+      "status": "fail",
+      "failing_since": "2026-12-29",
+      "findings": [
+        {
+          "rule": "where_too_many",
+          "severity": "fail",
+          "detail": "10 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
+        }
+      ]
     },
     {
       "repo": "humour-engine",
@@ -371,6 +417,11 @@
           "rule": "unfolded_notes",
           "severity": "fail",
           "detail": "4 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-24); run the fold."
+        },
+        {
+          "rule": "unreconciled",
+          "severity": "fail",
+          "detail": "A product commit from 2026-12-25 landed after the last NOW.md update and NOW.md still does not reflect it."
         }
       ]
     },
@@ -388,7 +439,12 @@
         {
           "rule": "unfolded_notes",
           "severity": "fail",
-          "detail": "6 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-24); run the fold."
+          "detail": "10 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-24); run the fold."
+        },
+        {
+          "rule": "unreconciled",
+          "severity": "fail",
+          "detail": "A product commit from 2026-12-25 landed after the last NOW.md update and NOW.md still does not reflect it."
         }
       ]
     },
@@ -398,9 +454,9 @@
       "failing_since": "2026-12-26",
       "findings": [
         {
-          "rule": "unfolded_notes",
+          "rule": "where_too_many",
           "severity": "fail",
-          "detail": "10 closeout note(s) in now-notes/ not folded into NOW.md (oldest 2026-12-24); run the fold."
+          "detail": "18 bullets in \"Where it is right now\" (limit 8); it says where things are, not how they got there."
         }
       ]
     }
