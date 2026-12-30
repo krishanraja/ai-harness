@@ -1,0 +1,184 @@
+# Every rule names its check.
+#
+# One row for each bold clause of the shared rules that every repository's
+# AGENTS.md carries (contract/templates/canon-block.md, and the who-Krish
+# paragraph beside it). `check` is what enforces the clause: a script, a test,
+# a workflow, or a tool that refuses. `none` means nothing does, and the clause
+# holds only for as long as a session reads it and obeys. `covers` says which
+# part the check holds and which part it leaves to the reader, because no
+# check here holds a whole clause.
+#
+# Filled on 2026-12-30 from this repository's main and, for the tool refusals,
+# from Control Center's main. It is the list from which a rule is later given
+# a check or retired. This file retires nothing: that is Krish's decision.
+#
+# scripts/canon-checks.mjs reads it. scripts/validate-surfaces.mjs fails on
+# every pull request when a bold clause has no row, when a row names a clause
+# that is gone, or when a file a row names is missing.
+# `node scripts/canon-checks.mjs --unchecked` prints the clauses with no check.
+#
+# kind: test | script | workflow | tool refusal | none
+# where: the repository that holds a tool refusal, when it is not this one.
+
+schema_version: 1
+
+clauses:
+  - clause: Precedence
+    check: none
+    kind: none
+    covers: Nothing checks which rule a session followed when a repository's own rule and the canon disagreed.
+
+  - clause: Authority
+    check: scripts/merge-bot-prs.mjs
+    kind: script
+    covers: >-
+      Only the terms on which a finished pull request merges itself, which scripts/test-merge-bot-prs.mjs and
+      scripts/test-merge-text.mjs hold. Nothing in this repository checks that a session asked before it
+      published, sent, spent or deleted. Where that is held, the tool that does the sending holds it.
+
+  - clause: Verification
+    check: none
+    kind: none
+    covers: Nothing checks that a session ran a deterministic check before it said the work was done.
+
+  - clause: Truth and freshness
+    check: scripts/steward/audit-now.mjs
+    kind: script
+    covers: >-
+      Each night it flags a NOW.md whose date is old or whose North Star check line is missing, in every
+      repository. Nothing checks that a session stopped destructive work when two sources disagreed.
+
+  - clause: Secrets
+    check: scripts/check-public-leaks.mjs
+    kind: script
+    covers: >-
+      Refuses a key, a signed token or a database address in a tracked file of this repository, on every pull
+      request. It reads no other repository, and no chat, log, screenshot or commit message.
+
+  - clause: Corrections are the training data
+    check: scripts/ruling-check.mjs
+    kind: script
+    covers: >-
+      Checks a ruling line that was written against the session it came from. Nothing makes a session write
+      the line: the weekly sample (scripts/session-sample.mjs) only counts the corrections that got none.
+
+  - clause: Route
+    check: scripts/canaries.mjs
+    kind: script
+    covers: >-
+      A canary sends one message to a real client and reads which skill it loaded. It runs after an install on
+      his computer, never on a pull request, and it cannot see the order a session worked in.
+
+  - clause: North Star
+    check: scripts/closeout/check.mjs
+    kind: script
+    covers: >-
+      Holds the dated North Star check line in every closeout note, and refuses a change to a North Star file
+      that carries no ruling line of his. Nothing checks that a session read the North Star first or said
+      which part of it the task moves.
+
+  - clause: Close out
+    check: scripts/closeout/check.mjs
+    kind: script
+    covers: >-
+      The closeout check fails a pull request that changed the repository and left no note with its status,
+      its next step and its North Star check line. It cannot tell whether the note is true.
+
+  - clause: Folders
+    check: none
+    kind: none
+    covers: Nothing in this repository checks that a session reported a folder it made, moved or removed.
+
+  - clause: Branches
+    check: .github/workflows/branch-sweep.yml
+    kind: workflow
+    covers: >-
+      Each week it deletes the branches whose work is already on main and lists the rest. Nothing checks that
+      a session worked on its own branch or opened its pull request within a day.
+
+  - clause: Codex
+    check: scripts/test-codex-thread.mjs
+    kind: test
+    covers: >-
+      Holds that the codex_thread tool fails loudly, and scripts/test-codex-thread-copies.mjs holds that
+      every repository's copy matches this one. Nothing checks that Claude started Codex no other way, that
+      it told him the session's name, or who did which part of the work.
+
+  - clause: One home per fact
+    check: scripts/reconcile-pins.mjs
+    kind: script
+    covers: >-
+      Reports a listed copy that no longer matches its source. It repairs nothing, and it does not stop a
+      session from keeping a new copy.
+
+  - clause: Neighbours
+    check: scripts/render-capabilities.mjs
+    kind: script
+    covers: >-
+      Keeps the table of what each repository can do equal to the registry it is made from. Nothing checks
+      that a session read the table or called a neighbour in place of doing its job.
+
+  - clause: Research
+    check: none
+    kind: none
+    covers: Nothing checks that a research document was filed in the research library and not left in a repository or a chat.
+
+  - clause: Divergence
+    check: divergent_run
+    kind: tool refusal
+    where: krishanraja/control-center
+    covers: >-
+      Control Center refuses the paid moves past the daily caps. Nothing checks when a session should have
+      consulted it, or that a spark went through the approval flow before it was used.
+
+  - clause: Taste
+    check: report_to_taste_engine
+    kind: tool refusal
+    where: krishanraja/control-center
+    covers: >-
+      Control Center refuses his words when the report does not say where and when he typed them, and any
+      report with no venture. As read on 30 December 2026 it did not refuse a report that left out what the
+      words were about, a bare yes, or text he pasted from another AI. Nothing checks that a session read
+      his approved rules before it wrote or designed for him.
+
+  - clause: Voice
+    check: evals/voice/test-kill-list.mjs
+    kind: test
+    covers: >-
+      Holds that the list of banned patterns catches the lines it names and lets ordinary lines through.
+      The check_voice tool scores a draft when a session calls it. Nothing checks that a draft was scored
+      before he saw it, or that a cloned voice of his spoke only checked text.
+
+  - clause: Asks for Krish
+    check: register_krish_action
+    kind: tool refusal
+    where: krishanraja/control-center
+    covers: >-
+      Control Center refuses an ask that is unclear or incomplete and says what to fix. Nothing checks that
+      an ask a session left in its own chat was ever filed.
+
+  - clause: Activity
+    check: report_activity
+    kind: tool refusal
+    where: krishanraja/control-center
+    covers: >-
+      Control Center refuses a report whose client, venture or type is not on its lists, and the same id sent
+      again with other words. Nothing checks that a session reported at all, or that a private session
+      stayed unreported.
+
+  - clause: Who Krish is
+    check: none
+    kind: none
+    covers: >-
+      Nothing reads a sentence to check that a person with no context would follow it, or that a session
+      neither doubted nor flattered him.
+
+  - clause: Where the rest lives
+    check: none
+    kind: none
+    covers: A pointer to where the contracts and skills are kept. The renderer writes the count of skills in it from the register.
+
+  - clause: This repository's own rules
+    check: none
+    kind: none
+    covers: A pointer that the renderer fills in from state/fleet.yaml. Nothing checks that the files it names exist.

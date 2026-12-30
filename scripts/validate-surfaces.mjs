@@ -6,6 +6,7 @@
  * canon rot quietly rather than loudly:
  *
  *   - the canon block is inside its word ceiling, so a new rule there costs an old one
+ *   - every bold clause of the canon block names the check that holds it, or says none
  *   - the block body still matches the sha256 on its own start marker
  *   - the adapters are what the templates render, not hand edits
  *   - the fleet list here and the docs steward's fleet.json name the same repos
@@ -28,6 +29,7 @@ import { canonSyncProblems, canonExcludedRepos, isCanonSynced } from './lib/flee
 import { isInertKnowledgeLine, sourceEvidenceSeals, policyAt } from './repository-brain.mjs'
 import { loadLedger } from './propose.mjs'
 import { loadBudget, canonBlockWords, ceilingProblems, ceilingOnMain } from './context-budget.mjs'
+import { readRegister, unchecked } from './canon-checks.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const args = process.argv.slice(2)
@@ -57,6 +59,14 @@ const paths = parseYaml(read('contract/paths.yaml'))
   const problems = ceilingProblems({ words, ceiling, ...ceilingOnMain() })
   for (const p of problems) F(p)
   if (!problems.length) O(`canon block is ${words} words, inside its ceiling of ${ceiling}`)
+}
+// every rule names its check
+// A clause added to the canon without a row here would be one more rule that
+// nothing holds and nobody listed (contract/canon-checks.yaml).
+{
+  const { rows, problems } = readRegister()
+  for (const p of problems) F(p)
+  if (!problems.length) O(`${rows.length} canon clauses each name their check or say none (${unchecked(rows).length} say none)`)
 }
 for (const repo of fleet.repos) {
   const block = renderBlock(repo)
