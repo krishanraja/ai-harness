@@ -2090,7 +2090,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-30-observatory-readers.md"
-      sha256: "E1410310D7260618EA772BA02E273A1E8A73252E6974C73EAD303026384E3BCE"
+      sha256: "6FC1061CB938F11D5C3986D0E2B7A49BE1F2E62669C7500716906234396E3C65"
     history:
       - text_sha: "be4d02f2b27e"
         valid_until: "2026-12-30"
