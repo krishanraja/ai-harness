@@ -146,49 +146,47 @@ surface_deployments:
     status: awaiting-automatic-install-of-v2026.12.29.3
     previous_release: v2026.10.06.2
   cursor-primary:
-    release_id: v2026.12.25.4
-    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
-    installed_skill_count: 35
-    installed_file_count: 333
-    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
-    per_skill_hashes_exact: 35
-    deployed_at: 2026-12-26
-    deployed_at_utc: 2026-12-26T09:05:39.2684679Z
+    release_id: v2026.12.29.3
+    source_commit: 6e792802d297440942538d17fafca16d61297d36
+    installed_skill_count: null
+    installed_file_count: null
+    installed_ordinal_aggregate_sha256: null
+    per_skill_hashes_exact: null
+    deployed_at: null
+    deployed_at_utc: null
     rollback_directory: null
     evidence:
-      - state/deployments/v2026.12.25.4-cursor-primary.json
-    status: awaiting-automatic-install-of-v2026.12.29.3
-    previous_release: v2026.12.12.2
+      - state/heartbeats.json
+    status: current-reported-by-machine-heartbeat-install-record-not-committed
+    previous_release: v2026.12.25.4
   claude-code-user:
-    release_id: v2026.12.25.4
-    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
-    installed_skill_count: 35
-    installed_file_count: 333
-    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
-    per_skill_hashes_exact: 35
-    deployed_at: 2026-12-26
-    deployed_at_utc: 2026-12-26T08:49:41.1841684Z
+    release_id: v2026.12.29.3
+    source_commit: 6e792802d297440942538d17fafca16d61297d36
+    installed_skill_count: null
+    installed_file_count: null
+    installed_ordinal_aggregate_sha256: null
+    per_skill_hashes_exact: null
+    deployed_at: null
+    deployed_at_utc: null
     rollback_directory: null
     evidence:
-      - state/canaries/v2026.12.25.4-claude-code-user.json
-      - state/deployments/v2026.12.25.4-claude-code-user.json
-    status: awaiting-automatic-install-of-v2026.12.29.3
-    previous_release: v2026.12.12.2
+      - state/heartbeats.json
+    status: current-reported-by-machine-heartbeat-install-record-not-committed
+    previous_release: v2026.12.25.4
   codex-current:
-    release_id: v2026.12.25.4
-    source_commit: 35013f3d2ebdb32d85fe8924b320e7c561e09fe1
-    installed_skill_count: 35
-    installed_file_count: 333
-    installed_ordinal_aggregate_sha256: 9AFEA33AF53B507594949BBFA1F403201E57B3082D55A490D65812842876618F
-    per_skill_hashes_exact: 35
-    deployed_at: 2026-12-26
-    deployed_at_utc: 2026-12-26T09:06:09.5274473Z
+    release_id: v2026.12.29.3
+    source_commit: 6e792802d297440942538d17fafca16d61297d36
+    installed_skill_count: null
+    installed_file_count: null
+    installed_ordinal_aggregate_sha256: null
+    per_skill_hashes_exact: null
+    deployed_at: null
+    deployed_at_utc: null
     rollback_directory: null
     evidence:
-      - state/canaries/v2026.12.25.4-codex-current.json
-      - state/deployments/v2026.12.25.4-codex-current.json
-    status: awaiting-automatic-install-of-v2026.12.29.3
-    previous_release: v2026.12.12.2
+      - state/heartbeats.json
+    status: current-reported-by-machine-heartbeat-install-record-not-committed
+    previous_release: v2026.12.25.4
   claude-cloud:
     release_id: v2026.10.06.3
     source_commit: 22a77d11cb77225ad3efd917dea6c3b553e4c342

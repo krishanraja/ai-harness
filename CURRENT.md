@@ -3,7 +3,7 @@
 
 **INCOMPLETE** · v2026.12.29.3 · Saved client evidence
 
-**Next** · The last install belongs to another release. Check the Codex installation receipt against v2026.12.29.3 before interpreting new client results.
+**Next** · Only the job clock confirms this release. Check the Codex installation receipt against v2026.12.29.3 before interpreting new client results.
 
 Run `node scripts/render-current-state.mjs --status` for the current job clocks, Git comparison and last closed week. See the [operator guide](docs/harness/MACHINE-JOB.md).
 
@@ -11,16 +11,16 @@ Run `node scripts/render-current-state.mjs --status` for the current job clocks,
 
 | Client | Recorded install | Routing | Evidence |
 |---|---|---|---|
-| Codex | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
-| Claude Code | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
-| Cursor | v2026.12.25.4, installed 2026-12-26 | **stale** | Installed. A newer release is waiting. |
+| Codex | Clock only | **unmeasured** | Awaiting current release |
+| Claude Code | Clock only | **unmeasured** | Awaiting current release |
+| Cursor | Clock only | **manual-required** | Awaiting current release |
 | Codex secondary | v2026.10.06.3, installed 2026-10-06 | **stale** | Installed. A newer release is waiting. |
 
 An install receipt describes recorded bytes. Only the named client can show what it loaded. A sync heartbeat dates a job. It cannot clear a routing failure.
 
-- **codex-current: stale.** No verified current client report.
-- **claude-code-user: stale.** No verified current client report.
-- **cursor-primary: stale.** No verified current client report.
+- **codex-current: unmeasured.** No verified current client report.
+- **claude-code-user: unmeasured.** No verified current client report.
+- **cursor-primary: manual-required.** A manual check is needed.
 - **codex-surface-07a67cda9f99: stale.** No verified current client report.
 
 This is the committed handoff. For changes since the recorded checks, read the sources below.
