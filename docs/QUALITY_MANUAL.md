@@ -143,12 +143,12 @@ A pull request merges itself when every check is green, and three must be among 
 
 ### The North Star count
 
-- **Bar.** A number every week from every source, or a plain "not measured" with the reason. A missing source never counts as zero.
-- **Good.** The current line in [NOW.md](../NOW.md): not measured, and it names the source that is missing.
+- **Bar.** A number every week from every source. When only the conversations on his PC are unread, the line gives the count from what the hub already holds, with that gap beside it, and never writes it as the number. In any other case it is a plain "not measured" with the reason. A missing source never counts as zero.
+- **Good.** The line in [NOW.md](../NOW.md) names the source that is missing. From the first run after 30 December it also gives the count the hub holds.
 - **Bad.** No week since that of 30 November has a reading. The reason `NOW.md` gives is the session miner.
-- **Check.** Blocks the merge: `node scripts/test-north-star.mjs`. It proves the arithmetic and the refusal to guess. It cannot prove that two corrections mean the same thing.
+- **Check.** Blocks the merge: `node scripts/test-north-star.mjs`. It proves the arithmetic and the refusal to guess, and that a count made with his PC unread never fills the number or reads as on pace. It cannot prove that two corrections mean the same thing.
 - **Judge.** Krish: he knows whether he has said it before.
-- **Last result.** 12, week of 30 November. The first honest reading was 18, week of 2 November.
+- **Last result.** 12, week of 30 November. The first honest reading was 18, week of 2 November. On 30 December `node scripts/north-star.mjs` counted 3 for the week of 21 December from what the hub holds: 2 from the taste ledger and 1 from the harness's own records, with the PC's conversations unread since 23 October. That is a floor and not a reading.
 - **Raise it.** The miner, above. Next: four measured weeks in a row, starting before the ladder's first step of 12 on 4 January 2027.
 - **Stop when.** It reads 0 for the target week of 15 February 2027. Then ask Krish for the next goal.
 

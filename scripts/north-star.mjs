@@ -14,8 +14,10 @@
  *     sends each as one explicit_correction envelope (event id
  *     taste-ledger:<week>:<venture>:<slug>). Each such row is already one
  *     repeat; most of his corrections land there, not in this ledger.
- *   - this ledger's own repeats: the direct corrections and new rulings of the
- *     week, clustered by meaning the way scripts/scoreboard.mjs does, where a
+ *   - this ledger's own repeats: the direct corrections, the preferences he
+ *     stated and the new rulings of the week (the kinds explicit_correction
+ *     and preference that record_harness_observation sends, and ruling lines),
+ *     clustered by meaning the way scripts/scoreboard.mjs does, where a
  *     cluster seen on two or more days is one repeat.
  *
  * A week with no taste-ledger row at all is not a 0: the ledger may simply not
@@ -34,6 +36,16 @@
  * diagnose a gap. To measure a week we also require evidence from that week
  * for both active local clients and a healthy post-close job. A quiet client
  * without a receipt stays unknown. This cannot prove every turn was read.
+ *
+ * The miner on his PC last read a conversation on 23 October 2026, and for ten
+ * weeks the line said only "not measured" while the taste ledger and this
+ * ledger held real repeats for every one of them. So when the hub's own
+ * records for the week are whole and the only thing missing is the PC, the
+ * reading now carries `counted`, the repeats those records hold, and
+ * `coverage`, the gap in plain words ("PC conversations unread since
+ * 2026-10-23"). `current` stays null and the urgency stays U4: a count with a
+ * source missing is a floor, and writing it as the number would let every
+ * reader that works out urgency call a floor of 3 "on pace".
  *
  * It sets the measured fields (week_of, current, current_as_of,
  * current_source), and works out week_target and urgency from them: the target
@@ -64,6 +76,8 @@ const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 export const TASTE_PREFIX = 'inbox:taste-ledger:'
 export const MINER_PREFIX = 'inbox:session-miner:'
 export const SOURCE = 'state/observations: taste ledger repeats + harness correction clusters'
+/** The classes of this ledger's own rows that are something he said: said on two days in one week, it was said twice. */
+const SAID_TWICE = new Set(['correction', 'preference'])
 
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
 
@@ -198,24 +212,21 @@ export function minerClock(beat, now) {
 export function measure(rows, { today, now = `${today}T23:59:59.999Z`, jaccard = 0.5, aiHistory, localMiner, sourceGap }) {
   const week = addDays(mondayOf(today), -7)
   const end = addDays(week, 7)
-  if (sourceGap || rows.some((r) => !validObservation(r) || (day(r) < end && r.seen_at > today))) {
-    return { week, current: null, taste: null, harness: null, reason: sourceGap || 'invalid observation or arrival date', ai_history: null }
-  }
+  const open = (reason) => ({ week, current: null, taste: null, harness: null, reason, ai_history: null, counted: null, coverage: null })
+  if (sourceGap || rows.some((r) => !validObservation(r) || (day(r) < end && r.seen_at > today))) return open(sourceGap || 'invalid observation or arrival date')
   const inWeek = (r) => day(r) >= week && day(r) < end
   const delivered = new Set(), seen = new Map()
   for (const row of rows) {
     if (row.producer !== 'session-miner' && !String(row.evidence || '').startsWith(MINER_PREFIX)) continue
     const source = minerSource(row)
-    if (!source || row.seen_at > today || (seen.has(row.id) && !sameObservation(seen.get(row.id), row))) {
-      return { week, current: null, taste: null, harness: null, reason: 'invalid session miner receipt', ai_history: null }
-    }
+    if (!source || row.seen_at > today || (seen.has(row.id) && !sameObservation(seen.get(row.id), row))) return open('invalid session miner receipt')
     seen.set(row.id, row)
     if (inWeek(row)) delivered.add(source)
   }
   const fromTaste = (r) => typeof r.evidence === 'string' && r.evidence.startsWith(TASTE_PREFIX)
   const taste = tasteReading(rows.filter(fromTaste), week, end, today)
   const own = rows.filter((r) => !fromTaste(r))
-  const direct = [...normaliseRulings(own.filter(inWeek), own.filter((r) => day(r) < week)), ...own.filter((r) => r.class === 'correction' && inWeek(r))]
+  const direct = [...normaliseRulings(own.filter(inWeek), own.filter((r) => day(r) < week)), ...own.filter((r) => SAID_TWICE.has(r.class) && inWeek(r))]
   const harness = cluster(direct, jaccard, () => 'direct').filter((c) => new Set(c.rows.map(day)).size >= 2).length
   const history = validDay(aiHistory) && aiHistory <= today ? aiHistory : null
   let aiGap = null
@@ -233,8 +244,18 @@ export function measure(rows, { today, now = `${today}T23:59:59.999Z`, jaccard =
   else if (['missing', 'future', 'stale'].includes(status) || localMiner.last_run.slice(0, 10) < end) localGap = 'local session miner heartbeat missing or stale'
   else if (status !== 'ok') localGap = 'local session miner did not confirm both sources'
   const reason = [taste.reason, aiGap, localGap].filter(Boolean).join('; ') || null
-  return { week, current: reason ? null : taste.count + harness, taste: taste.count, harness, reason, ai_history: history }
+  // What the hub holds is whole once the taste ledger's week is whole. Then the only source missing is his PC,
+  // and the repeats already counted are stated with that gap beside them, never as the number.
+  const counted = taste.reason ? null : taste.count + harness
+  const coverage = counted == null || !reason ? null
+    : history && history < week ? `PC conversations unread since ${history}`
+    : aiHistory == null ? 'PC conversations never read'
+    : 'PC conversations not confirmed read for this week'
+  return { week, current: reason ? null : counted, taste: taste.count, harness, reason, ai_history: history, counted, coverage }
 }
+
+/** True for a week counted from the hub's own records with his PC's conversations missing. */
+export const partlyMeasured = (reading) => reading.current == null && Number.isSafeInteger(reading.counted) && typeof reading.coverage === 'string'
 
 /**
  * The number block of a North Star file (the `yaml north-star-metric` fence):
@@ -285,6 +306,7 @@ export const URGENCY_LABEL = { 1: 'on pace', 2: 'nearly there', 3: 'part way', 4
 export function urgencyOf(number, reading, { today, history = [] }) {
   const week_target = rungFor(number?.ladder, reading.week)
   if (number?.status === 'paused') return { week_target, urgency: null, reason: 'paused by Krish' }
+  if (partlyMeasured(reading)) return { week_target, urgency: 4, reason: `partly measured: ${reading.coverage}` }
   if (reading.current == null) return { week_target, urgency: 4, reason: `not measured: ${reading.reason}` }
   if (week_target == null) return { week_target, urgency: 4, reason: 'ladder pending baseline' }
   const direction = number.direction === 'down' ? 'down' : 'up'
@@ -326,8 +348,10 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
   const prior = evidenceJson(m[1])
   const unmeasured = reading.current == null
   const u = urgencyOf(number, reading, { today: asOf, history })
+  const partly = partlyMeasured(reading)
+  const { counted: _counted, coverage: _coverage, ...kept } = prior
   const state = {
-    ...prior,
+    ...kept,
     week_of: reading.week,
     week_target: u.week_target,
     current: reading.current,
@@ -335,9 +359,11 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
     current_source: SOURCE,
     urgency: u.urgency,
     urgency_reason: u.reason,
+    // Only a partly measured week carries these two. `current` stays null beside them.
+    ...(partly ? { counted: reading.counted, coverage: reading.coverage } : {}),
   }
   // The same reading is not re-dated every night: NOW.md changes only when the number, its target, its urgency or why it is missing does.
-  const same = ['week_of', 'week_target', 'current', 'current_source', 'urgency', 'urgency_reason'].every((k) => prior[k] === state[k])
+  const same = ['week_of', 'week_target', 'current', 'current_source', 'urgency', 'urgency_reason', 'counted', 'coverage'].every((k) => (prior[k] ?? null) === (state[k] ?? null))
   if (same) return now
   const level = u.urgency == null ? 'paused' : `U${u.urgency}`
   const against = u.week_target == null ? '' : ` against a target of ${u.week_target} that week`
@@ -346,7 +372,9 @@ export function writeState(now, reading, { asOf, number = { ladder: null }, hist
   const distance = short > 0 ? `, ${short} ${number.direction === 'down' ? 'over' : 'short of'} it` : ''
   const step = !unmeasured && u.week_target != null && u.urgency > 1 ? ' The step that moves it most is the Next line below.' : ''
   const seen = [reading.taste == null ? '' : `${reading.taste} from the taste ledger`, reading.harness == null ? '' : `${reading.harness} from the harness's own corrections seen so far`].filter(Boolean).join(', ')
-  const sentence = unmeasured
+  const sentence = partly
+    ? `**North Star number: partly measured, U4.** Corrections Krish had to give twice in a week, across the fleet: ${reading.counted} counted so far for the week of ${reading.week}, from what the hub already holds (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections and stated preferences). ${reading.coverage}, so the true count may be higher and this is not yet the number. Checked ${asOf}. Reading those conversations is the first job.`
+    : unmeasured
     ? `**North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of ${reading.week} (${reading.reason}${seen ? `; ${seen}` : ''}), checked ${asOf}. Measuring it is the first job.`
     : `**North Star number: ${level}${u.week_target == null ? ', ladder pending Krish' : u.urgency == null ? '' : `, ${URGENCY_LABEL[u.urgency]}`}.** Corrections Krish had to give twice in a week, across the fleet: ${reading.current} in the week of ${reading.week}${against}${distance} (${reading.taste} from the taste ledger, ${reading.harness} from the harness's own corrections), measured ${asOf}${u.week_target == null ? '' : `; ${u.reason}`}.${step}`
   return now.replace(STATE, `<!-- north-star-state ${JSON.stringify(state)} --> ${sentence}`)
@@ -363,7 +391,9 @@ if (isMain) {
   const needsHistory = reading.current != null && initial.week_target != null && [2, 3, 4].includes(initial.urgency)
   const history = needsHistory ? priorReadings(HARNESS, rows, today) : []
   const u = urgencyOf(number, reading, { today, history })
-  console.log(reading.current == null
+  console.log(partlyMeasured(reading)
+    ? `North Star: partly measured for the week of ${reading.week}: ${reading.counted} counted from what the hub holds (${reading.taste} taste ledger, ${reading.harness} harness). ${reading.coverage}, so this is not yet the number (${reading.reason}).`
+    : reading.current == null
     ? `North Star: not measured for the week of ${reading.week} (${reading.reason}).`
     : `North Star: ${reading.current} corrections given twice in the week of ${reading.week} (${reading.taste} taste ledger, ${reading.harness} harness), against ${u.week_target ?? 'no target yet'}: U${u.urgency ?? '-'}, ${u.reason}.`)
   if (process.argv.includes('--write')) {

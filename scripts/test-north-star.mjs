@@ -3,10 +3,12 @@
  * The North Star number: corrections Krish had to give twice in a week. A
  * taste-ledger repeat counts once, a harness correction cluster seen on two
  * days counts once, other weeks count nothing, and only the state line of
- * NOW.md changes. No network, no ledger: every row is synthetic.
+ * NOW.md changes. A week his PC did not cover is counted from what the hub
+ * holds and stated with that gap, never as the number. No network, no ledger:
+ * every row is synthetic.
  */
 
-import { measure, writeState, mondayOf, readNumber, urgencyOf, aiHistoryAt, readCorrectionInputs, priorReadings, SOURCE, URGENCY_LABEL } from './north-star.mjs'
+import { measure, writeState, mondayOf, readNumber, urgencyOf, aiHistoryAt, readCorrectionInputs, priorReadings, partlyMeasured, SOURCE, URGENCY_LABEL } from './north-star.mjs'
 import { isTasteReading } from './propose.mjs'
 import { toEnvelope } from './mine-sessions.mjs'
 import { toObservation, envelopeSha } from './import-harness-events.mjs'
@@ -165,8 +167,50 @@ test('a fresh local clock and recent lessons preserve the measured zero', curren
 test('both gaps are named together', both([], { ...covered, aiHistory: '2026-10-23' }).reason === 'taste ledger not yet read for this week; AI-conversation corrections unread: the session miner last processed 2026-10-23')
 const gapLine = writeState(out, silent, { asOf: '2026-11-16', number })
 const s5 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(gapLine)[1])
-test('the coverage gap reaches NOW.md as not measured, U4, never 0',
-  s5.current === null && s5.urgency === 4 && /session miner last processed 2026-10-23/.test(s5.urgency_reason) && gapLine.includes('**North Star number: not measured, U4.**') && gapLine.includes('0 from the taste ledger, 0 from the harness'))
+test('the coverage gap reaches NOW.md as partly measured, U4, never as the number 0',
+  s5.current === null && s5.urgency === 4 && s5.urgency_reason === 'partly measured: PC conversations unread since 2026-10-23' && gapLine.includes('**North Star number: partly measured, U4.**') && gapLine.includes('0 from the taste ledger, 0 from the harness'))
+
+// Counting from what the hub already holds while his PC is unread. Every row is invented.
+const preference = (dated, quote) => ({ class: 'preference', source: 'harness-inbox', evidence: `inbox:p-${dated}-${quote.length}`, dated, seen_at: dated, quote })
+const pcSilent = { ...covered, aiHistory: '2026-10-23' }
+const hubRows = [
+  marker('2026-11-02', 2), taste('2026-11-02', 'graphics.clarity'), taste('2026-11-02', 'tone.no_hype'),
+  correction('2026-11-03', 'stop opening the email with a greeting before the point'),
+  correction('2026-11-06', 'stop opening the email with a greeting before the actual point'),
+  preference('2026-11-04', 'show the ferry timetable before the ticket prices on every page'),
+  preference('2026-11-05', 'show the ferry timetable before the ticket prices on each page'),
+  preference('2026-11-05', 'keep the harbour map in the wide layout always'),
+]
+const hub = both(hubRows, pcSilent)
+test('with the PC unread, the hub counts what it holds: taste repeats, plus corrections and preferences given on two days',
+  hub.taste === 2 && hub.harness === 2 && hub.counted === 4)
+test('that count is stated with its coverage and is never the number', hub.current === null && hub.coverage === 'PC conversations unread since 2026-10-23' && partlyMeasured(hub))
+test('a preference stated once, or twice on one day, is not a repeat',
+  both([marker('2026-11-02', 0), preference('2026-11-04', 'keep the harbour map in the wide layout always'), preference('2026-11-04', 'keep the harbour map in the wide layout every time')], pcSilent).counted === 0)
+test('a correction and a preference of one meaning on two days are one repeat, not two',
+  both([marker('2026-11-02', 0), correction('2026-11-03', 'show the ferry timetable before the ticket prices on every page'), preference('2026-11-05', 'show the ferry timetable before the ticket prices on each page')], pcSilent).counted === 1)
+test('a PC that never delivered, and one not confirmed for the week, each say so in plain words',
+  both([marker('2026-11-02', 0)], { ...covered, aiHistory: null }).coverage === 'PC conversations never read' &&
+  measure([marker('2026-11-02', 0), mined('2026-11-03')], covered).coverage === 'PC conversations not confirmed read for this week' &&
+  both([marker('2026-11-02', 0)], { ...covered, localMiner: { ...beat, status: 'blocked' } }).coverage === 'PC conversations not confirmed read for this week')
+const noTaste = both([marker('2026-11-02', 3), ...hubRows.slice(1)], pcSilent)
+test('when the taste ledger itself is not whole, nothing is counted: the hub cannot vouch for its own records',
+  noTaste.counted === null && noTaste.coverage === null && !partlyMeasured(noTaste) && noTaste.current === null)
+test('a damaged ledger counts nothing either', measure(hubRows, { ...pcSilent, sourceGap: 'observation ledger incomplete or unreadable' }).counted === null)
+const whole = both(hubRows, covered)
+test('a week every source covered is the number, with no coverage note', whole.current === 4 && whole.counted === 4 && whole.coverage === null && !partlyMeasured(whole))
+// The ladder's rung for that week is 18, so a floor of 4 read as the number would say "on pace".
+const partLine = writeState(laddered, hub, { asOf: today, number })
+const s6 = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(partLine)[1])
+test('the state line keeps current null and U4, and carries the count and its coverage beside them',
+  s6.current === null && s6.urgency === 4 && s6.counted === 4 && s6.coverage === 'PC conversations unread since 2026-10-23' && s6.urgency_reason === 'partly measured: PC conversations unread since 2026-10-23')
+test('the sentence gives the count, where it came from and what is unread, and never calls it on pace',
+  partLine.includes('**North Star number: partly measured, U4.**') && partLine.includes('4 counted so far for the week of 2026-11-02') &&
+  partLine.includes('2 from the taste ledger, 2 from the harness') && partLine.includes('PC conversations unread since 2026-10-23, so the true count may be higher') && !/on pace|not measured/.test(partLine.split('-->')[1]))
+test('the same partly measured week the next night leaves NOW.md untouched', writeState(partLine, hub, { asOf: '2026-11-14', number }) === partLine)
+const recovered = JSON.parse(/<!-- north-star-state (\{.*?\}) -->/.exec(writeState(partLine, whole, { asOf: '2026-11-15', number }))[1])
+test('once the PC is read, the number replaces the count and the coverage note leaves the line', recovered.current === 4 && !('counted' in recovered) && !('coverage' in recovered) && recovered.urgency === 1)
+test('a week with nothing counted keeps the plain "not measured"', !('counted' in s3) && unmeasured.includes('**North Star number: not measured, U4.**'))
 
 // Current receipts: a complete week needs matching source identities,
 // unique repeat rows and a local run after the week ended.
