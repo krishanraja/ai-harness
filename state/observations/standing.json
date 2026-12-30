@@ -85,7 +85,8 @@
     "klass": "freshness",
     "subject": "design-intelligence-search",
     "first_seen": "2026-09-08",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-30"
   },
   "description-budget:verification-loop": {
     "klass": "description-budget",
@@ -141,8 +142,9 @@
     "klass": "heartbeat",
     "subject": "harness-sync-lorimer",
     "first_seen": "2026-09-09",
-    "open": true,
-    "reopened": "2026-12-25"
+    "open": false,
+    "reopened": "2026-12-25",
+    "closed_at": "2026-12-30"
   },
   "heartbeat:harness-sync-surface": {
     "klass": "heartbeat",
@@ -328,8 +330,9 @@
     "klass": "freshness",
     "subject": "ux-testing-agent",
     "first_seen": "2026-11-04",
-    "open": true,
-    "reopened": "2026-12-24"
+    "open": false,
+    "reopened": "2026-12-24",
+    "closed_at": "2026-12-30"
   },
   "freshness:ctrl-compile": {
     "klass": "freshness",
@@ -382,8 +385,9 @@
     "klass": "heartbeat",
     "subject": "vault-deposit-lorimer",
     "first_seen": "2026-11-18",
-    "open": true,
-    "reopened": "2026-12-24"
+    "open": false,
+    "reopened": "2026-12-24",
+    "closed_at": "2026-12-30"
   },
   "description-budget:krish-design": {
     "klass": "description-budget",
@@ -625,13 +629,15 @@
     "klass": "unreachable-trigger",
     "subject": "proposal-engine",
     "first_seen": "2026-12-29",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-30"
   },
   "unreachable-trigger:strategy-decks": {
     "klass": "unreachable-trigger",
     "subject": "strategy-decks",
     "first_seen": "2026-12-29",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-30"
   },
   "canary-stale:n8n-operator": {
     "klass": "canary-stale",
@@ -649,6 +655,84 @@
     "klass": "canary-stale",
     "subject": "tool-router",
     "first_seen": "2026-12-29",
+    "open": true
+  },
+  "ungoverned:design-intelligence-search": {
+    "klass": "ungoverned",
+    "subject": "design-intelligence-search",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "ungoverned:krish-design": {
+    "klass": "ungoverned",
+    "subject": "krish-design",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:proposal-engine on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "proposal-engine on claude-code-user",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:strategy-decks on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "strategy-decks on claude-code-user",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-capture on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-capture on claude-code-user",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:instantly-operator on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "instantly-operator on claude-code-user",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:mindmake on claude-code-user": {
+    "klass": "unreachable-on-surface",
+    "subject": "mindmake on claude-code-user",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:proposal-engine on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "proposal-engine on codex-current",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:strategy-decks on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "strategy-decks on codex-current",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:ctrl-capture on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "ctrl-capture on codex-current",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:instantly-operator on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "instantly-operator on codex-current",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "unreachable-on-surface:mindmake on codex-current": {
+    "klass": "unreachable-on-surface",
+    "subject": "mindmake on codex-current",
+    "first_seen": "2026-12-30",
+    "open": true
+  },
+  "canary-stale:content-corpus": {
+    "klass": "canary-stale",
+    "subject": "content-corpus",
+    "first_seen": "2026-12-30",
     "open": true
   }
 }
