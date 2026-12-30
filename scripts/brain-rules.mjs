@@ -226,6 +226,20 @@ export function extract(root = HARNESS) {
     }
   }
 
+  // These two source fields carry the forecast audience and maturity gate.
+  // The generated capabilities guide is checked separately by the renderer.
+  const registryFile = 'state/fleet.yaml'
+  if (existsSync(join(root, registryFile))) {
+    const rows = parseYaml(read(registryFile, root)).registry || []
+    const row = rows.find(r => r.name === 'ai-observatory')
+    if (row) {
+      const text = JSON.stringify([row.capability, row.call])
+      contractRules.push({ id: 'routing-policy.observatory', file: registryFile,
+        line: read(registryFile, root).split('\n').findIndex(l => l.trim() === 'capability: ' + row.capability) + 1,
+        text, needle: row.capability, text_sha: textSha(text) })
+    }
+  }
+
   // Work selection is executable policy. A change to either runtime or to
   // the live data must carry the same provenance as a contract amendment.
   for (const [key, file] of Object.entries({

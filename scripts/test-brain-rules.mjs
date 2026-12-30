@@ -153,6 +153,21 @@ t('a changed routing implementation or profile cannot keep its old approval', ()
   assert(problems.length === files.length && problems.every(x => x.includes('changed but brain/rules.yaml')), 'both cloud entry points and all routing files need provenance')
 })
 
+t('the Observatory visibility and maturity rules in the source registry require provenance', () => {
+  const root = fixture()
+  mkdirSync(join(root, 'state'), { recursive: true })
+  const file = join(root, 'state/fleet.yaml')
+  const registry = 'registry:\n  - name: ai-observatory\n    capability: review first\n    call: wait for history\n  - name: other\n    call: other work\n'
+  writeFileSync(file, registry)
+  const ledger = ledgerFor(root)
+  writeFileSync(file, registry.replace('other work', 'unrelated'))
+  assert(check(ledger, root).problems.length === 0, 'only the Observatory entry belongs to this rule')
+  for (const value of ['review first', 'wait for history']) {
+    writeFileSync(file, registry.replace(value, 'changed'))
+    assert(check(ledger, root).problems.some(x => x.includes('routing-policy.observatory')), value)
+  }
+})
+
 t('a canon that matches its ledger reports nothing', () => {
   const root = fixture()
   const { problems, counts } = check(ledgerFor(root), root)

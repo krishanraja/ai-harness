@@ -2,6 +2,8 @@
 
 Status: applied in this change for ai-harness's part (the registry row, the store references and this record). Krish approved the observatory plan on 2026-12-03 and chose to build and push the first wave across six repositories. The North Star wording below is proposed; only Krish locks it.
 
+**Historical text, 3 December.** The original status, quotes, derived bullet and walls below are retained for audit. The third quotation, calls bullet and walls paragraph are superseded for audience and publication only from 28 December. Read [current forecast visibility](#forecast-visibility) and the [locked North Star](https://github.com/krishanraja/ai-observatory/blob/48d466fb89b59da1a423d4dc4d97df483788096a/docs/NORTH_STAR.md) before using this record.
+
 ```
 Ruling (Krish, 2026-12-03): the observatory serves leaders (Mindmake) and Make Your Mind Up first; a data product one day, not soon.
 Ruling (Krish, 2026-12-03): six domains: sentiment about AI inside businesses, AI startups by number, size and growth, leader and org adoption, capability and models, work and jobs, money and power.
@@ -38,7 +40,8 @@ All from Krish on 2026-12-03, when he approved the plan.
 
 - **Who it serves.** Leaders (Mindmake) and Make Your Mind Up first. A data product one day, not soon.
 - **Domains.** Sentiment about AI inside businesses; AI startups by number, size and growth; leader and org adoption; capability and models; work and jobs; money and power.
-- **Calls are internal only.** They are dated and scored. Leaders, the strategist and Krish see them. Make Your Mind Up stays 5 Whys, and his ruling of 24 November stands for content: no call appears in a piece.
+- **Historical wording from 3 December, superseded for visibility.** See [forecast visibility](#forecast-visibility). The 24 November content ruling still applies to open forecasts. Original bullet follows.
+  > **Calls are internal only.** They are dated and scored. Leaders, the strategist and Krish see them. Make Your Mind Up stays 5 Whys, and his ruling of 24 November stands for content: no call appears in a piece.
 - **Collection is exhaust first.** The record is built from what engines already read. Any small cheap addition is proposed with its cost first.
 - **Ownership.** A new private specialist repository, `ai-observatory` (the name is proposed), owns reading, calling and scoring. Storage stays in Control Center's `trend_*` tables, so there is one home for the record and no copy.
 - **Private inputs as counts and metadata only.** Claude usage metadata, leaders' AI-pressure choices, fleet model usage, and personal-hunter's role counts. personal-hunter is outside the OS; its counts are a named exception, and nothing else from it comes in.
@@ -100,7 +103,9 @@ Needs Krish's own ruling before anything is built: taste-engine sending its futu
 
 ## The walls
 
-Nothing widens. Calls are internal only and never published. Nothing sends, posts or spends without Krish's yes; paid model calls go only through Control Center's fleet route inside its caps. Public repositories and runners carry no verbatim text and no infrastructure identifiers; this file and the store entries name tables, never a project. Only his tap records a ruling.
+**Historical paragraph from 3 December.** The second sentence was superseded for audience and publication by the [25 December decision](#forecast-visibility). The other safeguards stand.
+
+> Nothing widens. Calls are internal only and never published. Nothing sends, posts or spends without Krish's yes; paid model calls go only through Control Center's fleet route inside its caps. Public repositories and runners carry no verbatim text and no infrastructure identifiers; this file and the store entries name tables, never a project. Only his tap records a ruling.
 
 ## Rollback
 
@@ -112,3 +117,13 @@ Revert this change. The registry row and store references go, the neighbours tab
 - Revised 2026-12-03, once live: control-center's trend tables and route were applied and read back, mindmake's Artificial Analysis feed wrote its first measurements, and krishanraja/ai-observatory was created with its scoring core, at Krish's ask ("open the PRs merge to main, and create the \"ai-observatory\" repo" and "do everything else end to end", 2026-12-03). The registry row and the store rows now say so; ai_trends is not served yet.
 - Revised 2026-12-03, reading live: the observatory's weekly job ran live against Control Center protocol 1.57.0, posted 689 measurements across 13 series (8 FRED series, the fleet meter, three Artificial Analysis aggregates built on 69 backfilled days) and posted the first reading, which Control Center serves as ai_trends: in full to private engines, as counts and momentum to public ones (unchanged from the access rule above). Calls, the weekly verdict batch and Krish's rulings are built at his ask ("make a plan to complete this all here one by one on autopilot til done and merged to main", 2026-12-03, building the dated, scored calls ruled above); calls start once a series meets the rule above, at least 26 backfilled points and 4 weeks of fresh collection with no stall.
 - Revised 2026-12-21, joining the fleet lists: the repository has existed since 2026-12-03, so the line under "Not in this change" that said otherwise is superseded. krishanraja/ai-harness#416 adds ai-observatory to `repos` in `state/fleet.yaml` and to `docs/steward/fleet.json`, and excludes it from the repository administration publisher until Krish accepts it by name. Cloud routing is still not done.
+
+- Revised 2026-12-30, forecast visibility. The third original quotation, audience list and publication sentence in The walls describe the 3 December position. The decision of 25 December supersedes those terms alone from 28 December. The [reader review](2026-12-30-observatory-readers.md) traces this change through the registry and generated guide.
+
+## Forecast visibility
+
+On 25 December Krish chose “Clients first, then everyone (Recommended)”. [The recorded decision and rule 2](https://github.com/krishanraja/ai-observatory/blob/080f26801cf12a8010692cdacdb9b94dac52f510/AGENTS.md#L22-L29) explicitly amend the 3 December ruling. Effective Monday 28 December 2026, the following governs.
+
+- **Open.** Krish, the strategist and Mindmake's paying clients alone can see an open forecast. Public engines still receive counts and momentum only. No open call appears in a piece.
+- **Scored.** A public account must show the original date and claim, outcome and score. Include wrong calls as well as right ones. As set out in the [existing weekly process](https://github.com/krishanraja/ai-observatory/blob/48d466fb89b59da1a423d4dc4d97df483788096a/docs/RUNBOOK.md#showing-a-call), decisions arise only for due calls in the weekly batch. After the ruling, the writer prepares the individual posts. Each waits for Krish's approval. No partner can stand in for him. A score, a ruling, a reader permission and a publication decision are separate.
+- **Unchanged.** The 26-point and four-week gate, baseline, scoring denominator, private store and approval requirements all stand. The weekly reading and the search for editorial questions do not wait for a post. A lead never carries publishing permission.

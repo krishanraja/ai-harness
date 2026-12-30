@@ -23,7 +23,7 @@
 
 schema_version: 1
 
-# 167 rules across the two contracts and the canon block.
+# 168 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -2065,6 +2065,22 @@ contract_rules:
       kind: proposal
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
     status: live
+  - id: routing-policy.observatory
+    file: state/fleet.yaml
+    text_sha: "2df67f45f712"
+    first_seen: "2026-12-03"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-30-observatory-readers.md"
+      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
+    history:
+      - text_sha: "498cca7840bf"
+        valid_until: "2026-12-30"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-03-ai-observatory.md"
+          sha256: "22A9D29446C268829DDF89EA81839BDED27AFC78EBE6792749F6B5CC24B55533"
+    status: live
   - id: routing-policy.client
     file: scripts/resolve-context.mjs
     text_sha: "72470b36646c"
@@ -2085,12 +2101,19 @@ contract_rules:
     status: live
   - id: routing-policy.profiles
     file: state/context-routes.json
-    text_sha: "be4d02f2b27e"
+    text_sha: "0bd26248321f"
     first_seen: "2026-12-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-29-context-routing.md"
-      sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
+      ref: "docs/proposals/2026-12-30-observatory-readers.md"
+      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
+    history:
+      - text_sha: "be4d02f2b27e"
+        valid_until: "2026-12-30"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-29-context-routing.md"
+          sha256: "8709B248EE33DF0A4E6459273E4175AE8637DD7F3084D314DF35E6A4644EEF79"
     status: live
   - id: routing-policy.account
     file: adapters/cloud/account-routing.md

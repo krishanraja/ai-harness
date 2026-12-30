@@ -96,7 +96,7 @@ T('a script the canon cites on an added line is shown to the panel; one in uncha
 })
 
 T('the panel sees the cited routing matcher, profiles, cloud instructions and regression cases', () => {
-  const diff = '+ scripts/lib/context-router.ts scripts/test-context-routing.mjs state/context-routes.json evals/context-routing.json adapters/cloud/account-routing.md adapters/cloud/perplexity-account-instructions.md .github/workflows/validate.yml'
+  const diff = '+ scripts/lib/context-router.ts scripts/test-context-routing.mjs state/fleet.yaml state/context-routes.json evals/context-routing.json adapters/cloud/account-routing.md adapters/cloud/perplexity-account-instructions.md .github/workflows/validate.yml'
   const shown = [...citedScripts(diff), ...citedEvidenceArtifacts(diff), ...citedWorkflows(diff)]
   for (const path of diff.slice(2).split(' ')) assert(shown.includes(path), path)
 })
