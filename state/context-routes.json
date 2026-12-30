@@ -85,7 +85,7 @@
       "id": "ai-observatory",
       "intent": "ai_trends",
       "names": ["ai observatory", "observatory", "ai trends", "ai radar"],
-      "cues": ["where ai is going", "future of ai", "happening in ai", "new in ai", "ai breakthroughs", "changes in ai", "ai developments", "latest models", "new models", "ai predictions", "ai forecasts", "model releases", "ai landscape", "model benchmarks", "technology trends", "where is ai", "ai news", "state of ai", "ai signals", "ai is heading"],
+      "cues": ["where ai is going", "future of ai", "happening in ai", "new in ai", "ai breakthroughs", "changes in ai", "ai developments", "latest models", "new models", "ai predictions", "ai forecasts", "model releases", "ai landscape", "model benchmarks", "technology trends", "where is ai", "ai news", "state of ai", "ai signals", "ai is heading", "ai news archive", "ai headlines over time", "connections across ai news"],
       "avoid": ["weather forecast", "fashion trends", "my ai settings", "astronomical observatory"],
       "examples": ["What is happening in AI that I should care about?", "Which recent model releases matter?", "What has changed in AI this week?", "How did our AI predictions do?", "Where is AI heading next year?"],
       "support": [],

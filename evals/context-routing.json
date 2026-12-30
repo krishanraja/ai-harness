@@ -7,7 +7,7 @@
   "internal-auditor": ["Any stale PRs this morning?", "Which PRs are still in the merge queue?", "How is the health of the fleet?"],
   "humour-engine": ["Could this be a little funnier?", "Does the punch line need another beat?", "Why is this joke not landing?"],
   "answers-engine": ["What does our AI visibility look like?", "Does ChatGPT recommend us for this?", "How is Mindmake doing in AI search?"],
-  "ai-observatory": ["Catch me up on the latest models.", "What is new in AI since Monday?", "Where is AI heading in the next year?"],
+  "ai-observatory": ["Catch me up on the latest models.", "What is new in AI since Monday?", "Where is AI heading in the next year?", "Which connections across AI news could change a decision?", "Compare AI headlines over time and check the original reports."],
   "filearchives": ["Can you find the missing folder?", "Where did we save the original sketches?", "Do we have a Drive link for the report?"],
   "software-qa": ["Can we test this flow on a phone?", "Run an accessibility audit of Mindmake.", "What UI components could we borrow here?"],
   "sendlinks": ["Did they open my pitch yet?", "Give me a tracked link to the PDF.", "Has anyone opened the link since Monday?"],
