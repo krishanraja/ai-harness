@@ -20,3 +20,11 @@ This change grants no right to publish, post, send or spend. The harness reader 
 ## Verification
 
 Run `node scripts/render-capabilities.mjs`, `node scripts/test-context-routing.mjs` and `node scripts/brain-rules.mjs --check`. The profile change is recorded in the rule ledger. The capability file is generated from Fleet and checked by the renderer and the reviewed digest. Replay the same profiles in Control Center with `npx tsx scripts/replay-context-routing.mts ../ai-harness`. Confirm the served profile version separately. Local checks do not prove a client has installed the release.
+
+## Evidence behind the generated guide
+
+The source edit is in `state/fleet.yaml`, in the registry entry named ai-observatory. The same change regenerates `skills/krish-principles/references/capabilities.md` via `node scripts/render-capabilities.mjs --write`. Run the renderer without the flag to prove equality. The panel previously received the generated Markdown without the source edit. Include a cited change to this registry alongside the existing evidence files. No finding, decision or threshold is removed. The two new tests in `scripts/test-judge.mjs` and `scripts/test-brain-rules.mjs` failed before that repair and the addition of the registry rule.
+
+The old registry named “leaders, the strategist and Krish”. The 25 December decision in the cited source reads “Clients first, then everyone (Recommended)”. Its implementation limits open calls to Krish, the strategist and Mindmake's paying clients. It supersedes both the old general audience description and the permanent ban on publishing a scored call. It gives no reader publication permission. Every post still waits for the individual decision. The weekly report continues independently.
+
+The history for the reader guidance in `brain/rules.yaml` records the superseded capability and call instructions from the prior registry snapshot and their governing proposal. The new entry pins this review. Only this pair of fields enters the new rule. An unrelated venture edit cannot change it. See `scripts/brain-rules.mjs`. After release, a session answering Krish's news questions should receive the refreshed guide through the installed skill. Verify the release and client version before claiming that delivery.

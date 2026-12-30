@@ -112,7 +112,7 @@ export function citedProposals(diff) {
   return [...new Set(diff.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).flatMap(l=>[...l.matchAll(/\b(docs\/proposals\/[A-Za-z0-9._-]+\.md)\b/g)].map(m=>m[1])))]
 }
 export function citedEvidenceArtifacts(diff) {
- return [...new Set(diff.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).flatMap(l=>[...l.matchAll(/\b(state\/repository-administration\/[A-Za-z0-9._-]+\.json|state\/context-routes\.json|evals\/context-routing\.json|adapters\/cloud\/(?:account-routing|perplexity-account-instructions)\.md)\b/g)].map(m=>m[1])))]
+ return [...new Set(diff.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).flatMap(l=>[...l.matchAll(/\b(state\/repository-administration\/[A-Za-z0-9._-]+\.json|state\/fleet\.yaml|state\/context-routes\.json|evals\/context-routing\.json|adapters\/cloud\/(?:account-routing|perplexity-account-instructions)\.md)\b/g)].map(m=>m[1])))]
 }
 export function citedWorkflows(diff) {
  return [...new Set(diff.split('\n').filter(l=>l.startsWith('+')&&!l.startsWith('+++')).flatMap(l=>[...l.matchAll(/(\.github\/workflows\/[A-Za-z0-9._-]+\.ya?ml)\b/g)].map(m=>m[1])))]
