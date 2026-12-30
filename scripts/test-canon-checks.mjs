@@ -5,7 +5,7 @@
  * invented; the live register is read once at the end, never written.
  */
 
-import { clauseLabels, registerProblems, readRegister, unchecked } from './canon-checks.mjs'
+import { clauseLabels, registerProblems, readRegister, staleReading, unchecked } from './canon-checks.mjs'
 
 let passed = 0
 let failed = 0
@@ -43,9 +43,12 @@ test('a tool refusal names a tool, not a sentence', wrong([...sound.slice(0, 2),
 test('a row that does not say what its check covers fails', wrong([{ ...row('Ferries', 'scripts/timetable.mjs', 'script'), covers: 'Yes.' }, ...sound.slice(1)], /does not say what its check covers/))
 test('a register with no list fails, never passes empty', registerProblems(labels, null).length === 1 && registerProblems(labels, [], has).length === labels.length)
 test('the clauses with no check are the ones that say none', unchecked(sound).map((r) => r.clause).join() === 'Tickets,The harbour master')
+test('a reading inside its limit says nothing, and one past it says how old it is',
+  staleReading('2027-03-01', 90, '2027-05-30') === null && /on 2027-03-01, 91 days ago/.test(staleReading('2027-03-01', 90, '2027-05-31')))
+test('a register with no reading date, or one that is no date, says so', [undefined, null, '', 'last spring', '2027-13-45'].every((d) => /does not say when/.test(staleReading(d, 90, '2027-05-31'))))
 
 const live = readRegister()
-test(`the live register has one sound row for each of the canon's ${live.labels.length} bold clauses`, live.labels.length >= 20 && live.problems.length === 0)
+test(`the live register has one sound row for each of the canon's ${live.labels.length} bold clauses, and a reading date`, live.labels.length >= 20 && live.problems.length === 0 && /^\d{4}-\d{2}-\d{2}$/.test(live.read_on))
 if (live.problems.length) for (const p of live.problems) console.log(`      ${p}`)
 
 console.log(`\n${passed} passed, ${failed} failed`)

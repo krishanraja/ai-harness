@@ -62,20 +62,38 @@ export function registerProblems(labels, rows, exists = () => true) {
   return problems
 }
 
-/** The live canon's clauses, the live register's rows, and what is wrong between them. */
-export function readRegister(root = HARNESS) {
+/**
+ * A sentence when the register's reading is too old to trust, or has no date;
+ * null while it is fresh. A warning for a person, never a failure: an old
+ * reading may still be right, and only a reader can tell. Pure.
+ */
+export function staleReading(readOn, days, today) {
+  if (typeof readOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(readOn) || Number.isNaN(Date.parse(readOn))) return `${REGISTER} does not say when its rows were last read (read_on)`
+  const limit = Number.isSafeInteger(days) && days > 0 ? days : 90
+  const age = Math.floor((Date.parse(today) - Date.parse(readOn)) / 86400000)
+  return age > limit ? `${REGISTER} was last read against the code on ${readOn}, ${age} days ago: read each row again and move read_on` : null
+}
+
+/** The live canon's clauses, the live register's rows, what is wrong between them, and whether the reading is old. */
+export function readRegister(root = HARNESS, today = new Date().toISOString().slice(0, 10)) {
   const read = (rel) => readFileSync(join(root, rel), 'utf8')
   const labels = clauseLabels(read(CANON_BLOCK), read(WHO_KRISH))
-  const rows = existsSync(join(root, REGISTER)) ? parseYaml(read(REGISTER)).clauses : null
-  return { labels, rows: rows || [], problems: registerProblems(labels, rows, (p) => existsSync(join(root, p))) }
+  const register = existsSync(join(root, REGISTER)) ? parseYaml(read(REGISTER)) : {}
+  const rows = register.clauses ?? null
+  return {
+    labels, rows: rows || [], read_on: register.read_on ?? null,
+    problems: registerProblems(labels, rows, (p) => existsSync(join(root, p))),
+    stale: staleReading(register.read_on, register.reread_after_days, today),
+  }
 }
 
 /** The clauses nothing enforces. Pure. */
 export const unchecked = (rows) => rows.filter((r) => r.check === 'none')
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { rows, problems } = readRegister()
+  const { rows, problems, read_on, stale } = readRegister()
   const args = process.argv.slice(2)
+  if (stale) console.error(`warn  ${stale}`)
   if (args.includes('--check')) {
     for (const p of problems) console.error(`FAIL  ${p}`)
     console.log(problems.length ? `${problems.length} problem(s).` : `${rows.length} clauses, each with a row.`)
@@ -84,7 +102,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const open = unchecked(rows)
   const show = args.includes('--unchecked') ? open : rows
   for (const r of show) console.log(`${r.clause}\n  check: ${r.check}${r.where ? ` (${r.where})` : ''}\n  ${r.covers}\n`)
-  console.log(`${open.length} of ${rows.length} clauses have no check.`)
+  console.log(`${open.length} of ${rows.length} clauses have no check. Rows last read against the code on ${read_on ?? 'no date'}.`)
   for (const p of problems) console.error(`FAIL  ${p}`)
   process.exit(problems.length ? 1 : 0)
 }

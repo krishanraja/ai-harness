@@ -12,6 +12,12 @@
 # from Control Center's main. It is the list from which a rule is later given
 # a check or retired. This file retires nothing: that is Krish's decision.
 #
+# A row is a reading on a day, and a check can stop holding what its row says.
+# `read_on` is the day every row was last read against the code. The validator
+# warns once it is older than `reread_after_days`: read each row again, correct
+# it, and move the date. The file has an entry in brain/rules.yaml, so a change
+# to it is recorded with its source: node scripts/brain-rules.mjs --revise.
+#
 # scripts/canon-checks.mjs reads it. scripts/validate-surfaces.mjs fails on
 # every pull request when a bold clause has no row, when a row names a clause
 # that is gone, or when a file a row names is missing.
@@ -21,6 +27,8 @@
 # where: the repository that holds a tool refusal, when it is not this one.
 
 schema_version: 1
+read_on: "2026-12-30"
+reread_after_days: 90
 
 clauses:
   - clause: Precedence
@@ -137,9 +145,8 @@ clauses:
     where: krishanraja/control-center
     covers: >-
       Control Center refuses his words when the report does not say where and when he typed them, and any
-      report with no venture. As read on 30 December 2026 it did not refuse a report that left out what the
-      words were about, a bare yes, or text he pasted from another AI. Nothing checks that a session read
-      his approved rules before it wrote or designed for him.
+      report with no venture. The rest of what a report must carry rests on the session. Nothing checks
+      that a session read his approved rules before it wrote or designed for him.
 
   - clause: Voice
     check: evals/voice/test-kill-list.mjs

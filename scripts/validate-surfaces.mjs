@@ -64,8 +64,9 @@ const paths = parseYaml(read('contract/paths.yaml'))
 // A clause added to the canon without a row here would be one more rule that
 // nothing holds and nobody listed (contract/canon-checks.yaml).
 {
-  const { rows, problems } = readRegister()
+  const { rows, problems, stale } = readRegister()
   for (const p of problems) F(p)
+  if (stale) W(stale)
   if (!problems.length) O(`${rows.length} canon clauses each name their check or say none (${unchecked(rows).length} say none)`)
 }
 for (const repo of fleet.repos) {
