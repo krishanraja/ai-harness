@@ -8,6 +8,7 @@
  * that refuses, or `none`. A rule with no check holds only for as long as a
  * session reads it and obeys, so this is the list from which a rule is later
  * given a check or retired. This script retires nothing and changes nothing.
+ * Krish ruled on 30 December 2026 that every rule names its check.
  *
  *   node scripts/canon-checks.mjs               print every clause with its check
  *   node scripts/canon-checks.mjs --unchecked   print only the clauses with no check

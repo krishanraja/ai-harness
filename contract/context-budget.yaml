@@ -26,6 +26,7 @@ hard_cap_chars: 400
 # fails on every pull request when the block is over it, or when this number
 # is higher than on main without a `Ruling (Krish, YYYY-MM-DD):` line that
 # names the canon word ceiling (docs/proposals/2026-12-30-canon-word-budget.md).
+# Krish ruled on 30 December 2026 that the block may not grow past this count.
 canon_block_max_words: 2727
 # The Claude adapter imports the two contracts and who-krish-is every session,
 # so they are always-on too, not just the files the adapters are rendered from.

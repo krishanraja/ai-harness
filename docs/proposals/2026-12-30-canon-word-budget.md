@@ -1,6 +1,6 @@
 # A word budget for the shared rules, and a check named beside every rule, 2026-12-30
 
-Status: proposed in this change. It is one part of a plan that Krish approved whole on 30 December 2026, in the cloud session `session_013nodCZzRAg5Cjqt219Sfb5`, which every commit of this change names. His words there are not copied here, because this repository is public. He gave no separate ruling on this part, so no ruling line is claimed for it, and no ruling line in this pull request is about it. The judge panel reads it in this pull request.
+Status: ruled by Krish on 30 December 2026, in the cloud session `session_013nodCZzRAg5Cjqt219Sfb5`. Asked whether the shared rules may not grow past today's word count, and whether every rule must name the check that enforces it, he ruled yes to both. The ruling lines are on the commit that changed this line. The judge panel reads it in this pull request.
 
 ## The ask
 
@@ -63,7 +63,7 @@ It read the first version of this pull request on 30 December 2026.
 - *The register told the public what a private tool does not refuse.* That sentence is out of the Taste row.
 - *The ceiling makes every later addition wait for a cut or for Krish.* That is what it is for. A rule that cannot be paid for with a cut waits for his ruling line.
 - *Nobody is asked to decide about the seven clauses with no check.* This change files no ask. The session that made it reports the seven to the session that holds the plan, which brings Krish what is his to decide.
-- *This part was built on a plan approved whole, with none of his words on record here.* That is true, and the Status line above says where his approval is. The panel's first report showed this finding as lifted by his two rulings about taste, because the commit that carried them had also changed one sentence of this file. Those rulings are not about this part, so the commits were made again and that commit no longer touches this file. If the panel raises the finding again, it stands until Krish rules on this part.
+- *This part was built on a plan approved whole, with none of his words on record here.* That was true when the panel first read it. Krish was then asked about this part directly and ruled yes to both halves on 30 December 2026; the Status line above says where.
 
 ## Checks run on the change
 
