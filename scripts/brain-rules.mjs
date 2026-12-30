@@ -233,6 +233,8 @@ export function extract(root = HARNESS) {
   // The two guards on the canon block are policy too: the ceiling on its words,
   // and the register that names the check behind each clause. Without an entry
   // a session could raise the one or rewrite the other with no source.
+  // A guard that is deleted is skipped here and then fails the check below,
+  // which refuses a ledger entry still live for a rule that no longer exists.
   for (const [id, file, pick] of [
     ['canon-guards.word-ceiling', CANON_CEILING, (t) => t.match(/^canon_block_max_words:[ \t]*\d+[ \t]*$/m)?.[0].replace(/\s+/g, ' ').trim()],
     ['canon-guards.register-of-checks', CANON_CHECKS, (t) => t.replace(/\r\n/g, '\n').trim()],

@@ -245,6 +245,20 @@ t('the canon block\'s word ceiling and its register of checks each have an entry
   matches(check(ledger, root).problems, /canon-guards\.register-of-checks changed but brain\/rules\.yaml/, 'a rewritten row with no new source must fail')
 })
 
+t('a deleted word ceiling or a deleted register fails, so neither guard can vanish and stay live in the ledger', () => {
+  const root = fixture()
+  const budget = '# an invented budget\npolicy: net-zero\ncanon_block_max_words: 120\nfiles:\n  - a.md\n'
+  const register = 'schema_version: 1\nclauses:\n  - clause: Ferries\n    check: none\n'
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  writeFileSync(join(root, 'contract/canon-checks.yaml'), register)
+  const ledger = ledgerFor(root)
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget.replace('canon_block_max_words: 120\n', ''))
+  matches(check(ledger, root).problems, /carries canon-guards\.word-ceiling as live, but no such rule exists/, 'a deleted ceiling line must fail')
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  rmSync(join(root, 'contract/canon-checks.yaml'))
+  matches(check(ledger, root).problems, /carries canon-guards\.register-of-checks as live, but no such rule exists/, 'a deleted register must fail')
+})
+
 t('a skill chapter whose body changed fails', () => {
   const root = fixture()
   const ledger = ledgerFor(root)
