@@ -25,6 +25,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-30","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-30. Measuring it is the first job.
 
+- The shared rules that every repository carries now have a ceiling of 2,727 words. A pull request cannot pass it, and cannot raise it without a ruling line from Krish. A register names the check behind each of their 23 clauses, or says none: 7 have none, and no check holds a whole clause. The ceiling and the register each have an entry in the rule list, so neither changes without a recorded source. The Taste clause now tells a session to say what his words were about, what he saw and who it was for, never to file a bare yes or an AI's text as his words, and that an instruction he types holds the same day. It is the same length as before, and it describes changes in Control Center, taste-engine and content-engine that were in review the same day. The weekly count of corrections given twice now gives the repeats the hub already holds, with the date his PC's conversations were last read beside them. The number itself stays not measured until those conversations are read. (2026-12-30)
 - The weekly maintenance scripts check installed client integrations, exercise project isolation and bounded failure output, and recover missing managed files without model prompts. Tests cover edit preservation, disable controls, retry timing and notification deduplication. On the North Star: Shared project decisions should survive client updates without repeated corrections. (2026-12-30)
 - The fleet guide now points sessions to archive discovery, current research, evidence checks and holds. Two routing cases cover cross-story comparisons. (2026-12-30)
 - An opt-in Antigravity helper isolates structural reads and selected Python checks on Linux. Two real sessions retrieved source locations and kept a failing check's exit code. No general shell permission was granted. On the North Star: Shared project history can carry a decision to the next developer. (2026-12-29)
@@ -52,6 +53,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What changed recently
 
+- 2026-12-30 Krish approved the plan on 30 December 2026. He ruled that a taste report says what it was about, and that an instruction he types holds the same day. He gave no separate ruling on the word ceiling or the register (docs/proposals/2026-12-30-canon-word-budget.md and docs/proposals/2026-12-30-taste-reports-say-what-they-were-about.md).
 - 2026-12-29 The reconciler shares two retries and up to eight minutes of waiting across the fleet. A failed write is never retried by the client. The watchdog has one spare read per snapshot.
 - 2026-12-29 scripts/propose.mjs, scripts/repository-reviews.mjs, scripts/observe.mjs, scripts/lib/change-memory.mjs, scripts/lib/observe-parse.mjs, their tests, docs/harness/repository-administration.md
 - 2026-12-29 Two simultaneous audits exhausted the shared request allowance on 29 December. The scheduled job failed at 04:12 UTC and a separate run succeeded at 05:49 UTC. The old monitor ignored it.
@@ -70,7 +72,7 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Verify the scheduled runs and keep live client evidence separate from offline probes.
+- Next (2026-12-30): Read the first North Star line the intake job writes in NOW.md after this merges, and check that it gives the count with its coverage and leaves the number unmeasured.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
