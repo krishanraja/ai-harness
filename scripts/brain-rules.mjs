@@ -92,6 +92,10 @@ export function ruleLines(text) {
  * each clause is a rule here: from its label to the next label or blank line.
  */
 export const CANON_BLOCK = 'contract/templates/canon-block.md'
+/** The file that holds the canon block's word ceiling (its `canon_block_max_words` line is the rule). */
+export const CANON_CEILING = 'contract/context-budget.yaml'
+/** The register that names the check behind each clause of the canon block; the whole file is the rule. */
+export const CANON_CHECKS = 'contract/canon-checks.yaml'
 
 /**
  * Files beside a SKILL.md whose words bind a session, each with its own entry.
@@ -224,6 +228,23 @@ export function extract(root = HARNESS) {
       taken.add(id)
       contractRules.push({ id, file: CANON_BLOCK, line: r.line, text: r.text, needle: r.needle, text_sha: textSha(r.text) })
     }
+  }
+
+  // The two guards on the canon block are policy too: the ceiling on its words,
+  // and the register that names the check behind each clause. Without an entry
+  // a session could raise the one or rewrite the other with no source.
+  // A guard that is deleted is skipped here and then fails the check below,
+  // which refuses a ledger entry still live for a rule that no longer exists.
+  for (const [id, file, pick] of [
+    ['canon-guards.word-ceiling', CANON_CEILING, (t) => t.match(/^canon_block_max_words:[ \t]*\d+[ \t]*$/m)?.[0].replace(/\s+/g, ' ').trim()],
+    ['canon-guards.register-of-checks', CANON_CHECKS, (t) => t.replace(/\r\n/g, '\n').trim()],
+  ]) {
+    if (!existsSync(join(root, file))) continue
+    const whole = read(file, root)
+    const text = pick(whole)
+    if (!text) continue
+    const needle = text.split('\n')[0]
+    contractRules.push({ id, file, line: whole.split('\n').findIndex((l) => l.trim() === needle.trim()) + 1 || 1, text, needle, text_sha: textSha(text) })
   }
 
   // These two source fields carry the forecast audience and maturity gate.

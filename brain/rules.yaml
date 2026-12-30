@@ -23,7 +23,7 @@
 
 schema_version: 1
 
-# 168 rules across the two contracts and the canon block.
+# 170 rules across the two contracts and the canon block.
 contract_rules:
   - id: who-krish-is.before-proposing-material-work
     file: contract/krish-operating-contract.md
@@ -1973,11 +1973,12 @@ contract_rules:
     status: live
   - id: canon.taste
     file: contract/templates/canon-block.md
-    text_sha: "9e7f7dceb9e7"
+    text_sha: "22a926a0d324"
     first_seen: "2026-10-26"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-11-23-taste-preference-only.md"
+      ref: "docs/proposals/2026-12-30-taste-reports-say-what-they-were-about.md"
+      sha256: "A18C51895627932B7132ACFD069739D5C687B40352BE7BAE63EA18CECBC73FD6"
     history:
       - text_sha: "23ba49bdae5c"
         valid_until: "2026-10-30"
@@ -1989,6 +1990,11 @@ contract_rules:
         source:
           kind: proposal
           ref: "docs/proposals/2026-10-30-taste-by-venture.md"
+      - text_sha: "9e7f7dceb9e7"
+        valid_until: "2026-12-30"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-11-23-taste-preference-only.md"
     status: live
   - id: canon.voice
     file: contract/templates/canon-block.md
@@ -2064,6 +2070,24 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-10-30-canon-block-in-ledger.md"
+    status: live
+  - id: canon-guards.word-ceiling
+    file: contract/context-budget.yaml
+    text_sha: "8516cc4756b8"
+    first_seen: "2026-12-30"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-30-canon-word-budget.md"
+      sha256: "DE5B3D5698C97DCF070DF7F10F2E9A58B2B0C8204FE2D944A5199DB6B275FFCD"
+    status: live
+  - id: canon-guards.register-of-checks
+    file: contract/canon-checks.yaml
+    text_sha: "825b427d79f5"
+    first_seen: "2026-12-30"
+    source:
+      kind: proposal
+      ref: "docs/proposals/2026-12-30-canon-word-budget.md"
+      sha256: "DE5B3D5698C97DCF070DF7F10F2E9A58B2B0C8204FE2D944A5199DB6B275FFCD"
     status: live
   - id: routing-policy.observatory
     file: state/fleet.yaml

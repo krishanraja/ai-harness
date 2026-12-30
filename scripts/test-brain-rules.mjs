@@ -226,6 +226,39 @@ t('a canon block clause rewritten in place without a new source fails', () => {
   assert(!problems.some((p) => /canon\.(authority|route) changed/.test(p)), `only the edited clause may fail, got ${problems.join(' | ')}`)
 })
 
+t('the canon block\'s word ceiling and its register of checks each have an entry, and a silent change to either fails', () => {
+  const root = fixture()
+  const budget = '# an invented budget\npolicy: net-zero\ncanon_block_max_words: 120\nfiles:\n  - a.md\n'
+  const register = 'schema_version: 1\nclauses:\n  - clause: Ferries\n    check: none\n'
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  writeFileSync(join(root, 'contract/canon-checks.yaml'), register)
+  const ids = extract(root).contractRules.filter((r) => r.id.startsWith('canon-guards.')).map((r) => r.id)
+  assert(JSON.stringify(ids) === JSON.stringify(['canon-guards.word-ceiling', 'canon-guards.register-of-checks']), `expected both guards, got ${JSON.stringify(ids)}`)
+  const ledger = ledgerFor(root)
+  assert(check(ledger, root).problems.length === 0, 'an unchanged tree must pass')
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget.replace('  - a.md', '  - a.md\n  - b.md'))
+  assert(check(ledger, root).problems.length === 0, 'another line of the budget file is not the ceiling')
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget.replace('120', '150'))
+  matches(check(ledger, root).problems, /canon-guards\.word-ceiling changed but brain\/rules\.yaml/, 'a raised ceiling with no new source must fail')
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  writeFileSync(join(root, 'contract/canon-checks.yaml'), register.replace('check: none', 'check: scripts/timetable.mjs'))
+  matches(check(ledger, root).problems, /canon-guards\.register-of-checks changed but brain\/rules\.yaml/, 'a rewritten row with no new source must fail')
+})
+
+t('a deleted word ceiling or a deleted register fails, so neither guard can vanish and stay live in the ledger', () => {
+  const root = fixture()
+  const budget = '# an invented budget\npolicy: net-zero\ncanon_block_max_words: 120\nfiles:\n  - a.md\n'
+  const register = 'schema_version: 1\nclauses:\n  - clause: Ferries\n    check: none\n'
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  writeFileSync(join(root, 'contract/canon-checks.yaml'), register)
+  const ledger = ledgerFor(root)
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget.replace('canon_block_max_words: 120\n', ''))
+  matches(check(ledger, root).problems, /carries canon-guards\.word-ceiling as live, but no such rule exists/, 'a deleted ceiling line must fail')
+  writeFileSync(join(root, 'contract/context-budget.yaml'), budget)
+  rmSync(join(root, 'contract/canon-checks.yaml'))
+  matches(check(ledger, root).problems, /carries canon-guards\.register-of-checks as live, but no such rule exists/, 'a deleted register must fail')
+})
+
 t('a skill chapter whose body changed fails', () => {
   const root = fixture()
   const ledger = ledgerFor(root)

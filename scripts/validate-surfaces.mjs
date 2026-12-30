@@ -5,7 +5,8 @@
  * It asserts the things that, if they ever stopped being true, would let the
  * canon rot quietly rather than loudly:
  *
- *   - the canon block is short enough to be worth reading on every request
+ *   - the canon block is inside its word ceiling, so a new rule there costs an old one
+ *   - every bold clause of the canon block names the check that holds it, or says none
  *   - the block body still matches the sha256 on its own start marker
  *   - the adapters are what the templates render, not hand edits
  *   - the fleet list here and the docs steward's fleet.json name the same repos
@@ -23,10 +24,12 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseYaml } from './lib/yaml.mjs'
 import { renderBlock, inspect, START } from './render.mjs'
-import { check as checkRuleProvenance, extract as extractRules, CANON_BLOCK } from './brain-rules.mjs'
+import { check as checkRuleProvenance, extract as extractRules, CANON_BLOCK, CANON_CHECKS } from './brain-rules.mjs'
 import { canonSyncProblems, canonExcludedRepos, isCanonSynced } from './lib/fleet.mjs'
 import { isInertKnowledgeLine, sourceEvidenceSeals, policyAt } from './repository-brain.mjs'
 import { loadLedger } from './propose.mjs'
+import { loadBudget, canonBlockWords, ceilingProblems, ceilingOnMain } from './context-budget.mjs'
+import { readRegister, unchecked } from './canon-checks.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const args = process.argv.slice(2)
@@ -46,6 +49,26 @@ const fleet = parseYaml(read('state/fleet.yaml'))
 const paths = parseYaml(read('contract/paths.yaml'))
 
 // block length
+// The limit of 60 lines below never stopped the block growing: it grew
+// sideways, and on 2026-12-30 its 49 lines held 2,727 words. Words are what a
+// session reads, so words are capped too (contract/context-budget.yaml). The
+// line limit stays because the reconciler's diff counts on a short block.
+{
+  const words = canonBlockWords()
+  const ceiling = loadBudget().canon_block_max_words
+  const problems = ceilingProblems({ words, ceiling, ...ceilingOnMain() })
+  for (const p of problems) F(p)
+  if (!problems.length) O(`canon block is ${words} words, inside its ceiling of ${ceiling}`)
+}
+// every rule names its check
+// A clause added to the canon without a row here would be one more rule that
+// nothing holds and nobody listed (contract/canon-checks.yaml).
+{
+  const { rows, problems, stale } = readRegister()
+  for (const p of problems) F(p)
+  if (stale) W(stale)
+  if (!problems.length) O(`${rows.length} canon clauses each name their check or say none (${unchecked(rows).length} say none)`)
+}
 for (const repo of fleet.repos) {
   const block = renderBlock(repo)
   const lines = block.split('\n').length
@@ -178,8 +201,9 @@ if (!existsSync(join(HARNESS, 'brain/rules.yaml'))) {
   const STOP = new Set('a an and are as at be but by for from in into is it its no not of on or that the their this to with without you your never always must may can when where which what how who whom whose do does did done'.split(' '))
   const norm = (t) => [...new Set(String(t).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))]
   // The canon block is the contracts' own summary for every other repository,
-  // so it overlaps them by design and is left out of this check.
-  const rules = extractRules().contractRules.filter((r) => r.file !== CANON_BLOCK).map((r) => ({ id: r.id, file: r.file, toks: new Set(norm(r.text)) }))
+  // so it overlaps them by design and is left out of this check. So is the
+  // register of its checks, which describes each of its clauses in turn.
+  const rules = extractRules().contractRules.filter((r) => r.file !== CANON_BLOCK && r.file !== CANON_CHECKS).map((r) => ({ id: r.id, file: r.file, toks: new Set(norm(r.text)) }))
   const pairs = []
   for (let i = 0; i < rules.length; i++) {
     for (let j = i + 1; j < rules.length; j++) {

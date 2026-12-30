@@ -44,10 +44,10 @@ A pull request merges itself when every check is green, and three must be among 
 - **Bar.** One owner per rule, each rule traceable to a dated ruling, and no net growth in what every session loads. Growth needs a `Growth justified:` line in a commit body ([context budget](../contract/context-budget.yaml); Ruling, Krish, 2026-10-14).
 - **Good.** The [activity receipts amendment](proposals/2026-12-11-activity-receipts-amended.md), 11 December: the panel found the new clause gave a session's work a third home, and the text was narrowed to one fact, one home.
 - **Bad.** The budget itself. Always-on text went from 116,314 characters on 14 October to 174,376 on 24 December. Since 15 October, 76 commits on main grew it and 12 of them carried the line.
-- **Check.** Blocks the merge: `node scripts/render.mjs --check` (every client copy matches its source), `node scripts/test-canon-sync.mjs` and `node scripts/test-brain-rules.mjs`. They miss growth: `node scripts/context-budget.mjs` prints it on each pull request and never fails.
+- **Check.** Blocks the merge: `node scripts/render.mjs --check` (every client copy matches its source), `node scripts/test-canon-sync.mjs`, `node scripts/test-brain-rules.mjs` and `node scripts/validate-surfaces.mjs`. Since 30 December the last one fails when the canon block is longer than its word ceiling (`canon_block_max_words` in the context budget), when that ceiling is raised without Krish's ruling line, and when a bold clause of the block has no row in the [register of checks](../contract/canon-checks.yaml). They miss growth outside the canon block: `node scripts/context-budget.mjs` prints it on each pull request and never fails. The register is one session's reading, and no program can tell whether a check holds what its row says.
 - **Judge.** The panel below, then Krish. Only he changes a ruling.
-- **Last result.** 190,437 characters on 28 December, from the command above. 437 live rules in `brain/rules.yaml`.
-- **Raise it.** Remove before adding: for each new clause, delete or move to a reference at least as many characters. Next, if Krish agrees, make the budget step fail without the line (add `--enforce`). The cost is that a pull request like 64 of those 76 would go red until its author writes a reason.
+- **Last result.** 190,437 characters on 28 December, from the command above. 437 live rules in `brain/rules.yaml`. On 30 December the canon block was 2,727 words, which became its ceiling, and 7 of its 23 bold clauses named no check ([proposal](proposals/2026-12-30-canon-word-budget.md)). The same day the Taste clause took four more rules and stayed at 205 words ([proposal](proposals/2026-12-30-taste-reports-say-what-they-were-about.md)).
+- **Raise it.** Remove before adding: for each new clause, delete or move to a reference at least as many characters. Give one clause that names no check a check, or bring Krish the case for retiring it, and lower the word ceiling with every cut. Next, if Krish agrees, make the budget step fail without the line (add `--enforce`). The cost is that a pull request like 64 of those 76 would go red until its author writes a reason.
 - **Stop when.** A clause restates one already there. Point to the owner instead.
 
 ### Routing and canaries
@@ -143,12 +143,12 @@ A pull request merges itself when every check is green, and three must be among 
 
 ### The North Star count
 
-- **Bar.** A number every week from every source, or a plain "not measured" with the reason. A missing source never counts as zero.
-- **Good.** The current line in [NOW.md](../NOW.md): not measured, and it names the source that is missing.
+- **Bar.** A number every week from every source. When only the conversations on his PC are unread, the line gives the count from what the hub already holds, with that gap beside it, and never writes it as the number. In any other case it is a plain "not measured" with the reason. A missing source never counts as zero.
+- **Good.** The line in [NOW.md](../NOW.md) names the source that is missing. From the first run after 30 December it also gives the count the hub holds.
 - **Bad.** No week since that of 30 November has a reading. The reason `NOW.md` gives is the session miner.
-- **Check.** Blocks the merge: `node scripts/test-north-star.mjs`. It proves the arithmetic and the refusal to guess. It cannot prove that two corrections mean the same thing.
+- **Check.** Blocks the merge: `node scripts/test-north-star.mjs`. It proves the arithmetic and the refusal to guess, and that a count made with his PC unread never fills the number or reads as on pace. It cannot prove that two corrections mean the same thing.
 - **Judge.** Krish: he knows whether he has said it before.
-- **Last result.** 12, week of 30 November. The first honest reading was 18, week of 2 November.
+- **Last result.** 12, week of 30 November. The first honest reading was 18, week of 2 November. On 30 December `node scripts/north-star.mjs` counted 3 for the week of 21 December from what the hub holds: 2 from the taste ledger and 1 from the harness's own records, with the PC's conversations unread since 23 October. That is a floor and not a reading.
 - **Raise it.** The miner, above. Next: four measured weeks in a row, starting before the ladder's first step of 12 on 4 January 2027.
 - **Stop when.** It reads 0 for the target week of 15 February 2027. Then ask Krish for the next goal.
 
