@@ -18,6 +18,15 @@
 schema_version: 1
 policy: net-zero
 hard_cap_chars: 400
+# The shared rules every repository's AGENTS.md carries (the canon block) may
+# never be longer than this many words. It is the count on 2026-12-30, on the
+# block as rendered for a repository with one rules file and the who-Krish
+# paragraph. A change that adds words there cuts as many, and a change that
+# cuts words lowers this number to the new count. scripts/validate-surfaces.mjs
+# fails on every pull request when the block is over it, or when this number
+# is higher than on main without a `Ruling (Krish, YYYY-MM-DD):` line that
+# names the canon word ceiling (docs/proposals/2026-12-30-canon-word-budget.md).
+canon_block_max_words: 2727
 # The Claude adapter imports the two contracts and who-krish-is every session,
 # so they are always-on too, not just the files the adapters are rendered from.
 files:

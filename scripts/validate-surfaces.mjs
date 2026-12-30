@@ -5,7 +5,7 @@
  * It asserts the things that, if they ever stopped being true, would let the
  * canon rot quietly rather than loudly:
  *
- *   - the canon block is short enough to be worth reading on every request
+ *   - the canon block is inside its word ceiling, so a new rule there costs an old one
  *   - the block body still matches the sha256 on its own start marker
  *   - the adapters are what the templates render, not hand edits
  *   - the fleet list here and the docs steward's fleet.json name the same repos
@@ -27,6 +27,7 @@ import { check as checkRuleProvenance, extract as extractRules, CANON_BLOCK } fr
 import { canonSyncProblems, canonExcludedRepos, isCanonSynced } from './lib/fleet.mjs'
 import { isInertKnowledgeLine, sourceEvidenceSeals, policyAt } from './repository-brain.mjs'
 import { loadLedger } from './propose.mjs'
+import { loadBudget, canonBlockWords, ceilingProblems, ceilingOnMain } from './context-budget.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
 const args = process.argv.slice(2)
@@ -46,6 +47,17 @@ const fleet = parseYaml(read('state/fleet.yaml'))
 const paths = parseYaml(read('contract/paths.yaml'))
 
 // block length
+// The limit of 60 lines below never stopped the block growing: it grew
+// sideways, and on 2026-12-30 its 49 lines held 2,727 words. Words are what a
+// session reads, so words are capped too (contract/context-budget.yaml). The
+// line limit stays because the reconciler's diff counts on a short block.
+{
+  const words = canonBlockWords()
+  const ceiling = loadBudget().canon_block_max_words
+  const problems = ceilingProblems({ words, ceiling, ...ceilingOnMain() })
+  for (const p of problems) F(p)
+  if (!problems.length) O(`canon block is ${words} words, inside its ceiling of ${ceiling}`)
+}
 for (const repo of fleet.repos) {
   const block = renderBlock(repo)
   const lines = block.split('\n').length
