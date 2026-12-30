@@ -2068,11 +2068,11 @@ contract_rules:
   - id: routing-policy.observatory
     file: state/fleet.yaml
     text_sha: "2df67f45f712"
-    first_seen: "2026-12-30"
+    first_seen: "2026-12-03"
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-30-observatory-readers.md"
-      sha256: "A5A22FCFB21323A267368D6E82E229B1957BA63B86380BEBB51A29B9B447B852"
+      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
     history:
       - text_sha: "498cca7840bf"
         valid_until: "2026-12-30"
@@ -2106,7 +2106,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-30-observatory-readers.md"
-      sha256: "A5A22FCFB21323A267368D6E82E229B1957BA63B86380BEBB51A29B9B447B852"
+      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
     history:
       - text_sha: "be4d02f2b27e"
         valid_until: "2026-12-30"

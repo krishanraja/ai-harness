@@ -504,10 +504,11 @@ stores:
     first_seen: "2026-12-03"
     holds: >
       Dated, scored calls about AI and Krish's rulings on their outcomes.
-      The records remain internal. For forecast visibility use the 25 December
-      revision in docs/proposals/2026-12-03-ai-observatory.md, Forecast visibility.
+      The raw rows remain internal. For visibility of a forecast see
+      docs/proposals/2026-12-03-ai-observatory.md, Forecast visibility.
       Control Center's migration was applied and read back on 2026-12-03.
-      Supersedes this row's planned wording of 2026-12-03.
+      Supersedes this row's planned wording of 2026-12-03
+      (docs/proposals/2026-12-03-ai-observatory.md, Revisions).
     action: >
       Reference by id; read through Control Center, never copied. Rows
       cannot change after insert; only Krish's tap writes a ruling. Never feeds
