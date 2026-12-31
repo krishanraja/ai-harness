@@ -5,7 +5,51 @@ rolls entries out of `NOW.md`'s "What changed recently" into this file when they
 pass 30 days, and adds a line whenever a document is superseded, banners or
 moved. Nothing here is ever rewritten.
 
+## 2026-12-30
+
+- rolled from NOW.md: The weekly maintenance scripts check installed client integrations, exercise project isolation and bounded failure output, and recover missing managed files without model prompts. Tests cover edit preservation, disable controls, retry timing and notification deduplication. On the North Star: Shared project decisions should survive client updates without repeated corrections.
+
+- rolled from NOW.md: The fleet guide now points sessions to archive discovery, current research, evidence checks and holds. Two routing cases cover cross-story comparisons.
+
+## 2026-12-29
+
+- rolled from NOW.md: An opt-in Antigravity helper isolates structural reads and selected Python checks on Linux. Two real sessions retrieved source locations and kept a failing check's exit code. No general shell permission was granted. On the North Star: Shared project history can carry a decision to the next developer.
+
+- rolled from NOW.md: Restricted Windows sessions can create a temporary directory and then lose access to it. A cold lookup now uses Graphify in memory before staging files under that token. On the North Star: Reliable lookup keeps project history usable across clients.
+
+- rolled from NOW.md: Read-only sessions can query Graphify without writing an index. The sync retains quota holds and bounds client verification. A Linux updater checks for local changes. On the North Star: Shared decisions can prevent repeated corrections. The weekly count remains unmeasured.
+
+- rolled from NOW.md: Reconciliation, measurement checks and the independent monitor can recover from interrupted reads. An exhausted allowance stops further requests within the pass. Blocked deliveries keep the job red and still save evidence. On the North Star: Reliable delivery lets tools learn a correction without asking Krish to give it again.
+
+- rolled from NOW.md: LORIMER recovery checks the approved release and tested sync revision before moving local evidence. It can retry a verified failed Claude submission on request without overwriting the interrupted run. On the North Star: Recovery preserves already measured results and avoids repeating verified successful checks.
+
+- rolled from NOW.md: The client guidance, work profiles and local repository chooser pass the routing replay. Installed client behaviour remains unverified. On the North Star: Checking corrections across clients addresses the goal of asking for a correction once.
+
+- rolled from NOW.md: PC sync stops Claude checks after an explicit weekly quota or credit exhaustion error. It preserves partial observations locally, records a failed client and continues other clients. On the North Star: A blocked account gives no evidence about whether a correction was learned.
+
+- rolled from NOW.md: The weekly job that suggests rules for one repository now remembers the ones Krish turned down. It makes the same suggestion again only when the evidence behind it has doubled, which is the rule its other requests already follow. Pull requests 476 and 477 were closed without merging at his word.
+
+- rolled from NOW.md: The Windows installer passes Claude hook arguments directly to Python. Literal Windows paths survive Git Bash escape handling. The separate Codex hook commands stay unchanged. On the North Star: A reliable session hook lets clients recover past decisions.
+
+- rolled from NOW.md: The daily guide check skips the GitHub review lookup when all reviews are already recorded. The monitor keeps the failed schedule visible and reports recovery only after a later main run delivers a complete report. On the North Star: Reliable delivery keeps accepted corrections available to the tools that need them.
+
+- rolled from NOW.md: The PC sync recognises a completed Codex read under the current user's home alias and distinguishes client failures without publishing raw errors. Live recovery remains unverified. On the North Star: A correctly observed skill read helps distinguish a missed correction from a missed measurement.
+
+- rolled from NOW.md: ContextKit shares local Git checkout notes across three coding clients. Disposable tests pass. PC installation and live hook trust remain unverified. On the North Star: Shared decisions can reduce repeated corrections. No change to the weekly count was measured.
+
+- rolled from NOW.md: The design pilot adds 18 pinned references and carries scoped DESIGN.md approvals through 11 skills. Offline tests passed. Client adoption and design quality remain unmeasured. On the North Star: Reusing a confirmed design decision targets repeated corrections directly.
+
+- rolled from NOW.md: Enabled discovery of requested bids and presentations after the LORIMER catalogue failure. On the North Star: One routing correction should reach all three clients without Krish repeating it.
+
 ## 2026-12-28
+
+- rolled from NOW.md: The release tag step now checks GitHub Actions in its own PowerShell syntax; run 52408818888 had stopped before tag creation, and an offline test parses the step. Proposal Engine and Strategy Decks now share Strategist's validated brief, and a draft with missing terms withheld pricing. Their effect on repeated corrections is unmeasured.
+
+- rolled from NOW.md: Brand libraries: Control Centre, Pulse, Legibility, Heartside, Full Time, mind/make and krishraja.com each have a Google Drive folder `1 Brand kit (permanent)` and a Claude design system, made by the builder in `scripts/brand-kit` and read by outside readers, with their faults fixed. Folder ids and file counts are in docs/history/LOG.md.
+
+- rolled from NOW.md: The session miner reads work sessions only, a script sorts the sessions kept in claude-archive, the weekly transcript deposit splits files over 50 MB zipped, and the register of stores lists the five tables once called retired as live. Compound's clock names `krishanraja/personal-compound-finances` but does not start again: the rented server runs its own copy.
+
+- rolled from NOW.md: A session note may have a title and may give a reason after "holds", kept in the status line; the publisher sends the new check to 13 projects, two trial projects first. The shared docs steward job takes `scheduler_may_start`, off by default, set for ai-observatory only.
 
 - rolled from NOW.md: The release tag step now checks GitHub Actions in its own PowerShell syntax. Run 52408818888 had stopped before tag creation. The offline test parses the step and exercises the guard alone. On the North Star: A working release carries each correction to the next client sync. (2026-12-28)
 
@@ -34,6 +78,8 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: The shared docs steward job takes one new input, `scheduler_may_start`, off by default. Where a caller sets it, a scheduled run that GitHub credits to `github-actions[bot]` may start Claude; no other bot and no other event may. It exists for ai-observatory, whose first real night (28 December 2026) was refused because the bot merger had merged its job file. Krish said yes to it for ai-observatory only. (2026-12-28)
 
 ## 2026-12-27
+
+- rolled from NOW.md: Skill optimiser, tool-router public search, the compose command, the paid-steps rule and internal-auditor's fixer are recorded in docs/history/LOG.md under 2026-12-27; none has a measured effect yet.
 
 - rolled from NOW.md: Pulse by Fractionl now has one brand library and its first Claude design system, both made from its own repository in the look that went live on pulse.fractionl.ai on 27 December 2026. The library is a new Google Drive folder, `1 Brand kit (permanent)` (folder id `154yO2wZioc_LyjT9BjB8VaxNaEkXwRkx`), inside the Fractionl folder, with 90 files: a 15-page brand book, logos, icons, colours, fonts, channel pictures and eight templates to edit. The Claude design system is new, private to Krish and shared with nobody. It has 15 working pieces and a cover, and the pieces that show a reading are built from the site's own code. Every reading shown is the real one Pulse published on 27 December 2026, with its date, and rows made up to show a layout say Example. Circle and fractionl.ai get nothing, because they do not have this look. The older Drive folder `00_Brand-Assets` was not touched. (2026-12-27)
 
@@ -135,6 +181,16 @@ moved. Nothing here is ever rewritten.
 
 ## 2026-12-25
 
+- rolled from NOW.md: `state/goals.yaml`, who-krish-is, `contract/north-star-metric.md` ("When a date passes"), three cases, and the record in `docs/proposals/2026-12-25-his-nineteen-answers.md`.
+
+- rolled from NOW.md: Krish ruled both on 2026-12-24 (docs/proposals/2026-12-25-ikigai-above-every-north-star.md).
+
+- rolled from NOW.md: Krish ruled the direction on 2026-12-25; the new names and the narrower weekly U5 question are a session's reading of it (docs/proposals/2026-12-25-plain-words-about-numbers.md).
+
+- rolled from NOW.md: Krish said on 2026-12-25 that the system must assume he can accomplish anything and bring him only the actions that move the most (docs/proposals/2026-12-25-the-first-rule.md).
+
+- rolled from NOW.md: the fleet had 919 behaviour cases and no way to show that a proposed skill edit is better before it ships.
+
 - rolled from NOW.md: Krish ruled that everything must be easy to understand for anyone with no context. All 35 goal names and their text are now whole, plain sentences, and the rule is in krish-principles and in the paragraph every repository carries.
 
 - rolled from NOW.md: The weekly question about a number that needs a new route now asks Krish for a new plan only, and the target keeps its size (contract/north-star-metric.md; Ruling, Krish, 2026-12-25: "Keep it, new date").
@@ -154,6 +210,8 @@ moved. Nothing here is ever rewritten.
 - rolled from NOW.md: a target that does not match what is counted is still brought to him, as that mismatch and with its reason. The proposal page is docs/proposals/2026-12-25-a-new-plan-never-another-target.md.
 
 ## 2026-12-24
+
+- rolled from NOW.md: the harness validator counts cases skill by skill from a list kept by hand, and `tool-router` was never on it. The release design, capture, repository administration and steward pages also described behaviour the code had left behind.
 
 - rolled from NOW.md: `docs/QUALITY_MANUAL.md` gives each live part of the harness its bar, check, judge and last result, and the README lists every current document. Every pull request now fails when a skill has fewer cases than the quality standard asks for, or when the manual names a command that has moved. A pull request that changes a skill and no case is named in its summary and still passes.
 
