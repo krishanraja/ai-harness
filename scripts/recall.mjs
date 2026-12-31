@@ -10,6 +10,7 @@
  *
  *   node scripts/recall.mjs "may an engine send email without asking"
  *   node scripts/recall.mjs --repo control-center --since 2026-12-01 --class ruling --limit 5 --json "approval"
+ *   node scripts/recall.mjs --also "discount coupon promo" "do codes work at checkout"
  *   node scripts/recall.mjs --score      the hand-labelled test set, and the present detector beside it
  *
  * The guide is docs/harness/recall.md.
@@ -18,10 +19,10 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { CLASSES, NOTE, buildIndex, byOverlap, bySearch, chance, loadDocuments, repoNamed, scoreCases, search } from './lib/recall.mjs'
+import { CLASSES, NOTE, buildIndex, byOverlap, bySearch, chance, loadDocuments, repoNamed, scoreCases, scoreQuestions, search } from './lib/recall.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
-const FLAGS = { '--repo': 'repo', '--since': 'since', '--class': 'klass', '--limit': 'limit' }
+const FLAGS = { '--repo': 'repo', '--since': 'since', '--class': 'klass', '--limit': 'limit', '--also': 'also' }
 
 /** Command-line words as options. A mistake is an error, never a quietly wider search. */
 export function parseArgs(argv) {
@@ -83,6 +84,12 @@ if (isMain) {
       ['Word overlap at 0.5, as the North Star count uses it', scoreCases(docs, cases, byOverlap(0.5))],
       ['Word overlap at 0.35, as the weekly brief uses it', scoreCases(docs, cases, byOverlap(0.35))],
     ]))
+    const questions = readFileSync(join(HARNESS, 'evals/recall-questions.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l))
+    process.stdout.write('\nShare of plain questions that find the ruling that answers them, first 8 results:\n')
+    for (const [name, also] of [['The question alone', false], ['With the other words the asker offers', true]]) {
+      const s = scoreQuestions(docs, questions, { also, until: '2026-12-29' })
+      process.stdout.write(`\n${line(name, s)}\n${Object.entries(s.sets).map(([k, v]) => `  ${line(k, v)}\n`).join('')}`)
+    }
   } else {
     const { query, json, ...filters } = options
     if (filters.repo) {

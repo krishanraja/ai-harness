@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { HIS_WORDS, NOTE, SUMMARY, buildIndex, byOverlap, bySearch, chance, documents, loadDocuments, provenance, repoNamed, scoreCases, search, splitToolTag, terms } from './lib/recall.mjs'
+import { HIS_WORDS, NOTE, SUMMARY, buildIndex, byOverlap, bySearch, chance, documents, loadDocuments, provenance, repoNamed, scoreCases, scoreQuestions, search, splitToolTag, stem, terms } from './lib/recall.mjs'
 import { parseArgs, renderText } from './recall.mjs'
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), '../..')
@@ -63,6 +63,11 @@ test('the record that shares the rarest words comes first', search(index, 'inven
 test('a query that names a tool does not match on the tag', ids('[codex] Saturday') === 'r1')
 const often = buildIndex(documents(['The letter needs a stamp and a second page.', 'The letter came with a letter behind another letter.'].map((quote, i) => row({ id: `k${i}`, class: 'correction', quote }))))
 test('a record that uses the word more often comes first', search(often, 'letter')[0].id === 'k1')
+test('a word is the same word whatever its ending, and a name with a digit stays whole', ['print', 'prints', 'printed', 'printing'].every((w) => stem(w) === 'print') && stem('carries') === stem('carry') && stem('moves') === stem('moving') && stem('n8n') === 'n8n' && stem('press') !== stem('pres') && ids('numbering') === 'c1')
+test('the name of the repository is searched, so a ruling made there is found by it', search(often, 'one').length === 2 && ids('two') === 'c1')
+test('other words the asker offers find a record the question misses', ids('quarterly tax return', { also: 'invented' }) === 'c1')
+const both = buildIndex(documents([row({ id: 'said', class: 'correction', quote: 'A stamp on it.' }), row({ id: 'offered', class: 'correction', quote: 'A ribbon on it.' })]))
+test('an offered word counts for less than one in the question, and never twice', search(both, 'stamp', { also: 'ribbon' }).map((r) => r.id).join() === 'said,offered' && search(both, 'ribbon', { also: 'stamp' })[0].id === 'offered' && search(both, 'stamp', { also: 'stamps' })[0].score === search(both, 'stamp')[0].score)
 test('nothing shared gives nothing', ids('quarterly tax return') === '')
 test('each filter narrows the answer', ids('letter', { klass: 'preference' }) === 'p1' && ids('letter', { since: '2026-12-03' }).split(',').sort().join() === 'c1,p1' && ids('letter', { limit: 1 }).split(',').length === 1)
 test('a repository filter finds a ruling that repository also carries', ids('letter', { repo: 'two' }).split(',').sort().join() === 'c1,r1')
@@ -73,7 +78,7 @@ test('a result carries its date, class, repository, id, label, committer and sou
 test('a result with no link says so, and names the tool that reported it', /an assistant's summary of him; reported by codex\. No source link was recorded\./.test(text))
 test('an empty answer never claims that he said nothing', /does not prove that he never said it/.test(renderText('x', [])))
 
-test('a mistyped option is an error and never a wider search', [['--sinse', '2026-12-01', 'x'], ['--since', 'December', 'x'], ['--class', 'audit', 'x'], ['--limit', '0', 'x'], ['--limit', '2.5', 'x'], ['--repo'], ['--repo', '--json', 'x'], []].every((a) => refuses(() => parseArgs(a))))
+test('a mistyped option is an error and never a wider search', [['--also'], ['--sinse', '2026-12-01', 'x'], ['--since', 'December', 'x'], ['--class', 'audit', 'x'], ['--limit', '0', 'x'], ['--limit', '2.5', 'x'], ['--repo'], ['--repo', '--json', 'x'], []].every((a) => refuses(() => parseArgs(a))))
 const run = (...args) => spawnSync(process.execPath, [join(HARNESS, 'scripts/recall.mjs'), ...args], { cwd: HARNESS, encoding: 'utf8' })
 const asJson = run('--json', '--limit', '3', '--class', 'ruling', 'approval before sending')
 const parsed = JSON.parse(asJson.stdout)
@@ -112,6 +117,14 @@ const real = loadDocuments(HARNESS)
 const score = scoreCases(real, cases, bySearch())
 test('the labelled set is whole: 81 cases on nine themes, each with its own id', cases.length === 81 && Object.keys(score.themes).length === 9 && new Set(cases.map((c) => c.id)).size === 81)
 test(`the search still finds an earlier correction on the theme in at least ${FLOOR} of 81 cases (now ${score.hits})`, score.hits >= FLOOR)
+
+// Plain questions. The first 60 shaped the search and the other 71 only confirmed it. The records stop on
+// 29 December 2026, so the reading moves only when the search does. First reading: 70 of 131 alone, 100 with other words.
+const questions = readFileSync(join(HARNESS, 'evals/recall-questions.jsonl'), 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l))
+const plain = scoreQuestions(real, questions, { also: false, until: '2026-12-29' })
+const helped = scoreQuestions(real, questions, { until: '2026-12-29' })
+test('the question set is whole: 131 questions, each with its own id and other words', questions.length === 131 && new Set(questions.map((q) => q.id)).size === 131 && questions.every((q) => q.question && q.other_words && q.answer))
+test(`a plain question still finds its ruling at least 65 times in 131 alone (now ${plain.hits}) and 95 with other words (now ${helped.hits})`, plain.hits >= 65 && helped.hits >= 95)
 
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)
