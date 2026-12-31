@@ -121,6 +121,37 @@ export const terms = (text) => String(text).toLowerCase().replace(/['\u2019]s\b/
   .filter((w) => w.length > 1 && !STOP.has(w))
   .map((w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w))
 
+/** A word without its ending, so that print, prints, printed and printing are one word. Names with a digit stay whole. */
+export function stem(word) {
+  if (word.length < 4 || /\d/.test(word)) return word
+  let w = word
+  if (w.endsWith('ies') && w.length > 4) w = `${w.slice(0, -3)}y`
+  else if (/(ss|x|ch|sh)es$/.test(w)) w = w.slice(0, -2)
+  else if (w.endsWith('s') && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1)
+  const end = w.endsWith('ing') ? 3 : w.endsWith('ed') && !w.endsWith('eed') ? 2 : 0
+  if (end && w.length - end >= 3 && /[aeiouy]/.test(w.slice(0, -end))) w = w.slice(0, -end).replace(/([bdfgmnprt])\1$/, '$1')
+  if (w.endsWith('ly') && w.length > 5) w = w.slice(0, -2)
+  if (w.endsWith('ation') && w.length > 7) w = w.slice(0, -5)
+  else if (w.endsWith('ment') && w.length > 7) w = w.slice(0, -4)
+  if (w.endsWith('e') && w.length > 3) w = w.slice(0, -1)
+  return w.endsWith('y') && w.length > 3 ? `${w.slice(0, -1)}i` : w
+}
+
+/**
+ * How much a word counts when the asker offers it as another way of saying the
+ * same thing. A question and its answer often share no word at all, and the
+ * session asking knows the other names for what it means. Such a word counts
+ * for less than one in the question, because it is a guess.
+ */
+export const OTHER = 0.7
+
+/** The words asked for, each with what it counts for. The question's own words come first and always count in full. */
+export function askedWords(query, also = '') {
+  const asked = new Map(terms(query).map((w) => [stem(w), 1]))
+  for (const w of terms(also)) if (!asked.has(stem(w))) asked.set(stem(w), OTHER)
+  return asked
+}
+
 // The textbook settings. They were not fitted to anything here.
 const K1 = 1.2
 const B = 0.75
@@ -129,7 +160,8 @@ export function buildIndex(docs) {
   const postings = new Map()
   const lengths = docs.map((d, i) => {
     const freq = new Map()
-    const list = d.terms || (d.terms = terms(d.text))
+    // The repository's name is searched too: a ruling made in the shop's repository seldom names the shop.
+    const list = d.terms || (d.terms = terms(`${d.text} ${d.repo || ''}`).map(stem))
     for (const w of list) freq.set(w, (freq.get(w) || 0) + 1)
     for (const [w, n] of freq) { if (!postings.has(w)) postings.set(w, []); postings.get(w).push([i, n]) }
     return list.length
@@ -138,13 +170,13 @@ export function buildIndex(docs) {
 }
 
 /** The best matches for a question, best first. Filters narrow what may be returned. */
-export function search(index, query, { repo = null, since = null, klass = null, limit = 10 } = {}) {
+export function search(index, query, { repo = null, since = null, klass = null, limit = 10, also = '' } = {}) {
   const { docs, postings, lengths, mean } = index
   const scores = new Map()
-  for (const w of new Set(terms(splitToolTag(query).text))) {
+  for (const [w, counts] of askedWords(splitToolTag(query).text, also)) {
     const hits = postings.get(w) || []
     const idf = Math.log(1 + (docs.length - hits.length + 0.5) / (hits.length + 0.5))
-    for (const [i, n] of hits) scores.set(i, (scores.get(i) || 0) + (idf * n * (K1 + 1)) / (n + K1 * (1 - B + (B * lengths[i]) / mean)))
+    for (const [i, n] of hits) scores.set(i, (scores.get(i) || 0) + (counts * idf * n * (K1 + 1)) / (n + K1 * (1 - B + (B * lengths[i]) / mean)))
   }
   return [...scores]
     .filter(([i]) => (!repo || docs[i].repo === repo || docs[i].also_in.includes(repo)) && (!since || docs[i].dated >= since) && (!klass || docs[i].class === klass))
@@ -176,6 +208,21 @@ export function scoreCases(docs, cases, find) {
   const share = (list) => ({ hits: list.filter((r) => r.hit).length, cases: list.length })
   const themes = Object.fromEntries([...new Set(cases.map((c) => c.theme))].map((t) => [t, share(results.filter((r) => r.theme === t))]))
   return { ...share(results), themes, results }
+}
+
+/**
+ * How often a short question finds the ruling that answers it. The records are
+ * those dated up to `until`, so the reading does not move as the ledger grows.
+ */
+export function scoreQuestions(docs, questions, { also = true, until = '9999', limit = 8 } = {}) {
+  const index = buildIndex(docs.filter((d) => d.dated <= until))
+  const ids = new Set(index.docs.map((d) => d.id))
+  const results = questions.map((q) => {
+    if (!ids.has(q.answer)) throw new Error(`Question ${q.id} expects ${q.answer}, which the search does not hold.`)
+    return { id: q.id, set: q.set, hit: search(index, q.question, { limit, also: also ? q.other_words : '' }).some((r) => r.id === q.answer) }
+  })
+  const share = (list) => ({ hits: list.filter((r) => r.hit).length, cases: list.length })
+  return { ...share(results), sets: Object.fromEntries([...new Set(questions.map((q) => q.set))].map((s) => [s, share(results.filter((r) => r.set === s))])), results }
 }
 
 /**
