@@ -320,6 +320,16 @@ repos:
       Live since 2026-12-03 and on this file's capability registry, but absent from this list, so
       it had no canon block, docs steward or closeout fold. Admitted to the canon sync on the same
       terms as ghostwriter, to keep it current as Krish asked on 2026-12-21. Out of the repository administration publisher until Krish accepts it there by name.
+  - name: ai-agent-eval
+    canon_target: AGENTS.md
+    entry: AGENTS.md
+    rules_files: [AGENTS.md]
+    note: >-
+      Tests whether an AI job did what the person needed. Private and working since December 2026,
+      but absent from this list, so it got no canon sync or docs steward; internal-auditor's
+      scorecards for 2026-W50 to 2026-W53 say so. Listed on the same terms as ai-observatory
+      (docs/proposals/2026-12-30-ai-agent-eval.md). Out of the repository administration publisher
+      until Krish accepts it there by name.
   - name: legibility-worker
     canon_target: AGENTS.md
     entry: AGENTS.md
@@ -554,6 +564,16 @@ registry:
     capability: Tells a venture whether AI assistants cite it first for its buyers' questions, and which pages to win.
     call: POST /api/growth/engines/<slug>/answers with your product's buyer questions; read your standing in your directive's ai_answers.
     when: You need to know how AI assistants answer your buyers, or which cited pages are worth winning.
+  - name: ai-agent-eval
+    scope: in
+    layer: specialist
+    moments: [check]
+    role: The independent check on an AI job. A private repository, krishanraja/ai-agent-eval; it covers two jobs, CTRL Decide and the daily makeyourmindup.ai edition's fact check in content-engine, and the other jobs on its list have no cases yet (source, its README.md, NOW.md and config/job-families.json on branch claude/fleet-examiner, read 2026-12-31).
+    capability: Tests whether an AI job did what the person needed, by running that job's real code on set cases and checking the result independently. It then says whether the evidence supports giving the job more freedom, and missing evidence counts as a no. Only those two can be tested today. It has no verdict on any other AI job.
+    call: Attach the repository and follow its AGENTS.md and docs/RUNBOOK.md. For CTRL Decide run npm ci, then npm run eval, which replays saved answers and spends nothing, then npm run gate for the verdict; for the edition's fact check set EVAL_JOB=content-engine/news-fact-check. A run that pays for new answers needs Krish's yes first. Another AI job needs its contract and set cases written there before it can be tested. It sends its results nowhere yet.
+    when: Before an AI job is given more freedom, or after its prompt or model changes.
+    first_seen: "2026-12-30"
+    source: "docs/proposals/2026-12-30-ai-agent-eval.md; internal-auditor docs/scorecards/2026-W50.md to 2026-W53.md"
   - name: ai-observatory
     scope: in
     layer: specialist

@@ -795,6 +795,30 @@
       ]
     },
     {
+      "name": "ai-agent-eval",
+      "product": "ai-agent-eval (tests whether an AI job did what the person needed)",
+      "docs_roots": [
+        "docs"
+      ],
+      "state_doc": "README.md",
+      "history_dir": "docs/history",
+      "history_log": "docs/history/LOG.md",
+      "truth_files": [
+        "docs/NORTH_STAR.md",
+        "docs/spec/ov-aqs-1.0/agent-quality-outcomes-spec.md"
+      ],
+      "docs_check": "node .github/scripts/check-quality-manual.mjs",
+      "rules_files": [
+        "AGENTS.md"
+      ],
+      "write_allowlist": [
+        "NOW.md",
+        "README.md",
+        "docs/RUNBOOK.md",
+        "docs/history/**/*.md"
+      ]
+    },
+    {
       "name": "legibility-worker",
       "product": "Legibility extraction worker",
       "docs_roots": [

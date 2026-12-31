@@ -82,6 +82,16 @@
       "subject": null
     },
     {
+      "id": "ai-agent-eval",
+      "intent": "agent_check",
+      "names": ["ai agent eval", "agent eval", "agent evaluator", "agent evaluation"],
+      "cues": ["evaluate the agent", "evaluate this agent", "test the agent", "test this agent", "test the ai job", "more autonomy", "agent more freedom", "ai job more freedom", "trust this agent", "trust the agent", "ctrl decide eval", "did the agent do", "agent pass its gate", "agent regression", "after the prompt change", "after the model change"],
+      "avoid": ["travel agent", "estate agent", "agent instructions", "evaluate the offer"],
+      "examples": ["Is this agent ready for more autonomy?", "Did the agent do what the person needed?", "Can we trust the agent to run alone?", "Did CTRL Decide get worse after the prompt change?", "Should this AI job get more freedom?"],
+      "support": [],
+      "subject": null
+    },
+    {
       "id": "ai-observatory",
       "intent": "ai_trends",
       "names": ["ai observatory", "observatory", "ai trends", "ai radar"],

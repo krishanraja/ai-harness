@@ -69,7 +69,8 @@
     "software-qa",
     "ghostwriter",
     "ai-observatory",
-    "legibility-worker"
+    "legibility-worker",
+    "ai-agent-eval"
   ],
   "renamed": {
     "krish-raja": {
@@ -134,6 +135,15 @@
       "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
       "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block until that first sync",
       "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
+    },
+    "ai-agent-eval": {
+      "actor": "Claude",
+      "date": "2026-12-30",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "A Claude session, after internal-auditor's scorecards for 2026-W50 to 2026-W53 asked for the registry row. Krish has not been asked about this publisher, and no words of his about it are on record here.",
+      "source": "docs/proposals/2026-12-30-ai-agent-eval.md",
+      "retrieved": "2026-12-30: krishanraja/ai-agent-eval read at e4fdc1a"
     }
   },
   "families": [

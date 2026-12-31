@@ -2125,13 +2125,19 @@ contract_rules:
     status: live
   - id: routing-policy.profiles
     file: state/context-routes.json
-    text_sha: "0bd26248321f"
+    text_sha: "af07afe47b09"
     first_seen: "2026-12-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-30-observatory-readers.md"
-      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
+      ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
+      sha256: "62D6FCA9D2B138F673E262FF448320CF2493363D39E60E4D98D00D4C6CCAD397"
     history:
+      - text_sha: "0bd26248321f"
+        valid_until: "2026-12-30"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-30-observatory-readers.md"
+          sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
       - text_sha: "be4d02f2b27e"
         valid_until: "2026-12-30"
         source:
