@@ -11,8 +11,9 @@
     "klass": "freshness",
     "subject": "video-engine",
     "first_seen": "2026-09-29",
-    "open": true,
-    "reopened": "2026-12-15"
+    "open": false,
+    "reopened": "2026-12-15",
+    "closed_at": "2026-12-31"
   },
   "freshness:krish-design": {
     "klass": "freshness",
@@ -338,7 +339,8 @@
     "klass": "freshness",
     "subject": "ctrl-compile",
     "first_seen": "2026-11-04",
-    "open": true
+    "open": false,
+    "closed_at": "2026-12-31"
   },
   "freshness:ctrl-build": {
     "klass": "freshness",
