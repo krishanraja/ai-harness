@@ -569,7 +569,7 @@ registry:
     layer: specialist
     moments: [check]
     role: The independent check on an AI job. A private repository, krishanraja/ai-agent-eval; its README.md names the jobs it can test today, and no other job on its list has cases yet (source, its README.md, NOW.md and config/job-families.json, read 2026-12-31).
-    capability: Tests whether an AI job did what the person needed, by running that job's real code on set cases and checking the result independently. It then says whether the evidence supports giving the job more freedom, and missing evidence counts as a no. It can test only the jobs its README.md names, and has no verdict on any other AI job. It judges a job's answers and never reviews a change; ctrl-check still owns the review of a CTRL change.
+    capability: Tests whether an AI job did what the person needed, by running that job's real code on set cases and checking the result independently. It then says whether the evidence supports giving the job more freedom, and missing evidence counts as a no. It can test only the jobs its README.md names, and has no verdict on any other AI job. It judges a job's answers, not a change to its code.
     call: Attach the repository and follow its AGENTS.md, which names the jobs it can test and the command for each. It replays saved answers and spends nothing; a run that pays for new answers needs Krish's yes first. Another AI job needs its contract and set cases written there before it can be tested. Give the verdict and what it found to whoever asked, because it sends its results nowhere by itself yet.
     when: Before an AI job is given more freedom, or after its prompt or model changes.
     first_seen: "2026-12-30"
