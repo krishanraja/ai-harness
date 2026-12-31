@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:49:17.767Z",
+  "generated_at": "2026-12-31T10:10:20.876Z",
   "approval": "brain-repository-administration-v1",
   "results": [
     {
       "repository": "content-engine",
-      "base": "a02f45b5acf35a66caea60ddb71010e1d3c50764",
+      "base": "930ff6dabead38ce824f6f9503e7b13c4e3f1631",
       "brain_revision": "848375e34d49",
-      "before": 540695,
-      "after": 540695,
+      "before": 540811,
+      "after": 540811,
       "files": [],
       "skipped": [],
-      "source_seal": "180871b1c747567824a1a2753da010c930ce2d0069c401254ae0c7e989b65607",
+      "source_seal": "b6e393c83ceb0606ffe09c757977fd143cdc2a82ecb5b1101e8253c0cf8e6e19",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -52,13 +52,13 @@
     },
     {
       "repository": "ai-harness",
-      "base": "1373ebfdfb3f2d92550c3d49c51c78d3415ec10e",
+      "base": "7592d9507c872c4d9b4684fd6cf6d02a7b62bfe1",
       "brain_revision": "155b79828fb7",
-      "before": 35455,
-      "after": 35455,
+      "before": 35924,
+      "after": 35924,
       "files": [],
       "skipped": [],
-      "source_seal": "f8c0d34228ea767da17996f13a060f1299049ecc2a94ed62ca98d2b19d2b61fd",
+      "source_seal": "6a66b25a322a78de96ac2a694d0e73bc3a556e54a29408a89810f8197ec399a7",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
@@ -70,13 +70,13 @@
     },
     {
       "repository": "control-center",
-      "base": "a47066f442828809800b3df28edcd00fc18c6bf8",
+      "base": "3443a4acd5ca49b40101539f5287cc9c79ba4f63",
       "brain_revision": "ba41f521a760",
-      "before": 222922,
-      "after": 222922,
+      "before": 223678,
+      "after": 223678,
       "files": [],
       "skipped": [],
-      "source_seal": "81cc2043773b2cec407812007c03a1d4af9ed8438e6522007c5be3e71c2a969d",
+      "source_seal": "e0ad6bd8bbab5d6e482845716652291f464fac5ffef4658e1a41417f079fe8ce",
       "source_check": "current-source-paths-hashes-and-named-commands",
       "accepted_ids": [
         "administration.preserve-intent",
