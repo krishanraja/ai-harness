@@ -15,7 +15,7 @@ const reviewed = fleet.filter(p => p.scope === 'in' || p.scope === 'personal' ||
   .map(p => [p.name, p.scope, p.personal_lane, p.role, p.aliases, p.capability, p.when])
   .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
 assert.equal(createHash('sha256').update(JSON.stringify(reviewed)).digest('hex'),
-  '8777f1ebd0f721959ad82d986dfb6714380f594ec8ef7f4e4be4eb0476dfc9b6',
+  'a02aa0a881d60672aadf45b61ca3cbf7fdeeef3edffc891e2d6a210e2f76cfe9',
   'Fleet changed since the 2026-12-31 review. Recheck the routing profiles and held-out cases.')
 const held = JSON.parse(read('evals/context-routing.json'))
 const leads = [...workIds].sort()

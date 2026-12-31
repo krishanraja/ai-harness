@@ -14,7 +14,7 @@ The part of the [North Star](../NORTH_STAR.md) this serves is corrections Krish 
 
 It tests whether an AI job did what the person needed, by running that job's real code on set cases and checking the result independently. Call it before an AI job is given more freedom, or after its prompt or model changes.
 
-Its README names the jobs it can test today, and the registry row points there rather than keeping a copy. On 31 December 2026 main tests CTRL Decide only. The other jobs on its list have no contract, cases or run on main yet. It sends its results nowhere yet. A run that pays for new answers needs his yes.
+Its README names the jobs it can test today, and the registry row points there rather than keeping a copy. At e4fdc1a, main as read on 30 December 2026, it tests CTRL Decide only. The other jobs on its list have no contract, cases or run on main yet. It sends its results nowhere yet. A run that pays for new answers needs his yes.
 
 Read at krishanraja/ai-agent-eval@e4fdc1a: `AGENTS.md`, `README.md`, `NOW.md`, `config/job-families.json` and `docs/RUNBOOK.md`.
 

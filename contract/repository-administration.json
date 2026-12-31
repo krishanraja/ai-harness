@@ -142,8 +142,8 @@
       "extends": "plan:brain-repository-administration-v1",
       "change": "Excluded from this publisher until Krish accepts it by name.",
       "asked_by": "Krish on 2026-12-30 agreed to a plan whose first steps included registering ai-agent-eval, after internal-auditor's scorecards for 2026-W50 to 2026-W53 had asked for the registry row. He was not asked about this publisher.",
-      "source": "docs/proposals/2026-12-30-ai-agent-eval.md",
-      "retrieved": "2026-12-30: krishanraja/ai-agent-eval read at e4fdc1a"
+      "source": "docs/proposals/2026-12-30-ai-agent-eval.md; the row is in state/fleet.yaml, its question routing in state/context-routes.json with held-out cases in evals/context-routing.json, checked by scripts/test-context-routing.mjs",
+      "retrieved": "2026-12-30: krishanraja/ai-agent-eval main read at e4fdc1a"
     }
   },
   "families": [
