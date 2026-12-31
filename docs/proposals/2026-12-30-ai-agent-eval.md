@@ -1,6 +1,6 @@
 # Put ai-agent-eval on the fleet lists
 
-Status: proposed on 30 December 2026 by a Claude session. The same day Krish agreed to a plan that named registering this repository among its first steps. No separate ruling line was written, so merging this change is his to decide. Merging it lets the canon sync open a pull request in ai-agent-eval and lets the docs steward read it.
+Status: proposed on 30 December 2026 by a Claude session. The same day Krish asked for a plan to be carried out that named registering this repository among its first steps. It already existed, so this makes no new agent. No separate ruling line was written, so merging this change is his to decide. Merging it lets the canon sync open a pull request in ai-agent-eval and lets the docs steward read it.
 
 ## Why
 
@@ -25,6 +25,7 @@ Read at krishanraja/ai-agent-eval@e4fdc1a: `AGENTS.md`, `README.md`, `NOW.md`, `
 | `state/fleet.yaml` | A canon sync row and a capability row |
 | `docs/steward/fleet.json` | A docs steward entry. The steward may write `NOW.md`, `README.md`, `docs/RUNBOOK.md` and `docs/history` only, because that repository checks the files of its written standard byte for byte. Its docs check is `node .github/scripts/check-quality-manual.mjs` |
 | `contract/repository-administration.json` | Excluded from the repository administration publisher until Krish accepts it by name |
+| `contract/skill-routing-contract.md` | One clause beside `ctrl-check`: this repository tests an AI job's answers and never reviews a change, and neither one's pass stands in for the other's |
 | `state/context-routes.json`, `evals/context-routing.json`, `scripts/test-context-routing.mjs` | Every working repository on the list needs a routing profile and its own test questions. This adds them and records the reviews of 30 and 31 December |
 | `brain/rules.yaml` | The source of the changed routing profiles |
 | `skills/krish-principles/references/capabilities.md` | Generated again from the list |

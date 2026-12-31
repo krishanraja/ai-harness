@@ -1341,11 +1341,18 @@ contract_rules:
     status: live
   - id: collision-rules.code-reviewer-ctrl-check
     file: contract/skill-routing-contract.md
-    text_sha: "893e4462630c"
+    text_sha: "95986f3d8b78"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
+      sha256: "934B269225DEB7BA72FB4B7B859E95AB27CC414434423C272220DAEF883E34F9"
+    history:
+      - text_sha: "893e4462630c"
+        valid_until: "2026-12-31"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: collision-rules.build-apps-with-krish
     file: contract/skill-routing-contract.md
@@ -2130,7 +2137,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
-      sha256: "8C8183B073C7DBD350A81C93FE682CC75C73833A48BB24A8CDB602C7C1D455A5"
+      sha256: "934B269225DEB7BA72FB4B7B859E95AB27CC414434423C272220DAEF883E34F9"
     history:
       - text_sha: "0bd26248321f"
         valid_until: "2026-12-30"
