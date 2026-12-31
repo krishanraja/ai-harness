@@ -69,7 +69,8 @@
     "software-qa",
     "ghostwriter",
     "ai-observatory",
-    "legibility-worker"
+    "legibility-worker",
+    "ai-agent-eval"
   ],
   "renamed": {
     "krish-raja": {
@@ -134,6 +135,15 @@
       "asked_by": "Krish on 2026-12-23 answered \"Yes\" when asked to approve \"accepting `legibility-worker` into the shared rules and documentation updates\". He was not asked about this publisher.",
       "source": "Ruling (Krish, 2026-12-23): legibility-worker joins the shared rules and documentation updates, krishanraja/ai-harness#418; docs/proposals/2026-11-24-registry-and-neighbours.md; krishanraja/legibility-worker@6e63312 AGENTS.md, which carries no canon block until that first sync",
       "retrieved": "2026-12-23: krishanraja/legibility-worker main read at 6e63312"
+    },
+    "ai-agent-eval": {
+      "actor": "Claude",
+      "date": "2026-12-30",
+      "extends": "plan:brain-repository-administration-v1",
+      "change": "Excluded from this publisher until Krish accepts it by name.",
+      "asked_by": "Krish asked on 2026-12-30 for a plan to be carried out whose first steps included registering ai-agent-eval, after internal-auditor's scorecards for 2026-W50 to 2026-W53 had asked for the registry row. The repository already existed; no new agent is made here. The plan did not name this publisher, so the repository stays out of it.",
+      "source": "docs/proposals/2026-12-30-ai-agent-eval.md; the row is in state/fleet.yaml, its question routing in state/context-routes.json with held-out cases in evals/context-routing.json, checked by scripts/test-context-routing.mjs",
+      "retrieved": "2026-12-30: krishanraja/ai-agent-eval main read at e4fdc1a"
     }
   },
   "families": [

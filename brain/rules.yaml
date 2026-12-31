@@ -1341,11 +1341,18 @@ contract_rules:
     status: live
   - id: collision-rules.code-reviewer-ctrl-check
     file: contract/skill-routing-contract.md
-    text_sha: "893e4462630c"
+    text_sha: "95986f3d8b78"
     first_seen: "2026-09-07"
     source:
-      kind: founding
-      ref: "a3d2f3706a87"
+      kind: proposal
+      ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
+      sha256: "934B269225DEB7BA72FB4B7B859E95AB27CC414434423C272220DAEF883E34F9"
+    history:
+      - text_sha: "893e4462630c"
+        valid_until: "2026-12-31"
+        source:
+          kind: founding
+          ref: "a3d2f3706a87"
     status: live
   - id: collision-rules.build-apps-with-krish
     file: contract/skill-routing-contract.md
@@ -2125,13 +2132,19 @@ contract_rules:
     status: live
   - id: routing-policy.profiles
     file: state/context-routes.json
-    text_sha: "0bd26248321f"
+    text_sha: "af07afe47b09"
     first_seen: "2026-12-29"
     source:
       kind: proposal
-      ref: "docs/proposals/2026-12-30-observatory-readers.md"
-      sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
+      ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
+      sha256: "934B269225DEB7BA72FB4B7B859E95AB27CC414434423C272220DAEF883E34F9"
     history:
+      - text_sha: "0bd26248321f"
+        valid_until: "2026-12-31"
+        source:
+          kind: proposal
+          ref: "docs/proposals/2026-12-30-observatory-readers.md"
+          sha256: "1720D06B3E4229FCC6279778A83F0928CB5E8EF5B240CA188DCCCAE56FF5E041"
       - text_sha: "be4d02f2b27e"
         valid_until: "2026-12-30"
         source:
