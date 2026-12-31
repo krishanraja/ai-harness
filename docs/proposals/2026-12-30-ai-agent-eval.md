@@ -1,10 +1,12 @@
 # Put ai-agent-eval on the fleet lists
 
-Status: proposed on 30 December 2026 by a Claude session. No ruling by Krish admitting this repository by name was found, so merging this change is his to decide. Merging it lets the canon sync open a pull request in ai-agent-eval and lets the docs steward read it.
+Status: proposed on 30 December 2026 by a Claude session. The same day Krish agreed to a plan that named registering this repository among its first steps. No separate ruling line was written, so merging this change is his to decide. Merging it lets the canon sync open a pull request in ai-agent-eval and lets the docs steward read it.
 
 ## Why
 
 ai-agent-eval is private and has run since December 2026, but it has no row in `state/fleet.yaml`. So it gets no canon sync and no docs steward, and no session is told it exists. internal-auditor's scorecards for 2026-W50 to 2026-W53 each asked for the row (krishanraja/internal-auditor, `docs/scorecards/`).
+
+It stands closest to the check that goes before anyone sees the work. `software-qa` checks screens and code, and `ctrl-check` reviews one CTRL change; this one checks whether an AI job's answers did what the person needed.
 
 The part of the [North Star](../NORTH_STAR.md) this serves is corrections Krish has to give twice. A session that does not know the tester exists can widen what an AI job may do with nothing checked, and he has to say so again.
 
@@ -12,9 +14,9 @@ The part of the [North Star](../NORTH_STAR.md) this serves is corrections Krish 
 
 It tests whether an AI job did what the person needed, by running that job's real code on set cases and checking the result independently. Call it before an AI job is given more freedom, or after its prompt or model changes.
 
-On 31 December 2026 its branch `claude/fleet-examiner` tests two jobs, CTRL Decide and the fact check of the daily makeyourmindup.ai edition in content-engine. Before that branch merges, main tests CTRL Decide only. The other jobs on its list have no contract, cases or run yet. It sends its results nowhere yet. A run that pays for new answers needs his yes.
+Its README names the jobs it can test today, and the registry row points there rather than keeping a copy. On 31 December 2026 main tests CTRL Decide only. The other jobs on its list have no contract, cases or run on main yet. It sends its results nowhere yet. A run that pays for new answers needs his yes.
 
-Read at krishanraja/ai-agent-eval@e4fdc1a and on that branch: `AGENTS.md`, `README.md`, `NOW.md`, `config/job-families.json` and `docs/RUNBOOK.md`.
+Read at krishanraja/ai-agent-eval@e4fdc1a: `AGENTS.md`, `README.md`, `NOW.md`, `config/job-families.json` and `docs/RUNBOOK.md`.
 
 ## What changes
 

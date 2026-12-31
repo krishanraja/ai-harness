@@ -141,7 +141,7 @@
       "date": "2026-12-30",
       "extends": "plan:brain-repository-administration-v1",
       "change": "Excluded from this publisher until Krish accepts it by name.",
-      "asked_by": "A Claude session, after internal-auditor's scorecards for 2026-W50 to 2026-W53 asked for the registry row. Krish has not been asked about this publisher, and no words of his about it are on record here.",
+      "asked_by": "Krish on 2026-12-30 agreed to a plan whose first steps included registering ai-agent-eval, after internal-auditor's scorecards for 2026-W50 to 2026-W53 had asked for the registry row. He was not asked about this publisher.",
       "source": "docs/proposals/2026-12-30-ai-agent-eval.md",
       "retrieved": "2026-12-30: krishanraja/ai-agent-eval read at e4fdc1a"
     }

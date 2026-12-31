@@ -2130,7 +2130,7 @@ contract_rules:
     source:
       kind: proposal
       ref: "docs/proposals/2026-12-30-ai-agent-eval.md"
-      sha256: "62D6FCA9D2B138F673E262FF448320CF2493363D39E60E4D98D00D4C6CCAD397"
+      sha256: "5E15F8A1B768FB5726B79D66E421C107E6265423CFF96C45CF27CCB00E24E749"
     history:
       - text_sha: "0bd26248321f"
         valid_until: "2026-12-30"
