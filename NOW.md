@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/ai-harness
 product: The harness
-as_of: 2026-12-30
+as_of: 2026-12-31
 head: 42c96e67
 lifecycle: live
 production_url: none
@@ -21,10 +21,11 @@ The harness is Krish's canonical cross-client AI operating layer, published in a
 
 This repository is not sold and carries no product name of its own; it is the infrastructure every other Mindmake surface runs on. It is the evidence behind the sales claim the rest of the fleet makes to a buyer: that AI agents can carry consistent judgment, bounded authority and verified execution across tools and sessions, not just inside one chat window. The harness proves that claim on Krish's own agents first, including its own governance of itself (it was added to the fleet the docs steward maintains on 2026-09-08 specifically so the canon repository is not exempt from the discipline it imposes on every other repo).
 
-## Where it is right now (as of 2026-12-30)
+## Where it is right now (as of 2026-12-31)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-30","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"not measured: AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources"} --> **North Star number: not measured, U4.** Corrections Krish had to give twice in a week, across the fleet: not measured for the week of 2026-12-21 (AI-conversation corrections unread: the session miner last processed 2026-10-23; local session miner did not confirm both sources; 2 from the taste ledger, 1 from the harness's own corrections seen so far), checked 2026-12-30. Measuring it is the first job.
 
+- the search over what Krish has ruled now matches a word whatever its ending, searches the repository name, and takes other words from the asker (`--also`). On 131 new plain questions it finds the right ruling for 100, up from 64. The 81 older cases read 63, or 69 with other words, short of the aim of 73. Control Center carries the same ranking. (2026-12-31)
 - The shared rules that every repository carries now have a ceiling of 2,727 words. A pull request cannot pass it, and cannot raise it without a ruling line from Krish. A register names the check behind each of their 23 clauses, or says none: 7 have none, and no check holds a whole clause. The ceiling and the register each have an entry in the rule list, so neither changes without a recorded source. The Taste clause now tells a session to say what his words were about, what he saw and who it was for, never to file a bare yes or an AI's text as his words, and that an instruction he types holds the same day. It is the same length as before, and it describes changes in Control Center, taste-engine and content-engine that were in review the same day. The weekly count of corrections given twice now gives the repeats the hub already holds, with the date his PC's conversations were last read beside them. The number itself stays not measured until those conversations are read. (2026-12-30)
 - The weekly maintenance scripts check installed client integrations, exercise project isolation and bounded failure output, and recover missing managed files without model prompts. Tests cover edit preservation, disable controls, retry timing and notification deduplication. On the North Star: Shared project decisions should survive client updates without repeated corrections. (2026-12-30)
 - The fleet guide now points sessions to archive discovery, current research, evidence checks and holds. Two routing cases cover cross-story comparisons. (2026-12-30)
@@ -72,13 +73,13 @@ This repository is not sold and carries no product name of its own; it is the in
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Read the first North Star line the intake job writes in NOW.md after this merges, and check that it gives the count with its coverage and leaves the number unmeasured.
+- Next (2026-12-31): see whether sessions offer other words when they look something up through Control Center.
 - Unproven until a canon proposal issue opens: that the reconciler closes it by itself. The proof is the log line `proposal settled and closed`. Issue 282 is no proof, because GitHub closed it from a word in the description of #417.
 - Waiting on Krish: confirm or change the ruling line at the end of `docs/harness/VPS-ROLE-2026-10-03.md`. The old server is gone and its jobs moved on 2026-11-14 (`state/vps/MIGRATION-2026-11-14.md`), so only the wording is open (still open on 2026-12-23; the file last changed 2026-11-14).
 - Waiting on Krish (I-08, open since 2026-11-14): whether the krish and jonny voices keep their pin on krish-raja's retired names (still open on 2026-12-23).
 - Waiting on Krish: admit or drop two candidate skills, `tool-economics` (`docs/proposals/2026-10-19-tool-economics.md`) and `consumer-app-outcomes` (`docs/proposals/2026-09-25-consumer-app-outcomes.md`); both still undecided on 2026-12-23.
 - Waiting on Krish, not rechecked on 2026-12-21 because this session cannot read secrets: `CLAUDE_CODE_OAUTH_TOKEN` in Heartside, Legibility and ai-observatory, for the nightly steward; the manual cloud uploads; and closing the credential exposure lifecycle (`state/credential-exposure-2026-09-12.md`).
-- North Star check (2026-12-30): holds.
+- North Star check (2026-12-31): holds.
 
 ## Read next
 
