@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01T05:49:07.203Z",
-  "measurement_verification_at": "2027-01-01T05:49:07.054Z",
+  "generated_at": "2027-01-02T02:40:38.813Z",
+  "measurement_verification_at": "2027-01-02T02:40:38.641Z",
   "sources": {
     "github": {
       "status": "available",
@@ -21,7 +21,7 @@
       "status": "configured-unverified"
     }
   },
-  "unknown_repository_observations": 624,
+  "unknown_repository_observations": 625,
   "repositories": [
     {
       "repository": "AEO-Engine",
@@ -65,7 +65,7 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "155b79828fb7",
-      "source_base": "b6a68bc787efe92745e532697042a129567b2727",
+      "source_base": "e45b060d300c08fd81c2743dfa3eee97b5aa80c6",
       "bootstrap_before": 35931,
       "bootstrap_after": 35931,
       "observed_use": {
@@ -98,9 +98,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "848375e34d49",
-      "source_base": "a74b3da92a6e920bcd9440f34c509d212597b849",
-      "bootstrap_before": 544688,
-      "bootstrap_after": 544688,
+      "source_base": "a0681f24547130d6553ea5e28c254ca64c840b5e",
+      "bootstrap_before": 543878,
+      "bootstrap_after": 543878,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -197,9 +197,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "ba41f521a760",
-      "source_base": "3e6ce01259c447049aa2a149be52055e1f921c1d",
-      "bootstrap_before": 223719,
-      "bootstrap_after": 223719,
+      "source_base": "a2ad0b1b1aaa3b58f03868aef28438de5f4e3db1",
+      "bootstrap_before": 221928,
+      "bootstrap_after": 221928,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -263,7 +263,7 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "c3389b60c708",
-      "source_base": "034c531d031b7f004636a61e8124862ad08cc7ac",
+      "source_base": "eb012f7d06f521872cd359ba59e42f1eb6ac18d7",
       "bootstrap_before": 34787,
       "bootstrap_after": 34787,
       "observed_use": {
@@ -296,9 +296,9 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "cd43facd0779",
-      "source_base": "da7516ae7798939633795762b7d019e34e0c79e8",
-      "bootstrap_before": 43795,
-      "bootstrap_after": 43795,
+      "source_base": "1b67ac0e7f4154b240b61ef09a521c2c08a97fa6",
+      "bootstrap_before": 43865,
+      "bootstrap_after": 43865,
       "observed_use": {
         "loaded": 0,
         "application_checks": 0,
@@ -494,7 +494,7 @@
       "unknown_coverage": true,
       "delivery": "current",
       "brain_revision": "b059141972f8",
-      "source_base": "9ba03dc1e146bab71ed86f17e5cd72067a4b8f7d",
+      "source_base": "ccab2c30d67df1d75dae5934a755e6b95115b429",
       "bootstrap_before": 36213,
       "bootstrap_after": 36213,
       "observed_use": {
