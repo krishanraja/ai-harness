@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/ai-harness
 product: The harness
-as_of: 2027-01-01
-head: c6f641cf
+as_of: 2027-01-02
+head: e8fac40b
 lifecycle: live
 production_url: none
 state_doc: state/skill-registry.yaml
@@ -21,7 +21,7 @@ The harness is Krish's canonical cross-client AI operating layer, published in a
 
 This repository is not sold and carries no product name of its own; it is the infrastructure every other Mindmake surface runs on. It is the evidence behind the sales claim the rest of the fleet makes to a buyer: that AI agents can carry consistent judgment, bounded authority and verified execution across tools and sessions, not just inside one chat window. The harness proves that claim on Krish's own agents first, including its own governance of itself (it was added to the fleet the docs steward maintains on 2026-09-08 specifically so the canon repository is not exempt from the discipline it imposes on every other repo).
 
-## Where it is right now (as of 2027-01-01)
+## Where it is right now (as of 2027-01-02)
 
 <!-- north-star-state {"week_of":"2026-12-21","week_target":12,"current":null,"current_as_of":"2026-12-31","current_source":"state/observations: taste ledger repeats + harness correction clusters","urgency":4,"urgency_reason":"partly measured: PC conversations unread since 2026-10-23","counted":3,"coverage":"PC conversations unread since 2026-10-23"} --> **North Star number: partly measured, U4.** Corrections Krish had to give twice in a week, across the fleet: 3 counted so far for the week of 2026-12-21, from what the hub already holds (2 from the taste ledger, 1 from the harness's own corrections and stated preferences). PC conversations unread since 2026-10-23, so the true count may be higher and this is not yet the number. Checked 2026-12-31. Reading those conversations is the first job.
 
