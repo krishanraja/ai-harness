@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "surface_id": "claude-code-user",
+  "target": "C:\\Users\\krish\\.claude\\skills",
+  "release_id": "v2026.12.31.1",
+  "source_commit": "7d566d85c40cc88561659d2dccdfba442b2a6c9d",
+  "manifest_sha256": "1A8F2984A5123CEEB4AE391F1128D2DF0974295F3963537F2A2FE7FA09FBCBDC",
+  "artifact_hash_algorithm": "sha256-path-nul-file-sha256-ordinal-v1",
+  "deployed_at_utc": "2027-01-02T07:31:54.1764710Z",
+  "backup_directory": "C:\\Users\\krish\\.claude\\skills.harness-backups\\claude-code-user\\v2026.12.31.1-20270102T073148Z-63459159",
+  "result": "installed-and-hash-verified",
+  "skills": [
+    {
+      "name": "ad-copywriter",
+      "action": "exact",
+      "installed_sha256": "31E3B469BB75290EE4DEA8F7865F3263677528C7B68F8F269BCE9B8785C06452",
+      "package_sha256": "360782B2A4E1327BD8988B94008BED424D3ABE83800F035DD6DDD0622B160DE9"
+    },
+    {
+      "name": "apify",
+      "action": "exact",
+      "installed_sha256": "1A8B17C8E21E142DF49A5B54DC0A63795BD2807A326BC950C4DB4B7E9372EE10",
+      "package_sha256": "D5DA1B7FA5193B763D48FF724C0FF9BC7D36E55000576B00741A034A40C0775E"
+    },
+    {
+      "name": "apple-design",
+      "action": "exact",
+      "installed_sha256": "70DB06CC4A369A175F8E65BD71B3C5B77AD946D8BAA0EA1D2AC7BA8B9F83AB27",
+      "package_sha256": "86C5D4D8BAD9EA0BFD600F5AA3DE3585959377B2501D14B8E5BA5703AAB1E44C"
+    },
+    {
+      "name": "build-apps-with-krish",
+      "action": "exact",
+      "installed_sha256": "D189F286D12C62103523CB2936D361F52AEC7F425A4190E9FD1A01D1BFC3EFC4",
+      "package_sha256": "15F4E1A113AD079B24EA29726F0352A6FA598ECF3385B04822A22D3E680ED1E8"
+    },
+    {
+      "name": "content-corpus",
+      "action": "exact",
+      "installed_sha256": "05428771CB18B63D668B221DFEE9677F8DF70E52F4878C9392DE763EA59AEB59",
+      "package_sha256": "1A442BCB0BB53BDE61F9E33AAF234246611928B54BAF5CDDF0FEF4A100EF82E7"
+    },
+    {
+      "name": "council",
+      "action": "exact",
+      "installed_sha256": "2A40FDFCD199F8A8C2558944D7E486D9297E905B31FE8EDB6DC27A223E0DAC4E",
+      "package_sha256": "84C5D362FC59088C88C654873663391A5E9C84FDB14796BFB7FC49D1FB629AE4"
+    },
+    {
+      "name": "ctrl-build",
+      "action": "exact",
+      "installed_sha256": "CA30AA0875F127D6891B7D8C372D24B0536B1CD11B7500514B9EB1AD24B4D992",
+      "package_sha256": "8C137E3942E00A6AA12AECD109B6AC6D39BC77165EB7D753384AE71CFAF1773D"
+    },
+    {
+      "name": "ctrl-capture",
+      "action": "exact",
+      "installed_sha256": "1D39682E4F453CE52FE36B65EC6495F3940E6A29553A52FADBD6A18AC0BA750D",
+      "package_sha256": "E9D088852DC19F11C8B8676B1A20ED1AA7FB9CD7F75CB86C9691EA6B2F72B65B"
+    },
+    {
+      "name": "ctrl-check",
+      "action": "exact",
+      "installed_sha256": "A2770FCD899EA9EADF61C2816DD09AE8E018F24677D1BF3D0A3501C9FA311938",
+      "package_sha256": "F2329CC8E70FFE0169A55E0EEA45483D5182FA7E0201D0DA3EAF15A2CF709227"
+    },
+    {
+      "name": "ctrl-compile",
+      "action": "exact",
+      "installed_sha256": "12D13826DA0FA172AC78C55FEDD9DD895B165F41F762BF040E2911EEF1380FBE",
+      "package_sha256": "0F027A101743C3319505659913B3BFB86A242237BD0CB307A7D1956ACB473D67"
+    },
+    {
+      "name": "ctrl-intake",
+      "action": "exact",
+      "installed_sha256": "E48C4CE9A3C412E90E383077A1751EBC7F2AD72545658FD9C3A706A51711A2CB",
+      "package_sha256": "A511FB62C476EA511BFD054FC58C3923F112B2AE94CE1B1E295FCCA0795C794D"
+    },
+    {
+      "name": "decision-ledger",
+      "action": "exact",
+      "installed_sha256": "B08C0BEB8858936DA62A105E14CBC42E5B42C187E6257676914F7192558618B9",
+      "package_sha256": "4E42383327EC2DA1882CFA182D875C05E0312FC2B2919AF8362C1CE0DCE35A08"
+    },
+    {
+      "name": "design-intelligence-search",
+      "action": "exact",
+      "installed_sha256": "E9030DAFFD45F4A9BA479AC1A5812DF6018CE3D9C5AD4155C91C1216C962EF39",
+      "package_sha256": "A4BBE4747FF536BD75AE65FD20F430CE2033A358A532BFED60B746BE817163DF"
+    },
+    {
+      "name": "evidence-research",
+      "action": "exact",
+      "installed_sha256": "87ACBA74EA6D2018F9554B567A03A06C72AD10C2A7CF6A19DBFA6B5B42D7268D",
+      "package_sha256": "B346BB0F0DEF8292B00F75208773C1256B105FD4D18574D3F16C6D78D38A4A9D"
+    },
+    {
+      "name": "harness-maintainer",
+      "action": "exact",
+      "installed_sha256": "90AE2B6E813C10DB2CD30719C75518EBFAB1231D00539827EDA4273CEAD03119",
+      "package_sha256": "8287CDC3BCB0036410F6979FDDF79DE40C207C5A87151C37C70569E117C53F5C"
+    },
+    {
+      "name": "insight-desk",
+      "action": "exact",
+      "installed_sha256": "0B981F698224AFCF42ECB3BA8CCD61131ED6C617D22AADDED8E9EB63DC758954",
+      "package_sha256": "E564BB8D741684449216A3E454B2DA4B533B7979D6B5132D2F6CD2D682C7B53E"
+    },
+    {
+      "name": "instantly-operator",
+      "action": "exact",
+      "installed_sha256": "0EE897F6B2CA48706B1FE1A75F0BCA9EEF3C57828B9C74D55DB403F163FF667F",
+      "package_sha256": "D046C6D967F1205E0F4A3A5A6AF69F1496ABFFA9E7C54B95D6543042CB6543B7"
+    },
+    {
+      "name": "krish-build",
+      "action": "exact",
+      "installed_sha256": "5D9D7082BA1FDC1CBAE6271BF241D9E20E5E2C4F769ACF4C5EFD8275282E20D5",
+      "package_sha256": "3B724D37D0649085046706FEF9163D1F128EB1B6113B3AF8FD7595868A42D8EC"
+    },
+    {
+      "name": "krish-content-marketer",
+      "action": "exact",
+      "installed_sha256": "411DDAE372165219ECA9975F30A3DCF8DA8D3D935B3E58AC09BD54C8425D3535",
+      "package_sha256": "C20139E060AD56B351645170C4EF0D451977A460B405F460E670DF2FCCCD2B02"
+    },
+    {
+      "name": "krish-design",
+      "action": "exact",
+      "installed_sha256": "6AE07645608557247F1136E70EBAA6B43C9069ED560FB642D76188B8B4AD352B",
+      "package_sha256": "96A68DDFEFB18BA3EA9617D5DBC2BE0BF74E03F364AF357BCDD6C4B06CA8FC0A"
+    },
+    {
+      "name": "krish-principles",
+      "action": "replace-known-baseline",
+      "installed_sha256": "AC5F8EF96C860780C6DE6160232B3D35DD30826AD445084291A567C46F7DE1B4",
+      "package_sha256": "F397F576A4A8BD653FDA80969A6F9FB01980D982C83D1D5C72D01F022ACA8EBD"
+    },
+    {
+      "name": "krish-voice",
+      "action": "exact",
+      "installed_sha256": "F173A78A2EE2E9F9A7ABAB23B85C3B61E4E8FAA674998EEAE250A0E883C900A9",
+      "package_sha256": "BB825A8CCD496ED144C1DB6F1CF26E8D9987958946BD271DD9071AD810436D9A"
+    },
+    {
+      "name": "locked-revision",
+      "action": "exact",
+      "installed_sha256": "BD93E6DE2CAE4A22231193A2E15D6A642B355955CA2951AE0BB97DEEBC529F8C",
+      "package_sha256": "93B1B545303C90A1C2B5DBC5132AA4FDFECC2A763FC88676B5C3D203AB472A2C"
+    },
+    {
+      "name": "mindmake",
+      "action": "exact",
+      "installed_sha256": "9C825B6AD7A6967FDA1B5718126EB7D13CBAA0C1B4339CD0CAB4B2ECDDFF80AF",
+      "package_sha256": "FB99F3BA263A6DF9FB5CF12B0B01C91EA43B5B6F61E9245AFF7BC5A5FAF3E8D1"
+    },
+    {
+      "name": "mindmake-os",
+      "action": "exact",
+      "installed_sha256": "5B9ED60DDDBD5830F87BD69271D48FADB753DFDDB0908C8A8C9D7E41C77CFD8A",
+      "package_sha256": "09DBA2FE554399F36EE6F733803865B4AF32EA0323F1CA40A68E248E1FDB74CC"
+    },
+    {
+      "name": "n8n-operator",
+      "action": "exact",
+      "installed_sha256": "F1415E0EDF8A8E56D459836A14F19AECC7D43550DC1CBA701DFDBF9D7A105771",
+      "package_sha256": "2F4D257E1BE6F3E17FB93EBD1D9018648847BE7974D399559D170905A5EE0AAA"
+    },
+    {
+      "name": "proposal-engine",
+      "action": "exact",
+      "installed_sha256": "97BD407F01A1A07A6031F04602AEE36908A500FCC4C1495275111E809C724937",
+      "package_sha256": "DBAC3FE713EEE15739EFBD2D9A492F2766C9B875B8C7DB73FD1BB18805E991E8"
+    },
+    {
+      "name": "strategy-brief",
+      "action": "exact",
+      "installed_sha256": "5DD040FF23AE0D6361ED040C0D8448D54F39F7B74D995008BB0245F842E3F9D4",
+      "package_sha256": "7167F883D051090E61CF37B9A8C811E4DD1ADEA36E0FDF515C545246F36F9341"
+    },
+    {
+      "name": "strategy-decks",
+      "action": "exact",
+      "installed_sha256": "2E814728392911AA9421293C73114233D61EABA3CE6091662B7D5BCDA5D4201A",
+      "package_sha256": "29ED760A29C0958830F63EFD017ED7389F29115D35129E10ECA1AA59B827F97D"
+    },
+    {
+      "name": "take-the-brief",
+      "action": "exact",
+      "installed_sha256": "6B218519024D139196F718CF9F9327D5E30815B1379000D3FE960A5778EDE9A4",
+      "package_sha256": "E25A1D8AF52F5F6D7958BB6F08EDCBA98760936ABB3DAE48D4E41C5500AFCA6E"
+    },
+    {
+      "name": "tool-router",
+      "action": "exact",
+      "installed_sha256": "03539D64BA93922CBD7CDF1C3641BF1AE749B139E83E65BD324382C627748C6D",
+      "package_sha256": "F6273C5AB563CA295E255FC18F832DA3B0CCD193DE036AB5BE9A3E46A40BB156"
+    },
+    {
+      "name": "tools-access",
+      "action": "exact",
+      "installed_sha256": "8D517090C7A1349EEBA06BF31570FC9F402C6E18793BC7CA2615F10CD471905F",
+      "package_sha256": "90A604FEE02CE6B73501E7721A2ADF1D6985172C4F2A27E91774E37127D93C30"
+    },
+    {
+      "name": "ugc-avatar",
+      "action": "exact",
+      "installed_sha256": "1EA69F779086EF6401FAFCC70A3B55488CED0F52A9794975EBE995F0C9B95766",
+      "package_sha256": "D93BFE62D721B3C146A8F68CD841CF280FEC08AEE6A50D542651BE912F097DF3"
+    },
+    {
+      "name": "ux-foundations",
+      "action": "exact",
+      "installed_sha256": "5842118673D4A88E2AF4E57FD92E32B9BAF91F76D73F023BD1454F19D4AF36C8",
+      "package_sha256": "DD78F2AC236486473FA758DC0C540165C496D3F82AE5CFF5A76FC3BFA641C02C"
+    },
+    {
+      "name": "ux-testing-agent",
+      "action": "exact",
+      "installed_sha256": "F063DD1F0A2F27C421C92E574782233BFDE6FC1D1076789F3C2778F4A8DCA93E",
+      "package_sha256": "0C7ED2BF0A7BE1288645795291B78F87B331BD4CB189C56955DCBB37C92303D1"
+    },
+    {
+      "name": "verification-loop",
+      "action": "exact",
+      "installed_sha256": "399CADCCC90EBE9CB01B32B15D401CB5D97363148434B9328D501E4755038FDC",
+      "package_sha256": "C0941C73DD85415403C9301CCF431B54E2F1F43FBC80E5AA4E46CFB889C0E16C"
+    },
+    {
+      "name": "video-engine",
+      "action": "exact",
+      "installed_sha256": "B35013C297B8C05D0F0814F724EE27FCD9E4B2C5D1F4173741A4E2CA08ACE96A",
+      "package_sha256": "1813F1DEDF38A93B0FC38BDC25B73AECBA227E3A58B2F5A6FE0B9ABE76567DC3"
+    }
+  ]
+}
