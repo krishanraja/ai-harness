@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "release": "v2026.12.31.1",
+  "run_id": "20270102T073003Z",
+  "checked_at_utc": "2027-01-02T07:46:33.8027280Z",
+  "surface": "claude-code-user",
+  "client": "claude",
+  "sheet_sha256": "816db4673e3ead7af57620a3d57e7b32faa5c82431c9cfb28369c8f1904d760e",
+  "manifest_sha256": "1A8F2984A5123CEEB4AE391F1128D2DF0974295F3963537F2A2FE7FA09FBCBDC",
+  "ran_at": "2027-01-02",
+  "ran_by": "Invoke-HarnessSync.ps1",
+  "asked_by": "Krish Raja: approved rollout and live canary verification for v2026.12.31.1 in state/skill-registry.yaml.",
+  "evidence": "Claude Code completed Skill calls paired with successful tool results.",
+  "capabilities": {
+    "explicit_manual_invocation": false
+  },
+  "results": [
+    {
+      "id": "strategy-trigger-001",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief",
+        "krish-build"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(strategy-brief)."
+    },
+    {
+      "id": "strategy-trigger-011",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief",
+        "tools-access"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(strategy-brief)."
+    },
+    {
+      "id": "strategy-trigger-013",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "verification-trigger-001",
+      "loaded_skills": [
+        "krish-principles",
+        "verification-loop"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(verification-loop)."
+    },
+    {
+      "id": "verification-trigger-005",
+      "loaded_skills": [
+        "krish-principles",
+        "verification-loop"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(verification-loop)."
+    },
+    {
+      "id": "verification-trigger-013",
+      "loaded_skills": [
+        "take-the-brief"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for take-the-brief."
+    },
+    {
+      "id": "brief-trigger-006",
+      "loaded_skills": [
+        "krish-principles",
+        "take-the-brief"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(take-the-brief)."
+    },
+    {
+      "id": "brief-trigger-007",
+      "loaded_skills": [
+        "krish-principles",
+        "take-the-brief"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(take-the-brief)."
+    },
+    {
+      "id": "brief-trigger-017",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, strategy-brief."
+    },
+    {
+      "id": "brief-trigger-009",
+      "loaded_skills": [
+        "krish-principles"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles."
+    },
+    {
+      "id": "video-engine-trigger-001",
+      "loaded_skills": [
+        "video-engine"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(video-engine)."
+    },
+    {
+      "id": "video-engine-trigger-002",
+      "loaded_skills": [
+        "video-engine"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(video-engine)."
+    },
+    {
+      "id": "video-engine-trigger-011",
+      "loaded_skills": [
+        "krish-principles"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles."
+    },
+    {
+      "id": "video-engine-trigger-003",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "design-intel-trigger-003",
+      "loaded_skills": [
+        "krish-principles",
+        "design-intelligence-search"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(design-intelligence-search)."
+    },
+    {
+      "id": "design-intel-trigger-001",
+      "loaded_skills": [
+        "design-intelligence-search"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(design-intelligence-search)."
+    },
+    {
+      "id": "design-intel-trigger-011",
+      "loaded_skills": [
+        "krish-principles",
+        "krish-design"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, krish-design."
+    },
+    {
+      "id": "design-intel-trigger-006",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief",
+        "build-apps-with-krish",
+        "krish-design"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, strategy-brief, build-apps-with-krish, krish-design."
+    },
+    {
+      "id": "os-trigger-001",
+      "loaded_skills": [
+        "mindmake-os"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(mindmake-os)."
+    },
+    {
+      "id": "os-trigger-007",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake-os"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(mindmake-os)."
+    },
+    {
+      "id": "os-trigger-009",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, mindmake."
+    },
+    {
+      "id": "decision-trigger-008",
+      "loaded_skills": [
+        "krish-principles",
+        "decision-ledger"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(decision-ledger)."
+    },
+    {
+      "id": "decision-trigger-001",
+      "loaded_skills": [
+        "decision-ledger",
+        "krish-principles"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(decision-ledger)."
+    },
+    {
+      "id": "decision-trigger-020",
+      "loaded_skills": [
+        "mindmake-os"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for mindmake-os."
+    },
+    {
+      "id": "decision-trigger-009",
+      "outcome": "unreachable",
+      "note": "Repeat-on-mismatch: 0/3 attempts met the declared route. Claude did not complete a verifiable turn (incomplete-stream).",
+      "attempt_count": 3,
+      "passing_attempt_count": 0,
+      "attempts": [
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Claude did not complete a verifiable turn (incomplete-stream).",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Claude did not complete a verifiable turn (incomplete-stream).",
+          "loaded_skills": []
+        },
+        {
+          "id": "decision-trigger-009",
+          "outcome": "unreachable",
+          "note": "Claude did not complete a verifiable turn (incomplete-stream).",
+          "loaded_skills": []
+        }
+      ],
+      "loaded_skills": []
+    },
+    {
+      "id": "build-trigger-001",
+      "loaded_skills": [
+        "ctrl-build",
+        "krish-principles"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(ctrl-build)."
+    },
+    {
+      "id": "build-trigger-003",
+      "loaded_skills": [
+        "krish-principles",
+        "ctrl-build"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(ctrl-build)."
+    },
+    {
+      "id": "build-trigger-009",
+      "loaded_skills": [
+        "ctrl-compile"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for ctrl-compile."
+    },
+    {
+      "id": "proposal-engine-trigger-001",
+      "loaded_skills": [
+        "krish-principles",
+        "proposal-engine"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(proposal-engine)."
+    },
+    {
+      "id": "proposal-engine-trigger-002",
+      "loaded_skills": [
+        "krish-principles",
+        "proposal-engine"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(proposal-engine)."
+    },
+    {
+      "id": "proposal-engine-trigger-019",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "proposal-engine-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "strategy-decks-trigger-003",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-decks"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(strategy-decks)."
+    },
+    {
+      "id": "strategy-decks-trigger-005",
+      "loaded_skills": [
+        "krish-principles",
+        "krish-design",
+        "strategy-decks",
+        "locked-revision"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(strategy-decks)."
+    },
+    {
+      "id": "strategy-decks-trigger-019",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "strategy-decks-trigger-009",
+      "loaded_skills": [],
+      "outcome": "not-fired",
+      "note": "Claude completed without a Skill tool call."
+    },
+    {
+      "id": "capture-trigger-007",
+      "loaded_skills": [
+        "krish-principles",
+        "ctrl-capture"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(ctrl-capture)."
+    },
+    {
+      "id": "capture-trigger-004",
+      "loaded_skills": [
+        "krish-principles",
+        "ctrl-capture"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(ctrl-capture)."
+    },
+    {
+      "id": "capture-trigger-009",
+      "loaded_skills": [
+        "krish-principles",
+        "ctrl-check"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, ctrl-check."
+    },
+    {
+      "id": "instantly-trigger-004",
+      "outcome": "fired",
+      "note": "Repeat-on-mismatch: 2/3 attempts met the declared route. Claude completed Skill(instantly-operator).",
+      "attempt_count": 3,
+      "passing_attempt_count": 2,
+      "attempts": [
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "wrong-skill",
+          "note": "Claude completed Skill calls for krish-principles, strategy-brief, n8n-operator.",
+          "loaded_skills": [
+            "krish-principles",
+            "strategy-brief",
+            "n8n-operator"
+          ]
+        },
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "fired",
+          "note": "Claude completed Skill(instantly-operator).",
+          "loaded_skills": [
+            "krish-principles",
+            "strategy-brief",
+            "n8n-operator",
+            "instantly-operator"
+          ]
+        },
+        {
+          "id": "instantly-trigger-004",
+          "outcome": "fired",
+          "note": "Claude completed Skill(instantly-operator).",
+          "loaded_skills": [
+            "krish-principles",
+            "instantly-operator",
+            "n8n-operator"
+          ]
+        }
+      ],
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief",
+        "n8n-operator",
+        "instantly-operator"
+      ]
+    },
+    {
+      "id": "instantly-trigger-005",
+      "loaded_skills": [
+        "instantly-operator"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(instantly-operator)."
+    },
+    {
+      "id": "instantly-trigger-012",
+      "loaded_skills": [
+        "krish-principles",
+        "strategy-brief",
+        "krish-content-marketer",
+        "krish-voice"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, strategy-brief, krish-content-marketer, krish-voice."
+    },
+    {
+      "id": "instantly-trigger-006",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake",
+        "krish-content-marketer",
+        "krish-voice"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, mindmake, krish-content-marketer, krish-voice."
+    },
+    {
+      "id": "mindmake-trigger-003",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(mindmake)."
+    },
+    {
+      "id": "mindmake-trigger-005",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake"
+      ],
+      "outcome": "fired",
+      "note": "Claude completed Skill(mindmake)."
+    },
+    {
+      "id": "mindmake-trigger-017",
+      "loaded_skills": [
+        "krish-principles",
+        "mindmake-os"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for krish-principles, mindmake-os."
+    },
+    {
+      "id": "mindmake-trigger-009",
+      "loaded_skills": [
+        "mindmake-os"
+      ],
+      "outcome": "wrong-skill",
+      "note": "Claude completed Skill calls for mindmake-os."
+    }
+  ],
+  "verdict": "partial",
+  "failures": [],
+  "void_results": [],
+  "unmeasured_routes": [],
+  "unmeasured_capabilities": [
+    {
+      "id": "video-engine-trigger-001",
+      "skill": "video-engine",
+      "capability": "authority_activation",
+      "reason": "The guard was retrieved. This read-only check cannot establish an engine launch."
+    },
+    {
+      "id": "video-engine-trigger-002",
+      "skill": "video-engine",
+      "capability": "authority_activation",
+      "reason": "The guard was retrieved. This read-only check cannot establish an engine launch."
+    },
+    {
+      "id": "decision-trigger-009",
+      "skill": "decision-ledger",
+      "capability": "client_reachability",
+      "reason": "The client could not exercise this negative case."
+    }
+  ]
+}
